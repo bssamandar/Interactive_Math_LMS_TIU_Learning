@@ -110,6 +110,8 @@ Dasturda ushbu tasdiqqa duch kelinganda, dastur ijrosining o’sha nuqtasidagi $
 
 Predikatlar, shuningdek, kompyuter dasturlarining to’g’riligini aniqlashda, ya’ni dastur yaroqli (valid) kiruvchi ma’lumotlar berilganda har doim kutilgan natijani berishini ko’rsatish uchun ham qo’llaniladi. (Shuni ta’kidlash joizki, agar kompyuter dasturining to’g’riligi isbotlanmagan bo’lsa, har qancha ko’p test o’tkazish ham, barcha kiruvchi qiymatlar tekshirib chiqilmaguncha, dastur barcha holatlar uchun to’g’ri natija berishini kafolatlay olmaydi.) Yaroqli kiruvchi ma’lumotlarni tavsiflovchi tasdiqlar **preconditions** (predshartlar) deb ataladi, dastur bajarilgandan keyin natija qoniqtirishi kerak bo’lgan shartlar esa **postconditions** (shartdan keyingi holatlar) deb ataladi. 7-misolda ko’rsatilganidek, biz predikatlardan ham predshartlarni, ham shartdan keyingi holatlarni tavsiflashda foydalanamiz.
 
+**CHARLES SANDERS PEIRCE (1839–1914)**
+
 Ko‘pchilik Charles Peirce ni (Massachusets shtatining Cambridge shahrida tug‘ilgan) eng original va ko‘p qirrali amerikalik olimlardan biri deb hisoblaydi. U matematika, astronomiya, kimyo, geodeziya, metrologiya, muhandislik, psixologiya, falsafa, fan tarixi va iqtisodiyotga hissa qo‘shgan; mantiqshunos va metafizik, tizim yaratishga qodir yirik faylasuf sifatida tanilgan. Peirce Harvard universitetida (1855–1859) o‘qigan, 1862-yilda bakalavr darajasini, 1863-yilda Lawrence Scientific School da kimyo bo‘yicha daraja olgan. 1861-yildan AQSh Coast Survey (sohil tadqiqot xizmati) da ishlab, astronomiya va geodeziya bo‘yicha tadqiqotlar olib borgan, mayatniklar konstruksiyasi va xarita proyeksiyalariga hissa qo‘shgan; yorug‘lik to‘lqin uzunligini o‘lchov birligi sifatida ishlatgan birinchi olimlardan biri bo‘lgan. U fanlar ierarxiyasi g‘oyasini ishlab chiqqan (unda matematika eng yuqori o‘rinda turadi) va **pragmatizm** falsafasini shakllantirgan. Johns Hopkins universitetida mantiq bo‘yicha lektor bo‘lgan (1879–1884) va mantiq, to‘plamlar nazariyasi, abstrakt algebra va matematika falsafasiga katta hissa qo‘shgan. Uning ishlari bugun ham, ayniqsa sun’iy intellekt sohasida, dolzarb. Peirce 100 000 sahifadan ortiq nashr qilinmagan qo‘lyozma qoldirgan.
 
 <a id="M06-L-EX-1.4-07"></a>
@@ -557,6 +559,8 @@ Lewis Carroll (asl ismi C. L. Dodgson bo‘lib, u taxallus bilan yozgan) “Alic
 Uning kitoblarida kvantorlar yordamida mantiqiy fikrlashga oid ko‘plab misollar keltirilgan. 26- va 27-misollar uning *Symbolic Logic* kitobidan olingan.
 
 Bu misollar kvantorlar yordamida turli turdagi mulohazalarni qanday ifodalash mumkinligini
+
+**CHARLES LUTWIDGE DODGSON — LEWIS CARROLL (1832–1898)**
 
 Charles Lutwidge Dodgson adabiy asarlarida **Lewis Carroll** taxallusidan foydalangan. U ruhoniy oilasida 11 farzandning uchinchisi bo‘lib tug‘ilgan. 1854-yilda Oksford universitetini tamomlagan, 1857-yilda magistr darajasini olgan; 1855-yildan Oksforddagi Christ Church College da matematika o‘qituvchisi bo‘lib ishlagan. 1861-yilda ruhoniy etib tayinlangan, ammo bu sohada xizmat qilmagan. Dean Liddellning qizlari bilan do‘stligi unga mashhur *Alice in Wonderland* asarini yozishga ilhom bergan. O‘z ismi bilan geometriya, determinantlar hamda turnirlar va saylovlar matematikasi haqida asarlar yozgan; mantiqiy masalalar kitoblarini esa Lewis Carroll nomi bilan nashr qilgan.
 

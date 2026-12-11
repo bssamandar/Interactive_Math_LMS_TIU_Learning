@@ -1,0 +1,58 @@
+{
+  "id": "M08-IC-08",
+  "type": "set-calculator",
+  "title": "Keys: chmod huquqlari to'plam sifatida",
+  "purpose": "U = {r, w, x}. Egasi (E), guruh (G) va boshqalar (O) huquqlarini o'zgartiring; bit satri — chmod raqamining ikkilik yozuvi.",
+  "config": {
+    "bits": true,
+    "sets": {
+      "U": "{r, w, x}",
+      "E": "{r, w, x}",
+      "G": "{r, x}",
+      "O": "{r}"
+    },
+    "expr": "G ∩ O",
+    "presets": [
+      {
+        "label": "754: G ∩ O",
+        "expr": "G ∩ O",
+        "sets": {
+          "E": "{r, w, x}",
+          "G": "{r, x}",
+          "O": "{r}"
+        },
+        "expect": "{r}"
+      },
+      {
+        "label": "754: G ∪ O",
+        "expr": "G ∪ O",
+        "sets": {
+          "E": "{r, w, x}",
+          "G": "{r, x}",
+          "O": "{r}"
+        }
+      },
+      {
+        "label": "640: E − G",
+        "expr": "E − G",
+        "sets": {
+          "E": "{r, w}",
+          "G": "{r}",
+          "O": "∅"
+        }
+      },
+      {
+        "label": "640: O'",
+        "expr": "O'",
+        "sets": {
+          "E": "{r, w}",
+          "G": "{r}",
+          "O": "∅"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S34"
+  ]
+}

@@ -1,0 +1,1463 @@
+{
+  "module": "M08",
+  "source": "8-mavzu_Taqdimot_Toplamlar_va_amallar.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 79,
+  "student_pages": 56,
+  "rendered_deck_pages": 79,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n8-Mavzu: To'plamlar\n[1mm]\nva ular ustida amallar\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M08-S01",
+      "segment_id": "M08-SEG-01",
+      "image": "presentations/slides/M08-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M08-S02",
+      "segment_id": "M08-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "Mulohazalar mantiqi: $\\wedge,\\ \\vee,\\ \\neg,\\ \\to$; kvantorlar $\\forall,\\ \\exists$; isbot usullari.\n[1mm]\nBugun: shu mantiq to'plamlar tiliga qanday o'tishini ko'ramiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• To'plam tushunchasi va berilish usullari\n• Qismto'plam, quvvat, daraja to'plami, Dekart ko'paytma\n• To'plamlar ustida amallar va Venn diagrammalari\n• To'plam ayniyatlari va kompyuterda tasvirlash\nMulohazalar mantiqi: $\\wedge,\\ \\vee,\\ \\neg,\\ \\to$; kvantorlar $\\forall,\\ \\exists$; isbot usullari.\n[1mm]\nBugun: shu mantiq to'plamlar tiliga qanday o'tishini ko'ramiz.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M08-S03",
+      "segment_id": "M08-SEG-01",
+      "image": "presentations/slides/M08-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nega to'plamlar?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — KUNDALIK HAYOTDA",
+          "label": "— KUNDALIK HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• SQL: UNION, INTERSECT, EXCEPT — birlashma, kesishma, ayirma;\n• Python: set, |, \\ | , -, \\^ amallari;\n• qidiruv tizimi: „diskret AND matematika” — kesishma;\n• foydalanuvchi huquqlari — to'plamlar ierarxiyasi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Diskret matematikadagi deyarli barcha tuzilmalar to'plamlardan quriladi:\n• munosabat — juftliklar to'plami;\n• graf — uchlar va qirralar to'plami;\n• funksiya — maxsus munosabat;\n• kombinatsiya — tartiblanmagan tanlov.\n• SQL: UNION, INTERSECT, EXCEPT — birlashma, kesishma, ayirma;\n• Python: set, |, \\ | , -, \\^ amallari;\n• qidiruv tizimi: „diskret AND matematika” — kesishma;\n• foydalanuvchi huquqlari — to'plamlar ierarxiyasi.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M08-S04",
+      "segment_id": "M08-SEG-01",
+      "image": "presentations/slides/M08-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. To'plam tushunchasi",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nTo'plam tushunchasi",
+      "id": "M08-S05",
+      "segment_id": "M08-SEG-02",
+      "image": "presentations/slides/M08-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plam va uning elementlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TO'PLAM",
+          "label": "— TO'PLAM",
+          "appears_at_step": 1,
+          "text": "To'plam — turli obyektlarning tartiblanmagan majmuasi. Obyektlar uning elementlari deyiladi.\n[1mm]\n$a\\in A$ — „$a$ element $A$ ga tegishli”; $a\\notin A$ — tegishli emas."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — RO'YXAT USULI",
+          "label": "— RO'YXAT USULI",
+          "appears_at_step": 1,
+          "text": "$V=\\{a,e,i,o,u\\}$ — ingliz alifbosidagi unlilar;\n[1mm]\n$O=\\{1,3,5,7,9\\}$ — $10$ dan kichik toq sonlar;\n[1mm]\n$\\{1,2,3,\\dots,99\\}$ — ko'p nuqta qonuniyat aniq bo'lsa."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Elementlar bir-biriga bog'liq bo'lishi shart emas: $\\{a,\\,2,\\,\\text{Toshkent},\\,\\pi\\}$ ham to'plam."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "To'plam — turli obyektlarning tartiblanmagan majmuasi. Obyektlar uning elementlari deyiladi.\n[1mm]\n$a\\in A$ — „$a$ element $A$ ga tegishli”; $a\\notin A$ — tegishli emas.\nOdatda to'plamlar bosh harflar ($A,B,S$), elementlar kichik harflar ($a,x$) bilan belgilanadi.\n$V=\\{a,e,i,o,u\\}$ — ingliz alifbosidagi unlilar;\n[1mm]\n$O=\\{1,3,5,7,9\\}$ — $10$ dan kichik toq sonlar;\n[1mm]\n$\\{1,2,3,\\dots,99\\}$ — ko'p nuqta qonuniyat aniq bo'lsa.\nElementlar bir-biriga bog'liq bo'lishi shart emas: $\\{a,\\,2,\\,\\text{Toshkent},\\,\\pi\\}$ ham to'plam.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M08-S06",
+      "segment_id": "M08-SEG-02",
+      "image": "presentations/slides/M08-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plam quruvchi (xossa orqali berish)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$O=\\{x\\in\\mathbf Z^+\\mid x \\text{ toq va } x<10\\}=\\{1,3,5,7,9\\}$;\n[1mm]\n$\\mathbf Q^+=\\{x\\in\\mathbf R\\mid x=p/q,\\ p,q\\in\\mathbf Z^+\\}$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — SINAB KO'RING",
+          "label": "— SINAB KO'RING",
+          "appears_at_step": 2,
+          "text": "$\\{x\\in\\mathbf Z\\mid x^2<10\\}$ ni ro'yxat bilan yozing.\n\\-3,-2,-1,0,1,2,3\\"
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — MUHIM SONLI TO'PLAMLAR",
+          "label": "— MUHIM SONLI TO'PLAMLAR",
+          "appears_at_step": 1,
+          "text": "$\\mathbf N=\\{0,1,2,\\dots\\}$ | natural sonlar\n$\\mathbf Z=\\{\\dots,-1,0,1,\\dots\\}$ | butun sonlar\n$\\mathbf Z^+=\\{1,2,3,\\dots\\}$ | musbat butunlar\n$\\mathbf Q=\\{p/q\\mid q\\neq0\\}$ | ratsional sonlar\n$\\mathbf R$,\\ $\\mathbf R^+$,\\ $\\mathbf C$ | haqiqiy, kompleks"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ba'zi darsliklarda $\\mathbf N$ ga $0$ kirmaydi. Bu kursda (Rosen bo'yicha) $0\\in\\mathbf N$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Umumiy shakl:\n\\[\n\\x P(x)\\ — „P xossaga ega barcha x lar”.\n\\]\n$O=\\{x\\in\\mathbf Z^+\\mid x \\text{ toq va } x<10\\}=\\{1,3,5,7,9\\}$;\n[1mm]\n$\\mathbf Q^+=\\{x\\in\\mathbf R\\mid x=p/q,\\ p,q\\in\\mathbf Z^+\\}$.\n$\\{x\\in\\mathbf Z\\mid x^2<10\\}$ ni ro'yxat bilan yozing.\n\\-3,-2,-1,0,1,2,3\\\n$\\mathbf N=\\{0,1,2,\\dots\\}$ | natural sonlar\n$\\mathbf Z=\\{\\dots,-1,0,1,\\dots\\}$ | butun sonlar\n$\\mathbf Z^+=\\{1,2,3,\\dots\\}$ | musbat butunlar\n$\\mathbf Q=\\{p/q\\mid q\\neq0\\}$ | ratsional sonlar\n$\\mathbf R$,\\ $\\mathbf R^+$,\\ $\\mathbf C$ | haqiqiy, kompleks\nBa'zi darsliklarda $\\mathbf N$ ga $0$ kirmaydi. Bu kursda (Rosen bo'yicha) $0\\in\\mathbf N$.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M08-S07",
+      "segment_id": "M08-SEG-03",
+      "image": "presentations/slides/M08-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Oraliqlar va „tur” tushunchasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ba'zi kitoblarda $[a,b[$,\\ $]a,b]$,\\ $]a,b[$ belgilari ishlatiladi."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURLASHDA",
+          "label": "— DASTURLASHDA",
+          "appears_at_step": 1,
+          "text": "Ma'lumotlar turi = to'plam nomi + uning elementlari ustidagi amallar.\n[1mm]\nboolean: to'plam $\\{0,1\\}$, amallar AND, OR, NOT.\n[1mm]\nint8: to'plam $\\{-128,\\dots,127\\}$, amallar +, *,"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — TO'PLAM ELEMENTI — TO'PLAM",
+          "label": "— TO'PLAM ELEMENTI — TO'PLAM",
+          "appears_at_step": 1,
+          "text": "$\\{\\mathbf N,\\mathbf Z,\\mathbf Q,\\mathbf R\\}$ — 4 elementli to'plam, har bir elementi o'zi to'plam."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a\\le b$ haqiqiy sonlar uchun:\n[a,b] | =\\x a x b\\ | | yopiq\n[a,b) | =\\x a x< b\\\n(a,b] | =\\x a< x b\\\n(a,b) | =\\x a< x< b\\ | | ochiq\nBa'zi kitoblarda $[a,b[$,\\ $]a,b]$,\\ $]a,b[$ belgilari ishlatiladi.\nMa'lumotlar turi = to'plam nomi + uning elementlari ustidagi amallar.\n[1mm]\nboolean: to'plam $\\{0,1\\}$, amallar AND, OR, NOT.\n[1mm]\nint8: to'plam $\\{-128,\\dots,127\\}$, amallar +, *,\n$\\{\\mathbf N,\\mathbf Z,\\mathbf Q,\\mathbf R\\}$ — 4 elementli to'plam, har bir elementi o'zi to'plam.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M08-S08",
+      "segment_id": "M08-SEG-04",
+      "image": "presentations/slides/M08-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Teng to'plamlar. Bo'sh to'plam",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TENGLIK",
+          "label": "— TENGLIK",
+          "appears_at_step": 1,
+          "text": "$A=B \\iff \\forall x\\,(x\\in A\\leftrightarrow x\\in B)$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\{1,3,5\\}=\\{3,5,1\\}=\\{1,3,3,3,5,5\\}$:\ntartib ham, takrorlanish ham ahamiyatsiz."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BO'SH TO'PLAM",
+          "label": "— BO'SH TO'PLAM",
+          "appears_at_step": 1,
+          "text": "Elementi yo'q to'plam: $\\emptyset=\\{\\}$.\nBitta elementli to'plam — singlton."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — ENG KO'P UCHRAYDIGAN XATO",
+          "label": "— ENG KO'P UCHRAYDIGAN XATO",
+          "appears_at_step": 1,
+          "text": "$\\emptyset\\neq\\{\\emptyset\\}$!\n[1mm]\n$\\emptyset$ — bo'sh papka;\n$\\{\\emptyset\\}$ — ichida bitta bo'sh papka bor papka.\n[1mm]\n$|\\emptyset|=0$, $|\\{\\emptyset\\}|=1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=B \\iff \\forall x\\,(x\\in A\\leftrightarrow x\\in B)$.\n$\\{1,3,5\\}=\\{3,5,1\\}=\\{1,3,3,3,5,5\\}$:\ntartib ham, takrorlanish ham ahamiyatsiz.\nElementi yo'q to'plam: $\\emptyset=\\{\\}$.\nBitta elementli to'plam — singlton.\n$\\emptyset\\neq\\{\\emptyset\\}$!\n[1mm]\n$\\emptyset$ — bo'sh papka;\n$\\{\\emptyset\\}$ — ichida bitta bo'sh papka bor papka.\n[1mm]\n$|\\emptyset|=0$, $|\\{\\emptyset\\}|=1$.\n[rasm]",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M08-S09",
+      "segment_id": "M08-SEG-05",
+      "image": "presentations/slides/M08-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Georg Kantor va naiv to'plamlar nazariyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — NAIV NAZARIYA",
+          "label": "— NAIV NAZARIYA",
+          "appears_at_step": 1,
+          "text": "„Har qanday xossa uchun shu xossali obyektlar to'plami mavjud” degan sodda g'oya — naiv to'plamlar nazariyasi. Bu kursdagi barcha to'plamlar uchun u yetarli."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: G.\nKantor]\n[1mm]\nGeorg Kantor\n(1845–1918)\n• Sankt-Peterburgda tug'ilgan; Berlinda Veyershtrass, Kummer, Kronekerdan ta'lim olgan;\n• 1869 yildan umrining oxirigacha Halle universitetida ishlagan;\n• to'plamlar nazariyasining asoschisi: haqiqiy sonlar to'plami sanoqsiz ekanini isbotlagan;\n• Kroneker uning g'oyalariga keskin qarshi chiqqan.\n„Har qanday xossa uchun shu xossali obyektlar to'plami mavjud” degan sodda g'oya — naiv to'plamlar nazariyasi. Bu kursdagi barcha to'plamlar uchun u yetarli.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M08-S10",
+      "segment_id": "M08-SEG-06",
+      "image": "presentations/slides/M08-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rassel paradoksi: naiv nazariyaning chegarasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — SAVOL: $S\\in S$?",
+          "label": "— SAVOL: $S\\in S$?",
+          "appears_at_step": 1,
+          "text": "Agar $S\\in S$ bo'lsa, ta'rif bo'yicha $S\\notin S$.\nAgar $S\\notin S$ bo'lsa, ta'rif bo'yicha $S\\in S$.\nIkkala hol ham ziddiyat!"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — YECHIM",
+          "label": "— YECHIM",
+          "appears_at_step": 5,
+          "text": "To'plamlar nazariyasi aksiomalar asosida quriladi; „barcha to'plamlar to'plami” kabi obyektlarga ruxsat berilmaydi. Sartarosh paradoksi — shu g'oyaning kundalik varianti."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: B.\nRassel]\n[1mm]\nBertran Rassel\n(1872–1970)\n$S=\\{A\\mid A\\notin A\\}$ — o'zini element sifatida o'z ichiga olmaydigan barcha to'plamlar.\nAgar $S\\in S$ bo'lsa, ta'rif bo'yicha $S\\notin S$.\nAgar $S\\notin S$ bo'lsa, ta'rif bo'yicha $S\\in S$.\nIkkala hol ham ziddiyat!\nTo'plamlar nazariyasi aksiomalar asosida quriladi; „barcha to'plamlar to'plami” kabi obyektlarga ruxsat berilmaydi. Sartarosh paradoksi — shu g'oyaning kundalik varianti.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M08-S11",
+      "segment_id": "M08-SEG-06",
+      "image": "presentations/slides/M08-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. To'plam tushunchasi",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 12,
+      "student_frame": null,
+      "id": "M08-S12",
+      "segment_id": "M08-SEG-07",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "To'plam tushunchasi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 13,
+      "student_frame": null,
+      "id": "M08-S13",
+      "segment_id": "M08-SEG-07",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Qismto'plam, quvvat, Dekart ko'paytma",
+      "video_frame": 14,
+      "student_frame": 11,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nQismto'plam, quvvat, Dekart ko'paytma",
+      "id": "M08-S14",
+      "segment_id": "M08-SEG-08",
+      "image": "presentations/slides/M08-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qismto'plam",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — QISMTO'PLAM",
+          "label": "— QISMTO'PLAM",
+          "appears_at_step": 1,
+          "text": "$A\\subseteq B \\iff \\forall x\\,(x\\in A\\to x\\in B)$.\n[1mm]\n$A\\subset B$ (xos qismto'plam): $A\\subseteq B$ va $A\\neq B$."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — QANDAY ISBOTLANADI?",
+          "label": "— QANDAY ISBOTLANADI?",
+          "appears_at_step": 1,
+          "text": "$A\\subseteq B$: \\ ixtiyoriy $x\\in A$ olib, $x\\in B$ ekanini ko'rsating.\n[1mm]\n$A\\not\\subseteq B$: \\ bitta $x\\in A$, $x\\notin B$ toping.\n[1mm]\n$A=B$: \\ $A\\subseteq B$ va $B\\subseteq A$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-TEOREMA",
+          "label": "— 1-TEOREMA",
+          "appears_at_step": 1,
+          "text": "Har qanday $S$ uchun: \\ $\\emptyset\\subseteq S$ \\ va \\ $S\\subseteq S$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A\\subseteq B \\iff \\forall x\\,(x\\in A\\to x\\in B)$.\n[1mm]\n$A\\subset B$ (xos qismto'plam): $A\\subseteq B$ va $A\\neq B$.\n$A\\subseteq B$: \\ ixtiyoriy $x\\in A$ olib, $x\\in B$ ekanini ko'rsating.\n[1mm]\n$A\\not\\subseteq B$: \\ bitta $x\\in A$, $x\\notin B$ toping.\n[1mm]\n$A=B$: \\ $A\\subseteq B$ va $B\\subseteq A$.\n[rasm]\n[-1mm]\n$A\\subseteq B$ ning Venn diagrammasi\nHar qanday $S$ uchun: \\ $\\emptyset\\subseteq S$ \\ va \\ $S\\subseteq S$.\n$\\emptyset\\subseteq S$ — bo'sh isbot: $x\\in\\emptyset$ har doim yolg'on.",
+      "video_frame": 15,
+      "student_frame": 12,
+      "id": "M08-S15",
+      "segment_id": "M08-SEG-08",
+      "image": "presentations/slides/M08-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$\\in$ va $\\subseteq$: farqni his qilamiz",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "$x\\in A$: $x$ — $A$ ning ro'yxatidagi bitta yozuv.\n[1mm]\n$X\\subseteq A$: $X$ ning har bir elementi $A$ ro'yxatida bor."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "$\\{a\\}\\subseteq A$ yolg'on, chunki uning elementi $a$ ro'yxatda yo'q — ro'yxatda $\\{a\\}$ bor, $a$ emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=\\{\\emptyset,\\ \\{a\\},\\ \\{b\\},\\ \\{a,b\\}\\}$ \\ bo'lsin.\nTasdiq | Qiymat\n$\\{a\\}\\in A$ | T\n$a\\in A$ | F\n$\\{a\\}\\subseteq A$ | F\n$\\{\\{a\\}\\}\\subseteq A$ | T\n$\\emptyset\\in A$ va $\\emptyset\\subseteq A$ | T\n$x\\in A$: $x$ — $A$ ning ro'yxatidagi bitta yozuv.\n[1mm]\n$X\\subseteq A$: $X$ ning har bir elementi $A$ ro'yxatida bor.\n$\\{a\\}\\subseteq A$ yolg'on, chunki uning elementi $a$ ro'yxatda yo'q — ro'yxatda $\\{a\\}$ bor, $a$ emas.",
+      "video_frame": 16,
+      "student_frame": 13,
+      "id": "M08-S16",
+      "segment_id": "M08-SEG-09",
+      "image": "presentations/slides/M08-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plam quvvati",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — QUVVAT (KARDINALLIK)",
+          "label": "— QUVVAT (KARDINALLIK)",
+          "appears_at_step": 1,
+          "text": "$S$ da aynan $n\\ge0$ ta turli element bo'lsa, $S$ chekli va $|S|=n$.\nAks holda $S$ cheksiz."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$|\\{1,3,5,7,9\\}|=5$; $|\\{a,\\dots,z\\}|=26$;\n[1mm]\n$|\\emptyset|=0$; $\\mathbf Z^+$ — cheksiz."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — HISOBLANG",
+          "label": "— HISOBLANG",
+          "appears_at_step": 1,
+          "text": "$|\\{a,\\{a\\}\\}|$ | 2\n[1mm]\n$|\\{\\{a\\}\\}|$ | 1\n[1mm]\n$|\\{\\emptyset,\\{\\emptyset\\}\\}|$ | 2\n[1mm]\n$|\\{1,\\{1,2\\},\\{1,2,3\\}\\}|$ | 3"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Ichki to'plam qancha katta bo'lmasin, u bitta element sifatida sanaladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$S$ da aynan $n\\ge0$ ta turli element bo'lsa, $S$ chekli va $|S|=n$.\nAks holda $S$ cheksiz.\n$|\\{1,3,5,7,9\\}|=5$; $|\\{a,\\dots,z\\}|=26$;\n[1mm]\n$|\\emptyset|=0$; $\\mathbf Z^+$ — cheksiz.\n$|\\{a,\\{a\\}\\}|$ | 2\n[1mm]\n$|\\{\\{a\\}\\}|$ | 1\n[1mm]\n$|\\{\\emptyset,\\{\\emptyset\\}\\}|$ | 2\n[1mm]\n$|\\{1,\\{1,2\\},\\{1,2,3\\}\\}|$ | 3\nIchki to'plam qancha katta bo'lmasin, u bitta element sifatida sanaladi.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M08-S17",
+      "segment_id": "M08-SEG-10",
+      "image": "presentations/slides/M08-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Daraja to'plami $\\pset(S)$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — DARAJA TO'PLAMI",
+          "label": "— DARAJA TO'PLAMI",
+          "appears_at_step": 1,
+          "text": "$\\pset(S)$ — $S$ ning barcha qismto'plamlari to'plami."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\pset(\\{0,1,2\\})=\\{\\emptyset,\\{0\\},\\{1\\},\\{2\\},$\n$\\{0,1\\},\\{0,2\\},\\{1,2\\},\\{0,1,2\\}\\}$;\n[1mm]\n$\\pset(\\emptyset)=\\{\\emptyset\\}$; $\\pset(\\{\\emptyset\\})=\\{\\emptyset,\\{\\emptyset\\}\\}$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$|S|=n \\ \\Longrightarrow\\ |\\pset(S)|=2^n$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\pset(S)$ — $S$ ning barcha qismto'plamlari to'plami.\n$\\pset(\\{0,1,2\\})=\\{\\emptyset,\\{0\\},\\{1\\},\\{2\\},$\n$\\{0,1\\},\\{0,2\\},\\{1,2\\},\\{0,1,2\\}\\}$;\n[1mm]\n$\\pset(\\emptyset)=\\{\\emptyset\\}$; $\\pset(\\{\\emptyset\\})=\\{\\emptyset,\\{\\emptyset\\}\\}$.\n$|S|=n \\ \\Longrightarrow\\ |\\pset(S)|=2^n$.\nHar bir element uchun ikki tanlov: olamiz yoki olmaymiz:\n[rasm]\n[-1mm]\n$S=\\{a,b\\}$: \\ $2\\cdot2=4$ ta qismto'plam",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M08-S18",
+      "segment_id": "M08-SEG-11",
+      "image": "presentations/slides/M08-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tartiblangan $n$-liklar va Dekart ko'paytma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — DEKART KO'PAYTMA",
+          "label": "— DEKART KO'PAYTMA",
+          "appears_at_step": 1,
+          "text": "$A\\times B=\\{(a,b)\\mid a\\in A \\wedge b\\in B\\}$,\n[1mm]\n$A^n=A\\times A\\times\\dots\\times A$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$A=\\{1,2\\}$, $B=\\{a,b,c\\}$:\n$A\\times B=\\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\\}$.\n$B\\times A=\\{(a,1),\\dots\\}\\neq A\\times B$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$|A\\times B|=|A|\\cdot|B|$, $|A^n|=|A|^n$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$(A\\times B)\\times C\\neq A\\times B\\times C$: \\ $((a,b),c)\\neq(a,b,c)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$(a_1,\\dots,a_n)=(b_1,\\dots,b_n) \\iff a_i=b_i$ har bir $i$ uchun.\n$(a,b)\\neq(b,a)$, agar $a\\neq b$.\n$A\\times B=\\{(a,b)\\mid a\\in A \\wedge b\\in B\\}$,\n[1mm]\n$A^n=A\\times A\\times\\dots\\times A$.\n$A=\\{1,2\\}$, $B=\\{a,b,c\\}$:\n$A\\times B=\\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\\}$.\n$B\\times A=\\{(a,1),\\dots\\}\\neq A\\times B$.\n[rasm]\n$|A\\times B|=|A|\\cdot|B|$, $|A^n|=|A|^n$.\n$(A\\times B)\\times C\\neq A\\times B\\times C$: \\ $((a,b),c)\\neq(a,b,c)$.",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M08-S19",
+      "segment_id": "M08-SEG-12",
+      "image": "presentations/slides/M08-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rene Dekart va amaliy keys",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — KEYS: MA'LUMOTLAR BAZASI",
+          "label": "— KEYS: MA'LUMOTLAR BAZASI",
+          "appears_at_step": 1,
+          "text": "$T$ — talabalar, $K$ — kurslar to'plami.\n$T\\times K$ — barcha mumkin bo'lgan „talaba–kurs” yozuvlari.\nHaqiqiy ro'yxatga olish jadvali $R\\subseteq T\\times K$ — munosabat.\n[1mm]\n$|T|=300$, $|K|=40$ bo'lsa, $|T\\times K|=\\hk{12\\,000}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "SQL'dagi CROSS JOIN — aynan Dekart ko'paytma."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: R.\nDekart]\n[1mm]\nRene Dekart\n(1596–1650)\nAnalitik geometriya asoschisi: tekislik nuqtasi — $(x,y)\\in\\mathbf R\\times\\mathbf R$ juftligi.\n$T$ — talabalar, $K$ — kurslar to'plami.\n$T\\times K$ — barcha mumkin bo'lgan „talaba–kurs” yozuvlari.\nHaqiqiy ro'yxatga olish jadvali $R\\subseteq T\\times K$ — munosabat.\n[1mm]\n$|T|=300$, $|K|=40$ bo'lsa, $|T\\times K|=\\hk{12\\,000}$.\nSQL'dagi CROSS JOIN — aynan Dekart ko'paytma.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M08-S20",
+      "segment_id": "M08-SEG-13",
+      "image": "presentations/slides/M08-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kvantorlar va rostlik to'plamlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ROSTLIK TO'PLAMI",
+          "label": "— ROSTLIK TO'PLAMI",
+          "appears_at_step": 1,
+          "text": "$\\{x\\in D\\mid P(x)\\}$ — $P(x)$ rost bo'ladigan elementlar."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $D=\\mathbf Z$",
+          "label": "— $D=\\mathbf Z$",
+          "appears_at_step": 1,
+          "text": "$|x|=1$: \\ $\\{-1,1\\}$;\n$x^2=2$: \\ $\\emptyset$;\n$|x|=x$: \\ $\\mathbf N$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\forall x\\,P(x)$ rost $\\iff$ rostlik to'plami $=D$;\n$\\exists x\\,P(x)$ rost $\\iff$ rostlik to'plami $\\neq\\emptyset$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Qisqa yozuvlar:\nx S\\,P(x) | x\\,(x S P(x)),\nx S\\,P(x) | x\\,(x S P(x)).\n$\\{x\\in D\\mid P(x)\\}$ — $P(x)$ rost bo'ladigan elementlar.\n$|x|=1$: \\ $\\{-1,1\\}$;\n$x^2=2$: \\ $\\emptyset$;\n$|x|=x$: \\ $\\mathbf N$.\n$\\forall x\\,P(x)$ rost $\\iff$ rostlik to'plami $=D$;\n$\\exists x\\,P(x)$ rost $\\iff$ rostlik to'plami $\\neq\\emptyset$.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M08-S21",
+      "segment_id": "M08-SEG-14",
+      "image": "presentations/slides/M08-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 22,
+      "student_frame": null,
+      "id": "M08-S22",
+      "segment_id": "M08-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qismto'plam, quvvat, Dekart ko'paytma"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M08-S23",
+      "segment_id": "M08-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. To'plamlar ustida amallar",
+      "video_frame": 24,
+      "student_frame": 19,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "To'plamlar ustida amallar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nTo'plamlar ustida amallar",
+      "id": "M08-S24",
+      "segment_id": "M08-SEG-16",
+      "image": "presentations/slides/M08-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Birlashma va kesishma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "To'plamlar ustida amallar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BIRLASHMA",
+          "label": "— BIRLASHMA",
+          "appears_at_step": 1,
+          "text": "$A\\cup B=\\{x\\mid x\\in A\\vee x\\in B\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\{1,3,5\\}\\cup\\{1,2,3\\}=\\{1,2,3,5\\}$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KESISHMA",
+          "label": "— KESISHMA",
+          "appears_at_step": 1,
+          "text": "$A\\cap B=\\{x\\mid x\\in A\\wedge x\\in B\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\{1,3,5\\}\\cap\\{1,2,3\\}=\\{1,3\\}$.\n$A\\cap B=\\emptyset$ bo'lsa — kesishmaydigan (dizyunkt)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A\\cup B=\\{x\\mid x\\in A\\vee x\\in B\\}$.\n[0.75]\n$\\{1,3,5\\}\\cup\\{1,2,3\\}=\\{1,2,3,5\\}$.\n$A\\cap B=\\{x\\mid x\\in A\\wedge x\\in B\\}$.\n[0.75]\n$\\{1,3,5\\}\\cap\\{1,2,3\\}=\\{1,3\\}$.\n$A\\cap B=\\emptyset$ bo'lsa — kesishmaydigan (dizyunkt).",
+      "video_frame": 25,
+      "student_frame": 20,
+      "id": "M08-S25",
+      "segment_id": "M08-SEG-16",
+      "image": "presentations/slides/M08-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "To'plamlar ustida amallar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — AYIRMA",
+          "label": "— AYIRMA",
+          "appears_at_step": 1,
+          "text": "$A-B=\\{x\\mid x\\in A\\wedge x\\notin B\\}$\n(boshqacha: $A\\setminus B$)."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TO'LDIRUVCHI",
+          "label": "— TO'LDIRUVCHI",
+          "appears_at_step": 1,
+          "text": "$\\overline A=U-A=\\{x\\in U\\mid x\\notin A\\}$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — SIMMETRIK AYIRMA",
+          "label": "— SIMMETRIK AYIRMA",
+          "appears_at_step": 1,
+          "text": "$A\\oplus B=(A-B)\\cup(B-A)$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — MANTIQ BILAN BOG'LANISH",
+          "label": "— MANTIQ BILAN BOG'LANISH",
+          "appears_at_step": 1,
+          "text": "$\\cup\\leftrightarrow\\vee$, $\\cap\\leftrightarrow\\wedge$, $\\overline{\\phantom{A}}\\leftrightarrow\\neg$, $\\oplus\\leftrightarrow$ XOR, $A-B=A\\cap\\overline B$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A-B=\\{x\\mid x\\in A\\wedge x\\notin B\\}$\n(boshqacha: $A\\setminus B$).\n[0.6]\n$\\{1,3,5\\}-\\{1,2,3\\}=\\{5\\}$\n$\\overline A=U-A=\\{x\\in U\\mid x\\notin A\\}$.\n[rasm]\n$U=\\mathbf Z^+$, $A=\\{x>10\\}$: $\\overline A=\\{1,\\dots,10\\}$\n$A\\oplus B=(A-B)\\cup(B-A)$.\n[0.6]\n(-0.6,0) circle (1); [white] (0.6,0) circle (1);\n$\\{1,3,5\\}\\oplus\\{1,2,3\\}=\\{2,5\\}$\n$\\cup\\leftrightarrow\\vee$, $\\cap\\leftrightarrow\\wedge$, $\\overline{\\phantom{A}}\\leftrightarrow\\neg$, $\\oplus\\leftrightarrow$ XOR, $A-B=A\\cap\\overline B$.",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M08-S26",
+      "segment_id": "M08-SEG-17",
+      "image": "presentations/slides/M08-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Jon Venn va diagrammalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "To'plamlar ustida amallar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — VENN DIAGRAMMASI",
+          "label": "— VENN DIAGRAMMASI",
+          "appears_at_step": 1,
+          "text": "To'g'ri to'rtburchak — universal to'plam $U$; doiralar — to'plamlar; bo'yalgan soha — natija.\nDiagramma isbot emas, lekin ayniyatni tekshirish va taxmin qilish uchun ajoyib vosita."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: J.\nVenn]\n[1mm]\nJon Venn\n(1834–1923)\n• Kembrijdagi Kayus kolleji bitiruvchisi va a'zosi;\n• Symbolic Logic (1881) — Bul g'oyalarini geometrik figuralar orqali tushuntirgan;\n• ehtimollar nazariyasiga oid mashhur darslik muallifi.\nTo'g'ri to'rtburchak — universal to'plam $U$; doiralar — to'plamlar; bo'yalgan soha — natija.\nDiagramma isbot emas, lekin ayniyatni tekshirish va taxmin qilish uchun ajoyib vosita.",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M08-S27",
+      "segment_id": "M08-SEG-18",
+      "image": "presentations/slides/M08-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kiritish–chiqarish formulasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "To'plamlar ustida amallar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$|A\\cup B|=|A|+|B|-|A\\cap B|$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — KEYS: SO'ROVNOMA",
+          "label": "— KEYS: SO'ROVNOMA",
+          "appears_at_step": 1,
+          "text": "Guruhdagi 120 talabadan 70 tasi Python, 50 tasi Java biladi, 20 tasi ikkalasini ham.\n• <2-> Kamida bittasini: $70+50-20=\\hk{100}$;\n• <3-> Hech birini bilmaydi: $120-100=\\hk{20}$;\n• <4-> Faqat Python: $70-20=\\hk{50}$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "$70+50=120$ $\\Rightarrow$ „hamma kamida bittasini biladi” — noto'g'ri: kesishma ikki marta sanalgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$|A\\cup B|=|A|+|B|-|A\\cap B|$.\n$|A|+|B|$ yig'indisi kesishmadagi har bir elementni ikki marta sanaydi — bir martasini ayiramiz.\n[0.7] at (0,0) 2x; at (-1,0) 1x; at (1,0) 1x;\nGuruhdagi 120 talabadan 70 tasi Python, 50 tasi Java biladi, 20 tasi ikkalasini ham.\n• <2-> Kamida bittasini: $70+50-20=\\hk{100}$;\n• <3-> Hech birini bilmaydi: $120-100=\\hk{20}$;\n• <4-> Faqat Python: $70-20=\\hk{50}$.\n$70+50=120$ $\\Rightarrow$ „hamma kamida bittasini biladi” — noto'g'ri: kesishma ikki marta sanalgan.",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M08-S28",
+      "segment_id": "M08-SEG-19",
+      "image": "presentations/slides/M08-S28.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. To'plam ayniyatlari va kompyuterda tasvirlash",
+      "video_frame": 29,
+      "student_frame": 24,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nTo'plam ayniyatlari va kompyuterda tasvirlash",
+      "id": "M08-S29",
+      "segment_id": "M08-SEG-20",
+      "image": "presentations/slides/M08-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Asosiy to'plam ayniyatlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ayniyat | | Nomi\n$A\\cap U=A$ | $A\\cup\\emptyset=A$ | ayniyat qonunlari\n$A\\cup U=U$ | $A\\cap\\emptyset=\\emptyset$ | ustunlik qonunlari\n$A\\cup A=A$ | $A\\cap A=A$ | idempotentlik\n$\\overline{\\overline A}=A$ | | ikki karra to'ldirish\n$A\\cup B=B\\cup A$ | $A\\cap B=B\\cap A$ | kommutativlik\n$A\\cup(B\\cup C)=(A\\cup B)\\cup C$ | $A\\cap(B\\cap C)=(A\\cap B)\\cap C$ | assotsiativlik\n$A\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)$ | $A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)$ | distributivlik\n$\\overline{A\\cap B}=\\overline A\\cup\\overline B$ | $\\overline{A\\cup B}=\\overline A\\cap\\overline B$ | De Morgan\n$A\\cup(A\\cap B)=A$ | $A\\cap(A\\cup B)=A$ | yutilish\n$A\\cup\\overline A=U$ | $A\\cap\\overline A=\\emptyset$ | to'ldiruvchi qonunlari\n[1mm]\nMantiqdagi teng kuchliliklar bilan bir xil: $U\\leftrightarrow\\mathbf T$, \\ $\\emptyset\\leftrightarrow\\mathbf F$. Ikkalasi ham Bul algebrasining xususiy hollari.",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M08-S30",
+      "segment_id": "M08-SEG-20",
+      "image": "presentations/slides/M08-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ayniyatni isbotlashning uch usuli",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — 1) IKKI TOMONLAMA QISMTO'PLAM",
+          "label": "— 1) IKKI TOMONLAMA QISMTO'PLAM",
+          "appears_at_step": 1,
+          "text": "$x\\in\\overline{A\\cap B}\\Rightarrow\\neg(x\\in A\\wedge x\\in B)\\Rightarrow x\\notin A\\vee x\\notin B$\n$\\Rightarrow x\\in\\overline A\\cup\\overline B$. \\ Teskarisi ham xuddi shunday."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — 2) TO'PLAM QURUVCHI",
+          "label": "— 2) TO'PLAM QURUVCHI",
+          "appears_at_step": 1,
+          "text": "$\\overline{A\\cap B}=\\{x\\mid\\neg(x\\in A\\wedge x\\in B)\\}$\n$=\\{x\\mid x\\notin A\\vee x\\notin B\\}=\\overline A\\cup\\overline B$."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — 3) MANSUBLIK JADVALI",
+          "label": "— 3) MANSUBLIK JADVALI",
+          "appears_at_step": 1,
+          "text": "3pt\n$A$ | $B$ | $\\overline{A\\cap B}$ | $\\overline A\\cup\\overline B$ |\n1 | 1 | 0 | 0 |\n1 | 0 | 1 | 1 |\n0 | 1 | 1 | 1 |\n0 | 0 | 1 | 1 |"
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — TAYYOR AYNIYATLAR BILAN",
+          "label": "— TAYYOR AYNIYATLAR BILAN",
+          "appears_at_step": 1,
+          "text": "$\\overline{A\\cup(B\\cap C)}=\\overline A\\cap\\overline{B\\cap C}$\n$=\\overline A\\cap(\\overline B\\cup\\overline C)=(\\overline C\\cup\\overline B)\\cap\\overline A$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x\\in\\overline{A\\cap B}\\Rightarrow\\neg(x\\in A\\wedge x\\in B)\\Rightarrow x\\notin A\\vee x\\notin B$\n$\\Rightarrow x\\in\\overline A\\cup\\overline B$. \\ Teskarisi ham xuddi shunday.\n$\\overline{A\\cap B}=\\{x\\mid\\neg(x\\in A\\wedge x\\in B)\\}$\n$=\\{x\\mid x\\notin A\\vee x\\notin B\\}=\\overline A\\cup\\overline B$.\n3pt\n$A$ | $B$ | $\\overline{A\\cap B}$ | $\\overline A\\cup\\overline B$ |\n1 | 1 | 0 | 0 |\n1 | 0 | 1 | 1 |\n0 | 1 | 1 | 1 |\n0 | 0 | 1 | 1 |\n$\\overline{A\\cup(B\\cap C)}=\\overline A\\cap\\overline{B\\cap C}$\n$=\\overline A\\cap(\\overline B\\cup\\overline C)=(\\overline C\\cup\\overline B)\\cap\\overline A$.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M08-S31",
+      "segment_id": "M08-SEG-21",
+      "image": "presentations/slides/M08-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Umumlashgan birlashma va kesishma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$A=\\{0,2,4,6,8\\}$, $B=\\{0,1,2,3,4\\}$, $C=\\{0,3,6,9\\}$:\n$A\\cup B\\cup C=\\{0,1,2,3,4,6,8,9\\}$; $A\\cap B\\cap C=\\{0\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — CHEKSIZ OILA",
+          "label": "— CHEKSIZ OILA",
+          "appears_at_step": 1,
+          "text": "$A_i=\\{1,2,\\dots,i\\}$, \\ $i=1,2,\\dots$\n[1mm]\n$\\displaystyle\\bigcup_{i=1}^{\\infty}A_i=\\onslide<2->{\\hm{\\mathbf Z^+}}$,\n$\\displaystyle\\bigcap_{i=1}^{\\infty}A_i=\\onslide<3->{\\hm{\\{1\\}}}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Har bir $n$ kamida $A_n$ da bor; \\ $1$ esa barcha $A_i$ larda bor, $2\\notin A_1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n_i=1^nA_i=A_1 A_n,\n_i=1^nA_i=A_1 A_n.\n\\]\n$A=\\{0,2,4,6,8\\}$, $B=\\{0,1,2,3,4\\}$, $C=\\{0,3,6,9\\}$:\n$A\\cup B\\cup C=\\{0,1,2,3,4,6,8,9\\}$; $A\\cap B\\cap C=\\{0\\}$.\n$A_i=\\{1,2,\\dots,i\\}$, \\ $i=1,2,\\dots$\n[1mm]\n$\\displaystyle\\bigcup_{i=1}^{\\infty}A_i=\\onslide<2->{\\hm{\\mathbf Z^+}}$,\n$\\displaystyle\\bigcap_{i=1}^{\\infty}A_i=\\onslide<3->{\\hm{\\{1\\}}}$.\nHar bir $n$ kamida $A_n$ da bor; \\ $1$ esa barcha $A_i$ larda bor, $2\\notin A_1$.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M08-S32",
+      "segment_id": "M08-SEG-22",
+      "image": "presentations/slides/M08-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plamlarni kompyuterda tasvirlash: bit satrlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — $U=\\{1,\\dots,10\\}$",
+          "label": "— $U=\\{1,\\dots,10\\}$",
+          "appears_at_step": 1,
+          "text": "toq sonlar | 10 1010 1010\njuft sonlar | 01 0101 0101\n$\\{1,\\dots,5\\}$ | 11 1110 0000"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — AMALLAR = BIT AMALLARI",
+          "label": "— AMALLAR = BIT AMALLARI",
+          "appears_at_step": 1,
+          "text": "$\\overline A$ \\ $\\to$ \\ har bir bitni teskarilash;\n$A\\cup B$ \\ $\\to$ \\ bitli OR;\n$A\\cap B$ \\ $\\to$ \\ bitli AND;\n$A\\oplus B$ \\ $\\to$ \\ bitli XOR."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "11 1110 0000 $\\vee$ 10 1010 1010 $=$ 11 1110 1010\n11 1110 0000 $\\wedge$ 10 1010 1010 $=$ 10 1010 0000"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$U=\\{a_1,\\dots,a_n\\}$ tartiblangan. $A\\subseteq U$ ni $n$ bitli satr bilan yozamiz: $a_i\\in A$ bo'lsa $i$-bit $1$, aks holda $0$.\ntoq sonlar | 10 1010 1010\njuft sonlar | 01 0101 0101\n$\\{1,\\dots,5\\}$ | 11 1110 0000\n$\\overline A$ \\ $\\to$ \\ har bir bitni teskarilash;\n$A\\cup B$ \\ $\\to$ \\ bitli OR;\n$A\\cap B$ \\ $\\to$ \\ bitli AND;\n$A\\oplus B$ \\ $\\to$ \\ bitli XOR.\n11 1110 0000 $\\vee$ 10 1010 1010 $=$ 11 1110 1010\n11 1110 0000 $\\wedge$ 10 1010 1010 $=$ 10 1010 0000",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M08-S33",
+      "segment_id": "M08-SEG-23",
+      "image": "presentations/slides/M08-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: foydalanuvchi huquqlari bit maskasi sifatida",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — UNIX HUQUQLARI",
+          "label": "— UNIX HUQUQLARI",
+          "appears_at_step": 1,
+          "text": "$U=\\{r,w,x\\}$ (o'qish, yozish, bajarish).\nchmod 754: \\ $7=\\texttt{111}$, $5=\\texttt{101}$, $4=\\texttt{100}$.\n[1mm]\nEgasi: $\\{r,w,x\\}$; \\ guruh: $\\{r,x\\}$; \\ boshqalar: $\\{r\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Guruh va boshqalarning umumiy huquqlari:\n101 $\\wedge$ 100 $=$ 100 $\\to$ $\\{r\\}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — NEGA TEZ?",
+          "label": "— NEGA TEZ?",
+          "appears_at_step": 1,
+          "text": "64 elementli universal to'plam — bitta 64-bitli so'z. Birlashma yoki kesishma — bitta protsessor buyrug'i."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — PYTHON",
+          "label": "— PYTHON",
+          "appears_at_step": 1,
+          "text": "A=\\1,2,3,4,5\\; B=\\1,3,5,7,9\\\nA|B, A\\ | B, A-B, A\\^B"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$U=\\{r,w,x\\}$ (o'qish, yozish, bajarish).\nchmod 754: \\ $7=\\texttt{111}$, $5=\\texttt{101}$, $4=\\texttt{100}$.\n[1mm]\nEgasi: $\\{r,w,x\\}$; \\ guruh: $\\{r,x\\}$; \\ boshqalar: $\\{r\\}$.\nGuruh va boshqalarning umumiy huquqlari:\n101 $\\wedge$ 100 $=$ 100 $\\to$ $\\{r\\}$.\n64 elementli universal to'plam — bitta 64-bitli so'z. Birlashma yoki kesishma — bitta protsessor buyrug'i.\nA=\\1,2,3,4,5\\; B=\\1,3,5,7,9\\\nA|B, A\\ | B, A-B, A\\^B",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M08-S34",
+      "segment_id": "M08-SEG-24",
+      "image": "presentations/slides/M08-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Multito'plamlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — $P=\\{4\\cdot a,1\\cdot b,3\\cdot c\\}$, \\ $Q=\\{3\\cdot a,4\\cdot b,2\\cdot d\\}$",
+          "label": "— $P=\\{4\\cdot a,1\\cdot b,3\\cdot c\\}$, \\ $Q=\\{3\\cdot a,4\\cdot b,2\\cdot d\\}$",
+          "appears_at_step": 1,
+          "text": "$P\\cup Q$ (max): $\\{4\\cdot a,4\\cdot b,3\\cdot c,2\\cdot d\\}$;\n$P\\cap Q$ (min): $\\{3\\cdot a,1\\cdot b\\}$;\n$P-Q$: $\\{1\\cdot a,3\\cdot c\\}$;\n$P+Q$ (yig'indi): $\\{7\\cdot a,5\\cdot b,3\\cdot c,2\\cdot d\\}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Atama N.\\,G.\\,de Bruijn tomonidan 1970-yillarda kiritilgan; g'oya esa XII asrda Bxaskaracharya asarlarida uchraydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Bxaskara-\ncharya]\n[1mm]\nBxaskaracharya\n(1114–1185)\nMultito'plam — element bir necha marta qatnasha oladigan tartiblanmagan majmua: $\\{m_1\\cdot a_1,\\dots,m_r\\cdot a_r\\}$.\n$P\\cup Q$ (max): $\\{4\\cdot a,4\\cdot b,3\\cdot c,2\\cdot d\\}$;\n$P\\cap Q$ (min): $\\{3\\cdot a,1\\cdot b\\}$;\n$P-Q$: $\\{1\\cdot a,3\\cdot c\\}$;\n$P+Q$ (yig'indi): $\\{7\\cdot a,5\\cdot b,3\\cdot c,2\\cdot d\\}$.\nAtama N.\\,G.\\,de Bruijn tomonidan 1970-yillarda kiritilgan; g'oya esa XII asrda Bxaskaracharya asarlarida uchraydi.",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M08-S35",
+      "segment_id": "M08-SEG-25",
+      "image": "presentations/slides/M08-S35.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. To'plamlar ustida amallar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 36,
+      "student_frame": null,
+      "id": "M08-S36",
+      "segment_id": "M08-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 37,
+      "student_frame": null,
+      "id": "M08-S37",
+      "segment_id": "M08-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Tushuncha | Belgi / formula | Esda tuting\nElement | $x\\in A$ | tartib va takror ahamiyatsiz\nQismto'plam | $A\\subseteq B$ | $\\emptyset\\subseteq S$, \\ $S\\subseteq S$\nQuvvat | $|S|$ | $|\\emptyset|=0$, \\ $|\\{\\emptyset\\}|=1$\nDaraja to'plami | $\\pset(S)$ | $|\\pset(S)|=2^{|S|}$\nDekart ko'paytma | $A\\times B$ | $|A\\times B|=|A|\\,|B|$\nAmallar | $\\cup,\\ \\cap,\\ -,\\ \\overline{\\phantom{A}},\\ \\oplus$ | $\\vee,\\ \\wedge,\\ \\neg,\\ $ XOR\nKiritish–chiqarish | $|A\\cup B|=|A|+|B|-|A\\cap B|$ | kesishma ikki marta sanaladi\nBit satri | OR, AND, NOT | kompyuterda tez amallar",
+      "video_frame": 38,
+      "student_frame": 31,
+      "id": "M08-S38",
+      "segment_id": "M08-SEG-27",
+      "image": "presentations/slides/M08-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "O'zingizni tekshiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• $|\\pset(\\{1,2,3,4\\})|$ nechaga teng?\n• $\\{a\\}\\in\\{a,\\{a\\}\\}$ va $\\{a\\}\\subseteq\\{a,\\{a\\}\\}$ — rostmi?\n• $|A|=4$, $|B|=6$, $|A\\cap B|=2$. $|A\\cup B|$ = ?\n• $A\\subseteq B$ bo'lsa, $A\\cup B$ va $A\\cap B$ nimaga teng?\n• $\\overline{A\\cup B}$ ni De Morgan bo'yicha yozing."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $|\\pset(\\{1,2,3,4\\})|$ nechaga teng?\n• $\\{a\\}\\in\\{a,\\{a\\}\\}$ va $\\{a\\}\\subseteq\\{a,\\{a\\}\\}$ — rostmi?\n• $|A|=4$, $|B|=6$, $|A\\cap B|=2$. $|A\\cup B|$ = ?\n• $A\\subseteq B$ bo'lsa, $A\\cup B$ va $A\\cap B$ nimaga teng?\n• $\\overline{A\\cup B}$ ni De Morgan bo'yicha yozing.\nJavoblar: 1) 16; \\ 2) ikkalasi ham rost; \\ 3) 8; \\ 4) $A\\cup B=B$, $A\\cap B=A$; \\ 5) $\\overline A\\cap\\overline B$.",
+      "video_frame": 39,
+      "student_frame": 32,
+      "id": "M08-S39",
+      "segment_id": "M08-SEG-27",
+      "image": "presentations/slides/M08-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 40,
+      "student_frame": null,
+      "id": "M08-S40",
+      "segment_id": "M08-SEG-27",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'plam ayniyatlari va kompyuterda tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 41,
+      "student_frame": 33,
+      "id": "M08-S41",
+      "segment_id": "M08-SEG-27",
+      "image": "presentations/slides/M08-S41.png"
+    }
+  ],
+  "slide_lecture_links": []
+}

@@ -87,3 +87,16 @@ table.induct td,table.induct th{text-align:center;padding:2px 6px}table.induct t
 
 /* puzzle-lab: the consistent row (solution) */
 table tr.cur td { background: #e7f5ec; font-weight: 600; }
+
+/* module 8: sets */
+.vennrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.vennfig { margin: 0; }
+.vennfig figcaption { text-align: center; font-family: ui-monospace, monospace; font-size: 13px; color: #334155; }
+canvas.venn { background: #fff; border-radius: 6px; display: block; }
+table.mtable td.on, table.bitstab td.on { background: #dbeafe; font-weight: 600; }
+table.bitstab th, table.bitstab td { padding: 2px 6px; text-align: center; font-family: ui-monospace, monospace; }
+.setgrid { display: grid; gap: 4px; }
+.setrow { display: flex; align-items: center; gap: 6px; }
+.setrow input { flex: 1; }
+.qline.big { font-size: 1.08em; }
+.qline.mono, .mono { font-family: ui-monospace, monospace; }

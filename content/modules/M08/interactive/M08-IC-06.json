@@ -1,0 +1,68 @@
+{
+  "id": "M08-IC-06",
+  "type": "venn-lab",
+  "title": "Ayniyatmi? Ikki ifodani Venn va mansublik jadvali bilan solishtirish",
+  "purpose": "Ikki ifodaning bo'yalgan sohalari (va jadval ustunlari) har bir qatorda bir xil bo'lsa — bu ayniyat. Bitta qator farq qilsa — ayniyat emas va o'sha qator kontrmisol beradi.",
+  "config": {
+    "names": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expr": "A ∩ (B ∪ C)",
+    "compare": "(A ∩ B) ∪ (A ∩ C)",
+    "expect_identical": true,
+    "presets": [
+      {
+        "label": "distributivlik (13-misol)",
+        "expr": "A ∩ (B ∪ C)",
+        "compare": "(A ∩ B) ∪ (A ∩ C)",
+        "expect_identical": true
+      },
+      {
+        "label": "De Morgan",
+        "expr": "(A ∩ B)'",
+        "compare": "A' ∪ B'",
+        "expect_identical": true
+      },
+      {
+        "label": "14-misol",
+        "expr": "(A ∪ (B ∩ C))'",
+        "compare": "(C' ∪ B') ∩ A'",
+        "expect_identical": true
+      },
+      {
+        "label": "yutilish",
+        "expr": "A ∪ (A ∩ B)",
+        "compare": "A",
+        "expect_identical": true
+      },
+      {
+        "label": "xato: (A ∪ B)' = A' ∪ B' ?",
+        "expr": "(A ∪ B)'",
+        "compare": "A' ∪ B'",
+        "expect_identical": false
+      },
+      {
+        "label": "xato: A − (B − C) = (A − B) − C ?",
+        "expr": "A − (B − C)",
+        "compare": "(A − B) − C",
+        "expect_identical": false
+      },
+      {
+        "label": "A − B = A ∩ B'",
+        "expr": "A − B",
+        "compare": "A ∩ B'",
+        "expect_identical": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S30",
+    "M08-S31",
+    "M08-L-TAB-8.2.1",
+    "M08-L-EX-8.2-13",
+    "M08-L-EX-8.2-14",
+    "M08-L-TAB-8.2.2"
+  ]
+}

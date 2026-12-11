@@ -16,6 +16,10 @@ Rasmiy ravishda, **teorema** — bu to’g’riligini ko’rsatish mumkin bo’l
 
 Boshqa natijalarni isbotlashda yordam beradigan, unchalik muhim bo’lmagan teorema **lemma** (ko’plikda *lemmalar*) deb ataladi. Murakkab isbotlarni, har bir lemma alohida isbotlanadigan lemmalar ketma-ketligi yordamida isbotlash odatda tushunishni osonlashtiradi. **Natija** (xulosa) — bu isbotlangan teoremadan bevosita kelib chiqadigan teoremadir. **Gipoteza** — bu odatda qisman dalillar, evristik argumentlar yoki mutaxassisning intuitsiyasi asosida to’g’ri deb taklif qilinayotgan tasdiqdir. Gipotezaning isboti topilganda, u teoremaga aylanadi. Ko’p hollarda gipotezalar noto’g’ri ekanligi ko’rsatiladi, shuning uchun ular teorema hisoblanmaydi.
 
+**ARISTOTEL (mil. av. 384–322)**
+
+Aristotel Shimoliy Yunonistondagi Stagira shahrida tug’ilgan. 17 yoshida Afinaga kelib, Platon Akademiyasida taxminan 20 yil tahsil olgan va dars bergan. Keyinchalik yosh Iskandar Zulqarnaynning (Makedoniyalik Aleksandr) ustozi bo’lgan, so’ng Afinada o’z maktabi — Litseyni asos solgan. Aristotelning mantiqqa oid asarlari keyinchalik *,,Organon”* (,,qurol”) nomi bilan to’plangan. Unda u **sillogizmlar** nazariyasini yaratgan: ma’lum shakldagi ikki asosdan xulosa *albatta* kelib chiqadigan mulohaza yuritish qoidalari. Bu — deduktiv isbot g’oyasining birinchi tizimli bayoni bo’lib, ikki ming yildan ortiq vaqt davomida mantiqning asosi bo’lib qolgan.
+
 ### 7.1.3 Teoremalarning qanday ifodalanishini tushunish <a id="M07-L-7.1.3"></a>
 
 Teoremalarni isbotlash usullarini kiritishdan oldin, biz ko’plab matematik teoremalar qanday ifodalanishini tushunishimiz kerak. Ko’pgina teoremalar biror xossa butun sonlar yoki haqiqiy sonlar kabi aniqlanish sohasidagi (domain) barcha elementlar uchun o’rinli ekanligini ta’kidlaydi. Garchi bunday teoremalarning qat’iy ifodasi umumiylik kvantorini o’z ichiga olishi kerak bo’lsa-da, matematikadagi standart kelishuvga ko’ra u tushirib qoldiriladi. Masalan,
@@ -220,11 +224,19 @@ Shuni ta’kidlash kerakki, shartli tasdiqning kontrapozitsiya yordamidagi isbot
 
 ---
 
+**RAYMOND SMULLYAN (1919–2017)**
+
+Raymond Smullyan Nyu-York yaqinidagi Far Rockaway shaharchasida tug’ilgan. Yoshligida maktabni bir necha bor tashlab, matematikani mustaqil o’rgangan; bir vaqtlar pianinochi va professional fokuschi (sehrgar) bo’lib ishlagan. 1959-yilda Prinston universitetida Alonzo Church rahbarligida doktorlik dissertatsiyasini himoya qilgan, keyinchalik Yeshiva, Nyu-York shahar universiteti va Indiana universitetlarida dars bergan. U matematik mantiq, ayniqsa Gyodelning to’liqsizlik teoremalari bo’yicha ilmiy ishlar qilgan. Keng kitobxonlarga esa mantiqiy jumboqlar kitoblari — *What Is the Name of This Book?* (1978), *The Lady or the Tiger?*, *To Mock a Mockingbird* (1985) orqali tanilgan. Uning ,,ritsarlar va yolg’onchilar” jumboqlari qarama-qarshilik yordamida isbotlashni mashq qilish uchun ajoyib vosita.
+
 SMULLYAN JUMBOG’I: RITSARLAR VA YOLG’ONCHILAR Orolda ikki toifa odamlar yashaydi: **ritsarlar** doim rost gapiradi, **yolg’onchilar** doim yolg’on gapiradi. $A$ aytdi: ,,$B$ — ritsar”. $B$ aytdi: ,,Biz ikkimiz har xil toifadamiz”. $A$ va $B$ kimlar?
 
 *Yechish (qarama-qarshilik yordamida).* Faraz qilaylik, $A$ ritsar bo’lsin. U holda uning gapi rost, ya’ni $B$ ham ritsar. Unda $B$ ning gapi ham rost bo’lishi kerak: ,,ikkimiz har xil toifadamiz”. Biroq ikkalasi ham ritsar — qarama-qarshilik. Demak, $A$ yolg’onchi. Shuning uchun uning gapi yolg’on, ya’ni $B$ ritsar emas — $B$ ham yolg’onchi. Tekshiramiz: $B$ ning ,,har xil toifadamiz” degan gapi haqiqatan yolg’on (ikkalasi ham yolg’onchi). **Javob:** $A$ ham, $B$ ham yolg’onchi.
 
 Shuni ham ta’kidlash kerakki, $p \rightarrow q$ ning to’g’ri ekanligini $p$ va $\neg q$ to’g’ri deb faraz qilib, so’ngra $q$ ham to’g’ri bo’lishi kerakligini ko’rsatish orqali qarama-qarshilik yordamida isbotlashimiz mumkin. Bu esa $\neg q$ va $q$ larning ikkalasi ham to’g’ri ekanligini keltirib chiqaradi, bu qarama-qarshilikdir. Ushbu kuzatuv bizga to’g’ridan-to’g’ri isbotni qarama-qarshilik yordamidagi isbotga aylantirish mumkinligini aytadi.
+
+**GEORGE BOOLE (1815–1864)**
+
+George Boole Angliyaning Linkoln shahrida kambag’al poyabzalchi oilasida tug’ilgan. Oilaviy sharoit tufayli rasmiy ta’limi cheklangan bo’lib, lotin, yunon tillarini va matematikani asosan mustaqil o’rgangan; 16 yoshidan o’qituvchilik qilib oilasini boqqan, keyin o’z maktabini ochgan. 1847-yilda *The Mathematical Analysis of Logic* asarini nashr etib, mantiqiy mulohazalarni **algebraik amallar** orqali ifodalash mumkinligini ko’rsatgan. 1849-yilda Irlandiyadagi Kork shahridagi Queen’s College professori bo’lgan va 1854-yilda mashhur *An Investigation of the Laws of Thought* kitobini yozgan. Boole yaratgan ,,mantiq algebrasi” (Bul algebrasi) yordamida tavtologiyalar va ekvivalentliklarni hisoblash yo’li bilan tekshirish mumkin; bugungi raqamli sxemalar va kompyuterlar ham aynan shu algebraga tayanadi.
 
 **EKVIVALENTLIK ISBOTLARI** Ikki tomonlama shartli (biconditional) tasdiq bo’lgan, ya’ni $p \leftrightarrow q$ ko’rinishidagi teoremani isbotlash uchun biz $p \rightarrow q$ va $q \rightarrow p$ larning ikkalasi ham to’g’ri ekanligini ko’rsatamiz. Ushbu yondashuvning to’g’riligi $$(p \leftrightarrow q) \leftrightarrow ((p \rightarrow q) \wedge (q \rightarrow p)).$$ tavtologiyasiga asoslanadi.
 
@@ -807,6 +819,10 @@ Matematik induksiya kompyuter fanlarida dasturlarning to’g’riligini isbotlas
 `s = 0;  for (i = 1; i <= n; i++) { s = s + i; }`
 
 **Sikl invarianti.** $P(i)$: ,,$i$-takrorlashdan keyin $s = 1 + 2 + \dots + i = \dfrac{i(i+1)}{2}$”. *Asos:* birinchi takrorlashdan keyin $s = 1 = \dfrac{1\cdot 2}{2}$. *Induktiv qadam:* $k$-takrorlashdan keyin $s = \dfrac{k(k+1)}{2}$ bo’lsa, $(k+1)$-takrorlash $s$ ga $k+1$ ni qo’shadi va $s = \dfrac{k(k+1)}{2} + (k+1) = \dfrac{(k+1)(k+2)}{2}$ hosil bo’ladi (1-misol). Demak, sikl tugaganda ($i = n$) $s = \dfrac{n(n+1)}{2}$ — dastur har qanday $n$ uchun to’g’ri ishlaydi.
+
+**JOHN WILDER TUKEY (1915–2000)**
+
+John Tukey Massachusets shtatining Nyu-Bedford shahrida tug’ilgan va boshlang’ich ta’limni uyda olgan. Braun universitetida kimyo bo’yicha o’qigan, so’ng Prinston universitetida 1939-yilda matematika bo’yicha doktorlik darajasini olgan. Ikkinchi jahon urushi yillarida statistika bilan shug’ullanib, keyinchalik XX asrning eng yirik statistiklaridan biriga aylangan; Prinston universiteti va Bell Labs da ishlagan. Tukey ikkilik raqam uchun **,,bit”** (*binary digit*) atamasini taklif qilgan va **,,software”** (dasturiy ta’minot) so’zini nashrda birinchilardan bo’lib ishlatgan (1958). U J. Cooley bilan birga tez Furye almashtirishi (FFT, 1965) algoritmini ishlab chiqqan va ,,razvedkaviy ma’lumotlar tahlili” (*exploratory data analysis*) yo’nalishiga asos solgan. Dasturiy ta’minot hayotimizning ajralmas qismiga aylangan bugungi kunda dasturlarning to’g’riligini isbotlash — jumladan induksiya yordamida — alohida ahamiyat kasb etadi.
 
 ### 7.2.9 Mashqlar <a id="M07-L-7.2.9"></a>
 

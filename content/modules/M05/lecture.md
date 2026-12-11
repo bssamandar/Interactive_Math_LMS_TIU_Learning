@@ -56,6 +56,8 @@ Sxemani ifodalovchi Bul ifodasidagi hadlar sonini kamaytirish uchun birlashtiril
 
 Biz bayon qiladigan usul 1953-yilda Maurice Karnaugh tomonidan taklif qilingan [1]. Uning usuli E. W. Veitch tomonidan ilgari bajarilgan ishlarga asoslanadi. (Bu usul odatda funksiya olti yoki undan kam o‘zgaruvchiga ega bo‘lganda qo‘llaniladi.) K-xaritalar ko‘paytmalar yig‘indisi ko‘rinishidagi ifodalarni soddalashtirish uchun vizual usul beradi, ammo bu jarayonni mexanizatsiyalash uchun qulay emas.
 
+**MAURICE KARNAUGH (1924–2022)**
+
 Maurice Karnaugh Nyu-York shahrida tug‘ilgan. U *City College of New York* da bakalavr darajasini, so‘ngra *Yale University* da magistr va PhD darajalarini olgan. 1952–1966-yillarda *Bell Laboratories* da texnik xodim, 1966–1970-yillarda *AT&T Federal Systems Division* da tadqiqot va ishlanmalar bo‘yicha menejer bo‘lib ishlagan. 1970-yilda *IBM* kompaniyasiga tadqiqotchi sifatida qo‘shilgan. Karnaugh kompyuter va telekommunikatsiya sohalarida raqamli texnologiyalarni qo‘llashga muhim hissa qo‘shgan. Uning eng mashhur ishlanmasi — **Karnaugh xaritalari** bo‘lib, ular Bul funksiyalarini soddalashtirish va mantiqiy sxemalarni minimallashtirishda keng qo‘llaniladi. Keyingi ilmiy qiziqishlari bilimga asoslangan tizimlar (*knowledge-based systems*) va evristik qidiruv usullari bilan bog‘liq bo‘lgan.
 
 Avval ikki o‘zgaruvchili Bul funksiyalarini soddalashtirish uchun K-xaritalardan qanday foydalanishni ko‘rsatamiz. Keyin uch va to‘rt o‘zgaruvchili funksiyalarni ko‘rib chiqamiz. Shundan so‘ng K-xaritalarni to‘rt o‘zgaruvchidan ortiq funksiyalar uchun kengaytirish g‘oyalarini bayon qilamiz.
@@ -322,6 +324,8 @@ Bloklarni hosil qilishda $d$ bilan belgilangan kataklarni blokka qo‘shishimiz 
 ### 3.4.4 Quine–McCluskey usuli <a id="M05-L-3.4.4"></a>
 
 K-xaritalardan ko‘paytmalar yig‘indisi ko‘rinishidagi minimal ifodalarni hosil qilish uchun foydalanish mumkinligini ko‘rdik. Biroq o‘zgaruvchilar soni to‘rttadan ko‘p bo‘lganda K-xaritalardan foydalanish noqulay. Bundan tashqari, K-xaritalar guruhlanadigan hadlarni aniqlash uchun vizual tekshirishga tayanadi. Shu sababli ko‘paytmalar yig‘indisini soddalashtirish uchun mexanik tarzda bajariladigan protsedura zarur. **Quine–McCluskey usuli** ana shunday protseduralardan biri. U har qanday sondagi o‘zgaruvchili Bul funksiyalariga qo‘llanilishi mumkin. Bu usul 1950-yillarda W. V. Quine va E. J. McCluskey tomonidan ishlab chiqilgan.
+
+**EDWARD J. McCLUSKEY (1929–2016)**
 
 Edward McCluskey Bowdoin kollejida va M.I.T. da tahsil olgan, 1956-yilda elektrotexnika bo‘yicha doktorlik darajasini olgan. 1955–1959-yillarda Bell Telephone Laboratories da ishlagan. 1959–1966-yillarda Princeton universitetida elektrotexnika professori, 1961–1966-yillarda shu universitet Computer Center direktori bo‘lgan. 1967-yildan Stanford universitetida kompyuter fanlari va elektrotexnika professori, 1969–1978-yillarda Digital Systems Laboratory direktori bo‘lib ishlagan. McCluskey xatolarga chidamli hisoblash (*fault-tolerant computing*), kompyuter arxitekturasi, testlash va mantiqiy sxemalarni loyihalash bo‘yicha tadqiqotlar olib borgan. U Stanforddagi Center for Reliable Computing direktori va ACM a’zosi bo‘lgan.
 

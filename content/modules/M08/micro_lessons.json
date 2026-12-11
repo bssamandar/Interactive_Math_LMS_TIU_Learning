@@ -1,0 +1,2600 @@
+{
+  "module": "M08",
+  "lessons": [
+    {
+      "id": "M08-ML-01",
+      "segment_id": "M08-SEG-01",
+      "order": 1,
+      "title": "Kirish: nega to'plamlar?",
+      "video_only": false,
+      "objective": "To'plam nima uchun diskret matematikaning asosiy tuzilmasi ekanini va dasturlashda qayerda uchrashini ko'rish.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "set_motivation"
+      ],
+      "slide_range": [
+        "M08-S01",
+        "M08-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-CH8",
+              "origin": "lecture_verbatim",
+              "markdown": "**D**iskret matematikaning katta qismi diskret obyektlarni ifodalash uchun ishlatiladigan diskret tuzilmalarni o’rganishga bag’ishlangan. Ko’plab muhim diskret tuzilmalar obyektlar to’plami bo’lgan to’plamlar yordamida quriladi. To’plamlardan qurilgan diskret tuzilmalar qatoriga sanashda keng qo’llaniladigan tartiblanmagan obyektlar to’plami bo’lmish kombinatsiyalar; obyektlar o’rtasidagi munosabatlarni ifodalovchi tartiblangan juftliklar to’plami bo’lgan munosabatlar; uchlar va ularni bog’lovchi qirralar to’plami bo’lgan graflar; shuningdek, hisoblash mashinalarini modellashtirish uchun ishlatiladigan chekli avtomatlar (finite state machines) kiradi. Bular keyingi boblarda biz o’rganadigan mavzulardan ba’zilaridir."
+            },
+            {
+              "ref": "M08-L-CH8",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu mavzuda biz barcha diskret tuzilmalarning poydevori bo’lgan **to’plam** tushunchasini, to’plamlarni tasvirlash usullarini, qismto’plam, quvvat, daraja to’plami va Dekart ko’paytmasini, so’ngra to’plamlar ustidagi amallar va to’plam ayniyatlarini o’rganamiz. Funksiyalar, ketma-ketliklar, yig’indilar, cheksiz to’plamlar quvvati va matritsalar keyingi mavzularda ko’riladi."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limda biz boshqa barcha diskret tuzilmalar quriladigan asosiy diskret tuzilma, ya’ni to’plamni o’rganamiz. To’plamlar obyektlarni bir guruhga jamlash uchun ishlatiladi. Ko’pincha (lekin doim emas) to’plamdagi obyektlar o’xshash xususiyatlarga ega bo’ladi. Masalan, hozirda sizning universitetingizda o’qiyotgan barcha o’quvchilar bitta to’plamni tashkil qiladi. Xuddi shunday, hozirda har qanday universitetda diskret matematika kursini o’qiyotgan barcha o’quvchilar ham bitta to’plamni tashkil qiladi. Bundan tashqari, sizning universitetingizda o’qiyotgan va diskret matematika kursini o’zlashtirayotgan o’quvchilar dastlabki ikkita to’plamning umumiy elementlarini olish orqali hosil qilinishi mumkin bo’lgan to’plamni tashkil qiladi. To’plamlar tili bunday obyektlar majmualarini tartibli ravishda o’rganish vositasidir. Endi biz to’plam ta’rifini keltiramiz. Bu ta’rif intuitiv ta’rif bo’lib, rasmiy to’plamlar nazariyasining bir qismi hisoblanmaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M08-S01.png"
+            },
+            {
+              "id": "M08-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M08-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M08-S03.png"
+            },
+            {
+              "id": "M08-S04",
+              "title": "Nega to'plamlar?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M08-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-01-E1",
+            "M08-ML-01-E2",
+            "M08-ML-01-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'plam — barcha diskret tuzilmalarning poydevori: munosabat, graf, funksiya va kombinatsiya to'plamlardan quriladi. Dasturlashda: SQL (UNION/INTERSECT/EXCEPT), Python `set`, qidiruv so'rovlari."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S04 dagi SQL (UNION, INTERSECT, EXCEPT), Python set amallari va qidiruv tizimi misollari faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M08-ML-02",
+      "segment_id": "M08-SEG-02",
+      "order": 2,
+      "title": "To'plam va uning elementlari",
+      "video_only": false,
+      "objective": "To'plam va element tushunchalarini, a ∈ A belgisini va ro'yxat usulini o'zlashtirish.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "set_element",
+        "roster"
+      ],
+      "slide_range": [
+        "M08-S05",
+        "M08-S06"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-DEF-8.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> *To’plam* – bu to’plamning *elementlari* yoki *a’zolari* deb ataladigan turli obyektlarning tartiblanmagan majmuasidir. To’plam o’z elementlarini *o’z ichiga oladi* deb aytiladi. $a$ elementi $A$ to’plamga tegishli ekanligini bildirish uchun $a \\in A$ deb yozamiz. $a \\notin A$ belgisi $a$ elementi $A$ to’plamga tegishli emasligini bildiradi.\n>"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Odatda to’plamlar bosh harflar bilan belgilanadi. To’plam elementlarini belgilash uchun ko’pincha kichik harflardan foydalaniladi."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamni tasvirlashning bir necha usullari mavjud. Usullardan biri, iloji bo’lsa, to’plamning barcha a’zolarini sanab o’tishdir. Biz to’plamning barcha a’zolari figurali qavslar ichida sanab o’tiladigan belgilashdan foydalanamiz. Masalan, $\\{a, b, c, d\\}$ yozuvi $a, b, c$ va $d$ kabi to’rt elementdan iborat to’plamni ifodalaydi. To’plamni bunday tasvirlash usuli **ro’yxat usuli** deb ataladi."
+            },
+            {
+              "ref": "M08-L-EX-8.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\nIngliz alifbosidagi barcha unli harflar to’plami $V$ ni quyidagicha yozish mumkin: $V = \\{a, e, i, o, u\\}$."
+            },
+            {
+              "ref": "M08-L-EX-8.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 2**\n\n$10$ dan kichik toq musbat butun sonlar to’plami $O$ ni quyidagicha ifodalash mumkin: $O = \\{1, 3, 5, 7, 9\\}$."
+            },
+            {
+              "ref": "M08-L-EX-8.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\nGarchi to’plamlar odatda umumiy xususiyatlarga ega bo’lgan elementlarni bir guruhga jamlash uchun ishlatilsa-da, to’plamning bir-biriga bog’liq bo’lmagan elementlarga ega bo’lishiga hech qanday to’siq yo’q. Masalan, $\\{a, 2, \\text{Fred}, \\text{New Jersey}\\}$ – bu $a$, $2$, Fred va New Jersey kabi to’rt elementni o’z ichiga olgan to’plamdir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S05",
+              "title": "1-QISM. To'plam tushunchasi",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M08-S05.png"
+            },
+            {
+              "id": "M08-S06",
+              "title": "To'plam va uning elementlari",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M08-S06.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\{1, 3, 5\\} = \\{5, 1, 3\\}",
+              "label": "Tartib ahamiyatsiz",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n100 dan kichik musbat butun sonlar to’plamini $\\{1, 2, 3, \\ldots, 99\\}$ ko’rinishida belgilash mumkin.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-02-E1",
+            "M08-ML-02-E2",
+            "M08-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'plam — turli obyektlarning tartiblanmagan majmuasi; $a \\in A$ — „$a$ element $A$ ga tegishli”, $a \\notin A$ — tegishli emas. Ro'yxat usuli: $\\{a, e, i, o, u\\}$; qonuniyat aniq bo'lsa ko'p nuqta: $\\{1, 2, \\dots, 99\\}$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-03"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-03",
+      "segment_id": "M08-SEG-03",
+      "order": 3,
+      "title": "To'plam quruvchi (xossa orqali berish)",
+      "video_only": false,
+      "objective": "To'plamni xossa orqali (to'plam quruvchi) berish va muhim sonli to'plamlarni bilish.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "set_builder",
+        "number_sets"
+      ],
+      "slide_range": [
+        "M08-S07",
+        "M08-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamni tasvirlashning boshqa bir usuli bu **to’plam quruvchi** (set builder) belgilashidan foydalanishdir. Biz to’plamdagi barcha elementlarni ularning a’zo bo’lishi uchun ega bo’lishi kerak bo’lgan xususiyat yoki xususiyatlarni ko’rsatish orqali xarakterlaymiz. Ushbu belgilashning umumiy shakli $\\{x \\mid x \\text{ elementi } P \\text{ xususiyatga ega}\\}$ bo’lib, \"$P$ xususiyatga ega bo’lgan barcha $x$ lar to’plami\" deb o’qiladi. Masalan, 10 dan kichik barcha toq musbat butun sonlar to’plami $O$ ni quyidagicha yozish mumkin:"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamning barcha elementlarini sanab o’tish imkonsiz bo’lganda, biz ko’pincha to’plamlarni tasvirlash uchun ushbu turdagi belgilashdan foydalanamiz. Masalan, barcha musbat ratsional sonlar to’plami $\\mathbf{Q}^+$ ni quyidagicha yozish mumkin:"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Har biri qalin harf bilan belgilangan ushbu to’plamlar diskret matematikada muhim rol o’ynaydi:"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "(E’tibor bering, ba’zi odamlar $0$ ni natural son deb hisoblamaydi, shuning uchun boshqa kitoblarni o’qiganda *natural sonlar* atamasi qanday ishlatilishini tekshirib ko’ring.)"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S07",
+              "title": "To'plam quruvchi (xossa orqali berish)",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M08-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-03-E1",
+            "M08-ML-03-E2",
+            "M08-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'plam quruvchi: $\\{x \\mid P(x)\\}$ yoki $\\{x \\in D \\mid P(x)\\}$ — $P$ xossaga ega barcha $x$ lar. Muhim to'plamlar: $\\mathbf N = \\{0, 1, 2, \\dots\\}$, $\\mathbf Z$, $\\mathbf Z^+$, $\\mathbf Q$, $\\mathbf R$, $\\mathbf R^+$, $\\mathbf C$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-04"
+        }
+      ],
+      "notes_for_reviewers": "S07: „Bu kursda (Rosen bo'yicha) $0 \\in \\mathbf N$” — slayd izohi."
+    },
+    {
+      "id": "M08-ML-04",
+      "segment_id": "M08-SEG-04",
+      "order": 4,
+      "title": "Oraliqlar va „tur” tushunchasi",
+      "video_only": false,
+      "objective": "Oraliqlarni yozish, elementlari to'plam bo'lgan to'plamlarni va „ma'lumotlar turi” tushunchasini tushunish.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "intervals",
+        "sets_of_sets"
+      ],
+      "slide_range": [
+        "M08-S08",
+        "M08-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Hisob (matematik analiz) va boshqa fanlarda o’rganiladigan to’plamlar orasida $a$ va $b$ sonlari orasidagi barcha haqiqiy sonlar to’plami bo’lgan, $a$ va $b$ ni o’z ichiga oladigan yoki olmaydigan **oraliqlar** mavjud. Agar $a$ va $b$ haqiqiy sonlar va $a \\leq b$ bo’lsa, biz bu oraliqlarni quyidagicha belgilaymiz: $$\\begin{aligned}\n&= \\{x \\mid a \\leq x \\leq b\\} \\\\\n    [a, b) &= \\{x \\mid a \\leq x < b\\} \\\\\n    (a, b] &= \\{x \\mid a < x \\leq b\\} \\\\\n    (a, b) &= \\{x \\mid a < x < b\\}\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, $[a, b]$ bu $a$ dan $b$ gacha bo’lgan **yopiq oraliq** (yoki kesma), $(a, b)$ esa $a$ dan $b$ gacha bo’lgan **ochiq oraliq** (yoki interval) deb ataladi. $[a, b], [a, b), (a, b]$ va $(a, b)$ oraliqlarning har biri qat’iy $a$ va $b$ orasidagi barcha haqiqiy sonlarni o’z ichiga oladi. Ularning dastlabki ikkitasi $a$ ni, birinchi va uchinchisi esa $b$ ni o’z ichiga oladi."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**Eslatma:** Ba’zi kitoblarda $[a, b), (a, b]$ va $(a, b)$ uchun mos ravishda $[a, b[, ]a, b]$ va $]a, b[$ belgilashlari ishlatiladi."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "5-misolda ko’rsatilganidek, to’plamlar boshqa to’plamlarni o’z a’zosi sifatida qabul qilishi mumkin."
+            },
+            {
+              "ref": "M08-L-EX-8.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\n$\\{\\mathbf{N}, \\mathbf{Z}, \\mathbf{Q}, \\mathbf{R}\\}$ to’plami to’rtta elementni o’z ichiga olgan to’plam bo’lib, ularning har biri to’plamdir. Bu to’plamning to’rtta elementi: $\\mathbf{N}$ – natural sonlar to’plami; $\\mathbf{Z}$ – butun sonlar to’plami; $\\mathbf{Q}$ – ratsional sonlar to’plami; va $\\mathbf{R}$ – haqiqiy sonlar to’plami."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**Eslatma:** Kompyuter fanlarida ma’lumotlar turi (datatype) yoki tur (type) tushunchasi to’plam tushunchasiga asoslanganligiga e’tibor bering. Xususan, **ma’lumotlar turi** yoki **tur** – bu to’plamning nomi hamda ushbu to’plam obyektlari ustida bajarilishi mumkin bo’lgan amallar to’plamidir. Masalan, *boolean* – bu $\\{0, 1\\}$ to’plamining nomi, shu bilan birga AND, OR va NOT kabi ushbu to’plamning bir yoki bir nechta elementlari ustidagi operatorlardir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S08",
+              "title": "Oraliqlar va „tur” tushunchasi",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M08-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-04-E1",
+            "M08-ML-04-E2",
+            "M08-ML-04-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Oraliqlar: $[a, b]$ (yopiq), $[a, b)$, $(a, b]$, $(a, b)$ (ochiq). To'plam elementlari ham to'plam bo'lishi mumkin: $\\{\\mathbf N, \\mathbf Z, \\mathbf Q, \\mathbf R\\}$ — 4 elementli. Ma'lumotlar turi = to'plam + amallar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-05",
+      "segment_id": "M08-SEG-05",
+      "order": 5,
+      "title": "Teng to'plamlar. Bo'sh to'plam",
+      "video_only": false,
+      "objective": "Teng to'plamlar ta'rifini qo'llash; bo'sh to'plam ∅ va singltonni farqlash.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "set_equality",
+        "empty_set"
+      ],
+      "slide_range": [
+        "M08-S09",
+        "M08-S09"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-DEF-8.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> Ikkita to’plam aynan bir xil elementlarga ega bo’lsagina *teng* hisoblanadi. Shunday qilib, agar $A$ va $B$ to’plamlar bo’lsa, u holda $A$ va $B$ to’plamlar faqat va faqat $\\forall x(x \\in A \\leftrightarrow x \\in B)$ bo’lganda teng bo’ladi. Agar $A$ va $B$ teng to’plamlar bo’lsa, biz $A = B$ deb yozamiz.\n>"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**BO’SH TO’PLAM** Hech qanday elementga ega bo’lmagan maxsus to’plam mavjud. Bu to’plam **bo’sh to’plam** yoki **nol to’plam** deb ataladi va $\\emptyset$ bilan belgilanadi. Bo’sh to’plamni $\\{\\}$ bilan ham belgilash mumkin (ya’ni, biz bo’sh to’plamni uning barcha elementlarini o’rab turadigan bir juft figurali qavs bilan ifodalaymiz). Ko’pincha, ma’lum xususiyatlarga ega bo’lgan elementlar to’plami bo’sh to’plam bo’lib chiqadi. Masalan, o’zining kvadratidan katta bo’lgan barcha musbat butun sonlar to’plami bo’sh to’plamdir."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bitta elementdan iborat to’plam **singlton to’plam** (yoki yakkalik to’plam) deb ataladi. Eng ko’p uchraydigan xatolardan biri bo’sh to’plam $\\emptyset$ ni singlton to’plam bo’lgan $\\{\\emptyset\\}$ to’plami bilan adashtirishdir. $\\{\\emptyset\\}$ to’plamining yagona elementi bu bo’sh to’plamning o’zidir! Bu farqni eslab qolish uchun kompyuter fayl tizimidagi jildlarni (papkalarni) tasavvur qilish foydali analogiya bo’ladi. Bo’sh to’plamni bo’sh jild sifatida, faqat bo’sh to’plamdan iborat to’plamni esa ichida faqat bitta jild (ya’ni, bo’sh jild) bo’lgan jild sifatida tasavvur qilish mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S09",
+              "title": "Teng to'plamlar. Bo'sh to'plam",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M08-S09.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A = B \\iff \\forall x\\,(x \\in A \\leftrightarrow x \\in B)",
+              "label": "Teng to'plamlar (2-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "\\{a, b, b, c\\} = \\{c, a, b\\}",
+              "label": "Takrorlanish ahamiyatsiz",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\n$\\{1, 3, 5\\}$ va $\\{3, 5, 1\\}$ to’plamlar teng, chunki ular bir xil elementlarga ega. E’tibor bering, to’plam elementlarining yozilish tartibi ahamiyatga ega emas. Shuningdek, to’plam elementi bir necha marta yozilishi ham ahamiyatsiz, shuning uchun $\\{1, 3, 3, 3, 5, 5, 5, 5\\}$ to’plami $\\{1, 3, 5\\}$ to’plami bilan bir xil, chunki ular aynan bir xil elementlarga ega.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-05-E1",
+            "M08-ML-05-E2",
+            "M08-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A = B$ — elementlari bir xil: $\\forall x (x \\in A \\leftrightarrow x \\in B)$; tartib va takror ahamiyatsiz. $\\emptyset = \\{\\}$ — bo'sh to'plam, $|\\emptyset| = 0$. Singlton — bir elementli to'plam; $\\emptyset \\ne \\{\\emptyset\\}$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-06",
+      "segment_id": "M08-SEG-06",
+      "order": 6,
+      "title": "Georg Kantor va Rassel paradoksi",
+      "video_only": false,
+      "objective": "Naiv to'plamlar nazariyasi va Rassel paradoksining mazmunini tushunish.",
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "concepts": [
+        "naive_set_theory"
+      ],
+      "slide_range": [
+        "M08-S10",
+        "M08-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**NAIV TO’PLAMLAR NAZARIYASI** E’tibor bering, 1-Ta’rifda to’plam ta’rifida obyektning nima ekanligi aniqlanmasdan turib *obyekt* atamasi ishlatilgan. To’plamni obyektlar majmuasi sifatidagi bunday tavsifi obyektning intuitiv tushunchasiga asoslangan bo’lib, birinchi marta 1895 yilda nemis matematigi Georg Kantor tomonidan aytilgan. To’plamning ushbu intuitiv ta’rifidan va har qanday xususiyat uchun aynan shu xususiyatga ega bo’lgan obyektlardan iborat to’plam mavjud degan intuitiv tushunchadan foydalanish mantiqiy nomuvofiqliklarga yoki **paradokslarga** olib keladi. Buni 1902 yilda ingliz faylasufi Bertran Rassel ko’rsatib bergan (ushbu paradokslardan birining tavsifi uchun 45-mashqqa qarang). Bu mantiqiy nomuvofiqliklarni to’plamlar nazariyasini aksiomalardan boshlab qurish orqali chetlab o’tish mumkin. Biroq, biz ushbu kursda Kantorning to’plamlar nazariyasining asl versiyasidan, ya’ni **naiv to’plamlar nazariyasi**dan foydalanamiz, chunki bu kursda ko’rib chiqiladigan barcha to’plamlarni Kantorning asl nazariyasidan foydalanib izchil ravishda tahlil qilish mumkin. Talabalar keyinchalik aksiomatik to’plamlar nazariyasini o’rganishga qaror qilsalar, naiv to’plamlar nazariyasi bilan tanishlik ular uchun foydali bo’ladi. Shuningdek, ular aksiomatik to’plamlar nazariyasining rivojlanishini ushbu matndagi materialdan ko’ra ancha mavhumroq ekanligini ko’radilar."
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**GEORG KANTOR (1845–1918)**"
+            },
+            {
+              "ref": "M08-L-8.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Georg Kantor Rossiyaning Sankt-Peterburg shahrida tug’ilgan, uning otasi muvaffaqiyatli savdogar edi. Kantor o’smirlik davridanoq matematikaga qiziqish bildirgan. U 1862 yilda Tsyurix universitetida o’qishni boshladi, ammo otasi vafot etgach Tsyurixni tark etdi. U Berlin universitetida o’qishni davom ettirdi va u yerda taniqli matematiklar Veyershtrass, Kummer va Kronekerlardan ta’lim oldi. 1867 yilda sonlar nazariyasi bo’yicha dissertatsiya yozib, doktorlik darajasini oldi. Kantor 1869 yilda Halle universitetida ish boshladi va u yerda hayotining oxirigacha ishladi."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**BERTRAN RASSEL (1872–1970)**"
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Bertran Rassel Angliyada ilg’or harakatlarda faol ishtirok etgan va erkinlikka qattiq sodiq bo’lgan taniqli oilada tug’ilgan. U yoshligidayoq yetim qolib, otasi tomonidan uyda ta’lim olishi ta’minlangan bobosi va buvisining qaramog’iga olingan. U 1890 yilda Kembrijdagi Triniti kollejiga o’qishga kirdi va u yerda matematika hamda axloqshunoslik fanlarida katta muvaffaqiyatlarga erishdi. U geometriyaning asoslari bo’yicha ishi uchun stipendiya yutib oldi. 1910 yilda Triniti kolleji uni mantiq va matematika falsafasi bo’yicha ma’ruzachi etib tayinladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S10",
+              "title": "Georg Kantor va naiv to'plamlar nazariyasi",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M08-S10.png"
+            },
+            {
+              "id": "M08-S11",
+              "title": "Rassel paradoksi: naiv nazariyaning chegarasi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M08-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-06-E1",
+            "M08-ML-06-E2",
+            "M08-ML-06-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Kantorning naiv nazariyasi: „har qanday xossa uchun shu xossali obyektlar to'plami bor”. Rassel paradoksi $S = \\{A \\mid A \\notin A\\}$ uchun $S \\in S$ ham, $S \\notin S$ ham ziddiyat beradi; shuning uchun to'plamlar nazariyasi aksiomalar asosida quriladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-07"
+        }
+      ],
+      "notes_for_reviewers": "Kantor va Rassel biografiyalari ma'ruzadan olindi (slaydlarda S10, S11); portret fayllari yo'q (M08-GAP-02). Rassel paradoksi ma'ruzada 8.1-mashq 45–46 sifatida berilgan."
+    },
+    {
+      "id": "M08-ML-07",
+      "segment_id": "M08-SEG-07",
+      "order": 7,
+      "title": "V-1. To'plam tushunchasi (faqat video)",
+      "video_only": true,
+      "objective": "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M08-LO1",
+        "M08-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M08-S12",
+        "M08-S13"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S12",
+              "title": "V-1. To'plam tushunchasi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M08-S13",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: to'plamni ro'yxat bilan yozish, bo'sh to'plamlar, tenglik, quvvat va ∈ (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M08-ML-08",
+      "segment_id": "M08-SEG-08",
+      "order": 8,
+      "title": "Qismto'plam",
+      "video_only": false,
+      "objective": "Qismto'plam va xos qismto'plam ta'riflarini qo'llash; A ⊆ B ni isbotlash va rad etish usullarini bilish.",
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "concepts": [
+        "subset"
+      ],
+      "slide_range": [
+        "M08-S14",
+        "M08-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Bir to’plamning elementlari ikkinchi to’plamning ham elementlari bo’lishi holatlariga tez-tez duch kelamiz. Endi to’plamlar o’rtasidagi bunday munosabatlarni ifodalash uchun ba’zi atamalar va belgilashlarni kiritamiz."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> Agar $A$ ning har bir elementi $B$ ning ham elementi bo’lsa, u holda $A$ to’plam $B$ ning *qismto’plami* va $B$ to’plam $A$ ning *katta to’plami* (yoki ustto’plami) deb ataladi. $A$ to’plam $B$ ning qismto’plami ekanligini ko’rsatish uchun $A \\subseteq B$ belgilashidan foydalanamiz. Agar buning o’rniga $B$ to’plam $A$ ning ustto’plami ekanligini ta’kidlamoqchi bo’lsak, $B \\supseteq A$ ekvivalent belgilashidan foydalanamiz. (Demak, $A \\subseteq B$ va $B \\supseteq A$ ekvivalent tasdiqlardir.)\n>"
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz $A \\subseteq B$ faqat va faqat quyidagi kvantorli ifoda rost bo’lgandagina o’rinli bo’lishini ko’ramiz: $$\\forall x(x \\in A \\rightarrow x \\in B)$$ E’tibor bering, $A$ to’plam $B$ ning qismto’plami emasligini ko’rsatish uchun biz $x \\in A$ va $x \\notin B$ bo’lgan bitta $x$ elementni topishimiz kifoya. Bunday $x$ element $x \\in A$ bo’lsa $x \\in B$ bo’ladi degan tasdiqqa qarshi misol (kontrmisol) bo’ladi."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*$A$ to’plam $B$ ning qismto’plami ekanligini ko’rsatish.* $A \\subseteq B$ ekanligini ko’rsatish uchun, agar $x$ elementi $A$ ga tegishli bo’lsa, u holda $x$ elementi $B$ ga ham tegishli bo’lishini ko’rsating.  \n*$A$ to’plam $B$ ning qismto’plami emasligini ko’rsatish.* $A \\nsubseteq B$ ekanligini ko’rsatish uchun $x \\in A$ va $x \\notin B$ bo’ladigan yagona $x$ ni toping."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA** Har qanday $S$ to’plam uchun, $(i) \\ \\emptyset \\subseteq S \\quad \\text{va} \\quad (ii) \\ S \\subseteq S$."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot.* Biz $(i)$ ni isbotlaymiz va $(ii)$ ning isbotini mashq sifatida qoldiramiz. $S$ biror to’plam bo’lsin. $\\emptyset \\subseteq S$ ekanligini ko’rsatish uchun biz $\\forall x(x \\in \\emptyset \\rightarrow x \\in S)$ rost ekanligini ko’rsatishimiz kerak. Bo’sh to’plamda hech qanday element bo’lmaganligi sababli, $x \\in \\emptyset$ har doim yolg’on bo’ladi. Bundan $x \\in \\emptyset \\rightarrow x \\in S$ shartli ifodasi har doim rost ekanligi kelib chiqadi, chunki uning sharti (gipotezasi) har doim yolg’on va yolg’on shartli ifoda doim rost bo’ladi. Shuning uchun, $\\forall x(x \\in \\emptyset \\rightarrow x \\in S)$ rost. Bu $(i)$ ning isbotini yakunlaydi. E’tibor bering, bu bo’sh isbotga (vacuous proof) misoldir. $\\triangleleft$"
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "$A$ to’plam $B$ ning qismto’plami ekanligini, biroq $A \\neq B$ ekanligini ta’kidlashni xohlasak, biz $A \\subset B$ deb yozamiz va $A$ to’plam $B$ ning **xos qismto’plami** (proper subset) deb aytamiz. $A \\subset B$ rost bo’lishi uchun $A \\subseteq B$ bo’lishi va $B$ to’plamda $A$ ning elementi bo’lmagan $x$ element mavjud bo’lishi kerak. Ya’ni, $A$ to’plam $B$ ning xos qismto’plami bo’ladi faqat va faqat qachonki $$\\forall x(x \\in A \\rightarrow x \\in B) \\wedge \\exists x(x \\in B \\wedge x \\notin A)$$ ifoda rost bo’lsa."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Ikkita to’plam tengligini ko’rsatish.* Ikkita to’plam $A$ va $B$ teng ekanligini ko’rsatish uchun $A \\subseteq B$ va $B \\subseteq A$ ekanligini ko’rsating."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S14",
+              "title": "2-QISM. Qismto'plam, quvvat, Dekart ko'paytma",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M08-S14.png"
+            },
+            {
+              "id": "M08-S15",
+              "title": "Qismto'plam",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M08-S15.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A \\subseteq B \\iff \\forall x\\,(x \\in A \\rightarrow x \\in B)",
+              "label": "Qismto'plam (3-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "\\emptyset \\subseteq S,\\quad S \\subseteq S",
+              "label": "1-teorema (S = {1, 2} da tekshirildi)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-09",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 9**\n\nKvadratlari $100$ dan kichik bo’lgan butun sonlar to’plami manfiy bo’lmagan butun sonlar to’plamining qismto’plami emas, chunki $-1$ birinchi to’plamda bor [chunki $(-1)^2 < 100$], lekin ikkinchi to’plamda yo’q. Agar sizning maktabingizda diskret matematikani o’qiyotgan, lekin kompyuter fanlari yo’nalishida o’qimaydigan kamida bitta talaba bo’lsa, maktabingizda diskret matematikani o’qiyotganlar to’plami barcha kompyuter fanlari yo’nalishi talabalari to’plamining qismto’plami bo’lmaydi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-08-E1",
+            "M08-ML-08-E2",
+            "M08-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A \\subseteq B \\iff \\forall x (x \\in A \\to x \\in B)$. Isbot: ixtiyoriy $x \\in A$ uchun $x \\in B$. Rad etish: bitta $x \\in A$, $x \\notin B$. Har doim $\\emptyset \\subseteq S$ (bo'sh isbot) va $S \\subseteq S$. $A \\subset B$ — xos: $A \\subseteq B$, $A \\ne B$. $A = B \\iff A \\subseteq B \\wedge B \\subseteq A$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-09",
+      "segment_id": "M08-SEG-09",
+      "order": 9,
+      "title": "∈ va ⊆: farqni his qilamiz",
+      "video_only": false,
+      "objective": "∈ (element) va ⊆ (qismto'plam) munosabatlarini elementlari to'plam bo'lgan to'plamlarda farqlash.",
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "concepts": [
+        "element_vs_subset"
+      ],
+      "slide_range": [
+        "M08-S16",
+        "M08-S16"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamlar o’z elementlari sifatida boshqa to’plamlarga ega bo’lishi mumkin. Masalan, bizda quyidagi to’plamlar mavjud: $$\\begin{gathered}\n A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}, \\\\ B = \\{x \\mid x \\text{ --- } \\{a, b\\} \\text{ ning qismto'plami}\\}. \n\\end{gathered}$$ E’tibor bering, ushbu ikkita to’plam teng, ya’ni $A = B$. Shuningdek, $\\{a\\} \\in A$, biroq $a \\notin A$ ekanligini unutmang."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S16",
+              "title": "$\\in$ va $\\subseteq$: farqni his qilamiz",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M08-S16.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-09-E1",
+            "M08-ML-09-E2",
+            "M08-ML-09-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$x \\in A$ — $x$ $A$ ro'yxatidagi bitta yozuv; $X \\subseteq A$ — $X$ ning har bir elementi ro'yxatda bor. $A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$ uchun: $\\{a\\} \\in A$, $a \\notin A$, $\\{\\{a\\}\\} \\subseteq A$; $\\emptyset$ esa ham element, ham qismto'plam."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-10"
+        }
+      ],
+      "notes_for_reviewers": "S16 jadvali ($A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$ uchun beshta tasdiq) — slaydda; LMS da M08-IC-02 vidjetida qayta hisoblanadi."
+    },
+    {
+      "id": "M08-ML-10",
+      "segment_id": "M08-SEG-10",
+      "order": 10,
+      "title": "To'plam quvvati",
+      "video_only": false,
+      "objective": "Chekli to'plam quvvatini (ichki to'plamlar bo'lsa ham) topish; chekli va cheksiz to'plamni farqlash.",
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "concepts": [
+        "cardinality"
+      ],
+      "slide_range": [
+        "M08-S17",
+        "M08-S17"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamlar sanash muammolarida keng qo’llaniladi va bunday ilovalar uchun biz to’plamlarning o’lchamlarini muhokama qilishimiz kerak."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 4.**\n>\n> $S$ to’plam bo’lsin. Agar $S$ to’plamda aynan $n$ ta turli element bo’lsa, bu yerda $n$ manfiy bo’lmagan butun son, biz $S$ ni *chekli to’plam* va $n$ ni $S$ ning *quvvati* (kardinalligi) deb aytamiz. $S$ ning quvvati $|S|$ bilan belgilanadi.\n>"
+            },
+            {
+              "ref": "M08-L-8.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**Eslatma:** *Quvvat* (kardinallik) atamasi chekli to’plamning o’lchami sifatida *kardinal son* atamasining umumiy qo’llanilishidan kelib chiqqan."
+            },
+            {
+              "ref": "M08-L-EX-8.1-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n$A$ to’plam $10$ dan kichik toq musbat butun sonlar to’plami bo’lsin. U holda $|A| = 5$."
+            },
+            {
+              "ref": "M08-L-EX-8.1-11",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 11**\n\n$S$ ingliz alifbosidagi harflar to’plami bo’lsin. U holda $|S| = 26$."
+            },
+            {
+              "ref": "M08-L-EX-8.1-12",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 12**\n\nBo’sh to’plam elementlarga ega bo’lmaganligi sababli, undan $|\\emptyset| = 0$ ekanligi kelib chiqadi."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 5.**\n>\n> Agar to’plam chekli bo’lmasa, u *cheksiz* to’plam deb ataladi.\n>"
+            },
+            {
+              "ref": "M08-L-EX-8.1-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\nMusbat butun sonlar to’plami cheksizdir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S17",
+              "title": "To'plam quvvati",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M08-S17.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|\\{1, \\{1, 2\\}, \\{1, 2, 3\\}\\}| = 3",
+              "label": "Ichki to'plam — bitta element (S17)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-10-E1",
+            "M08-ML-10-E2",
+            "M08-ML-10-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$S$ da aynan $n \\ge 0$ ta turli element bo'lsa, $S$ chekli va $|S| = n$; aks holda cheksiz. $|\\emptyset| = 0$, $|\\{a, \\dots, z\\}| = 26$. Ichki to'plam bitta element sifatida sanaladi: $|\\{a, \\{a\\}\\}| = 2$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-11",
+      "segment_id": "M08-SEG-11",
+      "order": 11,
+      "title": "Daraja to'plami 𝒫(S)",
+      "video_only": false,
+      "objective": "Daraja to'plamini yozish va |𝒫(S)| = 2ⁿ formulasini qo'llash.",
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "concepts": [
+        "power_set"
+      ],
+      "slide_range": [
+        "M08-S18",
+        "M08-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’plab masalalarda to’plamning barcha qismto’plamlarini ko’rib chiqishga to’g’ri keladi. Masalan, $S$ to’plam elementlarining biror xossaga ega bo’lgan barcha kombinatsiyalarini tekshirish uchun $S$ ning barcha qismto’plamlarini qarab chiqamiz. Bu tushunchani ifodalash uchun maxsus belgilash kiritamiz."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 6.**\n>\n> $S$ to’plam berilgan bo’lsin. $S$ ning barcha qismto’plamlaridan iborat to’plam $S$ ning *daraja to’plami* (power set) deb ataladi va $\\mathcal{P}(S)$ bilan belgilanadi.\n>"
+            },
+            {
+              "ref": "M08-L-8.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar to’plam $n$ ta elementga ega bo’lsa, uning daraja to’plami $2^n$ ta elementga ega bo’ladi: $$|S| = n \\ \\Longrightarrow\\ |\\mathcal{P}(S)| = 2^n.$$ Haqiqatan, har bir qismto’plam $S$ ning har bir elementi uchun ,,olinadi” yoki ,,olinmaydi” degan ikki tanlov bilan aniqlanadi, ya’ni jami $2 \\cdot 2 \\cdots 2 = 2^n$ ta imkoniyat. Bu faktni keyingi mavzularda bir necha usul bilan (jumladan, matematik induksiya yordamida — 7-mavzu) isbotlaymiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S18",
+              "title": "Daraja to'plami $\\pset(S)$",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M08-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|S| = n \\Rightarrow |\\mathcal P(S)| = 2^n",
+              "label": "Daraja to'plami quvvati (n = 5 da tekshirildi)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-14",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 14**\n\n$\\{0, 1, 2\\}$ to’plamning daraja to’plami nimaga teng?\n\n*****Yechim:***** $\\mathcal{P}(\\{0, 1, 2\\})$ — $\\{0, 1, 2\\}$ ning barcha qismto’plamlari to’plami. Demak, $$\\mathcal{P}(\\{0, 1, 2\\}) = \\{\\emptyset, \\{0\\}, \\{1\\}, \\{2\\}, \\{0, 1\\}, \\{0, 2\\}, \\{1, 2\\}, \\{0, 1, 2\\}\\}.$$ E’tibor bering, bo’sh to’plam va to’plamning o’zi daraja to’plamining elementlari hisoblanadi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-11-E1",
+            "M08-ML-11-E2",
+            "M08-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\mathcal P(S)$ — $S$ ning barcha qismto'plamlari; $|S| = n \\Rightarrow |\\mathcal P(S)| = 2^n$ (har element: olamiz/olmaymiz). $\\mathcal P(\\{0, 1, 2\\})$ da 8 ta element; $\\mathcal P(\\emptyset) = \\{\\emptyset\\}$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-12",
+      "segment_id": "M08-SEG-12",
+      "order": 12,
+      "title": "Tartiblangan n-liklar va Dekart ko'paytma",
+      "video_only": false,
+      "objective": "Tartiblangan n-liklar tengligini va Dekart ko'paytmani yozish; |A × B| = |A|·|B| ni qo'llash.",
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "concepts": [
+        "ordered_tuple",
+        "cartesian_product"
+      ],
+      "slide_range": [
+        "M08-S19",
+        "M08-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’pincha majmuadagi elementlarning tartibi muhim ahamiyatga ega. To’plamlar tartiblanmagan bo’lganligi sababli, tartiblangan majmualarni ifodalash uchun boshqa tuzilma kerak bo’ladi. Buni **tartiblangan $n$-liklar** ta’minlaydi."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 7.**\n>\n> Tartiblangan $n$-lik $(a_1, a_2, \\ldots, a_n)$ shunday tartiblangan majmuaki, uning birinchi elementi $a_1$, ikkinchi elementi $a_2$, $\\ldots$ va $n$-elementi $a_n$ dan iborat.\n>"
+            },
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikkita tartiblangan $n$-lik teng deyiladi, faqat va faqat qachonki ularning har bir mos keluvchi elementlar juftligi teng bo’lsa. Boshqacha qilib aytganda, $(a_1, a_2, \\ldots, a_n) = (b_1, b_2, \\ldots, b_n)$ bo’ladi faqat va faqat $i = 1, 2, \\ldots, n$ uchun $a_i = b_i$ bo’lganda. Xususan, tartiblangan 2-liklar **tartiblangan juftliklar** deb ataladi. $(a, b)$ va $(c, d)$ tartiblangan juftliklar teng bo’ladi faqat va faqat $a = c$ va $b = d$ bo’lganda. E’tibor bering, $(a, b)$ va $(b, a)$ to $a = b$ bo’lmaguncha o’zaro teng emas."
+            },
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi boblarda biz o’rganadigan ko’plab diskret tuzilmalar to’plamlarning **Dekart ko’paytmasi** (Rene Dekart sharafiga nomlangan) tushunchasiga asoslanadi. Biz avval ikkita to’plamning Dekart ko’paytmasiga ta’rif beramiz."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-08",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 8.**\n>\n> $A$ va $B$ to’plamlar bo’lsin. $A$ va $B$ to’plamlarning *Dekart ko’paytmasi*, $A \\times B$ kabi belgilanadi va $a \\in A$ hamda $b \\in B$ bo’lgan barcha $(a, b)$ tartiblangan juftliklar to’plamidir. Demak, $$A \\times B = \\{(a, b) \\mid a \\in A \\wedge b \\in B\\}.$$\n>"
+            },
+            {
+              "ref": "M08-L-EX-8.1-17",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 17**\n\n$A = \\{1, 2\\}$ va $B = \\{a, b, c\\}$ bo’lsa, ularning Dekart ko’paytmasi nimaga teng?\n\n*****Yechim:***** $A \\times B$ Dekart ko’paytmasi quyidagicha: $$A \\times B = \\{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\\}.$$"
+            },
+            {
+              "ref": "M08-L-EX-8.1-18",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 18**\n\n$A$ va $B$ to’plamlar 17-misoldagi kabi bo’lganda, $B \\times A$ Dekart ko’paytmasi $A \\times B$ Dekart ko’paytmasiga teng emasligini ko’rsating.\n\n*****Yechim:***** $B \\times A$ Dekart ko’paytmasi quyidagicha: $$B \\times A = \\{(a, 1), (a, 2), (b, 1), (b, 2), (c, 1), (c, 2)\\}.$$\n\nBu 17-misolda topilgan $A \\times B$ natijasiga teng emas."
+            },
+            {
+              "ref": "M08-L-DEF-8.1-09",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 9.**\n>\n> $A_1, A_2, \\ldots, A_n$ to’plamlarning *Dekart ko’paytmasi*, $A_1 \\times A_2 \\times \\cdots \\times A_n$ kabi belgilanadi va har bir $i = 1, 2, \\ldots, n$ uchun $a_i \\in A_i$ bo’lgan barcha $(a_1, a_2, \\ldots, a_n)$ tartiblangan $n$-liklar to’plamidir. Boshqacha qilib aytganda, $$A_1 \\times \\cdots \\times A_n = \\{(a_1, \\ldots, a_n) \\mid a_i \\in A_i,\\ i = 1, \\ldots, n\\}.$$\n>"
+            },
+            {
+              "ref": "M08-L-EX-8.1-19",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 19**\n\n$A = \\{0, 1\\}, B = \\{1, 2\\}$ va $C = \\{0, 1, 2\\}$ bo’lsa, $A \\times B \\times C$ Dekart ko’paytmasi nimaga teng?\n\n*****Yechim:***** $A \\times B \\times C$ Dekart ko’paytmasi barcha $(a, b, c)$ tartiblangan uchliklardan iborat, bu yerda $a \\in A, b \\in B$ va $c \\in C$. Shuning uchun, $$\\begin{aligned}\nA \\times B \\times C = \\{&(0, 1, 0), (0, 1, 1), (0, 1, 2), (0, 2, 0), (0, 2, 1), (0, 2, 2), \\\\\n&(1, 1, 0), (1, 1, 1), (1, 1, 2), (1, 2, 0), (1, 2, 1), (1, 2, 2)\\}.\n\\end{aligned}$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S19",
+              "title": "Tartiblangan $n$-liklar va Dekart ko'paytma",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M08-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A \\times B = \\{(a, b) \\mid a \\in A \\wedge b \\in B\\}",
+              "label": "Dekart ko'paytma (8-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "|A \\times B| = |A| \\cdot |B|",
+              "label": "A = {0, 1, 2}, B = {p, q} da tekshirildi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-20",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 20**\n\nFaraz qilaylik, $A = \\{1, 2\\}$. Bundan kelib chiqadiki, $A^2 = \\{(1, 1), (1, 2), (2, 1), (2, 2)\\}$ va $$\\begin{aligned}\n A^3 = \\{&(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2),\\\\ &(2, 1, 1), (2, 1, 2), (2, 2, 1), (2, 2, 2)\\}. \n\\end{aligned}$$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-12-E1",
+            "M08-ML-12-E2",
+            "M08-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Tartiblangan n-lik: tartib muhim, $(a, b) \\ne (b, a)$ ($a \\ne b$). $A \\times B = \\{(a, b) \\mid a \\in A, b \\in B\\}$; $|A \\times B| = |A| \\cdot |B|$, $A^n = A \\times \\dots \\times A$. Odatda $A \\times B \\ne B \\times A$ va $(A \\times B) \\times C \\ne A \\times B \\times C$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-13"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-13",
+      "segment_id": "M08-SEG-13",
+      "order": 13,
+      "title": "Rene Dekart va amaliy keys",
+      "video_only": false,
+      "objective": "Dekart ko'paytmadan amaliy masalalarda foydalanish va munosabatni uning qismto'plami sifatida tushunish.",
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "concepts": [
+        "relation_intro"
+      ],
+      "slide_range": [
+        "M08-S20",
+        "M08-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-EX-8.1-16",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 16**\n\n$A$ universitetdagi barcha talabalar to’plamini, $B$ esa universitetda taklif etiladigan barcha kurslar to’plamini ifodalasin. $A \\times B$ Dekart ko’paytmasi nima va undan qanday foydalanish mumkin?\n\n*****Yechim:***** $A \\times B$ Dekart ko’paytmasi $(a, b)$ ko’rinishidagi barcha tartiblangan juftliklardan iborat, bu yerda $a$ – universitet talabasi va $b$ – universitetda taklif qilingan kurs. $A \\times B$ to’plamidan foydalanish usullaridan biri universitetdagi kurslarga talabalarning barcha mumkin bo’lgan ro’yxatdan o’tishlarini ifodalashdir. Bundan tashqari, shuni ta’kidlash kerakki, $A \\times B$ ning har bir qismto’plami talabalarning bitta mumkin bo’lgan umumiy ro’yxatdan o’tish konfiguratsiyasini ifodalaydi va $\\mathcal{P}(A \\times B)$ barcha mumkin bo’lgan ro’yxatdan o’tish konfiguratsiyalarini ifodalaydi."
+            },
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "$A \\times B$ Dekart ko’paytmasining $R$ qismto’plami $A$ to’plamdan $B$ to’plamga **munosabat** deb ataladi. $R$ ning elementlari tartiblangan juftliklar bo’lib, ularning birinchi elementi $A$ ga, ikkinchisi esa $B$ ga tegishli bo’ladi. Masalan, $R = \\{(a, 0), (a, 1), (a, 3), (b, 1), (b, 2), (c, 0), (c, 3)\\}$ to’plami $\\{a, b, c\\}$ to’plamdan $\\{0, 1, 2, 3\\}$ to’plamga munosabat bo’ladi va u, shuningdek, $\\{a, b, c, d, e\\}$ to’plamdan $\\{0, 1, 3, 4\\}$ to’plamga ham munosabatdir. (Bu shuni ko’rsatadiki, munosabat $A$ ning har bir $x$ elementi uchun $(x, y)$ juftlikni o’z ichiga olishi shart emas). $A$ to’plamdan o’z-o’ziga bo’lgan munosabat $A$ dagi munosabat deb ataladi."
+            },
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "**RENE DEKART (1596–1650)**"
+            },
+            {
+              "ref": "M08-L-8.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Rene Dekart Fransiyaning Tur shahri yaqinidagi dvoryan oilasida tug’ilgan. Uning sog’lig’i yoshligida zaif bo’lganligi sababli, otasi uning rasmiy ta’limini kechiktirgan va u 8 yoshida La Fleshdagi iyezuitlar kollejiga o’qishga kirgan. Maktab rektori uni yoqtirib qolgan va unga zaif sog’lig’i tufayli ertalablari yotoqda qolishiga ruxsat bergan. O’sha paytdan boshlab Dekart ertalablarni o’ylash uchun eng mahsuldor vaqt deb hisoblagan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S20",
+              "title": "Rene Dekart va amaliy keys",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M08-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-21",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 21**\n\n$\\{0, 1, 2, 3\\}$ to’plamida, agar $a \\leq b$ bo’lganda $(a, b)$ ni o’z ichiga oluvchi \"kichik yoki teng\" munosabatidagi tartiblangan juftliklar qaysilar?\n\n*****Yechim:***** $(a, b)$ tartiblangan juftlik $R$ ga tegishli bo’ladi, faqat va faqat qachonki $a$ va $b$ lar $\\{0, 1, 2, 3\\}$ ga tegishli bo’lsa va $a \\leq b$ bo’lsa. Natijada, $R = \\{(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)\\}$.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-13-E1",
+            "M08-ML-13-E2",
+            "M08-ML-13-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A \\times B$ — barcha mumkin bo'lgan juftliklar (masalan, „talaba–kurs”); haqiqiy jadval esa uning qismto'plami — munosabat $R \\subseteq A \\times B$. Masalan, „$\\le$” munosabati $\\{0, 1, 2, 3\\}$ da 10 ta juftlikdan iborat."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "Rene Dekart biografiyasi ma'ruzadan olindi (slaydda S20); „talaba–kurs” keysi (S20, $|T| = 300$, $|K| = 40$) faqat slaydda; portret fayli yo'q (M08-GAP-02)."
+    },
+    {
+      "id": "M08-ML-14",
+      "segment_id": "M08-SEG-14",
+      "order": 14,
+      "title": "Kvantorlar va rostlik to'plamlari",
+      "video_only": false,
+      "objective": "Kvantorlarni to'plam belgilari bilan yozish va predikatning rostlik to'plamini topish.",
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "concepts": [
+        "truth_set"
+      ],
+      "slide_range": [
+        "M08-S21",
+        "M08-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zida biz ma’lum bir belgilashdan foydalanib, kvantorli ifodaning aniqlanish sohasini ochiqchasiga cheklaymiz. Masalan, $\\forall x \\in S (P(x))$ belgilash $P(x)$ ning $S$ to’plamdagi barcha elementlar bo’yicha umumiylik kvantorini anglatadi. Boshqacha qilib aytganda, $\\forall x \\in S (P(x))$ bu $\\forall x (x \\in S \\rightarrow P(x))$ ning qisqartirilgan shaklidir. Xuddi shunday, $\\exists x \\in S (P(x))$ belgilash $P(x)$ ning $S$ dagi barcha elementlar bo’yicha mavjudlik kvantorini bildiradi. Ya’ni, $\\exists x \\in S (P(x))$ bu $\\exists x (x \\in S \\wedge P(x))$ ning qisqartmasidir."
+            },
+            {
+              "ref": "M08-L-8.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi biz to’plamlar nazariyasi va predikatlar mantiqiga oid tushunchalarni bir-biriga bog’laymiz. Berilgan $P$ predikat va $D$ aniqlanish sohasi uchun $P$ ning **rostlik to’plami** deb, $D$ dagi $P(x)$ rost bo’ladigan barcha $x$ elementlar to’plamiga aytiladi. $P(x)$ ning rostlik to’plami $\\{x \\in D \\mid P(x)\\}$ orqali belgilanadi."
+            },
+            {
+              "ref": "M08-L-EX-8.1-23",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 23**\n\nAniqlanish sohasi butun sonlar to’plami bo’lgan, $P(x)$ bu \"$|x| = 1$\", $Q(x)$ bu \"$x^2 = 2$\" va $R(x)$ bu \"$|x| = x$\" bo’lganda, $P(x)$, $Q(x)$ va $R(x)$ predikatlarining rostlik to’plamlari nimalardan iborat?\n\n*****Yechim:***** $P$ ning rostlik to’plami bo’lgan $\\{x \\in \\mathbf{Z} \\mid |x| = 1\\}$ to’plam, moduli 1 ga teng bo’lgan butun sonlar to’plamidir. $|x| = 1$ o’rinli bo’ladi faqat va faqat qachonki $x = 1$ yoki $x = -1$ bo’lsa va boshqa hech qanday butun $x$ sonlar uchun o’rinli emas, bundan ko’rinadiki $P$ ning rostlik to’plami $\\{-1, 1\\}$ to’plamdir.\n\n$Q$ ning rostlik to’plami bo’lgan $\\{x \\in \\mathbf{Z} \\mid x^2 = 2\\}$ to’plam, kvadrati 2 ga teng bo’lgan butun sonlar to’plamidir. Bu bo’sh to’plamdir, chunki kvadrati 2 ga teng bo’lgan hech qanday butun $x$ soni mavjud emas.\n\n$R$ ning rostlik to’plami bo’lgan $\\{x \\in \\mathbf{Z} \\mid |x| = x\\}$ to’plam, moduli o’ziga teng bo’lgan butun sonlar to’plamidir. $|x| = x$ o’rinli bo’ladi faqat va faqat qachonki $x \\geq 0$ bo’lsa, bundan kelib chiqadiki, $R$ ning rostlik to’plami bu manfiy bo’lmagan butun sonlar to’plami $\\mathbf{N}$ dir."
+            },
+            {
+              "ref": "M08-L-8.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Shunga e’tibor beringki, $\\forall x P(x)$ ifoda $U$ aniqlanish sohasida rost bo’ladi faqat va faqat qachonki $P$ ning rostlik to’plami $U$ to’plamning o’zi bo’lsa. Xuddi shunday, $\\exists x P(x)$ ifoda $U$ aniqlanish sohasida rost bo’ladi faqat va faqat qachonki $P$ ning rostlik to’plami bo’sh to’plam bo’lmasa."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S21",
+              "title": "Kvantorlar va rostlik to'plamlari",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M08-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-22",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 22**\n\n$\\forall x \\in \\mathbf{R} (x^2 \\geq 0)$ va $\\exists x \\in \\mathbf{Z} (x^2 = 1)$ ifodalari nimani anglatadi?\n\n*****Yechim:***** $\\forall x \\in \\mathbf{R} (x^2 \\geq 0)$ ifodasi har qanday haqiqiy $x$ son uchun $x^2 \\geq 0$ ekanligini ta’kidlaydi. Bu ifodani \"Har qanday haqiqiy sonning kvadrati manfiy emas\" deb ifodalash mumkin. Bu rost mulohazadir.\n\n$\\exists x \\in \\mathbf{Z} (x^2 = 1)$ ifodasi shunday bir butun $x$ son mavjudki, uning uchun $x^2 = 1$ o’rinli bo’lishini bildiradi. Bu ifodani \"Kvadrati 1 ga teng bo’lgan butun son mavjud\" deb o’qish mumkin. Bu ham rost mulohazadir, chunki $x = 1$ shunday butun sondir (shuningdek, $-1$ ham).",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-14-E1",
+            "M08-ML-14-E2",
+            "M08-ML-14-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\forall x \\in S\\,P(x) \\equiv \\forall x (x \\in S \\to P(x))$, $\\exists x \\in S\\,P(x) \\equiv \\exists x (x \\in S \\wedge P(x))$. Rostlik to'plami $\\{x \\in D \\mid P(x)\\}$: $\\forall x P(x)$ rost ⇔ u $D$ ga teng; $\\exists x P(x)$ rost ⇔ u bo'sh emas."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-15"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-15",
+      "segment_id": "M08-SEG-15",
+      "order": 15,
+      "title": "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma (faqat video)",
+      "video_only": true,
+      "objective": "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M08-LO2",
+        "M08-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M08-S22",
+        "M08-S23"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S22",
+              "title": "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M08-S23",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: qismto'plamlar soni, daraja to'plami va Dekart ko'paytma (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M08-ML-16",
+      "segment_id": "M08-SEG-16",
+      "order": 16,
+      "title": "Birlashma va kesishma",
+      "video_only": false,
+      "objective": "Birlashma va kesishmani topish, dizyunkt to'plamlarni aniqlash.",
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "concepts": [
+        "union_intersection"
+      ],
+      "slide_range": [
+        "M08-S24",
+        "M08-S25"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki yoki undan ortiq to’plamlar ko’plab turli yo’llar bilan birlashtirilishi mumkin. Masalan, universitetingizdagi matematika yo’nalishi talabalari to’plami va kompyuter fanlari yo’nalishi talabalari to’plamidan boshlab, matematika yoki kompyuter fanlari (yoki ikkalasi) bo’yicha o’qiydigan talabalar to’plamini, ikkala yo’nalishda ham o’qiydigan talabalar to’plamini, matematika bo’yicha o’qiydigan, lekin kompyuter fanlari bo’yicha o’qimaydigan talabalar to’plamini va hokazo to’plamlarni tuzish mumkin."
+            },
+            {
+              "ref": "M08-L-DEF-8.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> $A$ va $B$ to’plamlar bo’lsin. $A$ va $B$ to’plamlarning *birlashmasi*, $A \\cup B$ kabi belgilanadi, bu $A$ da yoki $B$ da, yoki har ikkalasida mavjud bo’lgan elementlarni o’z ichiga olgan to’plamdir.\n>"
+            },
+            {
+              "ref": "M08-L-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$x$ element $A$ va $B$ to’plamlar birlashmasiga tegishli bo’ladi, faqat va faqat agar $x$ element $A$ ga tegishli bo’lsa yoki $x$ element $B$ ga tegishli bo’lsa. Bu bizga quyidagini bildiradi: $$A \\cup B = \\{x \\mid x \\in A \\lor x \\in B\\}.$$"
+            },
+            {
+              "ref": "M08-L-EX-8.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\n$\\{1, 3, 5\\}$ va $\\{1, 2, 3\\}$ to’plamlarning birlashmasi $\\{1, 2, 3, 5\\}$ to’plamdir; ya’ni, $\\{1, 3, 5\\} \\cup \\{1, 2, 3\\} = \\{1, 2, 3, 5\\}$."
+            },
+            {
+              "ref": "M08-L-EX-8.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 2**\n\nMaktabingizdagi barcha kompyuter fanlari yo’nalishi talabalari to’plami va barcha matematika yo’nalishi talabalari to’plamining birlashmasi maktabingizdagi matematika yoki kompyuter fanlari (yoki har ikkisi) bo’yicha tahsil olayotgan talabalar to’plamidir."
+            },
+            {
+              "ref": "M08-L-DEF-8.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> $A$ va $B$ to’plamlar bo’lsin. $A$ va $B$ to’plamlarning *kesishmasi*, $A \\cap B$ kabi belgilanadi, bu ham $A$, ham $B$ da mavjud bo’lgan elementlarni o’z ichiga olgan to’plamdir.\n>"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S24",
+              "title": "3-QISM. To'plamlar ustida amallar",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M08-S24.png"
+            },
+            {
+              "id": "M08-S25",
+              "title": "Birlashma va kesishma",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M08-S25.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A \\cup B = \\{x \\mid x \\in A \\vee x \\in B\\}",
+              "label": "Birlashma",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "A \\cap B = \\{x \\mid x \\in A \\wedge x \\in B\\}",
+              "label": "Kesishma",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "\\{1, 3, 5\\} \\cup \\{1, 2, 3\\} = \\{1, 2, 3, 5\\}",
+              "label": "1-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\n$\\{1, 3, 5\\}$ va $\\{1, 2, 3\\}$ to’plamlarning kesishmasi $\\{1, 3\\}$ to’plamdir; ya’ni, $\\{1, 3, 5\\} \\cap \\{1, 2, 3\\} = \\{1, 3\\}$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-16-E1",
+            "M08-ML-16-E2",
+            "M08-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A \\cup B$ — kamida bittasida bor elementlar ($\\vee$), $A \\cap B$ — ikkalasida bor elementlar ($\\wedge$). $A \\cap B = \\emptyset$ bo'lsa — dizyunkt (5-misol: toq va juft sonlar)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-17"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-17",
+      "segment_id": "M08-SEG-17",
+      "order": 17,
+      "title": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+      "video_only": false,
+      "objective": "Ayirma, to'ldiruvchi va simmetrik ayirmani topish; A − B = A ∩ B̄ ni tushunish.",
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "concepts": [
+        "difference_complement"
+      ],
+      "slide_range": [
+        "M08-S26",
+        "M08-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-DEF-8.2-04",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 4.**\n>\n> $A$ va $B$ to’plamlar bo’lsin. $A$ va $B$ ning *ayirmasi*, $A - B$ kabi belgilanadi, bu $A$ ga tegishli bo’lgan, lekin $B$ ga tegishli bo’lmagan elementlarni o’z ichiga olgan to’plamdir. $A$ va $B$ ning ayirmasi, shuningdek, *$B$ ning $A$ ga nisbatan to’ldiruvchisi* deb ham ataladi.\n>"
+            },
+            {
+              "ref": "M08-L-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**Eslatma:** $A$ va $B$ to’plamlar ayirmasi ba’zan $A \\setminus B$ ko’rinishida ham belgilanadi (8.2.3-rasm). $$A - B = \\{x \\mid x \\in A \\land x \\notin B\\}.$$"
+            },
+            {
+              "ref": "M08-L-EX-8.2-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n$\\{1, 3, 5\\}$ va $\\{1, 2, 3\\}$ to’plamlarning ayirmasi $\\{5\\}$ to’plamdir; ya’ni, $\\{1, 3, 5\\} - \\{1, 2, 3\\} = \\{5\\}$. Bu $\\{1, 2, 3\\} - \\{1, 3, 5\\} = \\{2\\}$ dan farq qiladi."
+            },
+            {
+              "ref": "M08-L-DEF-8.2-05",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 5.**\n>\n> $U$ universal to’plam bo’lsin. $A$ to’plamning *to’ldiruvchisi*, $\\overline{A}$ kabi belgilanadi, bu $A$ ning $U$ ga nisbatan to’ldiruvchisidir. Shuning uchun $A$ to’plamning to’ldiruvchisi $U - A$ dir.\n>"
+            },
+            {
+              "ref": "M08-L-EX-8.2-08",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 8**\n\n$A = \\{a, e, i, o, u\\}$ (bu yerda universal to’plam ingliz alifbosi harflari to’plami). U holda $\\overline{A} = \\{b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z\\}$."
+            },
+            {
+              "ref": "M08-L-EX-8.2-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n$A$ — $10$ dan katta musbat butun sonlar to’plami bo’lsin (universal to’plam — barcha musbat butun sonlar). U holda $\\overline{A} = \\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S26",
+              "title": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M08-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A - B = A \\cap \\overline{B}",
+              "label": "Ayirma to'ldiruvchi orqali",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "A \\oplus B = (A - B) \\cup (B - A)",
+              "label": "Simmetrik ayirma (S26)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\nMaktabingizdagi kompyuter fanlari yo’nalishi talabalari to’plamidan matematika yo’nalishi talabalari to’plamining ayirmasi — matematika bo’yicha o’qimaydigan barcha kompyuter fanlari talabalari to’plamidir.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-17-E1",
+            "M08-ML-17-E2",
+            "M08-ML-17-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A - B = \\{x \\mid x \\in A \\wedge x \\notin B\\} = A \\cap \\overline B$; $\\overline A = U - A$; $A \\oplus B = (A - B) \\cup (B - A)$. Mantiq bilan moslik: $\\cup \\leftrightarrow \\vee$, $\\cap \\leftrightarrow \\wedge$, to'ldiruvchi $\\leftrightarrow \\neg$, $\\oplus \\leftrightarrow$ XOR."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-18"
+        }
+      ],
+      "notes_for_reviewers": "Simmetrik ayirma $A \\oplus B$ faqat slaydda (S26) ta'riflangan — ma'ruzada yo'q (M08-GAP-03)."
+    },
+    {
+      "id": "M08-ML-18",
+      "segment_id": "M08-SEG-18",
+      "order": 18,
+      "title": "Jon Venn va diagrammalar",
+      "video_only": false,
+      "objective": "Venn diagrammasida to'plamlar va amallar natijasini tasvirlash.",
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "concepts": [
+        "venn_diagram"
+      ],
+      "slide_range": [
+        "M08-S27",
+        "M08-S27"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamlarni 1881 yilda ulardan foydalanishni kiritgan ingliz matematigi Jon Venn nomi bilan ataluvchi Venn diagrammalari yordamida grafik ko’rinishda ifodalash mumkin. Venn diagrammalarida qaralayotgan barcha obyektlarni o’z ichiga oladigan **universal to’plam** $U$ to’g’ri to’rtburchak bilan ifodalanadi. (E’tibor bering, universal to’plam qaysi obyektlar qiziqish uyg’otayotganiga qarab farq qiladi.) Ushbu to’g’ri to’rtburchak ichida to’plamlarni ifodalash uchun aylanalar yoki boshqa geometrik figuralar ishlatiladi. Ba’zida to’plamning alohida elementlarini ifodalash uchun nuqtalardan foydalaniladi. Venn diagrammalari ko’pincha to’plamlar o’rtasidagi munosabatlarni ko’rsatish uchun ishlatiladi. 7-misolda Venn diagrammasidan qanday foydalanish mumkinligini ko’rsatamiz."
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**JON VENN (1834–1923)**"
+            },
+            {
+              "ref": "M08-L-8.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Jon Venn 1834 yilda Angliyaning Gull (Hull) shahrida xayriya ishlari bilan mashhur bo’lgan oilada tug’ilgan. U Londondagi maktablarda o’qigan va 1857 yilda Kembrijdagi Kayus (Caius) kollejida matematika darajasini olgan. U ushbu kollejning a’zosi etib saylangan va o’limigacha o’z stipendiyasini saqlab qolgan. U 1859 yilda muqaddas ruhoniy bo’ldi va qisqa vaqt diniy ishlar bilan shug’ullangach, Kembrijga qaytib, axloqshunoslik fanlari bo’yicha dasturlarni ishlab chiqdi. Matematik asarlaridan tashqari, Venn tarixga ham qiziqish bildirgan va o’zining kolleji hamda oilasi haqida katta asarlar yozgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S27",
+              "title": "Jon Venn va diagrammalar",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M08-S27.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.1-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\nIngliz alifbosidagi unli harflar to’plami $V$ ni ifodalovchi Venn diagrammasini chizing.\n\n*****Yechim:***** Biz ingliz alifbosining 26 ta harfidan iborat universal to’plam $U$ ni ko’rsatish uchun to’g’ri to’rtburchak chizamiz. Ushbu to’g’ri to’rtburchak ichida $V$ ni ifodalash uchun aylana chizamiz. Ushbu aylana ichida $V$ ning elementlarini nuqtalar bilan ko’rsatamiz (8.1.1-rasm).",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-18-E1",
+            "M08-ML-18-E2",
+            "M08-ML-18-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Venn diagrammasi: to'rtburchak — $U$, doiralar — to'plamlar, bo'yalgan soha — amal natijasi (1881, Jon Venn). U ayniyatni tekshirish va taxmin qilishga yordam beradi, lekin o'zi isbot emas."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-19"
+        }
+      ],
+      "notes_for_reviewers": "Jon Venn biografiyasi ma'ruzadan olindi (slaydda S27); portret fayli yo'q (M08-GAP-02)."
+    },
+    {
+      "id": "M08-ML-19",
+      "segment_id": "M08-SEG-19",
+      "order": 19,
+      "title": "Kiritish–chiqarish formulasi",
+      "video_only": false,
+      "objective": "Ikki to'plam uchun kiritish–chiqarish formulasini qo'llash.",
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "concepts": [
+        "inclusion_exclusion"
+      ],
+      "slide_range": [
+        "M08-S28",
+        "M08-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ko’pincha ikkita chekli $A$ va $B$ to’plamlar birlashmasining kardinalini (elementlar sonini) topishga qiziqamiz. Shuni e’tiborga olingki, $|A| + |B|$ yig’indi $A$ da bo’lib, $B$ da bo’lmagan elementlarni va aksincha, aynan bir marta, ham $A$, ham $B$ da mavjud bo’lgan har bir elementni esa aynan ikki marta sanaydi. Shunday qilib: $$|A \\cup B| = |A| + |B| - |A \\cap B|.$$"
+            },
+            {
+              "ref": "M08-L-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu natijani ixtiyoriy sondagi to’plamlar birlashmasi uchun umumlashtirish **kiritish-chiqarish (inkluziya-ekskluziya) prinsipi** deb ataladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S28",
+              "title": "Kiritish–chiqarish formulasi",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M08-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|A \\cup B| = |A| + |B| - |A \\cap B|",
+              "label": "Kiritish–chiqarish (A = {1, 2, 3, 4}, B = {3, 4, 5} da tekshirildi)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-19-E1",
+            "M08-ML-19-E2",
+            "M08-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$|A \\cup B| = |A| + |B| - |A \\cap B|$: $|A| + |B|$ kesishmadagi har bir elementni ikki marta sanaydi. Hech biriga tegishli bo'lmaganlar: $|U| - |A \\cup B|$; faqat $A$: $|A| - |A \\cap B|$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "S28 dagi talabalar misoli faqat slaydda (ma’ruzada yo‘q)."
+    },
+    {
+      "id": "M08-ML-20",
+      "segment_id": "M08-SEG-20",
+      "order": 20,
+      "title": "Asosiy to'plam ayniyatlari",
+      "video_only": false,
+      "objective": "Asosiy to'plam ayniyatlarini bilish va ularni mantiqiy teng kuchliliklar bilan bog'lash.",
+      "learning_outcomes": [
+        "M08-LO5"
+      ],
+      "concepts": [
+        "set_identities"
+      ],
+      "slide_range": [
+        "M08-S29",
+        "M08-S30"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "8.2.1-jadvalda to’plamlar uchun eng muhim ayniyatlar keltirilgan. Ular mulohazalar mantiqidagi teng kuchliliklarga juda o’xshash: aslida ikkalasi ham Bul algebrasining xususiy hollaridir."
+            },
+            {
+              "ref": "M08-L-TAB-8.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 8.2.1: To’plam ayniyatlari.*\n\n| **Ayniyat**                                                                                                   | **Nomi**                                   |\n|:--------------------------------------------------------------------------------------------------------------|:-------------------------------------------|\n| $A \\cap U = A$ $A \\cup \\emptyset = A$                                                                         | Ayniyat (identity) qonunlari               |\n| $A \\cup U = U$ $A \\cap \\emptyset = \\emptyset$                                                                 | Ustunlik (domination) qonunlari            |\n| $A \\cup A = A$ $A \\cap A = A$                                                                                 | Idempotentlik qonunlari                    |\n| $\\overline{(\\overline{A})} = A$                                                                               | Ikki karra to’ldirish (involutsiya) qonuni |\n| $A \\cup B = B \\cup A$ $A \\cap B = B \\cap A$                                                                   | Kommutativlik qonunlari                    |\n| $A \\cup (B \\cup C) = (A \\cup B) \\cup C$ $A \\cap (B \\cap C) = (A \\cap B) \\cap C$                               | Assotsiativlik qonunlari                   |\n| $A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$ $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$             | Distributivlik qonunlari                   |\n| $\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$ $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ | De Morgan qonunlari                        |\n| $A \\cup (A \\cap B) = A$ $A \\cap (A \\cup B) = A$                                                               | Yutilish qonunlari                         |\n| $A \\cup \\overline{A} = U$ $A \\cap \\overline{A} = \\emptyset$                                                   | To’ldiruvchi qonunlari                     |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S29",
+              "title": "4-QISM. To'plam ayniyatlari va kompyuterda tasvirlash",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M08-S29.png"
+            },
+            {
+              "id": "M08-S30",
+              "title": "Asosiy to'plam ayniyatlari",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M08-S30.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\overline{A \\cap B} = \\overline A \\cup \\overline B",
+              "label": "De Morgan",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "\\overline{A \\cup B} = \\overline A \\cap \\overline B",
+              "label": "De Morgan",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)",
+              "label": "Distributivlik",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "A \\cup (A \\cap B) = A",
+              "label": "Yutilish",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "A \\cup \\overline A = U,\\quad A \\cap \\overline A = \\emptyset",
+              "label": "To'ldiruvchi qonunlari",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-20-E1",
+            "M08-ML-20-E2",
+            "M08-ML-20-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'plam ayniyatlari (8.2.1-jadval): ayniyat, ustunlik, idempotentlik, ikki karra to'ldirish, kommutativlik, assotsiativlik, distributivlik, De Morgan, yutilish, to'ldiruvchi qonunlari. Ular mantiqiy teng kuchliliklar bilan bir xil: $U \\leftrightarrow \\mathbf T$, $\\emptyset \\leftrightarrow \\mathbf F$ — ikkalasi Bul algebrasi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-21"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-21",
+      "segment_id": "M08-SEG-21",
+      "order": 21,
+      "title": "Ayniyatni isbotlashning uch usuli",
+      "video_only": false,
+      "objective": "To'plam ayniyatini uch usulda isbotlash: qismto'plam usuli, mansublik jadvali, ma'lum ayniyatlar zanjiri.",
+      "learning_outcomes": [
+        "M08-LO5"
+      ],
+      "concepts": [
+        "identity_proofs"
+      ],
+      "slide_range": [
+        "M08-S31",
+        "M08-S31"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-EX-8.2-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n$\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$ ekanligini isbotlang.\n\n***Yechim:*** Biz $\\overline{A \\cap B}$ va $\\overline{A} \\cup \\overline{B}$ to’plamlarning har biri ikkinchisining qism to’plami ekanligini ko’rsatib, ularning tengligini isbotlaymiz. Faraz qilaylik, $x \\in \\overline{A \\cap B}$. To’ldiruvchi ta’rifiga ko’ra, $x \\notin A \\cap B$. Bu esa $\\neg(x \\in A \\land x \\in B)$ mulohazasi rostligini bildiradi. De Morgan mantiqiy qonunidan foydalanib, $\\neg(x \\in A) \\lor \\neg(x \\in B)$ ni hosil qilamiz. Bu ta’rifga ko’ra $x \\in \\overline{A} \\lor x \\in \\overline{B}$ ni beradi, demak $x \\in \\overline{A} \\cup \\overline{B}$. Demak $\\overline{A \\cap B} \\subseteq \\overline{A} \\cup \\overline{B}$. Teskari yo’nalishda: $x \\in \\overline{A} \\cup \\overline{B}$ bo’lsin. U holda $x \\notin A$ yoki $x \\notin B$, ya’ni $\\neg(x \\in A \\land x \\in B)$, demak $x \\notin A \\cap B$ va $x \\in \\overline{A \\cap B}$. Shunday qilib, $\\overline{A} \\cup \\overline{B} \\subseteq \\overline{A \\cap B}$ va ikki to’plam teng."
+            },
+            {
+              "ref": "M08-L-EX-8.2-11",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 11**\n\nBirinchi De Morgan qonunini to’plam quruvchi notatsiyasi orqali isbotlang.\n\n***Yechim:*** $$\\begin{aligned}\n\\overline{A \\cap B} &= \\{x \\mid x \\notin A \\cap B\\} \\\\\n&= \\{x \\mid \\neg(x \\in (A \\cap B))\\} \\\\\n&= \\{x \\mid \\neg(x \\in A \\land x \\in B)\\} \\\\\n&= \\{x \\mid \\neg(x \\in A) \\lor \\neg(x \\in B)\\} \\quad \\text{(De Morgan)} \\\\\n&= \\{x \\mid x \\notin A \\lor x \\notin B\\} \\\\\n&= \\{x \\mid x \\in \\overline{A} \\lor x \\in \\overline{B}\\} \\\\\n&= \\overline{A} \\cup \\overline{B}\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M08-L-8.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plam ayniyatlarini **mansublik jadvallari** yordamida ham isbotlash mumkin. Elementning to’plamga tegishliligini bildirish uchun 1, tegishli emasligini bildirish uchun 0 ishlatiladi."
+            },
+            {
+              "ref": "M08-L-EX-8.2-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\nMansublik jadvalidan foydalanib $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$ ni ko’rsating.\n\n*****Yechim:***** Mansublik jadvali 8.2.2-jadvalda keltirilgan. $A \\cap (B \\cup C)$ va $(A \\cap B) \\cup (A \\cap C)$ ustunlari barcha sakkiz qatorda bir xil, demak ayniyat o’rinli."
+            },
+            {
+              "ref": "M08-L-TAB-8.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 8.2.2: Distributivlik xossasi uchun mansublik jadvali.*\n\n| $A$ | $B$ | $C$ | $B\\cup C$ | $A\\cap(B\\cup C)$ | $A\\cap B$ | $A\\cap C$ | $(A\\cap B)\\cup(A\\cap C)$ |\n|:---:|:---:|:---:|:---------:|:----------------:|:---------:|:---------:|:------------------------:|\n|  1  |  1  |  1  |     1     |      **1**       |     1     |     1     |          **1**           |\n|  1  |  1  |  0  |     1     |      **1**       |     1     |     0     |          **1**           |\n|  1  |  0  |  1  |     1     |      **1**       |     0     |     1     |          **1**           |\n|  1  |  0  |  0  |     0     |      **0**       |     0     |     0     |          **0**           |\n|  0  |  1  |  1  |     1     |      **0**       |     0     |     0     |          **0**           |\n|  0  |  1  |  0  |     1     |      **0**       |     0     |     0     |          **0**           |\n|  0  |  0  |  1  |     1     |      **0**       |     0     |     0     |          **0**           |\n|  0  |  0  |  0  |     0     |      **0**       |     0     |     0     |          **0**           |"
+            },
+            {
+              "ref": "M08-L-TAB-8.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 8.2.3: To’plam ayniyatlarini isbotlash usullari.*\n\n| **Tavsifi**                  | **Usuli**                                                                                                |\n|:-----------------------------|:---------------------------------------------------------------------------------------------------------|\n| Qism to’plam usuli           | Ayniyatning har bir tomoni ikkinchi tomonining qism to’plami ekanligini ko’rsating.                      |\n| Mansublik jadvali            | Atom to’plamlarning barcha mumkin bo’lgan kombinatsiyalari uchun qiymatlarni tekshirish.                 |\n| Mavjud ayniyatlarni qo’llash | Bir tomondan boshlab, ketma-ket qadamlar va o’rnatilgan ayniyatlarni qo’llab boshqa tomonga aylantirish. |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S31",
+              "title": "Ayniyatni isbotlashning uch usuli",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M08-S31.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\overline{A \\cup (B \\cap C)} = (\\overline C \\cup \\overline B) \\cap \\overline A",
+              "label": "14-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-14",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 14**\n\n$A, B$ va $C$ to’plamlar bo’lsin. $\\overline{A \\cup (B \\cap C)} = (\\overline{C} \\cup \\overline{B}) \\cap \\overline{A}$ ekanligini ko’rsating.\n\n***Yechim:*** Biz quyidagilarga egamiz: $$\\begin{aligned}\n\\overline{A \\cup (B \\cap C)} &= \\overline{A} \\cap \\overline{(B \\cap C)} && \\text{(birinchi De Morgan qonuni)} \\\\\n&= \\overline{A} \\cap (\\overline{B} \\cup \\overline{C}) && \\text{(ikkinchi De Morgan qonuni)} \\\\\n&= (\\overline{B} \\cup \\overline{C}) \\cap \\overline{A} && \\text{(kesishma kommutativligi)} \\\\\n&= (\\overline{C} \\cup \\overline{B}) \\cap \\overline{A} && \\text{(birlashma kommutativligi)}\n\\end{aligned}$$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-21-E1",
+            "M08-ML-21-E2",
+            "M08-ML-21-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ayniyatni isbotlash: (1) qismto'plam usuli — har bir tomon ikkinchisining qismto'plami; (2) mansublik jadvali — barcha $2^n$ qatorda ustunlar bir xil; (3) ma'lum ayniyatlar zanjiri (14-misol: De Morgan, kommutativlik)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-22"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-22",
+      "segment_id": "M08-SEG-22",
+      "order": 22,
+      "title": "Umumlashgan birlashma va kesishma",
+      "video_only": false,
+      "objective": "Umumlashgan birlashma va kesishmani chekli va cheksiz oilalar uchun topish.",
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "concepts": [
+        "generalized_ops"
+      ],
+      "slide_range": [
+        "M08-S32",
+        "M08-S32"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamlarning birlashma va kesishmalari assotsiativ qonunlarni qanoatlantirgani uchun, $A \\cup B \\cup C$ va $A \\cap B \\cap C$ kabi yozuvlar ma’noga ega va qavslarni yozish shart emas."
+            },
+            {
+              "ref": "M08-L-EX-8.2-15",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 15**\n\n$A = \\{0, 2, 4, 6, 8\\}$, $B = \\{0, 1, 2, 3, 4\\}$, va $C = \\{0, 3, 6, 9\\}$ bo’lsin. $A \\cup B \\cup C$ va $A \\cap B \\cap C$ ni toping. ***Yechim:*** Birlashma $A \\cup B \\cup C = \\{0, 1, 2, 3, 4, 6, 8, 9\\}$ to’plamdir. Kesishma $A \\cap B \\cap C = \\{0\\}$ dan iborat, chunki uchala to’plamda ham qatnashuvchi yagona element bu $0$ dir."
+            },
+            {
+              "ref": "M08-L-8.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ushbu amallarni ixtiyoriy ko’p sondagi to’plamlar oilasiga ham umumlashtirishimiz mumkin."
+            },
+            {
+              "ref": "M08-L-DEF-8.2-06",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 6.**\n>\n> To’plamlar kolleksiyasining *birlashmasi* deb, kolleksiyadagi kamida bitta to’plamga tegishli bo’lgan elementlardan tashkil topgan to’plamga aytiladi. Biz buni quyidagicha belgilaymiz: $$A_1 \\cup A_2 \\cup \\dots \\cup A_n = \\bigcup_{i=1}^{n} A_i$$\n>"
+            },
+            {
+              "ref": "M08-L-DEF-8.2-07",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 7.**\n>\n> To’plamlar kolleksiyasining *kesishmasi* deb, kolleksiyadagi barcha to’plamlarga tegishli bo’lgan elementlardan tashkil topgan to’plamga aytiladi. Biz buni quyidagicha belgilaymiz: $$A_1 \\cap A_2 \\cap \\dots \\cap A_n = \\bigcap_{i=1}^{n} A_i$$\n>"
+            },
+            {
+              "ref": "M08-L-EX-8.2-16",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 16**\n\nHar bir $i = 1, 2, \\dots, n$ uchun $A_i = \\{i, i+1, i+2, \\dots\\}$ bo’lsin. U holda: $$\\bigcup_{i=1}^{n} A_i = \\{1, 2, 3, \\dots\\}$$ $$\\bigcap_{i=1}^{n} A_i = \\{n, n+1, n+2, \\dots\\} = A_n$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S32",
+              "title": "Umumlashgan birlashma va kesishma",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M08-S32.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-22",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A \\cup B \\cup C = \\{0, 1, 2, 3, 4, 6, 8, 9\\}",
+              "label": "15-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "A \\cap B \\cap C = \\{0\\}",
+              "label": "15-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-17",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 17**\n\nFaraz qilaylik $A_i = \\{1, 2, 3, \\dots, i\\}$ bo’lsin, bu yerda $i = 1, 2, 3, \\dots$. U holda: $$\\bigcup_{i=1}^{\\infty} A_i = \\{1, 2, 3, \\dots\\} = \\mathbf{Z}^+$$ va $$\\bigcap_{i=1}^{\\infty} A_i = \\{1\\}.$$ Chunki barcha $A_i$ to’plamlarga umumiy bo’lgan yagona element bu $1$ dir.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-22-E1",
+            "M08-ML-22-E2",
+            "M08-ML-22-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Birlashma va kesishma assotsiativ, shuning uchun $A \\cup B \\cup C$ qavssiz yoziladi. $\\bigcup_{i} A_i$ — kamida bitta $A_i$ da bor, $\\bigcap_i A_i$ — barcha $A_i$ larda bor elementlar; cheksiz oilalarda ham xuddi shunday."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-23"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-23",
+      "segment_id": "M08-SEG-23",
+      "order": 23,
+      "title": "To'plamlarni kompyuterda tasvirlash: bit satrlari",
+      "video_only": false,
+      "objective": "Chekli universal to'plam qismto'plamlarini bit satri bilan yozish va amallarni bitli amallar bilan bajarish.",
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "concepts": [
+        "bit_strings"
+      ],
+      "slide_range": [
+        "M08-S33",
+        "M08-S33"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Kompyuter yordamida to’plamlarni ifodalashning turli usullari mavjud. Usullardan biri to’plam elementlarini tartibsiz holda saqlashdir. Biroq, agar shunday qilinsa, ikkita to’plamning birlashmasi, kesishmasi yoki ayirmasini hisoblash amallari ko’p vaqt talab qilgan bo’lar edi, chunki bu amallarning har biri elementlarni qidirish uchun katta hajmdagi ishlarni talab qiladi. Biz universal to’plam elementlarining ixtiyoriy tartiblanishidan foydalangan holda elementlarni saqlash usulini taqdim etamiz. To’plamlarni tasvirlashning bu usuli to’plamlar kombinatsiyasini hisoblashni osonlashtiradi."
+            },
+            {
+              "ref": "M08-L-8.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, $U$ universal to’plam chekli (va $U$ elementlari soni foydalanilayotgan kompyuter xotirasi hajmidan katta bo’lmaydigan darajada o’rtacha o’lchamga ega). Birinchidan, $U$ elementlarining ixtiyoriy tartibini belgilang, masalan $a_1, a_2, \\dots, a_n$. $U$ ning $A$ qism to’plamini $n$ uzunlikdagi bit satri bilan ifodalang, bunda agar $a_i$ element $A$ ga tegishli bo’lsa, bu satrdagi $i$-bit 1 ga teng, agar $a_i$ element $A$ ga tegishli bo’lmasa, 0 ga teng bo’ladi. 18-misol bu usulni tasvirlaydi."
+            },
+            {
+              "ref": "M08-L-EX-8.2-18",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 18**\n\nFaraz qilaylik, $U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}$ va $U$ elementlarining tartiblanishi o’sish tartibida bo’lsin; ya’ni $a_i = i$. $U$ dagi barcha toq butun sonlar qism to’plamini, $U$ dagi barcha juft butun sonlar qism to’plamini va $U$ dagi 5 dan oshmaydigan butun sonlar qism to’plamini qanday bit satrlari ifodalaydi?\n\n***Yechim:*** $U$ dagi toq butun sonlar to’plamini, ya’ni $\\{1, 3, 5, 7, 9\\}$ ni ifodalovchi bit satri birinchi, uchinchi, beshinchi, yettinchi va to’qqizinchi o’rinlarda 1 bitga, boshqa joylarda esa 0 ga ega. U quyidagicha: $$\\texttt{10 1010 1010}$$ (O’qish oson bo’lishi uchun biz bu o’n uzunlikdagi bit satrini to’rt uzunlikdagi bloklarga ajratdik.) Xuddi shunday, biz $U$ dagi barcha juft butun sonlar qism to’plamini, ya’ni $\\{2, 4, 6, 8, 10\\}$ ni quyidagi satr orqali ifodalaymiz: $$\\texttt{01 0101 0101}$$ $U$ dagi 5 dan oshmaydigan barcha butun sonlar to’plami, ya’ni $\\{1, 2, 3, 4, 5\\}$ quyidagi satr bilan ifodalanadi:\n\n11 1110 0000"
+            },
+            {
+              "ref": "M08-L-EX-8.2-19",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 19**\n\nBiz $\\{1, 3, 5, 7, 9\\}$ to’plami (universal to’plam $\\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}$ bo’lganda) uchun bit satri quyidagicha ekanligini ko’rdik: $$\\texttt{10 1010 1010}$$ Ushbu to’plamning to’ldiruvchisi uchun bit satri qanday bo’ladi?\n\n***Yechim:*** Ushbu to’plamning to’ldiruvchisi uchun bit satri 0 larni 1 larga va aksincha almashtirish orqali olinadi. Bu quyidagi satrni beradi: $$\\texttt{01 0101 0101}$$ bu $\\{2, 4, 6, 8, 10\\}$ to’plamiga mos keladi."
+            },
+            {
+              "ref": "M08-L-8.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikkita to’plamning birlashmasi va kesishmasi uchun bit satrini olish uchun biz ikkita to’plamni ifodalovchi bit satrlarida bitli mantiqiy (Bul) amallarni bajaramiz. Birlashma bit satrining $i$-o’rnidagi bit 1 ga teng bo’ladi, agar ikkala satrdagi $i$-o’rindagi bitlardan biri 1 bo’lsa (yoki ikkalasi ham 1 bo’lsa) va ikkala bit ham 0 bo’lganda 0 ga teng bo’ladi. Demak, birlashma uchun bit satri bu ikki to’plam uchun bit satrlarining bitli *YOKI (OR)* amali natijasidir. Kesishma bit satrining $i$-o’rnidagi bit ikkala satrdagi mos o’rindagi bitlarning ikkalasi ham 1 bo’lganda 1 ga teng bo’ladi, va ikki bitdan biri 0 bo’lganda (yoki ikkalasi ham 0 bo’lganda) 0 ga teng bo’ladi. Demak, kesishma uchun bit satri bu ikki to’plam uchun bit satrlarining bitli *VA (AND)* amali natijasidir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S33",
+              "title": "To'plamlarni kompyuterda tasvirlash: bit satrlari",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M08-S33.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-23",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-20",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 20**\n\n$\\{1, 2, 3, 4, 5\\}$ va $\\{1, 3, 5, 7, 9\\}$ to’plamlari uchun bit satrlari mos ravishda 11 1110 0000 va 10 1010 1010. Ushbu to’plamlarning birlashmasi va kesishmasini topish uchun bit satrlaridan foydalaning.\n\n***Yechim:*** Ushbu to’plamlarning birlashmasi uchun bit satri: $$11\\;1110\\;0000 \\vee 10\\;1010\\;1010 = 11\\;1110\\;1010$$ bo’lib, u $\\{1, 2, 3, 4, 5, 7, 9\\}$ to’plamiga mos keladi. Ushbu to’plamlarning kesishmasi uchun bit satri: $$11\\;1110\\;0000 \\wedge 10\\;1010\\;1010 = 10\\;1010\\;0000$$ bo’lib, u $\\{1, 3, 5\\}$ to’plamiga mos keladi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-23-E1",
+            "M08-ML-23-E2",
+            "M08-ML-23-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$U = \\{a_1, \\dots, a_n\\}$ tartiblangan bo'lsa, $A \\subseteq U$ — $n$ bitli satr ($a_i \\in A$ ⇔ $i$-bit 1). To'ldiruvchi — barcha bitlarni teskarilash, birlashma — OR, kesishma — AND, simmetrik ayirma — XOR."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-24"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M08-ML-24",
+      "segment_id": "M08-SEG-24",
+      "order": 24,
+      "title": "Keys: foydalanuvchi huquqlari bit maskasi sifatida",
+      "video_only": false,
+      "objective": "Bit maskalarini (chmod huquqlari) to'plam amallari sifatida talqin qilish.",
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "concepts": [
+        "bitmask_case"
+      ],
+      "slide_range": [
+        "M08-S34",
+        "M08-S34"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S34",
+              "title": "Keys: foydalanuvchi huquqlari bit maskasi sifatida",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M08-S34.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-24",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-24-E1",
+            "M08-ML-24-E2",
+            "M08-ML-24-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Huquqlar $U = \\{r, w, x\\}$ ning qismto'plami: chmod raqamining har bir sakkizlik raqami — 3 bitli satr (7 = 111, 5 = 101, 4 = 100). Umumiy huquqlar — AND, 64 elementli $U$ — bitta 64 bitli so'z; Python: `|`, `&`, `-`, `^`."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-25"
+        }
+      ],
+      "notes_for_reviewers": "Butun segment slaydga asoslangan (S34): chmod 754, 64 bitli so'z va Python set amallari. Ma'ruzada bu keys yo'q."
+    },
+    {
+      "id": "M08-ML-25",
+      "segment_id": "M08-SEG-25",
+      "order": 25,
+      "title": "Multito'plamlar",
+      "video_only": false,
+      "objective": "Multito'plam tushunchasi va ular ustidagi amallarni (max, min, ayirma, yig'indi) bajarish.",
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "concepts": [
+        "multiset"
+      ],
+      "slide_range": [
+        "M08-S35",
+        "M08-S35"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M08-L-8.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zida tartiblanmagan kolleksiyada elementning necha marta uchrashi muhim bo’ladi. **Multito’plam** (karrali-a’zolik to’plamining qisqartmasi) - bu elementlarning tartiblanmagan kolleksiyasi bo’lib, unda element bir necha marta a’zo sifatida uchrashi mumkin. Biz multito’plam uchun oddiy to’plamdagi kabi bir xil belgilashlardan foydalanishimiz mumkin, lekin har bir element u necha marta uchrasa shuncha marta yoziladi. (Eslatib o’tamiz, to’plamda element unga tegishli bo’ladi yoki yo’q. Uni bir necha marta yozish ushbu elementning to’plamga a’zoligiga ta’sir qilmaydi.) Shunday qilib, $\\{a, a, a, b, b\\}$ bilan belgilangan multito’plam $a$ elementini uch marta va $b$ elementini ikki marta o’z ichiga olgan multito’plamdir. Biz ushbu belgilashdan foydalanganimizda, oddiy to’plamlar bilan emas, balki multito’plamlar bilan ishlayotganimiz aniq bo’lishi kerak. Biz multito’plamlar uchun muqobil belgilashdan foydalanib, bu noaniqlikni oldini olishimiz mumkin. $\\{m_1 \\cdot a_1, m_2 \\cdot a_2, \\dots, m_r \\cdot a_r\\}$ belgisi $a_1$ elementi $m_1$ marta, $a_2$ elementi $m_2$ marta qatnashgan multito’plamni bildiradi va hokazo. $m_i, i = 1, 2, \\dots, r$ sonlari $a_i, i = 1, 2, \\dots, r$ elementlarning **karraliligi (multiplicities)** deb ataladi. (Multito’plamda bo’lmagan elementlar uchun ushbu to’plamdagi karraliligi 0 ga teng deb olinadi.) Multito’plamning quvvati uning elementlari karraliliklarining yig’indisi sifatida ta’riflanadi. *Multito’plam* so’zi 1970-yillarda Nicolaas Govert de Bruijn tomonidan kiritilgan, biroq bu tushuncha hind matematigi Bxaskaracharyaning 12-asrdagi ishlariga borib taqaladi."
+            },
+            {
+              "ref": "M08-L-8.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, $P$ va $Q$ multito’plamlar bo’lsin. $P$ va $Q$ multito’plamlarning **birlashmasi** shunday multito’plamki, unda elementning karraliligi uning $P$ va $Q$ dagi karraliliklarining maksimaliga teng. $P$ va $Q$ ning **kesishmasi** shunday multito’plamki, unda elementning karraliligi uning $P$ va $Q$ dagi karraliliklarining minimaliga teng. $P$ va $Q$ ning **ayirmasi** shunday multito’plamki, unda elementning karraliligi uning $P$ dagi karraliligidan $Q$ dagi karraliligini ayirganiga teng, basharti bu ayirma manfiy bo’lmasa, manfiy bo’lgan holda karralilik 0 ga teng bo’ladi. $P$ va $Q$ ning **yig’indisi** shunday multito’plamki, unda elementning karraliligi uning $P$ va $Q$ dagi karraliliklarining yig’indisiga teng. $P$ va $Q$ ning birlashmasi, kesishmasi va ayirmasi mos ravishda $P \\cup Q, P \\cap Q$ va $P - Q$ kabi belgilanadi (bu amallarni to’plamlar uchun o’xshash amallar bilan aralashtirib yubormaslik kerak). $P$ va $Q$ ning yig’indisi $P + Q$ bilan belgilanadi."
+            },
+            {
+              "ref": "M08-L-8.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**BXASKARACHARYA (1114–1185)**"
+            },
+            {
+              "ref": "M08-L-8.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Bxaskaracharya Hindistonning Karnataka shtatidagi Bijapur shahrida tug’ilgan. (Bxaskaracharyaning haqiqiy ismi Bxaskara bo’lgan, ammo o’qituvchi ma’nosini anglatuvchi Acharya unvoni unga hurmat yuzasidan qo’shilgan.) Uning otasi taniqli olim va mashhur munajjim bo’lgan. Bxaskaracharya o’z davrining yetakchi hind matematika markazi bo’lgan Ujjayndagi astronomik observatoriyaning rahbari bo’lgan. U o’rta asrlar Hindistonining eng buyuk matematigi hisoblanadi. Bxaskaracharya matematikaning ko’plab sohalarida, jumladan geometriya, tekislik va sferik trigonometriya, algebra, sonlar nazariyasi va kombinatorikada kashfiyotlar qilgan. Bxaskaracharya differensial hisob tamoyillarini tasvirlab bergan va ularni astronomik muammolarga qo’llagan, bu Nyuton va Leybnits asarlaridan 500 yildan ko’proq vaqt oldin sodir bo’lgan. Sonlar nazariyasida u Diofant tenglamalari, ya’ni tenglamalarning butun sonlardagi yechimlarini o’rganish bo’yicha ko’plab kashfiyotlar qilgan, ular 600 yildan ortiq vaqt o’tgach qayta kashf etilgan. Uning eng buyuk asari *Risolalar toji (Siddhanta Shiromani)* bo’lib, u arifmetika, algebra, sayyoralar matematikasi va sferalarni qamrab oluvchi to’rtta asosiy qismni o’z ichiga oladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S35",
+              "title": "Multito'plamlar",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M08-S35.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-25",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M08-L-EX-8.2-21",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 21**\n\nFaraz qilaylik, $P$ va $Q$ mos ravishda $\\{4 \\cdot a, 1 \\cdot b, 3 \\cdot c\\}$ va $\\{3 \\cdot a, 4 \\cdot b, 2 \\cdot d\\}$ multito’plamlar bo’lsin. $P \\cup Q, P \\cap Q, P - Q$ va $P + Q$ ni toping.\n\n***Yechim:*** Bizda quyidagilar mavjud: $$\\begin{aligned}\nP \\cup Q &= \\{\\max(4,3)\\cdot a,\\ \\max(1,4)\\cdot b,\\\\ &\\qquad \\max(3,0)\\cdot c,\\ \\max(0,2)\\cdot d\\} = \\{4\\cdot a, 4\\cdot b, 3\\cdot c, 2\\cdot d\\},\\\\[4pt]\nP \\cap Q &= \\{\\min(4,3)\\cdot a,\\ \\min(1,4)\\cdot b,\\\\ &\\qquad \\min(3,0)\\cdot c,\\ \\min(0,2)\\cdot d\\} = \\{3\\cdot a, 1\\cdot b\\},\\\\[4pt]\nP - Q &= \\{\\max(4-3,0)\\cdot a,\\ \\max(1-4,0)\\cdot b,\\\\ &\\qquad \\max(3-0,0)\\cdot c,\\ \\max(0-2,0)\\cdot d\\} = \\{1\\cdot a, 3\\cdot c\\},\\\\[4pt]\nP + Q &= \\{(4+3)\\cdot a,\\ (1+4)\\cdot b,\\ (3+0)\\cdot c,\\ (0+2)\\cdot d\\}\\\\ &= \\{7\\cdot a, 5\\cdot b, 3\\cdot c, 2\\cdot d\\}.\n\\end{aligned}$$",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-25-E1",
+            "M08-ML-25-E2",
+            "M08-ML-25-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Multito'plam — elementlari bir necha marta qatnasha oladigan tartiblanmagan majmua $\\{m_1 \\cdot a_1, \\dots\\}$. $P \\cup Q$: max, $P \\cap Q$: min, $P - Q$: $\\max(m_P - m_Q, 0)$, $P + Q$: yig'indi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-26"
+        }
+      ],
+      "notes_for_reviewers": "Bxaskaracharya biografiyasi ma'ruzadan olindi (slaydda S35, N. G. de Bruijn bilan); portret fayli yo'q (M08-GAP-02)."
+    },
+    {
+      "id": "M08-ML-26",
+      "segment_id": "M08-SEG-26",
+      "order": 26,
+      "title": "V-3. To'plamlar ustida amallar (faqat video)",
+      "video_only": true,
+      "objective": "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M08-LO4",
+        "M08-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M08-S36",
+        "M08-S37"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S36",
+              "title": "V-3. To'plamlar ustida amallar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M08-S37",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-26",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: to'plamlar ustida amallar, kiritish–chiqarish va bit satrlari (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M08-ML-27"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M08-ML-27",
+      "segment_id": "M08-SEG-27",
+      "order": 27,
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false,
+      "objective": "Mavzuni umumlashtirish va o'zini tekshirish.",
+      "learning_outcomes": [
+        "M08-LO2",
+        "M08-LO3",
+        "M08-LO4",
+        "M08-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M08-S38",
+        "M08-S41"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M08-S38",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M08-S38.png"
+            },
+            {
+              "id": "M08-S39",
+              "title": "O'zingizni tekshiring",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M08-S39.png"
+            },
+            {
+              "id": "M08-S40",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M08-S41",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": "presentations/slides/M08-S41.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M08-VID-27",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M08-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M08-ML-27-E1",
+            "M08-ML-27-E2",
+            "M08-ML-27-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'plam: elementlar, tartib va takror ahamiyatsiz. $\\emptyset \\subseteq S$, $S \\subseteq S$; $|\\mathcal P(S)| = 2^{|S|}$; $|A \\times B| = |A||B|$. Amallar $\\cup, \\cap, -, \\overline{\\phantom{A}}, \\oplus$ ↔ $\\vee, \\wedge, \\neg$, XOR; $|A \\cup B| = |A| + |B| - |A \\cap B|$; kompyuterda — bit satrlari."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa jadvali (S38) va „O'zingizni tekshiring” (S39) slaydda. S40 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}
