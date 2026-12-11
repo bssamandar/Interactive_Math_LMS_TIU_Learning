@@ -1,0 +1,103 @@
+# Interactive components used by M07 micro-lessons (widgets in lms/js/proofwidgets.js, plus puzzle-lab).
+# All numbers are computed live by the exact-rational engine lms/js/numexpr.js, which is
+# parity-tested against tools/lmslib/numexpr.py (tests/test_numexpr_parity.py).
+# Presets deliberately avoid the V-slide (video-only) problems (incl. the S22 knights puzzle reused in V-2).
+M07-IC-01:
+  type: conjecture-tester
+  title: "Gipoteza sinovchisi: ko'p misol ≠ isbot"
+  purpose: "Tasdiqni n ning ko'p qiymatida avtomatik tekshiring. Birinchi kontrmisol topilsa, umumiy tasdiq rad etiladi; hamma qiymatda rost chiqsa ham — bu hali isbot emas."
+  config:
+    var: n
+    claim: "prime(n^2 + n + 41)"
+    show: "n^2 + n + 41"
+    from: 0
+    to: 45
+    expect_first_false: 40
+    presets:
+      - {label: "Euler: n² + n + 41 tub", claim: "prime(n^2 + n + 41)", show: "n^2 + n + 41", from: 0, to: 45, expect_first_false: 40}
+      - {label: "n² − n + 41 tub", claim: "prime(n^2 - n + 41)", show: "n^2 - n + 41", from: 1, to: 45, expect_first_false: 41}
+      - {label: "har bir tub son toq", claim: "prime(n) → odd(n)", show: "n", from: 1, to: 30, expect_first_false: 2}
+      - {label: "n — ikki kvadrat yig'indisi", claim: "sumsq(n, 2)", from: 0, to: 20, expect_first_false: 3}
+      - {label: "n < 2ⁿ", claim: "n < 2^n", show: "2^n", from: 0, to: 30, expect_all: true}
+  source_refs: [M07-S04, M07-S25, M07-L-7.1.1, M07-L-EX-7.1-15]
+
+M07-IC-02:
+  type: pigeonhole
+  title: "Dirixle tamoyili: obyektlarni qutilarga taqsimlash"
+  purpose: "n ta obyekt k ta qutiga tushsa, qaysidir qutida kamida ⌈n/k⌉ ta obyekt bo'ladi. Eng „tekis” taqsimotni ko'ring: undan kam bo'lishi mumkin emas."
+  config:
+    n: 22
+    k: 7
+    item: kun
+    box: "hafta kuni"
+    boxes: [Du, Se, Ch, Pa, Ju, Sh, Ya]
+    presets:
+      - {label: "22 kun, 7 hafta kuni", n: 22, k: 7, item: kun, box: "hafta kuni", boxes: [Du, Se, Ch, Pa, Ju, Sh, Ya], expect: 4}
+      - {label: "64 kun, 7 hafta kuni", n: 64, k: 7, item: kun, box: "hafta kuni", boxes: [Du, Se, Ch, Pa, Ju, Sh, Ya], expect: 10}
+      - {label: "367 kishi, 366 tug'ilgan kun", n: 367, k: 366, item: kishi, box: "sana", expect: 2}
+      - {label: "3 ta paypoq, 2 rang", n: 3, k: 2, item: paypoq, box: rang, boxes: [qora, oq], expect: 2}
+      - {label: "25 talaba, 12 oy", n: 25, k: 12, item: talaba, box: oy, expect: 3}
+  source_refs: [M07-S20, M07-L-7.1.7, M07-L-EX-7.1-10]
+
+M07-IC-03:
+  type: puzzle-lab
+  title: "Ritsarlar oroli: barcha holatlarni tekshirish"
+  purpose: "Ritsar doim rost, yolg'onchi doim yolg'on gapiradi. Har bir holatni (kim ritsar, kim yolg'onchi) tekshiring: gaplar faqat bitta holatda izchil bo'ladi — qolganlari qarama-qarshilikka olib keladi."
+  config:
+    puzzles:
+      - kind: knights
+        knave: "yolg'onchi"
+        title: "A: „B yolg'onchi”; B: „Ikkimiz ham ritsarmiz”"
+        people: {A: a, B: b}
+        statements: {A: "¬b", B: "a ∧ b"}
+      - kind: knights
+        knave: "yolg'onchi"
+        title: "A: „B ritsar, men esa yolg'onchiman”"
+        people: {A: a, B: b}
+        statements: {A: "b ∧ ¬a"}
+      - kind: knights
+        knave: "yolg'onchi"
+        title: "A: „Kamida bittamiz yolg'onchi”"
+        people: {A: a, B: b}
+        statements: {A: "¬a ∨ ¬b"}
+  source_refs: [M07-S22, M07-L-7.1.7]
+
+M07-IC-04:
+  type: induction-lab
+  title: "Induksiya laboratoriyasi: asos, qadam va dominolar"
+  purpose: "P(n) ni tanlang: jadvalda har bir n uchun chap va o'ng tomon, P(n) va P(n) → P(n+1) ko'rinadi. Asos yolg'on bo'lsa, qadam rost bo'lsa ham dominolar yiqilmaydi."
+  config:
+    var: n
+    claim: "sum(i, 1, n, 2i - 1) = n^2"
+    lhs: "sum(i, 1, n, 2i - 1)"
+    rhs: "n^2"
+    base: 1
+    from: 1
+    to: 12
+    expect_all: true
+    presets:
+      - {label: "1 + 3 + … + (2n − 1) = n²", claim: "sum(i, 1, n, 2i - 1) = n^2", lhs: "sum(i, 1, n, 2i - 1)", rhs: "n^2", base: 1, from: 1, to: 12, expect_all: true}
+      - {label: "1 + 2 + … + n = n(n + 1)/2", claim: "sum(i, 1, n, i) = n(n + 1)/2", lhs: "sum(i, 1, n, i)", rhs: "n(n + 1)/2", base: 1, from: 1, to: 12, expect_all: true}
+      - {label: "1 + 2 + 4 + … + 2ⁿ = 2ⁿ⁺¹ − 1", claim: "sum(i, 0, n, 2^i) = 2^(n + 1) - 1", lhs: "sum(i, 0, n, 2^i)", rhs: "2^(n + 1) - 1", base: 0, from: 0, to: 12, expect_all: true}
+      - {label: "Noto'g'ri: 1 + … + n = (n² + n + 2)/2", claim: "sum(i, 1, n, i) = (n^2 + n + 2)/2", lhs: "sum(i, 1, n, i)", rhs: "(n^2 + n + 2)/2", base: 1, from: 1, to: 12, expect_first_false: 1}
+  source_refs: [M07-S33, M07-S36, M07-L-7.2.1, M07-L-7.2.2, M07-L-EX-7.2-01, M07-L-EX-7.2-02]
+
+M07-IC-05:
+  type: induction-lab
+  title: "Induksiya asosini tanlash: tengsizliklar"
+  purpose: "Tengsizlik kichik n larda yolg'on bo'lishi mumkin. Jadvaldan eng kichik asos b ni toping va uni maydonga yozing: b dan boshlab barcha qatorlar rost bo'ladi."
+  config:
+    var: n
+    claim: "2^n < n!"
+    lhs: "2^n"
+    rhs: "n!"
+    base: 4
+    from: 0
+    to: 15
+    expect_least_base: 4
+    presets:
+      - {label: "2ⁿ < n! (6-misol)", claim: "2^n < n!", lhs: "2^n", rhs: "n!", base: 4, from: 0, to: 15, expect_least_base: 4}
+      - {label: "3ⁿ < n!", claim: "3^n < n!", lhs: "3^n", rhs: "n!", base: 1, from: 0, to: 15, expect_least_base: 7}
+      - {label: "n³ < 3ⁿ", claim: "n^3 < 3^n", lhs: "n^3", rhs: "3^n", base: 1, from: 0, to: 15, expect_least_base: 4}
+      - {label: "n < 2ⁿ (5-misol)", claim: "n < 2^n", lhs: "n", rhs: "2^n", base: 0, from: 0, to: 15, expect_least_base: 0}
+  source_refs: [M07-S37, M07-L-7.2.4, M07-L-EX-7.2-05, M07-L-EX-7.2-06]

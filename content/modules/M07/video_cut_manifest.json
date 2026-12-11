@@ -1,0 +1,834 @@
+{
+  "module": "M07",
+  "original_video": {
+    "id": "M07-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M07-SEG-01",
+      "video_id": "M07-VID-01",
+      "title": "Kirish: nega „ko'p misolda tekshirdim” — isbot emas?",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.1"
+      ],
+      "learning_outcomes": [
+        "M07-LO1",
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-01.vtt",
+      "exercise_ids": [
+        "M07-ML-01-E1",
+        "M07-ML-01-E2",
+        "M07-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-02",
+      "video_id": "M07-VID-02",
+      "title": "Asosiy atamalar: teorema, aksioma, lemma, natija, gipoteza",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S05",
+        "M07-S06",
+        "M07-S07"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.2"
+      ],
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-02.vtt",
+      "exercise_ids": [
+        "M07-ML-02-E1",
+        "M07-ML-02-E2",
+        "M07-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-03",
+      "video_id": "M07-VID-03",
+      "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S08"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.3",
+        "M07-L-7.1.4"
+      ],
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-03.vtt",
+      "exercise_ids": [
+        "M07-ML-03-E1",
+        "M07-ML-03-E2",
+        "M07-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-04",
+      "video_id": "M07-VID-04",
+      "title": "To'g'ridan-to'g'ri isbot",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S09",
+        "M07-S10"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.5",
+        "M07-L-DEF-01",
+        "M07-L-EX-7.1-01",
+        "M07-L-EX-7.1-02"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-04.vtt",
+      "exercise_ids": [
+        "M07-ML-04-E1",
+        "M07-ML-04-E2",
+        "M07-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-05",
+      "video_id": "M07-VID-05",
+      "title": "Misol: ikki ratsional sonning yig'indisi",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S11"
+      ],
+      "lecture_refs": [
+        "M07-L-DEF-02",
+        "M07-L-EX-7.1-08"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-05.vtt",
+      "exercise_ids": [
+        "M07-ML-05-E1",
+        "M07-ML-05-E2",
+        "M07-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-06",
+      "video_id": "M07-VID-06",
+      "title": "Kontrapozitsiya yordamida isbotlash",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S12",
+        "M07-S13"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.6",
+        "M07-L-EX-7.1-03"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-06.vtt",
+      "exercise_ids": [
+        "M07-ML-06-E1",
+        "M07-ML-06-E2",
+        "M07-ML-06-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-07",
+      "video_id": "M07-VID-07",
+      "title": "Qachon kontrapozitsiya qulay?",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S14"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-04",
+        "M07-L-EX-7.1-09"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-07.vtt",
+      "exercise_ids": [
+        "M07-ML-07-E1",
+        "M07-ML-07-E2",
+        "M07-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-08",
+      "video_id": "M07-VID-08",
+      "title": "Bo'sh va trivial isbotlar",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S15"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-05",
+        "M07-L-EX-7.1-06",
+        "M07-L-EX-7.1-07"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-08.vtt",
+      "exercise_ids": [
+        "M07-ML-08-E1",
+        "M07-ML-08-E2",
+        "M07-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-09",
+      "video_id": "M07-VID-09",
+      "title": "Kichik isbotlash strategiyasi",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S16"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-09.vtt",
+      "exercise_ids": [
+        "M07-ML-09-E1",
+        "M07-ML-09-E2",
+        "M07-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-10",
+      "video_id": "M07-VID-10",
+      "title": "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari (faqat video)",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S17",
+        "M07-S18"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M07-SEG-11",
+      "video_id": "M07-VID-11",
+      "title": "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyili",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S19",
+        "M07-S20"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.7",
+        "M07-L-EX-7.1-10",
+        "M07-L-EX-7.1-12"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-11.vtt",
+      "exercise_ids": [
+        "M07-ML-11-E1",
+        "M07-ML-11-E2",
+        "M07-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-12",
+      "video_id": "M07-VID-12",
+      "title": "Klassika: √2 irratsional",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S21"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-11"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-12.vtt",
+      "exercise_ids": [
+        "M07-ML-12-E1",
+        "M07-ML-12-E2",
+        "M07-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-13",
+      "video_id": "M07-VID-13",
+      "title": "Raymond Smullyan va ritsarlar oroli",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S22"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-13.vtt",
+      "exercise_ids": [
+        "M07-ML-13-E1",
+        "M07-ML-13-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-14",
+      "video_id": "M07-VID-14",
+      "title": "Ekvivalentlik isbotlari",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S23",
+        "M07-S24"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-13",
+        "M07-L-EX-7.1-14"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-14.vtt",
+      "exercise_ids": [
+        "M07-ML-14-E1",
+        "M07-ML-14-E2",
+        "M07-ML-14-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-15",
+      "video_id": "M07-VID-15",
+      "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S25"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-15"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-15.vtt",
+      "exercise_ids": [
+        "M07-ML-15-E1",
+        "M07-ML-15-E2",
+        "M07-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-16",
+      "video_id": "M07-VID-16",
+      "title": "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol (faqat video)",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S26",
+        "M07-S27"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-16.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M07-SEG-17",
+      "video_id": "M07-VID-17",
+      "title": "„1 = 2” isboti: xato qayerda?",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S28",
+        "M07-S29"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.8",
+        "M07-L-EX-7.1-16"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-17.vtt",
+      "exercise_ids": [
+        "M07-ML-17-E1",
+        "M07-ML-17-E2",
+        "M07-ML-17-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-18",
+      "video_id": "M07-VID-18",
+      "title": "Mantiqiy xatolar va aylanma mantiq",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S30"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-17",
+        "M07-L-EX-7.1-18",
+        "M07-L-EX-7.1-19",
+        "M07-L-7.1.9"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-18.vtt",
+      "exercise_ids": [
+        "M07-ML-18-E1",
+        "M07-ML-18-E2",
+        "M07-ML-18-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-19",
+      "video_id": "M07-VID-19",
+      "title": "Aqliy hujum: qaysi usul?",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S31"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.10"
+      ],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-19.vtt",
+      "exercise_ids": [
+        "M07-ML-19-E1",
+        "M07-ML-19-E2",
+        "M07-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-20",
+      "video_id": "M07-VID-20",
+      "title": "Cheksiz narvon va dominolar",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S32",
+        "M07-S33"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2",
+        "M07-L-7.2.1",
+        "M07-L-FIG-7.2.1",
+        "M07-L-FIG-7.2.2"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-20.vtt",
+      "exercise_ids": [
+        "M07-ML-20-E1",
+        "M07-ML-20-E2",
+        "M07-ML-20-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-21",
+      "video_id": "M07-VID-21",
+      "title": "Matematik induksiya prinsipi",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S34"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.2",
+        "M07-L-7.2.3"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-21.vtt",
+      "exercise_ids": [
+        "M07-ML-21-E1",
+        "M07-ML-21-E2",
+        "M07-ML-21-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-22",
+      "video_id": "M07-VID-22",
+      "title": "Induksiya bo'yicha isbot shabloni",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S35"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.5",
+        "M07-L-7.2.7",
+        "M07-L-EX-7.2-01"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-22.vtt",
+      "exercise_ids": [
+        "M07-ML-22-E1",
+        "M07-ML-22-E2",
+        "M07-ML-22-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-23",
+      "video_id": "M07-VID-23",
+      "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S36"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.6",
+        "M07-L-EX-7.2-02"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-23.vtt",
+      "exercise_ids": [
+        "M07-ML-23-E1",
+        "M07-ML-23-E2",
+        "M07-ML-23-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-24",
+      "video_id": "M07-VID-24",
+      "title": "Geometrik progressiya va tengsizliklar",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S37"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.4",
+        "M07-L-EX-7.2-03",
+        "M07-L-EX-7.2-04",
+        "M07-L-EX-7.2-05",
+        "M07-L-EX-7.2-06"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-24.vtt",
+      "exercise_ids": [
+        "M07-ML-24-E1",
+        "M07-ML-24-E2",
+        "M07-ML-24-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-25",
+      "video_id": "M07-VID-25",
+      "title": "Bo'linuvchanlik va xato induksiya",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S38"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.2-07",
+        "M07-L-EX-7.2-08"
+      ],
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-25.vtt",
+      "exercise_ids": [
+        "M07-ML-25-E1",
+        "M07-ML-25-E2",
+        "M07-ML-25-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-26",
+      "video_id": "M07-VID-26",
+      "title": "V-3. Matematik induksiya (faqat video)",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S39",
+        "M07-S40"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-26.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M07-SEG-27",
+      "video_id": "M07-VID-27",
+      "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S41"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.8"
+      ],
+      "learning_outcomes": [
+        "M07-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-27.vtt",
+      "exercise_ids": [
+        "M07-ML-27-E1",
+        "M07-ML-27-E2",
+        "M07-ML-27-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M07-SEG-28",
+      "video_id": "M07-VID-28",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M07-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M07-S42",
+        "M07-S43",
+        "M07-S44",
+        "M07-S45"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.9"
+      ],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M07-VID-28.vtt",
+      "exercise_ids": [
+        "M07-ML-28-E1",
+        "M07-ML-28-E2",
+        "M07-ML-28-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

@@ -1,0 +1,1533 @@
+{
+  "module": "M07",
+  "source": "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 104,
+  "student_pages": 81,
+  "rendered_deck_pages": 104,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n7-Mavzu: Isbotlash usullari\n[1mm]\nva matematik induksiya\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M07-S01",
+      "segment_id": "M07-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M07-S02",
+      "segment_id": "M07-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "Mulohazalar, $p\\to q$ va uning kontrapozitivi $\\neg q\\to\\neg p$, predikatlar va kvantorlar.\n[1mm]\nBugun: shu vositalar bilan matematik tasdiqlarni qat'iy asoslashni o'rganamiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Isbot nima? Teorema, lemma, natija, gipoteza\n• To'g'ridan-to'g'ri isbot\n• Kontrapozitsiya; bo'sh va trivial isbotlar\n• Qarama-qarshilik; ekvivalentlik isbotlari; kontrmisollar\n• Isbotlardagi tipik xatolar\n• Matematik induksiya: prinsip, shablon, misollar\n• Amaliy keys: dastur to'g'riligini isbotlash\nMulohazalar, $p\\to q$ va uning kontrapozitivi $\\neg q\\to\\neg p$, predikatlar va kvantorlar.\n[1mm]\nBugun: shu vositalar bilan matematik tasdiqlarni qat'iy asoslashni o'rganamiz.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M07-S03",
+      "segment_id": "M07-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Nega „ko'p misolda tekshirdim” — isbot emas?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Isbot — tasdiqning barcha hollarda to'g'riligini asoslovchi qat'iy, mantiqan to'g'ri argument."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — QAYERDA KERAK?",
+          "label": "— QAYERDA KERAK?",
+          "appears_at_step": 1,
+          "text": "• dasturlar va algoritmlar to'g'riligini isbotlash;\n• kriptografik protokollar xavfsizligi;\n• sun'iy intellektda avtomatik xulosa chiqarish;\n• tizim spetsifikatsiyalarining ziddiyatsizligi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Euler ko'phadi: \\ $f(n)=n^2+n+41$.\n$n$ | 0 | 1 | 2 | 3 | $\\dots$ | 39\n$f(n)$ | 41 | 43 | 47 | 53 | $\\dots$ | 1601\nHammasi tub sonlar! „Demak, $f(n)$ har doim tub”?\n\\[\nf(40)=40^2+40+41=1681=41^2.\n\\]\n40 ta muvaffaqiyatli tekshiruv — isbot emas, bitta kontrmisol esa tasdiqni yiqitadi.\nIsbot — tasdiqning barcha hollarda to'g'riligini asoslovchi qat'iy, mantiqan to'g'ri argument.\n• dasturlar va algoritmlar to'g'riligini isbotlash;\n• kriptografik protokollar xavfsizligi;\n• sun'iy intellektda avtomatik xulosa chiqarish;\n• tizim spetsifikatsiyalarining ziddiyatsizligi.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M07-S04",
+      "segment_id": "M07-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Isbot va asosiy atamalar",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Isbot va asosiy atamalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nIsbot va asosiy atamalar",
+      "id": "M07-S05",
+      "segment_id": "M07-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Asosiy atamalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Isbot va asosiy atamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ISBOT TARKIBI",
+          "label": "— ISBOT TARKIBI",
+          "appears_at_step": 1,
+          "text": "Isbot quyidagilardan foydalanadi:\n• teorema shartlari (gipotezalar);\n• aksiomalar va ta'riflar;\n• avval isbotlangan teoremalar;\n• xulosa chiqarish qoidalari."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Rasmiy isbotda har bir qadam va qoida yoziladi; norasmiy isbot inson o'qishi uchun: ba'zi qadamlar birlashtiriladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Teorema | to'g'riligi isbotlangan muhim tasdiq\nAksioma | isbotsiz to'g'ri deb qabul qilinadigan tasdiq (postulat)\nLemma | boshqa natijani isbotlash uchun yordamchi teorema\nNatija | teoremadan bevosita kelib chiqadigan tasdiq\nGipoteza | to'g'ri deb taxmin qilingan, ammo hali isbotlanmagan tasdiq\nIsbot quyidagilardan foydalanadi:\n• teorema shartlari (gipotezalar);\n• aksiomalar va ta'riflar;\n• avval isbotlangan teoremalar;\n• xulosa chiqarish qoidalari.\nRasmiy isbotda har bir qadam va qoida yoziladi; norasmiy isbot inson o'qishi uchun: ba'zi qadamlar birlashtiriladi.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M07-S06",
+      "segment_id": "M07-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Aristotel: deduktiv isbot g'oyasining asoschisi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Isbot va asosiy atamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — SILLOGIZM",
+          "label": "— SILLOGIZM",
+          "appears_at_step": 1,
+          "text": "Barcha odamlar o'lishi muqarrar. Suqrot — odam. \\ $\\Rightarrow$ \\ Suqrot o'lishi muqarrar."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Aristotel]\n[1mm]\nAristotel\n(mil.\\ av.\\ 384–322)\n• Stagirada tug'ilgan; Platon Akademiyasida $\\approx$20 yil tahsil olgan va dars bergan;\n• Iskandar Zulqarnaynning ustozi; Afinada Litsey maktabini asos solgan;\n• mantiqqa oid asarlari „Organon” („qurol”) nomi bilan to'plangan;\n• sillogizmlar nazariyasi: ikki asosdan xulosa albatta kelib chiqadigan mulohaza shakllari.\nBarcha odamlar o'lishi muqarrar. Suqrot — odam. \\ $\\Rightarrow$ \\ Suqrot o'lishi muqarrar.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M07-S07",
+      "segment_id": "M07-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Isbot va asosiy atamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — ISBOT REJASI",
+          "label": "— ISBOT REJASI",
+          "appears_at_step": 1,
+          "text": "$\\forall x\\,(P(x)\\to Q(x))$ ni isbotlash uchun:\n• sohadan ixtiyoriy $c$ olinadi;\n• $P(c)\\to Q(c)$ isbotlanadi;\n• umumlashtirish qoidasi: hamma $x$ uchun to'g'ri."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — $p\\to q$ ESLATMA",
+          "label": "— $p\\to q$ ESLATMA",
+          "appears_at_step": 1,
+          "text": "$p\\to q$ faqat $p$ rost va $q$ yolg'on bo'lganda yolg'on. Demak, $p$ rost bo'lganda $q$ ham rost ekanini ko'rsatish kifoya."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — „ANIQKI” SO'ZI",
+          "label": "— „ANIQKI” SO'ZI",
+          "appears_at_step": 1,
+          "text": "„Aniqki”, „ravshanki” — o'quvchi o'zi to'ldirishi kutilgan tashlab ketilgan qadamlar belgisi. O'z isbotlaringizda bunday „bo'shliq” qoldirmang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "„Agar $x>y$ bo'lsa ($x,y$ — musbat haqiqiy sonlar), u holda $x^2>y^2$”\n[1mm] aslida:\n\\[\nx\\, y\\,((x>y)(x^2>y^2)).\n\\]\n$\\forall x\\,(P(x)\\to Q(x))$ ni isbotlash uchun:\n• sohadan ixtiyoriy $c$ olinadi;\n• $P(c)\\to Q(c)$ isbotlanadi;\n• umumlashtirish qoidasi: hamma $x$ uchun to'g'ri.\n$p\\to q$ faqat $p$ rost va $q$ yolg'on bo'lganda yolg'on. Demak, $p$ rost bo'lganda $q$ ham rost ekanini ko'rsatish kifoya.\n„Aniqki”, „ravshanki” — o'quvchi o'zi to'ldirishi kutilgan tashlab ketilgan qadamlar belgisi. O'z isbotlaringizda bunday „bo'shliq” qoldirmang.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M07-S08",
+      "segment_id": "M07-SEG-03",
+      "image": null
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. To'g'ridan-to'g'ri isbot",
+      "video_frame": 9,
+      "student_frame": 8,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "To'g'ridan-to'g'ri isbot"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nTo'g'ridan-to'g'ri isbot",
+      "id": "M07-S09",
+      "segment_id": "M07-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "To'g'ridan-to'g'ri isbot: $p$ dan $q$ ga yo'l",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "To'g'ridan-to'g'ri isbot"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — JUFT VA TOQ",
+          "label": "— JUFT VA TOQ",
+          "appears_at_step": 1,
+          "text": "$n$ juft $\\iff$ $n=2k$; $n$ toq $\\iff$ $n=2k+1$ \\ ($k\\in\\Z$)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 1-misol",
+          "label": "— 1-misol",
+          "appears_at_step": 1,
+          "text": "Agar $n$ toq bo'lsa, $n^2$ toq.\n• <1-> $n$ toq $\\Rightarrow$ $n=2k+1$;\n• <2-> $n^2=4k^2+4k+1=2(2k^2+2k)+1$;\n• <3-> $n^2=2m+1$, \\ $m=2k^2+2k\\in\\Z$ $\\Rightarrow$ toq."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 2-misol",
+          "label": "— 2-misol",
+          "appears_at_step": 4,
+          "text": "$m=s^2$, $n=t^2$ $\\Rightarrow$ $mn=s^2t^2=\\hm{(st)^2}$ — to'la kvadrat."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n$n$ juft $\\iff$ $n=2k$; $n$ toq $\\iff$ $n=2k+1$ \\ ($k\\in\\Z$).\nAgar $n$ toq bo'lsa, $n^2$ toq.\n• <1-> $n$ toq $\\Rightarrow$ $n=2k+1$;\n• <2-> $n^2=4k^2+4k+1=2(2k^2+2k)+1$;\n• <3-> $n^2=2m+1$, \\ $m=2k^2+2k\\in\\Z$ $\\Rightarrow$ toq.\n$m=s^2$, $n=t^2$ $\\Rightarrow$ $mn=s^2t^2=\\hm{(st)^2}$ — to'la kvadrat.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M07-S10",
+      "segment_id": "M07-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Misol: ikki ratsional sonning yig'indisi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "To'g'ridan-to'g'ri isbot"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$r$ ratsional $\\iff$ $r=\\dfrac pq$, \\ $p,q\\in\\Z$, $q\\ne0$. \\ Aks holda irratsional."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 8-misol",
+          "label": "— 8-misol",
+          "appears_at_step": 1,
+          "text": "$r=\\dfrac pq$, $s=\\dfrac tu$ ($q,u\\ne0$):\n\\[\nr+s=pu+qtqu, qu0 .\n\\]\nSurat va maxraj butun $\\Rightarrow$ $r+s$ ratsional."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "To'g'ridan-to'g'ri isbotni ta'riflarni yoyib yozishdan boshlang: „toq” $\\to$ $2k+1$, „ratsional” $\\to$ $p/q$, „to'la kvadrat” $\\to$ $s^2$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — 1 DAQIQA",
+          "label": "— 1 DAQIQA",
+          "appears_at_step": 1,
+          "text": "Ikki toq sonning ko'paytmasi toq ekanini isbotlang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$r$ ratsional $\\iff$ $r=\\dfrac pq$, \\ $p,q\\in\\Z$, $q\\ne0$. \\ Aks holda irratsional.\n$r=\\dfrac pq$, $s=\\dfrac tu$ ($q,u\\ne0$):\n\\[\nr+s=pu+qtqu, qu0 .\n\\]\nSurat va maxraj butun $\\Rightarrow$ $r+s$ ratsional.\nTo'g'ridan-to'g'ri isbotni ta'riflarni yoyib yozishdan boshlang: „toq” $\\to$ $2k+1$, „ratsional” $\\to$ $p/q$, „to'la kvadrat” $\\to$ $s^2$.\nIkki toq sonning ko'paytmasi toq ekanini isbotlang.\n$(2a+1)(2b+1)=4ab+2a+2b+1=2(2ab+a+b)+1$.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M07-S11",
+      "segment_id": "M07-SEG-05",
+      "image": null
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Kontrapozitsiya, bo'sh va trivial isbot",
+      "video_frame": 12,
+      "student_frame": 11,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nKontrapozitsiya, bo'sh va trivial isbot",
+      "id": "M07-S12",
+      "segment_id": "M07-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Kontrapozitsiya yordamida isbotlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — STRATEGIYA",
+          "label": "— STRATEGIYA",
+          "appears_at_step": 1,
+          "text": "$\\neg q$ ni faraz qilamiz va $\\neg p$ kelib chiqishini to'g'ridan-to'g'ri isbotlaymiz."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "„Agar yomg'ir yog'sa, yo'l ho'l”. Kontrapozitiv: „Agar yo'l quruq bo'lsa, yomg'ir yog'magan” — xuddi shu ma'no."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 3-misol",
+          "label": "— 3-misol",
+          "appears_at_step": 1,
+          "text": "Agar $3n+2$ toq bo'lsa, $n$ toq.\n• <1-> To'g'ridan-to'g'ri: $3n+2=2k+1$ $\\Rightarrow$ $3n=2k-1$ — boshi berk ko'cha;\n• <2-> $\\neg q$: $n$ juft, $n=2k$;\n• <3-> $3n+2=6k+2=2(3k+1)$ — juft, ya'ni $\\neg p$;\n• <4-> $\\neg q\\to\\neg p$ isbotlandi $\\Rightarrow$ p q."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n(p q)\\ \\ ( q p)\n\\]\n$\\neg q$ ni faraz qilamiz va $\\neg p$ kelib chiqishini to'g'ridan-to'g'ri isbotlaymiz.\n„Agar yomg'ir yog'sa, yo'l ho'l”. Kontrapozitiv: „Agar yo'l quruq bo'lsa, yomg'ir yog'magan” — xuddi shu ma'no.\nAgar $3n+2$ toq bo'lsa, $n$ toq.\n• <1-> To'g'ridan-to'g'ri: $3n+2=2k+1$ $\\Rightarrow$ $3n=2k-1$ — boshi berk ko'cha;\n• <2-> $\\neg q$: $n$ juft, $n=2k$;\n• <3-> $3n+2=6k+2=2(3k+1)$ — juft, ya'ni $\\neg p$;\n• <4-> $\\neg q\\to\\neg p$ isbotlandi $\\Rightarrow$ p q.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M07-S13",
+      "segment_id": "M07-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Yana ikki misol: qachon kontrapozitsiya qulay?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 4-misol",
+          "label": "— 4-misol",
+          "appears_at_step": 1,
+          "text": "$n=ab$ ($a,b>0$) $\\Rightarrow$ $a\\le\\sqrt n$ yoki $b\\le\\sqrt n$.\n• <1-> $\\neg q$: $a>\\sqrt n$ va $b>\\sqrt n$ (De Morgan);\n• <2-> ko'paytiramiz: $ab>\\sqrt n\\cdot\\sqrt n=n$;\n• <3-> demak $ab\\ne n$ — bu $\\neg p$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 9-misol",
+          "label": "— 9-misol",
+          "appears_at_step": 1,
+          "text": "$n^2$ toq $\\Rightarrow$ $n$ toq.\n• <4-> to'g'ridan-to'g'ri: $n=\\pm\\sqrt{2k+1}$ — foydasiz;\n• <5-> $n$ juft: $n=2k$ $\\Rightarrow$ $n^2=2(2k^2)$ juft."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — BELGI",
+          "label": "— BELGI",
+          "appears_at_step": 6,
+          "text": "Gipotezada „$x$ irratsional”, „$x\\ne0$”, „toq emas” kabi inkor shakli bo'lsa yoki $n$ ildiz ostida qolsa — kontrapozitsiyani sinab ko'ring."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n=ab$ ($a,b>0$) $\\Rightarrow$ $a\\le\\sqrt n$ yoki $b\\le\\sqrt n$.\n• <1-> $\\neg q$: $a>\\sqrt n$ va $b>\\sqrt n$ (De Morgan);\n• <2-> ko'paytiramiz: $ab>\\sqrt n\\cdot\\sqrt n=n$;\n• <3-> demak $ab\\ne n$ — bu $\\neg p$.\n$n^2$ toq $\\Rightarrow$ $n$ toq.\n• <4-> to'g'ridan-to'g'ri: $n=\\pm\\sqrt{2k+1}$ — foydasiz;\n• <5-> $n$ juft: $n=2k$ $\\Rightarrow$ $n^2=2(2k^2)$ juft.\nGipotezada „$x$ irratsional”, „$x\\ne0$”, „toq emas” kabi inkor shakli bo'lsa yoki $n$ ildiz ostida qolsa — kontrapozitsiyani sinab ko'ring.",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M07-S14",
+      "segment_id": "M07-SEG-07",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bo'sh va trivial isbotlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BO'SH ISBOT",
+          "label": "— BO'SH ISBOT",
+          "appears_at_step": 1,
+          "text": "$p$ yolg'on ekani ko'rsatilsa, $p\\to q$ avtomatik rost."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 5- va 6-misollar",
+          "label": "— 5- va 6-misollar",
+          "appears_at_step": 1,
+          "text": "$P(n)$: „Agar $n>1$ bo'lsa, $n^2>n$”. \\ $P(0)$: „$0>1$ $\\Rightarrow$ ” — shart yolg'on $\\Rightarrow$ P(0) rost.\n[1mm]\n„$10\\le n\\le15$ bo'lgan to'la kvadrat $n$ to'la kub ham” — bunday $n$ yo'q ($9<n<16$), tasdiq bo'shdan rost."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TRIVIAL ISBOT",
+          "label": "— TRIVIAL ISBOT",
+          "appears_at_step": 1,
+          "text": "$q$ rost ekani ko'rsatilsa, $p\\to q$ rost (gipoteza kerak emas)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 7-misol",
+          "label": "— 7-misol",
+          "appears_at_step": 1,
+          "text": "$P(0)$: „Agar $a\\ge b$ bo'lsa, $a^0\\ge b^0$”. \\ $a^0=b^0=1$ — xulosa rost $\\Rightarrow$ P(0) rost."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikkalasi ham matematik induksiyaning asos qadamida tez-tez uchraydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ yolg'on ekani ko'rsatilsa, $p\\to q$ avtomatik rost.\n$P(n)$: „Agar $n>1$ bo'lsa, $n^2>n$”. \\ $P(0)$: „$0>1$ $\\Rightarrow$ ” — shart yolg'on $\\Rightarrow$ P(0) rost.\n[1mm]\n„$10\\le n\\le15$ bo'lgan to'la kvadrat $n$ to'la kub ham” — bunday $n$ yo'q ($9<n<16$), tasdiq bo'shdan rost.\n$q$ rost ekani ko'rsatilsa, $p\\to q$ rost (gipoteza kerak emas).\n$P(0)$: „Agar $a\\ge b$ bo'lsa, $a^0\\ge b^0$”. \\ $a^0=b^0=1$ — xulosa rost $\\Rightarrow$ P(0) rost.\nIkkalasi ham matematik induksiyaning asos qadamida tez-tez uchraydi.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M07-S15",
+      "segment_id": "M07-SEG-08",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Kichik isbotlash strategiyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Usul tanlash — tajriba masalasi. Avval eng sodda yo'lni sinang; „inkor” shaklidagi shartlar bilvosita isbotga ishora qiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\nUsul tanlash — tajriba masalasi. Avval eng sodda yo'lni sinang; „inkor” shaklidagi shartlar bilvosita isbotga ishora qiladi.",
+      "video_frame": 16,
+      "student_frame": 15,
+      "id": "M07-S16",
+      "segment_id": "M07-SEG-09",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 17,
+      "student_frame": null,
+      "id": "M07-S17",
+      "segment_id": "M07-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Kontrapozitsiya, bo'sh va trivial isbot"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 18,
+      "student_frame": null,
+      "id": "M07-S18",
+      "segment_id": "M07-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Qarama-qarshilik, ekvivalentlik, kontrmisol",
+      "video_frame": 19,
+      "student_frame": 16,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nQarama-qarshilik, ekvivalentlik, kontrmisol",
+      "id": "M07-S19",
+      "segment_id": "M07-SEG-11",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Qarama-qarshilik yordamida isbotlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — SHARTLI TASDIQ UCHUN",
+          "label": "— SHARTLI TASDIQ UCHUN",
+          "appears_at_step": 1,
+          "text": "$(p\\to q)\\equiv\\bigl((p\\wedge\\neg q)\\to\\mathbf F\\bigr)$: $p$ va $\\neg q$ ni birga faraz qilib, ziddiyat topiladi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 10-misol: Dirixle tamoyili",
+          "label": "— 10-misol: Dirixle tamoyili",
+          "appears_at_step": 1,
+          "text": "Ixtiyoriy 22 kunning kamida 4 tasi haftaning bir kuniga tushadi.\n• <2-> $\\neg p$: har bir hafta kuniga ko'pi bilan 3 kun;\n• <3-> unda jami $\\le 7\\cdot3=21$ kun;\n• <4-> lekin 22 kun tanlangan — ziddiyat."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 5,
+          "text": "367 kishilik guruhda tug'ilgan kuni bir xil bo'lgan ikki kishi albatta bor (yilda ko'pi bilan 366 kun)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ ni isbotlash uchun $\\neg p$ ni faraz qilamiz va\n\\[\np\\ \\ (r r)\n\\]\nni ko'rsatamiz. $r\\wedge\\neg r$ har doim yolg'on $\\Rightarrow$ $\\neg p$ yolg'on $\\Rightarrow$ $p$ rost.\n$(p\\to q)\\equiv\\bigl((p\\wedge\\neg q)\\to\\mathbf F\\bigr)$: $p$ va $\\neg q$ ni birga faraz qilib, ziddiyat topiladi.\nIxtiyoriy 22 kunning kamida 4 tasi haftaning bir kuniga tushadi.\n• <2-> $\\neg p$: har bir hafta kuniga ko'pi bilan 3 kun;\n• <3-> unda jami $\\le 7\\cdot3=21$ kun;\n• <4-> lekin 22 kun tanlangan — ziddiyat.\n367 kishilik guruhda tug'ilgan kuni bir xil bo'lgan ikki kishi albatta bor (yilda ko'pi bilan 366 kun).",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M07-S20",
+      "segment_id": "M07-SEG-11",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Klassika: $\\sqrt2$ irratsional (11-misol)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — TUZILISH",
+          "label": "— TUZILISH",
+          "appears_at_step": 1,
+          "text": "$r$: „$2$ soni $a$ va $b$ ning umumiy bo'luvchisi”. \\ Isbot $\\neg p\\to(r\\wedge\\neg r)$ ni ko'rsatdi."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'ZINGIZ",
+          "label": "— O'ZINGIZ",
+          "appears_at_step": 1,
+          "text": "Xuddi shu yo'l bilan $\\sqrt3$ irratsional ekanini isbotlang. Qaysi joyda „juft” o'rniga „$3$ ga bo'linadi” kerak?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• <1-> $\\neg p$: $\\sqrt2=\\dfrac ab$, kasr qisqarmas;\n• <2-> kvadratga: $2b^2=a^2$ $\\Rightarrow$ $a^2$ juft $\\Rightarrow$ $a$ juft (12-mashq), $a=2c$;\n• <3-> $2b^2=4c^2$ $\\Rightarrow$ $b^2=2c^2$ $\\Rightarrow$ $b$ juft;\n• <4-> $2\\mid a$ va $2\\mid b$ — „qisqarmas” shartiga zid;\n• <5-> demak, $\\sqrt2$ irratsional.\n$r$: „$2$ soni $a$ va $b$ ning umumiy bo'luvchisi”. \\ Isbot $\\neg p\\to(r\\wedge\\neg r)$ ni ko'rsatdi.\nXuddi shu yo'l bilan $\\sqrt3$ irratsional ekanini isbotlang. Qaysi joyda „juft” o'rniga „$3$ ga bo'linadi” kerak?",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M07-S21",
+      "segment_id": "M07-SEG-12",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Raymond Smullyan va ritsarlar oroli",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — JUMBOQ",
+          "label": "— JUMBOQ",
+          "appears_at_step": 1,
+          "text": "Ritsar doim rost, yolg'onchi doim yolg'on gapiradi. \\ $A$: „$B$ — ritsar”. \\ $B$: „Biz har xil toifadamiz”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: R.\nSmullyan]\n[1mm]\nRaymond Smullyan\n(1919–2017)\nMatematik mantiqshunos, fokuschi va pianinochi; Prinstonda A.\\,Church rahbarligida PhD (1959). Gyodel teoremalari bo'yicha ishlagan; What Is the Name of This Book?, To Mock a Mockingbird jumboq kitoblari muallifi.\nRitsar doim rost, yolg'onchi doim yolg'on gapiradi. \\ $A$: „$B$ — ritsar”. \\ $B$: „Biz har xil toifadamiz”.\n• <2-> Faraz: $A$ ritsar $\\Rightarrow$ $B$ ritsar $\\Rightarrow$ „har xil” rost — lekin ikkalasi ritsar: ziddiyat;\n• <3-> demak $A$ yolg'onchi $\\Rightarrow$ $B$ ritsar emas $\\Rightarrow$ $B$ yolg'onchi;\n• <4-> tekshiruv: $B$ ning gapi haqiqatan yolg'on. Javob: ikkalasi yolg'onchi.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M07-S22",
+      "segment_id": "M07-SEG-13",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Ekvivalentlik isbotlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 13-misol",
+          "label": "— 13-misol",
+          "appears_at_step": 1,
+          "text": "$n$ toq $\\iff$ $n^2$ toq: \\ $\\to$ (1-misol, to'g'ridan-to'g'ri), \\ $\\leftarrow$ (9-misol, kontrapozitsiya)."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — BIR NECHTA TASDIQ",
+          "label": "— BIR NECHTA TASDIQ",
+          "appears_at_step": 1,
+          "text": "$p_1,\\dots,p_n$ ekvivalent $\\iff$ $p_1\\to p_2\\to\\dots\\to p_n\\to p_1$. \\ Zanjir: $n$ ta implikatsiya (barcha juftlar: $n^2-n$)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 14-misol",
+          "label": "— 14-misol",
+          "appears_at_step": 1,
+          "text": "$p_1$: $n$ juft; \\ $p_2$: $n-1$ toq; \\ $p_3$: $n^2$ juft.\n• <2-> $p_1\\to p_2$: $n-1=2(k-1)+1$;\n• <3-> $p_2\\to p_3$: $n=2k+2$, $n^2=2(2k^2+4k+2)$;\n• <4-> $p_3\\to p_1$: kontrapozitsiya — $n$ toq $\\Rightarrow$ $n^2$ toq (1-misol)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n(p q)\\ \\ (p q)(q p)\n\\]\n$n$ toq $\\iff$ $n^2$ toq: \\ $\\to$ (1-misol, to'g'ridan-to'g'ri), \\ $\\leftarrow$ (9-misol, kontrapozitsiya).\n$p_1,\\dots,p_n$ ekvivalent $\\iff$ $p_1\\to p_2\\to\\dots\\to p_n\\to p_1$. \\ Zanjir: $n$ ta implikatsiya (barcha juftlar: $n^2-n$).\n$p_1$: $n$ juft; \\ $p_2$: $n-1$ toq; \\ $p_3$: $n^2$ juft.\n• <2-> $p_1\\to p_2$: $n-1=2(k-1)+1$;\n• <3-> $p_2\\to p_3$: $n=2k+2$, $n^2=2(2k^2+4k+2)$;\n• <4-> $p_3\\to p_1$: kontrapozitsiya — $n$ toq $\\Rightarrow$ $n^2$ toq (1-misol).\n[rasm]",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M07-S23",
+      "segment_id": "M07-SEG-14",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "George Boole: mantiqdan algebraga",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — BUGUNGI DARSGA ALOQASI",
+          "label": "— BUGUNGI DARSGA ALOQASI",
+          "appears_at_step": 1,
+          "text": "Boole tufayli $(p\\leftrightarrow q)\\equiv(p\\to q)\\wedge(q\\to p)$ kabi ekvivalentliklarni hisoblash (rostlik jadvali) yo'li bilan tekshirish mumkin. Raqamli sxemalar ham aynan Bul algebrasiga tayanadi (5-mavzu)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: G.\nBoole]\n[1mm]\nGeorge Boole\n(1815–1864)\n• Linkolnda kambag'al oilada tug'ilgan; matematikani asosan mustaqil o'rgangan, 16 yoshidan o'qituvchi;\n• 1847: The Mathematical Analysis of Logic; 1854: The Laws of Thought;\n• 1849-yildan Irlandiyadagi Kork shahridagi Queen's College professori.\nBoole tufayli $(p\\leftrightarrow q)\\equiv(p\\to q)\\wedge(q\\to p)$ kabi ekvivalentliklarni hisoblash (rostlik jadvali) yo'li bilan tekshirish mumkin. Raqamli sxemalar ham aynan Bul algebrasiga tayanadi (5-mavzu).",
+      "video_frame": 24,
+      "student_frame": 21,
+      "id": "M07-S24",
+      "segment_id": "M07-SEG-14",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 15-misol",
+          "label": "— 15-misol",
+          "appears_at_step": 1,
+          "text": "„Har bir musbat butun son ikki kvadrat yig'indisi”.\n• <2-> $3$ dan kichik kvadratlar: $0,1$;\n• <3-> $0+0,\\ 0+1,\\ 1+1\\ne3$ $\\Rightarrow$ 3 — kontrmisol."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — 30 SONIYA",
+          "label": "— 30 SONIYA",
+          "appears_at_step": 1,
+          "text": "Qaysi tasdiqlar yolg'on? Kontrmisol keltiring.\n• Har bir tub son toq.\n• $n^2+n+41$ har doim tub.\n• $\\forall n\\in\\Z^+$: $2^n>n$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\forall x\\,P(x)$ yolg'on $\\iff$ $\\exists x\\,\\neg P(x)$ — kontrmisol.\n„Har bir musbat butun son ikki kvadrat yig'indisi”.\n• <2-> $3$ dan kichik kvadratlar: $0,1$;\n• <3-> $0+0,\\ 0+1,\\ 1+1\\ne3$ $\\Rightarrow$ 3 — kontrmisol.\nQaysi tasdiqlar yolg'on? Kontrmisol keltiring.\n• Har bir tub son toq.\n• $n^2+n+41$ har doim tub.\n• $\\forall n\\in\\Z^+$: $2^n>n$.\n1) yolg'on, $n=2$; \\ 2) yolg'on, $n=40$; \\ 3) rost — kontrmisol yo'q (keyin induksiya bilan isbotlaymiz).",
+      "video_frame": 25,
+      "student_frame": 22,
+      "id": "M07-S25",
+      "segment_id": "M07-SEG-15",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 26,
+      "student_frame": null,
+      "id": "M07-S26",
+      "segment_id": "M07-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qarama-qarshilik, ekvivalentlik, kontrmisol"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 27,
+      "student_frame": null,
+      "id": "M07-S27",
+      "segment_id": "M07-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Isbotlardagi xatolar",
+      "video_frame": 28,
+      "student_frame": 23,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Isbotlardagi xatolar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nIsbotlardagi xatolar",
+      "id": "M07-S28",
+      "segment_id": "M07-SEG-17",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "„$1=2$” isboti: xato qayerda? (16-misol)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Isbotlardagi xatolar"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — TOPING",
+          "label": "— TOPING",
+          "appears_at_step": 1,
+          "text": "Qaysi qadam noto'g'ri?"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — JAVOB",
+          "label": "— JAVOB",
+          "appears_at_step": 2,
+          "text": "5-qadam: $a=b$ bo'lgani uchun $a-b=0$, nolga bo'lish mumkin emas."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURLASHDA",
+          "label": "— DASTURLASHDA",
+          "appears_at_step": 3,
+          "text": "Xuddi shu xato kodda ZeroDivisionError yoki noto'g'ri natija beradi: bo'lishdan oldin maxraj $\\ne0$ ekanini tekshiring."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "| Qadam | Sabab\n1 | $a=b$ | berilgan\n2 | $a^2=ab$ | $a$ ga ko'paytirish\n3 | $a^2-b^2=ab-b^2$ | $b^2$ ni ayirish\n4 | $(a-b)(a+b)=b(a-b)$ | ko'paytuvchilarga ajratish\n5 | $a+b=b$$a+b=b$ | $(a-b)$ ga bo'lish\n6 | $2b=b$ | $a=b$ ni qo'yish\n7 | $2=1$ | $b$ ga bo'lish\nQaysi qadam noto'g'ri?\n5-qadam: $a=b$ bo'lgani uchun $a-b=0$, nolga bo'lish mumkin emas.\nXuddi shu xato kodda ZeroDivisionError yoki noto'g'ri natija beradi: bo'lishdan oldin maxraj $\\ne0$ ekanini tekshiring.",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M07-S29",
+      "segment_id": "M07-SEG-17",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiqiy xatolar (17–19-misollar)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Isbotlardagi xatolar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — XULOSANI TASDIQLASH",
+          "label": "— XULOSANI TASDIQLASH",
+          "appears_at_step": 1,
+          "text": "$p\\to q$ va $q$ dan $p$ chiqarish.\n[1mm]\n„$n>0\\Rightarrow n^2>0$; \\ $n^2>0$, demak $n>0$”.\n[1mm]\nKontrmisol: n=-1."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — GIPOTEZANI INKOR ETISH",
+          "label": "— GIPOTEZANI INKOR ETISH",
+          "appears_at_step": 1,
+          "text": "$p\\to q$ va $\\neg p$ dan $\\neg q$ chiqarish.\n[1mm]\n„$n>0\\Rightarrow n^2>0$; \\ $n\\le0$, demak $n^2\\le0$”.\n[1mm]\nKontrmisol: n=-1."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — AYLANMA MANTIQ",
+          "label": "— AYLANMA MANTIQ",
+          "appears_at_step": 1,
+          "text": "Isbotlanayotgan tasdiqni dalil sifatida ishlatish.\n[1mm]\n„$n^2=2k$. \\ $n=2l$ bo'lsin, demak $n$ juft” — $n=2l$ aynan isbotlanishi kerak edi."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "To'g'ri xulosa shakllari: $p,\\ p\\to q\\ \\vdash q$ (modus ponens) va $\\neg q,\\ p\\to q\\ \\vdash\\neg p$ (modus tollens). Qolgan „qisqa yo'llar” — xato."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p\\to q$ va $q$ dan $p$ chiqarish.\n[1mm]\n„$n>0\\Rightarrow n^2>0$; \\ $n^2>0$, demak $n>0$”.\n[1mm]\nKontrmisol: n=-1.\n$p\\to q$ va $\\neg p$ dan $\\neg q$ chiqarish.\n[1mm]\n„$n>0\\Rightarrow n^2>0$; \\ $n\\le0$, demak $n^2\\le0$”.\n[1mm]\nKontrmisol: n=-1.\nIsbotlanayotgan tasdiqni dalil sifatida ishlatish.\n[1mm]\n„$n^2=2k$. \\ $n=2l$ bo'lsin, demak $n$ juft” — $n=2l$ aynan isbotlanishi kerak edi.\nTo'g'ri xulosa shakllari: $p,\\ p\\to q\\ \\vdash q$ (modus ponens) va $\\neg q,\\ p\\to q\\ \\vdash\\neg p$ (modus tollens). Qolgan „qisqa yo'llar” — xato.",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M07-S30",
+      "segment_id": "M07-SEG-18",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Aqliy hujum: qaysi usul?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Isbotlardagi xatolar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — JUFTLIKDA, 4 DAQIQA",
+          "label": "— JUFTLIKDA, 4 DAQIQA",
+          "appears_at_step": 1,
+          "text": "Har bir tasdiq uchun eng qulay isbot usulini tanlang va bir jumlada asoslang.\n• Ikki juft sonning yig'indisi juft.\n• $n^2$ juft bo'lsa, $n$ juft.\n• $r^3+r+1=0$ tenglamaning ratsional ildizi yo'q.\n• $n$ juft $\\iff$ $7n+4$ juft.\n• Har bir musbat butun son uchta kvadrat yig'indisi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Har bir tasdiq uchun eng qulay isbot usulini tanlang va bir jumlada asoslang.\n• Ikki juft sonning yig'indisi juft.\n• $n^2$ juft bo'lsa, $n$ juft.\n• $r^3+r+1=0$ tenglamaning ratsional ildizi yo'q.\n• $n$ juft $\\iff$ $7n+4$ juft.\n• Har bir musbat butun son uchta kvadrat yig'indisi.\n1) to'g'ridan-to'g'ri; \\ 2) kontrapozitsiya; \\ 3) qarama-qarshilik ($r=a/b$ qisqarmas deb faraz qilinadi); \\ 4) ikki yo'nalishda ($\\to$ va $\\leftarrow$); \\ 5) yolg'on — kontrmisol $7$.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M07-S31",
+      "segment_id": "M07-SEG-19",
+      "image": null
+    },
+    {
+      "kind": "section_divider",
+      "title": "6-QISM. Matematik induksiya",
+      "video_frame": 32,
+      "student_frame": 27,
+      "video_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "6-QISM\nMatematik induksiya",
+      "id": "M07-S32",
+      "segment_id": "M07-SEG-20",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Cheksiz narvon va dominolar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 3,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\nIkki fakt:\n• birinchi pog'onaga chiqa olamiz;\n• $k$-pog'onaga chiqqan bo'lsak, $(k+1)$-pog'onaga ham chiqa olamiz.\nXulosa: barcha pog'onalarga chiqa olamiz.\n[rasm]\nBirinchi domino yiqiladi; har biri keyingisini yiqitadi $\\Rightarrow$ hammasi yiqiladi.",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M07-S33",
+      "segment_id": "M07-SEG-20",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Matematik induksiya prinsipi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — PRINSIP",
+          "label": "— PRINSIP",
+          "appears_at_step": 1,
+          "text": "$\\forall n\\in\\Z^+\\ P(n)$ ni isbotlash uchun:\n• Induksiya asosi: $P(1)$ rost;\n• Induktiv qadam: har bir $k\\ge1$ uchun $P(k)\\to P(k+1)$.\n\\[\n(P(1) k\\,(P(k) P(k+1))) n\\,P(n)\n\\]"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — NIMA UCHUN TO'G'RI?",
+          "label": "— NIMA UCHUN TO'G'RI?",
+          "appears_at_step": 1,
+          "text": "To'la tartiblanganlik: musbat butun sonlarning har bir bo'sh bo'lmagan to'plamida eng kichik element bor. Agar $P(n)$ biror joyda yolg'on bo'lsa, eng kichik „yomon” $m>1$ olinadi; $P(m-1)$ rost va $P(m-1)\\to P(m)$ $\\Rightarrow$ $P(m)$ rost — ziddiyat."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Induksiya deduktiv usul: u faraz qilingan formulani isbotlaydi, lekin formulani kashf qilmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\forall n\\in\\Z^+\\ P(n)$ ni isbotlash uchun:\n• Induksiya asosi: $P(1)$ rost;\n• Induktiv qadam: har bir $k\\ge1$ uchun $P(k)\\to P(k+1)$.\n\\[\n(P(1) k\\,(P(k) P(k+1))) n\\,P(n)\n\\]\n$P(k)$ rost degan faraz — induktiv faraz (IH).\nTo'la tartiblanganlik: musbat butun sonlarning har bir bo'sh bo'lmagan to'plamida eng kichik element bor. Agar $P(n)$ biror joyda yolg'on bo'lsa, eng kichik „yomon” $m>1$ olinadi; $P(m-1)$ rost va $P(m-1)\\to P(m)$ $\\Rightarrow$ $P(m)$ rost — ziddiyat.\nInduksiya deduktiv usul: u faraz qilingan formulani isbotlaydi, lekin formulani kashf qilmaydi.",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M07-S34",
+      "segment_id": "M07-SEG-21",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Induksiya bo'yicha isbot shabloni",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — 7 QADAM",
+          "label": "— 7 QADAM",
+          "appears_at_step": 1,
+          "text": "• Tasdiqni „barcha $n\\ge b$ uchun $P(n)$” ko'rinishida yozing;\n• Induksiya asosi: $P(b)$ ni tekshiring;\n• Induktiv qadam: „$P(k)$ rost bo'lsin, $k\\ge b$” deb yozing;\n• $P(k+1)$ nima deyishini aniq yozing;\n• IH dan foydalanib $P(k+1)$ ni isbotlang (eng muhim qism!);\n• „Induktiv qadam yakunlandi” deb belgilang;\n• Xulosa: „induksiyaga ko'ra barcha $n\\ge b$ uchun $P(n)$”."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 1-misol",
+          "label": "— 1-misol",
+          "appears_at_step": 1,
+          "text": "$1+2+\\dots+n=\\dfrac{n(n+1)}2$.\n[1mm]\nAsos: $1=\\frac{1\\cdot2}{2}$.\n[1mm]\nQadam:\n\\[\n| 1++k+(k+1)\n| IH=k(k+1)2+(k+1)\n| =(k+1)(k+2)2 .\n\\]"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Tasdiqni „barcha $n\\ge b$ uchun $P(n)$” ko'rinishida yozing;\n• Induksiya asosi: $P(b)$ ni tekshiring;\n• Induktiv qadam: „$P(k)$ rost bo'lsin, $k\\ge b$” deb yozing;\n• $P(k+1)$ nima deyishini aniq yozing;\n• IH dan foydalanib $P(k+1)$ ni isbotlang (eng muhim qism!);\n• „Induktiv qadam yakunlandi” deb belgilang;\n• Xulosa: „induksiyaga ko'ra barcha $n\\ge b$ uchun $P(n)$”.\n$1+2+\\dots+n=\\dfrac{n(n+1)}2$.\n[1mm]\nAsos: $1=\\frac{1\\cdot2}{2}$.\n[1mm]\nQadam:\n\\[\n| 1++k+(k+1)\n| IH=k(k+1)2+(k+1)\n| =(k+1)(k+2)2 .\n\\]",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M07-S35",
+      "segment_id": "M07-SEG-22",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz (2-misol)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — isbot",
+          "label": "— isbot",
+          "appears_at_step": 3,
+          "text": "Asos: $1=1^2$. \\ Qadam:\n\\[\n[1++(2k-1)]+(2k+1)IH=k^2+2k+1=(k+1)^2 .\n\\]"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Toq sonlar yig'indisi:\n\\[\n1=1,\\ 1+3=4,\\ 1+3+5=9,\\\n\\]\nTaxmin: \\ $1+3+\\dots+(2n-1)=\\hm{n^2}$.\nAsos: $1=1^2$. \\ Qadam:\n\\[\n[1++(2k-1)]+(2k+1)IH=k^2+2k+1=(k+1)^2 .\n\\]\n[rasm]\nHar bir yangi „burchak” $2k+1$ ta katakdan iborat: $k\\times k$ kvadrat $(k+1)\\times(k+1)$ ga aylanadi.",
+      "video_frame": 36,
+      "student_frame": 31,
+      "id": "M07-S36",
+      "segment_id": "M07-SEG-23",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Geometrik progressiya va tengsizliklar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 3- va 4-misollar",
+          "label": "— 3- va 4-misollar",
+          "appears_at_step": 1,
+          "text": "$\\displaystyle\\sum_{j=0}^{n}ar^j=\\frac{ar^{n+1}-a}{r-1}$ ($r\\ne1$); \\ $a=1$, $r=2$: \\ $1+2+\\dots+2^n=2^{n+1}-1$.\n[1mm]\nAsos: $n=0$: $a$. \\ Qadam:\n\\[\nar^k+1-ar-1+ar^k+1=ar^k+2-ar-1.\n\\]"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ASOS $0$ DAN",
+          "label": "— ASOS $0$ DAN",
+          "appears_at_step": 1,
+          "text": "„Barcha nomanfiy $n$ uchun” bo'lsa, asos $P(0)$ bo'ladi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 5-misol: $n<2^n$",
+          "label": "— 5-misol: $n<2^n$",
+          "appears_at_step": 1,
+          "text": "$k+1\\stackrel{\\text{IH}}{<}2^k+1\\le2^k+2^k=2^{k+1}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 6-misol: $2^n<n!$, $n\\ge4$",
+          "label": "— 6-misol: $2^n<n!$, $n\\ge4$",
+          "appears_at_step": 1,
+          "text": "Asos $n=4$: $16<24$ \\ (n=1,2,3 da yolg'on!).\n$2^{k+1}=2\\cdot2^k\\stackrel{\\text{IH}}{<}2\\cdot k!<(k+1)\\,k!=(k+1)!$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Asosni to'g'ri tanlash uchun avval kichik $n$ larni jadval qilib tekshiring."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\displaystyle\\sum_{j=0}^{n}ar^j=\\frac{ar^{n+1}-a}{r-1}$ ($r\\ne1$); \\ $a=1$, $r=2$: \\ $1+2+\\dots+2^n=2^{n+1}-1$.\n[1mm]\nAsos: $n=0$: $a$. \\ Qadam:\n\\[\nar^k+1-ar-1+ar^k+1=ar^k+2-ar-1.\n\\]\n„Barcha nomanfiy $n$ uchun” bo'lsa, asos $P(0)$ bo'ladi.\n$k+1\\stackrel{\\text{IH}}{<}2^k+1\\le2^k+2^k=2^{k+1}$.\nAsos $n=4$: $16<24$ \\ (n=1,2,3 da yolg'on!).\n$2^{k+1}=2\\cdot2^k\\stackrel{\\text{IH}}{<}2\\cdot k!<(k+1)\\,k!=(k+1)!$.\nAsosni to'g'ri tanlash uchun avval kichik $n$ larni jadval qilib tekshiring.",
+      "video_frame": 37,
+      "student_frame": 32,
+      "id": "M07-S37",
+      "segment_id": "M07-SEG-24",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bo'linuvchanlik va xato induksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 7-misol: $3\\mid n^3-n$",
+          "label": "— 7-misol: $3\\mid n^3-n$",
+          "appears_at_step": 1,
+          "text": "Asos: $1-1=0$.\nQadam:\n\\[\n(k+1)^3-(k+1)=(k^3-k)_3\\,\\ (IH)+3(k^2+k)_3\\,.\n\\]"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — INDUKSIYASIZ",
+          "label": "— INDUKSIYASIZ",
+          "appears_at_step": 2,
+          "text": "$n^3-n=(n-1)n(n+1)$ — ketma-ket uch son, biri $3$ ga bo'linadi. Bu isbot natija nima uchun to'g'riligini tushuntiradi."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — 8-MISOL: „BARCHA OTLAR BIR XIL RANGDA”",
+          "label": "— 8-MISOL: „BARCHA OTLAR BIR XIL RANGDA”",
+          "appears_at_step": 1,
+          "text": "Asos: bitta ot — bir rangda. Qadam: $\\{1,\\dots,k\\}$ va $\\{2,\\dots,k+1\\}$ bir rangda, kesishadi $\\Rightarrow$ hammasi bir rangda."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — XATO QAYERDA?",
+          "label": "— XATO QAYERDA?",
+          "appears_at_step": 3,
+          "text": "$k=1$: $\\{1\\}$ va $\\{2\\}$ kesishmaydi. $P(1)\\to P(2)$ isbotlanmagan — butun zanjir uziladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Asos: $1-1=0$.\nQadam:\n\\[\n(k+1)^3-(k+1)=(k^3-k)_3\\,\\ (IH)+3(k^2+k)_3\\,.\n\\]\n$n^3-n=(n-1)n(n+1)$ — ketma-ket uch son, biri $3$ ga bo'linadi. Bu isbot natija nima uchun to'g'riligini tushuntiradi.\nAsos: bitta ot — bir rangda. Qadam: $\\{1,\\dots,k\\}$ va $\\{2,\\dots,k+1\\}$ bir rangda, kesishadi $\\Rightarrow$ hammasi bir rangda.\n$k=1$: $\\{1\\}$ va $\\{2\\}$ kesishmaydi. $P(1)\\to P(2)$ isbotlanmagan — butun zanjir uziladi.",
+      "video_frame": 38,
+      "student_frame": 33,
+      "id": "M07-S38",
+      "segment_id": "M07-SEG-25",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Matematik induksiya",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 39,
+      "student_frame": null,
+      "id": "M07-S39",
+      "segment_id": "M07-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 40,
+      "student_frame": null,
+      "id": "M07-S40",
+      "segment_id": "M07-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — SIKL INVARIANTI",
+          "label": "— SIKL INVARIANTI",
+          "appears_at_step": 1,
+          "text": "s = 0; for (i = 1; i <= n; i++) s = s + i;\n[1mm]\n$P(i)$: \\ $i$-takrorlashdan keyin $s=\\dfrac{i(i+1)}{2}$.\n• <2-> Asos: $i=1$: $s=1$;\n• <3-> Qadam: $s=\\frac{k(k+1)}2+(k+1)=\\frac{(k+1)(k+2)}2$;\n• <4-> sikl $i=n$ da tugaydi $\\Rightarrow$ $s=\\frac{n(n+1)}2$ har qanday $n$ uchun."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Test faqat tanlangan $n$ larni tekshiradi; induksiya esa cheksiz ko'p holat uchun kafolat beradi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Statistik; „bit” atamasini taklif qilgan va „software” (dasturiy ta'minot) so'zini nashrda birinchilardan bo'lib ishlatgan (1958). J.\\,Cooley bilan FFT algoritmi muallifi (1965)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "s = 0; for (i = 1; i <= n; i++) s = s + i;\n[1mm]\n$P(i)$: \\ $i$-takrorlashdan keyin $s=\\dfrac{i(i+1)}{2}$.\n• <2-> Asos: $i=1$: $s=1$;\n• <3-> Qadam: $s=\\frac{k(k+1)}2+(k+1)=\\frac{(k+1)(k+2)}2$;\n• <4-> sikl $i=n$ da tugaydi $\\Rightarrow$ $s=\\frac{n(n+1)}2$ har qanday $n$ uchun.\nTest faqat tanlangan $n$ larni tekshiradi; induksiya esa cheksiz ko'p holat uchun kafolat beradi.\n[portret: J.\nTukey]\n[1mm]\nJohn W.\\ Tukey (1915–2000)\nStatistik; „bit” atamasini taklif qilgan va „software” (dasturiy ta'minot) so'zini nashrda birinchilardan bo'lib ishlatgan (1958). J.\\,Cooley bilan FFT algoritmi muallifi (1965).",
+      "video_frame": 41,
+      "student_frame": 34,
+      "id": "M07-S41",
+      "segment_id": "M07-SEG-27",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa: isbot usullari xaritasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Usul | Sxema | Qachon qulay?\nTo'g'ridan-to'g'ri | $p\\Rightarrow\\dots\\Rightarrow q$ | ta'riflar bevosita ishlaganda\nKontrapozitsiya | $\\neg q\\Rightarrow\\dots\\Rightarrow\\neg p$ | shartda inkor, ildiz, „toq emas”\nBo'sh / trivial | $p$ yolg'on / $q$ rost | xususiy hollar, induksiya asosi\nQarama-qarshilik | $\\neg p\\Rightarrow r\\wedge\\neg r$ | irratsionallik, „mavjud emas”\nEkvivalentlik | $p\\to q$ va $q\\to p$ | „faqat va faqat”\nKontrmisol | $\\exists x\\,\\neg P(x)$ | $\\forall x\\,P(x)$ ni rad etish\nInduksiya | $P(b)$, \\ $P(k)\\to P(k+1)$ | barcha $n\\ge b$ uchun",
+      "video_frame": 42,
+      "student_frame": 35,
+      "id": "M07-S42",
+      "segment_id": "M07-SEG-28",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "O'zingizni tekshiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• „Agar $n^2$ juft bo'lsa, $n$ juft” ning kontrapozitivini yozing.\n• $\\neg p\\to\\mathbf F$ isbotlansa, $p$ haqida nima deyish mumkin?\n• „$p_1,p_2,p_3,p_4$ ekvivalent” ni zanjir bilan isbotlash uchun nechta implikatsiya kerak?\n• $3^n<n!$ uchun induksiya asosi qaysi $n$?\n• Induktiv qadamda $P(k+1)$ ni faraz qilish mumkinmi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• „Agar $n^2$ juft bo'lsa, $n$ juft” ning kontrapozitivini yozing.\n• $\\neg p\\to\\mathbf F$ isbotlansa, $p$ haqida nima deyish mumkin?\n• „$p_1,p_2,p_3,p_4$ ekvivalent” ni zanjir bilan isbotlash uchun nechta implikatsiya kerak?\n• $3^n<n!$ uchun induksiya asosi qaysi $n$?\n• Induktiv qadamda $P(k+1)$ ni faraz qilish mumkinmi?\nJavoblar: 1) „$n$ toq bo'lsa, $n^2$ toq”; \\ 2) $p$ rost; \\ 3) 4 ta; \\ 4) $n=7$ ($3^7=2187<5040$, $3^6=729>720$); \\ 5) yo'q — bu aylanma mantiq.",
+      "video_frame": 43,
+      "student_frame": 36,
+      "id": "M07-S43",
+      "segment_id": "M07-SEG-28",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 44,
+      "student_frame": null,
+      "id": "M07-S44",
+      "segment_id": "M07-SEG-28",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Matematik induksiya"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 45,
+      "student_frame": 37,
+      "id": "M07-S45",
+      "segment_id": "M07-SEG-28",
+      "image": null
+    }
+  ],
+  "slide_lecture_links": []
+}

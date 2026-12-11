@@ -59,8 +59,11 @@
     {
       "id": "M07",
       "week": 7,
-      "title": "7-mavzu",
-      "status": "in_preparation"
+      "title": "Isbotlash usullari va matematik induksiya",
+      "status": "ready",
+      "lessons": 28,
+      "exercises": 74,
+      "qa": null
     },
     {
       "id": "M08",

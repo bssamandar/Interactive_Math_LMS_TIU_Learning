@@ -1,6 +1,6 @@
 {
   "module": "M06",
-  "generated": "2026-12-11T14:28:55+00:00",
+  "generated": "2026-12-11T14:49:02+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
@@ -893,12 +893,12 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M06-ML-09: formula '∀ kon'yunksiya ustida (19-misol)' is a valid equivalence",
+      "check": "M06-ML-09: formula '∀ kon'yunksiya ustida (19-misol)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M06-ML-09: formula '∃ diz'yunksiya ustida' is a valid equivalence",
+      "check": "M06-ML-09: formula '∃ diz'yunksiya ustida' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -923,12 +923,12 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M06-ML-11: formula 'De Morgan (∀)' is a valid equivalence",
+      "check": "M06-ML-11: formula 'De Morgan (∀)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M06-ML-11: formula 'De Morgan (∃)' is a valid equivalence",
+      "check": "M06-ML-11: formula 'De Morgan (∃)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -1078,12 +1078,12 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M06-ML-19: formula 'S34' is a valid equivalence",
+      "check": "M06-ML-19: formula 'S34' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M06-ML-19: formula 'S34: aviakompaniyalar' is a valid equivalence",
+      "check": "M06-ML-19: formula 'S34: aviakompaniyalar' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
