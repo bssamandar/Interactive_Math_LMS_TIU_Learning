@@ -9,7 +9,7 @@
   const BIG = new Set(['sum', 'prod']);
   const WORDS = { and: '∧', or: '∨', not: '¬' };
   const MAP = { '<=': '≤', '>=': '≥', '!=': '≠', '->': '→', '×': '*', '·': '*', '~': '¬', '&': '∧' };
-  const TOK = /\s*(?:(\d+)|([A-Za-z][A-Za-z]*\d*)|(<=|>=|!=|->|[-+*/^!()=<>,|·×≠≤≥¬∧∨→²³~&]))/y;
+  const TOK = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z][A-Za-z]*\d*)|(<=|>=|!=|->|[-+*/^!()=<>,|·×≠≤≥¬∧∨→²³~&]))/y;
 
   function tokenize(text) {
     const out = []; text = text.trim(); let pos = 0;
@@ -65,7 +65,7 @@
     const postfix = () => { let a = primary(); while (is('OP', '!')) { take(); a = ['fact', a]; } return a; };
     const primary = () => {
       const tok = take();
-      if (tok[0] === 'NUM') return ['num', { n: BigInt(tok[1]), d: 1n }];
+      if (tok[0] === 'NUM') { const [ip, fp = ''] = tok[1].split('.'); return ['num', R(BigInt(ip + fp), 10n ** BigInt(fp.length))]; }
       if (tok[0] === 'VAR') return ['var', tok[1]];
       if (tok[0] === 'FUNC') {
         const name = tok[1]; take('('); const args = [imp()];

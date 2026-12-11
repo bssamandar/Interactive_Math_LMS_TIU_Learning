@@ -1,0 +1,130 @@
+{
+  "id": "M09-IC-02",
+  "type": "function-mapper",
+  "title": "Kompozitsiya: avval g, keyin f",
+  "purpose": "g: A → B va f: B → C strelkalarini o'zgartiring; jadval (f ∘ g)(a) = f(g(a)) ni hisoblaydi. g ning o'zgarish sohasi f ning aniqlanish sohasiga kirmasa, kompozitsiya aniqlanmaydi.",
+  "config": {
+    "A": [
+      "a",
+      "b",
+      "c"
+    ],
+    "B": [
+      "a",
+      "b",
+      "c"
+    ],
+    "C": [
+      1,
+      2,
+      3
+    ],
+    "map": {
+      "a": "b",
+      "b": "c",
+      "c": "a"
+    },
+    "f": {
+      "a": 3,
+      "b": 2,
+      "c": 1
+    },
+    "presets": [
+      {
+        "label": "23-misol",
+        "A": [
+          "a",
+          "b",
+          "c"
+        ],
+        "B": [
+          "a",
+          "b",
+          "c"
+        ],
+        "C": [
+          1,
+          2,
+          3
+        ],
+        "map": {
+          "a": "b",
+          "b": "c",
+          "c": "a"
+        },
+        "f": {
+          "a": 3,
+          "b": 2,
+          "c": 1
+        }
+      },
+      {
+        "label": "Teskari bilan: f⁻¹ ∘ f = ι",
+        "A": [
+          "a",
+          "b",
+          "c"
+        ],
+        "B": [
+          1,
+          2,
+          3
+        ],
+        "C": [
+          "a",
+          "b",
+          "c"
+        ],
+        "map": {
+          "a": 2,
+          "b": 3,
+          "c": 1
+        },
+        "f": {
+          "1": "c",
+          "2": "a",
+          "3": "b"
+        }
+      },
+      {
+        "label": "Fayl → kengaytma → tur",
+        "A": [
+          "rasm.png",
+          "kod.py",
+          "hisobot.pdf",
+          "logo.svg"
+        ],
+        "B": [
+          "png",
+          "py",
+          "pdf",
+          "svg"
+        ],
+        "C": [
+          "rasm",
+          "kod",
+          "hujjat"
+        ],
+        "map": {
+          "rasm.png": "png",
+          "kod.py": "py",
+          "hisobot.pdf": "pdf",
+          "logo.svg": "svg"
+        },
+        "f": {
+          "png": "rasm",
+          "py": "kod",
+          "pdf": "hujjat",
+          "svg": "rasm"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M09-S18",
+    "M09-S19",
+    "M09-L-DEF-9.1-10",
+    "M09-L-EX-9.1-19",
+    "M09-L-EX-9.1-23"
+  ]
+}

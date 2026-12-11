@@ -1,0 +1,844 @@
+{
+  "module": "M09",
+  "original_video": {
+    "id": "M09-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M09-SEG-01",
+      "video_id": "M09-VID-01",
+      "title": "Kirish: funksiyalar hamma joyda",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03",
+        "M09-S04"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1",
+        "M09-L-9.1.1"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-01.vtt",
+      "exercise_ids": [
+        "M09-ML-01-E1",
+        "M09-ML-01-E2",
+        "M09-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-02",
+      "video_id": "M09-VID-02",
+      "title": "Funksiya ta'rifi",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S05",
+        "M09-S06"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-01",
+        "M09-L-DEF-9.1-02",
+        "M09-L-EX-9.1-02"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-02.vtt",
+      "exercise_ids": [
+        "M09-ML-02-E1",
+        "M09-ML-02-E2",
+        "M09-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-03",
+      "video_id": "M09-VID-03",
+      "title": "Aniqlanish, qiymatlar va o'zgarish sohalari",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S07"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-01"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-03.vtt",
+      "exercise_ids": [
+        "M09-ML-03-E1",
+        "M09-ML-03-E2",
+        "M09-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-04",
+      "video_id": "M09-VID-04",
+      "title": "Sohalarni aniqlash; funksiyalar yig'indisi va ko'paytmasi",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S08"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-03",
+        "M09-L-EX-9.1-04",
+        "M09-L-EX-9.1-05",
+        "M09-L-DEF-9.1-03",
+        "M09-L-EX-9.1-06"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-04.vtt",
+      "exercise_ids": [
+        "M09-ML-04-E1",
+        "M09-ML-04-E2",
+        "M09-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-05",
+      "video_id": "M09-VID-05",
+      "title": "Qism to'plamning tasviri",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S09"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-04",
+        "M09-L-EX-9.1-07"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-05.vtt",
+      "exercise_ids": [
+        "M09-ML-05-E1",
+        "M09-ML-05-E2",
+        "M09-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-06",
+      "video_id": "M09-VID-06",
+      "title": "Birga-bir funksiya (inyeksiya)",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S10",
+        "M09-S11"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.2",
+        "M09-L-DEF-9.1-05",
+        "M09-L-EX-9.1-08",
+        "M09-L-EX-9.1-09",
+        "M09-L-EX-9.1-10",
+        "M09-L-EX-9.1-11",
+        "M09-L-DEF-9.1-06",
+        "M09-L-EX-9.1-12"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-06.vtt",
+      "exercise_ids": [
+        "M09-ML-06-E1",
+        "M09-ML-06-E2",
+        "M09-ML-06-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-07",
+      "video_id": "M09-VID-07",
+      "title": "Ustiga funksiya (syuryeksiya)",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S12"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-07",
+        "M09-L-EX-9.1-13",
+        "M09-L-EX-9.1-14",
+        "M09-L-EX-9.1-15",
+        "M09-L-EX-9.1-16"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-07.vtt",
+      "exercise_ids": [
+        "M09-ML-07-E1",
+        "M09-ML-07-E2",
+        "M09-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-08",
+      "video_id": "M09-VID-08",
+      "title": "Biyeksiya va to'rt holat",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S13"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-08",
+        "M09-L-EX-9.1-17",
+        "M09-L-EX-9.1-18",
+        "M09-L-FIG-9.1.5"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-08.vtt",
+      "exercise_ids": [
+        "M09-ML-08-E1",
+        "M09-ML-08-E2",
+        "M09-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-09",
+      "video_id": "M09-VID-09",
+      "title": "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S14"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-09.vtt",
+      "exercise_ids": [
+        "M09-ML-09-E1",
+        "M09-ML-09-E2",
+        "M09-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-10",
+      "video_id": "M09-VID-10",
+      "title": "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S15",
+        "M09-S16"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M09-LO1",
+        "M09-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M09-SEG-11",
+      "video_id": "M09-VID-11",
+      "title": "Teskari funksiya",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S17",
+        "M09-S18"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.3",
+        "M09-L-DEF-9.1-09",
+        "M09-L-EX-9.1-19",
+        "M09-L-EX-9.1-20",
+        "M09-L-EX-9.1-21",
+        "M09-L-EX-9.1-22"
+      ],
+      "learning_outcomes": [
+        "M09-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-11.vtt",
+      "exercise_ids": [
+        "M09-ML-11-E1",
+        "M09-ML-11-E2",
+        "M09-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-12",
+      "video_id": "M09-VID-12",
+      "title": "Funksiyalar kompozitsiyasi",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S19"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-10",
+        "M09-L-EX-9.1-23",
+        "M09-L-EX-9.1-24",
+        "M09-L-EX-9.1-25",
+        "M09-L-FIG-9.1.7"
+      ],
+      "learning_outcomes": [
+        "M09-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-12.vtt",
+      "exercise_ids": [
+        "M09-ML-12-E1",
+        "M09-ML-12-E2",
+        "M09-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-13",
+      "video_id": "M09-VID-13",
+      "title": "Funksiya grafigi. Quyi va yuqori butun qism",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S20"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.4",
+        "M09-L-DEF-9.1-11",
+        "M09-L-EX-9.1-26",
+        "M09-L-EX-9.1-27",
+        "M09-L-9.1.5",
+        "M09-L-DEF-9.1-12",
+        "M09-L-EX-9.1-28"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-13.vtt",
+      "exercise_ids": [
+        "M09-ML-13-E1",
+        "M09-ML-13-E2",
+        "M09-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-14",
+      "video_id": "M09-VID-14",
+      "title": "Floor va ceiling xossalari",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S21"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-31",
+        "M09-L-EX-9.1-32"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-14.vtt",
+      "exercise_ids": [
+        "M09-ML-14-E1",
+        "M09-ML-14-E2",
+        "M09-ML-14-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-15",
+      "video_id": "M09-VID-15",
+      "title": "Keys: baytlar, paketlar va tarmoq",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S22"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-29",
+        "M09-L-EX-9.1-30"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-15.vtt",
+      "exercise_ids": [
+        "M09-ML-15-E1",
+        "M09-ML-15-E2",
+        "M09-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-16",
+      "video_id": "M09-VID-16",
+      "title": "Faktorial, Stirling formulasi va qisman funksiyalar",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S23"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-33",
+        "M09-L-9.1.6",
+        "M09-L-DEF-9.1-13",
+        "M09-L-EX-9.1-34"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-16.vtt",
+      "exercise_ids": [
+        "M09-ML-16-E1",
+        "M09-ML-16-E2",
+        "M09-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-17",
+      "video_id": "M09-VID-17",
+      "title": "V-2. Teskari funksiya, kompozitsiya, butun qism (faqat video)",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S24",
+        "M09-S25"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M09-LO3",
+        "M09-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-17.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M09-SEG-18",
+      "video_id": "M09-VID-18",
+      "title": "Ketma-ketlik — butun sonlarda aniqlangan funksiya",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S26",
+        "M09-S27"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2",
+        "M09-L-9.2.1",
+        "M09-L-9.2.2",
+        "M09-L-DEF-9.2-01",
+        "M09-L-EX-9.2-01",
+        "M09-L-DEF-9.2-02",
+        "M09-L-EX-9.2-02",
+        "M09-L-DEF-9.2-03",
+        "M09-L-EX-9.2-03",
+        "M09-L-EX-9.2-04"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-18.vtt",
+      "exercise_ids": [
+        "M09-ML-18-E1",
+        "M09-ML-18-E2",
+        "M09-ML-18-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-19",
+      "video_id": "M09-VID-19",
+      "title": "Rekurrent munosabatlar va iteratsiya",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S28"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.3",
+        "M09-L-DEF-9.2-04",
+        "M09-L-EX-9.2-05",
+        "M09-L-EX-9.2-06",
+        "M09-L-EX-9.2-09",
+        "M09-L-EX-9.2-10"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-19.vtt",
+      "exercise_ids": [
+        "M09-ML-19-E1",
+        "M09-ML-19-E2",
+        "M09-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-20",
+      "video_id": "M09-VID-20",
+      "title": "Fibonachchi sonlari",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S29"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.2-05",
+        "M09-L-EX-9.2-07",
+        "M09-L-EX-9.2-08"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-20.vtt",
+      "exercise_ids": [
+        "M09-ML-20-E1",
+        "M09-ML-20-E2",
+        "M09-ML-20-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-21",
+      "video_id": "M09-VID-21",
+      "title": "Keys: murakkab foiz",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S30"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.2-11"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-21.vtt",
+      "exercise_ids": [
+        "M09-ML-21-E1",
+        "M09-ML-21-E2",
+        "M09-ML-21-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-22",
+      "video_id": "M09-VID-22",
+      "title": "Ketma-ketlikni taxmin qilish va OEIS",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S31"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.4",
+        "M09-L-EX-9.2-12",
+        "M09-L-EX-9.2-13",
+        "M09-L-EX-9.2-14",
+        "M09-L-EX-9.2-15",
+        "M09-L-EX-9.2-16"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-22.vtt",
+      "exercise_ids": [
+        "M09-ML-22-E1",
+        "M09-ML-22-E2",
+        "M09-ML-22-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-23",
+      "video_id": "M09-VID-23",
+      "title": "Yig'indi belgisi Σ",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S32"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.5",
+        "M09-L-EX-9.2-17",
+        "M09-L-EX-9.2-18",
+        "M09-L-EX-9.2-19",
+        "M09-L-EX-9.2-20",
+        "M09-L-EX-9.2-22"
+      ],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-23.vtt",
+      "exercise_ids": [
+        "M09-ML-23-E1",
+        "M09-ML-23-E2",
+        "M09-ML-23-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-24",
+      "video_id": "M09-VID-24",
+      "title": "Geometrik progressiya yig'indisi va muhim formulalar",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S33"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-24.vtt",
+      "exercise_ids": [
+        "M09-ML-24-E1",
+        "M09-ML-24-E2",
+        "M09-ML-24-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-25",
+      "video_id": "M09-VID-25",
+      "title": "Formulalardan foydalanish va ikki karrali yig'indi",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S34"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.2-21",
+        "M09-L-EX-9.2-23"
+      ],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-25.vtt",
+      "exercise_ids": [
+        "M09-ML-25-E1",
+        "M09-ML-25-E2",
+        "M09-ML-25-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M09-SEG-26",
+      "video_id": "M09-VID-26",
+      "title": "V-3. Ketma-ketliklar va yig'indilar (faqat video)",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S35",
+        "M09-S36"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M09-LO5",
+        "M09-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-26.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M09-SEG-27",
+      "video_id": "M09-VID-27",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M09-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M09-S37",
+        "M09-S38",
+        "M09-S39",
+        "M09-S40"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.7",
+        "M09-L-9.2.6"
+      ],
+      "learning_outcomes": [
+        "M09-LO1",
+        "M09-LO2",
+        "M09-LO3",
+        "M09-LO4",
+        "M09-LO5",
+        "M09-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M09-VID-27.vtt",
+      "exercise_ids": [
+        "M09-ML-27-E1",
+        "M09-ML-27-E2",
+        "M09-ML-27-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

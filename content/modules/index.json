@@ -77,8 +77,11 @@
     {
       "id": "M09",
       "week": 9,
-      "title": "9-mavzu",
-      "status": "in_preparation"
+      "title": "Funksiyalar, ketma-ketliklar va yig'indilar",
+      "status": "ready",
+      "lessons": 27,
+      "exercises": 72,
+      "qa": null
     },
     {
       "id": "M10",

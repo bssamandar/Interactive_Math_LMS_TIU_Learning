@@ -1,0 +1,1245 @@
+# Micro-lessons of module M09 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Numbers are checked by tools/lmslib/numexpr.py (num_value, num_identity_options, claims), finite
+# functions and recurrences by tools/lmslib/funcs.py (fn_prop, fn_props, fn_image, fn_prop_options,
+# fn_count, rec_term, rec_closed_options), sets by tools/lmslib/sets.py.
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M09-SEG-01:
+  objective: "Funksiya tushunchasi informatikada qayerlarda uchrashini ko'rish va mavzu rejasini bilish."
+  theory:
+    paragraphs:
+      - "M09-L-CH9::Funksiya — matematika va informatikaning markaziy"
+      - "M09-L-9.1.1::Ko'p hollarda biz bir to'plamning"
+      - "M09-L-9.1.1::Ushbu mos qo'yish funksiyaga misol bo'ladi"
+  slides_note: "S04 dagi misollar (talaba ↦ ID, fayl ↦ hajm, parol ↦ SHA-256, dict, int floor(float)) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  exercises:
+    - id: E1
+      level: identify
+      type: multi
+      requires: [function_motivation]
+      prompt: "S04 bo'yicha qaysi mosliklar funksiya bo'ladi (har bir kirishga aynan bitta chiqish)? Barchasini belgilang."
+      options:
+        - {text: "fayl ↦ uning hajmi (baytlarda)", correct: true}
+        - {text: "parol ↦ uning SHA-256 xeshi", correct: true}
+        - {text: "Python dict: kalit ↦ qiymat", correct: true}
+        - {text: "talaba ↦ u o'qigan barcha kitoblar ro'yxatidan „biror kitob” (har safar boshqasi)"}
+      feedback:
+        correct: "To'g'ri: dastlabki uchtasida har bir kirishga aynan bitta qiymat mos keladi."
+        incorrect: "Funksiyada bitta kirishga ikki xil javob bo'lmaydi: „biror kitob” har safar boshqacha bo'lishi mumkin."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [function_motivation]
+      prompt: "S04: C tilidagi `int floor(float x)` e'lonida aniqlanish sohasi va qiymatlar sohasi qaysi?"
+      options:
+        - {text: "aniqlanish sohasi — float (haqiqiy sonlar), qiymatlar sohasi — int (butun sonlar)", correct: true}
+        - {text: "aniqlanish sohasi — int, qiymatlar sohasi — float"}
+        - {text: "ikkalasi ham int"}
+        - {text: "ikkalasi ham float"}
+      feedback:
+        correct: "To'g'ri: argument turi — aniqlanish sohasi, qaytariladigan tur — qiymatlar sohasi."
+        incorrect: "Qavs ichidagi tur — kirish (aniqlanish sohasi), oldidagi tur — chiqish."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [function_motivation]
+      prompt: "Qaysi moslik funksiya EMAS?"
+      options:
+        - {text: "shahar ↦ shu shahardagi metro bekati (ko'p bekatli shaharlarda)", correct: true}
+        - {text: "talaba ↦ uning tug'ilgan sanasi"}
+        - {text: "butun son n ↦ n²"}
+        - {text: "satr ↦ uning uzunligi"}
+      feedback:
+        correct: "To'g'ri: bir shaharga bir nechta bekat mos keladi — „aynan bitta” sharti buziladi."
+        incorrect: "Har bir kirishga aynan bitta chiqish bormi — shuni tekshiring."
+  summary: "Funksiya — har bir kirishga aynan bitta chiqishni mos qo'yish. Informatikada hamma joyda: dict, xesh, fayl hajmi, algoritm ishlash vaqti; ketma-ketlik ham funksiya."
+
+M09-SEG-02:
+  objective: "Funksiya ta'rifini va funksiya bo'lmagan mosliklarni (strelka yetishmaydi yoki ikkita strelka) farqlash."
+  theory:
+    blocks: [M09-L-DEF-9.1-01]
+    paragraphs_after:
+      - "M09-L-9.1.1::Eslatma: Funksiyalar ba'zan"
+      - "M09-L-9.1.1::Funksiyalar ko'plab turli usullarda"
+      - "M09-L-9.1.1::$f : A \\rightarrow B$ funksiya $A$ dan $B$ ga munosabat orqali"
+  worked_example: M09-L-EX-9.1-02
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: true_false
+      requires: [function_def]
+      prompt: "$A = \\{a, b, c\\}$, $B = \\{1, 2, 3\\}$; $f(a) = 1$, $f(b) = 3$, $c$ ga hech narsa mos qo'yilmagan. $f$ — $A$ dan $B$ ga funksiya."
+      answer: false
+      check: {kind: fn_prop, A: [a, b, c], B: [1, 2, 3], map: {a: 1, b: 3}, prop: function}
+      feedback:
+        correct: "To'g'ri: $c$ dan strelka chiqmagan — funksiya emas."
+        incorrect: "Ta'rif: $A$ ning HAR BIR elementiga qiymat mos qo'yilishi kerak."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [function_def, function_as_relation]
+      prompt: "$A = \\{1, 2, 3\\}$, $B = \\{x, y\\}$. Qaysi munosabat $R \\subseteq A \\times B$ funksiyani beradi?"
+      options:
+        - {text: "$\\{(1, x), (2, x), (3, y)\\}$", correct: true}
+        - {text: "$\\{(1, x), (1, y), (2, x), (3, y)\\}$"}
+        - {text: "$\\{(1, x), (3, y)\\}$"}
+        - {text: "$\\{(x, 1), (y, 2), (x, 3)\\}$"}
+      feedback:
+        correct: "To'g'ri: har bir $a \\in A$ uchun aynan bitta juftlik bor."
+        incorrect: "Har bir $a$ aynan bitta juftlikda birinchi bo'lib kelishi kerak; tartib $(a, b)$, $a \\in A$."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [function_def]
+      prompt: "Nima uchun $f(n) = 1/(n - 2)$ moslik $\\mathbf Z$ dan $\\mathbf R$ ga funksiya emas?"
+      options:
+        - {text: "$n = 2$ da qiymat aniqlanmagan", correct: true}
+        - {text: "bir $n$ ga ikkita qiymat mos keladi"}
+        - {text: "qiymatlar butun son emas"}
+        - {text: "u funksiya"}
+      feedback:
+        correct: "To'g'ri: nolga bo'lish — $2 \\in \\mathbf Z$ ning qiymati yo'q."
+        incorrect: "Aniqlanish sohasining har bir elementida qiymat bormi? $n = 2$ ni sinab ko'ring."
+  summary: "$f : A \\to B$ — $A$ ning har bir elementiga $B$ ning aynan bitta elementi mos qo'yiladi. Strelkasiz element yoki bitta elementdan ikki strelka — funksiya emas. Funksiya — har bir $a$ uchun bitta $(a, b)$ juftligi bor munosabat."
+
+M09-SEG-03:
+  objective: "Aniqlanish sohasi, qiymatlar sohasi va o'zgarish sohasini farqlash; tasvir va asl tushunchalari."
+  theory:
+    blocks: [M09-L-DEF-9.1-02]
+    paragraphs_after:
+      - "M09-L-9.1.1::Eslatma: Shuni ta'kidlash kerakki, $A$ dan $B$ ga funksiyaning qiymatlar sohasi"
+      - "M09-L-9.1.1::Funksiyani aniqlaganimizda"
+  worked_example: M09-L-EX-9.1-01
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [domain_codomain, range]
+      prompt: "$f : A \\to B$, $f(a) = b$. $b$ ni nima deb ataymiz?"
+      options:
+        - {text: "$a$ ning tasviri", correct: true}
+        - {text: "$a$ ning asli"}
+        - {text: "aniqlanish sohasi"}
+        - {text: "qiymatlar sohasi"}
+      feedback:
+        correct: "To'g'ri: $b$ — $a$ ning tasviri, $a$ — $b$ ning asli."
+        incorrect: "Strelka $a$ dan $b$ ga: $b$ — tasvir (natija)."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [range]
+      prompt: "$A = \\{p, q, r, s\\}$, $B = \\{1, 2, 3, 4, 5\\}$; $f(p) = 2$, $f(q) = 5$, $f(r) = 2$, $f(s) = 1$. O'zgarish sohasi $f(A)$ ni yozing."
+      answer: "{1, 2, 5}"
+      check: {kind: fn_image, map: {p: 2, q: 5, r: 2, s: 1}}
+      feedback:
+        correct: "To'g'ri: haqiqatda olingan qiymatlar — $\\{1, 2, 5\\}$."
+        incorrect: "O'zgarish sohasi — strelka kelgan qiymatlar to'plami (takrorsiz), butun $B$ emas."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [domain_codomain, range]
+      prompt: "Talaba yozdi: „1-misoldagi baholash funksiyasining o'zgarish sohasi $\\{a, b, c, d, f\\}$”. Xato qayerda?"
+      options:
+        - {text: "Bu qiymatlar sohasi; o'zgarish sohasi $\\{a, b, c, f\\}$ — $d$ hech kimga qo'yilmagan", correct: true}
+        - {text: "Xato yo'q"}
+        - {text: "O'zgarish sohasi — talabalar to'plami"}
+        - {text: "O'zgarish sohasi $\\{a\\}$, chunki ikki talaba $a$ olgan"}
+      feedback:
+        correct: "To'g'ri: o'zgarish sohasi ⊆ qiymatlar sohasi, lekin teng bo'lishi shart emas."
+        incorrect: "Qaysi baholar haqiqatda qo'yilganini sanang."
+  summary: "$A$ — aniqlanish sohasi, $B$ — qiymatlar sohasi, $f(A)$ — o'zgarish sohasi (haqiqatda olingan qiymatlar). $f(A) \\subseteq B$, lekin tenglik shart emas. $b = f(a)$: $b$ — tasvir, $a$ — asl."
+
+M09-SEG-04:
+  objective: "Turli funksiyalarning sohalarini aniqlash; haqiqiy qiymatli funksiyalarni qo'shish va ko'paytirish."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.1::1–5 misollar funksiyalarga misollar"
+    blocks: [M09-L-EX-9.1-03, M09-L-EX-9.1-04, M09-L-EX-9.1-05]
+    paragraphs_after:
+      - "M09-L-9.1.1::Agar funksiyaning qiymatlar sohasi haqiqiy"
+    blocks_after: [M09-L-DEF-9.1-03]
+  worked_example: M09-L-EX-9.1-06
+  formulas:
+    - {latex: "(f_1 + f_2)(x) = f_1(x) + f_2(x),\\quad (f_1 f_2)(x) = f_1(x)\\,f_2(x)", label: "Yig'indi va ko'paytma (3-ta'rif)"}
+    - {latex: "x^2 + (x - x^2) = x,\\quad x^2 (x - x^2) = x^3 - x^4", label: "6-misol", check: {num_a: "x^2 (x - x^2)", num_b: "x^3 - x^4", vars: [x]}}
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [domain_codomain]
+      prompt: "$f$ bit satriga uning oxirgi ikki bitini mos qo'yadi (3-misol). O'zgarish sohasi qaysi?"
+      options:
+        - {text: "$\\{00, 01, 10, 11\\}$", correct: true}
+        - {text: "uzunligi $\\ge 2$ bo'lgan barcha satrlar"}
+        - {text: "$\\{0, 1\\}$"}
+        - {text: "$\\{0, 1, 2, 3\\}$"}
+      feedback:
+        correct: "To'g'ri: oxirgi ikki bit — to'rtta mumkin bo'lgan juftlik."
+        incorrect: "Aniqlanish sohasi — satrlar; chiqish — ikki bitli satr."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [real_valued_ops]
+      prompt: "$f_1(x) = x + 2$, $f_2(x) = x - 2$. $(f_1 f_2)(x)$ = ?"
+      options:
+        - {text: "$x^2 - 4$", expr: "x^2 - 4", correct: true}
+        - {text: "$2x$", expr: "2x"}
+        - {text: "$x^2 + 4$", expr: "x^2 + 4"}
+        - {text: "$x^2 - 4x - 4$", expr: "x^2 - 4x - 4"}
+      check: {kind: num_identity_options, target: "(x + 2)(x - 2)", vars: [x]}
+      feedback:
+        correct: "To'g'ri: $(x + 2)(x - 2) = x^2 - 4$."
+        incorrect: "Ko'paytma funksiya: qiymatlar ko'paytiriladi."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [real_valued_ops]
+      prompt: "$f_1(x) = 3x - 1$, $f_2(x) = x^2$. $(f_1 + f_2)(4)$ = ?"
+      answer: 27
+      check: {kind: num_value, expr: "(3*4 - 1) + 4^2"}
+      feedback:
+        correct: "To'g'ri: $11 + 16 = 27$."
+        incorrect: "Avval $f_1(4)$ va $f_2(4)$ ni hisoblang, keyin qo'shing."
+  summary: "Funksiyani berishda uch narsa kerak: aniqlanish sohasi, qiymatlar sohasi va qoida. Dasturlashda bu — funksiya imzosi. Haqiqiy qiymatli funksiyalar nuqtama-nuqta qo'shiladi va ko'paytiriladi."
+
+M09-SEG-05:
+  objective: "Qism to'plamning tasviri f(S) ni topish va uni bitta qiymat bilan adashtirmaslik."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.1::$f$ funksiya $A$ dan $B$ ga bo'lganda, $A$ qism"
+    blocks: [M09-L-DEF-9.1-04]
+    paragraphs_after:
+      - "M09-L-9.1.1::Eslatma: $f$ funksiya ostida $S$"
+  worked_example: M09-L-EX-9.1-07
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [image_of_subset]
+      prompt: "$A = \\{a, b, c, d\\}$; $f(a) = 4$, $f(b) = 5$, $f(c) = 1$, $f(d) = 3$ (8-misol). $S = \\{a, c, d\\}$ uchun $f(S)$ ni yozing."
+      answer: "{1, 3, 4}"
+      check: {kind: fn_image, map: {a: 4, b: 5, c: 1, d: 3}, S: [a, c, d]}
+      feedback:
+        correct: "To'g'ri: $\\{f(a), f(c), f(d)\\} = \\{4, 1, 3\\}$."
+        incorrect: "$S$ ning har bir elementi tasvirini oling va to'plam qilib yozing."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [image_of_subset]
+      prompt: "$f(a) = 3$, $f(b) = 2$, $f(c) = 1$, $f(d) = 3$ (13-misol). $f(\\{a, d\\})$ ni yozing."
+      answer: "{3}"
+      check: {kind: fn_image, map: {a: 3, b: 2, c: 1, d: 3}, S: [a, d]}
+      feedback:
+        correct: "To'g'ri: ikkalasi ham 3 ga o'tadi — to'plamda bitta element."
+        incorrect: "To'plamda takror yozilmaydi: $\\{3, 3\\} = \\{3\\}$."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [image_of_subset]
+      prompt: "Talaba: „$f(S)$ — $f$ ning $S$ nuqtadagi qiymati, ya'ni bitta son”. To'g'rimi?"
+      options:
+        - {text: "Yo'q: $f(S) = \\{f(s) \\mid s \\in S\\}$ — to'plam", correct: true}
+        - {text: "Ha, $S$ bir elementli bo'lsa ham, ko'p bo'lsa ham"}
+        - {text: "Ha, agar $f$ inyektiv bo'lsa"}
+        - {text: "$f(S)$ aniqlanmagan"}
+      feedback:
+        correct: "To'g'ri: bu yozuv to'plamni bildiradi (4-ta'rif eslatmasi)."
+        incorrect: "4-ta'rifni qayta o'qing: $f(S)$ — tasvirlar to'plami."
+  summary: "$S \\subseteq A$ uchun $f(S) = \\{f(s) \\mid s \\in S\\}$ — to'plam (takrorsiz). $f(A)$ — o'zgarish sohasi."
+
+M09-SEG-06:
+  objective: "Inyektiv (birga-bir) funksiyani ta'riflash, tekshirish va qat'iy monoton funksiyalar bilan bog'lash."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.2::Ba'zi funksiyalar aniqlanish sohasidagi"
+    blocks: [M09-L-DEF-9.1-05]
+    paragraphs_after:
+      - "M09-L-9.1.2::E'tibor bering, agar $a \\neq b$"
+      - "M09-L-9.1.2::Eslatma: Biz $f$ ning birga-bir"
+    blocks_after: [M09-L-EX-9.1-08, M09-L-EX-9.1-09, M09-L-EX-9.1-10, M09-L-DEF-9.1-06]
+  worked_example: M09-L-EX-9.1-12
+  formulas:
+    - {latex: "\\forall a\\,\\forall b\\,(f(a) = f(b) \\rightarrow a = b)", label: "Inyektivlik (5-ta'rif)"}
+    - {latex: "\\forall a\\,\\forall b\\,(a \\neq b \\rightarrow f(a) \\neq f(b))", label: "Kontrapozitsiya ko'rinishi"}
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [injective]
+      prompt: "$\\{1, 2, 3\\}$ dan $\\{x, y\\}$ ga nechta inyektiv funksiya bor?"
+      answer: 0
+      check: {kind: fn_count, A: [1, 2, 3], B: [x, y], prop: injective}
+      feedback:
+        correct: "To'g'ri: 3 ta element 2 ta qiymatga — ikkitasi albatta bir xil qiymatga tushadi."
+        incorrect: "Inyektivda turli elementlar turli qiymatga o'tadi: buning uchun $|B| \\ge |A|$ kerak."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [injective]
+      prompt: "$\\{a, b, c, d\\}$ dan o'ziga funksiyalar (10-mashq). Qaysilari inyektiv?"
+      categories: ["inyektiv", "inyektiv emas"]
+      items:
+        - {text: "$f(a) = b, f(b) = a, f(c) = c, f(d) = d$", fn: f1, prop: injective, answer: "inyektiv"}
+        - {text: "$f(a) = b, f(b) = b, f(c) = d, f(d) = c$", fn: f2, prop: injective, answer: "inyektiv emas"}
+        - {text: "$f(a) = d, f(b) = b, f(c) = c, f(d) = d$", fn: f3, prop: injective, answer: "inyektiv emas"}
+      check:
+        kind: fn_props
+        fns:
+          f1: {A: [a, b, c, d], B: [a, b, c, d], map: {a: b, b: a, c: c, d: d}}
+          f2: {A: [a, b, c, d], B: [a, b, c, d], map: {a: b, b: b, c: d, d: c}}
+          f3: {A: [a, b, c, d], B: [a, b, c, d], map: {a: d, b: b, c: c, d: d}}
+      feedback:
+        correct: "To'g'ri: ikkinchisida $f(a) = f(b) = b$, uchinchisida $f(a) = f(d) = d$."
+        incorrect: "Bir xil qiymatga ikki strelka kelgan juftlikni qidiring."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [injective, monotone]
+      prompt: "$f : \\mathbf Z \\to \\mathbf Z$, $f(n) = 5n - 2$. Inyektivligini qanday isbotlaymiz?"
+      options:
+        - {text: "$5m - 2 = 5n - 2 \\Rightarrow 5m = 5n \\Rightarrow m = n$", correct: true}
+        - {text: "$f(1) = 3$, $f(2) = 8$ — turli, demak inyektiv"}
+        - {text: "Har bir $y$ uchun $n = (y + 2)/5$ butun"}
+        - {text: "$f(0) = -2 < 0$"}
+      feedback:
+        correct: "To'g'ri: ixtiyoriy $m, n$ uchun $f(m) = f(n)$ dan $m = n$ chiqadi."
+        incorrect: "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa syuryektivlik haqida (va u noto'g'ri)."
+  summary: "Inyektiv: $f(a) = f(b) \\Rightarrow a = b$ (har bir qiymatga ko'pi bilan bitta strelka). Rad etish — bitta juftlik: $f(1) = f(-1)$. Qat'iy o'suvchi yoki kamayuvchi funksiya — inyektiv."
+
+M09-SEG-07:
+  objective: "Syuryektiv (ustiga) funksiyani ta'riflash va tekshirish; qiymatlar sohasining rolini tushunish."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.2::Ba'zi funksiyalar uchun o'zgarish sohasi"
+    blocks: [M09-L-DEF-9.1-07]
+    paragraphs_after:
+      - "M09-L-9.1.2::Eslatma: $f$ funksiya ustiga bo'ladi"
+    blocks_after: [M09-L-EX-9.1-13, M09-L-EX-9.1-14, M09-L-EX-9.1-15]
+  worked_example: M09-L-EX-9.1-16
+  formulas:
+    - {latex: "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)", label: "Syuryektivlik (7-ta'rif)"}
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: true_false
+      requires: [surjective]
+      prompt: "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U syuryektiv."
+      answer: false
+      check: {kind: fn_prop, A: [a, b, c, d], B: [1, 2, 3, 4], map: {a: 3, b: 2, c: 1, d: 3}, prop: surjective}
+      feedback:
+        correct: "To'g'ri: 4 ga strelka kelmaydi. Qiymatlar sohasi $\\{1, 2, 3\\}$ bo'lsa, xuddi shu moslik ustiga bo'lardi (S12)."
+        incorrect: "Qiymatlar sohasining har bir elementiga strelka kelishi kerak — 4 ni tekshiring."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [surjective]
+      prompt: "$f : \\mathbf Z \\to \\mathbf Z$, $f(n) = 2n$. Ustigami?"
+      options:
+        - {text: "Yo'q: masalan, 1 ga hech qanday $n$ o'tmaydi", correct: true}
+        - {text: "Ha: har bir $y$ uchun $n = y/2$"}
+        - {text: "Ha, chunki inyektiv"}
+        - {text: "Bu funksiya emas"}
+      feedback:
+        correct: "To'g'ri: $2n = 1$ ning butun yechimi yo'q; o'zgarish sohasi — juft sonlar."
+        incorrect: "$y/2$ butun bo'lishi kerak — toq $y$ da emas."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [surjective]
+      prompt: "11/16-misol: ishchilarga ishlar taqsimlanadi. „Har bir ish kimgadir berilgan” sharti funksiyaning qaysi xossasi?"
+      options:
+        - {text: "Syuryektivlik (ishlar to'plami — qiymatlar sohasi)", correct: true}
+        - {text: "Inyektivlik"}
+        - {text: "Funksiya bo'lish sharti"}
+        - {text: "Teskarilanuvchanlik"}
+      feedback:
+        correct: "To'g'ri: har bir ishga kamida bitta ishchi — ustiga."
+        incorrect: "„Har bir qiymatga kamida bitta strelka” — qaysi ta'rif?"
+  summary: "Syuryektiv: har bir $b \\in B$ ga kamida bitta strelka keladi, ya'ni $f(A) = B$. Rad etish — erishilmaydigan bitta $b$. Xossa qiymatlar sohasiga bog'liq: funksiya qiymatlar sohasi bilan birga beriladi."
+
+M09-SEG-08:
+  objective: "Biyeksiyani tanish, to'rt holatni (inyektiv/syuryektiv kombinatsiyalari) farqlash va chekli to'plam uchun natijani bilish."
+  theory:
+    blocks: [M09-L-DEF-9.1-08, M09-L-EX-9.1-17]
+    paragraphs_after:
+      - "M09-L-9.1.2::9.1.5-rasmda to'rtta funksiya"
+      - "M09-L-9.1.2::Faraz qilaylik, $f$ funksiya $A$ to'plamdan o'ziga"
+  worked_example: M09-L-EX-9.1-18
+  components: [M09-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [bijection]
+      prompt: "$f(a) = 2, f(b) = 4, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\} \\to \\{1, 2, 3, 4\\}$. Qaysi xossalarga ega?"
+      options:
+        - {text: "inyektiv, syuryektiv — biyeksiya", props: [injective, surjective, bijective], correct: true}
+        - {text: "faqat inyektiv", props: [injective]}
+        - {text: "faqat syuryektiv", props: [surjective]}
+        - {text: "hech biri", props: []}
+      check: {kind: fn_prop_options, A: [a, b, c, d], B: [1, 2, 3, 4], map: {a: 2, b: 4, c: 1, d: 3}}
+      feedback:
+        correct: "To'g'ri: har bir qiymatga aynan bitta strelka."
+        incorrect: "Har bir $b$ ga nechta strelka kelishini sanang."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [bijection, finite_inj_surj]
+      prompt: "$A$ — 7 elementli to'plam, $f : A \\to A$ inyektiv. Unda $f$ ..."
+      options:
+        - {text: "albatta syuryektiv, demak biyeksiya", correct: true}
+        - {text: "syuryektiv bo'lmasligi mumkin"}
+        - {text: "hech qachon syuryektiv emas"}
+        - {text: "ayniyat funksiyasi bo'lishi shart"}
+      feedback:
+        correct: "To'g'ri: 7 ta turli qiymat 7 elementli to'plamni to'liq qoplaydi."
+        incorrect: "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [bijection, finite_inj_surj]
+      prompt: "$f : \\mathbf N \\to \\mathbf N$, $f(n) = n + 1$. Qaysi tasdiq to'g'ri?"
+      options:
+        - {text: "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ syuryektiv” buziladi", correct: true}
+        - {text: "Biyeksiya"}
+        - {text: "Ustiga, lekin inyektiv emas"}
+        - {text: "Funksiya emas"}
+      feedback:
+        correct: "To'g'ri (S13): $n + 1 = 0$ ning natural yechimi yo'q."
+        incorrect: "0 ning asli bormi? Ikki turli $n$ bir qiymatga o'tadimi?"
+  summary: "Biyeksiya = inyektiv + syuryektiv (o'zaro bir qiymatli moslik). Misol: ayniyat funksiyasi $\\iota_A(x) = x$. Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv; cheksizda bu buziladi ($n \\mapsto n + 1$ on $\\mathbf N$)."
+
+M09-SEG-09:
+  objective: "Funksiyaning inyektiv / syuryektiv ekanini isbotlash yoki rad etish yo'riqnomasini qo'llash."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.2::Kelgusida foydalanish uchun"
+      - "M09-L-9.1.2::Faraz qilaylik, $f : A \\rightarrow B$."
+      - "M09-L-9.1.2::$f$ ning inyektiv ekanligini ko'rsatish uchun:"
+  slides_note: "S14 dagi „qachon inyektiv?” savollari (guvohnoma raqami, mobil raqam, yakuniy baho) ma'ruzada 16-mashq sifatida berilgan."
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [inj_surj_proofs]
+      prompt: "Har bir isbot qadamini maqsadiga mos joylang."
+      categories: ["inyektivni isbotlash", "inyektivni rad etish", "syuryektivni isbotlash", "syuryektivni rad etish"]
+      items:
+        - {text: "ixtiyoriy $x, y$ uchun $f(x) = f(y)$ dan $x = y$ ni chiqarish", answer: "inyektivni isbotlash"}
+        - {text: "$x \\neq y$, lekin $f(x) = f(y)$ bo'lgan juftlik topish", answer: "inyektivni rad etish"}
+        - {text: "ixtiyoriy $y \\in B$ uchun $f(x) = y$ ni yechib, $x \\in A$ ekanini tekshirish", answer: "syuryektivni isbotlash"}
+        - {text: "hech qanday $x$ ga mos kelmaydigan bitta $y$ topish", answer: "syuryektivni rad etish"}
+      feedback:
+        correct: "To'g'ri: „ha” uchun umumiy dalil, „yo'q” uchun bitta kontrmisol."
+        incorrect: "Isbot — ixtiyoriy elementlar uchun; rad etish — bitta misol."
+    - id: E2
+      level: solve
+      type: order_steps
+      requires: [inj_surj_proofs, surjective]
+      prompt: "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning syuryektivligini isbotlash qadamlarini tartiblang."
+      steps:
+        - {text: "Ixtiyoriy $y \\in \\mathbf R$ ni olamiz."}
+        - {text: "$4x - 7 = y$ tenglamani yechamiz: $x = (y + 7)/4$."}
+        - {text: "$x = (y + 7)/4 \\in \\mathbf R$ ekanini qayd etamiz."}
+        - {text: "Tekshiramiz: $f((y + 7)/4) = (y + 7) - 7 = y$ — demak $f$ ustiga."}
+      feedback:
+        correct: "To'g'ri tartib: ixtiyoriy $y$ → yechish → $x$ sohada → tekshirish."
+        incorrect: "Avval ixtiyoriy $y$ olinadi, oxirida tekshiriladi."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [inj_surj_proofs, injective]
+      prompt: "Talabalar to'plamidan: talaba ↦ uning yakuniy bahosi (A–F). Odatda bu funksiya ..."
+      options:
+        - {text: "inyektiv emas — baholar 5 ta, talabalar ko'p", correct: true}
+        - {text: "har doim inyektiv"}
+        - {text: "funksiya emas"}
+        - {text: "biyeksiya"}
+      feedback:
+        correct: "To'g'ri: talabalar soni 5 dan ko'p bo'lsa, ikki talaba bir xil baho oladi (S14)."
+        incorrect: "Talabalar baholardan ko'p bo'lsa, nima bo'ladi?"
+  summary: "Inyektiv — ixtiyoriy $x, y$: $f(x) = f(y) \\Rightarrow x = y$; rad — bitta juftlik. Syuryektiv — ixtiyoriy $y$: $f(x) = y$ ni yechib, $x \\in A$; rad — erishilmaydigan bitta $y$."
+
+M09-SEG-10:
+  objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: o'zgarish sohasi va tasvir, inyektiv/syuryektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
+
+M09-SEG-11:
+  objective: "Teskari funksiyani topish, faqat biyeksiya teskarilanuvchi ekanini va f⁻¹ ≠ 1/f ni bilish; sohani toraytirish."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.3::Endi $A$ to'plamdan $B$ to'plamga $f$ o'zaro"
+    blocks: [M09-L-DEF-9.1-09]
+    paragraphs_after:
+      - "M09-L-9.1.3::Eslatma: $f^{-1}$ funksiyani"
+      - "M09-L-9.1.3::Agar $f$ funksiya o'zaro bir qiymatli moslik bo'lmasa"
+      - "M09-L-9.1.3::O'zaro bir qiymatli moslik teskarilanuvchi"
+    blocks_after: [M09-L-EX-9.1-19, M09-L-EX-9.1-20, M09-L-EX-9.1-21]
+  worked_example: M09-L-EX-9.1-22
+  formulas:
+    - {latex: "f^{-1}(b) = a \\iff f(a) = b", label: "Teskari funksiya (9-ta'rif)"}
+  components: [M09-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [inverse]
+      prompt: "$f(p) = 3$, $f(q) = 1$, $f(r) = 2$ — $\\{p, q, r\\} \\to \\{1, 2, 3\\}$. $f^{-1}(1)$ = ?"
+      options:
+        - {text: "$q$", correct: true}
+        - {text: "$p$"}
+        - {text: "$1/f(1)$"}
+        - {text: "mavjud emas"}
+      feedback:
+        correct: "To'g'ri: $f(q) = 1$, demak $f^{-1}(1) = q$ — strelkani teskari yo'nalishda o'qiymiz."
+        incorrect: "$f^{-1}(b) = a \\iff f(a) = b$: qaysi element 1 ga o'tadi?"
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [inverse]
+      prompt: "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 5x + 2$. $f^{-1}(y)$ = ?"
+      options:
+        - {text: "$(y - 2)/5$", expr: "(y - 2)/5", correct: true}
+        - {text: "$1/(5y + 2)$", expr: "1/(5y + 2)"}
+        - {text: "$5y - 2$", expr: "5y - 2"}
+        - {text: "$(y + 2)/5$", expr: "(y + 2)/5"}
+      check: {kind: num_identity_options, target: "(y - 2)/5", vars: [y]}
+      feedback:
+        correct: "To'g'ri: $y = 5x + 2 \\Rightarrow x = (y - 2)/5$; tekshirish: $f((y - 2)/5) = y$."
+        incorrect: "$y = 5x + 2$ ni $x$ ga nisbatan yeching. $1/f$ — teskari funksiya emas!"
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [inverse, restriction]
+      prompt: "Talaba: „$f(x) = x^2$ ($\\mathbf R \\to \\mathbf R$) ning teskarisi $\\sqrt{y}$”. Nima noto'g'ri?"
+      options:
+        - {text: "$\\mathbf R$ da $f$ biyeksiya emas ($f(-3) = f(3)$); faqat $[0, \\infty) \\to [0, \\infty)$ da teskarisi $\\sqrt y$", correct: true}
+        - {text: "Hech narsa — teskarisi $\\sqrt y$"}
+        - {text: "Teskarisi $1/x^2$"}
+        - {text: "Teskarisi $-\\sqrt y$"}
+      feedback:
+        correct: "To'g'ri (21–22-misollar): sohani toraytirib teskarilanuvchi funksiya hosil qilinadi."
+        incorrect: "Teskari funksiya faqat biyeksiya uchun mavjud: $x^2$ $\\mathbf R$ da inyektivmi?"
+  summary: "Biyeksiya $f : A \\to B$ ning teskarisi $f^{-1} : B \\to A$, $f^{-1}(b) = a \\iff f(a) = b$. Boshqa funksiyalar teskarilanmaydi. $f^{-1} \\ne 1/f$. Sohani toraytirish bilan teskarilanuvchi funksiya olinadi ($\\sqrt{\\ }$, $\\log$, $\\arcsin$)."
+
+M09-SEG-12:
+  objective: "Funksiyalar kompozitsiyasini hisoblash va f ∘ g ≠ g ∘ f ekanini ko'rish."
+  theory:
+    blocks: [M09-L-DEF-9.1-10]
+    paragraphs_after:
+      - "M09-L-9.1.3::Boshqacha qilib aytganda, $f \\circ g$"
+    blocks_after: [M09-L-EX-9.1-25]
+  worked_example: M09-L-EX-9.1-23
+  formulas:
+    - {latex: "(f \\circ g)(a) = f(g(a))", label: "Kompozitsiya (10-ta'rif): avval g"}
+    - {latex: "f^{-1} \\circ f = \\iota_A,\\quad f \\circ f^{-1} = \\iota_B", label: "Teskari bilan kompozitsiya"}
+  components: [M09-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [composition]
+      prompt: "$(f \\circ g)(x)$ ni hisoblashda qaysi funksiya birinchi qo'llanadi?"
+      options:
+        - {text: "$g$ — avval $g(x)$, keyin unga $f$", correct: true}
+        - {text: "$f$"}
+        - {text: "ikkalasi bir vaqtda"}
+        - {text: "kattaroq qiymat beradigani"}
+      feedback:
+        correct: "To'g'ri: $f(g(x))$ — ichkisi birinchi."
+        incorrect: "Yozuv $f(g(x))$: qavs ichidagi birinchi hisoblanadi."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [composition]
+      prompt: "$f(x) = x + 5$, $g(x) = 4x$ ($\\mathbf Z \\to \\mathbf Z$). $(f \\circ g)(x)$ = ?"
+      options:
+        - {text: "$4x + 5$", expr: "4x + 5", correct: true}
+        - {text: "$4x + 20$", expr: "4x + 20"}
+        - {text: "$4x^2 + 20x$", expr: "4x^2 + 20x"}
+        - {text: "$5x + 4$", expr: "5x + 4"}
+      check: {kind: num_identity_options, target: "(4x) + 5", vars: [x]}
+      feedback:
+        correct: "To'g'ri: $f(g(x)) = f(4x) = 4x + 5$. ($g \\circ f$ esa $4x + 20$ — boshqacha!)"
+        incorrect: "Avval $g(x) = 4x$, keyin $f$ ni qo'llang."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [composition]
+      prompt: "Python'da `len(str(x))` qaysi kompozitsiya?"
+      options:
+        - {text: "$\\mathrm{len} \\circ \\mathrm{str}$ — avval str, keyin len", correct: true}
+        - {text: "$\\mathrm{str} \\circ \\mathrm{len}$"}
+        - {text: "kompozitsiya emas"}
+        - {text: "$\\mathrm{len} \\cdot \\mathrm{str}$ (ko'paytma)"}
+      feedback:
+        correct: "To'g'ri (S19): tashqi funksiya chapda yoziladi."
+        incorrect: "Ichki chaqiruv birinchi bajariladi: str."
+  summary: "$(f \\circ g)(a) = f(g(a))$: avval $g$, keyin $f$; $g$ ning o'zgarish sohasi $f$ ning aniqlanish sohasiga kirishi kerak. Umuman $f \\circ g \\ne g \\circ f$. $f^{-1} \\circ f = \\iota_A$."
+
+M09-SEG-13:
+  objective: "Funksiya grafigini juftliklar to'plami sifatida tushunish; ⌊x⌋ va ⌈x⌉ ni hisoblash (manfiy sonlarda ham)."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.4::Biz $A$ dan $B$ ga aniqlangan har bir funksiyaga"
+    blocks: [M09-L-DEF-9.1-11, M09-L-EX-9.1-26]
+    paragraphs_after:
+      - "M09-L-9.1.5::Keyin biz diskret matematikada ikkita muhim"
+    blocks_after: [M09-L-DEF-9.1-12]
+  worked_example: M09-L-EX-9.1-28
+  formulas:
+    - {latex: "\\lfloor 3.1 \\rfloor = 3,\\ \\lceil 3.1 \\rceil = 4,\\ \\lfloor -\\tfrac12 \\rfloor = -1,\\ \\lceil -\\tfrac12 \\rceil = 0", label: "S20 jadvali", check: {claim: "floor(3.1) = 3 and ceil(3.1) = 4 and floor(-1/2) = -1 and ceil(-1/2) = 0", var: n, from: 0, to: 0}}
+  components: [M09-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [function_graph]
+      prompt: "$f(n) = 3n - 1$ ($\\mathbf Z \\to \\mathbf Z$) grafigiga qaysi juftlik tegishli?"
+      options:
+        - {text: "$(2, 5)$", correct: true}
+        - {text: "$(5, 2)$"}
+        - {text: "$(2, 6)$"}
+        - {text: "$(0, 1)$"}
+      feedback:
+        correct: "To'g'ri: grafik — $\\{(n, f(n))\\}$, $f(2) = 5$."
+        incorrect: "Grafik juftliklari $(n, f(n))$ ko'rinishida."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [floor_ceil]
+      prompt: "$\\lfloor -4.2 \\rfloor$ = ?"
+      answer: -5
+      check: {kind: num_value, expr: "floor(-4.2)"}
+      feedback:
+        correct: "To'g'ri: $-4.2$ dan oshmaydigan eng katta butun son $-5$."
+        incorrect: "Manfiy sonda „kasrni tashlash” noto'g'ri: $-4 > -4.2$."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [floor_ceil]
+      prompt: "$\\lceil -4.2 \\rceil + \\lfloor 4.2 \\rfloor$ = ?"
+      answer: 0
+      check: {kind: num_value, expr: "ceil(-4.2) + floor(4.2)"}
+      feedback:
+        correct: "To'g'ri: $-4 + 4 = 0$ (xossa: $\\lceil -x \\rceil = -\\lfloor x \\rfloor$)."
+        incorrect: "$\\lceil -4.2 \\rceil = -4$, $\\lfloor 4.2 \\rfloor = 4$."
+  summary: "Funksiya grafigi — $\\{(a, f(a))\\}$ juftliklar to'plami. $\\lfloor x \\rfloor$ — $x$ dan oshmaydigan eng katta butun, $\\lceil x \\rceil$ — $x$ dan kichik bo'lmagan eng kichik butun. $\\lfloor -0.5 \\rfloor = -1$, 0 emas."
+
+M09-SEG-14:
+  objective: "Floor va ceiling xossalarini (9.1-jadval) qo'llash; tasdiqni hollarga ajratib isbotlash yoki kontrmisol bilan rad etish."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.5::9.1-jadvalda, $x$ haqiqiy"
+      - "M09-L-9.1.5::Ushbu jadvaldagi har bir xossani"
+      - "M09-L-9.1.5::Quyi butun qism funksiyasi haqidagi tasdiqlarni"
+  worked_example: M09-L-EX-9.1-31
+  formulas:
+    - {latex: "\\lfloor x \\rfloor = n \\iff n \\le x < n + 1", label: "(1a)"}
+    - {latex: "x - 1 < \\lfloor x \\rfloor \\le x \\le \\lceil x \\rceil < x + 1", label: "(2)"}
+    - {latex: "\\lfloor -x \\rfloor = -\\lceil x \\rceil", label: "(3a), x = k/12 da tekshirildi", check: {claim: "floor(-(k/12)) = -ceil(k/12)", var: k, from: -60, to: 60}}
+    - {latex: "\\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n", label: "(4a), x = k/12, n = 5", check: {claim: "floor(k/12 + 5) = floor(k/12) + 5", var: k, from: -60, to: 60}}
+  components: [M09-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [floor_properties]
+      prompt: "$\\lfloor x \\rfloor = 7$ bo'lsa, $x$ qaysi oraliqda?"
+      options:
+        - {text: "$7 \\le x < 8$", correct: true}
+        - {text: "$6 < x \\le 7$"}
+        - {text: "$6 \\le x < 7$"}
+        - {text: "$7 < x \\le 8$"}
+      feedback:
+        correct: "To'g'ri: (1a) xossa."
+        incorrect: "$\\lfloor x \\rfloor = n \\iff n \\le x < n + 1$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [floor_properties]
+      prompt: "(4a) xossa: $\\lfloor 2.6 + 9 \\rfloor$ = ?"
+      answer: 11
+      check: {kind: num_value, expr: "floor(2.6 + 9)"}
+      feedback:
+        correct: "To'g'ri: $\\lfloor 2.6 \\rfloor + 9 = 2 + 9 = 11$."
+        incorrect: "Butun sonni floor dan tashqariga chiqarish mumkin: $\\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n$."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [floor_properties]
+      prompt: "„Barcha haqiqiy $x, y$ uchun $\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor$” tasdig'iga qaysi juftlik kontrmisol?"
+      options:
+        - {text: "$x = y = 0.6$: $\\lfloor 1.2 \\rfloor = 1$, lekin $0 + 0 = 0$", correct: true}
+        - {text: "$x = y = 0.3$"}
+        - {text: "$x = 2$, $y = 3$"}
+        - {text: "$x = 1.5$, $y = 2$"}
+      feedback:
+        correct: "To'g'ri: kasr qismlar yig'indisi 1 dan oshsa, tenglik buziladi (vidjetda tekshirib ko'ring)."
+        incorrect: "Kasr qismlar yig'indisi $\\ge 1$ bo'lgan juftlikni qidiring; butun sonlar uchun tenglik o'rinli."
+  summary: "9.1-jadval: (1a) $\\lfloor x \\rfloor = n \\iff n \\le x < n + 1$; (2) $x - 1 < \\lfloor x \\rfloor \\le x \\le \\lceil x \\rceil < x + 1$; (3) $\\lfloor -x \\rfloor = -\\lceil x \\rceil$; (4) butun $n$ ni tashqariga chiqarish mumkin. Isbot usuli: $x = n + \\varepsilon$, $0 \\le \\varepsilon < 1$."
+
+M09-SEG-15:
+  objective: "Amaliy masalada floor (nechta to'liq) va ceiling (hammasini joylash uchun nechta) ni to'g'ri tanlash."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.5::Quyi va yuqori butun qism funksiyalari turli xil dasturlarda"
+    blocks: [M09-L-EX-9.1-29]
+  worked_example: M09-L-EX-9.1-30
+  slides_note: "S22 dagi „idish qoidasi” va 250 talaba / 45 o'rinli avtobus misoli faqat slaydda."
+  components: [M09-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [floor_ceil_apps]
+      prompt: "Har bir savolga qaysi funksiya mos?"
+      categories: ["⌈ ⌉ (ceiling)", "⌊ ⌋ (floor)"]
+      items:
+        - {text: "Hamma yo'lovchini olib ketish uchun nechta avtobus kerak?", answer: "⌈ ⌉ (ceiling)"}
+        - {text: "Bir qopdan nechta to'liq 5 kg li paket chiqadi?", answer: "⌊ ⌋ (floor)"}
+        - {text: "Faylni saqlash uchun nechta disk bloki kerak?", answer: "⌈ ⌉ (ceiling)"}
+        - {text: "Kanal 1 daqiqada nechta to'liq yacheyka uzatadi?", answer: "⌊ ⌋ (floor)"}
+      feedback:
+        correct: "To'g'ri: „hammasini joylash” → ceiling, „nechta to'liq” → floor."
+        incorrect: "Ortib qolgan qism ham joy talab qiladimi (ceiling) yoki tashlab yuboriladimi (floor)?"
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [floor_ceil_apps]
+      prompt: "300 bitli ma'lumotni saqlash uchun nechta bayt kerak?"
+      answer: 38
+      check: {kind: num_value, expr: "ceil(300/8)"}
+      feedback:
+        correct: "To'g'ri: $\\lceil 300/8 \\rceil = \\lceil 37.5 \\rceil = 38$."
+        incorrect: "Ortib qolgan 4 bitga ham bayt kerak — ceiling."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [floor_ceil_apps]
+      prompt: "Lift 630 kg ko'taradi. Har biri 80 kg bo'lgan qutilardan bir safarda nechtasini olish mumkin?"
+      answer: 7
+      check: {kind: num_value, expr: "floor(630/80)"}
+      feedback:
+        correct: "To'g'ri: $\\lfloor 630/80 \\rfloor = \\lfloor 7.875 \\rfloor = 7$."
+        incorrect: "Sakkizinchi quti sig'maydi — „nechta to'liq” → floor."
+  summary: "„Hammasini joylash uchun nechta idish?” → $\\lceil N/k \\rceil$ (100 bit → 13 bayt). „Nechta to'liq idish chiqadi?” → $\\lfloor N/k \\rfloor$ (ATM yacheykalari)."
+
+M09-SEG-16:
+  objective: "Faktorial funksiyasini hisoblash, uning tez o'sishini va Stirling formulasini bilish; qisman funksiyani tanish."
+  theory:
+    paragraphs:
+      - "M09-L-9.1.5::Matn davomida biz ishlatadigan yana bir funksiya"
+    blocks: [M09-L-EX-9.1-33]
+    paragraphs_after:
+      - "M09-L-9.1.5::33-misol shuni ko'rsatadiki"
+      - "M09-L-9.1.5::**JEYMS STIRLING (1692"
+      - "M09-L-9.1.5::Jeyms Stirling Shotlandiyaning"
+      - "M09-L-9.1.6::Funksiyani hisoblash uchun mo'ljallangan dastur"
+    blocks_after: [M09-L-DEF-9.1-13]
+  worked_example: M09-L-EX-9.1-34
+  slides_note: "Stirling biografiyasi ma'ruzadan olindi (slaydda S23); portret fayli yo'q (M09-GAP-01)."
+  formulas:
+    - {latex: "n! \\sim \\sqrt{2\\pi n}\\,(n/e)^n", label: "Stirling formulasi"}
+    - {latex: "6! = 720", label: "33-misol", check: {claim: "6! = 720", var: n, from: 0, to: 0}}
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [factorial]
+      prompt: "$7!/5!$ = ?"
+      answer: 42
+      check: {kind: num_value, expr: "7!/5!"}
+      feedback:
+        correct: "To'g'ri: $7 \\cdot 6 = 42$."
+        incorrect: "$7! = 7 \\cdot 6 \\cdot 5!$ — qisqartiring."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [factorial]
+      prompt: "$0!$ nimaga teng?"
+      options:
+        - {text: "1", correct: true}
+        - {text: "0"}
+        - {text: "aniqlanmagan"}
+        - {text: "∞"}
+      feedback:
+        correct: "To'g'ri: kelishuv bo'yicha $0! = 1$ (bo'sh ko'paytma)."
+        incorrect: "$f : \\mathbf N \\to \\mathbf Z^+$: 0 ning qiymati musbat butun son — 1."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [partial_function]
+      prompt: "$f(n) = \\sqrt n$, $\\mathbf Z \\to \\mathbf R$. Bu ..."
+      options:
+        - {text: "qisman funksiya: faqat $n \\ge 0$ da aniqlangan", correct: true}
+        - {text: "to'liq funksiya"}
+        - {text: "funksiya ham, qisman funksiya ham emas"}
+        - {text: "biyeksiya"}
+      feedback:
+        correct: "To'g'ri (34-misol): aniqlanish sohasi — manfiy bo'lmagan butun sonlar."
+        incorrect: "Manfiy $n$ uchun haqiqiy ildiz bormi?"
+  summary: "$n! = 1 \\cdot 2 \\cdots n$, $0! = 1$; juda tez o'sadi, Stirling: $n! \\sim \\sqrt{2\\pi n}(n/e)^n$. Qisman funksiya — aniqlanish sohasining faqat bir qismida aniqlangan (masalan, $\\sqrt n$ on $\\mathbf Z$)."
+
+M09-SEG-17:
+  objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: kompozitsiya, teskari funksiya, floor/ceiling qiymatlari, baytlar soni, kontrmisol (faqat video)."
+
+M09-SEG-18:
+  objective: "Ketma-ketlikni butun sonlarda aniqlangan funksiya sifatida ko'rish; arifmetik va geometrik progressiyalarni tanish; satr tushunchasi."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.1::Ketma-ketliklar elementlarning tartiblangan"
+      - "M09-L-9.2.2::Ketma-ketlik — bu tartiblangan ro'yxatni"
+    blocks: [M09-L-DEF-9.2-01, M09-L-EX-9.2-01, M09-L-DEF-9.2-02, M09-L-EX-9.2-02, M09-L-DEF-9.2-03, M09-L-EX-9.2-03]
+    paragraphs_after:
+      - "M09-L-9.2.2::$a_1, a_2, \\dots, a_n$ ko'rinishidagi"
+  worked_example: M09-L-EX-9.2-04
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [arithmetic_prog, geometric_prog]
+      prompt: "Ketma-ketlik turini aniqlang."
+      categories: ["arifmetik", "geometrik", "hech biri"]
+      items:
+        - {text: "$7, 4, 1, -2, \\dots$", answer: "arifmetik"}
+        - {text: "$3, 6, 12, 24, \\dots$", answer: "geometrik"}
+        - {text: "$1, 4, 9, 16, \\dots$", answer: "hech biri"}
+        - {text: "$1, -1, 1, -1, \\dots$", answer: "geometrik"}
+      feedback:
+        correct: "To'g'ri: farq o'zgarmas — arifmetik; nisbat o'zgarmas — geometrik ($r = -1$ ham)."
+        incorrect: "Qo'shni hadlar ayirmasi yoki nisbati o'zgarmasmi?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [sequence, geometric_prog]
+      prompt: "$c_n = 2 \\cdot 5^n$ (2-misol). $c_4$ = ?"
+      answer: 1250
+      check: {kind: num_value, expr: "2*5^4"}
+      feedback:
+        correct: "To'g'ri: $2 \\cdot 625 = 1250$."
+        incorrect: "$5^4 = 625$."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [arithmetic_prog]
+      prompt: "$t_n = 7 - 3n$ (3-misol, $n = 0, 1, \\dots$). $t_{10}$ = ?"
+      answer: -23
+      check: {kind: num_value, expr: "7 - 3*10"}
+      feedback:
+        correct: "To'g'ri: $7 - 30 = -23$."
+        incorrect: "Formulaga $n = 10$ ni qo'ying."
+  summary: "Ketma-ketlik — $\\{0, 1, 2, \\dots\\}$ (yoki $\\{1, 2, \\dots\\}$) dan $S$ ga funksiya; $a_n$ — $n$-had. Arifmetik: $a, a + d, a + 2d, \\dots$; geometrik: $a, ar, ar^2, \\dots$. Chekli ketma-ketlik — satr, bo'sh satr $\\lambda$."
+
+M09-SEG-19:
+  objective: "Rekurrent munosabat va boshlang'ich shartlar bilan hadlarni hisoblash; yopiq formulani tekshirish; iteratsiya usuli."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.3::1–3-misollarda biz"
+    blocks: [M09-L-DEF-9.2-04, M09-L-EX-9.2-06]
+    paragraphs_after:
+      - "M09-L-9.2.3::Ketma-ketlikning hadlari uchun yopiq formula"
+    blocks_after: [M09-L-EX-9.2-09]
+  worked_example: M09-L-EX-9.2-06
+  slides_note: "Iteratsiyaning to'liq namunasi (5- va 10-misollar, S28) videoda va ma'ruzada; bu yerda boshqa misollarda mashq qilamiz."
+  formulas:
+    - {latex: "a_n = 3n \\text{ yechim: } 2 \\cdot 3(n - 1) - 3(n - 2) = 3n", label: "9-misol", check: {num_a: "2*3(n - 1) - 3(n - 2)", num_b: "3n", vars: [n]}}
+  components: [M09-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [recurrence]
+      prompt: "$a_n = 2a_{n-1} + 1$, $a_0 = 4$. $a_3$ = ?"
+      answer: 39
+      check: {kind: rec_term, rule: "2p + 1", init: [4], k: 3}
+      feedback:
+        correct: "To'g'ri: $a_1 = 9$, $a_2 = 19$, $a_3 = 39$."
+        incorrect: "Qadam-baqadam: $a_1 = 2 \\cdot 4 + 1$, keyin $a_2$, $a_3$."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [recurrence, closed_formula, iteration]
+      prompt: "$a_n = a_{n-1} + 5$, $a_0 = 1$ uchun iteratsiya qaysi yopiq formulani beradi?"
+      options:
+        - {text: "$a_n = 1 + 5n$", closed: "1 + 5n", correct: true}
+        - {text: "$a_n = 1 + 5(n - 1)$", closed: "1 + 5(n - 1)"}
+        - {text: "$a_n = 5n$", closed: "5n"}
+        - {text: "$a_n = 1 \\cdot 5^n$", closed: "5^n"}
+      check: {kind: rec_closed_options, rule: "p + 5", init: [1]}
+      feedback:
+        correct: "To'g'ri: $a_n = a_{n-1} + 5 = a_{n-2} + 5 \\cdot 2 = \\dots = a_0 + 5n$."
+        incorrect: "Boshlang'ich had $a_0$: $n$ ta qadamda $5n$ qo'shiladi. $n = 0$ da tekshiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [recurrence, closed_formula]
+      prompt: "9-misol turidagi: $a_n = 2a_{n-1} - a_{n-2}$. Qaysi ketma-ketlik bu munosabatning yechimi EMAS?"
+      options:
+        - {text: "$a_n = 3^n$", correct: true}
+        - {text: "$a_n = 7n + 2$"}
+        - {text: "$a_n = 4$"}
+        - {text: "$a_n = -n$"}
+      feedback:
+        correct: "To'g'ri: $2 \\cdot 3^{n-1} - 3^{n-2} = 5 \\cdot 3^{n-2} \\ne 9 \\cdot 3^{n-2}$. Chiziqli $a_n = dn + c$ lar hammasi yechim."
+        incorrect: "$n = 2$ da tekshiring: $a_2 = 2a_1 - a_0$ bajariladimi?"
+  summary: "Rekurrent munosabat $a_n$ ni oldingi hadlar orqali ifodalaydi; boshlang'ich shartlar bilan ketma-ketlikni yagona aniqlaydi. Yopiq formula — $a_n$ ning $n$ orqali to'g'ridan-to'g'ri ifodasi. Iteratsiya formulani taxmin qiladi, isboti — induksiya."
+
+M09-SEG-20:
+  objective: "Fibonachchi sonlarini rekurrent ta'rif bo'yicha hisoblash va boshlang'ich shartlarning ahamiyatini tushunish."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.3::Keyin, 12-asrda tug'ilgan italyan"
+    blocks: [M09-L-DEF-9.2-05]
+    blocks_after: [M09-L-EX-9.2-08]
+  worked_example: M09-L-EX-9.2-07
+  slides_note: "Fibonachchi haqidagi ma'lumot (S29: Liber Abaci, al-Xorazmiy an'anasi, tabiat va algoritmlardagi misollar) faqat slaydda; portret yo'q."
+  components: [M09-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [fibonacci]
+      prompt: "Fibonachchi ketma-ketligining boshlang'ich shartlari qaysi?"
+      options:
+        - {text: "$f_0 = 0$, $f_1 = 1$", correct: true}
+        - {text: "$f_0 = 1$, $f_1 = 1$"}
+        - {text: "$f_1 = 1$, $f_2 = 2$"}
+        - {text: "faqat $f_0 = 0$"}
+      feedback:
+        correct: "To'g'ri (5-ta'rif); munosabat $f_n = f_{n-1} + f_{n-2}$ ikki boshlang'ich hadni talab qiladi."
+        incorrect: "Ikki oldingi had ishlatilgani uchun ikkita boshlang'ich shart kerak."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [fibonacci]
+      prompt: "$f_{10}$ = ? ($f_0 = 0$, $f_1 = 1$)"
+      answer: 55
+      check: {kind: rec_term, rule: "p + q", init: [0, 1], k: 10}
+      feedback:
+        correct: "To'g'ri: $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55$."
+        incorrect: "$f_0$ dan boshlab sanang: $f_{10}$ — o'n birinchi had."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [fibonacci, recurrence]
+      prompt: "Xuddi shu qoida $g_n = g_{n-1} + g_{n-2}$, lekin $g_0 = 2$, $g_1 = 1$. $g_6$ = ?"
+      answer: 18
+      check: {kind: rec_term, rule: "p + q", init: [2, 1], k: 6}
+      feedback:
+        correct: "To'g'ri: $2, 1, 3, 4, 7, 11, 18$ — boshlang'ich shartlar boshqa ketma-ketlik beradi (Lyuka sonlari)."
+        incorrect: "Qoida bir xil, boshlang'ich hadlar boshqa: $g_2 = 3$, $g_3 = 4$, …"
+  summary: "$f_0 = 0$, $f_1 = 1$, $f_n = f_{n-1} + f_{n-2}$ ($n \\ge 2$): $0, 1, 1, 2, 3, 5, 8, \\dots$ Boshlang'ich shartlar o'zgarsa, boshqa ketma-ketlik chiqadi (Lyuka: $2, 1, 3, 4, 7, \\dots$)."
+
+M09-SEG-21:
+  objective: "Murakkab foizni rekurrent munosabat bilan modellashtirish va iteratsiya bilan yopiq formulaga keltirish."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.3::Keyingi mavzularda biz rekurrent"
+  worked_example: M09-L-EX-9.2-11
+  slides_note: "S30 dagi „72 qoidasi” va o'sish grafigi faqat slaydda."
+  formulas:
+    - {latex: "P_n = 1.11\\,P_{n-1} \\Rightarrow P_n = (1.11)^n P_0", label: "11-misol", check: {num_a: "10000*1.11^n", num_b: "1.11*(10000*1.11^(n - 1))", vars: [n]}}
+  components: [M09-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [compound_interest]
+      prompt: "Yillik 8% murakkab foiz: $P_n$ ning rekurrent munosabati qaysi?"
+      options:
+        - {text: "$P_n = 1.08\\,P_{n-1}$", correct: true}
+        - {text: "$P_n = P_{n-1} + 0.08$"}
+        - {text: "$P_n = 0.08\\,P_{n-1}$"}
+        - {text: "$P_n = P_{n-1} + 8$"}
+      feedback:
+        correct: "To'g'ri: $P_n = P_{n-1} + 0.08 P_{n-1}$."
+        incorrect: "Foiz oldingi yil summasiga qo'shiladi: $P_{n-1} + 0.08 P_{n-1}$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [compound_interest]
+      prompt: "5 000 000 so'm yillik 8% murakkab foiz bilan qo'yildi. 2 yildan keyin necha so'm bo'ladi?"
+      answer: 5832000
+      check: {kind: rec_term, rule: "1.08p", init: [5000000], k: 2}
+      feedback:
+        correct: "To'g'ri: $5\\,000\\,000 \\cdot 1.08^2 = 5\\,832\\,000$."
+        incorrect: "$P_2 = 1.08 \\cdot 1.08 \\cdot P_0$."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [compound_interest, iteration]
+      prompt: "$P_n = 1.08\\,P_{n-1}$, $P_0$ berilgan. Iteratsiya natijasi?"
+      options:
+        - {text: "$P_n = (1.08)^n P_0$", closed: "1.08^n * 7", correct: true}
+        - {text: "$P_n = 1.08\\,n\\,P_0$", closed: "1.08 n * 7"}
+        - {text: "$P_n = P_0 + 0.08 n$", closed: "7 + 0.08n"}
+        - {text: "$P_n = (1.08)^{n-1} P_0$", closed: "1.08^(n - 1) * 7"}
+      check: {kind: rec_closed_options, rule: "1.08p", init: [7]}
+      feedback:
+        correct: "To'g'ri: har yili 1.08 ga ko'payadi — geometrik progressiya."
+        incorrect: "$P_1 = 1.08 P_0$, $P_2 = 1.08^2 P_0$, …"
+  summary: "Murakkab foiz: $P_n = (1 + r) P_{n-1}$, iteratsiya: $P_n = (1 + r)^n P_0$ — geometrik progressiya. 11-misol: 10 000 $, 11%, 30 yil → $\\approx 228\\,923$ $."
+
+M09-SEG-22:
+  objective: "Dastlabki hadlar bo'yicha ketma-ketlik qoidasini taxmin qilish (ayirma, nisbat, oldingi hadlar) va OEIS dan foydalanish."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.4::Diskret matematikadagi keng tarqalgan"
+      - "M09-L-9.2.4::Ketma-ketlikning dastlabki hadlari berilganda"
+    blocks: [M09-L-EX-9.2-12, M09-L-EX-9.2-14, M09-L-EX-9.2-15]
+    paragraphs_after:
+      - "M09-L-9.2.4::Ketma-ketlikni hosil qilish qoidasini topishning yana bir foydali usuli"
+      - "M09-L-9.2.4::**NIL SLOUN (1939"
+      - "M09-L-9.2.4::Neil Sloane Melburn"
+  worked_example: M09-L-EX-9.2-16
+  slides_note: "Nil Sloun biografiyasi ma'ruzadan olindi (slaydda S31); portret fayli yo'q (M09-GAP-01)."
+  components: [M09-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [sequence_guessing]
+      prompt: "$4, 9, 14, 19, 24, \\dots$ ($n = 1, 2, \\dots$) uchun formula?"
+      options:
+        - {text: "$a_n = 5n - 1$", correct: true}
+        - {text: "$a_n = 4n + 5$"}
+        - {text: "$a_n = 5n + 4$"}
+        - {text: "$a_n = 4 \\cdot 5^{n-1}$"}
+      feedback:
+        correct: "To'g'ri: ayirma 5 — arifmetik; $a_1 = 4$ dan $5n - 1$."
+        incorrect: "Qo'shni hadlar ayirmasi o'zgarmas (5); $n = 1$ ni qo'yib tekshiring."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [sequence_guessing]
+      prompt: "$2, 8, 26, 80, 242, \\dots$ ($n = 1, 2, \\dots$) — nisbat 3 ga yaqin. Formula?"
+      options:
+        - {text: "$a_n = 3^n - 1$", correct: true}
+        - {text: "$a_n = 3^n + 1$"}
+        - {text: "$a_n = 2 \\cdot 3^{n-1}$"}
+        - {text: "$a_n = 3n - 1$"}
+      feedback:
+        correct: "To'g'ri: $3 - 1, 9 - 1, 27 - 1, \\dots$ (16-misoldagi usul)."
+        incorrect: "Hadlarni 3 ning darajalari bilan solishtiring: $3, 9, 27, 81, 243$."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [sequence_guessing, recurrence]
+      prompt: "$2, 5, 7, 12, 19, 31, \\dots$ — har bir had oldingi ikkitasidan hosil bo'ladi. Keyingi had?"
+      answer: 50
+      check: {kind: rec_term, rule: "p + q", init: [2, 5], k: 6}
+      feedback:
+        correct: "To'g'ri: $a_n = a_{n-1} + a_{n-2}$: $19 + 31 = 50$."
+        incorrect: "$7 = 2 + 5$, $12 = 5 + 7$, … — qonuniyatni davom ettiring."
+  summary: "Qoidani taxmin qilish: takrorlanishlar, ayirmalar (arifmetik), nisbatlar (geometrik), oldingi hadlarning birikmasi (Fibonachchi/Lyuka), sikllar. OEIS (N. Sloun, 1964) — dastlabki hadlardan ketma-ketlikni topadi. Taxmin isbot emas."
+
+M09-SEG-23:
+  objective: "Σ belgisini o'qish va yozish, yig'indini yoyish, chiziqlilik va indeksni surishdan foydalanish."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.5::Keyinchalik, biz ketma-ketlik hadlarining"
+      - "M09-L-9.2.5::Biz quyidagi belgilashlardan"
+      - "M09-L-9.2.5::Bu yerda $j$ o'zgaruvchisi"
+      - "M09-L-9.2.5::Arifmetikaning odatiy qonunlari"
+    blocks: [M09-L-EX-9.2-17, M09-L-EX-9.2-18, M09-L-EX-9.2-19]
+    paragraphs_after:
+      - "M09-L-9.2.5::Ba'zan yig'indida yig'indi indeksini"
+    blocks_after: [M09-L-EX-9.2-20, M09-L-EX-9.2-22]
+  worked_example: M09-L-EX-9.2-18
+  formulas:
+    - {latex: "\\sum_{j=m}^{n} (a x_j + b y_j) = a\\sum x_j + b\\sum y_j", label: "Chiziqlilik"}
+    - {latex: "\\sum_{j=1}^{5} j^2 = \\sum_{k=0}^{4} (k + 1)^2 = 55", label: "Indeksni surish (20-misol)", check: {claim: "sum(j, 1, 5, j^2) = sum(k, 0, 4, (k + 1)^2) and sum(j, 1, 5, j^2) = 55", var: n, from: 0, to: 0}}
+  components: [M09-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [summation]
+      prompt: "$\\sum_{j=2}^{6} (2j - 1)$ = ?"
+      answer: 35
+      check: {kind: num_value, expr: "sum(j, 2, 6, 2j - 1)"}
+      feedback:
+        correct: "To'g'ri: $3 + 5 + 7 + 9 + 11 = 35$."
+        incorrect: "Quyi chegara 2: hadlar $j = 2, \\dots, 6$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [summation]
+      prompt: "$\\sum_{s \\in \\{1, 3, 7\\}} s^2$ = ?"
+      answer: 59
+      check: {kind: num_value, expr: "1^2 + 3^2 + 7^2"}
+      feedback:
+        correct: "To'g'ri: $1 + 9 + 49 = 59$."
+        incorrect: "To'plamning har bir elementi uchun $s^2$ ni qo'shing."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [index_shift]
+      prompt: "$\\sum_{j=3}^{10} j^2$ ni $k = j - 3$ almashtirish bilan yozing."
+      options:
+        - {text: "$\\sum_{k=0}^{7} (k + 3)^2$", expr: "sum(k, 0, 7, (k + 3)^2)", correct: true}
+        - {text: "$\\sum_{k=0}^{10} (k + 3)^2$", expr: "sum(k, 0, 10, (k + 3)^2)"}
+        - {text: "$\\sum_{k=3}^{10} (k - 3)^2$", expr: "sum(k, 3, 10, (k - 3)^2)"}
+        - {text: "$\\sum_{k=0}^{7} k^2$", expr: "sum(k, 0, 7, k^2)"}
+      check: {kind: num_identity_options, target: "sum(j, 3, 10, j^2)", vars: []}
+      feedback:
+        correct: "To'g'ri: $j = 3 \\to k = 0$, $j = 10 \\to k = 7$, $j = k + 3$."
+        incorrect: "Chegaralar ham, had ham almashadi: $j = k + 3$."
+  summary: "$\\sum_{j=m}^{n} a_j = a_m + a_{m+1} + \\dots + a_n$: $j$ — indeks, $m$, $n$ — chegaralar ($n - m + 1$ ta had). Yig'indi chiziqli; indeksni surish chegaralarni ham, hadni ham o'zgartiradi. Dasturda — for sikl."
+
+M09-SEG-24:
+  objective: "Geometrik progressiya yig'indisi formulasini (1-teorema) isbotlash va qo'llash; 9.3-jadval formulalarini bilish."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.5::TEOREMA 1 Agar $a$ va $r$"
+      - "M09-L-9.2.5::Isbot. Faraz qilaylik"
+      - "M09-L-9.2.5::Ushbu tengliklardan ko'rinib"
+      - "M09-L-9.2.5::$S_n$ ga nisbatan yechish"
+      - "M09-L-9.2.5::Agar $r = 1$ bo'lsa"
+      - "M09-L-9.2.5::Ma'lum yig'indilar diskret matematika"
+      - "M09-L-9.2.5::Biz ushbu jadvaldagi birinchi formulani"
+  formulas:
+    - {latex: "\\sum_{j=0}^{n} a r^j = \\frac{a r^{n+1} - a}{r - 1}\\ (r \\ne 1)", label: "1-teorema (a = 3, r = 2 da tekshirildi)", check: {claim: "sum(j, 0, n, 3*2^j) = (3*2^(n + 1) - 3)/(2 - 1)", var: n, from: 0, to: 30}}
+    - {latex: "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}", label: "9.3-jadval", check: {claim: "sum(k, 1, n, k) = n(n + 1)/2", var: n, from: 0, to: 60}}
+    - {latex: "\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}", label: "9.3-jadval", check: {claim: "sum(k, 1, n, k^2) = n(n + 1)(2n + 1)/6", var: n, from: 0, to: 60}}
+    - {latex: "\\sum_{k=1}^{n} k^3 = \\frac{n^2(n+1)^2}{4}", label: "9.3-jadval", check: {claim: "sum(k, 1, n, k^3) = n^2 (n + 1)^2/4", var: n, from: 0, to: 60}}
+    - {latex: "\\sum_{k=0}^{\\infty} x^k = \\frac{1}{1 - x},\\ |x| < 1", label: "9.3-jadval (cheksiz qator)"}
+  slides_note: "S33 da 1-teoremaning qisqa isboti va 9.3-jadvalning asosiy qatorlari bor; to'liq jadval ma'ruza matnida (formulalar yuqorida dastur bilan tekshirilgan)."
+  components: [M09-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [geometric_sum]
+      prompt: "1-teorema: $\\sum_{j=0}^{4} 5 \\cdot 3^j$ = ?"
+      answer: 605
+      check: {kind: num_value, expr: "sum(j, 0, 4, 5*3^j)"}
+      feedback:
+        correct: "To'g'ri: $\\dfrac{5 \\cdot 3^5 - 5}{3 - 1} = \\dfrac{1210}{2} = 605$."
+        incorrect: "$a = 5$, $r = 3$, $n = 4$: $(a r^{n+1} - a)/(r - 1)$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [sum_formulas]
+      prompt: "$\\sum_{k=1}^{20} k^2$ = ?"
+      answer: 2870
+      check: {kind: num_value, expr: "20*21*41/6"}
+      feedback:
+        correct: "To'g'ri: $20 \\cdot 21 \\cdot 41 / 6 = 2870$."
+        incorrect: "$n(n + 1)(2n + 1)/6$ ga $n = 20$."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [geometric_sum]
+      prompt: "Talaba $\\sum_{j=0}^{n} 7 \\cdot 1^j$ uchun $\\dfrac{7 \\cdot 1^{n+1} - 7}{1 - 1}$ yozdi. Nima noto'g'ri?"
+      options:
+        - {text: "$r = 1$ da formula ishlamaydi (nolga bo'lish); yig'indi $(n + 1) \\cdot 7$", correct: true}
+        - {text: "Hech narsa — javob 0"}
+        - {text: "$a = 1$, $r = 7$ bo'lishi kerak"}
+        - {text: "Yig'indi $7n$"}
+      feedback:
+        correct: "To'g'ri: 1-teoremaning ikkinchi holi — $(n + 1)a$."
+        incorrect: "1-teorema $r \\ne 1$ va $r = 1$ ni alohida beradi."
+  summary: "$\\sum_{j=0}^{n} a r^j = \\dfrac{a r^{n+1} - a}{r - 1}$ ($r \\ne 1$), $r = 1$ da $(n + 1)a$; isbot: $rS_n - S_n$. 9.3-jadval: $\\sum k = n(n+1)/2$, $\\sum k^2 = n(n+1)(2n+1)/6$, $\\sum k^3 = n^2(n+1)^2/4$, $\\sum x^k = 1/(1 - x)$."
+
+M09-SEG-25:
+  objective: "Yig'indini formulalar ayirmasi orqali hisoblash (quyi chegara 1 bo'lmaganda) va ikki karrali yig'indini hisoblash."
+  theory:
+    paragraphs:
+      - "M09-L-9.2.5::23-misol 9.3-jadvaldagi"
+  worked_example: M09-L-EX-9.2-21
+  slides_note: "S34 dagi yig'indi-ayirma namunasi (23-misol) videoda va ma'ruzada; bu yerda boshqa chegaralarda mashq qilamiz."
+  formulas:
+    - {latex: "\\sum_{k=m}^{n} a_k = \\sum_{k=1}^{n} a_k - \\sum_{k=1}^{m-1} a_k", label: "Quyi chegarani 1 ga keltirish", check: {claim: "sum(k, m, m + 15, k^2) = sum(k, 1, m + 15, k^2) - sum(k, 1, m - 1, k^2)", var: m, from: 1, to: 40}}
+  components: [M09-IC-05]
+  exercises:
+    - id: E1
+      level: solve
+      type: numeric
+      requires: [sum_splitting, sum_formulas]
+      prompt: "$\\sum_{k=11}^{30} k$ = ?"
+      answer: 410
+      check: {kind: num_value, expr: "sum(k, 11, 30, k)"}
+      feedback:
+        correct: "To'g'ri: $\\dfrac{30 \\cdot 31}{2} - \\dfrac{10 \\cdot 11}{2} = 465 - 55 = 410$."
+        incorrect: "$\\sum_{1}^{30} - \\sum_{1}^{10}$: 11 ning o'zi yig'indida qoladi."
+    - id: E2
+      level: error_analysis
+      type: mcq
+      requires: [sum_splitting]
+      prompt: "$\\sum_{k=20}^{40} k^2$ ni hisoblashda qaysi ayirma to'g'ri?"
+      options:
+        - {text: "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{19} k^2$", expr: "sum(k, 1, 40, k^2) - sum(k, 1, 19, k^2)", correct: true}
+        - {text: "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{20} k^2$", expr: "sum(k, 1, 40, k^2) - sum(k, 1, 20, k^2)"}
+        - {text: "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{21} k^2$", expr: "sum(k, 1, 40, k^2) - sum(k, 1, 21, k^2)"}
+        - {text: "$\\sum_{k=1}^{20} k^2$", expr: "sum(k, 1, 20, k^2)"}
+      check: {kind: num_identity_options, target: "sum(k, 20, 40, k^2)", vars: []}
+      feedback:
+        correct: "To'g'ri: 20 yig'indiga kiradi, shuning uchun 19 gacha ayiriladi."
+        incorrect: "Quyi chegara $m$ bo'lsa, $m - 1$ gacha bo'lgan qism ayiriladi."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [double_sum]
+      prompt: "$\\sum_{i=1}^{3} \\sum_{j=1}^{4} (i + j)$ = ?"
+      answer: 54
+      check: {kind: num_value, expr: "sum(i, 1, 3, sum(j, 1, 4, i + j))"}
+      feedback:
+        correct: "To'g'ri: ichki yig'indi $4i + 10$; $\\sum_{i=1}^{3} (4i + 10) = 24 + 30 = 54$."
+        incorrect: "Avval ichki yig'indini $i$ ga bog'liq ifoda sifatida hisoblang."
+  summary: "Quyi chegara 1 bo'lmasa: $\\sum_{k=m}^{n} = \\sum_{k=1}^{n} - \\sum_{k=1}^{m-1}$ ($m$ ham yig'indida!). Ikki karrali yig'indi — ichma-ich ikki sikl: avval ichkisi."
+
+M09-SEG-26:
+  objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: rekurrent munosabat va iteratsiya, Fibonachchi, murakkab foiz, yig'indilar (faqat video)."
+
+M09-SEG-27:
+  objective: "Mavzuni takrorlash: asosiy tushunchalar jadvali va o'z-o'zini tekshirish savollari."
+  theory: {}
+  slides_note: "S37 (xulosa jadvali) va S38 (o'zingizni tekshiring) — slayd asosida. S39 (testga tayyorgarlik) — faqat videoda. Ma'ruzaning 9.1.7 va 9.2.6 mashqlari — mustaqil ish uchun."
+  components: [M09-IC-01, M09-IC-05]
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [injective]
+      prompt: "S38: $\\{1, 2, 3\\}$ dan $\\{a, b\\}$ ga jami nechta funksiya bor?"
+      answer: 8
+      check: {kind: fn_count, A: [1, 2, 3], B: [a, b], prop: function}
+      feedback:
+        correct: "To'g'ri: har bir element uchun 2 ta tanlov — $2^3 = 8$; ulardan hech biri inyektiv emas."
+        incorrect: "Har bir argumentga qiymatni mustaqil tanlaymiz: $2 \\cdot 2 \\cdot 2$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [floor_ceil]
+      prompt: "S38: $\\lceil 2.01 \\rceil + \\lfloor -2.01 \\rfloor$ = ?"
+      answer: 0
+      check: {kind: num_value, expr: "ceil(2.01) + floor(-2.01)"}
+      feedback:
+        correct: "To'g'ri: $3 + (-3) = 0$."
+        incorrect: "$\\lceil 2.01 \\rceil = 3$, $\\lfloor -2.01 \\rfloor = -3$."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [sum_formulas]
+      prompt: "S38: $\\sum_{k=1}^{10} k^3$ = ?"
+      answer: 3025
+      check: {kind: num_value, expr: "sum(k, 1, 10, k^3)"}
+      feedback:
+        correct: "To'g'ri: $(10 \\cdot 11/2)^2 = 55^2 = 3025$."
+        incorrect: "$\\sum k^3 = (n(n + 1)/2)^2$."
+  summary: "Funksiya — har bir $a$ ga aynan bitta $b$; inyektiv, syuryektiv, biyeksiya (faqat u teskarilanuvchi); $f \\circ g$ — avval $g$; $\\lfloor x \\rfloor$, $\\lceil x \\rceil$; rekurrent munosabat + boshlang'ich shartlar; $\\sum$ va geometrik yig'indi formulasi."
