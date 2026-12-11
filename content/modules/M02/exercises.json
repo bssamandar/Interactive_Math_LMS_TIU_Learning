@@ -1,0 +1,1961 @@
+{
+  "module": "M02",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "negation",
+        "conjunction",
+        "disjunction"
+      ],
+      "prompt": "S03 slayddagi ikki dastur: `if not (a or b)` va `if (not a) and (not b)`. Ular $a, b$ ning barcha qiymatlarida bir xil ishlaydimi?",
+      "options": [
+        {
+          "text": "Ha, barcha 4 holatda bir xil",
+          "correct": true
+        },
+        {
+          "text": "Yo'q, $a$ rost, $b$ yolg'on bo'lganda farq qiladi"
+        },
+        {
+          "text": "Yo'q, faqat ikkalasi yolg'on bo'lganda bir xil"
+        },
+        {
+          "text": "Buni tekshirib bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Bugungi mavzuda buni bitta qonun (De Morgan) bilan isbotlaymiz.",
+        "incorrect": "Har bir $a, b$ juftligi uchun ikkala shartni hisoblab ko'ring: 4 ta holat bor."
+      },
+      "id": "M02-ML-01-E1",
+      "lesson_id": "M02-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S01",
+        "M02-S02",
+        "M02-S03",
+        "M02-S04",
+        "M02-L-1.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "compound_truth_table"
+      ],
+      "prompt": "Ikki dastur bir xilligini chinlik jadvali bilan tekshirish uchun $a$ va $b$ ning nechta qiymatlar kombinatsiyasini ko'rib chiqish kerak?",
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: 2 ta o'zgaruvchi — $2^2 = 4$ satr.",
+        "incorrect": "Har bir o'zgaruvchi T yoki F: $2 \\cdot 2$ ta kombinatsiya."
+      },
+      "id": "M02-ML-01-E2",
+      "lesson_id": "M02-ML-01",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S01",
+        "M02-S02",
+        "M02-S03",
+        "M02-S04",
+        "M02-L-1.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "tautology",
+        "contradiction",
+        "contingency"
+      ],
+      "prompt": "Har bir ifodaning turini aniqlang.",
+      "categories": [
+        "tavtologiya",
+        "ziddiyat",
+        "kontingensiya"
+      ],
+      "items": [
+        {
+          "text": "$p \\rightarrow p$",
+          "formula": "p → p",
+          "answer": "tavtologiya"
+        },
+        {
+          "text": "$p \\leftrightarrow \\neg p$",
+          "formula": "p ↔ ¬p",
+          "answer": "ziddiyat"
+        },
+        {
+          "text": "$p \\vee q$",
+          "formula": "p ∨ q",
+          "answer": "kontingensiya"
+        },
+        {
+          "text": "$(p \\wedge q) \\rightarrow p$",
+          "formula": "(p ∧ q) → p",
+          "answer": "tavtologiya"
+        },
+        {
+          "text": "$\\neg(p \\rightarrow p)$",
+          "formula": "¬(p → p)",
+          "answer": "ziddiyat"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Ustun doim T — tavtologiya, doim F — ziddiyat, aralash — kontingensiya.",
+        "incorrect": "Har bir ifodaning chinlik jadvalidagi oxirgi ustunni tekshiring (laboratoriyadan foydalaning)."
+      },
+      "id": "M02-ML-02-E1",
+      "lesson_id": "M02-ML-02",
+      "key": {
+        "answers": [
+          "tavtologiya",
+          "ziddiyat",
+          "kontingensiya",
+          "tavtologiya",
+          "ziddiyat"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07",
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "tautology"
+      ],
+      "prompt": "$(p \\rightarrow q) \\vee \\neg q$ ning chinlik jadvalini to'ldiring. Bu ifoda qanday turga kiradi?",
+      "formula": "(p → q) ∨ ¬q",
+      "feedback": {
+        "correct": "To'g'ri: oxirgi ustun doim T — tavtologiya.",
+        "incorrect": "Avval $p \\rightarrow q$ va $\\neg q$ ustunlarini to'ldiring, so'ng ularning dizyunksiyasini."
+      },
+      "id": "M02-ML-02-E2",
+      "lesson_id": "M02-ML-02",
+      "key": {
+        "variables": [
+          "p",
+          "q"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "p → q",
+            "values": [
+              "T",
+              "F",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬q",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "(p → q) ∨ ¬q",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07",
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "tautology",
+        "contingency"
+      ],
+      "prompt": "Talaba: „$p \\rightarrow q$ tavtologiya, chunki chinlik jadvalida 4 satrdan 3 tasida T.” Bu fikr to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: tavtologiya *barcha* satrlarda rost bo'lishi shart. $p = T, q = F$ da $p \\rightarrow q$ yolg'on — bu kontingensiya.",
+        "incorrect": "Ta'rifni eslang: tavtologiya — har qanday qiymatda rost. Bitta F satr yetarli emas."
+      },
+      "id": "M02-ML-02-E3",
+      "lesson_id": "M02-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07",
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "tautology",
+        "contradiction",
+        "contingency"
+      ],
+      "prompt": "$A$ — kontingensiya. $\\neg A$ qanday turga kiradi?",
+      "options": [
+        {
+          "text": "Kontingensiya",
+          "correct": true
+        },
+        {
+          "text": "Tavtologiya"
+        },
+        {
+          "text": "Ziddiyat"
+        },
+        {
+          "text": "$A$ ga bog'liq, aniqlab bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: inkor T va F ni almashtiradi; aralash ustun aralashligicha qoladi (S06).",
+        "incorrect": "Inkor ustundagi har bir T ni F ga, F ni T ga almashtiradi. Aralash ustun nima bo'ladi?"
+      },
+      "id": "M02-ML-02-E4",
+      "lesson_id": "M02-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07",
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "logical_equivalence"
+      ],
+      "prompt": "$p \\equiv q$ yozuvi nimani bildiradi?",
+      "options": [
+        {
+          "text": "$p \\leftrightarrow q$ tavtologiya",
+          "correct": true
+        },
+        {
+          "text": "$p$ va $q$ aynan bir xil yozilgan"
+        },
+        {
+          "text": "$\\equiv$ — yangi mantiqiy bog'lovchi, $p \\equiv q$ esa murakkab mulohaza"
+        },
+        {
+          "text": "$p \\leftrightarrow q$ kamida bitta satrda rost"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. $\\equiv$ bog'lovchi emas, balki „$p \\leftrightarrow q$ tavtologiya” degan tasdiq (S08).",
+        "incorrect": "2-ta'rifni qayta o'qing va S08 dagi eslatmaga qarang."
+      },
+      "id": "M02-ML-03-E1",
+      "lesson_id": "M02-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10",
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "de_morgan"
+      ],
+      "prompt": "Birinchi De Morgan qonunini tekshiring: $\\neg(p \\wedge q) \\leftrightarrow (\\neg p \\vee \\neg q)$ ning chinlik jadvalini to'ldiring.",
+      "formula": "¬(p ∧ q) ↔ (¬p ∨ ¬q)",
+      "feedback": {
+        "correct": "To'g'ri: oxirgi ustun doim T, demak $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$.",
+        "incorrect": "$\\neg(p \\wedge q)$ va $\\neg p \\vee \\neg q$ ustunlarini alohida to'ldirib, so'ng ularni solishtiring."
+      },
+      "id": "M02-ML-03-E2",
+      "lesson_id": "M02-ML-03",
+      "key": {
+        "variables": [
+          "p",
+          "q"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "p ∧ q",
+            "values": [
+              "T",
+              "F",
+              "F",
+              "F"
+            ]
+          },
+          {
+            "label": "¬(p ∧ q)",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬p",
+            "values": [
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬q",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "¬p ∨ ¬q",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬(p ∧ q) ↔ ¬p ∨ ¬q",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10",
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "logical_equivalence",
+        "de_morgan"
+      ],
+      "prompt": "Har bir juftlik mantiqan ekvivalentmi?",
+      "categories": [
+        "ekvivalent",
+        "ekvivalent emas"
+      ],
+      "items": [
+        {
+          "text": "$\\neg(p \\vee q)$ va $\\neg p \\wedge \\neg q$",
+          "a": "¬(p ∨ q)",
+          "b": "¬p ∧ ¬q",
+          "answer": "ekvivalent"
+        },
+        {
+          "text": "$\\neg(p \\wedge q)$ va $\\neg p \\wedge \\neg q$",
+          "a": "¬(p ∧ q)",
+          "b": "¬p ∧ ¬q",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "$\\neg(p \\vee q)$ va $\\neg p \\vee \\neg q$",
+          "a": "¬(p ∨ q)",
+          "b": "¬p ∨ ¬q",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "$\\neg(\\neg p \\vee \\neg q)$ va $p \\wedge q$",
+          "a": "¬(¬p ∨ ¬q)",
+          "b": "p ∧ q",
+          "answer": "ekvivalent"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: inkor qavs ichiga kirganda ∧ ↔ ∨ almashadi.",
+        "incorrect": "De Morgan: inkor qavs ichiga kirganda bog'lovchi ham almashadi (∧ ↔ ∨)."
+      },
+      "id": "M02-ML-03-E3",
+      "lesson_id": "M02-ML-03",
+      "key": {
+        "answers": [
+          "ekvivalent",
+          "ekvivalent emas",
+          "ekvivalent emas",
+          "ekvivalent"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10",
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "assignment",
+      "requires": [
+        "logical_equivalence",
+        "de_morgan"
+      ],
+      "prompt": "Talaba $\\neg(p \\vee q) \\equiv \\neg p \\vee \\neg q$ deb yozdi. Kontrmisol toping: ikki tomon har xil qiymat oladigan $p, q$ ni tanlang.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "formulas": [
+        "¬(¬(p ∨ q) ↔ (¬p ∨ ¬q))"
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shu satrda chap tomon F, o'ng tomon T — demak ekvivalent emas.",
+        "incorrect": "Ikkala tomonni har bir satrda hisoblang; farq qiladigan satr — kontrmisol."
+      },
+      "id": "M02-ML-03-E4",
+      "lesson_id": "M02-ML-03",
+      "key": {
+        "solutions": [
+          {
+            "p": "T",
+            "q": "F"
+          },
+          {
+            "p": "F",
+            "q": "T"
+          }
+        ],
+        "fixed": {}
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10",
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "conditional_disjunction"
+      ],
+      "prompt": "$p \\rightarrow \\neg q$ ga ekvivalent, $\\rightarrow$ ishlatilmagan ifodani yozing.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "¬p ∨ ¬q",
+      "forbid_ops": [
+        "imp",
+        "iff"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $p \\rightarrow \\neg q \\equiv \\neg p \\vee \\neg q$.",
+        "incorrect": "$a \\rightarrow b \\equiv \\neg a \\vee b$ ni $a = p$, $b = \\neg q$ bilan qo'llang."
+      },
+      "id": "M02-ML-04-E1",
+      "lesson_id": "M02-ML-04",
+      "key": {
+        "answer": "¬p ∨ ¬q",
+        "match": "equivalent",
+        "forbid_ops": [
+          "iff",
+          "imp"
+        ],
+        "column": [
+          "F",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S11",
+        "M02-S12",
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "rows_2n"
+      ],
+      "prompt": "$(p \\vee q) \\rightarrow (r \\wedge s)$ ning chinlik jadvali nechta satrdan iborat?",
+      "answer": 16,
+      "feedback": {
+        "correct": "To'g'ri: 4 ta o'zgaruvchi — $2^4 = 16$ satr.",
+        "incorrect": "Har bir yangi o'zgaruvchi satrlar sonini ikki baravar oshiradi: $2^n$."
+      },
+      "id": "M02-ML-04-E2",
+      "lesson_id": "M02-ML-04",
+      "key": {
+        "answer": 16
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S11",
+        "M02-S12",
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "conditional_disjunction"
+      ],
+      "prompt": "$(p \\vee q) \\rightarrow r$ ga ekvivalent, $\\rightarrow$ ishlatilmagan ifodani yozing.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "answer": "¬(p ∨ q) ∨ r",
+      "forbid_ops": [
+        "imp",
+        "iff"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri. De Morgan bilan davom ettirsangiz: $(\\neg p \\wedge \\neg q) \\vee r$ — bu ham qabul qilinadi.",
+        "incorrect": "Butun $(p \\vee q)$ ni bitta mulohaza deb qarang: $a \\rightarrow r \\equiv \\neg a \\vee r$."
+      },
+      "id": "M02-ML-04-E3",
+      "lesson_id": "M02-ML-04",
+      "key": {
+        "answer": "¬(p ∨ q) ∨ r",
+        "match": "equivalent",
+        "forbid_ops": [
+          "iff",
+          "imp"
+        ],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q",
+          "r"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S11",
+        "M02-S12",
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "distributive_law",
+        "logical_equivalence"
+      ],
+      "prompt": "Talaba $p \\wedge (q \\vee r) \\equiv (p \\wedge q) \\vee r$ deb yozdi. Qaysi satr kontrmisol bo'ladi?",
+      "options": [
+        {
+          "text": "$p = F,\\ q = F,\\ r = T$",
+          "env": {
+            "p": "F",
+            "q": "F",
+            "r": "T"
+          },
+          "correct": true
+        },
+        {
+          "text": "$p = T,\\ q = T,\\ r = T$",
+          "env": {
+            "p": "T",
+            "q": "T",
+            "r": "T"
+          }
+        },
+        {
+          "text": "$p = T,\\ q = F,\\ r = F$",
+          "env": {
+            "p": "T",
+            "q": "F",
+            "r": "F"
+          }
+        },
+        {
+          "text": "$p = F,\\ q = T,\\ r = F$",
+          "env": {
+            "p": "F",
+            "q": "T",
+            "r": "F"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: chap tomon $F$, o'ng tomon $T$. To'g'ri qonun: $p \\wedge (q \\vee r) \\equiv (p \\wedge q) \\vee (p \\wedge r)$.",
+        "incorrect": "Har bir variantda ikkala tomonni hisoblang; faqat bittasida ular farq qiladi."
+      },
+      "id": "M02-ML-04-E4",
+      "lesson_id": "M02-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S11",
+        "M02-S12",
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "equivalence_laws"
+      ],
+      "prompt": "Har bir ekvivalentlik qaysi qonun?",
+      "categories": [
+        "yutilish",
+        "ustunlik",
+        "ayniyat",
+        "idempotentlik"
+      ],
+      "items": [
+        {
+          "text": "$p \\vee (p \\wedge q) \\equiv p$",
+          "answer": "yutilish"
+        },
+        {
+          "text": "$p \\wedge \\mathbf{F} \\equiv \\mathbf{F}$",
+          "answer": "ustunlik"
+        },
+        {
+          "text": "$p \\vee \\mathbf{F} \\equiv p$",
+          "answer": "ayniyat"
+        },
+        {
+          "text": "$p \\wedge p \\equiv p$",
+          "answer": "idempotentlik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Bu qonunlar zanjirli isbotlarda eng ko'p ishlatiladi.",
+        "incorrect": "1.1.6-jadvalni qayta ko'ring: har bir qatorda qonun nomi yozilgan."
+      },
+      "id": "M02-ML-05-E1",
+      "lesson_id": "M02-ML-05",
+      "key": {
+        "answers": [
+          "yutilish",
+          "ustunlik",
+          "ayniyat",
+          "idempotentlik"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15",
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "equivalence_laws",
+        "de_morgan"
+      ],
+      "prompt": "Qaysi ifodalar $(p \\vee q) \\rightarrow r$ ga ekvivalent? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$(p \\rightarrow r) \\wedge (q \\rightarrow r)$",
+          "formula": "(p → r) ∧ (q → r)",
+          "correct": true
+        },
+        {
+          "text": "$(p \\rightarrow r) \\vee (q \\rightarrow r)$",
+          "formula": "(p → r) ∨ (q → r)"
+        },
+        {
+          "text": "$\\neg r \\rightarrow (\\neg p \\wedge \\neg q)$",
+          "formula": "¬r → (¬p ∧ ¬q)",
+          "correct": true
+        },
+        {
+          "text": "$p \\rightarrow (q \\rightarrow r)$",
+          "formula": "p → (q → r)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Uchinchisi — kontrapozitiv va De Morgan.",
+        "incorrect": "1.1.7-jadval: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$. Kontrapozitivni ham tekshiring."
+      },
+      "id": "M02-ML-05-E2",
+      "lesson_id": "M02-ML-05",
+      "key": {
+        "correct": [
+          0,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15",
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "assignment",
+      "requires": [
+        "equivalence_laws",
+        "logical_equivalence"
+      ],
+      "prompt": "S14 dagi tipik xato: talaba $(p \\rightarrow r) \\vee (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ deb yozdi. Kontrmisol toping.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "formulas": [
+        "¬(((p → r) ∨ (q → r)) ↔ ((p ∨ q) → r))"
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Aslida $(p \\rightarrow r) \\vee (q \\rightarrow r) \\equiv (p \\wedge q) \\rightarrow r$.",
+        "incorrect": "Chap tomon yolg'on bo'lishi uchun $p, q$ ikkalasi rost, $r$ yolg'on bo'lishi kerak. O'ng tomonni qachon yolg'on qilasiz?"
+      },
+      "id": "M02-ML-05-E3",
+      "lesson_id": "M02-ML-05",
+      "key": {
+        "solutions": [
+          {
+            "p": "T",
+            "q": "F",
+            "r": "F"
+          },
+          {
+            "p": "F",
+            "q": "T",
+            "r": "F"
+          }
+        ],
+        "fixed": {}
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15",
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "generalized_de_morgan"
+      ],
+      "prompt": "$\\neg(p \\vee q \\vee r \\vee s)$ ni inkor faqat o'zgaruvchilar oldida turadigan qilib yozing.",
+      "variables": [
+        "p",
+        "q",
+        "r",
+        "s"
+      ],
+      "answer": "¬p ∧ ¬q ∧ ¬r ∧ ¬s",
+      "forbid_ops": [
+        "or",
+        "imp",
+        "iff",
+        "xor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: „kamida bittasi rost” ning inkori — „hammasi yolg'on”.",
+        "incorrect": "Umumlashgan De Morgan: $\\neg\\bigvee p_j \\equiv \\bigwedge \\neg p_j$."
+      },
+      "id": "M02-ML-05-E4",
+      "lesson_id": "M02-ML-05",
+      "key": {
+        "answer": "¬p ∧ ¬q ∧ ¬r ∧ ¬s",
+        "match": "equivalent",
+        "forbid_ops": [
+          "iff",
+          "imp",
+          "or",
+          "xor"
+        ],
+        "column": [
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q",
+          "r",
+          "s"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15",
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "negating_with_de_morgan"
+      ],
+      "prompt": "„Dilnoza Python va Java ni biladi” gapining inkori qaysi?",
+      "options": [
+        {
+          "text": "Dilnoza Python ni bilmaydi yoki Java ni bilmaydi",
+          "correct": true
+        },
+        {
+          "text": "Dilnoza Python ni ham, Java ni ham bilmaydi"
+        },
+        {
+          "text": "Dilnoza Python ni bilmaydi, lekin Java ni biladi"
+        },
+        {
+          "text": "Dilnoza Python yoki Java ni biladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$.",
+        "incorrect": "„va” ning inkori — „yoki”: $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$."
+      },
+      "id": "M02-ML-06-E1",
+      "lesson_id": "M02-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18",
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "negating_with_de_morgan"
+      ],
+      "prompt": "„Bekzod ertaga futbol o'ynaydi yoki suzishga boradi” gapining inkori qaysi?",
+      "options": [
+        {
+          "text": "Bekzod ertaga futbol o'ynamaydi va suzishga bormaydi",
+          "correct": true
+        },
+        {
+          "text": "Bekzod ertaga futbol o'ynamaydi yoki suzishga bormaydi"
+        },
+        {
+          "text": "Bekzod ertaga futbol o'ynaydi va suzishga boradi"
+        },
+        {
+          "text": "Bekzod ertaga faqat suzishga boradi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg(r \\vee s) \\equiv \\neg r \\wedge \\neg s$.",
+        "incorrect": "„yoki” ning inkori — „va”: ikkalasi ham bajarilmaydi."
+      },
+      "id": "M02-ML-06-E2",
+      "lesson_id": "M02-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18",
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "negating_with_de_morgan"
+      ],
+      "prompt": "„Sardorning uyali telefoni bor va noutbuki bor” gapining inkori — „Sardorning telefoni yo'q va noutbuki yo'q”. To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bu $\\neg p \\wedge \\neg q$ — inkordan kuchliroq gap. Telefoni bor, noutbuki yo'q bo'lsa, asl gap ham, bu gap ham yolg'on (S18).",
+        "incorrect": "S18 dagi tipik xatoga qarang: to'g'ri inkor — „telefoni yo'q **yoki** noutbuki yo'q”."
+      },
+      "id": "M02-ML-06-E3",
+      "lesson_id": "M02-ML-06",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18",
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "de_morgan"
+      ],
+      "prompt": "$\\neg(p \\wedge \\neg q)$ ni De Morgan va ikki karra inkor qonuni bilan, inkor faqat o'zgaruvchilar oldida turadigan qilib yozing.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "¬p ∨ q",
+      "forbid_ops": [
+        "and",
+        "imp",
+        "iff",
+        "xor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $\\neg(p \\wedge \\neg q) \\equiv \\neg p \\vee \\neg\\neg q \\equiv \\neg p \\vee q$.",
+        "incorrect": "Avval De Morgan ($\\wedge \\to \\vee$), so'ng $\\neg\\neg q \\equiv q$."
+      },
+      "id": "M02-ML-06-E4",
+      "lesson_id": "M02-ML-06",
+      "key": {
+        "answer": "¬p ∨ q",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and",
+          "iff",
+          "imp",
+          "xor"
+        ],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18",
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "order_steps",
+      "requires": [
+        "substitution_chain"
+      ],
+      "prompt": "6-misoldagi zanjir qadamlarini to'g'ri tartibga keltiring.",
+      "steps": [
+        {
+          "expr": "¬(p → q)",
+          "text": "$\\neg(p \\rightarrow q)$"
+        },
+        {
+          "expr": "¬(¬p ∨ q)",
+          "text": "$\\equiv \\neg(\\neg p \\vee q)$ — shartli–dizyunksiya"
+        },
+        {
+          "expr": "¬¬p ∧ ¬q",
+          "text": "$\\equiv \\neg(\\neg p) \\wedge \\neg q$ — De Morgan"
+        },
+        {
+          "expr": "p ∧ ¬q",
+          "text": "$\\equiv p \\wedge \\neg q$ — ikki karra inkor"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: avval implikatsiyani yo'qotamiz, so'ng inkorni ichkariga kiritamiz.",
+        "incorrect": "Zanjirning birinchi qadami ko'pincha $\\rightarrow$ ni yo'qotish (S11)."
+      },
+      "id": "M02-ML-08-E1",
+      "lesson_id": "M02-ML-08",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24",
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "substitution_chain",
+        "distributive_law"
+      ],
+      "prompt": "7-misoldagi $\\neg p \\wedge (p \\vee \\neg q) \\equiv (\\neg p \\wedge p) \\vee (\\neg p \\wedge \\neg q)$ qadamida qaysi qonun ishlatilgan?",
+      "options": [
+        {
+          "text": "Distributivlik",
+          "correct": true
+        },
+        {
+          "text": "De Morgan"
+        },
+        {
+          "text": "Yutilish"
+        },
+        {
+          "text": "Assotsiativlik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a \\wedge (b \\vee c) \\equiv (a \\wedge b) \\vee (a \\wedge c)$.",
+        "incorrect": "$\\neg p$ qavs ichidagi har bir hadga „ko'paytirildi” — bu qaysi qonun?"
+      },
+      "id": "M02-ML-08-E2",
+      "lesson_id": "M02-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24",
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "equivalence_chain",
+      "requires": [
+        "substitution_chain",
+        "de_morgan",
+        "distributive_law",
+        "equivalence_laws"
+      ],
+      "prompt": "$\\neg\\bigl(p \\vee (\\neg p \\wedge \\neg q)\\bigr)$ ni qonunlar zanjiri bilan $\\neg p \\wedge q$ ga keltiring. Oraliq qadamlarni yozing (har bir qadam oldingisiga ekvivalent bo'lishi tekshiriladi).",
+      "steps": [
+        {
+          "expr": "¬(p ∨ (¬p ∧ ¬q))"
+        },
+        {
+          "expr": "¬p ∧ ¬(¬p ∧ ¬q)"
+        },
+        {
+          "expr": "¬p ∧ (p ∨ q)"
+        },
+        {
+          "expr": "(¬p ∧ p) ∨ (¬p ∧ q)"
+        },
+        {
+          "expr": "F ∨ (¬p ∧ q)"
+        },
+        {
+          "expr": "¬p ∧ q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. 7-misol bilan solishtiring: qadamlar va qonunlar bir xil.",
+        "incorrect": "7-misoldagi tartibga amal qiling: De Morgan, De Morgan, ikki karra inkor, distributivlik, inkor qonuni, ayniyat."
+      },
+      "id": "M02-ML-08-E3",
+      "lesson_id": "M02-ML-08",
+      "key": {
+        "steps": [
+          "¬(p ∨ (¬p ∧ ¬q))",
+          "¬p ∧ ¬(¬p ∧ ¬q)",
+          "¬p ∧ (p ∨ q)",
+          "(¬p ∧ p) ∨ (¬p ∧ q)",
+          "F ∨ (¬p ∧ q)",
+          "¬p ∧ q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24",
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "equivalence_chain",
+      "requires": [
+        "tautology_by_chain",
+        "conditional_disjunction",
+        "de_morgan"
+      ],
+      "prompt": "$(p \\wedge q) \\rightarrow p$ tavtologiya ekanini zanjir bilan ko'rsating: ifodani $\\mathbf{T}$ ga keltiring.",
+      "steps": [
+        {
+          "expr": "(p ∧ q) → p"
+        },
+        {
+          "expr": "¬(p ∧ q) ∨ p"
+        },
+        {
+          "expr": "(¬p ∨ ¬q) ∨ p"
+        },
+        {
+          "expr": "(¬p ∨ p) ∨ ¬q"
+        },
+        {
+          "expr": "T ∨ ¬q"
+        },
+        {
+          "expr": "T"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 8-misoldagi usul — shartli–dizyunksiya, De Morgan, assotsiativlik va kommutativlik, inkor, ustunlik.",
+        "incorrect": "8-misolga qarang: avval $\\rightarrow$ ni yo'qoting, keyin $\\neg p$ va $p$ ni yonma-yon keltiring."
+      },
+      "id": "M02-ML-08-E4",
+      "lesson_id": "M02-ML-08",
+      "key": {
+        "steps": [
+          "(p ∧ q) → p",
+          "¬(p ∧ q) ∨ p",
+          "(¬p ∨ ¬q) ∨ p",
+          "(¬p ∨ p) ∨ ¬q",
+          "T ∨ ¬q",
+          "T"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24",
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "satisfiability"
+      ],
+      "prompt": "Har bir ifoda bajariluvchanmi?",
+      "categories": [
+        "bajariluvchan",
+        "bajarilmaydigan"
+      ],
+      "items": [
+        {
+          "text": "$p \\rightarrow \\neg p$",
+          "formula": "p → ¬p",
+          "answer": "bajariluvchan"
+        },
+        {
+          "text": "$(p \\vee q) \\wedge \\neg p \\wedge \\neg q$",
+          "formula": "(p ∨ q) ∧ ¬p ∧ ¬q",
+          "answer": "bajarilmaydigan"
+        },
+        {
+          "text": "$(p \\leftrightarrow q) \\wedge \\neg p$",
+          "formula": "(p ↔ q) ∧ ¬p",
+          "answer": "bajariluvchan"
+        },
+        {
+          "text": "$(p \\oplus q) \\wedge (p \\leftrightarrow q)$",
+          "formula": "(p ⊕ q) ∧ (p ↔ q)",
+          "answer": "bajarilmaydigan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Bajariluvchanlikni bitta yechim isbotlaydi; bajarilmaslikni — barcha holatlarni rad etish.",
+        "incorrect": "Har bir ifodani rost qiladigan kamida bitta qiymatlar to'plamini qidiring (tekshirgichdan foydalaning)."
+      },
+      "id": "M02-ML-10-E1",
+      "lesson_id": "M02-ML-10",
+      "key": {
+        "answers": [
+          "bajariluvchan",
+          "bajarilmaydigan",
+          "bajariluvchan",
+          "bajarilmaydigan"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29",
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "assignment",
+      "requires": [
+        "satisfiability"
+      ],
+      "prompt": "$(p \\vee q) \\wedge (\\neg p \\vee r) \\wedge \\neg r$ ni rost qiladigan qiymatlarni toping.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "formulas": [
+        "p ∨ q",
+        "¬p ∨ r",
+        "¬r"
+      ],
+      "expect_unique": true,
+      "feedback": {
+        "correct": "To'g'ri: $\\neg r \\Rightarrow r = F$; $\\neg p \\vee r \\Rightarrow p = F$; $p \\vee q \\Rightarrow q = T$. Yechim yagona.",
+        "incorrect": "Eng qisqa shartdan boshlang: $\\neg r$ dan $r$ ni, so'ng qolganlarini toping."
+      },
+      "id": "M02-ML-10-E2",
+      "lesson_id": "M02-ML-10",
+      "key": {
+        "solutions": [
+          {
+            "p": "F",
+            "q": "T",
+            "r": "F"
+          }
+        ],
+        "fixed": {}
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29",
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "satisfiability"
+      ],
+      "prompt": "„Formula bajarilmaydigan ekanini ko'rsatish uchun uni yolg'on qiladigan bitta qiymatlar to'plamini topish yetarli.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bajarilmaslik uchun *har bir* qiymatlar to'plami formulani yolg'on qilishi kerak. Bitta yolg'on satr faqat tavtologiya emasligini ko'rsatadi.",
+        "incorrect": "S28: bajariluvchanlikka bitta yechim yetarli, bajarilmaslik uchun esa barcha holatni rad etish kerak."
+      },
+      "id": "M02-ML-10-E3",
+      "lesson_id": "M02-ML-10",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29",
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "satisfiability",
+        "tautology"
+      ],
+      "prompt": "$A$ — bajarilmaydigan formula. $\\neg A$ haqida nima deyish mumkin?",
+      "options": [
+        {
+          "text": "$\\neg A$ — tavtologiya",
+          "correct": true
+        },
+        {
+          "text": "$\\neg A$ ham bajarilmaydigan"
+        },
+        {
+          "text": "$\\neg A$ — kontingensiya"
+        },
+        {
+          "text": "Hech narsa deyib bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $A$ har doim F bo'lsa, $\\neg A$ har doim T.",
+        "incorrect": "Ma'ruzadagi ta'rifga qarang: bajarilmaydigan ⇔ inkori tavtologiya."
+      },
+      "id": "M02-ML-10-E4",
+      "lesson_id": "M02-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29",
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "n_queens"
+      ],
+      "prompt": "$n = 5$ bo'lganda $n$-ferz modelida nechta $p(i,j)$ o'zgaruvchi bor?",
+      "answer": 25,
+      "feedback": {
+        "correct": "To'g'ri: $n^2 = 25$.",
+        "incorrect": "Har bir katak uchun bitta o'zgaruvchi: $n \\times n$."
+      },
+      "id": "M02-ML-11-E1",
+      "lesson_id": "M02-ML-11",
+      "key": {
+        "answer": 25
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32",
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "n_queens"
+      ],
+      "prompt": "$(3,5)$ va $(5,3)$ kataklaridagi ferzlar bir-biriga hujum qiladimi?",
+      "options": [
+        {
+          "text": "Ha, ular bir diagonalda: $3 + 5 = 5 + 3$",
+          "correct": true
+        },
+        {
+          "text": "Yo'q, ular har xil qator va ustunda"
+        },
+        {
+          "text": "Ha, ular bir ustunda"
+        },
+        {
+          "text": "Yo'q, chunki $3 - 5 \\ne 5 - 3$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: diagonal sharti — $i + j = i' + j'$ **yoki** $i - j = i' - j'$; birinchisi bajariladi.",
+        "incorrect": "Ikkala diagonal shartini ham tekshiring: $i + j$ va $i - j$."
+      },
+      "id": "M02-ML-11-E2",
+      "lesson_id": "M02-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32",
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "n_queens"
+      ],
+      "prompt": "$n = 5$ bo'lganda $Q_2$ („har qatorda ko'pi bilan bitta ferz”) nechta $\\bigl(\\neg p(i,j) \\vee \\neg p(i,k)\\bigr)$ qavsdan iborat?",
+      "answer": 50,
+      "feedback": {
+        "correct": "To'g'ri: har qatorda $j < k$ juftliklar soni $\\binom{5}{2} = 10$, 5 qator — $50$.",
+        "incorrect": "Bir qatorda nechta $j < k$ juftlik bor? Har bir juftlik bir marta sanaladi."
+      },
+      "id": "M02-ML-11-E3",
+      "lesson_id": "M02-ML-11",
+      "key": {
+        "answer": 50
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32",
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "n_queens",
+        "satisfiability"
+      ],
+      "prompt": "Taxta laboratoriyasida $5 \\times 5$ taxtani tanlab, tajriba qiling. $5 \\times 5$ taxtada 5 ta ferzni joylashtirishning nechta yechimi bor? (Bir-biridan burish yoki aks ettirish bilan hosil bo'lganlar ham alohida sanaladi.)",
+      "answer": 10,
+      "feedback": {
+        "correct": "To'g'ri: 10 ta yechim — har biri $Q$ ni rost qiladigan qiymatlar to'plami.",
+        "incorrect": "Birinchi qatordagi ferz o'rnidan boshlab tizimli sanang; har bir boshlang'ich holatda 2 tadan yechim bor."
+      },
+      "id": "M02-ML-11-E4",
+      "lesson_id": "M02-ML-11",
+      "key": {
+        "answer": 10
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32",
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "sudoku_model"
+      ],
+      "prompt": "$4 \\times 4$ Sudoku ($2 \\times 2$ bloklar, sonlar 1–4) uchun nechta $p(i,j,n)$ o'zgaruvchi kerak?",
+      "answer": 64,
+      "feedback": {
+        "correct": "To'g'ri: $4 \\cdot 4 \\cdot 4 = 64$.",
+        "incorrect": "Qator × ustun × son: $9 \\times 9$ da $9 \\cdot 9 \\cdot 9 = 729$ edi."
+      },
+      "id": "M02-ML-12-E1",
+      "lesson_id": "M02-ML-12",
+      "key": {
+        "answer": 64
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S33",
+        "M02-S34",
+        "M02-L-EX-1.1-11",
+        "M02-L-FIG-1.1.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "sudoku_model"
+      ],
+      "prompt": "Qaysi formula „har bir ustunda har bir son bor” shartini ifodalaydi?",
+      "options": [
+        {
+          "text": "$\\bigwedge_{j=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{i=1}^{9} p(i,j,n)$",
+          "correct": true
+        },
+        {
+          "text": "$\\bigwedge_{i=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{j=1}^{9} p(i,j,n)$"
+        },
+        {
+          "text": "$\\bigvee_{j=1}^{9}\\bigvee_{n=1}^{9}\\bigwedge_{i=1}^{9} p(i,j,n)$"
+        },
+        {
+          "text": "$\\bigwedge_{i=1}^{9}\\bigwedge_{j=1}^{9}\\bigvee_{n=1}^{9} p(i,j,n)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir ustun $j$ va son $n$ uchun ($\\bigwedge$) shu ustunning qaysidir qatorida ($\\bigvee_i$) $n$ turadi.",
+        "incorrect": "Ikkinchisi — qatorlar uchun shart; to'rtinchisi — „har katakda kamida bitta son”. Qaysi indeks bo'yicha $\\bigvee$ olinishi kerak?"
+      },
+      "id": "M02-ML-12-E2",
+      "lesson_id": "M02-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S33",
+        "M02-S34",
+        "M02-L-EX-1.1-11",
+        "M02-L-FIG-1.1.2"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "sudoku_model"
+      ],
+      "prompt": "„$p(i,j,n) \\rightarrow \\neg p(i,j,n')$ ($n \\ne n'$) sharti har bir katakda kamida bitta son borligini bildiradi.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bu shart katakda **ko'pi bilan** bitta son borligini bildiradi.",
+        "incorrect": "$p \\rightarrow \\neg p'$ — „ikkalasi birga emas”. Bu „kamida” emas, „ko'pi bilan”."
+      },
+      "id": "M02-ML-12-E3",
+      "lesson_id": "M02-ML-12",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S33",
+        "M02-S34",
+        "M02-L-EX-1.1-11",
+        "M02-L-FIG-1.1.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "sat_complexity"
+      ],
+      "prompt": "30 ta o'zgaruvchili formulaning chinlik jadvali nechta satrdan iborat? (Butun son bilan yozing.)",
+      "answer": 1073741824,
+      "feedback": {
+        "correct": "To'g'ri: $2^{30} = 1\\,073\\,741\\,824$ — milliarddan ortiq.",
+        "incorrect": "$2^{10} = 1024$, $2^{20} = 1\\,048\\,576$. $2^{30}$ = ?"
+      },
+      "id": "M02-ML-13-E1",
+      "lesson_id": "M02-ML-13",
+      "key": {
+        "answer": 1073741824
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S35",
+        "M02-S36",
+        "M02-L-1.1.7"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "assignment",
+      "requires": [
+        "satisfiability"
+      ],
+      "prompt": "„Aqlli uy” qoidalari: $p \\rightarrow q$, $\\neg p \\vee r$, $\\neg q \\wedge r$ ($p$ — signalizatsiya ishlaydi, $q$ — chiroqlar yonadi, $r$ — derazalar yopiq). Hammasini rost qiladigan qiymatlarni toping.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "formulas": [
+        "p → q",
+        "¬p ∨ r",
+        "¬q ∧ r"
+      ],
+      "expect_unique": true,
+      "feedback": {
+        "correct": "To'g'ri: $q = F$, $r = T$, so'ng $p \\rightarrow q$ dan $p = F$ — signalizatsiya o'chiq.",
+        "incorrect": "$\\neg q \\wedge r$ dan boshlang: u ikkala qiymatni birdaniga beradi."
+      },
+      "id": "M02-ML-13-E2",
+      "lesson_id": "M02-ML-13",
+      "key": {
+        "solutions": [
+          {
+            "p": "F",
+            "q": "F",
+            "r": "T"
+          }
+        ],
+        "fixed": {}
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S35",
+        "M02-S36",
+        "M02-L-1.1.7"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "satisfiability",
+        "system_spec"
+      ],
+      "prompt": "Shu uch qoidaga to'rtinchisi qo'shildi: „Derazalar yopiq bo'lsa, signalizatsiya ishlaydi” ($r \\rightarrow p$). Qoidalar birgalikda bajariluvchanmi?",
+      "options": [
+        {
+          "text": "Yo'q: $r = T$ dan $p = T$, so'ng $q = T$ — bu $\\neg q$ ga zid",
+          "correct": true
+        },
+        {
+          "text": "Ha: $p = F, q = F, r = T$ yechim bo'lib qoladi"
+        },
+        {
+          "text": "Ha: $p = T, q = T, r = T$"
+        },
+        {
+          "text": "Buni faqat 16 satrli jadval bilan aniqlash mumkin"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: zanjir $r \\Rightarrow p \\Rightarrow q$ va $\\neg q$ ziddiyatga olib keladi — spetsifikatsiya bajarilmaydigan.",
+        "incorrect": "Yangi qoida bilan avvalgi yagona yechimni tekshiring: $r = T$ da $p$ qanday bo'lishi kerak?"
+      },
+      "id": "M02-ML-13-E3",
+      "lesson_id": "M02-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M02-S35",
+        "M02-S36",
+        "M02-L-1.1.7"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "tautology",
+        "satisfiability",
+        "logical_equivalence"
+      ],
+      "prompt": "Qaysi tasdiqlar to'g'ri? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "Har bir tavtologiya bajariluvchan",
+          "correct": true
+        },
+        {
+          "text": "Har bir bajariluvchan formula tavtologiya"
+        },
+        {
+          "text": "$p \\equiv q$ bo'lsa, $p \\leftrightarrow q$ tavtologiya",
+          "correct": true
+        },
+        {
+          "text": "Ziddiyatning inkori — kontingensiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Bajariluvchan formula kontingensiya ham bo'lishi mumkin; ziddiyatning inkori — tavtologiya.",
+        "incorrect": "Ta'riflarni solishtiring: tavtologiya — hamma satr T; bajariluvchan — kamida bitta satr T."
+      },
+      "id": "M02-ML-15-E1",
+      "lesson_id": "M02-ML-15",
+      "key": {
+        "correct": [
+          0,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S39",
+        "M02-S40",
+        "M02-S41",
+        "M02-S42",
+        "M02-S43"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "project",
+      "requires": [
+        "satisfiability",
+        "n_queens",
+        "substitution_chain"
+      ],
+      "prompt": "**Mustaqil ish (S41):** ma'ruzadagi 1–17 va ekvivalentlikka oid mashqlarni bajaring; S41 dagi $n$-ferz topshirig'ini yozma tayyorlang. Ixtiyoriy: Python'da `itertools.product` bilan barcha holatlarni tekshiring.",
+      "rubric": [
+        "Chinlik jadvallari to'liq va to'g'ri (3 ball)",
+        "Zanjirli isbotlarda har bir qadam qonun nomi bilan asoslangan (3 ball)",
+        "n-ferz formulasi to'liq yozilgan, qavslar soni asoslangan (2 ball)",
+        "Yechimlar formulaga qo'yib tekshirilgan (2 ball)"
+      ],
+      "feedback": {
+        "correct": "Ishingiz o'qituvchiga yuboriladi.",
+        "incorrect": "Ishingiz o'qituvchiga yuboriladi."
+      },
+      "id": "M02-ML-15-E2",
+      "lesson_id": "M02-ML-15",
+      "key": {
+        "manual": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M02-S39",
+        "M02-S40",
+        "M02-S41",
+        "M02-S42",
+        "M02-S43"
+      ]
+    }
+  ]
+}

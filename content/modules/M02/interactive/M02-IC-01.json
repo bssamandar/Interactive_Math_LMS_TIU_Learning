@@ -1,0 +1,25 @@
+{
+  "id": "M02-IC-01",
+  "type": "truth-table-lab",
+  "title": "Ifoda turini aniqlash laboratoriyasi",
+  "purpose": "Formula kiriting: chinlik jadvali va ifoda turi (tavtologiya, ziddiyat yoki kontingensiya) avtomatik chiqadi.",
+  "config": {
+    "dialect": "logic",
+    "kind_terms": true,
+    "presets": [
+      "p ∨ ¬p",
+      "p ∧ ¬p",
+      "p → q",
+      "(p ∧ q) → (p ∨ q)",
+      "¬(p ∨ q) ↔ (¬p ∧ ¬q)",
+      "(p ∨ q) ∧ ¬p"
+    ],
+    "initial": "p ∨ ¬p"
+  },
+  "source_refs": [
+    "M02-S06",
+    "M02-S07",
+    "M02-L-DEF-01",
+    "M02-L-EX-1.1-01"
+  ]
+}

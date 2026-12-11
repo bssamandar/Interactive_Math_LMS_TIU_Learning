@@ -1,0 +1,1467 @@
+{
+  "module": "M02",
+  "lessons": [
+    {
+      "id": "M02-ML-01",
+      "segment_id": "M02-SEG-01",
+      "order": 1,
+      "title": "Kirish: nega ekvivalentlik kerak?",
+      "video_only": false,
+      "objective": "Ikki xil yozilgan shart bir xil ishlashini qanday isbotlash mumkinligini tushunish va mavzu rejasini bilish.",
+      "learning_outcomes": [],
+      "concepts": [],
+      "slide_range": [
+        "M02-S01",
+        "M02-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik isbotda qo‘llaniladigan muhim bosqichlardan biri — biror mulohaza shu bilan bir xil rostlik qiymatiga ega bo‘lgan boshqa mulohaza bilan almashtirishdir. Shu sababli, berilgan murakkab mulohaza bilan bir xil rostlik qiymatiga ega bo‘lgan mulohazalarni hosil qiluvchi usullar matematik argumentlarni qurishda keng qo‘llaniladi. E’tibor bering, biz “murakkab mulohaza” atamasini mantiqiy operatorlar yordamida mulohaza o‘zgaruvchilardan tuzilgan ifodani anglatish uchun ishlatamiz, masalan, $p \\land q$."
+            },
+            {
+              "ref": "M02-L-1.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz muhokamani murakkab mulohazalarni ularning mumkin bo‘lgan rostlik qiymatlariga ko‘ra tasniflashdan boshlaymiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M02-S01.png"
+            },
+            {
+              "id": "M02-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M02-S03",
+              "title": "Nega ekvivalentlik kerak?",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M02-S03.png"
+            },
+            {
+              "id": "M02-S04",
+              "title": "Ma'ruza rejasi",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M02-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-01-E1",
+            "M02-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ekvivalent ifodalar — bir xil ma'noning turli yozuvlari. Ularni almashtirib, ifodani soddalashtiramiz va isbotni qisqartiramiz. Mavzu rejasi: tavtologiya → ekvivalentlik → De Morgan → qonunlar zanjiri → bajariluvchanlik."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "Dasturdagi if not (a or b) misoli (S03) faqat slaydda; ma'ruzada yo'q."
+    },
+    {
+      "id": "M02-ML-02",
+      "segment_id": "M02-SEG-02",
+      "order": 2,
+      "title": "Tavtologiya, ziddiyat, kontingensiya",
+      "video_only": false,
+      "objective": "Murakkab mulohazani tavtologiya, ziddiyat yoki kontingensiya sifatida tasniflash.",
+      "learning_outcomes": [
+        "M02-LO1"
+      ],
+      "concepts": [
+        "tautology",
+        "contradiction",
+        "contingency"
+      ],
+      "slide_range": [
+        "M02-S05",
+        "M02-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-DEF-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> Rostlik qiymati qanday bo‘lishidan qat’i nazar, tarkibidagi mulohaza o‘zgaruvchilarning har qanday qiymatida doimo rost bo‘ladigan murakkab mulohaza *tavtologiya* deb ataladi. Har doim yolg‘on bo‘ladigan murakkab mulohaza *ziddiyat* (contradiction) deb ataladi. Tavtologiya ham, ziddiyat ham bo‘lmagan murakkab mulohaza esa *kontingensiya* deb ataladi.\n>"
+            },
+            {
+              "ref": "M02-L-1.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Tavtologiyalar va ziddiyatlar matematik mulohazalarda ko‘pincha muhim ahamiyatga ega. 1-misol ushbu turdagi murakkab mulohazalarni ko‘rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S05",
+              "title": "1-QISM. Tavtologiya va mantiqiy ekvivalentlik",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M02-S05.png"
+            },
+            {
+              "id": "M02-S06",
+              "title": "Tavtologiya, ziddiyat, kontingensiya",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M02-S06.png"
+            },
+            {
+              "id": "M02-S07",
+              "title": "Misol 1: eng sodda tavtologiya va ziddiyat",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M02-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "p \\vee \\neg p \\equiv \\mathbf{T}",
+              "label": "Eng sodda tavtologiya",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "p \\wedge \\neg p \\equiv \\mathbf{F}",
+              "label": "Eng sodda ziddiyat",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nBiz faqat bitta mulohaza o‘zgaruvchi yordamida tavtologiya va ziddiyat misollarini qurishimiz mumkin. 1.1.1-jadvalda ko‘rsatilgan $p \\lor \\neg p$ va $p \\land \\neg p$ ning rostlik jadvallarini ko‘rib chiqamiz. $p \\lor \\neg p$ har doim rost bo‘lgani uchun u tavtologiyadir. $p \\land \\neg p$ esa har doim yolg‘on bo‘lgani uchun ziddiyatdir. ∎",
+          "slides": [
+            "M02-S07"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-02-E1",
+            "M02-ML-02-E2",
+            "M02-ML-02-E3",
+            "M02-ML-02-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Tavtologiya — har doim rost, ziddiyat — har doim yolg'on, qolganlari — kontingensiya. Tavtologiyaning inkori ziddiyat, kontingensiyaning inkori yana kontingensiya."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-03"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-03",
+      "segment_id": "M02-SEG-03",
+      "order": 3,
+      "title": "Mantiqiy ekvivalentlik va De Morgan qonunlari",
+      "video_only": false,
+      "objective": "Mantiqiy ekvivalentlikni chinlik jadvali bilan tekshirish va De Morgan qonunlarini bilish.",
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO3"
+      ],
+      "concepts": [
+        "logical_equivalence",
+        "de_morgan"
+      ],
+      "slide_range": [
+        "M02-S08",
+        "M02-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Barcha mumkin bo‘lgan holatlarda bir xil rostlik qiymatlariga ega bo‘lgan murakkab mulohazalar *mantiqiy ekvivalent* deyiladi. Ushbu tushunchani quyidagicha ham aniqlash mumkin."
+            },
+            {
+              "ref": "M02-L-DEF-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> Murakkab mulohazalar $p$ va $q$ mantiqiy ekvivalent deyiladi, agar $p \\leftrightarrow q$ tavtologiya bo‘lsa. $p \\equiv q$ yozuvi $p$ va $q$ mantiqiy ekvivalent ekanligini bildiradi.\n>"
+            },
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** $\\equiv$ belgisi mantiqiy bog‘lovchi emas, va $p \\equiv q$ murakkab mulohaza emas, balki $p \\leftrightarrow q$ tavtologiya ekanligini bildiruvchi ifodadir. Ba’zan $\\Leftrightarrow$ belgisi ham $\\equiv$ o‘rnida mantiqiy ekvivalentlikni ifodalash uchun ishlatiladi."
+            },
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki murakkab mulohazaning ekvivalent yoki ekvivalent emasligini aniqlashning bir usuli — rostlik jadvalidan foydalanishdir. Xususan, $p$ va $q$ murakkab mulohazalari ekvivalent bo‘ladi, faqat va faqat ularning rostlik qiymatlarini beruvchi ustunlar bir xil bo‘lsa. 2-misol ushbu usul yordamida juda muhim va foydali mantiqiy ekvivalentlikni ko‘rsatadi, ya’ni $\\neg(p \\lor q)$ ning $\\neg p \\land \\neg q$ bilan ekvivalentligini. Ushbu mantiqiy ekvivalentlik XIX asr o‘rtalarida yashagan ingliz matematigi Augustus De Morgan nomi bilan atalgan *De Morgan qonunlari* dan biridir (1.1.2-jadvalga qarang)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S08",
+              "title": "Mantiqiy ekvivalentlik",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M02-S08.png"
+            },
+            {
+              "id": "M02-S09",
+              "title": "De Morgan qonunlari",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M02-S09.png"
+            },
+            {
+              "id": "M02-S10",
+              "title": "Misol 2: De Morgan qonunini jadval bilan tekshirish",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M02-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q",
+              "label": "De Morgan (1)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "\\neg(p \\vee q) \\equiv \\neg p \\wedge \\neg q",
+              "label": "De Morgan (2)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n$\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mantiqiy ekvivalent ekanligini ko‘rsating.\n\n*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvallari 1.1.3-jadvalda keltirilgan. $\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mulohazalarining rostlik qiymatlari $p$ va $q$ ning barcha mumkin bo‘lgan qiymatlar kombinatsiyalarida bir xil bo‘lganligi sababli, $\\neg(p \\lor q) \\leftrightarrow (\\neg p \\land \\neg q)$ tavtologiya bo‘ladi va bu murakkab mulohazalar mantiqiy ekvivalent hisoblanadi. ∎",
+          "slides": [
+            "M02-S10"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-03-E1",
+            "M02-ML-03-E2",
+            "M02-ML-03-E3",
+            "M02-ML-03-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p \\equiv q$ ⇔ $p \\leftrightarrow q$ tavtologiya ⇔ jadval ustunlari bir xil. Bitta farqli satr — kontrmisol. De Morgan: konyunksiya inkori — inkorlar dizyunksiyasi, dizyunksiya inkori — inkorlar konyunksiyasi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-04",
+      "segment_id": "M02-SEG-04",
+      "order": 4,
+      "title": "Shartli–dizyunksiya ekvivalentligi va distributivlik",
+      "video_only": false,
+      "objective": "Implikatsiyani ¬ va ∨ orqali yozish va uch o'zgaruvchili ekvivalentlikni 8 satrli jadval bilan tekshirish.",
+      "learning_outcomes": [
+        "M02-LO2"
+      ],
+      "concepts": [
+        "conditional_disjunction",
+        "distributive_law",
+        "rows_2n"
+      ],
+      "slide_range": [
+        "M02-S11",
+        "M02-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi misol juda muhim ekvivalentlikni ko‘rsatadi. U shartli mulohazalarni inkor va dizyunksiya yordamida almashtirish imkonini beradi."
+            },
+            {
+              "ref": "M02-L-TAB-1.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 1.1.4: $\\neg p \\lor q$ va $p \\to q$ uchun rostlik jadvallari*\n\n| $p$ | $q$ | $\\neg p$ | $\\neg p \\lor q$ | $p \\to q$ |\n|:---:|:---:|:--------:|:---------------:|:---------:|\n|  T  |  T  |    F     |        T        |     T     |\n|  T  |  F  |    F     |        F        |     F     |\n|  F  |  T  |    T     |        T        |     T     |\n|  F  |  F  |    T     |        T        |     T     |"
+            },
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi biz uchta turli mulohaza o‘zgaruvchi $p$, $q$ va $r$ ni o‘z ichiga olgan ikkita murakkab mulohazaning mantiqiy ekvivalentligini ko‘rsatamiz. Bunday mantiqiy ekvivalentlikni rostlik jadvali yordamida aniqlash uchun sakkizta satr kerak bo‘ladi, chunki bu uch o‘zgaruvchining barcha mumkin bo‘lgan rostlik qiymatlari kombinatsiyalariga mos keladi. Ushbu kombinatsiyalarni biz $p$, $q$ va $r$ ning rostlik qiymatlarini ketma-ket yozish orqali ifodalaymiz. Bu sakkiz kombinatsiya: TTT, TTF, TFT, TFF, FTT, FTF, FFT va FFF. Rostlik jadvalida satrlarni ko‘rsatishda biz shu tartibdan foydalanamiz. E’tibor bering, har bir qo‘shimcha mulohaza o‘zgaruvchi uchun murakkab mulohazalar ekvivalentligini ko‘rsatishda jadval satrlari soni ikki baravar oshadi. Masalan, to‘rtta o‘zgaruvchi ishtirok etsa, 16 ta satr kerak bo‘ladi. Umuman olganda, agar murakkab mulohaza $n$ ta mulohaza o‘zgaruvchini o‘z ichiga olsa, $2^n$ ta satr talab qilinadi. $2^n$ ning tez o‘sishi sababli, mantiqiy ekvivalentliklarni aniqlash uchun yanada samaraliroq usullar zarur bo‘ladi, masalan, oldindan ma’lum bo‘lgan ekvivalentliklardan foydalanish. Bu usul keyinroq muhokama qilinadi."
+            },
+            {
+              "ref": "M02-L-EX-1.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\n$p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ mantiqiy ekvivalent ekanligini ko‘rsating. Bu dizyunksiyaning kon’yunksiyaga nisbatan distributiv qonunidir.\n\n***Yechim:*** Ushbu murakkab mulohazalar uchun rostlik jadvali 1.1.5-jadvalda tuzilgan. $p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lganligi sababli, ular mantiqiy ekvivalentdir. ∎"
+            },
+            {
+              "ref": "M02-L-TAB-1.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 1.1.5: $p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning mantiqiy ekvivalentligini ko‘rsatish*\n\n| $p$ | $q$ | $r$ | $q \\land r$ | $p \\lor (q \\land r)$ | $p \\lor q$ | $p \\lor r$ | $(p \\lor q) \\land (p \\lor r)$ |\n|:---:|:---:|:---:|:-----------:|:--------------------:|:----------:|:----------:|:-----------------------------:|\n|  T  |  T  |  T  |      T      |          T           |     T      |     T      |               T               |\n|  T  |  T  |  F  |      F      |          T           |     T      |     T      |               T               |\n|  T  |  F  |  T  |      F      |          T           |     T      |     T      |               T               |\n|  T  |  F  |  F  |      F      |          T           |     T      |     T      |               T               |\n|  F  |  T  |  T  |      T      |          T           |     T      |     T      |               T               |\n|  F  |  T  |  F  |      F      |          F           |     T      |     F      |               F               |\n|  F  |  F  |  T  |      F      |          F           |     F      |     T      |               F               |\n|  F  |  F  |  F  |      F      |          F           |     F      |     F      |               F               |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S11",
+              "title": "Misol 3: shartli–dizyunksiya ekvivalentligi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M02-S11.png"
+            },
+            {
+              "id": "M02-S12",
+              "title": "Uch o'zgaruvchi: Misol 4 — distributivlik",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M02-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "p \\rightarrow q \\equiv \\neg p \\vee q",
+              "label": "Shartli–dizyunksiya ekvivalentligi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "p \\vee (q \\wedge r) \\equiv (p \\vee q) \\wedge (p \\vee r)",
+              "label": "Distributivlik",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}",
+              "label": "Satrlar soni",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\n$p \\to q$ va $\\neg p \\lor q$ mantiqiy ekvivalent ekanligini ko‘rsating. (Bu *shartli–dizyunksiya ekvivalentligi* deb ataladi.)\n\n*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvali 1.1.4-jadvalda tuzilgan. $\\neg p \\lor q$ va $p \\to q$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lgani sababli, ular mantiqiy ekvivalentdir. ∎",
+          "slides": [
+            "M02-S11"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-03",
+            "M02-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-04-E1",
+            "M02-ML-04-E2",
+            "M02-ML-04-E3",
+            "M02-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p \\rightarrow q \\equiv \\neg p \\vee q$ — implikatsiyani yo'qotish kaliti. Uch o'zgaruvchi — 8 satr; $n$ o'zgaruvchi — $2^n$ satr, shuning uchun katta ifodalarda jadval o'rniga qonunlardan foydalanamiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-05",
+      "segment_id": "M02-SEG-05",
+      "order": 5,
+      "title": "Muhim mantiqiy ekvivalentliklar",
+      "video_only": false,
+      "objective": "Asosiy ekvivalentlik qonunlarini tanib olish va ulardan foydalanish.",
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "concepts": [
+        "equivalence_laws",
+        "generalized_de_morgan"
+      ],
+      "slide_range": [
+        "M02-S13",
+        "M02-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-TAB-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 1.1.6: Mantiqiy ekvivalentliklar*\n\n| **Ekvivalentlik**                                                                                                | **Nomi**                        |\n|:-----------------------------------------------------------------------------------------------------------------|:--------------------------------|\n| $p \\land \\mathrm{T} \\equiv p$ $p \\lor \\mathrm{F} \\equiv p$                                                       | Ayniyat (Identity) qonunlari    |\n| $p \\lor \\mathrm{T} \\equiv \\mathrm{T}$ $p \\land \\mathrm{F} \\equiv \\mathrm{F}$                                     | Ustunlik (domination) qonunlari |\n| $p \\lor p \\equiv p$ $p \\land p \\equiv p$                                                                         | Idempotentlik qonunlari         |\n| $\\neg(\\neg p) \\equiv p$                                                                                          | Ikki martalik inkor qonuni      |\n| $p \\lor q \\equiv q \\lor p$ $p \\land q \\equiv q \\land p$                                                          | Kommutativlik qonunlari         |\n| $(p \\lor q) \\lor r \\equiv p \\lor (q \\lor r)$ $(p \\land q) \\land r \\equiv p \\land (q \\land r)$                    | Assotsiativlik qonunlari        |\n| $p \\lor (q \\land r) \\equiv (p \\lor q) \\land (p \\lor r)$ $p \\land (q \\lor r) \\equiv (p \\land q) \\lor (p \\land r)$ | Distributivlik qonunlari        |\n| $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$                          | De Morgan qonunlari             |\n| $p \\lor (p \\land q) \\equiv p$ $p \\land (p \\lor q) \\equiv p$                                                      | Absorbsiya qonunlari            |\n| $p \\lor \\neg p \\equiv \\mathrm{T}$ $p \\land \\neg p \\equiv \\mathrm{F}$                                             | Inkor qonunlari                 |"
+            },
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "1.1.6-jadvalda ba’zi muhim ekvivalentliklar keltirilgan. Bu ekvivalentliklarda $\\mathrm{T}$ har doim rost bo‘lgan murakkab mulohaza, $\\mathrm{F}$ esa har doim yolg‘on bo‘lgan murakkab mulohaza bildiradi. Shuningdek, shartli va ikki tomonlama shartli mulohazalarga oid foydali ekvivalentliklar mos ravishda 1.1.7 va 1.1.8-jadvallarda keltirilgan. O‘quvchidan 1.1.6–1.1.8-jadvallardagi ekvivalentliklarni mashqlarda tekshirish so‘raladi."
+            },
+            {
+              "ref": "M02-L-TAB-1.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 1.1.7: Shartli mulohazalarga oid mantiqiy ekvivalentliklar*\n\n|                                                      |\n|:-----------------------------------------------------|\n| $p \\to q \\equiv \\neg p \\lor q$                       |\n| $p \\to q \\equiv \\neg q \\to \\neg p$                   |\n| $p \\lor q \\equiv \\neg p \\to q$                       |\n| $p \\land q \\equiv \\neg(p \\to \\neg q)$                |\n| $\\neg(p \\to q) \\equiv p \\land \\neg q$                |\n| $(p \\to q) \\land (p \\to r) \\equiv p \\to (q \\land r)$ |\n| $(p \\to r) \\land (q \\to r) \\equiv (p \\lor q) \\to r$  |\n| $(p \\to q) \\lor (p \\to r) \\equiv p \\to (q \\lor r)$   |\n| $(p \\to r) \\lor (q \\to r) \\equiv (p \\land q) \\to r$  |"
+            },
+            {
+              "ref": "M02-L-TAB-1.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 1.1.8: Ikki tomonlama shartli mulohazalarga oid mantiqiy ekvivalentliklar*\n\n|                                                                     |\n|:--------------------------------------------------------------------|\n| $p \\leftrightarrow q \\equiv (p \\to q) \\land (q \\to p)$              |\n| $p \\leftrightarrow q \\equiv \\neg p \\leftrightarrow \\neg q$          |\n| $p \\leftrightarrow q \\equiv (p \\land q) \\lor (\\neg p \\land \\neg q)$ |\n| $\\neg(p \\leftrightarrow q) \\equiv p \\leftrightarrow \\neg q$         |"
+            },
+            {
+              "ref": "M02-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bundan tashqari, De Morgan qonunlari quyidagicha umumlashtiriladi: $$\\neg(p_1 \\lor p_2 \\lor \\dots \\lor p_n) \\equiv (\\neg p_1 \\land \\neg p_2 \\land \\dots \\land \\neg p_n)$$ va $$\\neg(p_1 \\land p_2 \\land \\dots \\land p_n) \\equiv (\\neg p_1 \\lor \\neg p_2 \\lor \\dots \\lor \\neg p_n).$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S13",
+              "title": "Muhim mantiqiy ekvivalentliklar",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M02-S13.png"
+            },
+            {
+              "id": "M02-S14",
+              "title": "Shartli va bishartli mulohazalar uchun ekvivalentliklar",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M02-S14.png"
+            },
+            {
+              "id": "M02-S15",
+              "title": "Umumlashgan De Morgan qonunlari",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M02-S15.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "p \\vee (p \\wedge q) \\equiv p",
+              "label": "Yutilish (absorbsiya)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r",
+              "label": "Chapda ∧, o'ngda ∨",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "\\neg(p \\leftrightarrow q) \\equiv p \\leftrightarrow \\neg q",
+              "label": "Bishartli inkori",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-05-E1",
+            "M02-ML-05-E2",
+            "M02-ML-05-E3",
+            "M02-ML-05-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "1.1.6–1.1.8-jadvallar — mantiqning „algebra”si. Qonunlar juft-juft keladi (∨ ↔ ∧, T ↔ F — duallik). Diqqat: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ — chapda ∧, o'ngda ∨."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-06",
+      "segment_id": "M02-SEG-06",
+      "order": 6,
+      "title": "De Morgan qonunlari bilan inkor yozish",
+      "video_only": false,
+      "objective": "De Morgan qonunlari yordamida oddiy gaplarning inkorini to'g'ri yozish.",
+      "learning_outcomes": [
+        "M02-LO3"
+      ],
+      "concepts": [
+        "negating_with_de_morgan"
+      ],
+      "slide_range": [
+        "M02-S16",
+        "M02-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "De Morgan [^1] qonunlari deb ataluvchi ikki mantiqiy ekvivalentlik ayniqsa muhimdir. Ular bizga kon’yunksiyani qanday inkor qilish va dizyunksiyani qanday inkor qilish kerakligini ko‘rsatadi. Xususan, $$\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$$ ekvivalentlik shuni bildiradiki, dizyunksiyaning inkori uning tarkibiy mulohazalari inkorlarining kon’yunksiyasidan hosil qilinadi. Xuddi shuningdek, $$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$$ ekvivalentlik shuni bildiradiki, kon’yunksiyaning inkori uning tarkibiy mulohazalari inkorlarining dizyunksiyasidan hosil qilinadi. 5-misol De Morgan qonunlaridan foydalanishni ko‘rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S16",
+              "title": "2-QISM. De Morgan qonunlari va yangi ekvivalentliklar",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M02-S16.png"
+            },
+            {
+              "id": "M02-S17",
+              "title": "Tarixiy ma'lumot: Augustus De Morgan",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M02-S17.png"
+            },
+            {
+              "id": "M02-S18",
+              "title": "Misol 5: De Morgan qonunlari bilan inkor yozish",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M02-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\nDe Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini ifodalang: “Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” hamda “Sarvar konsertga boradi yoki Jaloliddin konsertga boradi.”\n\n*Yechim:* $p$ ni “Sardorning uyali telefoni bor” va $q$ ni “Sardorning noutbuk kompyuteri bor” deb olaylik. U holda “Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” mulohazasi $p \\land q$ ko‘rinishida ifodalanadi. De Morgan qonunlarining birinchisiga ko‘ra, $$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q.$$ Shunday qilib, dastlabki mulohazaning inkori quyidagicha ifodalanadi: “Sardorning uyali telefoni yo‘q yoki uning noutbuk kompyuteri yo‘q.”\n\nEndi $r$ ni “Sarvar konsertga boradi” va $s$ ni “Jaloliddin konsertga boradi” deb olaylik. “Sarvar konsertga boradi yoki Jaloliddin konsertga boradi” mulohazasi $r \\lor s$ ko‘rinishida ifodalanadi. De Morgan qonunlarining ikkinchisiga ko‘ra, $$\\neg(r \\lor s) \\equiv \\neg r \\land \\neg s.$$ Demak, dastlabki mulohazaning inkori quyidagicha ifodalanadi: “Sarvar konsertga bormaydi va Jaloliddin konsertga bormaydi.” ∎",
+          "slides": [
+            "M02-S18"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-06-E1",
+            "M02-ML-06-E2",
+            "M02-ML-06-E3",
+            "M02-ML-06-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "De Morgan: „va” ning inkori — „yoki”, „yoki” ning inkori — „va”. Tipik xato — bog'lovchini almashtirmay qoldirish."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-07"
+        }
+      ],
+      "notes_for_reviewers": "S17 (De Morgan tarixi) ma'ruzada izoh (footnote) sifatida berilgan; portret rasmi (morgan.png) yuklanmagan."
+    },
+    {
+      "id": "M02-ML-07",
+      "segment_id": "M02-SEG-07",
+      "order": 7,
+      "title": "V-1. Tavtologiya, ziddiyat va De Morgan (faqat video)",
+      "video_only": true,
+      "objective": "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M02-LO1",
+        "M02-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M02-S19",
+        "M02-S20"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S19",
+              "title": "V-1. Tavtologiya, ziddiyat va De Morgan",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M02-S20",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1 topshirig'i ifoda turini aniqlash va De Morgan bilan inkor yozishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+    },
+    {
+      "id": "M02-ML-08",
+      "segment_id": "M02-SEG-08",
+      "order": 8,
+      "title": "Yangi ekvivalentliklar: qonunlar zanjiri",
+      "video_only": false,
+      "objective": "Ma'lum ekvivalentliklar zanjiri bilan yangi ekvivalentlik va tavtologiyani isbotlash.",
+      "learning_outcomes": [
+        "M02-LO4"
+      ],
+      "concepts": [
+        "substitution_chain",
+        "tautology_by_chain"
+      ],
+      "slide_range": [
+        "M02-S21",
+        "M02-S24"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "1.1.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek ilgari o‘rnatilgan boshqa ekvivalentliklar (masalan, 1.1.7 va 1.1.8-jadvallarda keltirilganlar) yangi mantiqiy ekvivalentliklarni qurishda qo‘llanilishi mumkin. Buning sababi shundaki, murakkab mulohaza ichidagi biror mulohaza unga mantiqan ekvivalent bo‘lgan boshqa murakkab mulohaza bilan almashtirish orqali asl murakkab mulohazaning rostlik qiymatini o‘zgartirmasdan saqlab qolish mumkin. Bu usul 6–8-misollarda ko‘rsatiladi, bu yerda agar $p$ va $q$ mantiqan ekvivalent, hamda $q$ va $r$ mantiqan ekvivalent bo‘lsa, u holda $p$ va $r$ ham mantiqan ekvivalent bo‘lishidan foydalaniladi."
+            },
+            {
+              "ref": "M02-L-EX-1.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n$\\neg(p \\to q)$ va $p \\land \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating.\n\n*Yechim:* Bu murakkab mulohazalarning ekvivalentligini rostlik jadvali yordamida ko‘rsatish mumkin (4-misoldagi kabi). Darhaqiqat, buni qilish qiyin emas. Biroq, biz allaqachon ma’lum bo‘lgan mantiqiy ayniyatlardan foydalanib yangi mantiqiy ayniyatlarni qanday hosil qilish mumkinligini ko‘rsatmoqchimiz. Bu, ayniqsa, ko‘p o‘zgaruvchili murakkab mulohazalarning ekvivalentligini aniqlashda amaliy ahamiyatga ega. Shuning uchun, biz ushbu ekvivalentlikni 1.1.6-jadvaldagi ekvivalentliklardan birma-bir foydalanib, $\\neg(p \\to q)$ dan boshlab $p \\land \\neg q$ ga kelguncha isbotlaymiz. Quyidagi ekvivalentliklar mavjud: $$\\begin{aligned}\n\\neg(p \\to q) \n&\\equiv \\neg(\\neg p \\lor q) \n&& \\text{(3-misol)} \\\\\n&\\equiv \\neg(\\neg p) \\land \\neg q \n&& \\text{(De Morgan qonuni)} \\\\\n&\\equiv p \\land \\neg q \n&& \\text{(ikki martalik inkor qonuni)}.\n\\end{aligned}$$ ∎"
+            },
+            {
+              "ref": "M02-L-EX-1.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\n$\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ va $\\neg p \\land \\neg q$ mantiqan ekvivalent ekanligini bir qator mantiqiy ekvivalentliklar yordamida ko‘rsating.\n\n*Yechim:* Biz 1.1.6-jadvaldagi ekvivalentliklardan birma-bir foydalanamiz, $\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ dan boshlab va $\\neg p \\land \\neg q$ ga kelguncha. (Eslatma: bu ekvivalentlikni rostlik jadvali yordamida ham osonlik bilan ko‘rsatish mumkin.) Quyidagi ekvivalentliklar mavjud: $$\\begin{aligned}\n&\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)\\\\\n&\\equiv \\neg p \\land \\neg(\\neg p \\land q)\n&& \\text{(De Morgan qonuni)} \\\\\n&\\equiv \\neg p \\land \\bigl(\\neg(\\neg p) \\lor \\neg q\\bigr)\n&& \\text{(De Morgan qonuni)} \\\\\n&\\equiv \\neg p \\land (p \\lor \\neg q)\n&& \\text{(ikki martalik inkor qonuni)} \\\\\n&\\equiv (\\neg p \\land p) \\lor (\\neg p \\land \\neg q)\n&& \\text{(distributiv qonun)} \\\\\n&\\equiv \\mathrm{F} \\lor (\\neg p \\land \\neg q)\n&& \\text{(inkor qonuni, chunki } \\neg p \\land p \\equiv \\mathrm{F}) \\\\\n&\\equiv (\\neg p \\land \\neg q) \\lor \\mathrm{F}\n&& \\text{(kommutativlik)} \\\\\n&\\equiv \\neg p \\land \\neg q\n&& \\text{(ayniyat qonuni, } p \\lor \\mathrm{F} \\equiv p).\n\\end{aligned}$$ ∎"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S21",
+              "title": "Yangi ekvivalentliklarni qurish g'oyasi",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M02-S21.png"
+            },
+            {
+              "id": "M02-S22",
+              "title": "Misol 6: $\\neg(p\\rightarrow q)\\equiv p\\wedge\\neg q$",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M02-S22.png"
+            },
+            {
+              "id": "M02-S23",
+              "title": "Misol 7: ifodani soddalashtirish",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M02-S23.png"
+            },
+            {
+              "id": "M02-S24",
+              "title": "Misol 8: tavtologiyani zanjir bilan isbotlash",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M02-S24.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\n$(p \\land q) \\to (p \\lor q)$ tavtologiya ekanligini ko‘rsating.\n\n*Yechim:* Ushbu mulohaza tavtologiya ekanligini ko‘rsatish uchun, biz mantiqiy ekvivalentliklardan foydalanib, uning $\\mathrm{T}$ ga mantiqan ekvivalent ekanligini isbotlaymiz. (Eslatma: buni rostlik jadvali yordamida ham ko‘rsatish mumkin.) $$\\begin{aligned}\n&(p \\land q) \\to (p \\lor q)\\\\\n&\\equiv \\neg(p \\land q) \\lor (p \\lor q)\n&& \\text{(shartli–dizyunksiya ekvivalentligi)} \\\\\n&\\equiv (\\neg p \\lor \\neg q) \\lor (p \\lor q)\n&& \\text{(De Morgan qonuni)} \\\\\n&\\equiv (\\neg p \\lor p) \\lor (\\neg q \\lor q)\n&& \\text{(assots. va kommut.)} \\\\\n&\\equiv \\mathrm{T} \\lor \\mathrm{T}\n&& \\text{(inkor qonuni, } p \\lor \\neg p \\equiv \\mathrm{T}) \\\\\n&\\equiv \\mathrm{T}\n&& \\text{(ustunlik qonuni)}.\n\\end{aligned}$$ ∎",
+          "slides": [
+            "M02-S24"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-08-E1",
+            "M02-ML-08-E2",
+            "M02-ML-08-E3",
+            "M02-ML-08-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ekvivalent qismni almashtirish butun ifoda qiymatini o'zgartirmaydi. Zanjirda har bir qadamga qonun nomini yozamiz. Tavtologiyani isbotlash — ifodani $\\mathbf{T}$ ga keltirish."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-09",
+      "segment_id": "M02-SEG-09",
+      "order": 9,
+      "title": "V-2. Ekvivalentliklar zanjiri (faqat video)",
+      "video_only": true,
+      "objective": "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M02-S25",
+        "M02-S26"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S25",
+              "title": "V-2. Ekvivalentliklar zanjiri",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M02-S26",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2 topshirig'i qonunlar zanjiri bilan soddalashtirish, kontrmisol va tavtologiya isbotini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+    },
+    {
+      "id": "M02-ML-10",
+      "segment_id": "M02-SEG-10",
+      "order": 10,
+      "title": "Bajariluvchanlik",
+      "video_only": false,
+      "objective": "Murakkab mulohazaning bajariluvchan yoki bajarilmaydigan ekanini aniqlash va yechim topish.",
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "concepts": [
+        "satisfiability"
+      ],
+      "slide_range": [
+        "M02-S27",
+        "M02-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Murakkab mulohaza *bajariluvchan* (satisfiable) deyiladi, agar uning o‘zgaruvchilariga shunday rostlik qiymatlari berish mumkin bo‘lsa-ki, u rost bo‘lsin (ya’ni, u tavtologiya yoki kontingensiya bo‘lsa). Agar bunday qiymatlar mavjud bo‘lmasa, ya’ni murakkab mulohaza barcha mumkin bo‘lgan rostlik qiymatlarida yolg‘on bo‘lsa, u *bajarilmaydigan* (unsatisfiable) deyiladi. E’tibor bering, murakkab mulohaza bajarilmaydigan bo‘lishi uchun uning inkori barcha mumkin bo‘lgan qiymatlarda rost bo‘lishi, ya’ni inkori tavtologiya bo‘lishi zarur va yetarli."
+            },
+            {
+              "ref": "M02-L-1.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar biz murakkab mulohazani rost qiladigan aniq bir rostlik qiymatlari to‘plamini topsak, u holda biz uning bajariluvchanligini ko‘rsatgan bo‘lamiz; bunday qiymatlar to‘plami ushbu bajariluvchanlik masalasining *yechimi* deb ataladi. Biroq, murakkab mulohaza bajarilmaydigan ekanligini ko‘rsatish uchun, uning o‘zgaruvchilariga berilishi mumkin bo‘lgan *har bir* rostlik qiymati uni yolg‘on qilishini ko‘rsatish zarur. Garchi murakkab mulohazaning bajariluvchan yoki yo‘qligini aniqlash uchun har doim rostlik jadvalidan foydalanish mumkin bo‘lsa-da, ko‘pincha bunga ehtiyoj yo‘q; 9-misol buni ko‘rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S27",
+              "title": "3-QISM. Bajariluvchanlik",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M02-S27.png"
+            },
+            {
+              "id": "M02-S28",
+              "title": "Bajariluvchanlik (satisfiability)",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M02-S28.png"
+            },
+            {
+              "id": "M02-S29",
+              "title": "Misol 9: jadvalsiz mulohaza yuritish",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M02-S29.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A \\text{ bajarilmaydigan} \\iff \\neg A \\text{ tavtologiya}",
+              "label": "Bajariluvchanlik va tavtologiya",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-09",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 9**\n\nQuyidagi murakkab mulohazalarning bajariluvchan yoki bajarilmaydigan ekanligini aniqlang: $$(p \\lor \\neg q) \\land (q \\lor \\neg r) \\land (r \\lor \\neg p),$$ $$(p \\lor q \\lor r) \\land (\\neg p \\lor \\neg q \\lor \\neg r),$$ va $$(p \\lor \\neg q) \\land (q \\lor \\neg r) \\land (r \\lor \\neg p)\n\\land (p \\lor q \\lor r) \\land (\\neg p \\lor \\neg q \\lor \\neg r).$$\n\n*Yechilishi:* Ushbu masalani yechish uchun rostlik jadvalidan foydalanish o’rniga, biz rostlik qiymatlari ustida mulohaza yuritamiz. E’tibor bering, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ifodasi uchala $p, q$ va $r$ o’zgaruvchilari bir xil rostlik qiymatiga ega bo’lganda rost bo’ladi (1.1-bo’limning 42-mashqiga qarang). Demak, u bajariluvchan (satisfiable), chunki $p, q$ va $r$ uchun uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud. Xuddi shunday, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi $p, q$ va $r$ larning kamida bittasi rost va kamida bittasi yolg’on bo’lganda rost bo’lishiga e’tibor bering (1.1-bo’limning 43-mashqiga qarang). Demak, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ bajariluvchan, chunki uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud.\n\nNihoyat, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi rost bo’lishi uchun, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ham, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ham rost bo’lishi shart. Birinchisi rost bo’lishi uchun, uchala o’zgaruvchi bir xil rostlik qiymatiga ega bo’lishi kerak, ikkinchisi rost bo’lishi uchun esa, uchala o’zgaruvchining kamida bittasi rost va kamida bittasi yolg’on bo’lishi lozim. Biroq, bu shartlar ziddiyatlidir. Ushbu kuzatishlardan xulosa qilishimiz mumkinki, $p, q$ va $r$ ga berilgan hech qanday rostlik qiymatlari taqsimoti $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasini rost qila olmaydi. Demak, u bajarilmaydigan (unsatisfiable) ifodadir. ∎",
+          "slides": [
+            "M02-S29"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-10-E1",
+            "M02-ML-10-E2",
+            "M02-ML-10-E3",
+            "M02-ML-10-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bajariluvchan — rost qiladigan qiymatlar bor; bajarilmaydigan — har qanday qiymatda yolg'on, ya'ni inkori tavtologiya. Ko'pincha jadvalsiz, mulohaza yuritib aniqlash mumkin (9-misol)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-11",
+      "segment_id": "M02-SEG-11",
+      "order": 11,
+      "title": "Bajariluvchanlik tatbiqlari: n-ferz masalasi",
+      "video_only": false,
+      "objective": "n-ferz masalasini p(i,j) o'zgaruvchilar va Q₁–Q₅ shartlari bilan bajariluvchanlik masalasi sifatida yozish.",
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "concepts": [
+        "sat_applications",
+        "n_queens"
+      ],
+      "slide_range": [
+        "M02-S30",
+        "M02-S32"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Robototexnika, dasturiy ta’minotni sinash, sun’iy intellektni rejalashtirish, kompyuter yordamida loyihalash (CAD), mashina ko’rish, integral mikrosxemalarni loyihalash, jadvallashtirish, kompyuter tarmoqlari va genetika kabi turli sohalardagi ko’plab muammolar mulohazaviy bajariluvchanlik nuqtai nazaridan modellashtirilishi mumkin. Garchi aksariyat tatbiqlar juda murakkab va ushbu kitob doirasidan tashqarida bo’lsa-da, biz ikkita jumboqni bajariluvchanlik masalalari sifatida qanday modellashtirish mumkinligini ko’rsatib beramiz."
+            },
+            {
+              "ref": "M02-L-EX-1.1-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n**$n$-Ferz masalasi.** $n$-ferzlar masalasi $n \\times n$ o‘lchamli shaxmat taxtasiga $n$ ta ferzni shunday joylashtirishni talab qiladi-ki, biror ferz boshqasiga hujum qila olmasin. Bu shuni anglatadiki, hech qaysi ikki ferz bir xil qatorda, bir xil ustunda yoki bir xil diagonalda joylashmasligi kerak. Sakkiz ferz masalasining bir yechimi 1.1.1-rasmda ko‘rsatilgan. (Sakkiz ferz masalasi 1848-yilda Max Bezzel tomonidan taklif etilgan va 1850-yilda Franz Nauck tomonidan to‘liq yechilgan. Biz 11.4-bo‘limda yana $n$-ferzlar masalasiga qaytamiz.)"
+            },
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "$n$-ferzlar masalasini bajariluvchanlik masalasi sifatida modellashtirish uchun biz $n^2$ ta o‘zgaruvchi kiritamiz: $p(i,j)$, bu yerda $i = 1,2,\\dots,n$ va $j = 1,2,\\dots,n$. Shaxmat taxtasidagi ferzlar joylashuvining ma’lum bir holati uchun $p(i,j)$ rost bo‘ladi, agar $i$-qator va $j$-ustundagi katakda ferz joylashgan bo‘lsa; aks holda u yolg‘on bo‘ladi."
+            },
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, $(i,j)$ va $(i',j')$ kataklar bir xil diagonalda joylashgan bo‘ladi, agar $i + j = i' + j'$ yoki $i - j = i' - j'$ tengliklardan biri bajarilsa. 1.1.1-rasmda ko‘rsatilgan shaxmat taxtasida $p(6,2)$ va $p(2,1)$ rost, $p(3,4)$ va $p(5,4)$ esa yolg‘ondir."
+            },
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Hech qaysi ikki ferz bir xil qatorda bo‘lmasligi uchun har bir qatorda aynan bitta ferz bo‘lishi kerak. Har bir qatorda aynan bitta ferz borligini ko‘rsatish uchun, har bir qatorda kamida bitta ferz borligini va har bir qatorda ko‘pi bilan bitta ferz borligini tekshiramiz. Avvalo, $$\\bigvee_{j=1}^{n} p(i,j)$$ ifodasi $i$-qatorida kamida bitta ferz borligini bildiradi. Shunda $$Q_1 = \\bigwedge_{i=1}^{n} \\bigvee_{j=1}^{n} p(i,j)$$ ifodasi har bir qatorda kamida bitta ferz borligini bildiradi."
+            },
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Bularning barchasini birlashtirib, $n$-ferzlar masalasining yechimlari $p(i,j)$ o‘zgaruvchilarga berilgan rostlik qiymatlari to‘plami orqali aniqlanishini ko‘ramiz, bu yerda $i = 1,2,\\dots,n$ va $j = 1,2,\\dots,n$, va ular quyidagi ifodani rost qiladi: $$Q = Q_1 \\land Q_2 \\land Q_3 \\land Q_4 \\land Q_5.$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S30",
+              "title": "Bajariluvchanlikning tatbiqlari",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M02-S30.png"
+            },
+            {
+              "id": "M02-S31",
+              "title": "Misol 10: $n$-ferz masalasi",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M02-S31.png"
+            },
+            {
+              "id": "M02-S32",
+              "title": "$n$-ferz: shartlar formulada",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M02-S32.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "Q_1 = \\bigwedge_{i=1}^{n} \\bigvee_{j=1}^{n} p(i,j)",
+              "label": "Har qatorda kamida bitta ferz",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "(i,j),(i',j') \\text{ bir diagonalda} \\iff i+j=i'+j' \\ \\text{yoki}\\ i-j=i'-j'",
+              "label": "Diagonal sharti",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-11-E1",
+            "M02-ML-11-E2",
+            "M02-ML-11-E3",
+            "M02-ML-11-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n$-ferz: $n^2$ ta o'zgaruvchi $p(i,j)$, shartlar $Q_1$–$Q_5$. Yechim — $Q = Q_1 \\wedge \\dots \\wedge Q_5$ ni rost qiladigan qiymatlar. $n = 8$ da 92 ta yechim."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M02-ML-12",
+      "segment_id": "M02-SEG-12",
+      "order": 12,
+      "title": "Sudoku — SAT modeli",
+      "video_only": false,
+      "objective": "Sudoku boshqotirmasini p(i,j,n) o'zgaruvchilar bilan bajariluvchanlik masalasi sifatida kodlash.",
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "concepts": [
+        "sudoku_model"
+      ],
+      "slide_range": [
+        "M02-S33",
+        "M02-S34"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Sudoku boshqotirmasini kodlash uchun $p(i,j,n)$ belgilanadi; bu mulohaza $i$-qator va $j$-ustundagi katakka $n$ soni yozilgan bo‘lsa rost bo‘ladi. Bu yerda $i$, $j$ va $n$ 1 dan 9 gacha qiymatlarni qabul qiladi. Shuning uchun jami $9 \\times 9 \\times 9 = 729$ ta shunday mulohaza mavjud. Masalan, 1.1.2-rasmdagi boshqotirmada 6 soni beshinchi qatorning birinchi ustunida berilgan. Demak, $p(5,1,6)$ rost, ammo $j = 2,3,\\dots,9$ uchun $p(5,j,6)$ yolg‘ondir."
+            },
+            {
+              "ref": "M02-L-1.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Ma’lum bir Sudoku boshqotirmasi berilganda, avvalo barcha berilgan qiymatlar kodlanadi. So‘ngra quyidagi shartlarni ifodalovchi murakkab mulohazalar tuziladi: har bir qator har bir sonni o‘z ichiga oladi; har bir ustun har bir sonni o‘z ichiga oladi; har bir $3 \\times 3$ blok har bir sonni o‘z ichiga oladi; va har bir katakda ko‘pi bilan bitta son bo‘ladi. O‘quvchi tekshirishi mumkinki, Sudoku boshqotirmasi $i$, $j$ va $n$ 1 dan 9 gacha bo‘lgan 729 ta $p(i,j,n)$ mulohazalariga shunday rostlik qiymatlari berilganda yechiladi-ki, yuqoridagi barcha murakkab mulohazalarning kon’yunksiyasi rost bo‘ladi. Ushbu shartlarni keltirgandan so‘ng, har bir qator 1 dan 9 gacha bo‘lgan barcha sonlarni o‘z ichiga olishini ifodalovchi mulohaza qanday tuzishni ko‘rsatamiz. Qolgan shartlarni — ya’ni har bir ustun har bir sonni o‘z ichiga olishi va har bir $3 \\times 3$ blok har bir sonni o‘z ichiga olishini — o‘quvchiga mashq sifatida qoldiramiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S33",
+              "title": "Misol 11: Sudoku — SAT modeli",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M02-S33.png"
+            },
+            {
+              "id": "M02-S34",
+              "title": "Sudoku: cheklovlar",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M02-S34.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M02-L-EX-1.1-11",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 11**\n\n**Sudoku.** Sudoku boshqotirmalari 9 $\\times$ 9 o‘lchamli jadval asosida tuziladi; bu jadval 3 $\\times$ 3 o‘lchamli to‘qqizta kichik kvadratga (bloklarga) bo‘lingan (1.1.2-rasmga qarang). Har bir boshqotirmada 81 ta katakning ba’zilariga (ular *berilganlar* deb ataladi) 1, 2, $\\dots$, 9 sonlaridan biri yoziladi, qolgan kataklar esa bo‘sh qoladi. Masala shunday yechiladi-ki, har bir bo‘sh katakka son yoziladi va natijada har bir qator, har bir ustun hamda 3 $\\times$ 3 o‘lchamli to‘qqizta blokning har birida 1 dan 9 gacha bo‘lgan barcha sonlar aynan bir martadan qatnashadi.\n\nE’tibor bering, faqat 9 $\\times$ 9 jadval bilan cheklanib qolmasdan, Sudoku boshqotirmalari istalgan musbat butun $n$ uchun $n^2 \\times n^2$ o‘lchamli jadval asosida ham tuzilishi mumkin; bunda jadval $n^2$ ta $n \\times n$ o‘lchamli kichik bloklardan iborat bo‘ladi.\n\nSudoku mashhurligi 1980-yillarga borib taqaladi, u ilk bor Yaponiyada ommalashgan. Sudoku butun dunyoga tarqalishi uchun qariyb 20 yil kerak bo‘ldi, ammo 2005-yilga kelib u global miqyosda ommaviy boshqotirma tusini oldi. “Sudoku” nomi yaponcha *suuji wa dokushin ni kagiru* iborasining qisqartmasi bo‘lib, “raqamlar yakka qolishi kerak” degan ma’noni anglatadi. Zamonaviy Sudoku o‘yini ehtimol 1970-yillarning oxirida amerikalik boshqotirma yaratuvchisi tomonidan ishlab chiqilgan. Biroq Sudoku g‘oyasining ildizlari undan ham oldinroqqa borib taqaladi; 1890-yillarda fransuz gazetalarida chop etilgan boshqotirmalar zamonaviy Sudoku’ga o‘xshash bo‘lgan, ammo aynan bir xil emas edi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-12-E1",
+            "M02-ML-12-E2",
+            "M02-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sudoku: 729 ta o'zgaruvchi $p(i,j,n)$; shartlar — berilgan sonlar, har qator/ustun/blokda har bir son, katakda ko'pi bilan bitta son. Barcha shartlar konyunksiyasini rost qiladigan qiymatlar — yechim."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruzadagi Sudoku rasmi (sudoku.png) yuklanmagan; slayddagi namuna boshqotirma boshqa (M02-GAP-03)."
+    },
+    {
+      "id": "M02-ML-13",
+      "segment_id": "M02-SEG-13",
+      "order": 13,
+      "title": "Nega rostlik jadvali yetarli emas? Amaliy keys",
+      "video_only": false,
+      "objective": "Nega ko'p o'zgaruvchili formulalar uchun chinlik jadvali amaliy emasligini tushunish va spetsifikatsiyani bajariluvchanlikka tekshirish.",
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "concepts": [
+        "sat_complexity"
+      ],
+      "slide_range": [
+        "M02-S35",
+        "M02-S36"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M02-L-1.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Rostlik jadvali murakkab mulohaza bajariluvchan yoki yo‘qligini aniqlash uchun ishlatilishi mumkin; ya’ni, uning inkori tavtologiya ekanligini tekshirish orqali ham shuni aniqlash mumkin (qarang 64-mashq). O‘zgaruvchilar soni kam bo‘lgan murakkab mulohazalar uchun buni qo‘lda bajarish mumkin, ammo o‘zgaruvchilar soni ortgan sari bu usul amaliy emas bo‘lib qoladi. Masalan, 20 ta o‘zgaruvchili murakkab mulohaza uchun rostlik jadvalida $2^{20} = 1\\,048\\,576$ ta satr mavjud bo‘ladi. Shunday ekan, 20 ta o‘zgaruvchili murakkab mulohaza bajariluvchan yoki yo‘qligini shu usulda aniqlash uchun kompyuter zarur bo‘ladi."
+            },
+            {
+              "ref": "M02-L-1.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko‘plab amaliy masalalar modellashtirilganda, yuzlab, minglab yoki millionlab o‘zgaruvchilarga ega murakkab mulohazalarning bajariluvchanligiga doir savollar paydo bo‘ladi. Masalan, agar 1000 ta o‘zgaruvchi mavjud bo‘lsa, $2^{1000}$ (300 dan ortiq o‘nlik raqamga ega son) ta mumkin bo‘lgan rostlik qiymatlari kombinatsiyasini tekshirishni hatto trillionlab yillar davomida ham kompyuter bajarolmaydi. Hozircha kompyuter uchun juda ko‘p o‘zgaruvchili ixtiyoriy murakkab mulohazaning bajariluvchan yoki yo‘qligini maqbul vaqt ichida aniqlash imkonini beradigan umumiy algoritm ma’lum emas."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S35",
+              "title": "Nega rostlik jadvali yetarli emas?",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M02-S35.png"
+            },
+            {
+              "id": "M02-S36",
+              "title": "Amaliy keys: „Aqlli uy” spetsifikatsiyasi",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M02-S36.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M02-IC-08",
+            "M02-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-13-E1",
+            "M02-ML-13-E2",
+            "M02-ML-13-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$2^n$ juda tez o'sadi: 20 o'zgaruvchi — million satr, 1000 o'zgaruvchi — 300 xonali son. Amalda soddalashtirish qonunlari va maxsus dasturlar (SAT-solverlar) ishlatiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "„Aqlli uy” keysi (S36) faqat slaydda."
+    },
+    {
+      "id": "M02-ML-14",
+      "segment_id": "M02-SEG-14",
+      "order": 14,
+      "title": "V-3. Bajariluvchanlik va n-ferz (faqat video)",
+      "video_only": true,
+      "objective": "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M02-LO5",
+        "M02-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M02-S37",
+        "M02-S38"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S37",
+              "title": "V-3. Bajariluvchanlik va $n$-ferz",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M02-S38",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3 topshirig'i bajariluvchanlik va n-ferz modelini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M02-ML-15"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+    },
+    {
+      "id": "M02-ML-15",
+      "segment_id": "M02-SEG-15",
+      "order": 15,
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni xulosalash, nazorat savollariga javob berish va mustaqil ishni rejalashtirish.",
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M02-S39",
+        "M02-S43"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M02-S39",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M02-S39.png"
+            },
+            {
+              "id": "M02-S40",
+              "title": "Nazorat savollari",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": "presentations/slides/M02-S40.png"
+            },
+            {
+              "id": "M02-S41",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 34,
+              "image": "presentations/slides/M02-S41.png"
+            },
+            {
+              "id": "M02-S42",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M02-S43",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 35,
+              "image": "presentations/slides/M02-S43.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M02-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M02-ML-15-E1",
+            "M02-ML-15-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Tavtologiya — doim T, ziddiyat — doim F, qolgani — kontingensiya. $p \\equiv q$ ⇔ $p \\leftrightarrow q$ tavtologiya. De Morgan va $p \\rightarrow q \\equiv \\neg p \\vee q$ — zanjirli isbotlarning asosiy qurollari. Bajariluvchanlik (SAT) — $n$-ferz, Sudoku va ko'plab amaliy masalalar tili."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa, nazorat savollari va mustaqil ish (S39–S41) faqat slaydda; ma'ruzada bunday bo'lim yo'q. Mustaqil ishdagi „20–35-mashqlar” ma'ruza faylida 21–36 raqamlangan (M02-NOT-02)."
+    }
+  ]
+}

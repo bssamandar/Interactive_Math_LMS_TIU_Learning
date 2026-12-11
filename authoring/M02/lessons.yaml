@@ -1,0 +1,687 @@
+# Micro-lessons of module M02 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Public exercises never reuse the formulas of the video-only V-slides (they are the final-test source).
+
+M02-SEG-01:
+  objective: "Ikki xil yozilgan shart bir xil ishlashini qanday isbotlash mumkinligini tushunish va mavzu rejasini bilish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.1::Matematik isbotda qo‘llaniladigan muhim bosqichlardan"
+      - "M02-L-1.1.1::Biz muhokamani murakkab mulohazalarni"
+  slides_note: "Dasturdagi if not (a or b) misoli (S03) faqat slaydda; ma'ruzada yo'q."
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [negation, conjunction, disjunction]
+      prompt: "S03 slayddagi ikki dastur: `if not (a or b)` va `if (not a) and (not b)`. Ular $a, b$ ning barcha qiymatlarida bir xil ishlaydimi?"
+      options:
+        - {text: "Ha, barcha 4 holatda bir xil", correct: true}
+        - {text: "Yo'q, $a$ rost, $b$ yolg'on bo'lganda farq qiladi"}
+        - {text: "Yo'q, faqat ikkalasi yolg'on bo'lganda bir xil"}
+        - {text: "Buni tekshirib bo'lmaydi"}
+      check: {kind: equivalent, a: "¬(a ∨ b)", b: "¬a ∧ ¬b", expect: true}
+      feedback:
+        correct: "To'g'ri. Bugungi mavzuda buni bitta qonun (De Morgan) bilan isbotlaymiz."
+        incorrect: "Har bir $a, b$ juftligi uchun ikkala shartni hisoblab ko'ring: 4 ta holat bor."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [compound_truth_table]
+      prompt: "Ikki dastur bir xilligini chinlik jadvali bilan tekshirish uchun $a$ va $b$ ning nechta qiymatlar kombinatsiyasini ko'rib chiqish kerak?"
+      answer: 4
+      check: {kind: rows, formula: "¬(a ∨ b)"}
+      feedback:
+        correct: "To'g'ri: 2 ta o'zgaruvchi — $2^2 = 4$ satr."
+        incorrect: "Har bir o'zgaruvchi T yoki F: $2 \\cdot 2$ ta kombinatsiya."
+  summary: "Ekvivalent ifodalar — bir xil ma'noning turli yozuvlari. Ularni almashtirib, ifodani soddalashtiramiz va isbotni qisqartiramiz. Mavzu rejasi: tavtologiya → ekvivalentlik → De Morgan → qonunlar zanjiri → bajariluvchanlik."
+
+M02-SEG-02:
+  objective: "Murakkab mulohazani tavtologiya, ziddiyat yoki kontingensiya sifatida tasniflash."
+  theory:
+    blocks: [M02-L-DEF-01]
+    paragraphs:
+      - "M02-L-1.1.1::Tavtologiyalar va ziddiyatlar matematik"
+  formulas:
+    - {latex: "p \\vee \\neg p \\equiv \\mathbf{T}", label: "Eng sodda tavtologiya", check: {a: "p ∨ ¬p", b: "T"}}
+    - {latex: "p \\wedge \\neg p \\equiv \\mathbf{F}", label: "Eng sodda ziddiyat", check: {a: "p ∧ ¬p", b: "F"}}
+  worked_example: M02-L-EX-1.1-01
+  components: [M02-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [tautology, contradiction, contingency]
+      prompt: "Har bir ifodaning turini aniqlang."
+      categories: ["tavtologiya", "ziddiyat", "kontingensiya"]
+      items:
+        - {text: "$p \\rightarrow p$", formula: "p → p", answer: "tavtologiya"}
+        - {text: "$p \\leftrightarrow \\neg p$", formula: "p ↔ ¬p", answer: "ziddiyat"}
+        - {text: "$p \\vee q$", formula: "p ∨ q", answer: "kontingensiya"}
+        - {text: "$(p \\wedge q) \\rightarrow p$", formula: "(p ∧ q) → p", answer: "tavtologiya"}
+        - {text: "$\\neg(p \\rightarrow p)$", formula: "¬(p → p)", answer: "ziddiyat"}
+      check: {kind: formula_kind, map: {tavtologiya: tautology, ziddiyat: contradiction, kontingensiya: contingency}}
+      feedback:
+        correct: "To'g'ri. Ustun doim T — tavtologiya, doim F — ziddiyat, aralash — kontingensiya."
+        incorrect: "Har bir ifodaning chinlik jadvalidagi oxirgi ustunni tekshiring (laboratoriyadan foydalaning)."
+    - id: E2
+      level: apply
+      type: truth_table
+      requires: [tautology]
+      prompt: "$(p \\rightarrow q) \\vee \\neg q$ ning chinlik jadvalini to'ldiring. Bu ifoda qanday turga kiradi?"
+      formula: "(p → q) ∨ ¬q"
+      feedback:
+        correct: "To'g'ri: oxirgi ustun doim T — tavtologiya."
+        incorrect: "Avval $p \\rightarrow q$ va $\\neg q$ ustunlarini to'ldiring, so'ng ularning dizyunksiyasini."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [tautology, contingency]
+      prompt: "Talaba: „$p \\rightarrow q$ tavtologiya, chunki chinlik jadvalida 4 satrdan 3 tasida T.” Bu fikr to'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: tavtologiya *barcha* satrlarda rost bo'lishi shart. $p = T, q = F$ da $p \\rightarrow q$ yolg'on — bu kontingensiya."
+        incorrect: "Ta'rifni eslang: tavtologiya — har qanday qiymatda rost. Bitta F satr yetarli emas."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [tautology, contradiction, contingency]
+      prompt: "$A$ — kontingensiya. $\\neg A$ qanday turga kiradi?"
+      options:
+        - {text: "Kontingensiya", correct: true}
+        - {text: "Tavtologiya"}
+        - {text: "Ziddiyat"}
+        - {text: "$A$ ga bog'liq, aniqlab bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: inkor T va F ni almashtiradi; aralash ustun aralashligicha qoladi (S06)."
+        incorrect: "Inkor ustundagi har bir T ni F ga, F ni T ga almashtiradi. Aralash ustun nima bo'ladi?"
+  summary: "Tavtologiya — har doim rost, ziddiyat — har doim yolg'on, qolganlari — kontingensiya. Tavtologiyaning inkori ziddiyat, kontingensiyaning inkori yana kontingensiya."
+
+M02-SEG-03:
+  objective: "Mantiqiy ekvivalentlikni chinlik jadvali bilan tekshirish va De Morgan qonunlarini bilish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.2::Barcha mumkin bo‘lgan holatlarda bir xil"
+    blocks: [M02-L-DEF-02]
+    paragraphs_after:
+      - "M02-L-1.1.2::Eslatma: $\\equiv$ belgisi"
+      - "M02-L-1.1.2::Ikki murakkab mulohazaning ekvivalent yoki"
+  formulas:
+    - {latex: "\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q", label: "De Morgan (1)", check: {a: "¬(p ∧ q)", b: "¬p ∨ ¬q"}}
+    - {latex: "\\neg(p \\vee q) \\equiv \\neg p \\wedge \\neg q", label: "De Morgan (2)", check: {a: "¬(p ∨ q)", b: "¬p ∧ ¬q"}}
+  worked_example: M02-L-EX-1.1-02
+  components: [M02-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [logical_equivalence]
+      prompt: "$p \\equiv q$ yozuvi nimani bildiradi?"
+      options:
+        - {text: "$p \\leftrightarrow q$ tavtologiya", correct: true}
+        - {text: "$p$ va $q$ aynan bir xil yozilgan"}
+        - {text: "$\\equiv$ — yangi mantiqiy bog'lovchi, $p \\equiv q$ esa murakkab mulohaza"}
+        - {text: "$p \\leftrightarrow q$ kamida bitta satrda rost"}
+      feedback:
+        correct: "To'g'ri. $\\equiv$ bog'lovchi emas, balki „$p \\leftrightarrow q$ tavtologiya” degan tasdiq (S08)."
+        incorrect: "2-ta'rifni qayta o'qing va S08 dagi eslatmaga qarang."
+    - id: E2
+      level: apply
+      type: truth_table
+      requires: [de_morgan]
+      prompt: "Birinchi De Morgan qonunini tekshiring: $\\neg(p \\wedge q) \\leftrightarrow (\\neg p \\vee \\neg q)$ ning chinlik jadvalini to'ldiring."
+      formula: "¬(p ∧ q) ↔ (¬p ∨ ¬q)"
+      feedback:
+        correct: "To'g'ri: oxirgi ustun doim T, demak $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$."
+        incorrect: "$\\neg(p \\wedge q)$ va $\\neg p \\vee \\neg q$ ustunlarini alohida to'ldirib, so'ng ularni solishtiring."
+    - id: E3
+      level: apply
+      type: classify
+      requires: [logical_equivalence, de_morgan]
+      prompt: "Har bir juftlik mantiqan ekvivalentmi?"
+      categories: ["ekvivalent", "ekvivalent emas"]
+      items:
+        - {text: "$\\neg(p \\vee q)$ va $\\neg p \\wedge \\neg q$", a: "¬(p ∨ q)", b: "¬p ∧ ¬q", answer: "ekvivalent"}
+        - {text: "$\\neg(p \\wedge q)$ va $\\neg p \\wedge \\neg q$", a: "¬(p ∧ q)", b: "¬p ∧ ¬q", answer: "ekvivalent emas"}
+        - {text: "$\\neg(p \\vee q)$ va $\\neg p \\vee \\neg q$", a: "¬(p ∨ q)", b: "¬p ∨ ¬q", answer: "ekvivalent emas"}
+        - {text: "$\\neg(\\neg p \\vee \\neg q)$ va $p \\wedge q$", a: "¬(¬p ∨ ¬q)", b: "p ∧ q", answer: "ekvivalent"}
+      check: {kind: equivalence_pairs}
+      feedback:
+        correct: "To'g'ri: inkor qavs ichiga kirganda ∧ ↔ ∨ almashadi."
+        incorrect: "De Morgan: inkor qavs ichiga kirganda bog'lovchi ham almashadi (∧ ↔ ∨)."
+    - id: E4
+      level: error_analysis
+      type: assignment
+      requires: [logical_equivalence, de_morgan]
+      prompt: "Talaba $\\neg(p \\vee q) \\equiv \\neg p \\vee \\neg q$ deb yozdi. Kontrmisol toping: ikki tomon har xil qiymat oladigan $p, q$ ni tanlang."
+      variables: [p, q]
+      formulas: ["¬(¬(p ∨ q) ↔ (¬p ∨ ¬q))"]
+      feedback:
+        correct: "To'g'ri: shu satrda chap tomon F, o'ng tomon T — demak ekvivalent emas."
+        incorrect: "Ikkala tomonni har bir satrda hisoblang; farq qiladigan satr — kontrmisol."
+  summary: "$p \\equiv q$ ⇔ $p \\leftrightarrow q$ tavtologiya ⇔ jadval ustunlari bir xil. Bitta farqli satr — kontrmisol. De Morgan: konyunksiya inkori — inkorlar dizyunksiyasi, dizyunksiya inkori — inkorlar konyunksiyasi."
+
+M02-SEG-04:
+  objective: "Implikatsiyani ¬ va ∨ orqali yozish va uch o'zgaruvchili ekvivalentlikni 8 satrli jadval bilan tekshirish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.2::Keyingi misol juda muhim ekvivalentlikni"
+    blocks: [M02-L-TAB-1.1.4]
+    paragraphs_after:
+      - "M02-L-1.1.2::Endi biz uchta turli mulohaza o‘zgaruvchi"
+    blocks_after: [M02-L-EX-1.1-04, M02-L-TAB-1.1.5]
+  formulas:
+    - {latex: "p \\rightarrow q \\equiv \\neg p \\vee q", label: "Shartli–dizyunksiya ekvivalentligi", check: {a: "p → q", b: "¬p ∨ q"}}
+    - {latex: "p \\vee (q \\wedge r) \\equiv (p \\vee q) \\wedge (p \\vee r)", label: "Distributivlik", check: {a: "p ∨ (q ∧ r)", b: "(p ∨ q) ∧ (p ∨ r)"}}
+    - {latex: "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}", label: "Satrlar soni"}
+  worked_example: M02-L-EX-1.1-03
+  components: [M02-IC-03, M02-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [conditional_disjunction]
+      prompt: "$p \\rightarrow \\neg q$ ga ekvivalent, $\\rightarrow$ ishlatilmagan ifodani yozing."
+      variables: [p, q]
+      answer: "¬p ∨ ¬q"
+      forbid_ops: [imp, iff]
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $p \\rightarrow \\neg q \\equiv \\neg p \\vee \\neg q$."
+        incorrect: "$a \\rightarrow b \\equiv \\neg a \\vee b$ ni $a = p$, $b = \\neg q$ bilan qo'llang."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [rows_2n]
+      prompt: "$(p \\vee q) \\rightarrow (r \\wedge s)$ ning chinlik jadvali nechta satrdan iborat?"
+      answer: 16
+      check: {kind: rows, formula: "(p ∨ q) → (r ∧ s)"}
+      feedback:
+        correct: "To'g'ri: 4 ta o'zgaruvchi — $2^4 = 16$ satr."
+        incorrect: "Har bir yangi o'zgaruvchi satrlar sonini ikki baravar oshiradi: $2^n$."
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [conditional_disjunction]
+      prompt: "$(p \\vee q) \\rightarrow r$ ga ekvivalent, $\\rightarrow$ ishlatilmagan ifodani yozing."
+      variables: [p, q, r]
+      answer: "¬(p ∨ q) ∨ r"
+      forbid_ops: [imp, iff]
+      match: equivalent
+      feedback:
+        correct: "To'g'ri. De Morgan bilan davom ettirsangiz: $(\\neg p \\wedge \\neg q) \\vee r$ — bu ham qabul qilinadi."
+        incorrect: "Butun $(p \\vee q)$ ni bitta mulohaza deb qarang: $a \\rightarrow r \\equiv \\neg a \\vee r$."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [distributive_law, logical_equivalence]
+      prompt: "Talaba $p \\wedge (q \\vee r) \\equiv (p \\wedge q) \\vee r$ deb yozdi. Qaysi satr kontrmisol bo'ladi?"
+      options:
+        - {text: "$p = F,\\ q = F,\\ r = T$", env: {p: F, q: F, r: T}, correct: true}
+        - {text: "$p = T,\\ q = T,\\ r = T$", env: {p: T, q: T, r: T}}
+        - {text: "$p = T,\\ q = F,\\ r = F$", env: {p: T, q: F, r: F}}
+        - {text: "$p = F,\\ q = T,\\ r = F$", env: {p: F, q: T, r: F}}
+      check: {kind: counterexample_options, a: "p ∧ (q ∨ r)", b: "(p ∧ q) ∨ r"}
+      feedback:
+        correct: "To'g'ri: chap tomon $F$, o'ng tomon $T$. To'g'ri qonun: $p \\wedge (q \\vee r) \\equiv (p \\wedge q) \\vee (p \\wedge r)$."
+        incorrect: "Har bir variantda ikkala tomonni hisoblang; faqat bittasida ular farq qiladi."
+  summary: "$p \\rightarrow q \\equiv \\neg p \\vee q$ — implikatsiyani yo'qotish kaliti. Uch o'zgaruvchi — 8 satr; $n$ o'zgaruvchi — $2^n$ satr, shuning uchun katta ifodalarda jadval o'rniga qonunlardan foydalanamiz."
+
+M02-SEG-05:
+  objective: "Asosiy ekvivalentlik qonunlarini tanib olish va ulardan foydalanish."
+  theory:
+    blocks: [M02-L-TAB-1.1.6]
+    paragraphs:
+      - "M02-L-1.1.2::1.1.6-jadvalda ba’zi muhim ekvivalentliklar"
+    blocks_after: [M02-L-TAB-1.1.7, M02-L-TAB-1.1.8]
+    paragraphs_after:
+      - "M02-L-1.1.2::Bundan tashqari, De Morgan qonunlari quyidagicha"
+  formulas:
+    - {latex: "p \\vee (p \\wedge q) \\equiv p", label: "Yutilish (absorbsiya)", check: {a: "p ∨ (p ∧ q)", b: "p"}}
+    - {latex: "(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r", label: "Chapda ∧, o'ngda ∨", check: {a: "(p → r) ∧ (q → r)", b: "(p ∨ q) → r"}}
+    - {latex: "\\neg(p \\leftrightarrow q) \\equiv p \\leftrightarrow \\neg q", label: "Bishartli inkori", check: {a: "¬(p ↔ q)", b: "p ↔ ¬q"}}
+  components: [M02-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [equivalence_laws]
+      prompt: "Har bir ekvivalentlik qaysi qonun?"
+      categories: ["yutilish", "ustunlik", "ayniyat", "idempotentlik"]
+      items:
+        - {text: "$p \\vee (p \\wedge q) \\equiv p$", answer: "yutilish"}
+        - {text: "$p \\wedge \\mathbf{F} \\equiv \\mathbf{F}$", answer: "ustunlik"}
+        - {text: "$p \\vee \\mathbf{F} \\equiv p$", answer: "ayniyat"}
+        - {text: "$p \\wedge p \\equiv p$", answer: "idempotentlik"}
+      feedback:
+        correct: "To'g'ri. Bu qonunlar zanjirli isbotlarda eng ko'p ishlatiladi."
+        incorrect: "1.1.6-jadvalni qayta ko'ring: har bir qatorda qonun nomi yozilgan."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [equivalence_laws, de_morgan]
+      prompt: "Qaysi ifodalar $(p \\vee q) \\rightarrow r$ ga ekvivalent? (Barchasini belgilang.)"
+      options:
+        - {text: "$(p \\rightarrow r) \\wedge (q \\rightarrow r)$", formula: "(p → r) ∧ (q → r)", correct: true}
+        - {text: "$(p \\rightarrow r) \\vee (q \\rightarrow r)$", formula: "(p → r) ∨ (q → r)"}
+        - {text: "$\\neg r \\rightarrow (\\neg p \\wedge \\neg q)$", formula: "¬r → (¬p ∧ ¬q)", correct: true}
+        - {text: "$p \\rightarrow (q \\rightarrow r)$", formula: "p → (q → r)"}
+      check: {kind: equivalent_options, target: "(p ∨ q) → r"}
+      feedback:
+        correct: "To'g'ri. Uchinchisi — kontrapozitiv va De Morgan."
+        incorrect: "1.1.7-jadval: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$. Kontrapozitivni ham tekshiring."
+    - id: E3
+      level: error_analysis
+      type: assignment
+      requires: [equivalence_laws, logical_equivalence]
+      prompt: "S14 dagi tipik xato: talaba $(p \\rightarrow r) \\vee (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ deb yozdi. Kontrmisol toping."
+      variables: [p, q, r]
+      formulas: ["¬(((p → r) ∨ (q → r)) ↔ ((p ∨ q) → r))"]
+      feedback:
+        correct: "To'g'ri. Aslida $(p \\rightarrow r) \\vee (q \\rightarrow r) \\equiv (p \\wedge q) \\rightarrow r$."
+        incorrect: "Chap tomon yolg'on bo'lishi uchun $p, q$ ikkalasi rost, $r$ yolg'on bo'lishi kerak. O'ng tomonni qachon yolg'on qilasiz?"
+    - id: E4
+      level: transfer
+      type: formula_input
+      requires: [generalized_de_morgan]
+      prompt: "$\\neg(p \\vee q \\vee r \\vee s)$ ni inkor faqat o'zgaruvchilar oldida turadigan qilib yozing."
+      variables: [p, q, r, s]
+      answer: "¬p ∧ ¬q ∧ ¬r ∧ ¬s"
+      forbid_ops: [or, imp, iff, xor]
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: „kamida bittasi rost” ning inkori — „hammasi yolg'on”."
+        incorrect: "Umumlashgan De Morgan: $\\neg\\bigvee p_j \\equiv \\bigwedge \\neg p_j$."
+  summary: "1.1.6–1.1.8-jadvallar — mantiqning „algebra”si. Qonunlar juft-juft keladi (∨ ↔ ∧, T ↔ F — duallik). Diqqat: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ — chapda ∧, o'ngda ∨."
+
+M02-SEG-06:
+  objective: "De Morgan qonunlari yordamida oddiy gaplarning inkorini to'g'ri yozish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.3::De Morgan [^1] qonunlari deb"
+  worked_example: M02-L-EX-1.1-05
+  slides_note: "S17 (De Morgan tarixi) ma'ruzada izoh (footnote) sifatida berilgan; portret rasmi (morgan.png) yuklanmagan."
+  components: [M02-IC-02]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [negating_with_de_morgan]
+      prompt: "„Dilnoza Python va Java ni biladi” gapining inkori qaysi?"
+      options:
+        - {text: "Dilnoza Python ni bilmaydi yoki Java ni bilmaydi", correct: true}
+        - {text: "Dilnoza Python ni ham, Java ni ham bilmaydi"}
+        - {text: "Dilnoza Python ni bilmaydi, lekin Java ni biladi"}
+        - {text: "Dilnoza Python yoki Java ni biladi"}
+      feedback:
+        correct: "To'g'ri: $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$."
+        incorrect: "„va” ning inkori — „yoki”: $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [negating_with_de_morgan]
+      prompt: "„Bekzod ertaga futbol o'ynaydi yoki suzishga boradi” gapining inkori qaysi?"
+      options:
+        - {text: "Bekzod ertaga futbol o'ynamaydi va suzishga bormaydi", correct: true}
+        - {text: "Bekzod ertaga futbol o'ynamaydi yoki suzishga bormaydi"}
+        - {text: "Bekzod ertaga futbol o'ynaydi va suzishga boradi"}
+        - {text: "Bekzod ertaga faqat suzishga boradi"}
+      feedback:
+        correct: "To'g'ri: $\\neg(r \\vee s) \\equiv \\neg r \\wedge \\neg s$."
+        incorrect: "„yoki” ning inkori — „va”: ikkalasi ham bajarilmaydi."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [negating_with_de_morgan]
+      prompt: "„Sardorning uyali telefoni bor va noutbuki bor” gapining inkori — „Sardorning telefoni yo'q va noutbuki yo'q”. To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu $\\neg p \\wedge \\neg q$ — inkordan kuchliroq gap. Telefoni bor, noutbuki yo'q bo'lsa, asl gap ham, bu gap ham yolg'on (S18)."
+        incorrect: "S18 dagi tipik xatoga qarang: to'g'ri inkor — „telefoni yo'q **yoki** noutbuki yo'q”."
+    - id: E4
+      level: transfer
+      type: formula_input
+      requires: [de_morgan]
+      prompt: "$\\neg(p \\wedge \\neg q)$ ni De Morgan va ikki karra inkor qonuni bilan, inkor faqat o'zgaruvchilar oldida turadigan qilib yozing."
+      variables: [p, q]
+      answer: "¬p ∨ q"
+      forbid_ops: [and, imp, iff, xor]
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $\\neg(p \\wedge \\neg q) \\equiv \\neg p \\vee \\neg\\neg q \\equiv \\neg p \\vee q$."
+        incorrect: "Avval De Morgan ($\\wedge \\to \\vee$), so'ng $\\neg\\neg q \\equiv q$."
+  summary: "De Morgan: „va” ning inkori — „yoki”, „yoki” ning inkori — „va”. Tipik xato — bog'lovchini almashtirmay qoldirish."
+
+M02-SEG-07:
+  video_only: true
+  objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  components: []
+  exercises: []
+  summary: "V-1 topshirig'i ifoda turini aniqlash va De Morgan bilan inkor yozishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M02-SEG-08:
+  objective: "Ma'lum ekvivalentliklar zanjiri bilan yangi ekvivalentlik va tavtologiyani isbotlash."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.4::1.1.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek"
+    blocks: [M02-L-EX-1.1-06, M02-L-EX-1.1-07]
+  worked_example: M02-L-EX-1.1-08
+  components: [M02-IC-05]
+  exercises:
+    - id: E1
+      level: identify
+      type: order_steps
+      requires: [substitution_chain]
+      prompt: "6-misoldagi zanjir qadamlarini to'g'ri tartibga keltiring."
+      steps:
+        - {expr: "¬(p → q)", text: "$\\neg(p \\rightarrow q)$"}
+        - {expr: "¬(¬p ∨ q)", text: "$\\equiv \\neg(\\neg p \\vee q)$ — shartli–dizyunksiya"}
+        - {expr: "¬¬p ∧ ¬q", text: "$\\equiv \\neg(\\neg p) \\wedge \\neg q$ — De Morgan"}
+        - {expr: "p ∧ ¬q", text: "$\\equiv p \\wedge \\neg q$ — ikki karra inkor"}
+      feedback:
+        correct: "To'g'ri: avval implikatsiyani yo'qotamiz, so'ng inkorni ichkariga kiritamiz."
+        incorrect: "Zanjirning birinchi qadami ko'pincha $\\rightarrow$ ni yo'qotish (S11)."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [substitution_chain, distributive_law]
+      prompt: "7-misoldagi $\\neg p \\wedge (p \\vee \\neg q) \\equiv (\\neg p \\wedge p) \\vee (\\neg p \\wedge \\neg q)$ qadamida qaysi qonun ishlatilgan?"
+      options:
+        - {text: "Distributivlik", correct: true}
+        - {text: "De Morgan"}
+        - {text: "Yutilish"}
+        - {text: "Assotsiativlik"}
+      check: {kind: equivalent, a: "¬p ∧ (p ∨ ¬q)", b: "(¬p ∧ p) ∨ (¬p ∧ ¬q)", expect: true}
+      feedback:
+        correct: "To'g'ri: $a \\wedge (b \\vee c) \\equiv (a \\wedge b) \\vee (a \\wedge c)$."
+        incorrect: "$\\neg p$ qavs ichidagi har bir hadga „ko'paytirildi” — bu qaysi qonun?"
+    - id: E3
+      level: solve
+      type: equivalence_chain
+      requires: [substitution_chain, de_morgan, distributive_law, equivalence_laws]
+      prompt: "$\\neg\\bigl(p \\vee (\\neg p \\wedge \\neg q)\\bigr)$ ni qonunlar zanjiri bilan $\\neg p \\wedge q$ ga keltiring. Oraliq qadamlarni yozing (har bir qadam oldingisiga ekvivalent bo'lishi tekshiriladi)."
+      steps:
+        - {expr: "¬(p ∨ (¬p ∧ ¬q))"}
+        - {expr: "¬p ∧ ¬(¬p ∧ ¬q)"}
+        - {expr: "¬p ∧ (p ∨ q)"}
+        - {expr: "(¬p ∧ p) ∨ (¬p ∧ q)"}
+        - {expr: "F ∨ (¬p ∧ q)"}
+        - {expr: "¬p ∧ q"}
+      feedback:
+        correct: "To'g'ri. 7-misol bilan solishtiring: qadamlar va qonunlar bir xil."
+        incorrect: "7-misoldagi tartibga amal qiling: De Morgan, De Morgan, ikki karra inkor, distributivlik, inkor qonuni, ayniyat."
+    - id: E4
+      level: transfer
+      type: equivalence_chain
+      requires: [tautology_by_chain, conditional_disjunction, de_morgan]
+      prompt: "$(p \\wedge q) \\rightarrow p$ tavtologiya ekanini zanjir bilan ko'rsating: ifodani $\\mathbf{T}$ ga keltiring."
+      steps:
+        - {expr: "(p ∧ q) → p"}
+        - {expr: "¬(p ∧ q) ∨ p"}
+        - {expr: "(¬p ∨ ¬q) ∨ p"}
+        - {expr: "(¬p ∨ p) ∨ ¬q"}
+        - {expr: "T ∨ ¬q"}
+        - {expr: "T"}
+      feedback:
+        correct: "To'g'ri: 8-misoldagi usul — shartli–dizyunksiya, De Morgan, assotsiativlik va kommutativlik, inkor, ustunlik."
+        incorrect: "8-misolga qarang: avval $\\rightarrow$ ni yo'qoting, keyin $\\neg p$ va $p$ ni yonma-yon keltiring."
+  summary: "Ekvivalent qismni almashtirish butun ifoda qiymatini o'zgartirmaydi. Zanjirda har bir qadamga qonun nomini yozamiz. Tavtologiyani isbotlash — ifodani $\\mathbf{T}$ ga keltirish."
+
+M02-SEG-09:
+  video_only: true
+  objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  components: []
+  exercises: []
+  summary: "V-2 topshirig'i qonunlar zanjiri bilan soddalashtirish, kontrmisol va tavtologiya isbotini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M02-SEG-10:
+  objective: "Murakkab mulohazaning bajariluvchan yoki bajarilmaydigan ekanini aniqlash va yechim topish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.5::Murakkab mulohaza bajariluvchan (satisfiable)"
+      - "M02-L-1.1.5::Agar biz murakkab mulohazani rost qiladigan"
+  formulas:
+    - {latex: "A \\text{ bajarilmaydigan} \\iff \\neg A \\text{ tavtologiya}", label: "Bajariluvchanlik va tavtologiya"}
+  worked_example: M02-L-EX-1.1-09
+  components: [M02-IC-06]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [satisfiability]
+      prompt: "Har bir ifoda bajariluvchanmi?"
+      categories: ["bajariluvchan", "bajarilmaydigan"]
+      items:
+        - {text: "$p \\rightarrow \\neg p$", formula: "p → ¬p", answer: "bajariluvchan"}
+        - {text: "$(p \\vee q) \\wedge \\neg p \\wedge \\neg q$", formula: "(p ∨ q) ∧ ¬p ∧ ¬q", answer: "bajarilmaydigan"}
+        - {text: "$(p \\leftrightarrow q) \\wedge \\neg p$", formula: "(p ↔ q) ∧ ¬p", answer: "bajariluvchan"}
+        - {text: "$(p \\oplus q) \\wedge (p \\leftrightarrow q)$", formula: "(p ⊕ q) ∧ (p ↔ q)", answer: "bajarilmaydigan"}
+      check: {kind: satisfiable_items}
+      feedback:
+        correct: "To'g'ri. Bajariluvchanlikni bitta yechim isbotlaydi; bajarilmaslikni — barcha holatlarni rad etish."
+        incorrect: "Har bir ifodani rost qiladigan kamida bitta qiymatlar to'plamini qidiring (tekshirgichdan foydalaning)."
+    - id: E2
+      level: apply
+      type: assignment
+      requires: [satisfiability]
+      prompt: "$(p \\vee q) \\wedge (\\neg p \\vee r) \\wedge \\neg r$ ni rost qiladigan qiymatlarni toping."
+      variables: [p, q, r]
+      formulas: ["p ∨ q", "¬p ∨ r", "¬r"]
+      expect_unique: true
+      feedback:
+        correct: "To'g'ri: $\\neg r \\Rightarrow r = F$; $\\neg p \\vee r \\Rightarrow p = F$; $p \\vee q \\Rightarrow q = T$. Yechim yagona."
+        incorrect: "Eng qisqa shartdan boshlang: $\\neg r$ dan $r$ ni, so'ng qolganlarini toping."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [satisfiability]
+      prompt: "„Formula bajarilmaydigan ekanini ko'rsatish uchun uni yolg'on qiladigan bitta qiymatlar to'plamini topish yetarli.” To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: bajarilmaslik uchun *har bir* qiymatlar to'plami formulani yolg'on qilishi kerak. Bitta yolg'on satr faqat tavtologiya emasligini ko'rsatadi."
+        incorrect: "S28: bajariluvchanlikka bitta yechim yetarli, bajarilmaslik uchun esa barcha holatni rad etish kerak."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [satisfiability, tautology]
+      prompt: "$A$ — bajarilmaydigan formula. $\\neg A$ haqida nima deyish mumkin?"
+      options:
+        - {text: "$\\neg A$ — tavtologiya", correct: true}
+        - {text: "$\\neg A$ ham bajarilmaydigan"}
+        - {text: "$\\neg A$ — kontingensiya"}
+        - {text: "Hech narsa deyib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: $A$ har doim F bo'lsa, $\\neg A$ har doim T."
+        incorrect: "Ma'ruzadagi ta'rifga qarang: bajarilmaydigan ⇔ inkori tavtologiya."
+  summary: "Bajariluvchan — rost qiladigan qiymatlar bor; bajarilmaydigan — har qanday qiymatda yolg'on, ya'ni inkori tavtologiya. Ko'pincha jadvalsiz, mulohaza yuritib aniqlash mumkin (9-misol)."
+
+M02-SEG-11:
+  objective: "n-ferz masalasini p(i,j) o'zgaruvchilar va Q₁–Q₅ shartlari bilan bajariluvchanlik masalasi sifatida yozish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.6::Robototexnika, dasturiy"
+    blocks: [M02-L-EX-1.1-10]
+    paragraphs_after:
+      - "M02-L-1.1.6::$n$-ferzlar masalasini bajariluvchanlik masalasi"
+      - "M02-L-1.1.6::E’tibor bering, $(i,j)$ va"
+      - "M02-L-1.1.6::Hech qaysi ikki ferz bir xil qatorda"
+      - "M02-L-1.1.6::Bularning barchasini birlashtirib"
+  formulas:
+    - {latex: "Q_1 = \\bigwedge_{i=1}^{n} \\bigvee_{j=1}^{n} p(i,j)", label: "Har qatorda kamida bitta ferz"}
+    - {latex: "(i,j),(i',j') \\text{ bir diagonalda} \\iff i+j=i'+j' \\ \\text{yoki}\\ i-j=i'-j'", label: "Diagonal sharti"}
+  components: [M02-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [n_queens]
+      prompt: "$n = 5$ bo'lganda $n$-ferz modelida nechta $p(i,j)$ o'zgaruvchi bor?"
+      answer: 25
+      feedback:
+        correct: "To'g'ri: $n^2 = 25$."
+        incorrect: "Har bir katak uchun bitta o'zgaruvchi: $n \\times n$."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [n_queens]
+      prompt: "$(3,5)$ va $(5,3)$ kataklaridagi ferzlar bir-biriga hujum qiladimi?"
+      options:
+        - {text: "Ha, ular bir diagonalda: $3 + 5 = 5 + 3$", correct: true}
+        - {text: "Yo'q, ular har xil qator va ustunda"}
+        - {text: "Ha, ular bir ustunda"}
+        - {text: "Yo'q, chunki $3 - 5 \\ne 5 - 3$"}
+      feedback:
+        correct: "To'g'ri: diagonal sharti — $i + j = i' + j'$ **yoki** $i - j = i' - j'$; birinchisi bajariladi."
+        incorrect: "Ikkala diagonal shartini ham tekshiring: $i + j$ va $i - j$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [n_queens]
+      prompt: "$n = 5$ bo'lganda $Q_2$ („har qatorda ko'pi bilan bitta ferz”) nechta $\\bigl(\\neg p(i,j) \\vee \\neg p(i,k)\\bigr)$ qavsdan iborat?"
+      answer: 50
+      check: {kind: queens_q2_clauses, n: 5}
+      feedback:
+        correct: "To'g'ri: har qatorda $j < k$ juftliklar soni $\\binom{5}{2} = 10$, 5 qator — $50$."
+        incorrect: "Bir qatorda nechta $j < k$ juftlik bor? Har bir juftlik bir marta sanaladi."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [n_queens, satisfiability]
+      prompt: "Taxta laboratoriyasida $5 \\times 5$ taxtani tanlab, tajriba qiling. $5 \\times 5$ taxtada 5 ta ferzni joylashtirishning nechta yechimi bor? (Bir-biridan burish yoki aks ettirish bilan hosil bo'lganlar ham alohida sanaladi.)"
+      answer: 10
+      check: {kind: queens_solutions, n: 5}
+      feedback:
+        correct: "To'g'ri: 10 ta yechim — har biri $Q$ ni rost qiladigan qiymatlar to'plami."
+        incorrect: "Birinchi qatordagi ferz o'rnidan boshlab tizimli sanang; har bir boshlang'ich holatda 2 tadan yechim bor."
+  summary: "$n$-ferz: $n^2$ ta o'zgaruvchi $p(i,j)$, shartlar $Q_1$–$Q_5$. Yechim — $Q = Q_1 \\wedge \\dots \\wedge Q_5$ ni rost qiladigan qiymatlar. $n = 8$ da 92 ta yechim."
+
+M02-SEG-12:
+  objective: "Sudoku boshqotirmasini p(i,j,n) o'zgaruvchilar bilan bajariluvchanlik masalasi sifatida kodlash."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.6::Sudoku boshqotirmasini kodlash uchun"
+      - "M02-L-1.1.6::Ma’lum bir Sudoku boshqotirmasi berilganda, avvalo"
+  worked_example: M02-L-EX-1.1-11
+  slides_note: "Ma'ruzadagi Sudoku rasmi (sudoku.png) yuklanmagan; slayddagi namuna boshqotirma boshqa (M02-GAP-03)."
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [sudoku_model]
+      prompt: "$4 \\times 4$ Sudoku ($2 \\times 2$ bloklar, sonlar 1–4) uchun nechta $p(i,j,n)$ o'zgaruvchi kerak?"
+      answer: 64
+      feedback:
+        correct: "To'g'ri: $4 \\cdot 4 \\cdot 4 = 64$."
+        incorrect: "Qator × ustun × son: $9 \\times 9$ da $9 \\cdot 9 \\cdot 9 = 729$ edi."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [sudoku_model]
+      prompt: "Qaysi formula „har bir ustunda har bir son bor” shartini ifodalaydi?"
+      options:
+        - {text: "$\\bigwedge_{j=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{i=1}^{9} p(i,j,n)$", correct: true}
+        - {text: "$\\bigwedge_{i=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{j=1}^{9} p(i,j,n)$"}
+        - {text: "$\\bigvee_{j=1}^{9}\\bigvee_{n=1}^{9}\\bigwedge_{i=1}^{9} p(i,j,n)$"}
+        - {text: "$\\bigwedge_{i=1}^{9}\\bigwedge_{j=1}^{9}\\bigvee_{n=1}^{9} p(i,j,n)$"}
+      feedback:
+        correct: "To'g'ri: har bir ustun $j$ va son $n$ uchun ($\\bigwedge$) shu ustunning qaysidir qatorida ($\\bigvee_i$) $n$ turadi."
+        incorrect: "Ikkinchisi — qatorlar uchun shart; to'rtinchisi — „har katakda kamida bitta son”. Qaysi indeks bo'yicha $\\bigvee$ olinishi kerak?"
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [sudoku_model]
+      prompt: "„$p(i,j,n) \\rightarrow \\neg p(i,j,n')$ ($n \\ne n'$) sharti har bir katakda kamida bitta son borligini bildiradi.” To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu shart katakda **ko'pi bilan** bitta son borligini bildiradi."
+        incorrect: "$p \\rightarrow \\neg p'$ — „ikkalasi birga emas”. Bu „kamida” emas, „ko'pi bilan”."
+  summary: "Sudoku: 729 ta o'zgaruvchi $p(i,j,n)$; shartlar — berilgan sonlar, har qator/ustun/blokda har bir son, katakda ko'pi bilan bitta son. Barcha shartlar konyunksiyasini rost qiladigan qiymatlar — yechim."
+
+M02-SEG-13:
+  objective: "Nega ko'p o'zgaruvchili formulalar uchun chinlik jadvali amaliy emasligini tushunish va spetsifikatsiyani bajariluvchanlikka tekshirish."
+  theory:
+    paragraphs:
+      - "M02-L-1.1.7::Rostlik jadvali murakkab mulohaza"
+      - "M02-L-1.1.7::Ko‘plab amaliy masalalar modellashtirilganda"
+  slides_note: "„Aqlli uy” keysi (S36) faqat slaydda."
+  components: [M02-IC-08, M02-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [sat_complexity]
+      prompt: "30 ta o'zgaruvchili formulaning chinlik jadvali nechta satrdan iborat? (Butun son bilan yozing.)"
+      answer: 1073741824
+      feedback:
+        correct: "To'g'ri: $2^{30} = 1\\,073\\,741\\,824$ — milliarddan ortiq."
+        incorrect: "$2^{10} = 1024$, $2^{20} = 1\\,048\\,576$. $2^{30}$ = ?"
+    - id: E2
+      level: solve
+      type: assignment
+      requires: [satisfiability]
+      prompt: "„Aqlli uy” qoidalari: $p \\rightarrow q$, $\\neg p \\vee r$, $\\neg q \\wedge r$ ($p$ — signalizatsiya ishlaydi, $q$ — chiroqlar yonadi, $r$ — derazalar yopiq). Hammasini rost qiladigan qiymatlarni toping."
+      variables: [p, q, r]
+      formulas: ["p → q", "¬p ∨ r", "¬q ∧ r"]
+      expect_unique: true
+      feedback:
+        correct: "To'g'ri: $q = F$, $r = T$, so'ng $p \\rightarrow q$ dan $p = F$ — signalizatsiya o'chiq."
+        incorrect: "$\\neg q \\wedge r$ dan boshlang: u ikkala qiymatni birdaniga beradi."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [satisfiability, system_spec]
+      prompt: "Shu uch qoidaga to'rtinchisi qo'shildi: „Derazalar yopiq bo'lsa, signalizatsiya ishlaydi” ($r \\rightarrow p$). Qoidalar birgalikda bajariluvchanmi?"
+      options:
+        - {text: "Yo'q: $r = T$ dan $p = T$, so'ng $q = T$ — bu $\\neg q$ ga zid", correct: true}
+        - {text: "Ha: $p = F, q = F, r = T$ yechim bo'lib qoladi"}
+        - {text: "Ha: $p = T, q = T, r = T$"}
+        - {text: "Buni faqat 16 satrli jadval bilan aniqlash mumkin"}
+      check: {kind: satisfiable, formulas: ["p → q", "¬p ∨ r", "¬q ∧ r", "r → p"], expect: false}
+      feedback:
+        correct: "To'g'ri: zanjir $r \\Rightarrow p \\Rightarrow q$ va $\\neg q$ ziddiyatga olib keladi — spetsifikatsiya bajarilmaydigan."
+        incorrect: "Yangi qoida bilan avvalgi yagona yechimni tekshiring: $r = T$ da $p$ qanday bo'lishi kerak?"
+  summary: "$2^n$ juda tez o'sadi: 20 o'zgaruvchi — million satr, 1000 o'zgaruvchi — 300 xonali son. Amalda soddalashtirish qonunlari va maxsus dasturlar (SAT-solverlar) ishlatiladi."
+
+M02-SEG-14:
+  video_only: true
+  objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  components: []
+  exercises: []
+  summary: "V-3 topshirig'i bajariluvchanlik va n-ferz modelini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M02-SEG-15:
+  objective: "Mavzuni xulosalash, nazorat savollariga javob berish va mustaqil ishni rejalashtirish."
+  slides_note: "Xulosa, nazorat savollari va mustaqil ish (S39–S41) faqat slaydda; ma'ruzada bunday bo'lim yo'q. Mustaqil ishdagi „20–35-mashqlar” ma'ruza faylida 21–36 raqamlangan (M02-NOT-02)."
+  components: []
+  exercises:
+    - id: E1
+      level: solve
+      type: multi
+      requires: [tautology, satisfiability, logical_equivalence]
+      prompt: "Qaysi tasdiqlar to'g'ri? (Barchasini belgilang.)"
+      options:
+        - {text: "Har bir tavtologiya bajariluvchan", correct: true}
+        - {text: "Har bir bajariluvchan formula tavtologiya"}
+        - {text: "$p \\equiv q$ bo'lsa, $p \\leftrightarrow q$ tavtologiya", correct: true}
+        - {text: "Ziddiyatning inkori — kontingensiya"}
+      feedback:
+        correct: "To'g'ri. Bajariluvchan formula kontingensiya ham bo'lishi mumkin; ziddiyatning inkori — tavtologiya."
+        incorrect: "Ta'riflarni solishtiring: tavtologiya — hamma satr T; bajariluvchan — kamida bitta satr T."
+    - id: E2
+      level: transfer
+      type: project
+      requires: [satisfiability, n_queens, substitution_chain]
+      prompt: "**Mustaqil ish (S41):** ma'ruzadagi 1–17 va ekvivalentlikka oid mashqlarni bajaring; S41 dagi $n$-ferz topshirig'ini yozma tayyorlang. Ixtiyoriy: Python'da `itertools.product` bilan barcha holatlarni tekshiring."
+      rubric:
+        - "Chinlik jadvallari to'liq va to'g'ri (3 ball)"
+        - "Zanjirli isbotlarda har bir qadam qonun nomi bilan asoslangan (3 ball)"
+        - "n-ferz formulasi to'liq yozilgan, qavslar soni asoslangan (2 ball)"
+        - "Yechimlar formulaga qo'yib tekshirilgan (2 ball)"
+      feedback:
+        correct: "Ishingiz o'qituvchiga yuboriladi."
+        incorrect: "Ishingiz o'qituvchiga yuboriladi."
+  summary: "Tavtologiya — doim T, ziddiyat — doim F, qolgani — kontingensiya. $p \\equiv q$ ⇔ $p \\leftrightarrow q$ tavtologiya. De Morgan va $p \\rightarrow q \\equiv \\neg p \\vee q$ — zanjirli isbotlarning asosiy qurollari. Bajariluvchanlik (SAT) — $n$-ferz, Sudoku va ko'plab amaliy masalalar tili."

@@ -1,0 +1,49 @@
+{
+  "id": "M02-IC-06",
+  "type": "spec-checker",
+  "title": "Bajariluvchanlik tekshirgichi",
+  "purpose": "Formulalarni kiriting (har qatorga bittadan): ularni birga rost qiladigan barcha qiymatlar to'plamlari topiladi.",
+  "config": {
+    "presets": [
+      {
+        "label": "9-misol: A",
+        "formulas": [
+          "p ∨ ¬q",
+          "q ∨ ¬r",
+          "r ∨ ¬p"
+        ]
+      },
+      {
+        "label": "9-misol: B",
+        "formulas": [
+          "p ∨ q ∨ r",
+          "¬p ∨ ¬q ∨ ¬r"
+        ]
+      },
+      {
+        "label": "9-misol: A ∧ B",
+        "formulas": [
+          "p ∨ ¬q",
+          "q ∨ ¬r",
+          "r ∨ ¬p",
+          "p ∨ q ∨ r",
+          "¬p ∨ ¬q ∨ ¬r"
+        ]
+      },
+      {
+        "label": "Aqlli uy",
+        "formulas": [
+          "p → q",
+          "¬p ∨ r",
+          "¬q ∧ r"
+        ]
+      }
+    ]
+  },
+  "source_refs": [
+    "M02-S28",
+    "M02-S29",
+    "M02-S36",
+    "M02-L-EX-1.1-09"
+  ]
+}

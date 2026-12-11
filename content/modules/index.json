@@ -14,8 +14,11 @@
     {
       "id": "M02",
       "week": 2,
-      "title": "2-mavzu",
-      "status": "pending_sources"
+      "title": "Mantiqiy ekvivalentlik va qonunlar",
+      "status": "ready",
+      "lessons": 15,
+      "exercises": 42,
+      "qa": null
     },
     {
       "id": "M03",

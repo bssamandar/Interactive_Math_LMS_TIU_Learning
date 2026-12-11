@@ -53,7 +53,8 @@
       const rows = tt.rows.map((r) => h('tr', {}, tt.variables.map((v) => tvCell(r.env[v], bits)), r.columns.map((c) => tvCell(c, bits))));
       const nTrue = tt.rows.filter((r) => r.value).length;
       out.append(h('table', { class: 'tt' }, h('thead', {}, head), h('tbody', {}, rows)));
-      const kind = nTrue === tt.rows.length ? 'tavtologiya (har doim rost)' : nTrue === 0 ? 'ziddiyat (har doim yolg‘on)' : 'bajariluvchan';
+      const kind = nTrue === tt.rows.length ? 'tavtologiya (har doim rost)' : nTrue === 0 ? 'ziddiyat (har doim yolg‘on)'
+        : cfg.kind_terms ? 'kontingensiya (ba’zan rost, ba’zan yolg‘on)' : 'bajariluvchan';
       msg.className = 'msg';
       msg.textContent = `${tt.variables.length} ta o‘zgaruvchi → ${tt.rows.length} satr. Rost satrlar: ${nTrue}. Ifoda: ${kind}. To‘liq qavslar: ${L.toStr(text, true, dialect)}`;
     }
@@ -306,11 +307,76 @@
     render(fi.input.value);
   }
 
+
+  // ------------------------------------------------------------ queens-board (module 2, n-ferz)
+  // Places queens on an n×n board; shows which constraint families Q1..Q5 of the lecture's
+  // SAT model are violated. Only n values from cfg.sizes are offered.
+  function queensBoard(el, cfg) {
+    const sizes = cfg.sizes || [5, 6, 7, 8];
+    let n = cfg.n || sizes[sizes.length - 1];
+    let Q = new Set((cfg.preset && cfg.preset.n === n ? cfg.preset.cells : []).map((c) => c.join(',')));
+    const sel = h('select', {}, sizes.map((k) => h('option', { value: k, selected: k === n ? 'selected' : null }, `${k}×${k}`)));
+    const board = h('div', { class: 'qboard' }), out = h('div', { class: 'msg' });
+    const presetBtn = cfg.preset ? h('button', { type: 'button', class: 'chip', onclick: () => { n = cfg.preset.n; sel.value = n; Q = new Set(cfg.preset.cells.map((c) => c.join(','))); draw(); } }, cfg.preset.label) : null;
+    const clear = h('button', { type: 'button', class: 'chip', onclick: () => { Q.clear(); draw(); } }, 'Tozalash');
+    sel.onchange = () => { n = +sel.value; Q.clear(); draw(); };
+    el.append(h('div', { class: 'presets' }, sel, presetBtn, clear), board, out);
+    function violations() {
+      const cells = [...Q].map((s) => s.split(',').map(Number));
+      const v = { Q1: [], Q2: 0, Q3: 0, Q45: 0 };
+      for (let i = 1; i <= n; i++) if (!cells.some(([r]) => r === i)) v.Q1.push(i);
+      for (let a = 0; a < cells.length; a++) for (let b = a + 1; b < cells.length; b++) {
+        const [i, j] = cells[a], [k, l] = cells[b];
+        if (i === k) v.Q2++; else if (j === l) v.Q3++; else if (i + j === k + l || i - j === k - l) v.Q45++;
+      }
+      return v;
+    }
+    function draw() {
+      board.replaceChildren();
+      board.style.gridTemplateColumns = `repeat(${n}, 2.2em)`;
+      const bad = new Set();
+      const cells = [...Q].map((s) => s.split(',').map(Number));
+      cells.forEach(([i, j], a) => cells.forEach(([k, l], b) => { if (a !== b && (i === k || j === l || i + j === k + l || i - j === k - l)) bad.add(`${i},${j}`); }));
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+        const key = `${i},${j}`;
+        board.append(h('button', { type: 'button', class: 'qcell ' + ((i + j) % 2 ? 'dark' : 'light') + (Q.has(key) ? ' q' : '') + (bad.has(key) ? ' hit' : ''), title: `p(${i},${j})`,
+          onclick: () => { Q.has(key) ? Q.delete(key) : Q.add(key); draw(); } }, Q.has(key) ? '♛' : ''));
+      }
+      const v = violations();
+      const ok = !v.Q1.length && !v.Q2 && !v.Q3 && !v.Q45;
+      out.className = 'msg ' + (ok ? 'good' : '');
+      out.replaceChildren(
+        h('div', {}, `Q₁ (har qatorda kamida bitta): ${v.Q1.length ? 'buzilgan — bo‘sh qatorlar: ' + v.Q1.join(', ') : 'bajarilgan'}`),
+        h('div', {}, `Q₂ (qatorda ko‘pi bilan bitta): ${v.Q2 ? v.Q2 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', {}, `Q₃ (ustunda ko‘pi bilan bitta): ${v.Q3 ? v.Q3 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', {}, `Q₄, Q₅ (diagonallar): ${v.Q45 ? v.Q45 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', { class: 'verdict ' + (ok ? 'ok' : '') }, ok ? `Q = Q₁ ∧ … ∧ Q₅ rost: bu ${n}-ferz masalasining yechimi.` : 'Q yolg‘on.'));
+    }
+    draw();
+  }
+
+  // ------------------------------------------------------------ growth-explorer (module 2, 2^n)
+  function growthExplorer(el, cfg) {
+    const rate = cfg.rows_per_second || 1e9;
+    const inp = h('input', { type: 'range', min: 1, max: cfg.max || 100, value: cfg.initial || 20 });
+    const out = h('div', { class: 'msg' });
+    const fmt = (x) => (x < 1e6 ? Math.round(x).toLocaleString('uz') : x.toExponential(2).replace('e+', '·10^'));
+    const dur = (sec) => sec < 1 ? `${(sec * 1000).toPrecision(2)} ms` : sec < 3600 ? `${sec.toPrecision(3)} s` : sec < 86400 * 365 ? `${(sec / 3600).toPrecision(3)} soat` : `${fmt(sec / (86400 * 365))} yil`;
+    function draw() {
+      const k = +inp.value, rows = Math.pow(2, k);
+      out.replaceChildren(h('div', {}, h('b', {}, `${k} ta o‘zgaruvchi`), ` → 2^${k} = ${fmt(rows)} satr`),
+        h('div', { class: 'hint' }, `Sekundiga ${fmt(rate)} satr tekshiradigan kompyuter uchun: ${dur(rows / rate)}`));
+    }
+    inp.addEventListener('input', draw);
+    el.append(inp, out); draw();
+  }
+
   const REGISTRY = {
     'truth-table-lab': truthTableLab, 'implication-contract': implicationContract, 'formula-compare': formulaCompare,
     'precedence-tree': precedenceTree, 'bit-calculator': bitCalculator, 'spec-checker': specChecker,
     'boolean-search-venn': booleanSearchVenn, 'puzzle-lab': puzzleLab, 'circuit-sim': circuitSim,
     'equivalence-chain': equivalenceChain, 'bool-function': boolFunction,
+    'queens-board': queensBoard, 'growth-explorer': growthExplorer,
   };
   root.Components = { REGISTRY, h, formulaInput, tvCell,
     mount(el, comp) {

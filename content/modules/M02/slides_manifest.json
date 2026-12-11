@@ -1,0 +1,1351 @@
+{
+  "module": "M02",
+  "source": "2-mavzu_Taqdimot_mantiqiy_ekvivalentlik.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 92,
+  "student_pages": 69,
+  "rendered_deck_pages": 92,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n2-Mavzu: Mantiqiy ekvivalentlik\n[1mm] va qonunlar\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M02-S01",
+      "segment_id": "M02-SEG-01",
+      "image": "presentations/slides/M02-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M02-S02",
+      "segment_id": "M02-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Nega ekvivalentlik kerak?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ekvivalent ifodalar — bir xil ma'noning turli yozuvlari. Ularni almashtirib:\n• ifodani soddalashtiramiz;\n• isbotni qisqartiramiz;\n• sxemani arzonlashtiramiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Dasturdagi shart:\nif not (a or b): ...\nuni boshqa dasturchi shunday yozdi:\nif (not a) and (not b): ...\nIkkala dastur bir xil ishlaydimi? Har bir holatni sinab ko'rish shart emas — mantiqiy ekvivalentlik buni bir qatorda isbotlaydi:\n\\[\n(a b) a b .\n\\]\nEkvivalent ifodalar — bir xil ma'noning turli yozuvlari. Ularni almashtirib:\n• ifodani soddalashtiramiz;\n• isbotni qisqartiramiz;\n• sxemani arzonlashtiramiz.\nBugun: 1-mavzudagi chinlik jadvallaridan ekvivalentlik qonunlariga va bajariluvchanlik (SAT) masalasiga o'tamiz.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M02-S03",
+      "segment_id": "M02-SEG-01",
+      "image": "presentations/slides/M02-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ma'ruza rejasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• [1.3.1] Tavtologiya, ziddiyat, kontingensiya\n• [1.3.2] Mantiqiy ekvivalentlik\nchinlik jadvali bilan tekshirish; asosiy qonunlar\n• [1.3.3] De Morgan qonunlari\n• [1.3.4] Yangi ekvivalentliklar\nqonunlar zanjiri bilan isbotlash\n• [1.3.5] Bajariluvchanlik\n$n$-ferz, Sudoku, SAT\n• ifodaning turini aniqlaysiz;\n• ekvivalentlikni jadval bilan tekshirasiz;\n• ifodani qonunlar bilan soddalashtirasiz;\n• jumboqni SAT masalasi sifatida yozasiz.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M02-S04",
+      "segment_id": "M02-SEG-01",
+      "image": "presentations/slides/M02-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Tavtologiya va mantiqiy ekvivalentlik",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nTavtologiya va mantiqiy ekvivalentlik",
+      "id": "M02-S05",
+      "segment_id": "M02-SEG-02",
+      "image": "presentations/slides/M02-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tavtologiya, ziddiyat, kontingensiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "O'zgaruvchilarning har qanday qiymatida rost bo'ladigan murakkab mulohaza — tavtologiya; har doim yolg'on bo'ladigani — ziddiyat (contradiction); tavtologiya ham, ziddiyat ham bo'lmagani — kontingensiya."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Tavtologiya inkori — ziddiyat va aksincha. Kontingensiyaning inkori yana kontingensiya."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "O'zgaruvchilarning har qanday qiymatida rost bo'ladigan murakkab mulohaza — tavtologiya; har doim yolg'on bo'ladigani — ziddiyat (contradiction); tavtologiya ham, ziddiyat ham bo'lmagani — kontingensiya.\n[rasm]\nTavtologiya inkori — ziddiyat va aksincha. Kontingensiyaning inkori yana kontingensiya.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M02-S06",
+      "segment_id": "M02-SEG-02",
+      "image": "presentations/slides/M02-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 1: eng sodda tavtologiya va ziddiyat",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Bitta o'zgaruvchi bilan: \\ $p\\vee\\neg p$ va $p\\wedge\\neg p$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Kundalik tilda: „Ertaga yomg'ir yog'adi yoki yog'maydi” — har doim rost, lekin hech qanday axborot bermaydi. Tavtologiya — shakli tufayli rost gap."
+        }
+      ],
+      "tables": [
+        "1.3.1"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bitta o'zgaruvchi bilan: \\ $p\\vee\\neg p$ va $p\\wedge\\neg p$.\n$p\\vee\\neg p$ ustuni doim T \\ $\\Rightarrow$ tavtologiya.\n[1mm]\n$p\\wedge\\neg p$ ustuni doim F \\ $\\Rightarrow$ ziddiyat.\n$p$ | $\\neg p$ | $p\\vee\\neg p$ | $p\\wedge\\neg p$\nT | F | misolc!15T | videoc!15F\nF | T | misolc!15T | videoc!15F\n1.3.1-jadval\nKundalik tilda: „Ertaga yomg'ir yog'adi yoki yog'maydi” — har doim rost, lekin hech qanday axborot bermaydi. Tavtologiya — shakli tufayli rost gap.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M02-S07",
+      "segment_id": "M02-SEG-02",
+      "image": "presentations/slides/M02-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiqiy ekvivalentlik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$p$ va $q$ murakkab mulohazalar mantiqiy ekvivalent deyiladi, agar $p\\leftrightarrow q$ tavtologiya bo'lsa. Belgilash: \\ $p\\equiv q$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\equiv$ — mantiqiy bog'lovchi emas; $p\\equiv q$ murakkab mulohaza emas, balki „$p\\leftrightarrow q$ tavtologiya” degan tasdiq. Ba'zan $\\Leftrightarrow$ ham ishlatiladi."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — TEKSHIRISH USULI",
+          "label": "— TEKSHIRISH USULI",
+          "appears_at_step": 1,
+          "text": "Ikkala ifodaning chinlik jadvalini tuzamiz: ustunlar bir xil bo'lsa — ekvivalent; bitta satrda farq qilsa — ekvivalent emas (o'sha satr — kontrmisol)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ va $q$ murakkab mulohazalar mantiqiy ekvivalent deyiladi, agar $p\\leftrightarrow q$ tavtologiya bo'lsa. Belgilash: \\ $p\\equiv q$.\n$\\equiv$ — mantiqiy bog'lovchi emas; $p\\equiv q$ murakkab mulohaza emas, balki „$p\\leftrightarrow q$ tavtologiya” degan tasdiq. Ba'zan $\\Leftrightarrow$ ham ishlatiladi.\nIkkala ifodaning chinlik jadvalini tuzamiz: ustunlar bir xil bo'lsa — ekvivalent; bitta satrda farq qilsa — ekvivalent emas (o'sha satr — kontrmisol).",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M02-S08",
+      "segment_id": "M02-SEG-03",
+      "image": "presentations/slides/M02-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "De Morgan qonunlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — DE MORGAN",
+          "label": "— DE MORGAN",
+          "appears_at_step": 1,
+          "text": "\\[\n(p q) p q\n\\]\n\\[\n(p q) p q\n\\]"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n(p q) p q\n\\]\n\\[\n(p q) p q\n\\]\n• konyunksiya inkori $\\Rightarrow$ inkorlar dizyunksiyasi;\n• dizyunksiya inkori $\\Rightarrow$ inkorlar konyunksiyasi.\nXIX asr o'rtalarida yashagan ingliz matematigi Augustus De Morgan nomi bilan ataladi.\n[rasm]\n„$p$ ham emas, $q$ ham emas” — ikkala doiradan tashqari soha.",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M02-S09",
+      "segment_id": "M02-SEG-03",
+      "image": "presentations/slides/M02-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 2: De Morgan qonunini jadval bilan tekshirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$\\neg(p\\vee q)$ va $\\neg p\\wedge\\neg q$ mantiqan ekvivalent ekanligini ko'rsating."
+        }
+      ],
+      "tables": [
+        "1.3.3"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\neg(p\\vee q)$ va $\\neg p\\wedge\\neg q$ mantiqan ekvivalent ekanligini ko'rsating.\n$p$ | $q$ | $p\\vee q$ | $\\neg(p\\vee q)$ | $\\neg p$ | $\\neg q$ | $\\neg p\\wedge\\neg q$\nT | T | T | misolc!12F | F | F | misolc!12F\nT | F | T | misolc!12F | F | T | misolc!12F\nF | T | T | misolc!12F | T | F | misolc!12F\nF | F | F | misolc!12T | T | T | misolc!12T\n1.3.3-jadval\nTo'rtta satrning hammasida ustunlar bir xil $\\Rightarrow$ $\\neg(p\\vee q)\\leftrightarrow(\\neg p\\wedge\\neg q)$ tavtologiya $\\Rightarrow$ (p q) p q.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M02-S10",
+      "segment_id": "M02-SEG-03",
+      "image": "presentations/slides/M02-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 3: shartli–dizyunksiya ekvivalentligi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$p\\rightarrow q$ va $\\neg p\\vee q$ mantiqan ekvivalent ekanligini ko'rsating."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "$p\\rightarrow q\\ \\equiv\\ \\neg p\\vee q$"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Bu qonun implikatsiyani yo'qotadi: $\\rightarrow$ bor ifodani faqat $\\neg,\\vee,\\wedge$ bilan yozish mumkin. Zanjirli isbotlarning birinchi qadami ko'pincha shu."
+        }
+      ],
+      "tables": [
+        "1.3.4"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p\\rightarrow q$ va $\\neg p\\vee q$ mantiqan ekvivalent ekanligini ko'rsating.\n$p\\rightarrow q\\ \\equiv\\ \\neg p\\vee q$\nBu qonun implikatsiyani yo'qotadi: $\\rightarrow$ bor ifodani faqat $\\neg,\\vee,\\wedge$ bilan yozish mumkin. Zanjirli isbotlarning birinchi qadami ko'pincha shu.\n$p$ | $q$ | $\\neg p$ | $\\neg p\\vee q$ | $p\\rightarrow q$\nT | T | F | T | T\nT | F | F | videoc!15F | videoc!15F\nF | T | T | T | T\nF | F | T | T | T\n1.3.4-jadval",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M02-S11",
+      "segment_id": "M02-SEG-04",
+      "image": "presentations/slides/M02-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uch o'zgaruvchi: Misol 4 — distributivlik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$p\\vee(q\\wedge r)\\equiv(p\\vee q)\\wedge(p\\vee r)$ ekanligini ko'rsating. 3 o'zgaruvchi $\\Rightarrow 2^3=8$ satr: TTT, TTF, , FFF."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — MUAMMO",
+          "label": "— MUAMMO",
+          "appears_at_step": 4,
+          "text": "Har bir yangi o'zgaruvchi satrlarni ikki baravar oshiradi: $n$ o'zgaruvchi $\\Rightarrow 2^n$ satr. 10 ta o'zgaruvchi — 1024 satr! Shuning uchun qonunlar zanjiri kerak."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p\\vee(q\\wedge r)\\equiv(p\\vee q)\\wedge(p\\vee r)$ ekanligini ko'rsating. 3 o'zgaruvchi $\\Rightarrow 2^3=8$ satr: TTT, TTF, , FFF.\n$p$ | $q$ | $r$ | $q\\wedge r$ | $p\\vee(q\\wedge r)$ | $p\\vee q$ | $p\\vee r$ | $(p\\vee q)\\wedge(p\\vee r)$\nT | T | T | T | misolc!12T | T | T | misolc!12T\nT | T | F | F | misolc!12T | T | T | misolc!12T\nT | F | T | F | misolc!12T | T | T | misolc!12T\nT | F | F | F | misolc!12T | T | T | misolc!12T\nF | T | T | T | misolc!12T | T | T | misolc!12T\nF | T | F | F | misolc!12F | T | F | misolc!12F\nF | F | T | F | misolc!12F | F | T | misolc!12F\nF | F | F | F | misolc!12F | F | F | misolc!12F\nHar bir yangi o'zgaruvchi satrlarni ikki baravar oshiradi: $n$ o'zgaruvchi $\\Rightarrow 2^n$ satr. 10 ta o'zgaruvchi — 1024 satr! Shuning uchun qonunlar zanjiri kerak.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M02-S12",
+      "segment_id": "M02-SEG-04",
+      "image": "presentations/slides/M02-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Muhim mantiqiy ekvivalentliklar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [
+        "1.3.6"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ekvivalentlik | Nomi\n$p\\wedge\\mathbf T\\equiv p$, \\ $p\\vee\\mathbf F\\equiv p$ | Ayniyat\n$p\\vee\\mathbf T\\equiv\\mathbf T$, \\ $p\\wedge\\mathbf F\\equiv\\mathbf F$ | Ustunlik\n$p\\vee p\\equiv p$, \\ $p\\wedge p\\equiv p$ | Idempotentlik\n$\\neg(\\neg p)\\equiv p$ | Ikki karra inkor\n$p\\vee q\\equiv q\\vee p$, \\ $p\\wedge q\\equiv q\\wedge p$ | Kommutativlik\nEkvivalentlik | Nomi\n$(p\\vee q)\\vee r\\equiv p\\vee(q\\vee r)$\n$(p\\wedge q)\\wedge r\\equiv p\\wedge(q\\wedge r)$ | Assotsiativlik\n$p\\vee(q\\wedge r)\\equiv(p\\vee q)\\wedge(p\\vee r)$\n$p\\wedge(q\\vee r)\\equiv(p\\wedge q)\\vee(p\\wedge r)$ | Distributivlik\n$\\neg(p\\wedge q)\\equiv\\neg p\\vee\\neg q$\n$\\neg(p\\vee q)\\equiv\\neg p\\wedge\\neg q$ | De Morgan\n$p\\vee(p\\wedge q)\\equiv p$, \\ $p\\wedge(p\\vee q)\\equiv p$ | Yutilish\n$p\\vee\\neg p\\equiv\\mathbf T$, \\ $p\\wedge\\neg p\\equiv\\mathbf F$ | Inkor\n1.3.6-jadval. \\ $\\mathbf T$ — doim rost, $\\mathbf F$ — doim yolg'on mulohaza. E'tibor bering: qonunlar juft-juft keladi ($\\vee\\leftrightarrow\\wedge$, $\\mathbf T\\leftrightarrow\\mathbf F$ almashtirilgan — duallik).",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M02-S13",
+      "segment_id": "M02-SEG-05",
+      "image": "presentations/slides/M02-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Shartli va bishartli mulohazalar uchun ekvivalentliklar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — DIQQAT",
+          "label": "— DIQQAT",
+          "appears_at_step": 1,
+          "text": "$(p\\rightarrow r)\\wedge(q\\rightarrow r)\\equiv(p\\vee q)\\rightarrow r$ — chapda $\\wedge$, o'ngda $\\vee$! \\ „$\\wedge$ $\\to$ $\\wedge$” deb yozish — tipik xato."
+        }
+      ],
+      "tables": [
+        "1.3.7",
+        "1.3.8"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p\\rightarrow q\\equiv\\neg p\\vee q$\n$p\\rightarrow q\\equiv\\neg q\\rightarrow\\neg p$\n$p\\vee q\\equiv\\neg p\\rightarrow q$\n$p\\wedge q\\equiv\\neg(p\\rightarrow\\neg q)$\n$\\neg(p\\rightarrow q)\\equiv p\\wedge\\neg q$\n$(p\\rightarrow q)\\wedge(p\\rightarrow r)\\equiv p\\rightarrow(q\\wedge r)$\n$(p\\rightarrow r)\\wedge(q\\rightarrow r)\\equiv(p\\vee q)\\rightarrow r$\n$(p\\rightarrow q)\\vee(p\\rightarrow r)\\equiv p\\rightarrow(q\\vee r)$\n$(p\\rightarrow r)\\vee(q\\rightarrow r)\\equiv(p\\wedge q)\\rightarrow r$\n$p\\leftrightarrow q\\equiv(p\\rightarrow q)\\wedge(q\\rightarrow p)$\n$p\\leftrightarrow q\\equiv\\neg p\\leftrightarrow\\neg q$\n$p\\leftrightarrow q\\equiv(p\\wedge q)\\vee(\\neg p\\wedge\\neg q)$\n$\\neg(p\\leftrightarrow q)\\equiv p\\leftrightarrow\\neg q$\n$(p\\rightarrow r)\\wedge(q\\rightarrow r)\\equiv(p\\vee q)\\rightarrow r$ — chapda $\\wedge$, o'ngda $\\vee$! \\ „$\\wedge$ $\\to$ $\\wedge$” deb yozish — tipik xato.",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M02-S14",
+      "segment_id": "M02-SEG-05",
+      "image": "presentations/slides/M02-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Umumlashgan De Morgan qonunlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Tavtologiya va mantiqiy ekvivalentlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "\\[\n(_j=1^np_j)_j=1^n p_j,\n(_j=1^np_j)_j=1^n p_j .\n\\]"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "„Hech bo'lmaganda bittasi rost” ning inkori — „hammasi yolg'on”; „hammasi rost” ning inkori — „hech bo'lmaganda bittasi yolg'on”. Bu g'oya Sudoku va $n$-ferz modellarida ishlatiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Assotsiativlik tufayli $p_1\\vee p_2\\vee\\dots\\vee p_n$ va $p_1\\wedge p_2\\wedge\\dots\\wedge p_n$ qavssiz ham aniq ma'noga ega. Qisqa yozuv: $\\displaystyle\\bigvee_{j=1}^n p_j$ va $\\displaystyle\\bigwedge_{j=1}^n p_j$.\n\\[\n(_j=1^np_j)_j=1^n p_j,\n(_j=1^np_j)_j=1^n p_j .\n\\]\n„Hech bo'lmaganda bittasi rost” ning inkori — „hammasi yolg'on”; „hammasi rost” ning inkori — „hech bo'lmaganda bittasi yolg'on”. Bu g'oya Sudoku va $n$-ferz modellarida ishlatiladi.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M02-S15",
+      "segment_id": "M02-SEG-05",
+      "image": "presentations/slides/M02-S15.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. De Morgan qonunlari va yangi ekvivalentliklar",
+      "video_frame": 16,
+      "student_frame": 15,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nDe Morgan qonunlari va yangi ekvivalentliklar",
+      "id": "M02-S16",
+      "segment_id": "M02-SEG-06",
+      "image": "presentations/slides/M02-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tarixiy ma'lumot: Augustus De Morgan",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Uning shogirdi — Augusta Ada Lovelace, Ch. Babbage mashinasi uchun birinchi „dastur”ning muallifi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: De Morgan]\n[1mm]\nAUGUSTUS DE MORGAN\n1806–1871\n• Hindistonda tug'ilgan; Kembrij, Trinity kollejini 1827-yilda tugatgan; London Universitet kolleji professori;\n• 15 dan ortiq jurnallarda 1000 dan ziyod maqola; mantiq, ehtimollar, analiz va algebra bo'yicha darsliklar;\n• 1838-yil: matematik induksiya usulining birinchi aniq izohi va atamaning o'zi;\n• 1840-yillar: simvolik mantiqqa asos soldi.\nUning shogirdi — Augusta Ada Lovelace, Ch. Babbage mashinasi uchun birinchi „dastur”ning muallifi.",
+      "video_frame": 17,
+      "student_frame": 16,
+      "id": "M02-S17",
+      "segment_id": "M02-SEG-06",
+      "image": "presentations/slides/M02-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 5: De Morgan qonunlari bilan inkor yozish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "Inkorini yozing: \\ (a) „Sardorning uyali telefoni bor va noutbuki bor”; \\ (b) „Sarvar konsertga boradi yoki Jaloliddin konsertga boradi”."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — TIPIK XATO",
+          "label": "— TIPIK XATO",
+          "appears_at_step": 4,
+          "text": "„Sardorning telefoni yo'q va noutbuki yo'q” — bu $\\neg p\\wedge\\neg q$, ya'ni inkordan kuchliroq gap. Telefoni bor, noutbuki yo'q bo'lsa, asl gap yolg'on, lekin bu „inkor” ham yolg'on bo'lib qoladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Inkorini yozing: \\ (a) „Sardorning uyali telefoni bor va noutbuki bor”; \\ (b) „Sarvar konsertga boradi yoki Jaloliddin konsertga boradi”.\n(a) $p$: „telefoni bor”, $q$: „noutbuki bor” $\\Rightarrow$ $p\\wedge q$. \\ $\\neg(p\\wedge q)\\equiv\\neg p\\vee\\neg q$:\n„Sardorning uyali telefoni yo'q yoki uning noutbuki yo'q.”\n(b) $r$: „Sarvar boradi”, $s$: „Jaloliddin boradi” $\\Rightarrow$ $r\\vee s$. \\ $\\neg(r\\vee s)\\equiv\\neg r\\wedge\\neg s$:\n„Sarvar konsertga bormaydi va Jaloliddin konsertga bormaydi.”\n„Sardorning telefoni yo'q va noutbuki yo'q” — bu $\\neg p\\wedge\\neg q$, ya'ni inkordan kuchliroq gap. Telefoni bor, noutbuki yo'q bo'lsa, asl gap yolg'on, lekin bu „inkor” ham yolg'on bo'lib qoladi.",
+      "video_frame": 18,
+      "student_frame": 17,
+      "id": "M02-S18",
+      "segment_id": "M02-SEG-06",
+      "image": "presentations/slides/M02-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Tavtologiya, ziddiyat va De Morgan",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 19,
+      "student_frame": null,
+      "id": "M02-S19",
+      "segment_id": "M02-SEG-07",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 20,
+      "student_frame": null,
+      "id": "M02-S20",
+      "segment_id": "M02-SEG-07",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Yangi ekvivalentliklarni qurish g'oyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — ALMASHTIRISH TAMOYILI",
+          "label": "— ALMASHTIRISH TAMOYILI",
+          "appears_at_step": 1,
+          "text": "Murakkab mulohaza ichidagi qismni unga ekvivalent ifoda bilan almashtirsak, butun ifodaning qiymati o'zgarmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Murakkab mulohaza ichidagi qismni unga ekvivalent ifoda bilan almashtirsak, butun ifodaning qiymati o'zgarmaydi.\n• $p\\equiv q$ va $q\\equiv r$ $\\Rightarrow$ $p\\equiv r$ (tranzitivlik);\n• jadvalsiz, qonunlar zanjiri bilan isbotlaymiz;\n• har qadamda qaysi qonun ishlatilganini yozamiz.\n[rasm]",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M02-S21",
+      "segment_id": "M02-SEG-08",
+      "image": "presentations/slides/M02-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 6: $\\neg(p\\rightarrow q)\\equiv p\\wedge\\neg q$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 6",
+          "label": "6",
+          "appears_at_step": 1,
+          "text": "$\\neg(p\\rightarrow q)$ va $p\\wedge\\neg q$ mantiqan ekvivalent ekanligini qonunlar zanjiri bilan ko'rsating."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Ma'nosi: „agar $p$ bo'lsa $q$” noto'g'ri $\\Longleftrightarrow$ „$p$ bo'ldi, lekin $q$ bo'lmadi”. Va'da faqat shu holda buziladi (1-mavzu)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\neg(p\\rightarrow q)$ va $p\\wedge\\neg q$ mantiqan ekvivalent ekanligini qonunlar zanjiri bilan ko'rsating.\n(p q)\n| ( p q) | | (shartli–dizyunksiya, 3-misol)\n| ( p) q | | (De Morgan)\n| q | | (ikki karra inkor)\nMa'nosi: „agar $p$ bo'lsa $q$” noto'g'ri $\\Longleftrightarrow$ „$p$ bo'ldi, lekin $q$ bo'lmadi”. Va'da faqat shu holda buziladi (1-mavzu).",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M02-S22",
+      "segment_id": "M02-SEG-08",
+      "image": "presentations/slides/M02-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 7: ifodani soddalashtirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 7",
+          "label": "7",
+          "appears_at_step": 1,
+          "text": "$\\neg\\bigl(p\\vee(\\neg p\\wedge q)\\bigr)\\equiv\\neg p\\wedge\\neg q$ ekanligini qonunlar zanjiri bilan ko'rsating."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\neg\\bigl(p\\vee(\\neg p\\wedge q)\\bigr)\\equiv\\neg p\\wedge\\neg q$ ekanligini qonunlar zanjiri bilan ko'rsating.\n(p( p q))\n| p( p q) | | (De Morgan)\n| p(( p) q) | | (De Morgan)\n| p(p q) | | (ikki karra inkor)\n| ( p p)( p q) | | (distributivlik)\n| F( p q) | | (inkor qonuni)\n| p q | | (kommutativlik, ayniyat)",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M02-S23",
+      "segment_id": "M02-SEG-08",
+      "image": "presentations/slides/M02-S23.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 8: tavtologiyani zanjir bilan isbotlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 8",
+          "label": "8",
+          "appears_at_step": 1,
+          "text": "$(p\\wedge q)\\rightarrow(p\\vee q)$ tavtologiya ekanligini ko'rsating."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 7,
+          "text": "Tavtologiyani isbotlash = ifodani $\\mathbf T$ ga keltirish. Ekvivalentlikni isbotlash = bir tomonni ikkinchisiga keltirish."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$(p\\wedge q)\\rightarrow(p\\vee q)$ tavtologiya ekanligini ko'rsating.\n(p q)(p q)\n| (p q)(p q) | | (shartli–dizyunksiya)\n| ( p q)(p q) | | (De Morgan)\n| ( p p)( q q) | | (assotsiativlik, kommutativlik)\n| T T | | (inkor qonuni)\n| T | | (ustunlik qonuni)\nTavtologiyani isbotlash = ifodani $\\mathbf T$ ga keltirish. Ekvivalentlikni isbotlash = bir tomonni ikkinchisiga keltirish.",
+      "video_frame": 24,
+      "student_frame": 21,
+      "id": "M02-S24",
+      "segment_id": "M02-SEG-08",
+      "image": "presentations/slides/M02-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Ekvivalentliklar zanjiri",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 25,
+      "student_frame": null,
+      "id": "M02-S25",
+      "segment_id": "M02-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "De Morgan qonunlari va yangi ekvivalentliklar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 26,
+      "student_frame": null,
+      "id": "M02-S26",
+      "segment_id": "M02-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Bajariluvchanlik",
+      "video_frame": 27,
+      "student_frame": 22,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nBajariluvchanlik",
+      "id": "M02-S27",
+      "segment_id": "M02-SEG-10",
+      "image": "presentations/slides/M02-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bajariluvchanlik (satisfiability)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "Murakkab mulohaza bajariluvchan deyiladi, agar o'zgaruvchilarga uni rost qiladigan qiymatlar berish mumkin bo'lsa. Aks holda (har qanday qiymatda yolg'on) — bajarilmaydigan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Murakkab mulohaza bajariluvchan deyiladi, agar o'zgaruvchilarga uni rost qiladigan qiymatlar berish mumkin bo'lsa. Aks holda (har qanday qiymatda yolg'on) — bajarilmaydigan.\n• bajarilmaydigan $\\Longleftrightarrow$ inkori tavtologiya;\n• rost qiluvchi qiymatlar to'plami — yechim;\n• bajariluvchanlikni ko'rsatish: bitta yechim yetarli; bajarilmasligini ko'rsatish: hamma holatni rad etish kerak.\n[rasm]",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M02-S28",
+      "segment_id": "M02-SEG-10",
+      "image": "presentations/slides/M02-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 9: jadvalsiz mulohaza yuritish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 9",
+          "label": "9",
+          "appears_at_step": 1,
+          "text": "$A=(p\\vee\\neg q)\\wedge(q\\vee\\neg r)\\wedge(r\\vee\\neg p)$, \\ $B=(p\\vee q\\vee r)\\wedge(\\neg p\\vee\\neg q\\vee\\neg r)$, \\ $A\\wedge B$ — bajariluvchanmi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=(p\\vee\\neg q)\\wedge(q\\vee\\neg r)\\wedge(r\\vee\\neg p)$, \\ $B=(p\\vee q\\vee r)\\wedge(\\neg p\\vee\\neg q\\vee\\neg r)$, \\ $A\\wedge B$ — bajariluvchanmi?\n• <2-> $A$: $q\\rightarrow p$, $r\\rightarrow q$, $p\\rightarrow r$ — aylana! $A$ rost $\\Longleftrightarrow$ $p,q,r$ bir xil $\\Rightarrow$ bajariluvchan.\n• <3-> $B$: kamida bittasi rost va kamida bittasi yolg'on $\\Rightarrow$ bajariluvchan.\n• <4-> $A\\wedge B$: „hammasi bir xil” va „hammasi bir xil emas” — ziddiyat $\\Rightarrow$ bajarilmaydigan.\n$p$ | $q$ | $r$ | $A$ | $B$ | $A\\wedge B$\nT | T | T | misolc!15T | F | F\nT | T | F | F | T | F\nT | F | T | F | T | F\nT | F | F | F | T | F\nF | T | T | F | T | F\nF | T | F | F | T | F\nF | F | T | F | T | F\nF | F | F | misolc!15T | F | F",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M02-S29",
+      "segment_id": "M02-SEG-10",
+      "image": "presentations/slides/M02-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bajariluvchanlikning tatbiqlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — SAT-SOLVER",
+          "label": "— SAT-SOLVER",
+          "appears_at_step": 1,
+          "text": "Bajariluvchanlik masalasini yechuvchi dasturlar (SAT-solverlar) millionlab o'zgaruvchili formulalar bilan ishlaydi. Biz ikki jumboqni modellashtiramiz: $n$-ferz va Sudoku."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ko'plab amaliy masalalar „shunday qiymatlar bormi?” degan savolga keltiriladi:\n• robototexnika va sun'iy intellektda rejalashtirish;\n• dasturiy ta'minotni sinash va tekshirish;\n• integral mikrosxemalar, CAD, mashina ko'rish;\n• jadval tuzish, kompyuter tarmoqlari, genetika.\nBajariluvchanlik masalasini yechuvchi dasturlar (SAT-solverlar) millionlab o'zgaruvchili formulalar bilan ishlaydi. Biz ikki jumboqni modellashtiramiz: $n$-ferz va Sudoku.",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M02-S30",
+      "segment_id": "M02-SEG-11",
+      "image": "presentations/slides/M02-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 10: $n$-ferz masalasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — O'ZGARUVCHILAR",
+          "label": "— O'ZGARUVCHILAR",
+          "appears_at_step": 1,
+          "text": "$p(i,j)$ — „$i$-qator, $j$-ustunda ferz bor”; jami $n^2$ ta o'zgaruvchi.\n$(i,j)$ va $(i',j')$ bir diagonalda $\\Longleftrightarrow$ $i+j=i'+j'$ yoki $i-j=i'-j'$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n\\times n$ taxtaga $n$ ta ferzni hech biri boshqasiga hujum qilmaydigan qilib joylashtiring: bir qatorda, bir ustunda, bir diagonalda ikki ferz bo'lmasin.\n$p(i,j)$ — „$i$-qator, $j$-ustunda ferz bor”; jami $n^2$ ta o'zgaruvchi.\n$(i,j)$ va $(i',j')$ bir diagonalda $\\Longleftrightarrow$ $i+j=i'+j'$ yoki $i-j=i'-j'$.\n1848-yil M. Bezzel taklif etgan, 1850-yil F. Nauck to'liq yechgan. $n=8$ da 92 ta, $n=16$ da 14\\,772\\,512 ta yechim.\n[rasm]\nBir yechim: $p(2,1)$, $p(6,2)$ rost; $p(3,4)$, $p(5,4)$ yolg'on.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M02-S31",
+      "segment_id": "M02-SEG-11",
+      "image": "presentations/slides/M02-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$n$-ferz: shartlar formulada",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Yechimlar — $Q=Q_1\\wedge Q_2\\wedge Q_3\\wedge Q_4\\wedge Q_5$ ni rost qiladigan qiymatlar. \\ $\\neg p(i,j)\\vee\\neg p(i,k)$ — „ikkalasi birga emas” (De Morgan: $\\neg(p(i,j)\\wedge p(i,k))$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Shart | Formula\nhar qatorda kamida bitta ferz | $Q_1=\\displaystyle\\bigwedge_{i=1}^{n}\\bigvee_{j=1}^{n}p(i,j)$\nhar qatorda ko'pi bilan bitta ferz | $Q_2=\\displaystyle\\bigwedge_{i=1}^{n}\\bigwedge_{j=1}^{n-1}\\bigwedge_{k=j+1}^{n}\\bigl(\\neg p(i,j)\\vee\\neg p(i,k)\\bigr)$\nhar ustunda ko'pi bilan bitta ferz | $Q_3=\\displaystyle\\bigwedge_{j=1}^{n}\\bigwedge_{i=1}^{n-1}\\bigwedge_{k=i+1}^{n}\\bigl(\\neg p(i,j)\\vee\\neg p(k,j)\\bigr)$\ndiagonallarda ko'pi bilan bitta ferz | $Q_4$, $Q_5$ \\ (xuddi shunday, $(i\\mp k,\\ j+k)$ kataklar bilan)\nYechimlar — $Q=Q_1\\wedge Q_2\\wedge Q_3\\wedge Q_4\\wedge Q_5$ ni rost qiladigan qiymatlar. \\ $\\neg p(i,j)\\vee\\neg p(i,k)$ — „ikkalasi birga emas” (De Morgan: $\\neg(p(i,j)\\wedge p(i,k))$).",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M02-S32",
+      "segment_id": "M02-SEG-11",
+      "image": "presentations/slides/M02-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 11: Sudoku — SAT modeli",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — O'ZGARUVCHILAR",
+          "label": "— O'ZGARUVCHILAR",
+          "appears_at_step": 1,
+          "text": "$p(i,j,n)$ — „$(i,j)$ katakda $n$ soni turibdi”. \\ $9\\cdot9\\cdot9=\\hl{729}$ ta o'zgaruvchi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$9\\times9$ jadval, $3\\times3$ bloklar; har qator, ustun va blokda 1–9 sonlar aynan bir martadan.\n$p(i,j,n)$ — „$(i,j)$ katakda $n$ soni turibdi”. \\ $9\\cdot9\\cdot9=\\hl{729}$ ta o'zgaruvchi.\nNomi — yaponcha suuji wa dokushin ni kagiru („raqamlar yakka qolishi kerak”). 2005-yildan global ommaviy boshqotirma. SAT-solver bilan 10 ms dan kam vaqtda yechiladi.\n[rasm]\nNamuna boshqotirma (30 ta berilgan son)",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M02-S33",
+      "segment_id": "M02-SEG-12",
+      "image": "presentations/slides/M02-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Sudoku: cheklovlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Shart | Formula\nberilgan son: $(i,j)$ da $n$ | $p(i,j,n)$ rost\nhar qatorda har bir son bor | $\\displaystyle\\bigwedge_{i=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{j=1}^{9}p(i,j,n)$\nhar ustunda har bir son bor | $\\displaystyle\\bigwedge_{j=1}^{9}\\bigwedge_{n=1}^{9}\\bigvee_{i=1}^{9}p(i,j,n)$\nhar $3\\times3$ blokda har bir son bor | $\\displaystyle\\bigwedge_{r=0}^{2}\\bigwedge_{s=0}^{2}\\bigwedge_{n=1}^{9}\\bigvee_{i=1}^{3}\\bigvee_{j=1}^{3}p(3r+i,\\,3s+j,\\,n)$\nkatakda ko'pi bilan bitta son | $\\displaystyle\\bigwedge_{i,j=1}^{9}\\ \\bigwedge_{n=1}^{9}\\ \\bigwedge_{\\substack{n'=1\\\\ n'\\neq n}}^{9}\\bigl(p(i,j,n)\\rightarrow\\neg p(i,j,n')\\bigr)$\nBarcha shartlarning konyunksiyasini rost qiladigan 729 ta qiymat — boshqotirmaning yechimi.",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M02-S34",
+      "segment_id": "M02-SEG-12",
+      "image": "presentations/slides/M02-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nega rostlik jadvali yetarli emas?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KOMBINATOR PORTLASH",
+          "label": "— KOMBINATOR PORTLASH",
+          "appears_at_step": 1,
+          "text": "$2^{1000}$ ta holatni tekshirishga trillionlab yil ham yetmaydi. Ko'p o'zgaruvchili ixtiyoriy formula uchun tez umumiy algoritm ma'lum emas (3-bobda — murakkablik nazariyasi)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Amalda: soddalashtirish qonunlari + maxsus algoritmlar (SAT-solverlar)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "O'zgaruvchilar | Satrlar soni $2^n$\n3 | 8\n10 | 1\\,024\n20 | 1\\,048\\,576\n81 ( $9\\times9$ taxta) | $\\approx2.4\\cdot10^{24}$\n1000 | 300 dan ortiq raqamli son\n$2^{1000}$ ta holatni tekshirishga trillionlab yil ham yetmaydi. Ko'p o'zgaruvchili ixtiyoriy formula uchun tez umumiy algoritm ma'lum emas (3-bobda — murakkablik nazariyasi).\nAmalda: soddalashtirish qonunlari + maxsus algoritmlar (SAT-solverlar).",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M02-S35",
+      "segment_id": "M02-SEG-13",
+      "image": "presentations/slides/M02-S35.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys: „Aqlli uy” spetsifikatsiyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — uchta xavfsizlik qoidasi",
+          "label": "— uchta xavfsizlik qoidasi",
+          "appears_at_step": 1,
+          "text": "• „Agar signalizatsiya ishlasa ($p$), u holda chiroqlar yonadi ($q$)” \\ $\\to\\ p\\rightarrow q$;\n• „Signalizatsiya ishlamaydi yoki derazalar yopiq ($r$)” \\ $\\to\\ \\neg p\\vee r$;\n• „Chiroqlar yonmaydi va derazalar yopiq” \\ $\\to\\ \\neg q\\wedge r$."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• Qoidalar birgalikda bajariluvchanmi? Signalizatsiya holati qanday bo'ladi?\n• „Signalizatsiya ishlaydi” qoidasi qo'shilsa-chi?\n• $p\\rightarrow q$ ni $\\rightarrow$ siz yozing."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• „Agar signalizatsiya ishlasa ($p$), u holda chiroqlar yonadi ($q$)” \\ $\\to\\ p\\rightarrow q$;\n• „Signalizatsiya ishlamaydi yoki derazalar yopiq ($r$)” \\ $\\to\\ \\neg p\\vee r$;\n• „Chiroqlar yonmaydi va derazalar yopiq” \\ $\\to\\ \\neg q\\wedge r$.\n• Qoidalar birgalikda bajariluvchanmi? Signalizatsiya holati qanday bo'ladi?\n• „Signalizatsiya ishlaydi” qoidasi qo'shilsa-chi?\n• $p\\rightarrow q$ ni $\\rightarrow$ siz yozing.\n1: $\\neg q\\wedge r$ $\\Rightarrow$ $q=\\Fv$, $r=\\Tv$; $p\\rightarrow q$ $\\Rightarrow$ $p=\\Fv$; bajariluvchan, signalizatsiya o'chiq. \\ 2: $p=\\Tv$ bilan $p\\rightarrow q$ va $\\neg q$ zid — bajarilmaydigan. \\ 3: $\\neg p\\vee q$.",
+      "video_frame": 36,
+      "student_frame": 31,
+      "id": "M02-S36",
+      "segment_id": "M02-SEG-13",
+      "image": "presentations/slides/M02-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Bajariluvchanlik va $n$-ferz",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 37,
+      "student_frame": null,
+      "id": "M02-S37",
+      "segment_id": "M02-SEG-14",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 38,
+      "student_frame": null,
+      "id": "M02-S38",
+      "segment_id": "M02-SEG-14",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Tavtologiya — doim T, ziddiyat — doim F, qolgani — kontingensiya.\n• $p\\equiv q$ $\\Longleftrightarrow$ $p\\leftrightarrow q$ tavtologiya; jadval ustunlari bir xil.\n• De Morgan: $\\neg(p\\wedge q)\\equiv\\neg p\\vee\\neg q$, \\ $\\neg(p\\vee q)\\equiv\\neg p\\wedge\\neg q$.\n• $p\\rightarrow q\\equiv\\neg p\\vee q$ — implikatsiyani yo'qotish kaliti.\n• Ko'p o'zgaruvchida — qonunlar zanjiri.\n• Bajariluvchanlik (SAT): $n$-ferz, Sudoku va ko'plab amaliy masalalar tili.\nEkvivalentlik qonunlari — mantiqning „algebra”si: ifodani ma'nosini o'zgartirmasdan qayta yozish san'ati.",
+      "video_frame": 39,
+      "student_frame": 32,
+      "id": "M02-S39",
+      "segment_id": "M02-SEG-15",
+      "image": "presentations/slides/M02-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nazorat savollari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Tavtologiya, ziddiyat va kontingensiyaga bittadan misol keltiring.\n• $p\\equiv q$ yozuvi va $p\\leftrightarrow q$ mulohazasining farqi nimada?\n• De Morgan qonunlarini yozing va kundalik gap bilan tushuntiring.\n• $p\\rightarrow q$ ni $\\rightarrow$ ishlatmasdan qanday yozish mumkin?\n• Bajariluvchan va tavtologiya tushunchalari qanday bog'langan?\n• Nega ko'p o'zgaruvchili formulalar uchun rostlik jadvali amaliy emas?",
+      "video_frame": 40,
+      "student_frame": 33,
+      "id": "M02-S40",
+      "segment_id": "M02-SEG-15",
+      "image": "presentations/slides/M02-S40.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Majburiy\n• Ma'ruzadagi mashqlar: 1–17 (jadval va zanjir), 20–35 (ekvivalentlik);\n• Workbook: 2-mavzu, A–C bloklari va uy vazifasi.\n$n=4$ uchun $n$-ferz formulasi $Q$ ni to'liq yozing (nechta qavs bo'ladi?) va ikkala yechimni formulaga qo'yib tekshiring. Ixtiyoriy: Python'da itertools.product bilan barcha $2^{16}$ holatni tekshiring.",
+      "video_frame": 41,
+      "student_frame": 34,
+      "id": "M02-S41",
+      "segment_id": "M02-SEG-15",
+      "image": "presentations/slides/M02-S41.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 42,
+      "student_frame": null,
+      "id": "M02-S42",
+      "segment_id": "M02-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Bajariluvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 43,
+      "student_frame": 35,
+      "id": "M02-S43",
+      "segment_id": "M02-SEG-15",
+      "image": "presentations/slides/M02-S43.png"
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M02-S07",
+      "box": "MISOL 1",
+      "lecture": "M02-L-EX-1.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M02-S10",
+      "box": "MISOL 2",
+      "lecture": "M02-L-EX-1.1-02",
+      "exists": true
+    },
+    {
+      "slide": "M02-S11",
+      "box": "MISOL 3",
+      "lecture": "M02-L-EX-1.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M02-S12",
+      "box": "MISOL 4",
+      "lecture": "M02-L-EX-1.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M02-S18",
+      "box": "MISOL 5",
+      "lecture": "M02-L-EX-1.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M02-S22",
+      "box": "MISOL 6",
+      "lecture": "M02-L-EX-1.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M02-S23",
+      "box": "MISOL 7",
+      "lecture": "M02-L-EX-1.1-07",
+      "exists": true
+    },
+    {
+      "slide": "M02-S24",
+      "box": "MISOL 8",
+      "lecture": "M02-L-EX-1.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M02-S29",
+      "box": "MISOL 9",
+      "lecture": "M02-L-EX-1.1-09",
+      "exists": true
+    }
+  ]
+}

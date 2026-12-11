@@ -54,6 +54,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             allowed = set(ex.get("variables", []))
             if allowed and not set(L.variables(ans)) <= allowed:
                 errs.append("formula_input: answer uses variables outside `variables`")
+            if isinstance(ex.get("formula"), str) and not L.equivalent(ex["formula"], ans, dialect):
+                errs.append(f"formula_input: answer {ex['answer']!r} is not equivalent to the given {ex['formula']!r}")
             forbid = set(ex.get("forbid_ops", []))
             if forbid & _ops(ans):
                 errs.append(f"formula_input: reference answer uses forbidden operators {forbid & _ops(ans)}")
@@ -79,11 +81,15 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"answer": ex["answer"]}
             chk = ex.get("check")
             if chk:
-                n = L.parse(chk["formula"], dialect)
+                n = L.parse(chk["formula"], dialect) if "formula" in chk else None
                 if chk["kind"] == "rows":
                     val = 2 ** len(L.variables(n))
                 elif chk["kind"] == "count_true":
                     val = sum(L.column(n, L.variables(n), dialect))
+                elif chk["kind"] == "queens_solutions":
+                    val = len(queens_solutions(int(chk["n"])))
+                elif chk["kind"] == "queens_q2_clauses":
+                    k = int(chk["n"]); val = k * k * (k - 1) // 2
                 else:
                     val = None
                 if val is not None and val != ex["answer"]:
@@ -105,6 +111,22 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     errs.append(f"classify: answer {it['answer']!r} not among categories")
             key = {"answers": [it["answer"] for it in ex["items"]]}
             chk = ex.get("check")
+            if chk and chk["kind"] == "formula_kind":
+                # categories map to kinds via chk["map"], e.g. {tavtologiya: tautology, ...}
+                for it in ex["items"]:
+                    got = formula_kind(it["formula"], dialect)
+                    if chk["map"][it["answer"]] != got:
+                        errs.append(f"classify: {it['formula']!r} is a {got}, keyed {it['answer']!r}")
+            if chk and chk["kind"] == "equivalence_pairs":
+                for it in ex["items"]:
+                    eq = L.equivalent(it["a"], it["b"], dialect)
+                    if (it["answer"] == cats[0]) != eq:
+                        errs.append(f"classify: {it['a']!r} vs {it['b']!r} equivalent={eq}, keyed {it['answer']!r}")
+            if chk and chk["kind"] == "satisfiable_items":
+                for it in ex["items"]:
+                    sat = L.is_satisfiable([it["formula"]], dialect)
+                    if (it["answer"] == cats[0]) != sat:
+                        errs.append(f"classify: {it['formula']!r} satisfiable={sat}, keyed {it['answer']!r}")
             if chk and chk["kind"] == "implication_rows":
                 for it, row in zip(ex["items"], chk["rows"]):
                     v = L.evaluate(chk["formula"], dict(zip(["p", "q"], [TV[x] for x in row])), dialect)
@@ -177,6 +199,16 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         exp = {k2: TV[v] for k2, v in chk["expect"].items()}
         if sols != [exp]:
             errs.append(f"knights: engine solutions {sols} != expected {exp}")
+    elif k == "counterexample_options":
+        truth = [i for i, o in enumerate(ex["options"])
+                 if L.evaluate(chk["a"], _env(o["env"]), dialect) != L.evaluate(chk["b"], _env(o["env"]), dialect)]
+        if truth != correct:
+            errs.append(f"counterexample_options: engine says {truth}, keyed {correct}")
+    elif k == "formula_kind":
+        got = formula_kind(chk["formula"], dialect)
+        keyed = [ex["options"][i].get("kind") for i in correct]
+        if keyed != [got]:
+            errs.append(f"formula_kind: engine says {got}, keyed option kind {keyed}")
     elif k == "values_only":
         pass
     return errs
@@ -190,3 +222,17 @@ def knights_solutions(statements: Dict[str, str], people: Dict[str, str], dialec
         if all(env[people[sp]] == L.evaluate(st, env, dialect) for sp, st in statements.items()):
             out.append(env)
     return out
+
+
+def formula_kind(f, dialect="logic") -> str:
+    if L.is_tautology(f, dialect):
+        return "tautology"
+    if L.is_contradiction(f, dialect):
+        return "contradiction"
+    return "contingency"
+
+
+def queens_solutions(n: int) -> List[tuple]:
+    from itertools import permutations
+    return [c for c in permutations(range(1, n + 1))
+            if all(abs(c[i] - c[j]) != j - i for i in range(n) for j in range(i + 1, n))]
