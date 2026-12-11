@@ -1,0 +1,1218 @@
+# Micro-lessons of module M08 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Sets are checked by tools/lmslib/sets.py (exact finite sets) — exercise type set_input and check kinds
+# set_card, set_claim, set_claims, set_identity, set_identity_pairs, set_identity_options, set_value_options,
+# set_true_options. Formula items use propositional logic (dialect logic).
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M08-SEG-01:
+  objective: "To'plam nima uchun diskret matematikaning asosiy tuzilmasi ekanini va dasturlashda qayerda uchrashini ko'rish."
+  theory:
+    paragraphs:
+      - "M08-L-CH8::Diskret matematikaning katta qismi"
+      - "M08-L-CH8::Ushbu mavzuda biz barcha diskret tuzilmalarning poydevori"
+      - "M08-L-8.1.1::Ushbu bo'limda biz boshqa barcha diskret tuzilmalar"
+  slides_note: "S04 dagi SQL (UNION, INTERSECT, EXCEPT), Python set amallari va qidiruv tizimi misollari faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  exercises:
+    - id: E1
+      level: identify
+      type: multi
+      requires: [set_motivation]
+      prompt: "Ma'ruza va S04 bo'yicha qaysi diskret tuzilmalar to'plamlar yordamida quriladi? Barchasini belgilang."
+      options:
+        - {text: "Munosabat — tartiblangan juftliklar to'plami", correct: true}
+        - {text: "Graf — uchlar va qirralar to'plami", correct: true}
+        - {text: "Kombinatsiya — tartiblanmagan tanlov", correct: true}
+        - {text: "Chekli avtomat", correct: true}
+        - {text: "Hech biri — to'plam faqat sonlar uchun"}
+      feedback:
+        correct: "To'g'ri: kirish qismida to'rttasi ham sanalgan."
+        incorrect: "Bob kirishini qayta o'qing: to'plamdan qurilgan tuzilmalar ro'yxati berilgan."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [set_motivation, conjunction]
+      prompt: "S04: SQL dagi `INTERSECT` qaysi to'plam amaliga mos keladi?"
+      options:
+        - {text: "Kesishma", correct: true}
+        - {text: "Birlashma"}
+        - {text: "Ayirma"}
+        - {text: "Dekart ko'paytma"}
+      feedback:
+        correct: "To'g'ri: UNION — birlashma, INTERSECT — kesishma, EXCEPT — ayirma."
+        incorrect: "INTERSECT ikkala so'rovda ham bor qatorlarni qaytaradi."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [set_motivation]
+      prompt: "Qidiruv tizimida „diskret AND matematika” so'rovi natijasi qaysi to'plam?"
+      options:
+        - {text: "Ikkala so'z uchraydigan sahifalar — ikki to'plamning kesishmasi", correct: true}
+        - {text: "Kamida bitta so'z uchraydigan sahifalar — birlashma"}
+        - {text: "Faqat „diskret” bor sahifalar — ayirma"}
+        - {text: "Barcha sahifalar — universal to'plam"}
+      feedback:
+        correct: "To'g'ri: AND — ikkala shart ham bajariladi, ya'ni kesishma."
+        incorrect: "AND ikkala shartni talab qiladi."
+  summary: "To'plam — barcha diskret tuzilmalarning poydevori: munosabat, graf, funksiya va kombinatsiya to'plamlardan quriladi. Dasturlashda: SQL (UNION/INTERSECT/EXCEPT), Python `set`, qidiruv so'rovlari."
+
+M08-SEG-02:
+  objective: "To'plam va element tushunchalarini, a ∈ A belgisini va ro'yxat usulini o'zlashtirish."
+  theory:
+    blocks: [M08-L-DEF-8.1-01]
+    paragraphs_after:
+      - "M08-L-8.1.1::Odatda to'plamlar bosh harflar bilan belgilanadi"
+      - "M08-L-8.1.1::To'plamni tasvirlashning bir necha usullari mavjud"
+    blocks_after: [M08-L-EX-8.1-01, M08-L-EX-8.1-02, M08-L-EX-8.1-03]
+  worked_example: M08-L-EX-8.1-04
+  formulas:
+    - {latex: "\\{1, 3, 5\\} = \\{5, 1, 3\\}", label: "Tartib ahamiyatsiz", check: {set_claim: "{1, 3, 5} = {5, 1, 3}"}}
+  components: [M08-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: true_false
+      requires: [set_element]
+      prompt: "$O = \\{1, 3, 5, 7, 9\\}$ (2-misol). $7 \\in O$."
+      answer: true
+      check: {kind: set_claim, claim: "7 ∈ {1, 3, 5, 7, 9}"}
+      feedback:
+        correct: "To'g'ri: 7 ro'yxatda bor."
+        incorrect: "Ro'yxatni qayta qarang: 1, 3, 5, 7, 9."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [roster]
+      prompt: "12 dan kichik musbat juft sonlar to'plamini ro'yxat usulida yozing."
+      answer: "{2, 4, 6, 8, 10}"
+      check: {kind: set_value, expr: "{x ∈ {1..11} | even(x)}"}
+      feedback:
+        correct: "To'g'ri: $\\{2, 4, 6, 8, 10\\}$."
+        incorrect: "Musbat (0 emas) va 12 dan kichik (12 kirmaydi) juft sonlarni yozing."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [set_element, roster]
+      prompt: "3-misol: $\\{a, 2, \\text{Fred}, \\text{Nyu-Jersi}\\}$ to'plam bo'la oladimi?"
+      options:
+        - {text: "Ha: elementlar bir-biriga bog'liq bo'lishi shart emas", correct: true}
+        - {text: "Yo'q: elementlar bir turdagi bo'lishi kerak"}
+        - {text: "Yo'q: harf va son aralashib keta olmaydi"}
+        - {text: "Faqat tartib berilsa"}
+      feedback:
+        correct: "To'g'ri: to'plam — ixtiyoriy turli obyektlarning tartiblanmagan majmuasi."
+        incorrect: "3-misolni qayta o'qing."
+  summary: "To'plam — turli obyektlarning tartiblanmagan majmuasi; $a \\in A$ — „$a$ element $A$ ga tegishli”, $a \\notin A$ — tegishli emas. Ro'yxat usuli: $\\{a, e, i, o, u\\}$; qonuniyat aniq bo'lsa ko'p nuqta: $\\{1, 2, \\dots, 99\\}$."
+
+M08-SEG-03:
+  objective: "To'plamni xossa orqali (to'plam quruvchi) berish va muhim sonli to'plamlarni bilish."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.1::To'plamni tasvirlashning boshqa bir usuli"
+      - "M08-L-8.1.1::To'plamning barcha elementlarini sanab o'tish imkonsiz"
+      - "M08-L-8.1.1::Har biri qalin harf bilan belgilangan"
+      - "M08-L-8.1.1::(E'tibor bering, ba'zi odamlar"
+  slides_note: "S07: „Bu kursda (Rosen bo'yicha) $0 \\in \\mathbf N$” — slayd izohi."
+  components: [M08-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [set_builder]
+      prompt: "$\\{x \\in \\mathbf Z^+ \\mid x \\text{ toq va } x < 10\\}$ ni ro'yxat usulida yozing."
+      answer: "{1, 3, 5, 7, 9}"
+      check: {kind: set_value, expr: "{x ∈ {1..30} | odd(x) and x < 10}"}
+      feedback:
+        correct: "To'g'ri: bu $O$ to'plami (2-misol)."
+        incorrect: "Musbat, toq va 10 dan kichik butun sonlarni yozing."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [set_builder]
+      prompt: "8.1-mashq 2(1): $\\{0, 3, 6, 9, 12\\}$ ning to'plam quruvchi yozuvi qaysi?"
+      options:
+        - {text: "$\\{x \\in \\mathbf N \\mid 3 \\mid x \\text{ va } x \\le 12\\}$", set: "{x ∈ {0..40} | 3 | x and x ≤ 12}", correct: true}
+        - {text: "$\\{x \\in \\mathbf Z^+ \\mid 3 \\mid x \\text{ va } x \\le 12\\}$", set: "{x ∈ {1..40} | 3 | x and x ≤ 12}"}
+        - {text: "$\\{x \\in \\mathbf N \\mid 3 \\mid x \\text{ va } x < 12\\}$", set: "{x ∈ {0..40} | 3 | x and x < 12}"}
+        - {text: "$\\{x \\in \\mathbf N \\mid x \\le 12\\}$", set: "{x ∈ {0..40} | x ≤ 12}"}
+      check: {kind: set_value_options, expr: "{0, 3, 6, 9, 12}"}
+      feedback:
+        correct: "To'g'ri: 0 ham kiradi ($0 \\in \\mathbf N$), 12 ham kiradi."
+        incorrect: "Har bir variantni ro'yxatga yoyib ko'ring: 0 va 12 kirishi kerak."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [number_sets]
+      prompt: "Har bir son qaysi eng „kichik” to'plamga tegishli?"
+      categories: ["N", "Z (lekin N emas)", "Q (lekin Z emas)", "R (lekin Q emas)"]
+      items:
+        - {text: "$0$", answer: "N"}
+        - {text: "$-4$", answer: "Z (lekin N emas)"}
+        - {text: "$-\\frac{2}{3}$", answer: "Q (lekin Z emas)"}
+        - {text: "$\\sqrt 2$", answer: "R (lekin Q emas)"}
+      feedback:
+        correct: "To'g'ri: $\\mathbf N \\subset \\mathbf Z \\subset \\mathbf Q \\subset \\mathbf R$; bu kursda $0 \\in \\mathbf N$."
+        incorrect: "$\\sqrt 2$ irratsional (7-mavzu), $0$ esa bu kursda natural son."
+  summary: "To'plam quruvchi: $\\{x \\mid P(x)\\}$ yoki $\\{x \\in D \\mid P(x)\\}$ — $P$ xossaga ega barcha $x$ lar. Muhim to'plamlar: $\\mathbf N = \\{0, 1, 2, \\dots\\}$, $\\mathbf Z$, $\\mathbf Z^+$, $\\mathbf Q$, $\\mathbf R$, $\\mathbf R^+$, $\\mathbf C$."
+
+M08-SEG-04:
+  objective: "Oraliqlarni yozish, elementlari to'plam bo'lgan to'plamlarni va „ma'lumotlar turi” tushunchasini tushunish."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.1::Hisob (matematik analiz) va boshqa fanlarda"
+      - "M08-L-8.1.1::E'tibor bering, $[a, b]$ bu $a$ dan $b$ gacha"
+      - "M08-L-8.1.1::Eslatma: Ba'zi kitoblarda"
+      - "M08-L-8.1.1::5-misolda ko'rsatilganidek"
+    blocks_after: [M08-L-EX-8.1-05]
+    paragraphs_after:
+      - "M08-L-8.1.1::Eslatma: Kompyuter fanlarida ma'lumotlar turi"
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [intervals]
+      prompt: "$x = 3$ qaysi oraliqlarga tegishli?"
+      categories: ["tegishli", "tegishli emas"]
+      items:
+        - {text: "$[1, 3]$", answer: "tegishli"}
+        - {text: "$[1, 3)$", answer: "tegishli emas"}
+        - {text: "$(3, 5]$", answer: "tegishli emas"}
+        - {text: "$[3, 5)$", answer: "tegishli"}
+      feedback:
+        correct: "To'g'ri: kvadrat qavs — chegara kiradi, oddiy qavs — kirmaydi."
+        incorrect: "$[a, b) = \\{x \\mid a \\le x < b\\}$: $b$ kirmaydi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [sets_of_sets]
+      prompt: "5-misol: $\\{\\mathbf N, \\mathbf Z, \\mathbf Q, \\mathbf R\\}$ to'plamida nechta element bor?"
+      answer: 4
+      check: {kind: set_card, expr: "|{N, Z, Q, R}|"}
+      feedback:
+        correct: "To'g'ri: har bir element o'zi cheksiz to'plam, lekin bitta element sifatida sanaladi."
+        incorrect: "Elementlar — to'rtta to'plam: $\\mathbf N$, $\\mathbf Z$, $\\mathbf Q$, $\\mathbf R$."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [set_element]
+      prompt: "S08: `boolean` ma'lumotlar turi qaysi to'plam va amallardan iborat?"
+      options:
+        - {text: "$\\{0, 1\\}$ va AND, OR, NOT amallari", correct: true}
+        - {text: "$\\{-128, \\dots, 127\\}$ va $+$, $\\cdot$"}
+        - {text: "$\\mathbf R$ va $+$, $-$"}
+        - {text: "Bo'sh to'plam"}
+      feedback:
+        correct: "To'g'ri: tur = to'plam nomi + elementlari ustidagi amallar."
+        incorrect: "`int8` $\\{-128, \\dots, 127\\}$; `boolean` esa ikki qiymatli."
+  summary: "Oraliqlar: $[a, b]$ (yopiq), $[a, b)$, $(a, b]$, $(a, b)$ (ochiq). To'plam elementlari ham to'plam bo'lishi mumkin: $\\{\\mathbf N, \\mathbf Z, \\mathbf Q, \\mathbf R\\}$ — 4 elementli. Ma'lumotlar turi = to'plam + amallar."
+
+M08-SEG-05:
+  objective: "Teng to'plamlar ta'rifini qo'llash; bo'sh to'plam ∅ va singltonni farqlash."
+  theory:
+    blocks: [M08-L-DEF-8.1-02]
+    paragraphs_after:
+      - "M08-L-8.1.1::BO'SH TO'PLAM"
+      - "M08-L-8.1.1::Bitta elementdan iborat to'plam"
+  worked_example: M08-L-EX-8.1-06
+  formulas:
+    - {latex: "A = B \\iff \\forall x\\,(x \\in A \\leftrightarrow x \\in B)", label: "Teng to'plamlar (2-ta'rif)"}
+    - {latex: "\\{a, b, b, c\\} = \\{c, a, b\\}", label: "Takrorlanish ahamiyatsiz", check: {set_claim: "{a, b, b, c} = {c, a, b}"}}
+  components: [M08-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [set_equality]
+      prompt: "To'plamlar tengmi?"
+      categories: ["teng", "teng emas"]
+      items:
+        - {text: "$\\{2, 4, 6\\}$ va $\\{6, 2, 4\\}$", claim: "{2, 4, 6} = {6, 2, 4}", answer: "teng"}
+        - {text: "$\\{a, a, b\\}$ va $\\{a, b\\}$", claim: "{a, a, b} = {a, b}", answer: "teng"}
+        - {text: "$\\{1, 2\\}$ va $\\{\\{1, 2\\}\\}$", claim: "{1, 2} = {{1, 2}}", answer: "teng emas"}
+        - {text: "$\\{\\{1\\}\\}$ va $\\{1, \\{1\\}\\}$", claim: "{{1}} = {1, {1}}", answer: "teng emas"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: faqat elementlar muhim — tartib va takror emas; $\\{1, 2\\}$ ikki elementli, $\\{\\{1, 2\\}\\}$ esa bir elementli."
+        incorrect: "Har bir to'plamning elementlarini sanab, solishtiring."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [empty_set]
+      prompt: "$\\{\\emptyset\\}$ to'plamda nechta element bor?"
+      answer: 1
+      check: {kind: set_card, expr: "|{∅}|"}
+      feedback:
+        correct: "To'g'ri: $\\{\\emptyset\\}$ — singlton, uning yagona elementi bo'sh to'plam."
+        incorrect: "S09 o'xshatishi: ichida bitta bo'sh papka bor papka."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [empty_set, set_equality]
+      prompt: "Talaba: „$\\emptyset$ va $\\{\\emptyset\\}$ — ikkalasi ham bo'sh to'plam”. Xato qayerda?"
+      options:
+        - {text: "$\\{\\emptyset\\}$ da bitta element ($\\emptyset$) bor, demak u bo'sh emas", correct: true}
+        - {text: "Xato yo'q — ikkalasi ham bo'sh"}
+        - {text: "$\\emptyset$ da bitta element bor"}
+        - {text: "Ikkalasi ham cheksiz"}
+      feedback:
+        correct: "To'g'ri: bu eng ko'p uchraydigan xato (ma'ruza, singlton haqidagi xatboshi)."
+        incorrect: "Singlton haqidagi xatboshini qayta o'qing."
+  summary: "$A = B$ — elementlari bir xil: $\\forall x (x \\in A \\leftrightarrow x \\in B)$; tartib va takror ahamiyatsiz. $\\emptyset = \\{\\}$ — bo'sh to'plam, $|\\emptyset| = 0$. Singlton — bir elementli to'plam; $\\emptyset \\ne \\{\\emptyset\\}$."
+
+M08-SEG-06:
+  objective: "Naiv to'plamlar nazariyasi va Rassel paradoksining mazmunini tushunish."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.1::NAIV TO'PLAMLAR NAZARIYASI"
+      - "M08-L-8.1.1::**GEORG KANTOR (1845"
+      - "M08-L-8.1.1::Georg Kantor Rossiyaning"
+      - "M08-L-8.1.3::**BERTRAN RASSEL (1872"
+      - "M08-L-8.1.3::Bertran Rassel Angliyada"
+  slides_note: "Kantor va Rassel biografiyalari ma'ruzadan olindi (slaydlarda S10, S11); portret fayllari yo'q (M08-GAP-02). Rassel paradoksi ma'ruzada 8.1-mashq 45–46 sifatida berilgan."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [naive_set_theory]
+      prompt: "S11: $S = \\{A \\mid A \\notin A\\}$. Agar $S \\in S$ bo'lsa, nima kelib chiqadi?"
+      options:
+        - {text: "Ta'rif bo'yicha $S \\notin S$ — ziddiyat", correct: true}
+        - {text: "Hech narsa — bu mumkin"}
+        - {text: "$S = \\emptyset$"}
+        - {text: "$S$ — barcha to'plamlar to'plami, muammo yo'q"}
+      feedback:
+        correct: "To'g'ri: ikkala holda ham ziddiyat — bu Rassel paradoksi."
+        incorrect: "$S$ ning elementlari — o'zini o'z ichiga olmaydigan to'plamlar. $S \\in S$ bo'lsa, $S$ o'sha shartni qanoatlantirishi kerak."
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [naive_set_theory]
+      prompt: "S10: bu kursdagi barcha to'plamlar uchun naiv to'plamlar nazariyasi yetarli."
+      answer: true
+      feedback:
+        correct: "To'g'ri: paradokslar „barcha to'plamlar to'plami” kabi juda katta obyektlarda paydo bo'ladi."
+        incorrect: "S10 ning oxirgi gapini qayta o'qing."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [naive_set_theory, contradiction_proof]
+      prompt: "Sartarosh paradoksi: „Qishloq sartaroshi o'zini o'zi soqol olmaydigan barcha erkaklarni soqol oladi”. Sartarosh o'zini soqol oladimi?"
+      options:
+        - {text: "Ikkala javob ham ziddiyatga olib keladi — bunday sartarosh mavjud emas", correct: true}
+        - {text: "Ha, soqol oladi"}
+        - {text: "Yo'q, soqol olmaydi"}
+        - {text: "Bu savol to'plamlarga aloqasiz"}
+      feedback:
+        correct: "To'g'ri: bu Rassel paradoksining kundalik varianti (S11)."
+        incorrect: "Har bir javobni faraz qilib, qarama-qarshilik chiqadimi — tekshiring (7-mavzu)."
+  summary: "Kantorning naiv nazariyasi: „har qanday xossa uchun shu xossali obyektlar to'plami bor”. Rassel paradoksi $S = \\{A \\mid A \\notin A\\}$ uchun $S \\in S$ ham, $S \\notin S$ ham ziddiyat beradi; shuning uchun to'plamlar nazariyasi aksiomalar asosida quriladi."
+
+M08-SEG-07:
+  objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: to'plamni ro'yxat bilan yozish, bo'sh to'plamlar, tenglik, quvvat va ∈ (faqat video)."
+
+M08-SEG-08:
+  objective: "Qismto'plam va xos qismto'plam ta'riflarini qo'llash; A ⊆ B ni isbotlash va rad etish usullarini bilish."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.3::Bir to'plamning elementlari ikkinchi to'plamning"
+    blocks: [M08-L-DEF-8.1-03]
+    paragraphs_after:
+      - "M08-L-8.1.3::Biz $A \\subseteq B$ faqat va faqat"
+      - "M08-L-8.1.3::$A$ to'plam $B$ ning qismto'plami ekanligini ko'rsatish."
+      - "M08-L-8.1.3::1-TEOREMA"
+      - "M08-L-8.1.3::Isbot. Biz $(i)$ ni isbotlaymiz"
+      - "M08-L-8.1.3::$A$ to'plam $B$ ning qismto'plami ekanligini, biroq"
+      - "M08-L-8.1.3::Ikkita to'plam tengligini ko'rsatish."
+  worked_example: M08-L-EX-8.1-09
+  formulas:
+    - {latex: "A \\subseteq B \\iff \\forall x\\,(x \\in A \\rightarrow x \\in B)", label: "Qismto'plam (3-ta'rif)"}
+    - {latex: "\\emptyset \\subseteq S,\\quad S \\subseteq S", label: "1-teorema (S = {1, 2} da tekshirildi)", check: {set_claim: "∅ ⊆ {1, 2}"}}
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [subset]
+      prompt: "8.1-mashq 6 turidagi: $A = \\{2, 4, 6\\}$. Qaysi to'plamlar $A$ ning qismto'plami?"
+      categories: ["A ning qismto'plami", "qismto'plami emas"]
+      items:
+        - {text: "$\\{2, 6\\}$", claim: "{2, 6} ⊆ {2, 4, 6}", answer: "A ning qismto'plami"}
+        - {text: "$\\{4, 6, 8\\}$", claim: "{4, 6, 8} ⊆ {2, 4, 6}", answer: "qismto'plami emas"}
+        - {text: "$\\emptyset$", claim: "∅ ⊆ {2, 4, 6}", answer: "A ning qismto'plami"}
+        - {text: "$\\{2, 4, 6\\}$", claim: "{2, 4, 6} ⊆ {2, 4, 6}", answer: "A ning qismto'plami"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: $\\emptyset \\subseteq A$ va $A \\subseteq A$ har doim (1-teorema); $8 \\notin A$."
+        incorrect: "Har bir elementni $A$ da bor-yo'qligini tekshiring; bitta „ortiqcha” element yetarli."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [subset, counterexample]
+      prompt: "$\\{x \\in \\mathbf Z \\mid x^2 < 50\\} \\subseteq \\mathbf N$ ni rad etish uchun nima yetarli (9-misolga o'xshash)?"
+      options:
+        - {text: "Bitta $x = -1$: $(-1)^2 < 50$, lekin $-1 \\notin \\mathbf N$", correct: true}
+        - {text: "Barcha elementlarni tekshirish"}
+        - {text: "$0 \\in \\mathbf N$ ekanini ko'rsatish"}
+        - {text: "Rad etib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: $A \\not\\subseteq B$ uchun bitta $x \\in A$, $x \\notin B$ yetarli."
+        incorrect: "Qismto'plam emasligini ko'rsatish qoidasini qayta o'qing."
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [subset]
+      prompt: "$\\{1, 2\\} \\subset \\{1, 2\\}$ (xos qismto'plam)."
+      answer: false
+      check: {kind: set_claim, claim: "{1, 2} ⊂ {1, 2}"}
+      feedback:
+        correct: "To'g'ri: $A \\subset B$ uchun $A \\ne B$ ham kerak; $\\{1, 2\\} \\subseteq \\{1, 2\\}$ esa rost."
+        incorrect: "Xos qismto'plam ta'rifi: $A \\subseteq B$ va $A \\ne B$."
+  summary: "$A \\subseteq B \\iff \\forall x (x \\in A \\to x \\in B)$. Isbot: ixtiyoriy $x \\in A$ uchun $x \\in B$. Rad etish: bitta $x \\in A$, $x \\notin B$. Har doim $\\emptyset \\subseteq S$ (bo'sh isbot) va $S \\subseteq S$. $A \\subset B$ — xos: $A \\subseteq B$, $A \\ne B$. $A = B \\iff A \\subseteq B \\wedge B \\subseteq A$."
+
+M08-SEG-09:
+  objective: "∈ (element) va ⊆ (qismto'plam) munosabatlarini elementlari to'plam bo'lgan to'plamlarda farqlash."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.3::To'plamlar o'z elementlari sifatida boshqa to'plamlarga"
+  slides_note: "S16 jadvali ($A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$ uchun beshta tasdiq) — slaydda; LMS da M08-IC-02 vidjetida qayta hisoblanadi."
+  components: [M08-IC-02]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [element_vs_subset]
+      prompt: "$B = \\{1, \\{1\\}, \\{2, 3\\}\\}$. Tasdiqlar rostmi?"
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$1 \\in B$", claim: "1 ∈ {1, {1}, {2, 3}}", answer: "rost"}
+        - {text: "$\\{1\\} \\in B$", claim: "{1} ∈ {1, {1}, {2, 3}}", answer: "rost"}
+        - {text: "$\\{1\\} \\subseteq B$", claim: "{1} ⊆ {1, {1}, {2, 3}}", answer: "rost"}
+        - {text: "$2 \\in B$", claim: "2 ∈ {1, {1}, {2, 3}}", answer: "yolg'on"}
+        - {text: "$\\{2, 3\\} \\subseteq B$", claim: "{2, 3} ⊆ {1, {1}, {2, 3}}", answer: "yolg'on"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: $\\{2, 3\\} \\in B$, lekin $2 \\notin B$, shuning uchun $\\{2, 3\\} \\not\\subseteq B$."
+        incorrect: "$x \\in B$ — $x$ ro'yxatdagi yozuv; $X \\subseteq B$ — $X$ ning har bir elementi ro'yxatda bor."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [element_vs_subset]
+      prompt: "Qaysi to'plam $X$ uchun $X \\in A$ ham, $X \\subseteq A$ ham rost? ($A = \\{3, \\{3\\}\\}$)"
+      options:
+        - {text: "$X = \\{3\\}$", correct: true}
+        - {text: "$X = 3$"}
+        - {text: "$X = \\{\\{3\\}\\}$"}
+        - {text: "$X = \\emptyset$"}
+      feedback:
+        correct: "To'g'ri: $\\{3\\}$ ro'yxatda bor (∈), uning yagona elementi 3 ham ro'yxatda bor (⊆). Bu 8.1-mashq 18 ning javobi."
+        incorrect: "Har bir variant uchun ikkala shartni alohida tekshiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [element_vs_subset]
+      prompt: "$A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$. Talaba: „$a \\in A$, chunki $a$ ro'yxatda ko'rinib turibdi”. Xato qayerda?"
+      options:
+        - {text: "Ro'yxatda $\\{a\\}$ bor, $a$ emas: $A$ ning elementlari — to'plamlar", correct: true}
+        - {text: "Xato yo'q"}
+        - {text: "$a \\in A$, lekin $\\{a\\} \\notin A$"}
+        - {text: "$A$ bo'sh to'plam"}
+      feedback:
+        correct: "To'g'ri (S16): $\\{a\\} \\in A$, lekin $a \\notin A$."
+        incorrect: "$A$ ning to'rtta elementini alohida yozib chiqing."
+  summary: "$x \\in A$ — $x$ $A$ ro'yxatidagi bitta yozuv; $X \\subseteq A$ — $X$ ning har bir elementi ro'yxatda bor. $A = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{a, b\\}\\}$ uchun: $\\{a\\} \\in A$, $a \\notin A$, $\\{\\{a\\}\\} \\subseteq A$; $\\emptyset$ esa ham element, ham qismto'plam."
+
+M08-SEG-10:
+  objective: "Chekli to'plam quvvatini (ichki to'plamlar bo'lsa ham) topish; chekli va cheksiz to'plamni farqlash."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.4::To'plamlar sanash muammolarida"
+    blocks: [M08-L-DEF-8.1-04]
+    paragraphs_after:
+      - "M08-L-8.1.4::Eslatma: Quvvat (kardinallik)"
+    blocks_after: [M08-L-EX-8.1-10, M08-L-EX-8.1-11, M08-L-EX-8.1-12, M08-L-DEF-8.1-05, M08-L-EX-8.1-13]
+  formulas:
+    - {latex: "|\\{1, \\{1, 2\\}, \\{1, 2, 3\\}\\}| = 3", label: "Ichki to'plam — bitta element (S17)", check: {set_claim: "|{1, {1, 2}, {1, 2, 3}}| = 3"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [cardinality]
+      prompt: "$|\\{a, \\{a\\}, \\{a, \\{a\\}\\}\\}|$ = ? (8.1-mashq 19(4))"
+      answer: 3
+      check: {kind: set_card, expr: "|{a, {a}, {a, {a}}}|"}
+      feedback:
+        correct: "To'g'ri: uchta element — $a$, $\\{a\\}$ va $\\{a, \\{a\\}\\}$."
+        incorrect: "Tashqi qavs ichidagi yozuvlarni sanang; ichki to'plam qancha katta bo'lmasin — bitta element."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [cardinality, set_builder]
+      prompt: "$|\\{x \\in \\mathbf Z \\mid x^2 \\le 16\\}|$ = ?"
+      answer: 9
+      check: {kind: set_card, expr: "|{x ∈ {-20..20} | x^2 ≤ 16}|"}
+      feedback:
+        correct: "To'g'ri: $\\{-4, -3, \\dots, 3, 4\\}$ — 9 ta element (manfiylarni ham, 0 ni ham unutmang)."
+        incorrect: "$x^2 \\le 16 \\iff -4 \\le x \\le 4$. Nechta butun son?"
+    - id: E3
+      level: identify
+      type: classify
+      requires: [cardinality]
+      prompt: "To'plam chekli yoki cheksiz?"
+      categories: ["chekli", "cheksiz"]
+      items:
+        - {text: "Ingliz alifbosi harflari", answer: "chekli"}
+        - {text: "$\\mathbf Z^+$", answer: "cheksiz"}
+        - {text: "$\\emptyset$", answer: "chekli"}
+        - {text: "$\\{x \\in \\mathbf R \\mid 0 < x < 1\\}$", answer: "cheksiz"}
+      feedback:
+        correct: "To'g'ri: $|\\emptyset| = 0$ — chekli; $(0, 1)$ oraliqda cheksiz ko'p haqiqiy son bor."
+        incorrect: "4- va 5-ta'riflarni qayta o'qing."
+  summary: "$S$ da aynan $n \\ge 0$ ta turli element bo'lsa, $S$ chekli va $|S| = n$; aks holda cheksiz. $|\\emptyset| = 0$, $|\\{a, \\dots, z\\}| = 26$. Ichki to'plam bitta element sifatida sanaladi: $|\\{a, \\{a\\}\\}| = 2$."
+
+M08-SEG-11:
+  objective: "Daraja to'plamini yozish va |𝒫(S)| = 2ⁿ formulasini qo'llash."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.5::Ko'plab masalalarda to'plamning barcha qismto'plamlarini"
+    blocks: [M08-L-DEF-8.1-06]
+    paragraphs_after:
+      - "M08-L-8.1.5::Agar to'plam $n$ ta elementga ega bo'lsa"
+  worked_example: M08-L-EX-8.1-14
+  formulas:
+    - {latex: "|S| = n \\Rightarrow |\\mathcal P(S)| = 2^n", label: "Daraja to'plami quvvati (n = 5 da tekshirildi)", check: {set_claim: "|P({1, 2, 3, 4, 5})| = 32"}}
+  components: [M08-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [power_set]
+      prompt: "$\\mathcal P(\\{x, y\\})$ ni yozing."
+      answer: "{∅, {x}, {y}, {x, y}}"
+      check: {kind: set_value, expr: "P({x, y})"}
+      feedback:
+        correct: "To'g'ri: $2^2 = 4$ ta qismto'plam, $\\emptyset$ va to'plamning o'zi ham."
+        incorrect: "Har bir element uchun „olamiz/olmaymiz”: 4 ta qismto'plam bo'lishi kerak."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [power_set]
+      prompt: "$|\\mathcal P(\\{1, 2, 3, 4, 5, 6\\})|$ = ?"
+      answer: 64
+      check: {kind: set_card, expr: "|P({1, 2, 3, 4, 5, 6})|"}
+      feedback:
+        correct: "To'g'ri: $2^6 = 64$."
+        incorrect: "$|\\mathcal P(S)| = 2^{|S|}$, $2n$ yoki $n^2$ emas."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [power_set, element_vs_subset]
+      prompt: "Talaba: „$\\mathcal P(\\emptyset) = \\emptyset$, chunki bo'sh to'plamda element yo'q”. To'g'ri javob qaysi?"
+      options:
+        - {text: "$\\mathcal P(\\emptyset) = \\{\\emptyset\\}$ — bo'sh to'plamning bitta qismto'plami bor: o'zi", set: "{∅}", correct: true}
+        - {text: "$\\mathcal P(\\emptyset) = \\emptyset$", set: "∅"}
+        - {text: "$\\mathcal P(\\emptyset) = \\{\\emptyset, \\{\\emptyset\\}\\}$", set: "{∅, {∅}}"}
+        - {text: "$\\mathcal P(\\emptyset)$ aniqlanmagan", set: "{0}"}
+      check: {kind: set_value_options, expr: "P(∅)"}
+      feedback:
+        correct: "To'g'ri (15-misol): $|\\mathcal P(\\emptyset)| = 2^0 = 1$."
+        incorrect: "$\\emptyset \\subseteq \\emptyset$ (1-teorema), demak $\\emptyset \\in \\mathcal P(\\emptyset)$."
+  summary: "$\\mathcal P(S)$ — $S$ ning barcha qismto'plamlari; $|S| = n \\Rightarrow |\\mathcal P(S)| = 2^n$ (har element: olamiz/olmaymiz). $\\mathcal P(\\{0, 1, 2\\})$ da 8 ta element; $\\mathcal P(\\emptyset) = \\{\\emptyset\\}$."
+
+M08-SEG-12:
+  objective: "Tartiblangan n-liklar tengligini va Dekart ko'paytmani yozish; |A × B| = |A|·|B| ni qo'llash."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.6::Ko'pincha majmuadagi elementlarning tartibi"
+    blocks: [M08-L-DEF-8.1-07]
+    paragraphs_after:
+      - "M08-L-8.1.6::Ikkita tartiblangan $n$-lik teng deyiladi"
+      - "M08-L-8.1.6::Keyingi boblarda biz o'rganadigan ko'plab"
+    blocks_after: [M08-L-DEF-8.1-08, M08-L-EX-8.1-17, M08-L-EX-8.1-18, M08-L-DEF-8.1-09, M08-L-EX-8.1-19]
+  worked_example: M08-L-EX-8.1-20
+  formulas:
+    - {latex: "A \\times B = \\{(a, b) \\mid a \\in A \\wedge b \\in B\\}", label: "Dekart ko'paytma (8-ta'rif)"}
+    - {latex: "|A \\times B| = |A| \\cdot |B|", label: "A = {0, 1, 2}, B = {p, q} da tekshirildi", check: {set_claim: "|{0, 1, 2} × {p, q}| = 6"}}
+  components: [M08-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [cartesian_product]
+      prompt: "$A = \\{0, 1\\}$, $B = \\{p, q\\}$. $A \\times B$ ni yozing (juftlik: $(0, p)$)."
+      answer: "{(0, p), (0, q), (1, p), (1, q)}"
+      check: {kind: set_value, expr: "{0, 1} × {p, q}"}
+      feedback:
+        correct: "To'g'ri: $2 \\cdot 2 = 4$ ta juftlik, birinchi koordinata $A$ dan."
+        incorrect: "Har bir $a \\in A$ ni har bir $b \\in B$ bilan juftlang: $(a, b)$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [cartesian_product]
+      prompt: "8.1-mashq 32 dagi to'plamlar: $|A| = 3$, $|B| = 2$, $|C| = 2$. $|C \\times B \\times A|$ = ?"
+      answer: 12
+      check: {kind: set_card, expr: "|{0, 1} × {x, y} × {a, b, c}|"}
+      feedback:
+        correct: "To'g'ri: $2 \\cdot 2 \\cdot 3 = 12$ — tartib soniga ta'sir qilmaydi."
+        incorrect: "$|A_1 \\times \\dots \\times A_n| = |A_1| \\cdots |A_n|$."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [ordered_tuple]
+      prompt: "Teng yoki teng emas?"
+      categories: ["teng", "teng emas"]
+      items:
+        - {text: "$(1, 2)$ va $(2, 1)$", claim: "(1, 2) = (2, 1)", answer: "teng emas"}
+        - {text: "$\\{1, 2\\}$ va $\\{2, 1\\}$", claim: "{1, 2} = {2, 1}", answer: "teng"}
+        - {text: "$(1, 1, 2)$ va $(1, 2)$", claim: "(1, 1, 2) = (1, 2)", answer: "teng emas"}
+        - {text: "$\\{1, 1, 2\\}$ va $\\{1, 2\\}$", claim: "{1, 1, 2} = {1, 2}", answer: "teng"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: n-likda tartib va takror muhim, to'plamda — yo'q."
+        incorrect: "$(a_1, \\dots, a_n) = (b_1, \\dots, b_n) \\iff a_i = b_i$ har bir $i$ uchun."
+  summary: "Tartiblangan n-lik: tartib muhim, $(a, b) \\ne (b, a)$ ($a \\ne b$). $A \\times B = \\{(a, b) \\mid a \\in A, b \\in B\\}$; $|A \\times B| = |A| \\cdot |B|$, $A^n = A \\times \\dots \\times A$. Odatda $A \\times B \\ne B \\times A$ va $(A \\times B) \\times C \\ne A \\times B \\times C$."
+
+M08-SEG-13:
+  objective: "Dekart ko'paytmadan amaliy masalalarda foydalanish va munosabatni uning qismto'plami sifatida tushunish."
+  theory:
+    blocks: [M08-L-EX-8.1-16]
+    paragraphs_after:
+      - "M08-L-8.1.6::$A \\times B$ Dekart ko'paytmasining $R$ qismto'plami"
+      - "M08-L-8.1.6::**RENE DEKART (1596"
+      - "M08-L-8.1.6::Rene Dekart Fransiyaning"
+  worked_example: M08-L-EX-8.1-21
+  slides_note: "Rene Dekart biografiyasi ma'ruzadan olindi (slaydda S20); „talaba–kurs” keysi (S20, $|T| = 300$, $|K| = 40$) faqat slaydda; portret fayli yo'q (M08-GAP-02)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [cartesian_product, relation_intro]
+      prompt: "S20 keysi: 300 talaba va 40 kurs. Nechta mumkin bo'lgan „talaba–kurs” yozuvi bor?"
+      answer: 12000
+      check: {kind: num_value, expr: "300 * 40"}
+      feedback:
+        correct: "To'g'ri: $|T \\times K| = 300 \\cdot 40 = 12\\,000$."
+        incorrect: "$|T \\times K| = |T| \\cdot |K|$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [relation_intro]
+      prompt: "21-misol: $\\{0, 1, 2, 3\\}$ dagi „$a \\le b$” munosabatida nechta juftlik bor?"
+      answer: 10
+      check: {kind: set_card, expr: "|{(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)}|"}
+      feedback:
+        correct: "To'g'ri: $4 + 3 + 2 + 1 = 10$."
+        incorrect: "$a = 0$ uchun 4 ta, $a = 1$ uchun 3 ta … juftlik."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [relation_intro]
+      prompt: "SQL dagi `CROSS JOIN` (S20) qaysi amalga mos?"
+      options:
+        - {text: "Dekart ko'paytma", correct: true}
+        - {text: "Kesishma"}
+        - {text: "Birlashma"}
+        - {text: "Daraja to'plami"}
+      feedback:
+        correct: "To'g'ri: har bir qatorni har bir qator bilan juftlaydi."
+        incorrect: "CROSS JOIN natijasidagi qatorlar soni — ikki jadval qatorlari sonining ko'paytmasi."
+  summary: "$A \\times B$ — barcha mumkin bo'lgan juftliklar (masalan, „talaba–kurs”); haqiqiy jadval esa uning qismto'plami — munosabat $R \\subseteq A \\times B$. Masalan, „$\\le$” munosabati $\\{0, 1, 2, 3\\}$ da 10 ta juftlikdan iborat."
+
+M08-SEG-14:
+  objective: "Kvantorlarni to'plam belgilari bilan yozish va predikatning rostlik to'plamini topish."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.7::Ba'zida biz ma'lum bir belgilashdan foydalanib"
+      - "M08-L-8.1.8::Endi biz to'plamlar nazariyasi va predikatlar mantiqiga"
+    blocks_after: [M08-L-EX-8.1-23]
+    paragraphs_after:
+      - "M08-L-8.1.8::Shunga e'tibor beringki"
+  worked_example: M08-L-EX-8.1-22
+  components: [M08-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [truth_set]
+      prompt: "Soha $\\{-5, \\dots, 5\\}$. $P(x)$: „$x^3 \\ge 1$” predikatining rostlik to'plamini yozing."
+      answer: "{1, 2, 3, 4, 5}"
+      check: {kind: set_value, expr: "{x ∈ {-5..5} | x^3 ≥ 1}"}
+      feedback:
+        correct: "To'g'ri: $x^3 \\ge 1 \\iff x \\ge 1$."
+        incorrect: "$x = 0$ da $0 \\ge 1$ yolg'on; manfiylarda kub manfiy."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [truth_set, universal_quantifier, existential_quantifier]
+      prompt: "Soha $D$. $P$ ning rostlik to'plami $D$ ning o'zi bo'lsa, nima deyish mumkin?"
+      options:
+        - {text: "$\\forall x\\,P(x)$ rost (demak $\\exists x\\,P(x)$ ham, agar $D \\ne \\emptyset$)", correct: true}
+        - {text: "Faqat $\\exists x\\,P(x)$ rost"}
+        - {text: "$\\forall x\\,P(x)$ yolg'on"}
+        - {text: "Hech narsa deyib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: $\\forall x P(x)$ ⇔ rostlik to'plami $= D$; $\\exists x P(x)$ ⇔ rostlik to'plami $\\ne \\emptyset$."
+        incorrect: "8.1.8 ning oxirgi xatboshisini qayta o'qing."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [truth_set, restricted_quantifier]
+      prompt: "8.1-mashq 42 turidagi tasdiqlar rostmi?"
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\exists x \\in \\mathbf Z\\,(x + 1 > x)$", answer: "rost"}
+        - {text: "$\\forall x \\in \\mathbf Z\\,(x^2 \\in \\mathbf Z)$", answer: "rost"}
+        - {text: "$\\forall x \\in \\mathbf Z\\,(x > 0 \\vee x < 0)$", answer: "yolg'on"}
+        - {text: "$\\exists x \\in \\mathbf Z\\,(x^2 = 3)$", answer: "yolg'on"}
+      feedback:
+        correct: "To'g'ri: $x = 0$ — uchinchi tasdiq uchun kontrmisol; $x^2 = 3$ ning butun ildizi yo'q."
+        incorrect: "Har birida kontrmisol yoki guvoh qidiring."
+  summary: "$\\forall x \\in S\\,P(x) \\equiv \\forall x (x \\in S \\to P(x))$, $\\exists x \\in S\\,P(x) \\equiv \\exists x (x \\in S \\wedge P(x))$. Rostlik to'plami $\\{x \\in D \\mid P(x)\\}$: $\\forall x P(x)$ rost ⇔ u $D$ ga teng; $\\exists x P(x)$ rost ⇔ u bo'sh emas."
+
+M08-SEG-15:
+  objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: qismto'plamlar soni, daraja to'plami va Dekart ko'paytma (faqat video)."
+
+M08-SEG-16:
+  objective: "Birlashma va kesishmani topish, dizyunkt to'plamlarni aniqlash."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.1::Ikki yoki undan ortiq to'plamlar ko'plab turli yo'llar"
+    blocks: [M08-L-DEF-8.2-01]
+    paragraphs_after:
+      - "M08-L-8.2.1::$x$ element $A$ va $B$ to'plamlar birlashmasiga"
+    blocks_after: [M08-L-EX-8.2-01, M08-L-EX-8.2-02, M08-L-DEF-8.2-02]
+  worked_example: M08-L-EX-8.2-03
+  formulas:
+    - {latex: "A \\cup B = \\{x \\mid x \\in A \\vee x \\in B\\}", label: "Birlashma"}
+    - {latex: "A \\cap B = \\{x \\mid x \\in A \\wedge x \\in B\\}", label: "Kesishma"}
+    - {latex: "\\{1, 3, 5\\} \\cup \\{1, 2, 3\\} = \\{1, 2, 3, 5\\}", label: "1-misol", check: {set_claim: "{1, 3, 5} ∪ {1, 2, 3} = {1, 2, 3, 5}"}}
+  components: [M08-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [union_intersection]
+      prompt: "8.2-mashq 3: $A = \\{1, 2, 3, 4, 5\\}$, $B = \\{0, 3, 6\\}$. $A \\cup B$ ni yozing."
+      answer: "{0, 1, 2, 3, 4, 5, 6}"
+      check: {kind: set_value, expr: "{1, 2, 3, 4, 5} ∪ {0, 3, 6}"}
+      feedback:
+        correct: "To'g'ri: kamida bittasida bor elementlar, 3 bir marta yoziladi."
+        incorrect: "Ikkala to'plam elementlarini birga yozing, takrorlamasdan."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [union_intersection]
+      prompt: "Shu to'plamlar uchun $A \\cap B$ ni yozing."
+      answer: "{3}"
+      check: {kind: set_value, expr: "{1, 2, 3, 4, 5} ∩ {0, 3, 6}"}
+      feedback:
+        correct: "To'g'ri: ikkalasida ham faqat 3 bor."
+        incorrect: "Ikkala to'plamda ham bor elementlarni qidiring."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [union_intersection]
+      prompt: "Juftliklar dizyunktmi (kesishmasi bo'shmi)?"
+      categories: ["dizyunkt", "dizyunkt emas"]
+      items:
+        - {text: "$\\{1, 3, 5, 7, 9\\}$ va $\\{2, 4, 6, 8, 10\\}$", claim: "{1, 3, 5, 7, 9} ∩ {2, 4, 6, 8, 10} = ∅", answer: "dizyunkt"}
+        - {text: "$\\{a, b\\}$ va $\\{b, c\\}$", claim: "{a, b} ∩ {b, c} = ∅", answer: "dizyunkt emas"}
+        - {text: "$\\emptyset$ va $\\{1\\}$", claim: "∅ ∩ {1} = ∅", answer: "dizyunkt"}
+        - {text: "$\\{\\emptyset\\}$ va $\\{\\emptyset, 1\\}$", claim: "{∅} ∩ {∅, 1} = ∅", answer: "dizyunkt emas"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: $\\{\\emptyset\\}$ va $\\{\\emptyset, 1\\}$ ning umumiy elementi — $\\emptyset$."
+        incorrect: "Dizyunkt — kesishma bo'sh, ya'ni umumiy element yo'q (3-ta'rif)."
+  summary: "$A \\cup B$ — kamida bittasida bor elementlar ($\\vee$), $A \\cap B$ — ikkalasida bor elementlar ($\\wedge$). $A \\cap B = \\emptyset$ bo'lsa — dizyunkt (5-misol: toq va juft sonlar)."
+
+M08-SEG-17:
+  objective: "Ayirma, to'ldiruvchi va simmetrik ayirmani topish; A − B = A ∩ B̄ ni tushunish."
+  theory:
+    blocks: [M08-L-DEF-8.2-04]
+    paragraphs_after:
+      - "M08-L-8.2.1::Eslatma: $A$ va $B$ to'plamlar ayirmasi"
+    blocks_after: [M08-L-EX-8.2-06, M08-L-DEF-8.2-05, M08-L-EX-8.2-08, M08-L-EX-8.2-09]
+  worked_example: M08-L-EX-8.2-07
+  formulas:
+    - {latex: "A - B = A \\cap \\overline{B}", label: "Ayirma to'ldiruvchi orqali", check: {set_a: "A − B", set_b: "A ∩ B'"}}
+    - {latex: "A \\oplus B = (A - B) \\cup (B - A)", label: "Simmetrik ayirma (S26)", check: {set_a: "A ⊕ B", set_b: "(A − B) ∪ (B − A)"}}
+  slides_note: "Simmetrik ayirma $A \\oplus B$ faqat slaydda (S26) ta'riflangan — ma'ruzada yo'q (M08-GAP-03)."
+  components: [M08-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [difference_complement]
+      prompt: "8.2-mashq 4: $A = \\{a, b, c, d, e\\}$, $B = \\{a, b, c, d, e, f, g, h\\}$. $B - A$ ni yozing."
+      answer: "{f, g, h}"
+      check: {kind: set_value, expr: "{a, b, c, d, e, f, g, h} − {a, b, c, d, e}"}
+      feedback:
+        correct: "To'g'ri: $B$ da bor, $A$ da yo'q elementlar. ($A - B = \\emptyset$, chunki $A \\subseteq B$.)"
+        incorrect: "$B - A = \\{x \\mid x \\in B \\wedge x \\notin A\\}$."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [difference_complement]
+      prompt: "$U = \\{1, 2, \\dots, 8\\}$, $A = \\{2, 3, 5, 7\\}$. $\\overline A$ ni yozing."
+      env: {U: "{1..8}", A: "{2, 3, 5, 7}"}
+      answer: "{1, 4, 6, 8}"
+      check: {kind: set_value, expr: "A'"}
+      feedback:
+        correct: "To'g'ri: $\\overline A = U - A$."
+        incorrect: "$U$ ning $A$ ga kirmagan elementlarini yozing."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [difference_complement]
+      prompt: "$\\{2, 4, 6, 8\\} \\oplus \\{4, 8, 12\\}$ = ?"
+      options:
+        - {text: "$\\{2, 6, 12\\}$", set: "{2, 6, 12}", correct: true}
+        - {text: "$\\{4, 8\\}$", set: "{4, 8}"}
+        - {text: "$\\{2, 6\\}$", set: "{2, 6}"}
+        - {text: "$\\{2, 4, 6, 8, 12\\}$", set: "{2, 4, 6, 8, 12}"}
+      check: {kind: set_value_options, expr: "{2, 4, 6, 8} ⊕ {4, 8, 12}"}
+      feedback:
+        correct: "To'g'ri: aynan bittasida bor elementlar — XOR kabi."
+        incorrect: "$A \\oplus B = (A - B) \\cup (B - A)$: kesishmadagilar kirmaydi."
+  summary: "$A - B = \\{x \\mid x \\in A \\wedge x \\notin B\\} = A \\cap \\overline B$; $\\overline A = U - A$; $A \\oplus B = (A - B) \\cup (B - A)$. Mantiq bilan moslik: $\\cup \\leftrightarrow \\vee$, $\\cap \\leftrightarrow \\wedge$, to'ldiruvchi $\\leftrightarrow \\neg$, $\\oplus \\leftrightarrow$ XOR."
+
+M08-SEG-18:
+  objective: "Venn diagrammasida to'plamlar va amallar natijasini tasvirlash."
+  theory:
+    paragraphs:
+      - "M08-L-8.1.2::To'plamlarni 1881 yilda"
+      - "M08-L-8.1.3::**JON VENN (1834"
+      - "M08-L-8.1.3::Jon Venn 1834 yilda"
+  worked_example: M08-L-EX-8.1-07
+  slides_note: "Jon Venn biografiyasi ma'ruzadan olindi (slaydda S27); portret fayli yo'q (M08-GAP-02)."
+  components: [M08-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [venn_diagram]
+      prompt: "Venn diagrammasida to'g'ri to'rtburchak nimani bildiradi?"
+      options:
+        - {text: "Universal to'plam $U$", correct: true}
+        - {text: "Bo'sh to'plam"}
+        - {text: "Kesishma"}
+        - {text: "Daraja to'plami"}
+      feedback:
+        correct: "To'g'ri: to'rtburchak — $U$, doiralar — to'plamlar, bo'yalgan soha — natija."
+        incorrect: "8.1.2 ning birinchi xatboshisini qayta o'qing."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [venn_diagram, difference_complement]
+      prompt: "Ikki doirali diagrammada faqat $A$ doirasining $B$ bilan kesishmaydigan qismi bo'yalgan. Bu qaysi to'plam?"
+      options:
+        - {text: "$A - B$", expr: "A − B", correct: true}
+        - {text: "$A \\cap B$", expr: "A ∩ B"}
+        - {text: "$A \\oplus B$", expr: "A ⊕ B"}
+        - {text: "$\\overline B$", expr: "B'"}
+      check: {kind: set_identity_options, target: "A ∩ B'"}
+      feedback:
+        correct: "To'g'ri: $A$ da bor, $B$ da yo'q — $A - B = A \\cap \\overline B$."
+        incorrect: "Vidjetda har bir variantni bo'yab ko'ring."
+    - id: E3
+      level: transfer
+      type: true_false
+      requires: [venn_diagram]
+      prompt: "S27: Venn diagrammasi to'plam ayniyatining isboti bo'la oladi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: diagramma — tekshirish va taxmin uchun vosita; isbot uchun qismto'plam usuli yoki mansublik jadvali kerak."
+        incorrect: "S27 ning oxirgi gapini qayta o'qing."
+  summary: "Venn diagrammasi: to'rtburchak — $U$, doiralar — to'plamlar, bo'yalgan soha — amal natijasi (1881, Jon Venn). U ayniyatni tekshirish va taxmin qilishga yordam beradi, lekin o'zi isbot emas."
+
+M08-SEG-19:
+  objective: "Ikki to'plam uchun kiritish–chiqarish formulasini qo'llash."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.1::Biz ko'pincha ikkita chekli"
+      - "M08-L-8.2.1::Ushbu natijani ixtiyoriy sondagi"
+  formulas:
+    - {latex: "|A \\cup B| = |A| + |B| - |A \\cap B|", label: "Kiritish–chiqarish (A = {1, 2, 3, 4}, B = {3, 4, 5} da tekshirildi)", check: {set_claim: "|{1, 2, 3, 4} ∪ {3, 4, 5}| = 5"}}
+  slides_note: "S28 dagi talabalar misoli faqat slaydda (ma’ruzada yo‘q)."
+  components: [M08-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [inclusion_exclusion]
+      prompt: "S39: $|A| = 4$, $|B| = 6$, $|A \\cap B| = 2$. $|A \\cup B|$ = ?"
+      answer: 8
+      check: {kind: num_value, expr: "4 + 6 - 2"}
+      feedback:
+        correct: "To'g'ri: $4 + 6 - 2 = 8$."
+        incorrect: "Kesishma ikki marta sanaladi — bir marta ayiring."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [inclusion_exclusion]
+      prompt: "Kursda 60 talaba bor: 35 tasi shaxmat, 28 tasi futbol to'garagida, 12 tasi ikkalasida. Hech bir to'garakka qatnashmaydiganlar nechta?"
+      answer: 9
+      check: {kind: num_value, expr: "60 - (35 + 28 - 12)"}
+      feedback:
+        correct: "To'g'ri: $35 + 28 - 12 = 51$, $60 - 51 = 9$."
+        incorrect: "Avval $|A \\cup B|$ ni toping, keyin uni umumiy sondan ayiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [inclusion_exclusion]
+      prompt: "Shu masalada talaba: „$35 + 28 = 63 > 60$, demak masala xato”. Nima deysiz?"
+      options:
+        - {text: "Masala to'g'ri: 12 ta ikkala to'garakdagi talaba ikki marta sanalgan", correct: true}
+        - {text: "Talaba haq — ma'lumotlar ziddiyatli"}
+        - {text: "Javob $60 - 63 = -3$"}
+        - {text: "$|A \\cup B| = 63$"}
+      feedback:
+        correct: "To'g'ri: $|A| + |B|$ kesishmani ikki marta sanaydi, shuning uchun u $|U|$ dan oshishi mumkin."
+        incorrect: "$|A| + |B|$ va $|A \\cup B|$ ning farqi nimada?"
+  summary: "$|A \\cup B| = |A| + |B| - |A \\cap B|$: $|A| + |B|$ kesishmadagi har bir elementni ikki marta sanaydi. Hech biriga tegishli bo'lmaganlar: $|U| - |A \\cup B|$; faqat $A$: $|A| - |A \\cap B|$."
+
+M08-SEG-20:
+  objective: "Asosiy to'plam ayniyatlarini bilish va ularni mantiqiy teng kuchliliklar bilan bog'lash."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.2::8.2.1-jadvalda to'plamlar uchun"
+    blocks: [M08-L-TAB-8.2.1]
+  formulas:
+    - {latex: "\\overline{A \\cap B} = \\overline A \\cup \\overline B", label: "De Morgan", check: {set_a: "(A ∩ B)'", set_b: "A' ∪ B'"}}
+    - {latex: "\\overline{A \\cup B} = \\overline A \\cap \\overline B", label: "De Morgan", check: {set_a: "(A ∪ B)'", set_b: "A' ∩ B'"}}
+    - {latex: "A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)", label: "Distributivlik", check: {set_a: "A ∪ (B ∩ C)", set_b: "(A ∪ B) ∩ (A ∪ C)"}}
+    - {latex: "A \\cup (A \\cap B) = A", label: "Yutilish", check: {set_a: "A ∪ (A ∩ B)", set_b: "A"}}
+    - {latex: "A \\cup \\overline A = U,\\quad A \\cap \\overline A = \\emptyset", label: "To'ldiruvchi qonunlari", check: {set_a: "A ∩ A'", set_b: "∅"}}
+  components: [M08-IC-06]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [set_identities]
+      prompt: "Ayniyatni nomi bilan moslang."
+      categories: ["De Morgan", "Yutilish", "Distributivlik", "Ustunlik"]
+      items:
+        - {text: "$A \\cap (A \\cup B) = A$", answer: "Yutilish"}
+        - {text: "$\\overline{A \\cup B} = \\overline A \\cap \\overline B$", answer: "De Morgan"}
+        - {text: "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$", answer: "Distributivlik"}
+        - {text: "$A \\cap \\emptyset = \\emptyset$", answer: "Ustunlik"}
+      feedback:
+        correct: "To'g'ri (8.2.1-jadval)."
+        incorrect: "8.2.1-jadvalning „Nomi” ustunini qayta qarang."
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [set_identities, de_morgan]
+      prompt: "S30: $U \\leftrightarrow \\mathbf T$, $\\emptyset \\leftrightarrow \\mathbf F$, $\\cup \\leftrightarrow \\vee$, $\\cap \\leftrightarrow \\wedge$, to'ldiruvchi $\\leftrightarrow \\neg$. $\\overline{A \\cap B} = \\overline A \\cup \\overline B$ ning o'ng tomoniga mos mantiqiy formulani $p$ ($x \\in A$) va $q$ ($x \\in B$) bilan yozing."
+      formula: "¬(p ∧ q)"
+      answer: "¬p ∨ ¬q"
+      variables: [p, q]
+      match: structure
+      feedback:
+        correct: "To'g'ri: bu mantiqdagi De Morgan qonuni (2-mavzu)."
+        incorrect: "$\\overline A \\to \\neg p$, $\\cup \\to \\vee$."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [set_identities]
+      prompt: "Ayniyatmi (har qanday $A, B, C$ uchun)?"
+      categories: ["ayniyat", "ayniyat emas"]
+      items:
+        - {text: "$A \\cup U = U$", a: "A ∪ U", b: "U", answer: "ayniyat"}
+        - {text: "$A \\cap (B \\cup C) = (A \\cap B) \\cup C$", a: "A ∩ (B ∪ C)", b: "(A ∩ B) ∪ C", answer: "ayniyat emas"}
+        - {text: "$A - B = B - A$", a: "A − B", b: "B − A", answer: "ayniyat emas"}
+        - {text: "$\\overline{\\overline A} = A$", a: "(A')'", b: "A", answer: "ayniyat"}
+      check: {kind: set_identity_pairs}
+      feedback:
+        correct: "To'g'ri: ayirma kommutativ emas; $(A \\cap B) \\cup C$ da $C$ ning $A$ dan tashqaridagi qismi ortiqcha."
+        incorrect: "Vidjetda ikkala tomonni solishtirib ko'ring."
+  summary: "To'plam ayniyatlari (8.2.1-jadval): ayniyat, ustunlik, idempotentlik, ikki karra to'ldirish, kommutativlik, assotsiativlik, distributivlik, De Morgan, yutilish, to'ldiruvchi qonunlari. Ular mantiqiy teng kuchliliklar bilan bir xil: $U \\leftrightarrow \\mathbf T$, $\\emptyset \\leftrightarrow \\mathbf F$ — ikkalasi Bul algebrasi."
+
+M08-SEG-21:
+  objective: "To'plam ayniyatini uch usulda isbotlash: qismto'plam usuli, mansublik jadvali, ma'lum ayniyatlar zanjiri."
+  theory:
+    blocks: [M08-L-EX-8.2-10, M08-L-EX-8.2-11]
+    paragraphs_after:
+      - "M08-L-8.2.2::To'plam ayniyatlarini mansublik jadvallari"
+    blocks_after: [M08-L-EX-8.2-13, M08-L-TAB-8.2.2, M08-L-TAB-8.2.3]
+  worked_example: M08-L-EX-8.2-14
+  formulas:
+    - {latex: "\\overline{A \\cup (B \\cap C)} = (\\overline C \\cup \\overline B) \\cap \\overline A", label: "14-misol", check: {set_a: "(A ∪ (B ∩ C))'", set_b: "(C' ∪ B') ∩ A'"}}
+  components: [M08-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [identity_proofs]
+      prompt: "Uch to'plam ($A$, $B$, $C$) uchun mansublik jadvalida nechta qator bo'ladi?"
+      answer: 8
+      check: {kind: num_value, expr: "2^3"}
+      feedback:
+        correct: "To'g'ri: har bir to'plam uchun 1 yoki 0 — $2^3 = 8$ qator (8.2.2-jadval)."
+        incorrect: "Bu mantiqdagi rostlik jadvali qatorlari soni bilan bir xil."
+    - id: E2
+      level: apply
+      type: order_steps
+      requires: [identity_proofs, de_morgan]
+      prompt: "8.2-mashq 15(1) turidagi: $\\overline{A \\cup B} = \\overline A \\cap \\overline B$ ning „$\\subseteq$” qismini isbotlash qadamlarini tartiblang."
+      steps:
+        - {text: "$x \\in \\overline{A \\cup B}$ bo'lsin."}
+        - {text: "Demak $x \\notin A \\cup B$, ya'ni $\\neg(x \\in A \\vee x \\in B)$."}
+        - {text: "Mantiqdagi De Morgan: $x \\notin A$ va $x \\notin B$."}
+        - {text: "Ya'ni $x \\in \\overline A$ va $x \\in \\overline B$, demak $x \\in \\overline A \\cap \\overline B$."}
+      feedback:
+        correct: "To'g'ri: bu 10-misoldagi qismto'plam usuli. Teskari yo'nalish ham xuddi shunday."
+        incorrect: "Ta'rifdan boshlang: chap tomonga tegishli ixtiyoriy $x$."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [identity_proofs]
+      prompt: "8.2-mashq 20(5): $(B - A) \\cup (C - A)$ qaysi to'plamga teng?"
+      options:
+        - {text: "$(B \\cup C) - A$", expr: "(B ∪ C) − A", correct: true}
+        - {text: "$(B \\cap C) - A$", expr: "(B ∩ C) − A"}
+        - {text: "$B \\cup (C - A)$", expr: "B ∪ (C − A)"}
+        - {text: "$A - (B \\cup C)$", expr: "A − (B ∪ C)"}
+      check: {kind: set_identity_options, target: "(B − A) ∪ (C − A)"}
+      feedback:
+        correct: "To'g'ri: $(B \\cap \\overline A) \\cup (C \\cap \\overline A) = (B \\cup C) \\cap \\overline A$ — distributivlik."
+        incorrect: "$X - A = X \\cap \\overline A$ ni qo'llab, distributivlikdan foydalaning."
+  summary: "Ayniyatni isbotlash: (1) qismto'plam usuli — har bir tomon ikkinchisining qismto'plami; (2) mansublik jadvali — barcha $2^n$ qatorda ustunlar bir xil; (3) ma'lum ayniyatlar zanjiri (14-misol: De Morgan, kommutativlik)."
+
+M08-SEG-22:
+  objective: "Umumlashgan birlashma va kesishmani chekli va cheksiz oilalar uchun topish."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.3::To'plamlarning birlashma va kesishmalari assotsiativ"
+    blocks: [M08-L-EX-8.2-15]
+    paragraphs_after:
+      - "M08-L-8.2.3::Biz ushbu amallarni ixtiyoriy"
+    blocks_after: [M08-L-DEF-8.2-06, M08-L-DEF-8.2-07, M08-L-EX-8.2-16]
+  worked_example: M08-L-EX-8.2-17
+  formulas:
+    - {latex: "A \\cup B \\cup C = \\{0, 1, 2, 3, 4, 6, 8, 9\\}", label: "15-misol", check: {set_claim: "{0, 2, 4, 6, 8} ∪ {0, 1, 2, 3, 4} ∪ {0, 3, 6, 9} = {0, 1, 2, 3, 4, 6, 8, 9}"}}
+    - {latex: "A \\cap B \\cap C = \\{0\\}", label: "15-misol", check: {set_claim: "{0, 2, 4, 6, 8} ∩ {0, 1, 2, 3, 4} ∩ {0, 3, 6, 9} = {0}"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [generalized_ops]
+      prompt: "$A_i = \\{i, i + 1, \\dots, 6\\}$, $i = 1, 2, 3, 4$. $\\bigcap_{i=1}^{4} A_i$ ni yozing."
+      answer: "{4, 5, 6}"
+      check: {kind: set_value, expr: "{1..6} ∩ {2..6} ∩ {3..6} ∩ {4..6}"}
+      feedback:
+        correct: "To'g'ri: kesishma — eng kichik to'plam $A_4$."
+        incorrect: "Barcha $A_i$ larda bor elementlar: $A_1 \\supseteq A_2 \\supseteq A_3 \\supseteq A_4$."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [generalized_ops]
+      prompt: "$A_i = \\{1, 2, \\dots, i\\}$, $i = 1, 2, 3, \\dots$ (17-misol). $\\bigcup_{i=1}^{\\infty} A_i$ = ?"
+      options:
+        - {text: "$\\mathbf Z^+$", correct: true}
+        - {text: "$\\{1\\}$"}
+        - {text: "$\\emptyset$"}
+        - {text: "$\\mathbf N$"}
+      feedback:
+        correct: "To'g'ri: har bir $n$ kamida $A_n$ da bor; 0 esa hech birida yo'q."
+        incorrect: "Qaysi sonlar hech bo'lmaganda bitta $A_i$ ga tushadi? 0 tushadimi?"
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [generalized_ops]
+      prompt: "17-misolda $\\bigcap_{i=1}^{\\infty} A_i = \\{1\\}$, chunki $1$ barcha $A_i$ larda bor, $2 \\notin A_1$."
+      answer: true
+      feedback:
+        correct: "To'g'ri (S32)."
+        incorrect: "$A_1 = \\{1\\}$ — kesishma undan katta bo'la olmaydi."
+  summary: "Birlashma va kesishma assotsiativ, shuning uchun $A \\cup B \\cup C$ qavssiz yoziladi. $\\bigcup_{i} A_i$ — kamida bitta $A_i$ da bor, $\\bigcap_i A_i$ — barcha $A_i$ larda bor elementlar; cheksiz oilalarda ham xuddi shunday."
+
+M08-SEG-23:
+  objective: "Chekli universal to'plam qismto'plamlarini bit satri bilan yozish va amallarni bitli amallar bilan bajarish."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.4::Kompyuter yordamida to'plamlarni"
+      - "M08-L-8.2.4::Faraz qilaylik, $U$ universal to'plam chekli"
+    blocks: [M08-L-EX-8.2-18, M08-L-EX-8.2-19]
+    paragraphs_after:
+      - "M08-L-8.2.4::Ikkita to'plamning birlashmasi va kesishmasi uchun bit"
+  worked_example: M08-L-EX-8.2-20
+  components: [M08-IC-07]
+  exercises:
+    - id: E1
+      level: apply
+      type: bitwise
+      requires: [bit_strings, bitwise_ops]
+      prompt: "$U = \\{1, \\dots, 10\\}$. Juft sonlar (01 0101 0101) va $\\{1, 2, 3, 4, 5, 6\\}$ (11 1111 0000) kesishmasi bit satri:"
+      x: "0101010101"
+      y: "1111110000"
+      op: "AND"
+      answer: "0101010000"
+      feedback:
+        correct: "To'g'ri: $\\{2, 4, 6\\}$."
+        incorrect: "Kesishma — bitli AND: ikkala satrda ham 1 bo'lgan o'rinlar."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [bit_strings]
+      prompt: "$U = \\{1, \\dots, 10\\}$. Bit satri 00 1001 0011 qaysi to'plamni bildiradi?"
+      answer: "{3, 6, 9, 10}"
+      check: {kind: set_value, expr: "{3, 6, 9, 10}"}
+      feedback:
+        correct: "To'g'ri: 1 lar 3-, 6-, 9- va 10-o'rinlarda."
+        incorrect: "Chapdan sanang: $i$-bit 1 bo'lsa, $i \\in A$."
+    - id: E3
+      level: identify
+      type: classify
+      requires: [bit_strings]
+      prompt: "To'plam amaliga mos bitli amal:"
+      categories: ["OR", "AND", "NOT", "XOR"]
+      items:
+        - {text: "$A \\cup B$", answer: "OR"}
+        - {text: "$A \\cap B$", answer: "AND"}
+        - {text: "$\\overline A$", answer: "NOT"}
+        - {text: "$A \\oplus B$", answer: "XOR"}
+      feedback:
+        correct: "To'g'ri (S33)."
+        incorrect: "Mantiqiy moslikni eslang: $\\cup \\leftrightarrow \\vee$, $\\cap \\leftrightarrow \\wedge$."
+  summary: "$U = \\{a_1, \\dots, a_n\\}$ tartiblangan bo'lsa, $A \\subseteq U$ — $n$ bitli satr ($a_i \\in A$ ⇔ $i$-bit 1). To'ldiruvchi — barcha bitlarni teskarilash, birlashma — OR, kesishma — AND, simmetrik ayirma — XOR."
+
+M08-SEG-24:
+  objective: "Bit maskalarini (chmod huquqlari) to'plam amallari sifatida talqin qilish."
+  theory: {}
+  slides_note: "Butun segment slaydga asoslangan (S34): chmod 754, 64 bitli so'z va Python set amallari. Ma'ruzada bu keys yo'q."
+  components: [M08-IC-08]
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [bitmask_case, bit_strings]
+      prompt: "$U = \\{r, w, x\\}$ (tartibi r, w, x). chmod raqami 6 = 110 qaysi huquqlar to'plami?"
+      answer: "{r, w}"
+      check: {kind: set_value, expr: "{r, w}"}
+      feedback:
+        correct: "To'g'ri: o'qish va yozish, bajarish yo'q."
+        incorrect: "110: r = 1, w = 1, x = 0."
+    - id: E2
+      level: apply
+      type: bitwise
+      requires: [bitmask_case, bitwise_ops]
+      prompt: "chmod 750: guruh (101) va egasi (111) huquqlarining kesishmasi bit satri:"
+      x: "101"
+      y: "111"
+      op: "AND"
+      answer: "101"
+      feedback:
+        correct: "To'g'ri: $\\{r, x\\}$ — guruh huquqlari egasinikining qismto'plami."
+        incorrect: "AND: ikkalasida ham 1 bo'lgan o'rinlar."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [bitmask_case]
+      prompt: "S34: Python da `A & B` qaysi to'plam amali?"
+      options:
+        - {text: "Kesishma", correct: true}
+        - {text: "Birlashma"}
+        - {text: "Ayirma"}
+        - {text: "Simmetrik ayirma"}
+      feedback:
+        correct: "To'g'ri: `|` — birlashma, `&` — kesishma, `-` — ayirma, `^` — simmetrik ayirma."
+        incorrect: "Bitli AND ham `&` bilan yoziladi."
+  summary: "Huquqlar $U = \\{r, w, x\\}$ ning qismto'plami: chmod raqamining har bir sakkizlik raqami — 3 bitli satr (7 = 111, 5 = 101, 4 = 100). Umumiy huquqlar — AND, 64 elementli $U$ — bitta 64 bitli so'z; Python: `|`, `&`, `-`, `^`."
+
+M08-SEG-25:
+  objective: "Multito'plam tushunchasi va ular ustidagi amallarni (max, min, ayirma, yig'indi) bajarish."
+  theory:
+    paragraphs:
+      - "M08-L-8.2.5::Ba'zida tartiblanmagan kolleksiyada"
+      - "M08-L-8.2.5::Faraz qilaylik, $P$ va $Q$ multito'plamlar bo'lsin."
+      - "M08-L-8.2.5::**BXASKARACHARYA (1114"
+      - "M08-L-8.2.5::Bxaskaracharya Hindistonning"
+  worked_example: M08-L-EX-8.2-21
+  slides_note: "Bxaskaracharya biografiyasi ma'ruzadan olindi (slaydda S35, N. G. de Bruijn bilan); portret fayli yo'q (M08-GAP-02)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [multiset]
+      prompt: "$P = \\{2 \\cdot a, 5 \\cdot b\\}$, $Q = \\{4 \\cdot a, 1 \\cdot b, 3 \\cdot c\\}$. $P \\cup Q$ da $a$ ning karraliligi?"
+      answer: 4
+      check: {kind: num_value, expr: "max(2, 4)"}
+      feedback:
+        correct: "To'g'ri: birlashma — maksimum."
+        incorrect: "Birlashmada karralilik $\\max(m_P, m_Q)$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [multiset]
+      prompt: "Shu $P$, $Q$ uchun $P - Q$ da $b$ ning karraliligi?"
+      answer: 4
+      check: {kind: num_value, expr: "max(5 - 1, 0)"}
+      feedback:
+        correct: "To'g'ri: $\\max(5 - 1, 0) = 4$."
+        incorrect: "Ayirmada karralilik $\\max(m_P - m_Q, 0)$."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [multiset]
+      prompt: "Shu $P$, $Q$ uchun $P + Q$ da jami nechta element (karraliliklar yig'indisi)?"
+      answer: 15
+      check: {kind: num_value, expr: "(2 + 4) + (5 + 1) + (0 + 3)"}
+      feedback:
+        correct: "To'g'ri: $6 \\cdot a + 6 \\cdot b + 3 \\cdot c$ — 15 ta."
+        incorrect: "Yig'indida karraliliklar qo'shiladi."
+  summary: "Multito'plam — elementlari bir necha marta qatnasha oladigan tartiblanmagan majmua $\\{m_1 \\cdot a_1, \\dots\\}$. $P \\cup Q$: max, $P \\cap Q$: min, $P - Q$: $\\max(m_P - m_Q, 0)$, $P + Q$: yig'indi."
+
+M08-SEG-26:
+  objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: to'plamlar ustida amallar, kiritish–chiqarish va bit satrlari (faqat video)."
+
+M08-SEG-27:
+  objective: "Mavzuni umumlashtirish va o'zini tekshirish."
+  theory: {}
+  slides_note: "Xulosa jadvali (S38) va „O'zingizni tekshiring” (S39) slaydda. S40 (test oldidan nazorat ro'yxati) — faqat videoda."
+  components: [M08-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [power_set]
+      prompt: "S39: $|\\mathcal P(\\{1, 2, 3, 4\\})|$ = ?"
+      answer: 16
+      check: {kind: set_card, expr: "|P({1, 2, 3, 4})|"}
+      feedback:
+        correct: "To'g'ri: $2^4 = 16$."
+        incorrect: "$|\\mathcal P(S)| = 2^{|S|}$."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [element_vs_subset]
+      prompt: "S39: tasdiqlar rostmi?"
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\{a\\} \\in \\{a, \\{a\\}\\}$", claim: "{a} ∈ {a, {a}}", answer: "rost"}
+        - {text: "$\\{a\\} \\subseteq \\{a, \\{a\\}\\}$", claim: "{a} ⊆ {a, {a}}", answer: "rost"}
+        - {text: "$\\{\\{a\\}\\} \\in \\{a, \\{a\\}\\}$", claim: "{{a}} ∈ {a, {a}}", answer: "yolg'on"}
+      check: {kind: set_claims}
+      feedback:
+        correct: "To'g'ri: $\\{a\\}$ ro'yxatda bor (∈), uning elementi $a$ ham ro'yxatda bor (⊆)."
+        incorrect: "∈ uchun ro'yxatdagi yozuvni, ⊆ uchun har bir elementni tekshiring."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [subset, union_intersection]
+      prompt: "S39: $A \\subseteq B$ bo'lsa, $A \\cup B$ va $A \\cap B$ nimaga teng (8.2-mashq 22)?"
+      options:
+        - {text: "$A \\cup B = B$, $A \\cap B = A$", correct: true}
+        - {text: "$A \\cup B = A$, $A \\cap B = B$"}
+        - {text: "$A \\cup B = U$, $A \\cap B = \\emptyset$"}
+        - {text: "Umumiy holda aytib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: $A$ ning hamma elementi $B$ da — birlashma $B$, kesishma $A$."
+        incorrect: "Venn diagrammasida $A$ doirasini $B$ ichida chizib ko'ring."
+  summary: "To'plam: elementlar, tartib va takror ahamiyatsiz. $\\emptyset \\subseteq S$, $S \\subseteq S$; $|\\mathcal P(S)| = 2^{|S|}$; $|A \\times B| = |A||B|$. Amallar $\\cup, \\cap, -, \\overline{\\phantom{A}}, \\oplus$ ↔ $\\vee, \\wedge, \\neg$, XOR; $|A \\cup B| = |A| + |B| - |A \\cap B|$; kompyuterda — bit satrlari."

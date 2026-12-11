@@ -1263,7 +1263,12 @@
     ],
     "margin_links": [],
     "exercises": [],
-    "images_missing": []
+    "images_missing": [
+      "1.png",
+      "3.png",
+      "2.png",
+      "4.png"
+    ]
   },
   "slide_lecture_links": [],
   "unmapped_lecture_blocks": [],
@@ -1274,15 +1279,15 @@
     },
     {
       "segment": "M07-SEG-02",
-      "note": "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+      "note": "Aristotel biografiyasi ma'ruzadan olindi (slaydda S07); portret fayli (1.png) yo'q (M07-GAP-02)."
     },
     {
       "segment": "M07-SEG-13",
-      "note": "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+      "note": "Raymond Smullyan biografiyasi ma'ruzadan olindi (slaydda S22); portret fayli (3.png) yo'q (M07-GAP-02)."
     },
     {
       "segment": "M07-SEG-14",
-      "note": "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+      "note": "George Boole biografiyasi ma'ruzadan olindi (slaydda S24); portret fayli (2.png) yo'q (M07-GAP-02)."
     },
     {
       "segment": "M07-SEG-19",
@@ -1290,7 +1295,7 @@
     },
     {
       "segment": "M07-SEG-27",
-      "note": "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+      "note": "John W. Tukey biografiyasi ma'ruzadan olindi (slaydda S41); portret fayli (4.png) yo'q (M07-GAP-02)."
     },
     {
       "segment": "M07-SEG-28",

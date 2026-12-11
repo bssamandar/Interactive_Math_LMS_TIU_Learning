@@ -69,6 +69,27 @@
     return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: Number(inp.value.replace(',', '.')) === Number(ex.key.answer) }; } };
   };
 
+  // sets (module 8): the typed set is evaluated by lms/js/sets.js and compared as a value
+  B.set_input = function (ex) {
+    const S = root.Sets;
+    const inp = h('input', { type: 'text', class: 'formula', placeholder: '{1, 2, 3}', spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, 'To‘plamni figurali qavsda yozing: {1, 2, 3}, bo‘sh to‘plam — ∅ yoki {}, juftlik — (1, a).')),
+      check() {
+        if (!norm(inp.value)) return null;
+        let node, v;
+        try { node = S.parse(inp.value); } catch (e) { return { ok: false, msg: 'Yozuvda xato: ' + e.message }; }
+        if (!ex.key.allow_expr) {
+          const ops = JSON.stringify(node).match(/"(union|inter|diff|xor|comp|power|prod|builder|card|rel)"/);
+          const names = S.setVars(node).filter((n) => n in (ex.key.env || {}));
+          if (ops || names.length) return { ok: false, msg: 'Natijani elementlari bilan yozing (amal belgilarisiz).' };
+        }
+        try { v = S.value(inp.value, ex.key.env || {}); } catch (e) { return { ok: false, msg: e.message }; }
+        return { ok: S.show(v) === ex.key.answer };
+      },
+    };
+  };
+
   B.control_code = function (ex) {
     const inp = h('input', { type: 'text', class: 'short' });
     return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: norm(inp.value).toUpperCase() === norm(ex.key.answer).toUpperCase() }; } };

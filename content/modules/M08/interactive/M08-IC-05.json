@@ -1,0 +1,73 @@
+{
+  "id": "M08-IC-05",
+  "type": "inclusion-exclusion",
+  "title": "Kiritish–chiqarish: |A ∪ B| = |A| + |B| − |A ∩ B|",
+  "purpose": "Sonlarni o'zgartiring: |A| + |B| kesishmani ikki marta sanaydi, shuning uchun |A ∩ B| bir marta ayiriladi. Diagrammada har bir sohadagi elementlar soni ko'rinadi.",
+  "config": {
+    "total": 40,
+    "a": 25,
+    "b": 18,
+    "ab": 10,
+    "labels": {
+      "A": "Matematika",
+      "B": "Fizika",
+      "item": "talaba"
+    },
+    "presets": [
+      {
+        "label": "40 talaba: matematika / fizika",
+        "total": 40,
+        "a": 25,
+        "b": 18,
+        "ab": 10,
+        "labels": {
+          "A": "Matematika",
+          "B": "Fizika",
+          "item": "talaba"
+        },
+        "expect_union": 33
+      },
+      {
+        "label": "200 talaba: ingliz / nemis tili",
+        "total": 200,
+        "a": 120,
+        "b": 90,
+        "ab": 40,
+        "labels": {
+          "A": "Ingliz",
+          "B": "Nemis",
+          "item": "talaba"
+        },
+        "expect_union": 170
+      },
+      {
+        "label": "|A| = 4, |B| = 6, |A ∩ B| = 2",
+        "a": 4,
+        "b": 6,
+        "ab": 2,
+        "labels": {
+          "A": "A",
+          "B": "B",
+          "item": "element"
+        },
+        "expect_union": 8
+      },
+      {
+        "label": "dizyunkt: |A ∩ B| = 0",
+        "a": 5,
+        "b": 5,
+        "ab": 0,
+        "labels": {
+          "A": "A",
+          "B": "B",
+          "item": "element"
+        },
+        "expect_union": 10
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S28",
+    "M08-L-8.2.1"
+  ]
+}
