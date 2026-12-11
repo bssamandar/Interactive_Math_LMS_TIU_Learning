@@ -1,0 +1,51 @@
+{
+  "id": "M04-IC-10",
+  "type": "circuit-sim",
+  "title": "Aqlli issiqxona: sug'orish",
+  "purpose": "Tuproq quruq (x), kechki payt (y), yomg'ir (z) va qo'lda yoqish tugmasi (m): nasos qachon ishlaydi?",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "z",
+      "m"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "z"
+        ],
+        "label": "z'"
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y",
+          "n1"
+        ],
+        "label": "xyz'"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "m"
+        ],
+        "label": "F"
+      }
+    ],
+    "output": "o1",
+    "output_label": "nasos",
+    "expected_formula": "(x ∧ y ∧ ¬z) ∨ m"
+  },
+  "source_refs": [
+    "M04-S39",
+    "M04-S40",
+    "M04-L-3.3.6"
+  ]
+}

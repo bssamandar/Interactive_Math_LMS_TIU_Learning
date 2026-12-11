@@ -1,0 +1,1415 @@
+{
+  "module": "M04",
+  "source": "4-mavzu_Taqdimot_mantiqiy_elementlar.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 73,
+  "student_pages": 50,
+  "rendered_deck_pages": 73,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n4-Mavzu: Mantiqiy elementlar\n[1mm]\nRaqamli sxemalar va jamlovchilar (§3.3)\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M04-S01",
+      "segment_id": "M04-SEG-01",
+      "image": "presentations/slides/M04-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M04-S02",
+      "segment_id": "M04-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "1.2-bo'lim: mantiqiy amallar va sxemalar g'oyasi.\n3.1–3.2: Bul funksiyalari, DNSh, mintermlar.\n[1mm]\nBugun: formula $\\leftrightarrow$ sxema tarjimasi va undan amaliy qurilmalar."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Uchta asosiy mantiqiy element: NOT, OR, AND\n• $n$ kirishli elementlar\n• Elementlar kombinatsiyasi: sxemani chizish va o'qish\n• Sxemalarga misollar: ovoz berish, ko'p kalitli chiroq\n• Jamlovchilar: yarim, to'liq, $n$ bitli\n• Amaliy keys: „aqlli issiqxona”\n1.2-bo'lim: mantiqiy amallar va sxemalar g'oyasi.\n3.1–3.2: Bul funksiyalari, DNSh, mintermlar.\n[1mm]\nBugun: formula $\\leftrightarrow$ sxema tarjimasi va undan amaliy qurilmalar.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M04-S03",
+      "segment_id": "M04-SEG-01",
+      "image": "presentations/slides/M04-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bugun nimani o'rganamiz?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Uydagi zinapoyada pastda ham, tepada ham kalit bor: istalganini bossangiz chiroq holati o'zgaradi. Ichkarida qanday „mantiq” ishlayapti?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Kompyuter ichida bitlar ustida faqat uch xil „g'isht” ishlaydi — shulardan protsessorning arifmetik-mantiqiy qurilmasi (ALU) quriladi.\n• formula berilsa — sxema chizish;\n• sxema berilsa — formula yozish;\n• so'z bilan berilgan masala $\\to$ jadval $\\to$ DNSh $\\to$ sxema;\n• ikkita bitni, so'ng $n$ bitli sonlarni qo'shish.\nUydagi zinapoyada pastda ham, tepada ham kalit bor: istalganini bossangiz chiroq holati o'zgaradi. Ichkarida qanday „mantiq” ishlayapti?\nJavob — 3-misolda: $F=xy+\\ov x\\,\\ov y$.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M04-S04",
+      "segment_id": "M04-SEG-01",
+      "image": "presentations/slides/M04-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Asosiy mantiqiy elementlar",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nAsosiy mantiqiy elementlar",
+      "id": "M04-S05",
+      "segment_id": "M04-SEG-02",
+      "image": "presentations/slides/M04-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kombinatsion sxemalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (kombinatsion sxema)",
+          "label": "(kombinatsion sxema)",
+          "appears_at_step": 1,
+          "text": "Chiqishi faqat joriy kirish qiymatlariga bog'liq bo'lgan, sxemaning oldingi holatiga bog'liq bo'lmagan (xotirasi yo'q) sxema kombinatsion sxema yoki mantiqiy tarmoq (gating network) deyiladi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Xotirali (ketma-ket, sequential) sxemalar — triggerlar, registrlar — chekli avtomatlar mavzusida o'rganiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Chiqishi faqat joriy kirish qiymatlariga bog'liq bo'lgan, sxemaning oldingi holatiga bog'liq bo'lmagan (xotirasi yo'q) sxema kombinatsion sxema yoki mantiqiy tarmoq (gating network) deyiladi.\n• har bir kirish va chiqish: $\\{0,1\\}$ elementi;\n• $n$ kirishli sxema = $n$ o'zgaruvchili Bul funksiyasi;\n• sxemaning asosiy qurilish bloklari — mantiqiy elementlar (gates).\nXotirali (ketma-ket, sequential) sxemalar — triggerlar, registrlar — chekli avtomatlar mavzusida o'rganiladi.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M04-S06",
+      "segment_id": "M04-SEG-02",
+      "image": "presentations/slides/M04-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uchta asosiy element",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (NOT)",
+          "label": "(NOT)",
+          "appears_at_step": 1,
+          "text": "Inkorlovchi (inverter): bitta kirish $x$, chiqish $\\ov x$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (OR)",
+          "label": "(OR)",
+          "appears_at_step": 1,
+          "text": "YOKI elementi: chiqish — kirishlarning Bul yig'indisi $x+y$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (AND)",
+          "label": "(AND)",
+          "appears_at_step": 1,
+          "text": "VA elementi: chiqish — kirishlarning Bul ko'paytmasi $xy$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[1.1]\nInkorlovchi (inverter): bitta kirish $x$, chiqish $\\ov x$.\nYOKI elementi: chiqish — kirishlarning Bul yig'indisi $x+y$.\nVA elementi: chiqish — kirishlarning Bul ko'paytmasi $xy$.\nKirishlar chapdan kiradi, chiqish o'ngdan chiqadi.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M04-S07",
+      "segment_id": "M04-SEG-02",
+      "image": "presentations/slides/M04-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Chinlik jadvallari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "OR — „kamida bittasi 1 bo'lsa 1”.\nAND — „hammasi 1 bo'lsa 1”.\nNOT — „teskarisi”."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — FIZIK MA'NO",
+          "label": "— FIZIK MA'NO",
+          "appears_at_step": 1,
+          "text": "Tranzistorda 1 — „yuqori kuchlanish” (masalan 5 V yoki 3.3 V), 0 — „past kuchlanish”. Element — bir nechta tranzistordan yig'ilgan kichik sxema."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $\\ov x$\n0 | 1\n1 | 0\n[2mm]\nNOT\n$x$ | $y$ | $x+y$ | $xy$\n0 | 0 | 0 | 0\n0 | 1 | 1 | 0\n1 | 0 | 1 | 0\n1 | 1 | 1 | 1\n[2mm]\nOR va AND\nOR — „kamida bittasi 1 bo'lsa 1”.\nAND — „hammasi 1 bo'lsa 1”.\nNOT — „teskarisi”.\nTranzistorda 1 — „yuqori kuchlanish” (masalan 5 V yoki 3.3 V), 0 — „past kuchlanish”. Element — bir nechta tranzistordan yig'ilgan kichik sxema.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M04-S08",
+      "segment_id": "M04-SEG-02",
+      "image": "presentations/slides/M04-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$n$ kirishli AND va OR elementlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Assotsiativlik qonuni tufayli $n$ kirishli AND ni ikki kirishli AND lar zanjiri bilan almashtirish mumkin: $(x_1x_2)x_3\\cdots$ — natija bir xil."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[1.0]\nAND va OR elementlariga ikkitadan ko'p kirish berishga ruxsat beramiz:\n\\[\nx_1x_2 x_n, x_1+x_2++x_n.\n\\]\nAssotsiativlik qonuni tufayli $n$ kirishli AND ni ikki kirishli AND lar zanjiri bilan almashtirish mumkin: $(x_1x_2)x_3\\cdots$ — natija bir xil.",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M04-S09",
+      "segment_id": "M04-SEG-03",
+      "image": "presentations/slides/M04-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Sinab ko'ring: element chiqishlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Asosiy mantiqiy elementlar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — 1 DAQIQA",
+          "label": "— 1 DAQIQA",
+          "appears_at_step": 1,
+          "text": "$x_1=1,\\ x_2=1,\\ x_3=0,\\ x_4=1$ bo'lsin. Toping:\n• 4 kirishli AND chiqishi;\n• 4 kirishli OR chiqishi;\n• $\\ov{x_3}$ ni AND ga $x_3$ o'rniga bersak?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "1) bitta nol bor $\\Rightarrow$ 0; 2) kamida bitta 1 $\\Rightarrow$ 1; 3) $1\\cdot1\\cdot1\\cdot1=\\hl{1}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x_1=1,\\ x_2=1,\\ x_3=0,\\ x_4=1$ bo'lsin. Toping:\n• 4 kirishli AND chiqishi;\n• 4 kirishli OR chiqishi;\n• $\\ov{x_3}$ ni AND ga $x_3$ o'rniga bersak?\n1) bitta nol bor $\\Rightarrow$ 0; 2) kamida bitta 1 $\\Rightarrow$ 1; 3) $1\\cdot1\\cdot1\\cdot1=\\hl{1}$.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M04-S10",
+      "segment_id": "M04-SEG-03",
+      "image": "presentations/slides/M04-S10.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Elementlar kombinatsiyasi",
+      "video_frame": 11,
+      "student_frame": 10,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nElementlar kombinatsiyasi",
+      "id": "M04-S11",
+      "segment_id": "M04-SEG-04",
+      "image": "presentations/slides/M04-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bir xil sxemani ikki usulda chizish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.82]\n[3mm]\n[0.82]\nBir nechta element bir xil kirishdan foydalanishi mumkin:\n• yuqorida — har bir element uchun kirish alohida chizilgan;\n• pastda — tarmoqlanish (branching): bitta sim nuqtada ajraladi.\nBir elementning chiqishi boshqasining kirishi bo'ladi. Ikkalasi ham $xy+\\ov xy$ ni hosil qiladi.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M04-S12",
+      "segment_id": "M04-SEG-04",
+      "image": "presentations/slides/M04-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Sxemani o'qish: chiqishdan ortga",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — ALGORITM",
+          "label": "— ALGORITM",
+          "appears_at_step": 1,
+          "text": "• Har bir element chiqishiga uning ifodasini yozib chiqing (chapdan o'ngga);\n• oxirgi element chiqishidagi ifoda — sxemaning funksiyasi;\n• kerak bo'lsa Bul qonunlari bilan soddalashtiring."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Oldingi sxema: \\ AND$_1$: $xy$, \\ NOT: $\\ov x$, \\ AND$_2$: $\\ov xy$, \\ OR: $xy+\\ov xy$.\n\\[\nxy+ xy=(x+ x)y=1 y=y.\n\\]\nDemak, 4 ta element o'rniga bitta sim yetarli!"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Soddalashtirish = arzonroq, tezroq va kam energiya sarflaydigan sxema. Bu — keyingi mavzu (Karno kartalari) ning asosiy motivatsiyasi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Har bir element chiqishiga uning ifodasini yozib chiqing (chapdan o'ngga);\n• oxirgi element chiqishidagi ifoda — sxemaning funksiyasi;\n• kerak bo'lsa Bul qonunlari bilan soddalashtiring.\nOldingi sxema: \\ AND$_1$: $xy$, \\ NOT: $\\ov x$, \\ AND$_2$: $\\ov xy$, \\ OR: $xy+\\ov xy$.\n\\[\nxy+ xy=(x+ x)y=1 y=y.\n\\]\nDemak, 4 ta element o'rniga bitta sim yetarli!\nSoddalashtirish = arzonroq, tezroq va kam energiya sarflaydigan sxema. Bu — keyingi mavzu (Karno kartalari) ning asosiy motivatsiyasi.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M04-S13",
+      "segment_id": "M04-SEG-04",
+      "image": "presentations/slides/M04-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Formuladan sxemaga: 1-misol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Quyidagi chiqishlarni hosil qiluvchi sxemalarni tuzing:\n(a) $(x+y)\\ov x$, (b) $\\ov x(y+\\ov z)$, (c) $(x+y+z)(\\ov x\\,\\ov y\\,\\ov z)$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "Formulani tashqi amaldan boshlab tahlil qiling: oxirgi bajariladigan amal — chiqishdagi element. (a) da oxirgi amal — ko'paytma, demak chiqishda AND, uning kirishlari $x+y$ (OR) va $\\ov x$ (NOT)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Quyidagi chiqishlarni hosil qiluvchi sxemalarni tuzing:\n(a) $(x+y)\\ov x$, (b) $\\ov x(y+\\ov z)$, (c) $(x+y+z)(\\ov x\\,\\ov y\\,\\ov z)$.\nFormulani tashqi amaldan boshlab tahlil qiling: oxirgi bajariladigan amal — chiqishdagi element. (a) da oxirgi amal — ko'paytma, demak chiqishda AND, uning kirishlari $x+y$ (OR) va $\\ov x$ (NOT).",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M04-S14",
+      "segment_id": "M04-SEG-05",
+      "image": "presentations/slides/M04-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "1-misol: sxemalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "(c) ning chiqishi doim 0: $x+y+z=1$ va $\\ov x\\,\\ov y\\,\\ov z=1$ bir vaqtda bajarilmaydi. Bunday sxemani qurish — resursni behuda sarflash."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "(a)\\ [0.8]\n[2mm]\n(b)\\ [0.8]\n(c)\n[0.6]\n(c) ning chiqishi doim 0: $x+y+z=1$ va $\\ov x\\,\\ov y\\,\\ov z=1$ bir vaqtda bajarilmaydi. Bunday sxemani qurish — resursni behuda sarflash.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M04-S15",
+      "segment_id": "M04-SEG-05",
+      "image": "presentations/slides/M04-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Sxemani o'qish va soddalashtirish",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 16,
+      "student_frame": null,
+      "id": "M04-S16",
+      "segment_id": "M04-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Elementlar kombinatsiyasi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 17,
+      "student_frame": null,
+      "id": "M04-S17",
+      "segment_id": "M04-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Sxemalarga misollar",
+      "video_frame": 18,
+      "student_frame": 15,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nSxemalarga misollar",
+      "id": "M04-S18",
+      "segment_id": "M04-SEG-07",
+      "image": "presentations/slides/M04-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "2-misol: ko'pchilik ovoz berish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "Uch kishilik qo'mita har bir taklif bo'yicha ha yoki yo'q deb ovoz beradi. Taklif kamida ikki ha ovozini olsa, qabul qilinadi. Qabulni aniqlovchi sxemani loyihalang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Uch kishilik qo'mita har bir taklif bo'yicha ha yoki yo'q deb ovoz beradi. Taklif kamida ikki ha ovozini olsa, qabul qilinadi. Qabulni aniqlovchi sxemani loyihalang.\n$x$ | $y$ | $z$ | $F$\n1 | 1 | 1 | misolc!151\n1 | 1 | 0 | misolc!151\n1 | 0 | 1 | misolc!151\n1 | 0 | 0 | 0\n0 | 1 | 1 | misolc!151\n0 | 1 | 0 | 0\n0 | 0 | 1 | 0\n0 | 0 | 0 | 0\n$x,y,z$ — ovozlar (ha $=1$). Kamida ikkitasi 1 bo'lsa $F=1$.\n\\[\nF=xyz+xy z+x yz+ xyz=xy+xz+yz.\n\\]\n(3.1-bo'lim, 12-mashq: $xyz$ har bir juft ko'paytmaga „singib ketadi”.)",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M04-S19",
+      "segment_id": "M04-SEG-07",
+      "image": "presentations/slides/M04-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "2-misol: majoritar sxema",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — QAYERDA?",
+          "label": "— QAYERDA?",
+          "appears_at_step": 1,
+          "text": "Samolyot va kosmik apparatlarda uch karra zaxiralash (TMR): uchta bir xil kompyuter, natija ko'pchilik ovozi bilan olinadi — bittasi buzilsa ham tizim ishlayveradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.85]\nUchta AND (har bir juftlik uchun) va bitta uch kirishli OR.\nSamolyot va kosmik apparatlarda uch karra zaxiralash (TMR): uchta bir xil kompyuter, natija ko'pchilik ovozi bilan olinadi — bittasi buzilsa ham tizim ishlayveradi.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M04-S20",
+      "segment_id": "M04-SEG-07",
+      "image": "presentations/slides/M04-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "3-misol: ko'p kalitli chiroq",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "Chiroq bir nechta kalit bilan boshqariladi. Istalgan kalitni o'zgartirish o'chiq chiroqni yoqishi, yoniq chiroqni o'chirishi kerak. Ikkita va uchta kalit uchun sxemalarni loyihalang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Chiroq bir nechta kalit bilan boshqariladi. Istalgan kalitni o'zgartirish o'chiq chiroqni yoqishi, yoniq chiroqni o'chirishi kerak. Ikkita va uchta kalit uchun sxemalarni loyihalang.\nIkki kalit. Kalit yopiq $\\Rightarrow 1$; chiroq yoniq $\\Rightarrow F=1$.\nKelishuv: $F(1,1)=1$. \\ Bitta kalitni o'zgartirsak — o'chadi: $F(1,0)=F(0,1)=0$. \\ Yana birini — yonadi: $F(0,0)=1$.\n\\[\nF(x,y)=xy+ x\\, y.\n\\]\n$x$ | $y$ | $F$\n1 | 1 | 1\n1 | 0 | 0\n0 | 1 | 0\n0 | 0 | 1\n[1mm]\n$F=1 \\iff x=y$ \\ (XNOR)",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M04-S21",
+      "segment_id": "M04-SEG-08",
+      "image": "presentations/slides/M04-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikki kalitli chiroq sxemasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Yuqori AND „ikkalasi yopiq” holatini, pastki AND „ikkalasi ochiq” holatini taniydi; OR ulardan birortasi bo'lsa chiroqni yoqadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.95]\nYuqori AND „ikkalasi yopiq” holatini, pastki AND „ikkalasi ochiq” holatini taniydi; OR ulardan birortasi bo'lsa chiroqni yoqadi.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M04-S22",
+      "segment_id": "M04-SEG-08",
+      "image": "presentations/slides/M04-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uch kalit: jadval",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "$F=1$ \\ $\\iff$ \\ yopiq kalitlar soni toq \\ $\\iff$ \\ $F=x\\oplus y\\oplus z$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$F(1,1,1)=1$ deb kelishamiz. Har bir o'zgarish holatni teskarisiga almashtiradi:\n• bitta kalit ochiq: $F(1,1,0)=F(1,0,1)=F(0,1,1)=0$;\n• ikkita kalit ochiq: $F(1,0,0)=F(0,1,0)=F(0,0,1)=1$;\n• uchalasi ochiq: $F(0,0,0)=0$.\n\\[\nF=xyz+x y\\, z+ xy z+ x\\, yz\n\\]\n$x$ | $y$ | $z$ | $F$\n1 | 1 | 1 | misolc!151\n1 | 1 | 0 | 0\n1 | 0 | 1 | 0\n1 | 0 | 0 | misolc!151\n0 | 1 | 1 | 0\n0 | 1 | 0 | misolc!151\n0 | 0 | 1 | misolc!151\n0 | 0 | 0 | 0\n$F=1$ \\ $\\iff$ \\ yopiq kalitlar soni toq \\ $\\iff$ \\ $F=x\\oplus y\\oplus z$.",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M04-S23",
+      "segment_id": "M04-SEG-09",
+      "image": "presentations/slides/M04-S23.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uch kalitli chiroq sxemasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KENG TARQALGAN XATO",
+          "label": "— KENG TARQALGAN XATO",
+          "appears_at_step": 1,
+          "text": "Ba'zi manbalarda $F=xyz$ deb yozilgan. Bu faqat „hammasi yopiq” holatini qamraydi; qolgan uchta $F=1$ holati yo'qoladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.72]\nTo'rtta uch kirishli AND (har bir minterm uchun) va to'rt kirishli OR.\nBa'zi manbalarda $F=xyz$ deb yozilgan. Bu faqat „hammasi yopiq” holatini qamraydi; qolgan uchta $F=1$ holati yo'qoladi.",
+      "video_frame": 24,
+      "student_frame": 21,
+      "id": "M04-S24",
+      "segment_id": "M04-SEG-09",
+      "image": "presentations/slides/M04-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Ko'p kalitli chiroq",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 25,
+      "student_frame": null,
+      "id": "M04-S25",
+      "segment_id": "M04-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Sxemalarga misollar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 26,
+      "student_frame": null,
+      "id": "M04-S26",
+      "segment_id": "M04-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Jamlovchilar",
+      "video_frame": 27,
+      "student_frame": 22,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nJamlovchilar",
+      "id": "M04-S27",
+      "segment_id": "M04-SEG-11",
+      "image": "presentations/slides/M04-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikkilik qo'shish: kompyuter qanday hisoblaydi?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bu arifmetik qo'shish! Bul yig'indisida $1+1=1$, bu yerda esa $1+1=10_2$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — USTUN BILAN",
+          "label": "— USTUN BILAN",
+          "appears_at_step": 1,
+          "text": "ko'chirish: | 1 | 1 | 1 |\n| | 1 | 1 | 1\n$+$ | | 0 | 0 | 1\n| 1 | 0 | 0 | 0\n[1mm]\n$7+1=8$: har bir ustunda uchta bit qo'shiladi (ikki raqam + ko'chirish)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ikkita bitni qo'shish:\n\\[\n0+0=00, 0+1=01, 1+0=01, 1+1=10.\n\\]\nNatija ikki bitdan iborat: yig'indi biti $s$ va ko'chirish biti $c$ (carry).\nBu arifmetik qo'shish! Bul yig'indisida $1+1=1$, bu yerda esa $1+1=10_2$.\nko'chirish: | 1 | 1 | 1 |\n| | 1 | 1 | 1\n$+$ | | 0 | 0 | 1\n| 1 | 0 | 0 | 0\n[1mm]\n$7+1=8$: har bir ustunda uchta bit qo'shiladi (ikki raqam + ko'chirish).",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M04-S28",
+      "segment_id": "M04-SEG-11",
+      "image": "presentations/slides/M04-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Yarim jamlovchi (half adder)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (yarim jamlovchi)",
+          "label": "(yarim jamlovchi)",
+          "appears_at_step": 1,
+          "text": "Ikki bitni qo'shib, $s$ va $c$ ni chiqaruvchi sxema."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $s$ | $c$\n1 | 1 | 0 | 1\n1 | 0 | 1 | 0\n0 | 1 | 1 | 0\n0 | 0 | 0 | 0\nIkki bitni qo'shib, $s$ va $c$ ni chiqaruvchi sxema.\nJadvaldan:\n\\[\nc=xy, s=x y+ xy=(x+y)\\,(xy)=x y.\n\\]\n[0.78]",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M04-S29",
+      "segment_id": "M04-SEG-11",
+      "image": "presentations/slides/M04-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nega „yarim”?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Yarim jamlovchi faqat eng kichik razryadni qo'sha oladi: unda oldingi ustundan keladigan ko'chirish yo'q. Qolgan ustunlarda uchta bit qo'shiladi: $x_i$, $y_i$ va $c_i$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — TEJAMKORLIK",
+          "label": "— TEJAMKORLIK",
+          "appears_at_step": 1,
+          "text": "$s=(x+y)\\ov{(xy)}$ ko'rinishi tufayli $xy$ ikki marta ishlatiladi: $c$ chiqishi sifatida va $s$ ni hisoblashda. Jami 4 element."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (ko'p chiqishli sxema)",
+          "label": "(ko'p chiqishli sxema)",
+          "appears_at_step": 1,
+          "text": "Bir nechta chiqishga ega sxema — ko'p chiqishli sxema (multiple output circuit)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Yarim jamlovchi faqat eng kichik razryadni qo'sha oladi: unda oldingi ustundan keladigan ko'chirish yo'q. Qolgan ustunlarda uchta bit qo'shiladi: $x_i$, $y_i$ va $c_i$.\n$s=(x+y)\\ov{(xy)}$ ko'rinishi tufayli $xy$ ikki marta ishlatiladi: $c$ chiqishi sifatida va $s$ ni hisoblashda. Jami 4 element.\nBir nechta chiqishga ega sxema — ko'p chiqishli sxema (multiple output circuit).",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M04-S30",
+      "segment_id": "M04-SEG-11",
+      "image": "presentations/slides/M04-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'liq jamlovchi (full adder)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$s=x\\oplus y\\oplus c_i$ \\ (birlar soni toq),\n$c_{i+1}=xy+xc_i+yc_i$ \\ (kamida ikkitasi 1)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Tanish funksiyalar! $s$ — uch kalitli chiroq, $c_{i+1}$ — ko'pchilik ovozi (2-misol)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $c_i$ | $s$ | $c_{i+1}$\n1 | 1 | 1 | 1 | 1\n1 | 1 | 0 | 0 | 1\n1 | 0 | 1 | 0 | 1\n1 | 0 | 0 | 1 | 0\n0 | 1 | 1 | 0 | 1\n0 | 1 | 0 | 1 | 0\n0 | 0 | 1 | 1 | 0\n0 | 0 | 0 | 0 | 0\nDNSh:\n\\[\ns=xyc_i+x y\\,c_i+ xyc_i+ x\\, yc_i,\n\\]\n\\[\nc_i+1=xyc_i+xyc_i+x yc_i+ xyc_i.\n\\]\n$s=x\\oplus y\\oplus c_i$ \\ (birlar soni toq),\n$c_{i+1}=xy+xc_i+yc_i$ \\ (kamida ikkitasi 1).\nTanish funksiyalar! $s$ — uch kalitli chiroq, $c_{i+1}$ — ko'pchilik ovozi (2-misol).",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M04-S31",
+      "segment_id": "M04-SEG-12",
+      "image": "presentations/slides/M04-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'liq jamlovchi = 2 ta yarim jamlovchi + OR",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikkala yarim jamlovchi bir vaqtda ko'chirish bermaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.9]\n• 1-yarim jamlovchi: $x+y$;\n• 2-yarim jamlovchi: hosil bo'lgan yig'indiga $c_i$ ni qo'shadi $\\Rightarrow s$;\n• ikkala ko'chirishdan birortasi 1 bo'lsa (OR) $\\Rightarrow c_{i+1}$.\nIkkala yarim jamlovchi bir vaqtda ko'chirish bermaydi.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M04-S32",
+      "segment_id": "M04-SEG-12",
+      "image": "presentations/slides/M04-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'liq jamlovchini tekshiramiz",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$x=1$, $y=1$, $c_i=1$ bo'lsin.\n\\[\ns=111=1, c_i+1=11+11+11=1.\n\\]\nNatija: $11_2=3$ \\ ($1+1+1=3$) \\ — to'g'ri."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'ZINGIZ",
+          "label": "— O'ZINGIZ",
+          "appears_at_step": 1,
+          "text": "$x=0$, $y=1$, $c_i=1$ uchun $s$ va $c_{i+1}$ ni toping.\n$\\Rightarrow$ \\ $s=\\hl{0}$, $c_{i+1}=\\hl{1}$ \\ ($0+1+1=10_2$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x=1$, $y=1$, $c_i=1$ bo'lsin.\n\\[\ns=111=1, c_i+1=11+11+11=1.\n\\]\nNatija: $11_2=3$ \\ ($1+1+1=3$) \\ — to'g'ri.\n$x=0$, $y=1$, $c_i=1$ uchun $s$ va $c_{i+1}$ ni toping.\n$\\Rightarrow$ \\ $s=\\hl{0}$, $c_{i+1}=\\hl{1}$ \\ ($0+1+1=10_2$).",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M04-S33",
+      "segment_id": "M04-SEG-12",
+      "image": "presentations/slides/M04-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uch bitli sonlarni qo'shish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$n$ bitli qo'shish uchun 1 ta yarim va $n-1$ ta to'liq jamlovchi. Ko'chirish razryaddan razryadga „to'lqin” kabi o'tadi — ketma-ket ko'chirishli jamlovchi (ripple-carry adder)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.85]\n$(x_2x_1x_0)_2+(y_2y_1y_0)_2=(s_3s_2s_1s_0)_2$\n• $x_0+y_0$: yarim jamlovchi $\\to s_0,c_0$;\n• $x_1+y_1+c_0$: to'liq $\\to s_1,c_1$;\n• $x_2+y_2+c_1$: to'liq $\\to s_2,c_2$;\n• eng katta razryad: $s_3=c_2$.\n$n$ bitli qo'shish uchun 1 ta yarim va $n-1$ ta to'liq jamlovchi. Ko'chirish razryaddan razryadga „to'lqin” kabi o'tadi — ketma-ket ko'chirishli jamlovchi (ripple-carry adder).",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M04-S34",
+      "segment_id": "M04-SEG-13",
+      "image": "presentations/slides/M04-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "5-misol: $(110)_2+(011)_2$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "• <1-> $x_0+y_0=0+1$: \\ $s_0=1$, $c_0=0$;\n• <2-> $x_1+y_1+c_0=1+1+0$: \\ $s_1=0$, $c_1=1$;\n• <3-> $x_2+y_2+c_1=1+0+1$: \\ $s_2=0$, $c_2=1$;\n• <4-> $s_3=c_2=1$.\nNatija: $\\hl{(1001)_2}=9$ \\ ($6+3=9$)."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Har bir bosqichdagi to'liq jamlovchi o'zidan oldingisining ko'chirishini kutadi — shuning uchun katta $n$ da bu usul sekin."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• <1-> $x_0+y_0=0+1$: \\ $s_0=1$, $c_0=0$;\n• <2-> $x_1+y_1+c_0=1+1+0$: \\ $s_1=0$, $c_1=1$;\n• <3-> $x_2+y_2+c_1=1+0+1$: \\ $s_2=0$, $c_2=1$;\n• <4-> $s_3=c_2=1$.\nNatija: $\\hl{(1001)_2}=9$ \\ ($6+3=9$).\nko'chirish: | 1 | 1 | 0 |\n| | 1 | 1 | 0\n$+$ | | 0 | 1 | 1\n| 1 | 0 | 0 | 1\nHar bir bosqichdagi to'liq jamlovchi o'zidan oldingisining ko'chirishini kutadi — shuning uchun katta $n$ da bu usul sekin.",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M04-S35",
+      "segment_id": "M04-SEG-13",
+      "image": "presentations/slides/M04-S35.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Jamlovchilar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 36,
+      "student_frame": null,
+      "id": "M04-S36",
+      "segment_id": "M04-SEG-14",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Jamlovchilar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 37,
+      "student_frame": null,
+      "id": "M04-S37",
+      "segment_id": "M04-SEG-14",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Amaliy keys va yakun",
+      "video_frame": 38,
+      "student_frame": 31,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nAmaliy keys va yakun",
+      "id": "M04-S38",
+      "segment_id": "M04-SEG-15",
+      "image": "presentations/slides/M04-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys: „aqlli issiqxona”",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — ISHONCHLILIK",
+          "label": "— ISHONCHLILIK",
+          "appears_at_step": 1,
+          "text": "Bitta harorat datchigi buzilsa, o'simliklar nobud bo'lishi mumkin. Yechim: uchta datchik $x,y,z$; kamida ikkitasi „issiq” desa sovutish yoqiladi:\n\\[F=xy+xz+yz.\\]\nBitta datchik xato bersa ham tizim to'g'ri ishlaydi."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — XAVFSIZLIK VA RESURS",
+          "label": "— XAVFSIZLIK VA RESURS",
+          "appears_at_step": 1,
+          "text": "• tutun $x$ YOKI suv toshqini $y$ $\\Rightarrow$ signal: $F=x+y$;\n• tuproq quruq $x$ VA kechki payt $y$ $\\Rightarrow$ sug'orish: $F=xy$;\n• yorug'lik datchigi $x$; tunda chiroq: $F=\\ov x$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bitta harorat datchigi buzilsa, o'simliklar nobud bo'lishi mumkin. Yechim: uchta datchik $x,y,z$; kamida ikkitasi „issiq” desa sovutish yoqiladi:\n\\[F=xy+xz+yz.\\]\nBitta datchik xato bersa ham tizim to'g'ri ishlaydi.\n• tutun $x$ YOKI suv toshqini $y$ $\\Rightarrow$ signal: $F=x+y$;\n• tuproq quruq $x$ VA kechki payt $y$ $\\Rightarrow$ sug'orish: $F=xy$;\n• yorug'lik datchigi $x$; tunda chiroq: $F=\\ov x$.",
+      "video_frame": 39,
+      "student_frame": 32,
+      "id": "M04-S39",
+      "segment_id": "M04-SEG-15",
+      "image": "presentations/slides/M04-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keysni rivojlantiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — GURUHDA 5 DAQIQA",
+          "label": "— GURUHDA 5 DAQIQA",
+          "appears_at_step": 1,
+          "text": "Sug'orish faqat tuproq quruq ($x$) VA kechki payt ($y$) VA yomg'ir yog'mayotgan ($z=0$, ya'ni yomg'ir datchigi $z$) bo'lganda ishlasin; ammo qo'lda yoqish tugmasi $m$ bosilsa, har qanday holatda ishlasin.\n• Formulani yozing;\n• sxemasini chizing; nechta element kerak?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$F=xy\\ov z+m$: \\ NOT, uch kirishli AND, OR — 3 ta element."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Sug'orish faqat tuproq quruq ($x$) VA kechki payt ($y$) VA yomg'ir yog'mayotgan ($z=0$, ya'ni yomg'ir datchigi $z$) bo'lganda ishlasin; ammo qo'lda yoqish tugmasi $m$ bosilsa, har qanday holatda ishlasin.\n• Formulani yozing;\n• sxemasini chizing; nechta element kerak?\n$F=xy\\ov z+m$: \\ NOT, uch kirishli AND, OR — 3 ta element.",
+      "video_frame": 40,
+      "student_frame": 33,
+      "id": "M04-S40",
+      "segment_id": "M04-SEG-15",
+      "image": "presentations/slides/M04-S40.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Universal elementlar: bitta element bilan hammasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — AMALDA",
+          "label": "— AMALDA",
+          "appears_at_step": 1,
+          "text": "Mikrosxema ishlab chiqarishda bitta turdagi elementdan foydalanish texnologiyani soddalashtiradi. CMOS texnologiyasida NAND va NOR elementlari AND va OR dan ham kam tranzistor talab qiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "3.2-bo'limdan: $\\{\\cdot,\\ \\ov{\\phantom{x}}\\}$ funksional to'liq, NAND ($\\mid$) va NOR ($\\downarrow$) ham.\n\\[\nx=x x, xy=(x y)(x y),\n\\]\n\\[\nx+y=(x x)(y y).\n\\]\nMikrosxema ishlab chiqarishda bitta turdagi elementdan foydalanish texnologiyani soddalashtiradi. CMOS texnologiyasida NAND va NOR elementlari AND va OR dan ham kam tranzistor talab qiladi.",
+      "video_frame": 41,
+      "student_frame": 34,
+      "id": "M04-S41",
+      "segment_id": "M04-SEG-16",
+      "image": "presentations/slides/M04-S41.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• NOT, OR, AND — kombinatsion sxemalarning qurilish bloklari;\n• formula $\\to$ sxema: tashqi amaldan boshlab; sxema $\\to$ formula: chapdan o'ngga;\n• so'zli masala $\\to$ chinlik jadvali $\\to$ DNSh $\\to$ (soddalashtirish) $\\to$ sxema;\n• ko'pchilik ovozi: $xy+xz+yz$; \\ ko'p kalitli chiroq: XNOR / $x\\oplus y\\oplus z$;\n• yarim jamlovchi: $s=x\\oplus y$, $c=xy$; \\ to'liq: $s=x\\oplus y\\oplus c_i$, $c_{i+1}=xy+xc_i+yc_i$;\n• $n$ bitli qo'shish: 1 yarim + $(n-1)$ to'liq jamlovchi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• NOT, OR, AND — kombinatsion sxemalarning qurilish bloklari;\n• formula $\\to$ sxema: tashqi amaldan boshlab; sxema $\\to$ formula: chapdan o'ngga;\n• so'zli masala $\\to$ chinlik jadvali $\\to$ DNSh $\\to$ (soddalashtirish) $\\to$ sxema;\n• ko'pchilik ovozi: $xy+xz+yz$; \\ ko'p kalitli chiroq: XNOR / $x\\oplus y\\oplus z$;\n• yarim jamlovchi: $s=x\\oplus y$, $c=xy$; \\ to'liq: $s=x\\oplus y\\oplus c_i$, $c_{i+1}=xy+xc_i+yc_i$;\n• $n$ bitli qo'shish: 1 yarim + $(n-1)$ to'liq jamlovchi.\nKeyingi mavzu: Bul funksiyalarini minimallashtirish — Karno kartalari.",
+      "video_frame": 42,
+      "student_frame": 35,
+      "id": "M04-S42",
+      "segment_id": "M04-SEG-17",
+      "image": "presentations/slides/M04-S42.png"
+    },
+    {
+      "kind": "frame",
+      "title": "O'zingizni tekshiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• $\\ov{x}y+z$ sxemasini chizing. Nechta element kerak?\n• $(x+\\ov y)\\ov{(xz)}$ ni hosil qiluvchi sxemani tuzing;\n• To'rt kalitli chiroq uchun $F$ ni $\\oplus$ orqali yozing;\n• 4 bitli sonlarni qo'shish uchun nechta yarim va to'liq jamlovchi kerak?\n• Yarim jamlovchini faqat NAND elementlari bilan quring."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $\\ov{x}y+z$ sxemasini chizing. Nechta element kerak?\n• $(x+\\ov y)\\ov{(xz)}$ ni hosil qiluvchi sxemani tuzing;\n• To'rt kalitli chiroq uchun $F$ ni $\\oplus$ orqali yozing;\n• 4 bitli sonlarni qo'shish uchun nechta yarim va to'liq jamlovchi kerak?\n• Yarim jamlovchini faqat NAND elementlari bilan quring.\nJavoblar: 1) 3 ta; \\ 3) $\\ov{x\\oplus y\\oplus z\\oplus w}$ ($F(1,1,1,1)=1$ kelishuvida); \\ 4) 1 va 3; \\ 5) 5 ta NAND.",
+      "video_frame": 43,
+      "student_frame": 36,
+      "id": "M04-S43",
+      "segment_id": "M04-SEG-17",
+      "image": "presentations/slides/M04-S43.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 44,
+      "student_frame": null,
+      "id": "M04-S44",
+      "segment_id": "M04-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 45,
+      "student_frame": 37,
+      "id": "M04-S45",
+      "segment_id": "M04-SEG-17",
+      "image": "presentations/slides/M04-S45.png"
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M04-S14",
+      "box": "MISOL 1",
+      "lecture": "M04-L-EX-3.3-01",
+      "exists": true
+    },
+    {
+      "slide": "M04-S19",
+      "box": "MISOL 2",
+      "lecture": "M04-L-EX-3.3-02",
+      "exists": true
+    },
+    {
+      "slide": "M04-S21",
+      "box": "MISOL 3",
+      "lecture": "M04-L-EX-3.3-03",
+      "exists": true
+    },
+    {
+      "slide": "M04-S33",
+      "box": "MISOL 4",
+      "lecture": "M04-L-EX-3.3-04",
+      "exists": true
+    },
+    {
+      "slide": "M04-S35",
+      "box": "MISOL 5",
+      "lecture": "M04-L-EX-3.3-05",
+      "exists": true
+    }
+  ]
+}

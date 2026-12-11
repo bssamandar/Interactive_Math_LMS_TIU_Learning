@@ -1,0 +1,62 @@
+{
+  "id": "M04-IC-01",
+  "type": "circuit-sim",
+  "title": "Uchta asosiy element",
+  "purpose": "x va y ni almashtiring: inkorlovchi, YOKI va VA elementlarining chiqishlari bir vaqtda ko'rinadi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "x"
+        ],
+        "label": "x'"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "x + y"
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "xy"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "n1",
+        "label": "NOT",
+        "expected_formula": "¬x"
+      },
+      {
+        "id": "o1",
+        "label": "OR",
+        "expected_formula": "x ∨ y"
+      },
+      {
+        "id": "a1",
+        "label": "AND",
+        "expected_formula": "x ∧ y"
+      }
+    ]
+  },
+  "source_refs": [
+    "M04-S07",
+    "M04-S08",
+    "M04-L-FIG-3.3.1"
+  ]
+}

@@ -38,12 +38,6 @@
   location: {lecture: [M03-L-3.1.4, M03-L-3.1.5, M03-L-MSQ-3.1-11]}
   finding: "Ichki havolalar darslik raqamlarida qolgan: „30-mashqqa qarang” (duallik prinsipi) — bu ma'ruzada mos mashq 33; „35–42-mashqlarga qarang” (idempotent va dominatsiya qonunlari) — mos mashqlar 26–32; 11-mashqda „5-jadval” — to'g'risi 3.1.5-jadval."
   suggested_fix: "Havolalarni ma'ruza raqamlariga moslash."
-- id: M03-NOT-03
-  category: notation_consistency
-  severity: low
-  location: {lecture: [M03-L-EX-3.1-09, M03-L-3.1.3, M03-L-3.1.5, M03-L-MSQ-3.1-24, M03-L-MSQ-3.1-25], slides: [M03-S17]}
-  finding: "„1.3.6-jadval” (mantiqiy ekvivalentliklar) darslik raqami; kursning 2-mavzu ma'ruzasida bu jadval 1.1.6-jadval (M02-NOT-01 ga qarang)."
-  suggested_fix: "Kurs bo'yicha bitta raqamlashni tanlash (2-mavzu ma'ruzasini 1.3 ga o'tkazish yoki havolalarni 1.1.6 ga o'zgartirish)."
 - id: M03-NOT-04
   category: historical_fact
   severity: low
@@ -58,10 +52,10 @@
   suggested_fix: "Litsenziyasi aniq portret faylini berish."
 - id: M03-GAP-02
   category: content_gap
-  severity: medium
+  severity: low
   location: {lecture: [M03-L-CH3, M03-L-3.1.5, M03-L-3.2.1], slides: [M03-S33]}
-  finding: "Ma'ruza boshida 3.3 „Mantiqiy elementlar” va 3.4 „Sxemalarni minimallashtirish” bo'limlari e'lon qilingan va S33 Karno xaritalarini „3.4-bo'limda” deydi, lekin berilgan ma'ruzada faqat 3.1–3.2 bor. Darslikdagi boshqa havolalar ham kursda yo'q: „2.2-bo'lim” (to'plam ayniyatlari), „1.3-qism 46-mashq”, „9-bob”, „9-bobdagi 39-qo'shimcha mashq”."
-  suggested_fix: "3.3–3.4 materiallarini keyingi modulga rejalashtirish yoki e'lon va havolalarni olib tashlash."
+  finding: "Ma'ruza boshida e'lon qilingan 3.3 „Mantiqiy elementlar” va 3.4 „Sxemalarni minimallashtirish” bo'limlari (S33 dagi Karno xaritalari havolasi ham) kursda keyingi modullar sifatida berilgan: M04 (3.3) va M05 (3.4). Darslikdagi boshqa havolalar kursda yo'q: „2.2-bo'lim” (to'plam ayniyatlari), „1.3-qism 46-mashq”, „9-bob”, „9-bobdagi 39-qo'shimcha mashq”."
+  suggested_fix: "„3.3–3.4-bo'limlar” havolasini „4–5-mavzular” deb aniqlashtirish; qolgan darslik havolalarini olib tashlash yoki izoh berish."
 - id: M03-LING-01
   category: linguistic
   severity: low

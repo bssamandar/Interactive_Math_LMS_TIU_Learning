@@ -58,7 +58,7 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     chapter = 0
     m = re.search(r"\\setcounter\{chapter\}\{(\d+)\}", body)
     tokens = re.compile(
-        r"\\setcounter\{chapter\}\{(\d+)\}|\\chapter\*?\{|\\section(\*?)\{|\\subsection(\*?)\{|"
+        r"\\setcounter\{(?:chapter|section)\}\{(\d+)\}|\\chapter\*?\{|\\section(\*?)\{|\\subsection(\*?)\{|"
         r"\\begin\{definitionbox\}\{([^}]*)\}|\\begin\{examplebox\}\{([^}]*)\}|"
         r"\\captionof\{(table|figure)\}|\\caption(\*?)(?=\{)|\\marginlink\{|\\includegraphics(\[[^\]]*\])?\{([^}]*)\}|"
         r"\\begin\{(tikzpicture|circuitikz)\}|\\begin\{definition\}")
@@ -83,7 +83,10 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
         out.append(body[pos:mt.start()])
         g = mt.group(0)
         if g.startswith("\\setcounter"):
-            chapter = int(mt.group(1))
+            if g.startswith("\\setcounter{section}"):
+                sec = int(mt.group(1))       # e.g. \setcounter{section}{2} -> next \section is 3.3
+            else:
+                chapter = int(mt.group(1))
             pos = mt.end()
             continue
         if g.startswith("\\chapter"):
@@ -243,6 +246,8 @@ def _post(md: str, index) -> str:
         return f'\n{"#" * level} {title.strip()} <a id="{ident}"></a>\n'
 
     md = re.sub(r"@@H1 (.*?)@@", lambda m: "\n# " + re.sub(r"\s*CHANCHOR(\S+)", lambda a: f' <a id="{a.group(1)}"></a>', m.group(1).strip()) + "\n", md)
+    # pandoc renders \subsubsection as "###"; our numbered H3 carry anchors, so demote the bare ones to H4
+    md = re.sub(r"^### (?!.*<a id=)(.*)$", r"#### \1", md, flags=re.M)
     md = re.sub(r"@@H2 (.*?)@@", lambda m: h(2, m), md)
     md = re.sub(r"@@H3 (.*?)@@", lambda m: h(3, m), md)
     md = re.sub(r"@@DEF (.*?)::(.*?)@@", lambda m: f'\n<a id="{m.group(1)}"></a>\n> **Ta\'rif {m.group(2)}.**', md)

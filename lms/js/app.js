@@ -100,7 +100,7 @@
       h('header', { class: 'hero' }, h('h1', {}, idx.course), h('p', {}, idx.department), h('p', { class: 'muted' }, 'Staging ko\'rinishi — ishlab chiqarishga import faqat egasining yakuniy tasdig\'idan keyin.')),
       h('div', { class: 'grid' }, idx.modules.map((m) => h('a', { class: 'card mod ' + (m.status || ''), href: m.status === 'ready' ? `#/m/${m.id}` : null },
         h('div', { class: 'week' }, `${m.week}-hafta`), h('h3', {}, m.title),
-        h('div', { class: 'muted' }, m.status === 'ready' ? `${m.lessons} mikrodars · ${m.exercises} mashq` : 'Manbalar kutilmoqda')))));
+        h('div', { class: 'muted' }, m.status === 'ready' ? `${m.lessons} mikrodars · ${m.exercises} mashq` : m.status === 'in_preparation' ? 'Tayyorlanmoqda' : 'Manbalar kutilmoqda')))));
   }
 
   function crumbs(M, ...rest) {

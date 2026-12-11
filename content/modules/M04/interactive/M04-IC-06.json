@@ -1,0 +1,99 @@
+{
+  "id": "M04-IC-06",
+  "type": "circuit-sim",
+  "title": "Uch kalitli chiroq",
+  "purpose": "Har bir kalit chiroq holatini almashtiradi: chiroq yopiq kalitlar soni toq bo'lganda yonadi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "z"
+    ],
+    "gates": [
+      {
+        "id": "nx",
+        "type": "NOT",
+        "in": [
+          "x"
+        ],
+        "label": "x'"
+      },
+      {
+        "id": "ny",
+        "type": "NOT",
+        "in": [
+          "y"
+        ],
+        "label": "y'"
+      },
+      {
+        "id": "nz",
+        "type": "NOT",
+        "in": [
+          "z"
+        ],
+        "label": "z'"
+      },
+      {
+        "id": "m1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y",
+          "z"
+        ],
+        "label": "xyz"
+      },
+      {
+        "id": "m2",
+        "type": "AND",
+        "in": [
+          "x",
+          "ny",
+          "nz"
+        ],
+        "label": "xy'z'"
+      },
+      {
+        "id": "m3",
+        "type": "AND",
+        "in": [
+          "nx",
+          "y",
+          "nz"
+        ],
+        "label": "x'yz'"
+      },
+      {
+        "id": "m4",
+        "type": "AND",
+        "in": [
+          "nx",
+          "ny",
+          "z"
+        ],
+        "label": "x'y'z"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ],
+        "label": "F"
+      }
+    ],
+    "output": "o1",
+    "output_label": "chiroq",
+    "expected_formula": "x ⊕ y ⊕ z"
+  },
+  "source_refs": [
+    "M04-S23",
+    "M04-S24",
+    "M04-L-TAB-3.3.2",
+    "M04-L-FIG-3.3.7"
+  ]
+}
