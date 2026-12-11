@@ -1,0 +1,2495 @@
+{
+  "module": "M01",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [],
+      "prompt": "Qaysi kattaliklar **diskret** (alohida-alohida qiymatlar), qaysilari **uzluksiz** (istalgan oraliq qiymat)?",
+      "categories": [
+        "diskret",
+        "uzluksiz"
+      ],
+      "items": [
+        {
+          "text": "Guruhdagi talabalar soni",
+          "answer": "diskret"
+        },
+        {
+          "text": "Xonadagi havo harorati",
+          "answer": "uzluksiz"
+        },
+        {
+          "text": "Paroldagi belgilar soni",
+          "answer": "diskret"
+        },
+        {
+          "text": "Avtomobilning aniq tezligi",
+          "answer": "uzluksiz"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: sanaladigan kattaliklar diskret, o'lchanadigan kattaliklar odatda uzluksiz.",
+        "incorrect": "Slayddagi farqni eslang: diskret — alohida nuqtalar, uzluksiz — har qanday oraliq qiymat."
+      },
+      "id": "M01-ML-01-E1",
+      "lesson_id": "M01-ML-01",
+      "key": {
+        "answers": [
+          "diskret",
+          "uzluksiz",
+          "diskret",
+          "uzluksiz"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S01",
+        "M01-S02",
+        "M01-S03",
+        "M01-S04",
+        "M01-S05",
+        "M01-L-1.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [],
+      "prompt": "Slayddagi „Oddiy tilda” blokiga ko'ra, kompyuter ichidagi hamma narsa nimadan iborat?",
+      "options": [
+        {
+          "text": "0 va 1 lardan",
+          "correct": true
+        },
+        {
+          "text": "Faqat o'nlik sonlardan"
+        },
+        {
+          "text": "Uzluksiz signallardan"
+        },
+        {
+          "text": "Harflardan"
+        }
+      ],
+      "feedback": {
+        "correct": "Ha. 0 va 1 ni boshqaradigan qoidalar — bugungi mavzu: mantiq.",
+        "incorrect": "S03 slayddagi „Oddiy tilda” blokini qayta ko'ring."
+      },
+      "id": "M01-ML-01-E2",
+      "lesson_id": "M01-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S01",
+        "M01-S02",
+        "M01-S03",
+        "M01-S04",
+        "M01-S05",
+        "M01-L-1.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "proposition"
+      ],
+      "prompt": "Har bir gapni turkumlang.",
+      "categories": [
+        "mulohaza",
+        "mulohaza emas"
+      ],
+      "items": [
+        {
+          "text": "$5 + 3 = 8$.",
+          "answer": "mulohaza"
+        },
+        {
+          "text": "Toshkent — O'zbekistonning poytaxti.",
+          "answer": "mulohaza"
+        },
+        {
+          "text": "Eshikni yoping.",
+          "answer": "mulohaza emas"
+        },
+        {
+          "text": "$x - 3 = 7$.",
+          "answer": "mulohaza emas"
+        },
+        {
+          "text": "7 — juft son.",
+          "answer": "mulohaza"
+        },
+        {
+          "text": "Bugun nechanchi sana?",
+          "answer": "mulohaza emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Darak gap rost yoki yolg'on bo'lsa — mulohaza; so'roq, buyruq va o'zgaruvchili gaplar — mulohaza emas.",
+        "incorrect": "Tekshiring: gapga „rostmi yoki yolg'onmi?” deb aniq javob berish mumkinmi? „7 — juft son” yolg'on, lekin baribir mulohaza."
+      },
+      "id": "M01-ML-02-E1",
+      "lesson_id": "M01-ML-02",
+      "key": {
+        "answers": [
+          "mulohaza",
+          "mulohaza",
+          "mulohaza emas",
+          "mulohaza emas",
+          "mulohaza",
+          "mulohaza emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S06",
+        "M01-S07",
+        "M01-S08",
+        "M01-S09",
+        "M01-L-1.1.2",
+        "M01-L-EX-1.1-01",
+        "M01-L-EX-1.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "proposition"
+      ],
+      "prompt": "$x + 1 = 2$ gapi qachon mulohazaga aylanadi?",
+      "options": [
+        {
+          "text": "$x$ ga aniq qiymat berilganda",
+          "correct": true
+        },
+        {
+          "text": "Hech qachon — unda o'zgaruvchi bor"
+        },
+        {
+          "text": "Faqat $x = 1$ bo'lganda; boshqa qiymatlarda u mulohaza emas"
+        },
+        {
+          "text": "Gapni so'roq gapga aylantirganda"
+        }
+      ],
+      "feedback": {
+        "correct": "Ha. Masalan, $x = 1$ da rost mulohaza, $x = 5$ da yolg'on mulohaza hosil bo'ladi.",
+        "incorrect": "2-misolga qarang: o'zgaruvchiga istalgan aniq qiymat berilsa, gap rost yoki yolg'on mulohazaga aylanadi."
+      },
+      "id": "M01-ML-02-E2",
+      "lesson_id": "M01-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S06",
+        "M01-S07",
+        "M01-S08",
+        "M01-S09",
+        "M01-L-1.1.2",
+        "M01-L-EX-1.1-01",
+        "M01-L-EX-1.1-02"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "proposition",
+        "truth_value"
+      ],
+      "prompt": "Talaba shunday dedi: „$2 + 2 = 5$ — mulohaza emas, chunki u yolg'on.” Bu fikr to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: yolg'on gap ham mulohaza. Muhimi — qiymati aniq (bu yerda F).",
+        "incorrect": "S07 slayd: „Yolg'on gap ham — mulohaza!” $2 + 2 = 5$ ning qiymati F, demak u mulohaza."
+      },
+      "id": "M01-ML-02-E3",
+      "lesson_id": "M01-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S06",
+        "M01-S07",
+        "M01-S08",
+        "M01-S09",
+        "M01-L-1.1.2",
+        "M01-L-EX-1.1-01",
+        "M01-L-EX-1.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "negation"
+      ],
+      "prompt": "$\\neg\\neg p$ (ikki karra inkor) uchun chinlik jadvalini to'ldiring.",
+      "formula": "¬¬p",
+      "feedback": {
+        "correct": "To'g'ri: ikki marta inkor qilsak, $p$ ning o'z qiymati qaytadi.",
+        "incorrect": "Avval $\\neg p$ ustunini, keyin uning inkorini to'ldiring."
+      },
+      "id": "M01-ML-03-E1",
+      "lesson_id": "M01-ML-03",
+      "key": {
+        "variables": [
+          "p"
+        ],
+        "rows": [
+          [
+            "T"
+          ],
+          [
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "¬p",
+            "values": [
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "¬¬p",
+            "values": [
+              "T",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S10",
+        "M01-S11",
+        "M01-L-DEF-01",
+        "M01-L-EX-1.1-03",
+        "M01-L-EX-1.1-04",
+        "M01-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "negation"
+      ],
+      "prompt": "„Diyorning noutbuki **kamida** 8 GB tezkor xotiraga ega” mulohazasining to'g'ri inkori qaysi?",
+      "options": [
+        {
+          "text": "Diyorning noutbuki 8 GB dan kam tezkor xotiraga ega.",
+          "correct": true
+        },
+        {
+          "text": "Diyorning noutbuki ko'pi bilan 8 GB tezkor xotiraga ega.",
+          "feedback": "Aynan 8 GB bo'lsa, asl gap ham, bu gap ham rost bo'lib qoladi — bu inkor emas."
+        },
+        {
+          "text": "Diyorning noutbuki 8 GB dan ko'p tezkor xotiraga ega."
+        },
+        {
+          "text": "Diyorning noutbuki aynan 8 GB tezkor xotiraga ega."
+        }
+      ],
+      "feedback": {
+        "correct": "Ha: „kamida 8” ning inkori — „8 dan kam”.",
+        "incorrect": "4-misol va S11 dagi „Tipik xato” blokini qayta ko'ring."
+      },
+      "id": "M01-ML-03-E2",
+      "lesson_id": "M01-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S10",
+        "M01-S11",
+        "M01-L-DEF-01",
+        "M01-L-EX-1.1-03",
+        "M01-L-EX-1.1-04",
+        "M01-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "negation"
+      ],
+      "prompt": "„Harorat 20°C dan yuqori” gapining inkori sifatida talaba „Harorat 20°C dan past” deb yozdi. Xato nimada?",
+      "options": [
+        {
+          "text": "Harorat aynan 20°C bo'lgan hol qolib ketdi; to'g'ri inkor: „Harorat 20°C dan yuqori emas”, ya'ni „20°C yoki undan past”.",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q, bu to'g'ri inkor."
+        },
+        {
+          "text": "Inkorda „yuqori” so'zini saqlash kerak edi: „Harorat 20°C dan yuqori”."
+        },
+        {
+          "text": "To'g'ri inkor: „Harorat 20°C dan ancha past”."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Asl gap va inkori har qanday holatda qarama-qarshi qiymat olishi kerak.",
+        "incorrect": "Harorat aynan 20°C bo'lsa, asl gap ham, talabaning gapi ham yolg'on — demak u inkor emas."
+      },
+      "id": "M01-ML-03-E3",
+      "lesson_id": "M01-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S10",
+        "M01-S11",
+        "M01-L-DEF-01",
+        "M01-L-EX-1.1-03",
+        "M01-L-EX-1.1-04",
+        "M01-L-TAB-1.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "negation",
+        "conjunction"
+      ],
+      "prompt": "$p \\wedge \\neg q$ uchun chinlik jadvalini to'ldiring.",
+      "formula": "p ∧ ¬q",
+      "feedback": {
+        "correct": "To'g'ri: faqat $p = T$, $q = F$ satrida rost.",
+        "incorrect": "Avval $\\neg q$ ni toping, so'ng $p$ bilan konyunksiyani — ikkalasi ham T bo'lgandagina T."
+      },
+      "id": "M01-ML-04-E1",
+      "lesson_id": "M01-ML-04",
+      "key": {
+        "variables": [
+          "p",
+          "q"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "¬q",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "p ∧ ¬q",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15",
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "conjunction",
+        "disjunction"
+      ],
+      "prompt": "$p = F$, $q = T$ bo'lsa, $p \\wedge q$ va $p \\vee q$ ning qiymatlari qanday?",
+      "options": [
+        {
+          "text": "$p \\wedge q = F$, $p \\vee q = T$",
+          "correct": true
+        },
+        {
+          "text": "$p \\wedge q = T$, $p \\vee q = T$"
+        },
+        {
+          "text": "$p \\wedge q = F$, $p \\vee q = F$"
+        },
+        {
+          "text": "$p \\wedge q = T$, $p \\vee q = F$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri.",
+        "incorrect": "∧ uchun ikkalasi ham T bo'lishi kerak; ∨ uchun bittasi T bo'lsa yetarli."
+      },
+      "id": "M01-ML-04-E2",
+      "lesson_id": "M01-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15",
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "disjunction"
+      ],
+      "prompt": "„Matematika yoki fizika olimpiadasi g'olibi bo'lgan o'quvchilar imtihonsiz qabul qilinadi.” Ikkala olimpiadaning g'olibi bo'lgan o'quvchi imtihonsiz qabul qilinadimi?",
+      "options": [
+        {
+          "text": "Ha — bu inklyuziv „yoki” ($p \\vee q$), ikkalasi rost bo'lishi ham mumkin.",
+          "correct": true
+        },
+        {
+          "text": "Yo'q — „yoki” faqat bittasini bildiradi."
+        },
+        {
+          "text": "Bu gapdan aniqlab bo'lmaydi."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri, xuddi 6-misoldagi kabi.",
+        "incorrect": "6-misolga qarang: ikkala kursni o'qigan talaba ham guruhga kira oladi — bu inklyuziv yoki."
+      },
+      "id": "M01-ML-04-E3",
+      "lesson_id": "M01-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15",
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "formula_input",
+      "requires": [
+        "conjunction"
+      ],
+      "prompt": "$p$: „Quyosh charaqlamoqda”, $q$: „Havo sovuq”. Talaba „Quyosh charaqlamoqda, **lekin** havo sovuq” gapini $p \\vee q$ deb yozdi. To'g'ri ifodani kiriting.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "p ∧ q",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: mantiqda „lekin” konyunksiya sifatida o'qiladi.",
+        "incorrect": "S12 dagi eslatma: „lekin” = „va”."
+      },
+      "id": "M01-ML-04-E4",
+      "lesson_id": "M01-ML-04",
+      "key": {
+        "answer": "p ∧ q",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15",
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "xor",
+        "disjunction"
+      ],
+      "prompt": "$p \\oplus q$ va $p \\vee q$ ni bitta jadvalda solishtiring: ikkala ustunni to'ldiring.",
+      "formula": "p ⊕ q",
+      "extra_columns": [
+        "p ∨ q"
+      ],
+      "feedback": {
+        "correct": "To'g'ri: farq faqat birinchi satrda ($p = q = T$).",
+        "incorrect": "1.1.4-jadval: ⊕ aynan bittasi rost bo'lganda T."
+      },
+      "id": "M01-ML-05-E1",
+      "lesson_id": "M01-ML-05",
+      "key": {
+        "variables": [
+          "p",
+          "q"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "p ∨ q",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "F"
+            ]
+          },
+          {
+            "label": "p ⊕ q",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S16",
+        "M01-S17",
+        "M01-S18",
+        "M01-L-DEF-04",
+        "M01-L-EX-1.1-08",
+        "M01-L-EX-1.1-09",
+        "M01-L-TAB-1.1.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "xor",
+        "disjunction"
+      ],
+      "prompt": "Har bir gapdagi „yoki” qaysi ma'noda?",
+      "categories": [
+        "inklyuziv (∨)",
+        "eksklyuziv (⊕)"
+      ],
+      "items": [
+        {
+          "text": "Nonushtaga choy yoki qahva beriladi — ulardan bittasini tanlaysiz.",
+          "answer": "eksklyuziv (⊕)"
+        },
+        {
+          "text": "Ingliz yoki nemis tilini biladigan nomzodlar ishga qabul qilinadi.",
+          "answer": "inklyuziv (∨)"
+        },
+        {
+          "text": "Barcha jamg'armamni telefon yoki noutbuk sotib olishga sarflayman.",
+          "answer": "eksklyuziv (⊕)"
+        },
+        {
+          "text": "Kurs ishi yoki referat topshirgan talaba (ikkalasini topshirgan ham) kredit oladi.",
+          "answer": "inklyuziv (∨)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Ikkalasi birga bo'la olmasa — ⊕; birga bo'lishi mumkin bo'lsa — ∨.",
+        "incorrect": "9-misol: har bir variant barcha jamg'armani talab qilgani uchun ikkalasi birga bo'lmaydi — ⊕."
+      },
+      "id": "M01-ML-05-E2",
+      "lesson_id": "M01-ML-05",
+      "key": {
+        "answers": [
+          "eksklyuziv (⊕)",
+          "inklyuziv (∨)",
+          "eksklyuziv (⊕)",
+          "inklyuziv (∨)"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S16",
+        "M01-S17",
+        "M01-S18",
+        "M01-L-DEF-04",
+        "M01-L-EX-1.1-08",
+        "M01-L-EX-1.1-09",
+        "M01-L-TAB-1.1.4"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "xor",
+        "conjunction",
+        "disjunction",
+        "negation"
+      ],
+      "prompt": "$p \\oplus q$ ni faqat $\\neg$, $\\wedge$, $\\vee$ yordamida ifodalang („bittasi rost, lekin ikkalasi birga emas”).",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "(p ∨ q) ∧ ¬(p ∧ q)",
+      "match": "equivalent",
+      "forbid_ops": [
+        "xor",
+        "imp",
+        "iff"
+      ],
+      "hints": [
+        "8-misoldagi so'zlarni formulaga o'giring: „p yoki q, lekin ikkalasi birga emas”."
+      ],
+      "feedback": {
+        "correct": "Zo'r! Masalan, $(p \\vee q) \\wedge \\neg(p \\wedge q)$ yoki $(p \\wedge \\neg q) \\vee (\\neg p \\wedge q)$.",
+        "incorrect": "Jadvalni solishtiring: formulangiz qaysi satrda $p \\oplus q$ dan farq qiladi?"
+      },
+      "id": "M01-ML-05-E3",
+      "lesson_id": "M01-ML-05",
+      "key": {
+        "answer": "(p ∨ q) ∧ ¬(p ∧ q)",
+        "match": "equivalent",
+        "forbid_ops": [
+          "iff",
+          "imp",
+          "xor"
+        ],
+        "column": [
+          "F",
+          "T",
+          "T",
+          "F"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S16",
+        "M01-S17",
+        "M01-S18",
+        "M01-L-DEF-04",
+        "M01-L-EX-1.1-08",
+        "M01-L-EX-1.1-09",
+        "M01-L-TAB-1.1.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "implication"
+      ],
+      "prompt": "$p \\rightarrow q$ qachon yolg'on bo'ladi?",
+      "options": [
+        {
+          "text": "Faqat $p$ rost, $q$ yolg'on bo'lganda",
+          "correct": true
+        },
+        {
+          "text": "$p$ yolg'on bo'lganda"
+        },
+        {
+          "text": "$q$ yolg'on bo'lganda (har doim)"
+        },
+        {
+          "text": "$p$ va $q$ ikkalasi yolg'on bo'lganda"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: va'da faqat shart bajarilib, natija bo'lmaganda buziladi.",
+        "incorrect": "1.1.5-jadval: F faqat ikkinchi satrda (T, F)."
+      },
+      "id": "M01-ML-06-E1",
+      "lesson_id": "M01-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23",
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "implication"
+      ],
+      "prompt": "Va'da: „Agar yomg'ir yog'sa, men soyabon olaman.” Har bir holatda va'da (shartli mulohaza) rostmi?",
+      "categories": [
+        "rost (va'da buzilmadi)",
+        "yolg'on (va'da buzildi)"
+      ],
+      "items": [
+        {
+          "text": "Yomg'ir yog'di, soyabon oldim.",
+          "answer": "rost (va'da buzilmadi)"
+        },
+        {
+          "text": "Yomg'ir yog'di, soyabon olmadim.",
+          "answer": "yolg'on (va'da buzildi)"
+        },
+        {
+          "text": "Yomg'ir yog'madi, soyabon oldim.",
+          "answer": "rost (va'da buzilmadi)"
+        },
+        {
+          "text": "Yomg'ir yog'madi, soyabon olmadim.",
+          "answer": "rost (va'da buzilmadi)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shart bajarilmasa, va'da buzilmaydi.",
+        "incorrect": "Siyosatchi misolini eslang (S20): faqat „saylandi, lekin soliq kamaymadi” holatida va'da buziladi."
+      },
+      "id": "M01-ML-06-E2",
+      "lesson_id": "M01-ML-06",
+      "key": {
+        "answers": [
+          "rost (va'da buzilmadi)",
+          "yolg'on (va'da buzildi)",
+          "rost (va'da buzilmadi)",
+          "rost (va'da buzilmadi)"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23",
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "implication_phrasing"
+      ],
+      "prompt": "$p$: „Siz imtihondan o'tasiz”, $q$: „Siz barcha laboratoriya ishlarini topshirgansiz”. „Imtihondan o'tishingiz uchun barcha laboratoriya ishlarini topshirishingiz **zarur**.” Bu qaysi formula?",
+      "options": [
+        {
+          "text": "$p \\rightarrow q$",
+          "correct": true
+        },
+        {
+          "text": "$q \\rightarrow p$",
+          "feedback": "„q uchun yetarli shart p” shakli $p \\rightarrow q$; „zarur” esa xulosani belgilaydi."
+        },
+        {
+          "text": "$p \\leftrightarrow q$"
+        },
+        {
+          "text": "$p \\wedge q$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „p bo'lishi uchun q zarur” = $p \\rightarrow q$.",
+        "incorrect": "S21 dagi ro'yxat: „p bo'lishi uchun q zarur” — $p \\rightarrow q$."
+      },
+      "id": "M01-ML-06-E3",
+      "lesson_id": "M01-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23",
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "if_then_programming"
+      ],
+      "prompt": "$x = 3$ bo'lsin. Quyidagi buyruqlar ketma-ket bajarilgandan keyin $x$ ning qiymati nechaga teng?\n\n`if 5 > 2 then x := x + 4`\n\n`if 1 + 1 = 3 then x := 2 * x`",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: birinchi shart rost ($x = 7$), ikkinchisi yolg'on — buyruq o'tkazib yuboriladi.",
+        "incorrect": "Har bir shart — mulohaza: rost bo'lsa buyruq bajariladi, yolg'on bo'lsa o'tkazib yuboriladi (11-misol)."
+      },
+      "id": "M01-ML-06-E4",
+      "lesson_id": "M01-ML-06",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23",
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "converse_contrapositive_inverse"
+      ],
+      "prompt": "„Agar talaba darsga kelsa, u yo'qlamada belgilanadi.” Uning **kontrapozitivi** qaysi?",
+      "options": [
+        {
+          "text": "Agar talaba yo'qlamada belgilanmagan bo'lsa, u darsga kelmagan.",
+          "correct": true
+        },
+        {
+          "text": "Agar talaba yo'qlamada belgilangan bo'lsa, u darsga kelgan.",
+          "feedback": "Bu teskari ($q \\rightarrow p$)."
+        },
+        {
+          "text": "Agar talaba darsga kelmasa, u yo'qlamada belgilanmaydi.",
+          "feedback": "Bu inversiya ($\\neg p \\rightarrow \\neg q$)."
+        },
+        {
+          "text": "Talaba darsga keladi va yo'qlamada belgilanadi."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg q \\rightarrow \\neg p$.",
+        "incorrect": "Kontrapozitiv: ikkala qismni inkor qilib, o'rnini almashtiramiz."
+      },
+      "id": "M01-ML-07-E1",
+      "lesson_id": "M01-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S24",
+        "M01-S25",
+        "M01-L-EX-1.1-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "converse_contrapositive_inverse"
+      ],
+      "prompt": "Qaysi formulalar $p \\rightarrow q$ ga **ekvivalent**? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$\\neg q \\rightarrow \\neg p$",
+          "formula": "¬q → ¬p",
+          "correct": true
+        },
+        {
+          "text": "$q \\rightarrow p$",
+          "formula": "q → p"
+        },
+        {
+          "text": "$\\neg p \\rightarrow \\neg q$",
+          "formula": "¬p → ¬q"
+        },
+        {
+          "text": "$\\neg\\neg p \\rightarrow \\neg\\neg q$",
+          "formula": "¬¬p → ¬¬q",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Oxirgi variantda ikki karra inkor: $\\neg\\neg p = p$, demak bu $p \\rightarrow q$ ning o'zi.",
+        "incorrect": "Chinlik jadvali vositasida har bir ustunni $p \\rightarrow q$ bilan solishtiring."
+      },
+      "id": "M01-ML-07-E2",
+      "lesson_id": "M01-ML-07",
+      "key": {
+        "correct": [
+          0,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S24",
+        "M01-S25",
+        "M01-L-EX-1.1-12"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "converse_contrapositive_inverse"
+      ],
+      "prompt": "„Yomg'ir yog'sa, yo'l ho'l bo'ladi. Yo'l ho'l. Demak, yomg'ir yoqqan.” Bu fikrlashda qanday xato bor?",
+      "options": [
+        {
+          "text": "Teskari mulohaza ($q \\rightarrow p$) asl mulohazaga ekvivalent deb olingan.",
+          "correct": true
+        },
+        {
+          "text": "Kontrapozitiv noto'g'ri tuzilgan."
+        },
+        {
+          "text": "Xato yo'q — xulosa to'g'ri."
+        },
+        {
+          "text": "Inkor noto'g'ri olingan."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: yo'l boshqa sababdan ham ho'l bo'lishi mumkin (S24, „Eng ko'p tarqalgan mantiqiy xato”).",
+        "incorrect": "S24 dagi „Diqqat” blokini qayta ko'ring."
+      },
+      "id": "M01-ML-07-E3",
+      "lesson_id": "M01-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S24",
+        "M01-S25",
+        "M01-L-EX-1.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "biconditional",
+        "negation"
+      ],
+      "prompt": "$p \\leftrightarrow \\neg q$ uchun chinlik jadvalini to'ldiring.",
+      "formula": "p ↔ ¬q",
+      "feedback": {
+        "correct": "To'g'ri. E'tibor bering: natija $p \\oplus q$ ustuni bilan bir xil.",
+        "incorrect": "↔ ikkala tomon bir xil qiymatga ega bo'lganda T."
+      },
+      "id": "M01-ML-08-E1",
+      "lesson_id": "M01-ML-08",
+      "key": {
+        "variables": [
+          "p",
+          "q"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "¬q",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "p ↔ ¬q",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S26",
+        "M01-S27",
+        "M01-L-DEF-06",
+        "M01-L-EX-1.1-13",
+        "M01-L-TAB-1.1.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "biconditional"
+      ],
+      "prompt": "$p$: „Siz stipendiya olasiz”, $q$: „O'rtacha ballingiz 4,5 dan yuqori”. „Siz stipendiyani **faqat va faqat** o'rtacha ballingiz 4,5 dan yuqori bo'lsa olasiz.”",
+      "options": [
+        {
+          "text": "$p \\leftrightarrow q$",
+          "correct": true
+        },
+        {
+          "text": "$p \\rightarrow q$"
+        },
+        {
+          "text": "$q \\rightarrow p$"
+        },
+        {
+          "text": "$p \\oplus q$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „faqat va faqat” — bishartli mulohaza.",
+        "incorrect": "Ta'rif 6: „p faqat va faqat o'shanda q” — $p \\leftrightarrow q$."
+      },
+      "id": "M01-ML-08-E2",
+      "lesson_id": "M01-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S26",
+        "M01-S27",
+        "M01-L-DEF-06",
+        "M01-L-EX-1.1-13",
+        "M01-L-TAB-1.1.6"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "biconditional",
+        "implication",
+        "conjunction"
+      ],
+      "prompt": "$p \\leftrightarrow q$ ni ↔ belgisini ishlatmasdan, faqat → va ∧ yordamida yozing.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "(p → q) ∧ (q → p)",
+      "match": "equivalent",
+      "forbid_ops": [
+        "iff",
+        "xor"
+      ],
+      "feedback": {
+        "correct": "To'g'ri — shuning uchun ↔ belgisi → va ← dan yasalgan.",
+        "incorrect": "S26 dagi eslatmani ko'ring."
+      },
+      "id": "M01-ML-08-E3",
+      "lesson_id": "M01-ML-08",
+      "key": {
+        "answer": "(p → q) ∧ (q → p)",
+        "match": "equivalent",
+        "forbid_ops": [
+          "iff",
+          "xor"
+        ],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S26",
+        "M01-S27",
+        "M01-L-DEF-06",
+        "M01-L-EX-1.1-13",
+        "M01-L-TAB-1.1.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "parenthesize",
+      "requires": [
+        "precedence"
+      ],
+      "prompt": "$p \\wedge q \\vee \\neg r \\rightarrow s$ ni ustuvorlik qoidalari bo'yicha to'liq qavslar bilan yozing.",
+      "formula": "p ∧ q ∨ ¬r → s",
+      "answer": "((p ∧ q) ∨ ¬r) → s",
+      "feedback": {
+        "correct": "To'g'ri: avval ¬, keyin ∧, so'ng ∨, eng oxirida →.",
+        "incorrect": "1.1.8-jadval: ¬ (1) > ∧ (2) > ∨ (3) > → (4)."
+      },
+      "id": "M01-ML-09-E1",
+      "lesson_id": "M01-ML-09",
+      "key": {
+        "structure": "((p ∧ q) ∨ ¬r) → s",
+        "match": "structure"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S28",
+        "M01-S29",
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "compound_truth_table"
+      ],
+      "prompt": "5 ta mulohazaviy o'zgaruvchili ifodaning chinlik jadvalida nechta satr bo'ladi?",
+      "answer": 32,
+      "feedback": {
+        "correct": "To'g'ri: $2^5 = 32$.",
+        "incorrect": "$n$ ta o'zgaruvchi uchun $2^n$ satr."
+      },
+      "id": "M01-ML-09-E2",
+      "lesson_id": "M01-ML-09",
+      "key": {
+        "answer": 32
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S28",
+        "M01-S29",
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "truth_table",
+      "requires": [
+        "compound_truth_table",
+        "implication",
+        "conjunction",
+        "negation"
+      ],
+      "prompt": "$(p \\rightarrow q) \\wedge (\\neg p \\rightarrow r)$ uchun chinlik jadvalini to'ldiring (8 satr, oraliq ustunlar bilan).",
+      "formula": "(p → q) ∧ (¬p → r)",
+      "feedback": {
+        "correct": "To'g'ri. Ifoda „p bo'lsa q, aks holda r” degan tanlovni ifodalaydi.",
+        "incorrect": "Ichkaridan tashqariga: $\\neg p$, $p \\rightarrow q$, $\\neg p \\rightarrow r$, so'ng konyunksiya."
+      },
+      "id": "M01-ML-09-E3",
+      "lesson_id": "M01-ML-09",
+      "key": {
+        "variables": [
+          "p",
+          "q",
+          "r"
+        ],
+        "rows": [
+          [
+            "T",
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "T",
+            "F"
+          ],
+          [
+            "T",
+            "F",
+            "T"
+          ],
+          [
+            "T",
+            "F",
+            "F"
+          ],
+          [
+            "F",
+            "T",
+            "T"
+          ],
+          [
+            "F",
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "p → q",
+            "values": [
+              "T",
+              "T",
+              "F",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬p",
+            "values": [
+              "F",
+              "F",
+              "F",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "¬p → r",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "T",
+              "F"
+            ]
+          },
+          {
+            "label": "(p → q) ∧ (¬p → r)",
+            "values": [
+              "T",
+              "T",
+              "F",
+              "F",
+              "T",
+              "F",
+              "T",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S28",
+        "M01-S29",
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "precedence",
+        "negation",
+        "conjunction"
+      ],
+      "prompt": "Talaba $\\neg p \\wedge q$ ni $\\neg(p \\wedge q)$ deb o'qidi. $p = F$, $q = F$ bo'lganda bu ikki ifodaning qiymatlari qanday?",
+      "options": [
+        {
+          "text": "$\\neg p \\wedge q = F$, $\\neg(p \\wedge q) = T$ — xato natijani o'zgartiradi",
+          "correct": true
+        },
+        {
+          "text": "Ikkalasi ham T"
+        },
+        {
+          "text": "Ikkalasi ham F"
+        },
+        {
+          "text": "$\\neg p \\wedge q = T$, $\\neg(p \\wedge q) = F$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ¬ faqat yonidagi $p$ ga tegishli.",
+        "incorrect": "$\\neg p \\wedge q = (\\neg p) \\wedge q$: $T \\wedge F = F$."
+      },
+      "id": "M01-ML-09-E4",
+      "lesson_id": "M01-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S28",
+        "M01-S29",
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "bitwise",
+      "requires": [
+        "bitwise_ops"
+      ],
+      "prompt": "Bitli **OR** ni hisoblang: $1100\\,1010 \\vee 0101\\,0110$.",
+      "x": "1100 1010",
+      "y": "0101 0110",
+      "op": "OR",
+      "feedback": {
+        "correct": "To'g'ri: har bir pozitsiyada kamida bitta 1 bo'lsa — 1.",
+        "incorrect": "Pozitsiyama-pozitsiya 1.1.9-jadvalni qo'llang."
+      },
+      "id": "M01-ML-10-E1",
+      "lesson_id": "M01-ML-10",
+      "key": {
+        "answer": "1101 1110"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S30",
+        "M01-S31",
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "bitwise",
+      "requires": [
+        "bitwise_ops"
+      ],
+      "prompt": "Bitli **XOR** ni hisoblang: $1100\\,1010 \\oplus 0101\\,0110$.",
+      "x": "1100 1010",
+      "y": "0101 0110",
+      "op": "XOR",
+      "feedback": {
+        "correct": "To'g'ri: bitlar har xil bo'lsa — 1.",
+        "incorrect": "XOR ni OR bilan adashtirmang: $1 \\oplus 1 = 0$."
+      },
+      "id": "M01-ML-10-E2",
+      "lesson_id": "M01-ML-10",
+      "key": {
+        "answer": "1001 1100"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S30",
+        "M01-S31",
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "bitwise",
+      "requires": [
+        "bitwise_ops"
+      ],
+      "prompt": "Tarmoq niqobi (subnet mask) bitli AND bilan ishlaydi. Manzil baytini $1101\\,0110$ va niqob $1111\\,0000$ uchun **AND** ni hisoblang.",
+      "x": "1101 0110",
+      "y": "1111 0000",
+      "op": "AND",
+      "feedback": {
+        "correct": "To'g'ri: niqob 1 bo'lgan joylarda bit saqlanadi, 0 bo'lgan joylarda nolga aylanadi.",
+        "incorrect": "AND: ikkala bit ham 1 bo'lgandagina 1."
+      },
+      "id": "M01-ML-10-E3",
+      "lesson_id": "M01-ML-10",
+      "key": {
+        "answer": "1101 0000"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S30",
+        "M01-S31",
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "bitwise_ops"
+      ],
+      "prompt": "$0110\\,1100\\,01$ bitlar satrining uzunligi nechaga teng?",
+      "answer": 10,
+      "feedback": {
+        "correct": "To'g'ri: uzunlik — bitlar soni.",
+        "incorrect": "Ta'rif 7: uzunlik — undagi bitlar soni (bo'sh joylar hisobga olinmaydi)."
+      },
+      "id": "M01-ML-10-E4",
+      "lesson_id": "M01-ML-10",
+      "key": {
+        "answer": 10
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S30",
+        "M01-S31",
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "translation",
+        "implication",
+        "disjunction"
+      ],
+      "prompt": "$a$: „Siz kutubxonadan kitob ola olasiz”, $g$: „Sizda talaba guvohnomasi bor”, $r$: „Siz ro'yxatdan o'tgansiz”.\n\n„Siz kutubxonadan kitobni **faqat** talaba guvohnomangiz bo'lsa yoki ro'yxatdan o'tgan bo'lsangizgina ola olasiz.”",
+      "variables": [
+        "a",
+        "g",
+        "r"
+      ],
+      "answer": "a → (g ∨ r)",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: „faqat … bo'lsa” — shartli mulohaza, xulosa $g \\vee r$.",
+        "incorrect": "1.2-bo'lim, 1-misolni ko'ring: $a \\rightarrow (c \\vee \\neg f)$ ko'rinishi."
+      },
+      "id": "M01-ML-12-E1",
+      "lesson_id": "M01-ML-12",
+      "key": {
+        "answer": "a → g ∨ r",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "F",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "a",
+          "g",
+          "r"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S34",
+        "M01-S35",
+        "M01-S36",
+        "M01-L-1.2.1",
+        "M01-L-1.2.2",
+        "M01-L-EX-1.2-01",
+        "M01-L-EX-1.2-02"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "translation",
+        "implication",
+        "conjunction",
+        "negation"
+      ],
+      "prompt": "$r$: „Siz tanlovda qatnasha olasiz”, $k$: „Siz 14 yoshdan kichiksiz”, $o$: „Ota-onangizning yozma roziligi bor”.\n\n„Siz tanlovda qatnasha olmaysiz, agar 14 yoshdan kichik bo'lsangiz, ota-onangizning yozma roziligi bo'lishi bundan mustasno.”",
+      "variables": [
+        "r",
+        "k",
+        "o"
+      ],
+      "answer": "(k ∧ ¬o) → ¬r",
+      "match": "equivalent",
+      "hints": [
+        "„… dan mustasno” → $\\wedge \\neg$ (S36 dagi algoritm)."
+      ],
+      "feedback": {
+        "correct": "To'g'ri — 2-misol bilan bir xil tuzilma.",
+        "incorrect": "Shart: „yosh kichik VA rozilik YO'Q”; xulosa: „qatnasha olmaysiz”."
+      },
+      "id": "M01-ML-12-E2",
+      "lesson_id": "M01-ML-12",
+      "key": {
+        "answer": "k ∧ ¬o → ¬r",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "F",
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "k",
+          "o",
+          "r"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S34",
+        "M01-S35",
+        "M01-S36",
+        "M01-L-1.2.1",
+        "M01-L-1.2.2",
+        "M01-L-EX-1.2-01",
+        "M01-L-EX-1.2-02"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "translation",
+        "implication",
+        "biconditional"
+      ],
+      "prompt": "$u$: „Siz Wi-Fi tarmog'iga ulanasiz”, $p$: „Siz parolni bilasiz”. „Siz Wi-Fi tarmog'iga **faqat** parolni bilsangizgina ulanasiz.” Qaysi yozuv to'g'ri?",
+      "options": [
+        {
+          "text": "$u \\rightarrow p$",
+          "correct": true
+        },
+        {
+          "text": "$p \\rightarrow u$",
+          "feedback": "Bu teskari yo'nalish: parolni bilish ulanishni kafolatlamaydi."
+        },
+        {
+          "text": "$u \\leftrightarrow p$",
+          "feedback": "„Faqat va faqat” deyilmagan — bir tomonli shart."
+        },
+        {
+          "text": "$u \\wedge p$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ulangan bo'lsangiz, demak parolni bilasiz.",
+        "incorrect": "S35 dagi „„Faqat” so'zi hal qiluvchi” blokini ko'ring."
+      },
+      "id": "M01-ML-12-E3",
+      "lesson_id": "M01-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S34",
+        "M01-S35",
+        "M01-S36",
+        "M01-L-1.2.1",
+        "M01-L-1.2.2",
+        "M01-L-EX-1.2-01",
+        "M01-L-EX-1.2-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "system_spec",
+        "implication",
+        "negation"
+      ],
+      "prompt": "$p$: „Tizim yangilanmoqda”, $q$: „Foydalanuvchi tizimga kira oladi”. Spetsifikatsiyani yozing: „Tizim yangilanayotganda foydalanuvchi tizimga kira olmaydi.”",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "answer": "p → ¬q",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri (3-misoldagi $q \\rightarrow \\neg p$ bilan bir xil tuzilma).",
+        "incorrect": "„… bo'lganda, … emas” — shartli mulohaza, xulosasi inkor."
+      },
+      "id": "M01-ML-13-E1",
+      "lesson_id": "M01-ML-13",
+      "key": {
+        "answer": "p → ¬q",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S37",
+        "M01-S38",
+        "M01-L-1.2.3",
+        "M01-L-EX-1.2-03",
+        "M01-L-EX-1.2-04",
+        "M01-L-EX-1.2-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "assignment",
+      "requires": [
+        "consistency",
+        "implication",
+        "negation"
+      ],
+      "prompt": "Spetsifikatsiyalar: $p \\rightarrow q$, $\\; q \\rightarrow \\neg r$, $\\; r$. Hammasini bir vaqtda rost qiladigan $p, q, r$ qiymatlarini tanlang.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "formulas": [
+        "p → q",
+        "q → ¬r",
+        "r"
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $r = T \\Rightarrow q = F \\Rightarrow p = F$. Demak, spetsifikatsiyalar ziddiyatsiz.",
+        "incorrect": "Oxiridan boshlang: $r$ rost bo'lishi shart; so'ng $q \\rightarrow \\neg r$ dan $q$ ni toping."
+      },
+      "id": "M01-ML-13-E2",
+      "lesson_id": "M01-ML-13",
+      "key": {
+        "solutions": [
+          {
+            "p": "F",
+            "q": "F",
+            "r": "T"
+          }
+        ],
+        "fixed": {}
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S37",
+        "M01-S38",
+        "M01-L-1.2.3",
+        "M01-L-EX-1.2-03",
+        "M01-L-EX-1.2-04",
+        "M01-L-EX-1.2-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "consistency"
+      ],
+      "prompt": "Oldingi topshiriqdagi uchta spetsifikatsiyaga $p$ qo'shilsa, to'plam ziddiyatsiz bo'lib qoladimi?",
+      "options": [
+        {
+          "text": "Yo'q — ziddiyatli bo'ladi",
+          "correct": true
+        },
+        {
+          "text": "Ha — ziddiyatsiz qoladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: yagona mos holatda $p = F$ edi, endi $p$ rost bo'lishi talab qilinadi.",
+        "incorrect": "5-misoldagi fikrni takrorlang: yagona mos qiymatlar to'plami yangi shartni buzadi."
+      },
+      "id": "M01-ML-13-E3",
+      "lesson_id": "M01-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S37",
+        "M01-S38",
+        "M01-L-1.2.3",
+        "M01-L-EX-1.2-03",
+        "M01-L-EX-1.2-04",
+        "M01-L-EX-1.2-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "boolean_search"
+      ],
+      "prompt": "Toshkent **yoki** Samarqanddagi muzeylar haqidagi sahifalarni topish uchun qaysi so'rov to'g'ri?",
+      "options": [
+        {
+          "text": "(TOSHKENT OR SAMARQAND) AND MUZEY",
+          "correct": true
+        },
+        {
+          "text": "TOSHKENT AND SAMARQAND AND MUZEY",
+          "feedback": "Bu ikkala shahar nomi ham bo'lgan sahifalarnigina topadi."
+        },
+        {
+          "text": "TOSHKENT OR SAMARQAND OR MUZEY"
+        },
+        {
+          "text": "(TOSHKENT OR SAMARQAND) NOT MUZEY"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shaharlardan kamida bittasi va „muzey” so'zi.",
+        "incorrect": "6-misoldagi (NEW MEXICO OR ARIZONA) AND UNIVERSITIES so'roviga qarang."
+      },
+      "id": "M01-ML-14-E1",
+      "lesson_id": "M01-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S39",
+        "M01-L-1.2.4",
+        "M01-L-EX-1.2-06"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "boolean_search"
+      ],
+      "prompt": "„Python” dasturlash tili haqida qidiryapsiz, lekin ilon (snake) haqidagi sahifalar chiqmasin. Google uslubidagi so'rov qaysi?",
+      "options": [
+        {
+          "text": "PYTHON -ILON",
+          "correct": true
+        },
+        {
+          "text": "PYTHON ILON"
+        },
+        {
+          "text": "PYTHON OR ILON"
+        },
+        {
+          "text": "-PYTHON ILON"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Google'da NOT o'rniga „-” ishlatiladi.",
+        "incorrect": "Chiqarib tashlanadigan so'z oldiga „-” qo'yiladi."
+      },
+      "id": "M01-ML-14-E2",
+      "lesson_id": "M01-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S39",
+        "M01-L-1.2.4",
+        "M01-L-EX-1.2-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "logic_puzzles"
+      ],
+      "prompt": "Uchta sandiqdan birida xazina bor. Yozuvlar: 1-sandiqda „Xazina shu yerda”, 2-sandiqda „Xazina 1-sandiqda emas”, 3-sandiqda „Xazina 2-sandiqda emas”. Yozuvlardan **faqat bittasi** rost. Xazina qayerda?",
+      "options": [
+        {
+          "text": "1-sandiqda"
+        },
+        {
+          "text": "2-sandiqda",
+          "correct": true
+        },
+        {
+          "text": "3-sandiqda"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: xazina 2-sandiqda bo'lsa, faqat 2-yozuv rost.",
+        "incorrect": "Har bir holat uchun rost yozuvlar sonini sanang (S40 dagi jadval kabi)."
+      },
+      "id": "M01-ML-15-E1",
+      "lesson_id": "M01-ML-15",
+      "key": {
+        "correct": [
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S40",
+        "M01-S41",
+        "M01-S42",
+        "M01-S43",
+        "M01-L-1.2.5",
+        "M01-L-EX-1.2-07",
+        "M01-L-EX-1.2-08",
+        "M01-L-EX-1.2-09"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "knights_knaves"
+      ],
+      "prompt": "Ritsarlar doim rost, firibgarlar doim yolg'on gapiradi. A: „Ikkalamiz ham firibgarmiz.” A va B kimlar?",
+      "options": [
+        {
+          "text": "A — firibgar, B — ritsar",
+          "correct": true
+        },
+        {
+          "text": "A — ritsar, B — firibgar"
+        },
+        {
+          "text": "Ikkalasi ham firibgar"
+        },
+        {
+          "text": "Ikkalasi ham ritsar"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ritsar o'zini firibgar demaydi, demak A firibgar; uning gapi yolg'on, shuning uchun B ritsar.",
+        "incorrect": "Har bir holat uchun tekshiring: gapiruvchi ritsar bo'lsa gapi rost, firibgar bo'lsa yolg'on bo'lishi kerak."
+      },
+      "id": "M01-ML-15-E2",
+      "lesson_id": "M01-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S40",
+        "M01-S41",
+        "M01-S42",
+        "M01-S43",
+        "M01-L-1.2.5",
+        "M01-L-EX-1.2-07",
+        "M01-L-EX-1.2-08",
+        "M01-L-EX-1.2-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "logic_puzzles"
+      ],
+      "prompt": "Loy peshonali bolalar jumbog'ida faqat o'g'ilning peshonasida loy bor, qizniki toza. Ota „Hech bo'lmaganda biringizda loy bor” deb, birinchi marta so'raganda o'g'il nima deb javob beradi?",
+      "options": [
+        {
+          "text": "„Ha” — u qizning peshonasi toza ekanini ko'radi, demak loy o'zida.",
+          "correct": true
+        },
+        {
+          "text": "„Yo'q” — u o'z peshonasini ko'rmaydi."
+        },
+        {
+          "text": "Ikkinchi savolgacha javob bera olmaydi."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $s \\vee d$ rost va $d$ yolg'on bo'lsa, $s$ rost.",
+        "incorrect": "Qizning mulohazasini (S43) teskari tomondan qo'llang: $d = F$ bo'lsa, $s \\vee d$ dan darhol $s$ kelib chiqadi."
+      },
+      "id": "M01-ML-15-E3",
+      "lesson_id": "M01-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S40",
+        "M01-S41",
+        "M01-S42",
+        "M01-S43",
+        "M01-L-1.2.5",
+        "M01-L-EX-1.2-07",
+        "M01-L-EX-1.2-08",
+        "M01-L-EX-1.2-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "assignment_value",
+      "requires": [
+        "logic_circuits"
+      ],
+      "prompt": "Sxema: $p$ va $q$ YOKI elementiga, $r$ invertorga beriladi; ikkala chiqish VA elementiga kiradi. Chiqish $(p \\vee q) \\wedge \\neg r$. $p = 1, q = 0, r = 0$ da chiqish nechaga teng?",
+      "formula": "(p ∨ q) ∧ ¬r",
+      "env": {
+        "p": "T",
+        "q": "F",
+        "r": "F"
+      },
+      "feedback": {
+        "correct": "To'g'ri: $1 \\vee 0 = 1$, $\\neg 0 = 1$, $1 \\wedge 1 = 1$.",
+        "incorrect": "Sxema bo'ylab chapdan o'ngga yuring: avval har bir elementning chiqishini toping."
+      },
+      "id": "M01-ML-16-E1",
+      "lesson_id": "M01-ML-16",
+      "key": {
+        "answer": "T"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S44",
+        "M01-S45",
+        "M01-L-1.2.6",
+        "M01-L-EX-1.2-10",
+        "M01-L-FIG-1.2.1",
+        "M01-L-FIG-1.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "logic_circuits"
+      ],
+      "prompt": "Sxema: $p$ va $q$ VA elementiga kiradi; uning chiqishi va $r$ YOKI elementiga kiradi; YOKI elementining chiqishi invertordan o'tadi. Chiqish formulasini yozing.",
+      "variables": [
+        "p",
+        "q",
+        "r"
+      ],
+      "answer": "¬((p ∧ q) ∨ r)",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri.",
+        "incorrect": "Elementlarni ketma-ket yozing: VA → YOKI → invertor."
+      },
+      "id": "M01-ML-16-E2",
+      "lesson_id": "M01-ML-16",
+      "key": {
+        "answer": "¬((p ∧ q) ∨ r)",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "F",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q",
+          "r"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S44",
+        "M01-S45",
+        "M01-L-1.2.6",
+        "M01-L-EX-1.2-10",
+        "M01-L-FIG-1.2.1",
+        "M01-L-FIG-1.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "truth_table",
+      "requires": [
+        "logic_circuits",
+        "compound_truth_table"
+      ],
+      "prompt": "10-misoldagi sxema chiqishi $(p \\wedge \\neg q) \\vee \\neg r$ uchun chinlik jadvalini to'ldiring.",
+      "formula": "(p ∧ ¬q) ∨ ¬r",
+      "feedback": {
+        "correct": "To'g'ri. Slayddagi tekshirish: $p=1, q=0, r=1$ da 1; $p=0, q=1, r=1$ da 0.",
+        "incorrect": "Oraliq ustunlar: $\\neg q$, $\\neg r$, $p \\wedge \\neg q$."
+      },
+      "id": "M01-ML-16-E3",
+      "lesson_id": "M01-ML-16",
+      "key": {
+        "variables": [
+          "p",
+          "q",
+          "r"
+        ],
+        "rows": [
+          [
+            "T",
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "T",
+            "F"
+          ],
+          [
+            "T",
+            "F",
+            "T"
+          ],
+          [
+            "T",
+            "F",
+            "F"
+          ],
+          [
+            "F",
+            "T",
+            "T"
+          ],
+          [
+            "F",
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "¬q",
+            "values": [
+              "F",
+              "F",
+              "T",
+              "T",
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "p ∧ ¬q",
+            "values": [
+              "F",
+              "F",
+              "T",
+              "T",
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          },
+          {
+            "label": "¬r",
+            "values": [
+              "F",
+              "T",
+              "F",
+              "T",
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          },
+          {
+            "label": "(p ∧ ¬q) ∨ ¬r",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "T",
+              "F",
+              "T",
+              "F",
+              "T"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S44",
+        "M01-S45",
+        "M01-L-1.2.6",
+        "M01-L-EX-1.2-10",
+        "M01-L-FIG-1.2.1",
+        "M01-L-FIG-1.2.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "system_spec",
+        "implication"
+      ],
+      "prompt": "Aqlli uy: $(\\neg h \\wedge e) \\rightarrow s$, $\\; s \\rightarrow m$ ($h$: uyda kimdir bor, $e$: eshik ochiq, $s$: signalizatsiya, $m$: SMS). Uyda hech kim yo'q, eshik ochiq, lekin signalizatsiya yoqilmadi. Spetsifikatsiya bajarildimi?",
+      "options": [
+        {
+          "text": "Yo'q — $(\\neg h \\wedge e) \\rightarrow s$ buzildi",
+          "correct": true
+        },
+        {
+          "text": "Ha — SMS yuborilmagani uchun hammasi to'g'ri"
+        },
+        {
+          "text": "Ha — implikatsiya har doim rost"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: gipoteza rost, xulosa yolg'on.",
+        "incorrect": "$\\neg h \\wedge e = T$, $s = F$ ⇒ $T \\rightarrow F = F$."
+      },
+      "id": "M01-ML-18-E1",
+      "lesson_id": "M01-ML-18",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S48",
+        "M01-S49",
+        "M01-S50",
+        "M01-S51",
+        "M01-S52",
+        "M01-S53"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "assignment",
+      "requires": [
+        "system_spec",
+        "consistency"
+      ],
+      "prompt": "SMS kelmadi ($m = F$). Ikkala spetsifikatsiya bajarilgan holda $h, e, s$ uchun mumkin bo'lgan qiymatlardan birini tanlang.",
+      "variables": [
+        "h",
+        "e",
+        "s",
+        "m"
+      ],
+      "fixed": {
+        "m": "F"
+      },
+      "formulas": [
+        "(¬h ∧ e) → s",
+        "s → m",
+        "¬m"
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Kontrapozitiv: $\\neg m \\Rightarrow \\neg s \\Rightarrow \\neg(\\neg h \\wedge e)$ — yo uyda kimdir bor, yo eshik yopiq.",
+        "incorrect": "$m = F$ bo'lsa, $s \\rightarrow m$ dan $s = F$; so'ng birinchi spetsifikatsiyani tekshiring."
+      },
+      "id": "M01-ML-18-E2",
+      "lesson_id": "M01-ML-18",
+      "key": {
+        "solutions": [
+          {
+            "h": "T",
+            "e": "T",
+            "s": "F",
+            "m": "F"
+          },
+          {
+            "h": "T",
+            "e": "F",
+            "s": "F",
+            "m": "F"
+          },
+          {
+            "h": "F",
+            "e": "F",
+            "s": "F",
+            "m": "F"
+          }
+        ],
+        "fixed": {
+          "m": "F"
+        }
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M01-S48",
+        "M01-S49",
+        "M01-S50",
+        "M01-S51",
+        "M01-S52",
+        "M01-S53"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "project",
+      "requires": [
+        "translation",
+        "system_spec",
+        "consistency"
+      ],
+      "prompt": "**Mini-loyiha (juftlikda, 1 hafta, S51):** o'zingiz ishlatadigan ilova (bank, taksi, onlayn do'kon) qoidalaridan 4–5 tasini tanlang, ularni mulohazalar mantiqiga o'giring va ziddiyatsizligini chinlik jadvali bilan tekshiring. Natijani interaktiv „Spetsifikatsiya tekshirgichi” da sinab ko'ring.",
+      "rubric": [
+        "Har bir qoida uchun mulohazaviy o'zgaruvchilar aniq belgilangan (2 ball)",
+        "Tarjimalar to'g'ri: →, ↔, ∧¬ to'g'ri tanlangan (3 ball)",
+        "Ziddiyatsizlik chinlik jadvali yoki qiymatlar zanjiri bilan asoslangan (3 ball)",
+        "Natija tahlili: qaysi holatlar taqiqlanadi (2 ball)"
+      ],
+      "feedback": {
+        "correct": "Topshiriq o'qituvchi tomonidan baholanadi.",
+        "incorrect": "Topshiriq o'qituvchi tomonidan baholanadi."
+      },
+      "id": "M01-ML-18-E3",
+      "lesson_id": "M01-ML-18",
+      "key": {
+        "manual": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M01-S48",
+        "M01-S49",
+        "M01-S50",
+        "M01-S51",
+        "M01-S52",
+        "M01-S53"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "id": "M01",
+  "slug": "mulohazalar-mantiqi",
+  "week": 1,
+  "title": "Mulohazalar mantig'i va rostlik jadvallari",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": "S.S. Babayev, J.R. Davronov",
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "1.1",
+    "1.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M01-LO1",
+      "text": "Gapning mulohaza ekanligini aniqlaydi va uni mulohazaviy o'zgaruvchilar orqali belgilaydi."
+    },
+    {
+      "id": "M01-LO2",
+      "text": "¬, ∧, ∨, ⊕, →, ↔ operatorlarining chinlik jadvallarini qo'llaydi."
+    },
+    {
+      "id": "M01-LO3",
+      "text": "Istalgan murakkab mulohaza uchun ustuvorlik qoidalariga rioya qilib chinlik jadvalini tuzadi."
+    },
+    {
+      "id": "M01-LO4",
+      "text": "p → q, uning teskarisi, kontrapozitivi va inversiyasini farqlaydi."
+    },
+    {
+      "id": "M01-LO5",
+      "text": "Bit amallarini bitlar satrlari ustida bajaradi."
+    },
+    {
+      "id": "M01-LO6",
+      "text": "Tabiiy tildagi gaplarni va tizim talablarini mulohazalar tiliga o'giradi, spetsifikatsiyalar ziddiyatsizligini tekshiradi."
+    },
+    {
+      "id": "M01-LO7",
+      "text": "Mantiqiy jumboqlar va kombinatorik sxemalarni mulohazalar mantiqi bilan tahlil qiladi."
+    }
+  ],
+  "concepts": {
+    "proposition": "Mulohaza",
+    "truth_value": "Mantiqiy qiymat (T/F)",
+    "atomic_compound": "Atomar va murakkab mulohazalar",
+    "negation": "Inkor ¬",
+    "conjunction": "Konyunksiya ∧",
+    "disjunction": "Dizyunksiya ∨ (inklyuziv yoki)",
+    "xor": "Eksklyuziv yoki ⊕",
+    "implication": "Shartli mulohaza →",
+    "implication_phrasing": "p → q ni ifodalash usullari",
+    "if_then_programming": "Dasturlashdagi if–then",
+    "converse_contrapositive_inverse": "Teskari, kontrapozitiv, inversiya",
+    "biconditional": "Bishartli mulohaza ↔",
+    "compound_truth_table": "Murakkab mulohazaning chinlik jadvali",
+    "precedence": "Operatorlar ustuvorligi",
+    "bits": "Bit va Bul o'zgaruvchisi",
+    "bitwise_ops": "Bit amallari va bitlar satri",
+    "translation": "Tabiiy tilni mantiq tiliga tarjima",
+    "system_spec": "Tizim spetsifikatsiyasi",
+    "consistency": "Spetsifikatsiyalar ziddiyatsizligi",
+    "boolean_search": "Bul qidiruvi",
+    "logic_puzzles": "Mantiqiy jumboqlar",
+    "knights_knaves": "Ritsarlar va firibgarlar",
+    "logic_circuits": "Mantiqiy sxemalar"
+  },
+  "lessons": [
+    {
+      "id": "M01-ML-01",
+      "title": "Mavzuga kirish: diskret matematika nima va nima uchun kerak",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-02",
+      "title": "Mulohaza nima?",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-03",
+      "title": "Inkor (NOT)",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-04",
+      "title": "Konyunksiya (AND) va dizyunksiya (OR)",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-05",
+      "title": "Eksklyuziv yoki (XOR)",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-06",
+      "title": "Shartli mulohaza (implikatsiya)",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-07",
+      "title": "Teskari, kontrapozitiv va inversiya",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-08",
+      "title": "Bishartli mulohaza (ekvivalentlik)",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-09",
+      "title": "Murakkab mulohazaning chinlik jadvali va ustuvorlik",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-10",
+      "title": "Mantiq va bit amallari",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-11",
+      "title": "V-1. Operatorlar, chinlik jadvali va bitlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M01-ML-12",
+      "title": "Tabiiy tilni mantiq tiliga tarjima qilish",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-13",
+      "title": "Tizim spetsifikatsiyalari va ziddiyatsizlik",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-14",
+      "title": "Bul qidiruvlari",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-15",
+      "title": "Mantiqiy jumboqlar",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-16",
+      "title": "Mantiqiy sxemalar",
+      "video_only": false
+    },
+    {
+      "id": "M01-ML-17",
+      "title": "V-2. Tatbiqlar: tarjima, spetsifikatsiya, jumboq (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M01-ML-18",
+      "title": "Amaliy keys, xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "\\text{rost} \\Rightarrow T,\\quad \\text{yolg'on} \\Rightarrow F",
+        "label": "Mantiqiy qiymatlar",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\neg p = T \\iff p = F",
+        "label": "Inkorning qiymati",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\wedge q = T \\iff p = T \\text{ va } q = T",
+        "label": "Konyunksiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\vee q = F \\iff p = F \\text{ va } q = F",
+        "label": "Dizyunksiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\oplus q = T \\iff p \\ne q",
+        "label": "XOR",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\rightarrow q = F \\iff p = T \\text{ va } q = F",
+        "label": "Shartli mulohaza",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\rightarrow q \\;\\equiv\\; \\neg q \\rightarrow \\neg p",
+        "label": "Kontrapozitiv ekvivalent",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "q \\rightarrow p \\;\\equiv\\; \\neg p \\rightarrow \\neg q",
+        "label": "Teskari va inversiya o'zaro ekvivalent",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "p \\leftrightarrow q \\;\\equiv\\; (p \\rightarrow q) \\wedge (q \\rightarrow p)",
+        "label": "Bishartli mulohaza",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg \\;>\\; \\wedge \\;>\\; \\vee \\;>\\; \\rightarrow \\;>\\; \\leftrightarrow",
+        "label": "Ustuvorlik (1.1.8-jadval)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}",
+        "label": "Jadval satrlari soni",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "T \\leftrightarrow 1,\\quad F \\leftrightarrow 0",
+        "label": "Bit va mantiqiy qiymat",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M01-ML-04-E3",
+      "M01-ML-05-E3",
+      "M01-ML-06-E4",
+      "M01-ML-07-E2",
+      "M01-ML-08-E3",
+      "M01-ML-09-E3",
+      "M01-ML-10-E3",
+      "M01-ML-12-E2",
+      "M01-ML-13-E2",
+      "M01-ML-14-E2",
+      "M01-ML-15-E1",
+      "M01-ML-15-E2",
+      "M01-ML-16-E2",
+      "M01-ML-16-E3",
+      "M01-ML-18-E1",
+      "M01-ML-18-E2",
+      "M01-ML-18-E3"
+    ],
+    "independent_work": [
+      "M01-ML-18-E3"
+    ],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M01-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "1-mavzu_Mulohazalar_mantiqi_tahrirlangan.tex",
+      "present": true,
+      "bytes": 74708,
+      "sha256": "2a8fcf444165c5281af3657069f64752bf6feb960e58b3ccd6a696268110fb87",
+      "stored": "restricted/sources/M01/1-mavzu_Mulohazalar_mantiqi_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": "1-mavzu_Mulohazalar_mantiqi_tahrirlangan.pdf",
+      "present": true,
+      "bytes": 650005,
+      "sha256": "026978aececc4934b060bc309af7b8b1d0c1224647607c768f35ddda30e26fce",
+      "stored": "restricted/sources/M01/1-mavzu_Mulohazalar_mantiqi_tahrirlangan.pdf"
+    },
+    {
+      "role": "slides_tex",
+      "file": "1-mavzu_Taqdimot_mulohazalar_mantiqi.tex",
+      "present": true,
+      "bytes": 69919,
+      "sha256": "d91bdbb11face8633f29461daa4452d014a8c0e5a02f2a29f982a0245f782435",
+      "stored": "restricted/sources/M01/1-mavzu_Taqdimot_mulohazalar_mantiqi.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": "1-mavzu_Taqdimot_mulohazalar_mantiqi.pdf.txt",
+      "present": true,
+      "bytes": 65500,
+      "sha256": "28fb91c1119cba623638f58dfc0881c5c6036a2f8692f626cbb93c05910f4909",
+      "stored": "restricted/sources/M01/1-mavzu_Taqdimot_mulohazalar_mantiqi.pdf.txt"
+    },
+    {
+      "role": "slides_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 18,
+    "lessons": 18,
+    "exercises": 50,
+    "exercise_levels": {
+      "identify": 6,
+      "apply": 21,
+      "solve": 9,
+      "error_analysis": 6,
+      "transfer": 8
+    },
+    "components": 9,
+    "glossary_terms": 28,
+    "slide_frames": 53
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "M01-IC-05",
+  "type": "bit-calculator",
+  "title": "Bitlar satri kalkulyatori",
+  "purpose": "Ikki bitlar satri ustida OR, AND, XOR ni pozitsiyama-pozitsiya bajarish; bitni bosib o'zgartirish mumkin.",
+  "config": {
+    "x": "01 1011 0110",
+    "y": "11 0001 1101"
+  },
+  "source_refs": [
+    "M01-S31",
+    "M01-L-TAB-1.1.9"
+  ]
+}

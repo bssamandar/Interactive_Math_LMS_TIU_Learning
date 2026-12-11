@@ -1,0 +1,147 @@
+{
+  "module": "M01",
+  "policy": "Original sources are NOT modified. Findings are listed here for the owner.",
+  "findings": [
+    {
+      "id": "M01-MATH-01",
+      "category": "math_error",
+      "severity": "medium",
+      "restricted": true,
+      "location": {
+        "slide_kind": "video_only"
+      },
+      "finding": "Video-only slayddagi topilma; tafsilotlar cheklangan hisobotda (restricted/build/M01/math_errors_report.json)."
+    },
+    {
+      "id": "M01-NOT-01",
+      "category": "notation_consistency",
+      "severity": "low",
+      "location": {
+        "slides": [
+          "M01-S07",
+          "M01-S10",
+          "M01-S12",
+          "M01-S14",
+          "M01-S16",
+          "M01-S19",
+          "M01-S26",
+          "M01-S31"
+        ],
+        "lecture": [
+          "M01-L-DEF-01",
+          "M01-L-DEF-07"
+        ]
+      },
+      "finding": "Ta'riflar raqamlanishi mos emas: slaydda „TA'RIF 1.1” mulohaza ta'rifi (ma'ruzada raqamsiz), shuning uchun slayddagi TA'RIF 1.k ma'ruzadagi Ta'rif (k−1) ga to'g'ri keladi (masalan, inkor: slaydda 1.2, ma'ruzada 1). 2-qism misollari slaydda „MISOL 1.2.n”, ma'ruzada „MISOL n”.",
+      "suggested_fix": "Bitta raqamlash tizimini tanlash yoki LMS da ikkalasini yonma-yon ko'rsatish (source_alignment.json da moslik bor)."
+    },
+    {
+      "id": "M01-NOT-02",
+      "category": "notation_consistency",
+      "severity": "low",
+      "location": {
+        "lecture": "M01-L-1.2.6"
+      },
+      "finding": "Mantiqiy sxema ta'rifida kirishlar p₁,…,pₙ va chiqishlar s₁,…,sₙ bir xil n bilan belgilangan — bu kirish va chiqishlar soni teng degan noto'g'ri taassurot beradi.",
+      "suggested_fix": "Chiqishlar uchun s₁,…,sₘ."
+    },
+    {
+      "id": "M01-NOT-03",
+      "category": "notation_consistency",
+      "severity": "low",
+      "location": {
+        "slide": "M01-S29",
+        "lecture": "M01-L-TAB-1.1.8"
+      },
+      "finding": "Ustuvorlik jadvalida ⊕ yo'q, lekin ⊕ mavzuda o'rganiladi. LMS dvigatelida ⊕ ∨ bilan bir darajada olingan va talabaga qavs qo'yish tavsiya qilinadi.",
+      "suggested_fix": "Jadvalga izoh: „⊕ bilan aralash ifodalarda doim qavs qo'ying”."
+    },
+    {
+      "id": "M01-GAP-01",
+      "category": "content_gap",
+      "severity": "medium",
+      "location": {
+        "slide": "M01-S31",
+        "lecture": "M01-L-1.1.6"
+      },
+      "finding": "Bitlar satrlari ustida OR/AND/XOR amallari (01 1011 0110 va 11 0001 1101 misoli) faqat slaydda bor; ma'ruza 1.1.6 Ta'rif 7 va Misol 15 bilan tugaydi. Talaba videoni ko'rmasdan bu amalni yozma nazariyadan o'rgana olmaydi.",
+      "suggested_fix": "Ma'ruzaga bitli amallar misolini (slayddagi kabi) qo'shish."
+    },
+    {
+      "id": "M01-GAP-02",
+      "category": "content_gap",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M01-L-1.1.2",
+          "M01-L-1.1.3",
+          "M01-L-1.1.6"
+        ]
+      },
+      "finding": "Ma'ruzadagi hoshiya yorliqlari „Qo'shimcha misollar”, „Havolalar” (2 marta), „Baholash” hech qanday materialga bog'lanmagan.",
+      "suggested_fix": "Yorliqlarni LMS dagi mos mashqlar/nazoratga bog'lash yoki olib tashlash."
+    },
+    {
+      "id": "M01-GAP-03",
+      "category": "content_gap",
+      "severity": "low",
+      "location": {
+        "slides": [
+          "M01-S03",
+          "M01-S04",
+          "M01-S48",
+          "M01-S49",
+          "M01-S50",
+          "M01-S51"
+        ]
+      },
+      "finding": "Kirish (diskret vs uzluksiz), amaliy keys „aqlli uy”, xulosa, nazorat savollari va mustaqil ish faqat slaydlarda; ma'ruzada mos matn yo'q."
+    },
+    {
+      "id": "M01-HIST-01",
+      "category": "historical",
+      "severity": "low",
+      "location": {
+        "lecture": "M01-L-1.1.6",
+        "slide": "M01-S30"
+      },
+      "finding": "„Bit atamasini 1946-yilda Jon Tyuki kiritgan” — darslik shunday deydi, lekin ko'p manbalar Tyukining 1947-yil yanvaridagi Bell Labs memorandumini ko'rsatadi. Tekshirish tavsiya etiladi."
+    },
+    {
+      "id": "M01-LING-01",
+      "category": "linguistic",
+      "severity": "medium",
+      "location": {
+        "slides": [
+          "M01-S01",
+          "M01-S10"
+        ],
+        "lecture": [
+          "M01-L-TAB-1.1.1"
+        ]
+      },
+      "finding": "Truth table uchun uch xil atama: sarlavhada „rostlik jadvallari”, slaydlarda „chinlik jadvali”, ma'ruzada „mantiqiy jadval”. LMS matnlarida slayddagi „chinlik jadvali” ishlatildi.",
+      "suggested_fix": "Kurs bo'yicha bitta atamani tanlash (glossariyda qayd qilinadi)."
+    },
+    {
+      "id": "M01-LING-02",
+      "category": "linguistic",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M01-L-DEF-02",
+          "M01-L-1.2.2"
+        ],
+        "slide": "M01-S26"
+      },
+      "finding": "Imlo izchil emas: ma'ruzada o' va g' uchun ' va ` aralash (masalan, „bo`lgandagina”, „O`zbek tili”); „bi-implikatsiya” (ma'ruza) va „biimplikatsiya” (slayd); „mantig'i” (sarlavha) va „mantiqi” (ma'ruza)."
+    }
+  ],
+  "counts": {
+    "content_gap": 3,
+    "historical": 1,
+    "linguistic": 2,
+    "math_error": 1,
+    "notation_consistency": 3
+  }
+}

@@ -1,0 +1,264 @@
+/* Exercise widgets. Every exercise type that tools/lmslib/exercises.py can
+ * validate has a renderer here. Checking reuses the build-time key, and for
+ * formula answers the Logic engine (same grammar as the validator), so a
+ * student's equivalent-but-differently-written answer is still accepted.
+ *
+ * Exercises.render(el, ex, {dialect, onResult(id, correct), renderMath(el)})
+ */
+(function (root) {
+  'use strict';
+  const L = root.Logic;
+  const { h, formulaInput } = root.Components;
+
+  const norm = (s) => String(s ?? '').trim().replace(/\s+/g, ' ');
+  const tvNorm = (s) => {
+    const x = norm(s).toUpperCase();
+    if (['T', '1', 'R', 'ROST', 'TRUE'].includes(x)) return 'T';
+    if (['F', '0', 'Y', 'YOLG\'ON', 'FALSE'].includes(x)) return 'F';
+    return x;
+  };
+  const shuffle = (arr, seed) => {
+    const a = arr.slice(); let s = seed || 7;
+    for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const seedOf = (id) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+
+  function opsOf(node, acc = new Set()) {
+    if (node.op !== 'var' && node.op !== 'const') acc.add(node.op);
+    node.args.forEach((a) => opsOf(a, acc));
+    return acc;
+  }
+
+  // Each builder returns {el, check(): {ok, msg?} | null (incomplete)}
+  const B = {};
+
+  B.mcq = B.multi = function (ex) {
+    const multi = ex.type === 'multi';
+    const name = 'q-' + ex.id;
+    const inputs = ex.options.map((o, i) => h('input', { type: multi ? 'checkbox' : 'radio', name, value: i }));
+    const el = h('div', { class: 'opts' }, ex.options.map((o, i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, o.text))));
+    return {
+      el,
+      check() {
+        const chosen = inputs.filter((x) => x.checked).map((x) => +x.value);
+        if (!chosen.length) return null;
+        const want = ex.key.correct.slice().sort();
+        const ok = chosen.length === want.length && chosen.sort().every((v, i) => v === want[i]);
+        inputs.forEach((x, i) => x.parentElement.classList.toggle('should', !ok ? false : want.includes(i)));
+        let msg = null;
+        if (!ok) { const o = ex.options[chosen.find((c) => !want.includes(c))]; if (o && o.why) msg = o.why; }
+        return { ok, msg };
+      },
+    };
+  };
+
+  B.true_false = function (ex) {
+    const name = 'q-' + ex.id;
+    const t = h('input', { type: 'radio', name, value: 'true' }), f = h('input', { type: 'radio', name, value: 'false' });
+    return {
+      el: h('div', { class: 'opts inline' }, h('label', { class: 'opt' }, t, ' To\'g\'ri'), h('label', { class: 'opt' }, f, ' Noto\'g\'ri')),
+      check() { if (!t.checked && !f.checked) return null; return { ok: t.checked === ex.key.answer }; },
+    };
+  };
+
+  B.numeric = function (ex) {
+    const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'short' });
+    return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: Number(inp.value.replace(',', '.')) === Number(ex.key.answer) }; } };
+  };
+
+  B.control_code = function (ex) {
+    const inp = h('input', { type: 'text', class: 'short' });
+    return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: norm(inp.value).toUpperCase() === norm(ex.key.answer).toUpperCase() }; } };
+  };
+
+  B.bitwise = function (ex) {
+    const inp = h('input', { type: 'text', class: 'mono', placeholder: ex.x.replace(/[01]/g, '_') });
+    return {
+      el: h('div', {}, h('pre', { class: 'bits' }, `  ${ex.x}\n${ex.op.padEnd(2)}${ex.y}`), inp),
+      check() { if (!norm(inp.value)) return null; return { ok: inp.value.replace(/\s/g, '') === ex.key.answer.replace(/\s/g, '') }; },
+    };
+  };
+
+  B.formula_input = function (ex, ctx) {
+    let val = '';
+    const fi = formulaInput('', (v) => { val = v; }, ctx.dialect);
+    return {
+      el: fi.el,
+      check() {
+        if (!norm(val)) return null;
+        let node;
+        try { node = L.parse(val, ctx.dialect); } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
+        const extra = L.variables(node).filter((v) => !ex.key.variables.includes(v));
+        if (extra.length) return { ok: false, msg: `Bu masalada ${extra.join(', ')} o'zgaruvchisi yo'q.` };
+        const bad = (ex.key.forbid_ops || []).filter((o) => opsOf(node).has(o));
+        if (bad.length) return { ok: false, msg: `Bu masalada ${bad.map((o) => L.SYM[o] || o).join(', ')} amalidan foydalanish mumkin emas.` };
+        if ((ex.key.match || 'equivalent') === 'structure') return { ok: L.sameStructure(node, ex.key.answer, ctx.dialect) };
+        const col = L.column(node, ex.key.variables, ctx.dialect).map(L.tv);
+        return { ok: col.every((v, i) => v === ex.key.column[i]) };
+      },
+    };
+  };
+
+  B.parenthesize = function (ex, ctx) {
+    let val = '';
+    const fi = formulaInput('', (v) => { val = v; }, ctx.dialect);
+    return {
+      el: fi.el,
+      check() {
+        if (!norm(val)) return null;
+        try {
+          const n = L.parse(val, ctx.dialect);
+          if (!L.sameStructure(n, ex.key.structure, ctx.dialect)) return { ok: false };
+          // Require explicit brackets: the written form must contain them, not rely on precedence.
+          const need = (ex.key.structure.match(/\(/g) || []).length;
+          const have = (val.match(/\(/g) || []).length;
+          return have >= need ? { ok: true } : { ok: false, msg: 'Tuzilma to\'g\'ri, lekin barcha qavslarni yozing.' };
+        } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
+      },
+    };
+  };
+
+  B.assignment_value = function (ex) {
+    const name = 'q-' + ex.id;
+    const btn = (v, label) => h('label', { class: 'opt' }, h('input', { type: 'radio', name, value: v }), ' ' + label);
+    const el = h('div', { class: 'opts inline' }, btn('T', 'T (1)'), btn('F', 'F (0)'));
+    return {
+      el,
+      check() { const c = el.querySelector('input:checked'); if (!c) return null; return { ok: c.value === ex.key.answer }; },
+    };
+  };
+
+  B.assignment = function (ex, ctx) {
+    const env = {};
+    const fixed = ex.key.fixed || {};
+    const row = h('div', { class: 'assign' });
+    ex.variables.forEach((v) => {
+      if (v in fixed) { env[v] = fixed[v] === 'T'; row.append(h('span', { class: 'var fixed' }, `${v} = ${fixed[v]}`)); return; }
+      env[v] = null;
+      const b = h('button', { type: 'button', class: 'var' }, `${v} = ?`);
+      b.onclick = () => { env[v] = env[v] === null ? true : !env[v]; b.textContent = `${v} = ${L.tv(env[v])}`; };
+      row.append(b);
+    });
+    return {
+      el: h('div', {}, row, h('div', { class: 'hint' }, 'Qiymatni almashtirish uchun bosing.')),
+      check() {
+        if (Object.values(env).some((x) => x === null)) return null;
+        const results = ex.formulas.map((f) => L.evaluate(f, env, ctx.dialect));
+        const ok = results.every(Boolean);
+        return { ok, msg: ok ? null : 'Bajarilmagan shart: ' + ex.formulas.filter((_, i) => !results[i]).join(', ') };
+      },
+    };
+  };
+
+  B.truth_table = function (ex, ctx) {
+    const k = ex.key, bits = ctx.dialect === 'boolean';
+    const table = h('table', { class: 'tt' });
+    table.append(h('tr', {}, k.variables.map((v) => h('th', {}, v)), k.columns.map((c) => h('th', {}, c.label))));
+    const cells = [];
+    k.rows.forEach((r, i) => {
+      const tr = h('tr', {}, r.map((x) => h('td', { class: 'given' }, bits ? (x === 'T' ? '1' : '0') : x)));
+      k.columns.forEach((c, j) => {
+        const b = h('button', { type: 'button', class: 'cell' }, '·');
+        b.dataset.v = '';
+        b.onclick = () => { b.dataset.v = b.dataset.v === 'T' ? 'F' : 'T'; b.textContent = bits ? (b.dataset.v === 'T' ? '1' : '0') : b.dataset.v; b.classList.remove('bad'); };
+        cells.push({ b, want: c.values[i] });
+        tr.append(h('td', {}, b));
+      });
+      table.append(tr);
+    });
+    return {
+      el: h('div', { class: 'scroll' }, table, h('div', { class: 'hint' }, 'Katakni bosib qiymatni tanlang.')),
+      check() {
+        if (cells.some((c) => !c.b.dataset.v)) return null;
+        let wrong = 0;
+        cells.forEach((c) => { const bad = c.b.dataset.v !== c.want; c.b.classList.toggle('bad', bad); wrong += bad; });
+        return { ok: wrong === 0, msg: wrong ? `${wrong} ta katak noto'g'ri (qizil bilan belgilandi).` : null };
+      },
+    };
+  };
+
+  B.classify = function (ex) {
+    const sels = ex.items.map(() => h('select', {}, h('option', { value: '' }, '—'), ex.categories.map((c) => h('option', { value: c }, c))));
+    return {
+      el: h('table', { class: 'classify' }, ex.items.map((it, i) => h('tr', {}, h('td', { class: 'md' }, it.text), h('td', {}, sels[i])))),
+      check() {
+        if (sels.some((s) => !s.value)) return null;
+        let wrong = 0;
+        sels.forEach((s, i) => { const bad = s.value !== ex.key.answers[i]; s.classList.toggle('bad', bad); wrong += bad; });
+        return { ok: !wrong, msg: wrong ? `${wrong} ta element noto'g'ri tasniflandi.` : null };
+      },
+    };
+  };
+
+  B.order_steps = function (ex) {
+    let order = shuffle(ex.steps.map((_, i) => i), seedOf(ex.id));
+    const list = h('ol', { class: 'order' });
+    const draw = () => {
+      list.replaceChildren(...order.map((si, pos) => h('li', {},
+        h('span', { class: 'md' }, ex.steps[si].text || ('$' + (ex.steps[si].latex || ex.steps[si].expr) + '$')),
+        h('span', { class: 'mv' },
+          h('button', { type: 'button', disabled: pos === 0 ? 'disabled' : null, onclick: () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; draw(); } }, '↑'),
+          h('button', { type: 'button', disabled: pos === order.length - 1 ? 'disabled' : null, onclick: () => { [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]]; draw(); } }, '↓')))));
+      if (root.renderMath) root.renderMath(list);
+    };
+    draw();
+    return { el: list, check() { return { ok: order.every((v, i) => v === ex.key.order[i]) }; } };
+  };
+
+  B.equivalence_chain = function (ex, ctx) {
+    // Student writes intermediate steps; each consecutive pair must be equivalent and the last must be the target.
+    const steps = ex.key.steps, start = steps[0], target = steps[steps.length - 1];
+    const box = h('div', { class: 'chain' });
+    const lines = [];
+    const add = () => { const fi = formulaInput('', () => {}, ctx.dialect); lines.push(fi.input); box.insertBefore(h('div', { class: 'chain-step' }, '≡ ', fi.el), addBtn); };
+    const addBtn = h('button', { type: 'button', class: 'secondary', onclick: add }, '+ qadam');
+    box.append(h('div', { class: 'chain-step given' }, start), addBtn, h('div', { class: 'chain-step given' }, '≡ ' + target));
+    add();
+    return {
+      el: box,
+      check() {
+        const exprs = [start, ...lines.map((l) => l.value).filter((v) => norm(v)), target];
+        if (exprs.length < 3) return null;
+        for (let i = 0; i + 1 < exprs.length; i++) {
+          try { if (!L.equivalent(exprs[i], exprs[i + 1], ctx.dialect)) return { ok: false, msg: `${i + 1}-o'tish ekvivalent emas: ${exprs[i]}  ⇏  ${exprs[i + 1]}` }; } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
+        }
+        return { ok: true };
+      },
+    };
+  };
+
+  B.project = function (ex) {
+    return {
+      el: h('div', { class: 'project' }, h('div', { class: 'hint' }, 'Baholash mezonlari:'), h('ul', {}, (ex.rubric || []).map((r) => h('li', {}, r))),
+        h('textarea', { rows: 5, placeholder: 'Qoralama yoki havola (o\'qituvchi tekshiradi)' })),
+      check() { return { ok: true, manual: true }; },
+    };
+  };
+
+  const LEVELS = { identify: 'Aniqlash', apply: 'Qo\'llash', solve: 'Yechish', error_analysis: 'Xatoni tahlil qilish', transfer: 'Ko\'chirish' };
+
+  function render(el, ex, ctx) {
+    const builder = B[ex.type];
+    const head = h('div', { class: 'ex-head' }, h('span', { class: 'badge lvl-' + ex.level }, LEVELS[ex.level] || ex.level), h('span', { class: 'ex-id' }, ex.id));
+    const prompt = h('div', { class: 'md prompt' }, ex.prompt);
+    if (!builder) { el.append(h('div', { class: 'card ex' }, head, prompt, h('div', { class: 'msg warn' }, `"${ex.type}" turi uchun vidjet yo'q.`))); return; }
+    const w = builder(ex, ctx);
+    const fb = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'button' }, 'Tekshirish');
+    btn.onclick = () => {
+      const r = w.check();
+      if (!r) { fb.className = 'feedback warn'; fb.textContent = 'Avval javobni to\'liq kiriting.'; return; }
+      fb.className = 'feedback ' + (r.manual ? 'info' : r.ok ? 'ok' : 'bad');
+      fb.replaceChildren(h('div', { class: 'md' }, r.manual ? 'Loyiha o\'qituvchi tomonidan baholanadi.' : r.ok ? ex.feedback.correct : ex.feedback.incorrect));
+      if (r.msg) fb.append(h('div', { class: 'detail' }, r.msg));
+      if (ctx.renderMath) ctx.renderMath(fb);
+      if (!r.manual && ctx.onResult) ctx.onResult(ex.id, r.ok);
+    };
+    const card = h('div', { class: 'card ex', id: ex.id }, head, prompt, w.el, h('div', { class: 'actions' }, btn), fb);
+    el.append(card);
+    if (ctx.renderMath) ctx.renderMath(card);
+  }
+
+  root.Exercises = { render, BUILDERS: B, LEVELS };
+})(typeof self !== 'undefined' ? self : this);

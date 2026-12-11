@@ -1,0 +1,1383 @@
+{
+  "module": "M01",
+  "segments": [
+    {
+      "segment_id": "M01-SEG-01",
+      "lesson_id": "M01-ML-01",
+      "title": "Mavzuga kirish: diskret matematika nima va nima uchun kerak",
+      "slides": [
+        "M01-S01",
+        "M01-S02",
+        "M01-S03",
+        "M01-S04",
+        "M01-S05"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.1"
+      ],
+      "concepts": [],
+      "learning_outcomes": [],
+      "examples": [],
+      "video": {
+        "video_id": "M01-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-01-E1",
+        "M01-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-02",
+      "lesson_id": "M01-ML-02",
+      "title": "Mulohaza nima?",
+      "slides": [
+        "M01-S06",
+        "M01-S07",
+        "M01-S08",
+        "M01-S09"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.2",
+        "M01-L-EX-1.1-01",
+        "M01-L-EX-1.1-02"
+      ],
+      "concepts": [
+        "proposition",
+        "truth_value",
+        "atomic_compound"
+      ],
+      "learning_outcomes": [
+        "M01-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S07",
+          "box": "MISOL 1",
+          "lecture": "M01-L-EX-1.1-01",
+          "exists": true
+        },
+        {
+          "slide": "M01-S08",
+          "box": "MISOL 2",
+          "lecture": "M01-L-EX-1.1-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-02-E1",
+        "M01-ML-02-E2",
+        "M01-ML-02-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-03",
+      "lesson_id": "M01-ML-03",
+      "title": "Inkor (NOT)",
+      "slides": [
+        "M01-S10",
+        "M01-S11"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-01",
+        "M01-L-EX-1.1-03",
+        "M01-L-EX-1.1-04",
+        "M01-L-TAB-1.1.1"
+      ],
+      "concepts": [
+        "negation"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S11",
+          "box": "MISOL 3",
+          "lecture": "M01-L-EX-1.1-03",
+          "exists": true
+        },
+        {
+          "slide": "M01-S11",
+          "box": "MISOL 4",
+          "lecture": "M01-L-EX-1.1-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-03-E1",
+        "M01-ML-03-E2",
+        "M01-ML-03-E3"
+      ],
+      "components": [
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-04",
+      "lesson_id": "M01-ML-04",
+      "title": "Konyunksiya (AND) va dizyunksiya (OR)",
+      "slides": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ],
+      "concepts": [
+        "conjunction",
+        "disjunction"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S13",
+          "box": "MISOL 5",
+          "lecture": "M01-L-EX-1.1-05",
+          "exists": true
+        },
+        {
+          "slide": "M01-S15",
+          "box": "MISOL 6",
+          "lecture": "M01-L-EX-1.1-06",
+          "exists": true
+        },
+        {
+          "slide": "M01-S15",
+          "box": "MISOL 7",
+          "lecture": "M01-L-EX-1.1-07",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-04-E1",
+        "M01-ML-04-E2",
+        "M01-ML-04-E3",
+        "M01-ML-04-E4"
+      ],
+      "components": [
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-05",
+      "lesson_id": "M01-ML-05",
+      "title": "Eksklyuziv yoki (XOR)",
+      "slides": [
+        "M01-S16",
+        "M01-S17",
+        "M01-S18"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-04",
+        "M01-L-EX-1.1-08",
+        "M01-L-EX-1.1-09",
+        "M01-L-TAB-1.1.4"
+      ],
+      "concepts": [
+        "xor"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S17",
+          "box": "MISOL 8",
+          "lecture": "M01-L-EX-1.1-08",
+          "exists": true
+        },
+        {
+          "slide": "M01-S17",
+          "box": "MISOL 9",
+          "lecture": "M01-L-EX-1.1-09",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-05-E1",
+        "M01-ML-05-E2",
+        "M01-ML-05-E3"
+      ],
+      "components": [
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-06",
+      "lesson_id": "M01-ML-06",
+      "title": "Shartli mulohaza (implikatsiya)",
+      "slides": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ],
+      "concepts": [
+        "implication",
+        "implication_phrasing",
+        "if_then_programming"
+      ],
+      "learning_outcomes": [
+        "M01-LO2",
+        "M01-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S22",
+          "box": "MISOL 10",
+          "lecture": "M01-L-EX-1.1-10",
+          "exists": true
+        },
+        {
+          "slide": "M01-S23",
+          "box": "MISOL 11",
+          "lecture": "M01-L-EX-1.1-11",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-06-E1",
+        "M01-ML-06-E2",
+        "M01-ML-06-E3",
+        "M01-ML-06-E4"
+      ],
+      "components": [
+        "M01-IC-02",
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-07",
+      "lesson_id": "M01-ML-07",
+      "title": "Teskari, kontrapozitiv va inversiya",
+      "slides": [
+        "M01-S24",
+        "M01-S25"
+      ],
+      "lecture_refs": [
+        "M01-L-EX-1.1-12"
+      ],
+      "concepts": [
+        "converse_contrapositive_inverse"
+      ],
+      "learning_outcomes": [
+        "M01-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S25",
+          "box": "MISOL 12",
+          "lecture": "M01-L-EX-1.1-12",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-07-E1",
+        "M01-ML-07-E2",
+        "M01-ML-07-E3"
+      ],
+      "components": [
+        "M01-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-08",
+      "lesson_id": "M01-ML-08",
+      "title": "Bishartli mulohaza (ekvivalentlik)",
+      "slides": [
+        "M01-S26",
+        "M01-S27"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-06",
+        "M01-L-EX-1.1-13",
+        "M01-L-TAB-1.1.6"
+      ],
+      "concepts": [
+        "biconditional"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S27",
+          "box": "MISOL 13",
+          "lecture": "M01-L-EX-1.1-13",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-08-E1",
+        "M01-ML-08-E2",
+        "M01-ML-08-E3"
+      ],
+      "components": [
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-09",
+      "lesson_id": "M01-ML-09",
+      "title": "Murakkab mulohazaning chinlik jadvali va ustuvorlik",
+      "slides": [
+        "M01-S28",
+        "M01-S29"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ],
+      "concepts": [
+        "compound_truth_table",
+        "precedence"
+      ],
+      "learning_outcomes": [
+        "M01-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S28",
+          "box": "MISOL 14",
+          "lecture": "M01-L-EX-1.1-14",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-09-E1",
+        "M01-ML-09-E2",
+        "M01-ML-09-E3",
+        "M01-ML-09-E4"
+      ],
+      "components": [
+        "M01-IC-01",
+        "M01-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-10",
+      "lesson_id": "M01-ML-10",
+      "title": "Mantiq va bit amallari",
+      "slides": [
+        "M01-S30",
+        "M01-S31"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ],
+      "concepts": [
+        "bits",
+        "bitwise_ops"
+      ],
+      "learning_outcomes": [
+        "M01-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M01-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-10-E1",
+        "M01-ML-10-E2",
+        "M01-ML-10-E3",
+        "M01-ML-10-E4"
+      ],
+      "components": [
+        "M01-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-11",
+      "lesson_id": "M01-ML-11",
+      "title": "V-1. Operatorlar, chinlik jadvali va bitlar (faqat video)",
+      "slides": [
+        "M01-S32",
+        "M01-S33"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M01-LO3",
+        "M01-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M01-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M01-SEG-12",
+      "lesson_id": "M01-ML-12",
+      "title": "Tabiiy tilni mantiq tiliga tarjima qilish",
+      "slides": [
+        "M01-S34",
+        "M01-S35",
+        "M01-S36"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.1",
+        "M01-L-1.2.2",
+        "M01-L-EX-1.2-01",
+        "M01-L-EX-1.2-02"
+      ],
+      "concepts": [
+        "translation"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S35",
+          "box": "MISOL 1.2.1",
+          "lecture": "M01-L-EX-1.2-01",
+          "exists": true
+        },
+        {
+          "slide": "M01-S36",
+          "box": "MISOL 1.2.2",
+          "lecture": "M01-L-EX-1.2-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-12-E1",
+        "M01-ML-12-E2",
+        "M01-ML-12-E3"
+      ],
+      "components": [
+        "M01-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-13",
+      "lesson_id": "M01-ML-13",
+      "title": "Tizim spetsifikatsiyalari va ziddiyatsizlik",
+      "slides": [
+        "M01-S37",
+        "M01-S38"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.3",
+        "M01-L-EX-1.2-03",
+        "M01-L-EX-1.2-04",
+        "M01-L-EX-1.2-05"
+      ],
+      "concepts": [
+        "system_spec",
+        "consistency"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S37",
+          "box": "MISOL 1.2.3",
+          "lecture": "M01-L-EX-1.2-03",
+          "exists": true
+        },
+        {
+          "slide": "M01-S38",
+          "box": "MISOL 1.2.4",
+          "lecture": "M01-L-EX-1.2-04",
+          "exists": true
+        },
+        {
+          "slide": "M01-S38",
+          "box": "MISOL 1.2.5",
+          "lecture": "M01-L-EX-1.2-05",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-13-E1",
+        "M01-ML-13-E2",
+        "M01-ML-13-E3"
+      ],
+      "components": [
+        "M01-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-14",
+      "lesson_id": "M01-ML-14",
+      "title": "Bul qidiruvlari",
+      "slides": [
+        "M01-S39"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.4",
+        "M01-L-EX-1.2-06"
+      ],
+      "concepts": [
+        "boolean_search"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S39",
+          "box": "MISOL 1.2.6",
+          "lecture": "M01-L-EX-1.2-06",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-14-E1",
+        "M01-ML-14-E2"
+      ],
+      "components": [
+        "M01-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-15",
+      "lesson_id": "M01-ML-15",
+      "title": "Mantiqiy jumboqlar",
+      "slides": [
+        "M01-S40",
+        "M01-S41",
+        "M01-S42",
+        "M01-S43"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.5",
+        "M01-L-EX-1.2-07",
+        "M01-L-EX-1.2-08",
+        "M01-L-EX-1.2-09"
+      ],
+      "concepts": [
+        "logic_puzzles",
+        "knights_knaves"
+      ],
+      "learning_outcomes": [
+        "M01-LO7"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S40",
+          "box": "MISOL 1.2.7",
+          "lecture": "M01-L-EX-1.2-07",
+          "exists": true
+        },
+        {
+          "slide": "M01-S42",
+          "box": "MISOL 1.2.8",
+          "lecture": "M01-L-EX-1.2-08",
+          "exists": true
+        },
+        {
+          "slide": "M01-S43",
+          "box": "MISOL 1.2.9",
+          "lecture": "M01-L-EX-1.2-09",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-15-E1",
+        "M01-ML-15-E2",
+        "M01-ML-15-E3"
+      ],
+      "components": [
+        "M01-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-16",
+      "lesson_id": "M01-ML-16",
+      "title": "Mantiqiy sxemalar",
+      "slides": [
+        "M01-S44",
+        "M01-S45"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.6",
+        "M01-L-EX-1.2-10",
+        "M01-L-FIG-1.2.1",
+        "M01-L-FIG-1.2.2"
+      ],
+      "concepts": [
+        "logic_circuits"
+      ],
+      "learning_outcomes": [
+        "M01-LO7"
+      ],
+      "examples": [
+        {
+          "slide": "M01-S45",
+          "box": "MISOL 1.2.10",
+          "lecture": "M01-L-EX-1.2-10",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M01-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-16-E1",
+        "M01-ML-16-E2",
+        "M01-ML-16-E3"
+      ],
+      "components": [
+        "M01-IC-09"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M01-SEG-17",
+      "lesson_id": "M01-ML-17",
+      "title": "V-2. Tatbiqlar: tarjima, spetsifikatsiya, jumboq (faqat video)",
+      "slides": [
+        "M01-S46",
+        "M01-S47"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M01-LO4",
+        "M01-LO6",
+        "M01-LO7"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M01-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M01-SEG-18",
+      "lesson_id": "M01-ML-18",
+      "title": "Amaliy keys, xulosa va mustaqil ish",
+      "slides": [
+        "M01-S48",
+        "M01-S49",
+        "M01-S50",
+        "M01-S51",
+        "M01-S52",
+        "M01-S53"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M01-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M01-ML-18-E1",
+        "M01-ML-18-E2",
+        "M01-ML-18-E3"
+      ],
+      "components": [
+        "M01-IC-06"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M01-L-1.1",
+        "label": "1.1-§",
+        "title": "Mulohazalar mantiqi",
+        "level": 2
+      },
+      {
+        "id": "M01-L-1.1.1",
+        "label": "1.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.1.2",
+        "label": "1.1.2",
+        "title": "Mulohazalar",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.1.3",
+        "label": "1.1.3",
+        "title": "Shartli mulohazalar",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.1.4",
+        "label": "1.1.4",
+        "title": "Murakkab mulohazalarning chinlik jadvallari",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.1.5",
+        "label": "1.1.5",
+        "title": "Mantiqiy operatorlarning ustuvorlik tartibi",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.1.6",
+        "label": "1.1.6",
+        "title": "Mantiq va Bit Amallari",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2",
+        "label": "1.2-§",
+        "title": "Mulohazalar mantiqining tatbiqlari",
+        "level": 2
+      },
+      {
+        "id": "M01-L-1.2.1",
+        "label": "1.2.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2.2",
+        "label": "1.2.2",
+        "title": "O`zbek tili (Tabiiy til) gaplarini tarjima qilish",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2.3",
+        "label": "1.2.3",
+        "title": "Tizim Spetsifikatsiyalari",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2.4",
+        "label": "1.2.4",
+        "title": "Bul Qidiruvlari",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2.5",
+        "label": "1.2.5",
+        "title": "Mantiqiy Jumboqlar",
+        "level": 3
+      },
+      {
+        "id": "M01-L-1.2.6",
+        "label": "1.2.6",
+        "title": "Mantiqiy sxemalar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M01-L-DEF-01",
+        "number": "1",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Faraz qilaylik, $p$ mulohaza bo'lsin. $p$ ning inkori, $\\neg p$ (shuningdek, $\\bar{p}$ kabi ham belgilanadi) bilan belgilanadi va quyidagi tasdiqdir: ``$p$ bo'lishi noto'g'ri.” $\\neg p$ mulohazasi ``$p$ emas” deb o'qiladi. $p$ ning inkorining mantiqiy qiymati, $\\neg p$, $p$ ning mantiqiy qiymatiga qarama-qarshidir."
+      },
+      {
+        "id": "M01-L-DEF-02",
+        "number": "2",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Faraz qilaylik, $p$ va $q$ mulohazalar bo'lsin. $p$ va $q$ ning konyunksiyasi (conjunction), $p \\wedge q$ kabi belgilanadi va bu ``$p$ va $q$” mulohazasidir. $p \\wedge q$ konyunksiyasi faqat $p$ va $q$ ning ikkalasi ham rost bo`lgandagina rost, qolgan barcha hollarda yolg`ondir."
+      },
+      {
+        "id": "M01-L-DEF-03",
+        "number": "3",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Faraz qilaylik, $p$ va $q$ mulohazalar bo'lsin. $p$ va $q$ ning dizyunksiyasi (disjunction), $p \\vee q$ kabi belgilanadi va bu ``$p$ yoki $q$” mulohazasidir. $p \\vee q$ dizyunksiyasi faqat $p$ va $q$ ning ikkalasi ham yolg'on bo'lgandagina yolg'on, qolgan hollarda rostdir."
+      },
+      {
+        "id": "M01-L-DEF-04",
+        "number": "4",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Faraz qilaylik, $p$ va $q$ mulohazalar bo'lsin. $p$ va $q$ ning eksklyuziv yoki amali, $p \\oplus q$ (yoki $p \\text{ XOR } q$) kabi belgilanadi va u $p$ va $q$ dan aynan bittasi rost bo'lganda rost, qolgan hollarda yolg'on bo'ladigan mulohazadir."
+      },
+      {
+        "id": "M01-L-DEF-05",
+        "number": "5",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Faraz qilaylik, $p$ va $q$ mulohazalar bo'lsin. Shartli mulohaza $p \\rightarrow q$, bu ``agar $p$, u holda $q$” tasdig'idir. $p \\rightarrow q$ shartli mulohazasi faqat $p$ rost va $q$ yolg'on bo'lganda yolg'on, qolgan barcha hollarda rostdir. $p \\rightarrow q$ shartli mulohazasida $p$ gipoteza (yoki antetsedent, shart), $q$ esa xulosa (yoki konsekvent, natija) deb ataladi."
+      },
+      {
+        "id": "M01-L-DEF-06",
+        "number": "6",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Faraz qilaylik, $p$ va $q$ mulohazalar bo'lsin. Bishartli mulohaza $p \\leftrightarrow q$, bu ``$p$ faqat va faqat o'shanda $q$” tasdig'idir. $p \\leftrightarrow q$ bishartli mulohazasi $p$ va $q$ bir xil mantiqiy qiymatga ega bo'lganda rost, qolgan hollarda esa yolg'ondir. Bishartli mulohazalar, shuningdek, bi-implikatsiyalar deb ham ataladi."
+      },
+      {
+        "id": "M01-L-DEF-07",
+        "number": "7",
+        "section": "1.1",
+        "subsection": "1.1.6",
+        "text": "Bitlar satri (bit string) — bu nol yoki undan ortiq bitlar ketma-ketligi. Ushbu satrning uzunligi undagi bitlar soniga teng."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M01-L-EX-1.1-01",
+        "number": "1",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Quyidagi barcha darak gaplar mulohazalarga misol bo'ladi: • Vashington — Amerika Qo'shma Shtatlarining poytaxti. • Toronto — Kanadaning poytaxti. • $1 + 1 = 2$. • $2 + 2 = 3$. 1 va 3-mulohazalar rost, 2 va 4-mulohazalar esa yolg'ondir."
+      },
+      {
+        "id": "M01-L-EX-1.1-02",
+        "number": "2",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Quyidagi gaplarni ko'rib chiqing: • Soat necha bo'ldi? • Buni diqqat bilan o'qing. • $x + 1 = 2$. • $x + y = z$. 1 va 2-gaplar mulohaza emas, chunki ular darak gaplar emas. 3 va 4-gaplar ham mulohaza hisoblanmaydi, chunki ular na rost va na yolg'ondir. E'tibor bering, 3 va 4-gaplar o'zgaruvchilarga aniq qiymatlar berilganda mulohazaga aylanishi mumkin. Biz bunday gaplarni mulohazalarga aylantirishning boshqa usullarini 1.4-bo'limda ko'rib chiqamiz."
+      },
+      {
+        "id": "M01-L-EX-1.1-03",
+        "number": "3",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Quyidagi mulohazaning inkorini toping: ``Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlaydi” va buni oddiy tilda ifodalang. Yechilishi: Inkor mulohaza quyidagicha bo'ladi: ``Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlashi noto'g'ri.” Ushbu inkorni soddaroq qilib quyidagicha ifodalash mumkin: ``Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlamaydi.”"
+      },
+      {
+        "id": "M01-L-EX-1.1-04",
+        "number": "4",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Quyidagi mulohazaning inkorini toping: ``Sarvarning smartfoni kamida 32 GB xotiraga ega” va buni oddiy tilda ifodalang. Yechilishi: Inkor mulohaza quyidagicha bo'ladi: ``Sarvarning smartfoni kamida 32 GB xotiraga ega ekanligi noto'g'ri.” Ushbu inkor quyidagicha ham ifodalanishi mumkin: ``Sarvarning smartfoni kamida 32 GB xotiraga ega emas” yoki yanada soddaroq qilib: ``Sarvarning smartfoni 32 GB dan kam xotiraga ega.”"
+      },
+      {
+        "id": "M01-L-EX-1.1-05",
+        "number": "5",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "$p$ va $q$ mulohazalarining konyunksiyasini toping, bu yerda $p$ — ``Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega” va $q$ — ``Jaloliddinning kompyuter protsessori 1 GHz dan tezroq ishlaydi”. Yechilishi: Ushbu mulohazalarning konyunksiyasi, $p \\wedge q$, quyidagicha bo'ladi: ``Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega va uning protsessori 1 GHz dan tezroq ishlaydi”. Bu konyunksiya rost bo'lishi uchun ikkala shart ham bajarilishi kerak."
+      },
+      {
+        "id": "M01-L-EX-1.1-06",
+        "number": "6",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Mulohazalar mantiqidan foydalanib, quyidagi gapni ifodalang: ``Hisob yoki informatika kursini o'qigan talabalar ushbu guruhga kirishlari mumkin”. Bu yerda $p$: ``Talaba Hisob kursini o'qigan” va $q$: ``Talaba informatika kursini o'qigan”. Yechilishi: Biz ushbu gapni shunday tushunamizki, guruhga ham hisobni, ham informatika kursini o'qigan talabalar, yoki faqat bitta fanni o'qiganlar kira oladi. Shunday qilib, ushbu gapni $p \\vee q$ ko'rinishidagi inklyuziv yoki (dizyunksiya) sifatida ifodalash mumkin."
+      },
+      {
+        "id": "M01-L-EX-1.1-07",
+        "number": "7",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "5-misoldagi $p$ va $q$ mulohazalari uchun ularning dizyunksiyasi nima bo'ladi? Yechilishi: $p$ va $q$ mulohazalarining dizyunksiyasi, $p \\vee q$, quyidagicha bo'ladi: ``Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega yoki uning protsessori 1 GHz dan tezroq ishlaydi.” Ushbu mulohaza Jaloliddinning kompyuteri 16 GB dan ortiq bo'sh joyga ega bo'lganda yoki uning protsessori 1 GHz dan tezroq ishlaganda rost bo'ladi (ikkala shart ham bajarilishi rostlikni ta'minlaydi). Bu mulohaza faqat ikkala shart ham bajarilmaganda, ya'ni kompyuterda bo'sh joy 16 GB yoki undan kam bo'lganda va protsessor 1 GHz yoki undan sekin ishlaganda yolg'on bo'ladi."
+      },
+      {
+        "id": "M01-L-EX-1.1-08",
+        "number": "8",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Faraz qilaylik, $p$ va $q$ quyidagi mulohazalar bo'lsin: $p$ — ``Talaba kechki ovqatga salat yeyishi mumkin” va $q$ — ``Talaba kechki ovqatga sho'rva ichishi mumkin”. $p \\oplus q$, ya'ni $p$ va $q$ ning eksklyuziv yoki amali nima bo'ladi? Yechilishi: $p$ va $q$ ning eksklyuziv yoki amali shunday tasdiqki, u faqat $p$ va $q$ dan aynan bittasi rost bo'lganda rost bo'ladi. Ya'ni, $p \\oplus q$: ``Talaba kechki ovqatga sho'rva yoki salat yeyishi mumkin, lekin ikkalasini birga emas”. E'tibor bering, bu ko'pincha kundalik tilda ``Talaba kechki ovqatga sho'rva yoki salat yeyishi mumkin” deb aytiladi va ikkalasini birga tanlash mumkin emasligi ochiq ta'kidlanmaydi."
+      },
+      {
+        "id": "M01-L-EX-1.1-09",
+        "number": "9",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Quyidagi gapni mulohazalar mantiqi yordamida ifodalang: ``Men barcha jamg'armamni Yevropaga sayohat qilishga yoki elektr avtomobil sotib olishga sarflayman”. Bunda $p$: ``Men barcha jamg'armamni Yevropaga sayohat qilishga sarflayman” va $q$: ``Men barcha jamg'armamni elektr avtomobil sotib olishga sarflayman”. Yechilishi: Ushbu gapni tarjima qilish uchun, birinchi navbatda, undagi ``yoki” bog'lovchisi eksklyuziv yoki ekanligiga e'tibor qaratamiz. Chunki so'zlovchi o'zining barcha jamg'armasini yo sayohatga, yo mashinaga sarflashi mumkin, lekin ikkalasiga bir vaqtda sarflay olmaydi (har bir variant barcha jamg'armani talab qiladi). Shunday qilib, bu tasdiq $p \\oplus q$ ko'rinishida ifodalanadi."
+      },
+      {
+        "id": "M01-L-EX-1.1-10",
+        "number": "10",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Faraz qilaylik, $p$: ``Sardor diskret matematikani o'rganadi” va $q$: ``Sardor yaxshi ish topadi”. $p \\rightarrow q$ shartli mulohazasini oddiy tildagi gap sifatida ifodalang. Yechilishi: Shartli mulohazalarning ta'rifidan kelib chiqib, $p$ gipoteza va $q$ xulosa bo'lganda, $p \\rightarrow q$ quyidagicha ifodalanadi: ``Agar Sardor diskret matematikani o'rgansa, u yaxshi ish topadi.” Ushbu shartli mulohazani ifodalashning ko'plab boshqa usullari ham mavjud. Ulardan eng tabiiylari quyidagilardir: • ``Sardor yaxshi ish topadi, qachonki u diskret matematikani o'rgansa.” • ``Sardor yaxshi ish topishi uchun uning diskret matematikani o'rganishi yetarlidir.” • ``Sardor yaxshi ish topadi, agar u diskret matematikani o'rganishni to'xtatmasa.”"
+      },
+      {
+        "id": "M01-L-EX-1.1-11",
+        "number": "11",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Quyidagi buyruq bajarilgandan so'ng $x$ o'zgaruvchisining qiymati qanday bo'ladi? if $2 + 2 = 4$ then $x := x + 1$ Agar ushbu buyruqqa qadar $x = 0$ bo'lgan bo'lsa? (Bu yerda $:=$ belgisi o'zlashtirish operatorini bildiradi. $x := x + 1$ ifodasi $x + 1$ qiymatini $x$ o'zgaruvchisiga o'zlashtirishni anglatadi). Yechilishi: $2 + 2 = 4$ mulohazasi rost bo'lganligi sababli, $x := x + 1$ o'zlashtirish buyrug'i bajariladi. Shunday qilib, ushbu buyruqdan so'ng $x$ ning qiymati $0 + 1 = 1$ ga teng bo'ladi."
+      },
+      {
+        "id": "M01-L-EX-1.1-12",
+        "number": "12",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Quyidagi shartli mulohazaning kontrapozitivi, teskarisi va inversiyasini toping: ``Yomg'ir yog'ayotgan har safar uy jamoasi g'alaba qozonadi.” Yechilishi: ``$q$ qachonki $p$” shakli $p \\rightarrow q$ ni ifodalash usullaridan biri bo'lgani uchun, asl tasdiqni quyidagicha qayta yozish mumkin: ``Agar yomg'ir yog'ayotgan bo'lsa, u holda uy jamoasi g'alaba qozonadi.” Kontrapozitiv ($\\neg q \\rightarrow \\neg p$): ``Agar uy jamoasi g'alaba qozonmagan bo'lsa, u holda yomg'ir yog'mayotgan bo'ladi.” Teskari ($q \\rightarrow p$): ``Agar uy jamoasi g'alaba qozongan bo'lsa, u holda yomg'ir yog'ayotgan bo'ladi.” Inversiya ($\\neg p \\rightarrow \\neg q$): ``Agar yomg'ir yog'mayotgan bo'lsa, u holda uy jamoasi g'alaba qozonmaydi.”"
+      },
+      {
+        "id": "M01-L-EX-1.1-13",
+        "number": "13",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "Faraz qilaylik, $p$: ``Siz samolyotga chiqa olasiz” va $q$: ``Siz chipta sotib olasiz”. $p \\leftrightarrow q$ bishartli mulohazasini ifodalang. Yechilishi: $p \\leftrightarrow q$ quyidagi tasdiqdir: ``Siz samolyotga faqat va faqat chipta sotib olsangizgina chiqa olasiz.” Ushbu tasdiq $p$ va $q$ ikkalasi ham rost (chipta sotib oldingiz va samolyotga chiqdingiz) yoki ikkalasi ham yolg'on (chipta olmadingiz va chiqa olmadingiz) bo'lganda rost bo'ladi. Agar sizda chipta bo'la turib chiqa olmasangiz (masalan, kech qolsangiz) yoki chiptasiz chiqib ketsangiz (masalan, bepul reys bo'lsa), bu tasdiq yolg'on hisoblanadi."
+      },
+      {
+        "id": "M01-L-EX-1.1-14",
+        "number": "14",
+        "section": "1.1",
+        "subsection": "1.1.4",
+        "text": "Quyidagi murakkab mulohaza uchun mantiqiy jadvalni quring: $(p \\vee \\neg q) \\rightarrow (p \\wedge q)$. Yechilishi: Ushbu mantiqiy jadvalda $p$ va $q$ kabi ikkita mulohazaviy o'zgaruvchi qatnashganligi sababli, jami to'rtta satr mavjud (TT, TF, FT va FF qiymatlar kombinatsiyasi uchun). Dastlabki ikkita ustun mos ravishda $p$ va $q$ ning qiymatlarini ifodalaydi. Uchinchi ustunda ifodada qatnashgan $\\neg q$ ning qiymatlarini topamiz. To'rtinchi ustunda $p \\vee \\neg q$ ifodasining qiymatlarini aniqlaymiz. Beshinchi ustun $p \\wedge q$ ning qiymatlari uchun xizmat qiladi. Yakuniy ustunda esa butun boshli $(p \\vee \\neg q) \\rightarrow (p \\wedge q)$ ifodasining mantiqiy qiymatlari keltirilgan. Natijaviy jadval quyida keltirilgan (T7-jadval). $p$ | $q$ | $\\neg q$ | $p \\vee \\neg q$ | $p \\wedge q$ | $(p \\vee \\neg q) \\rightarrow (p \\wedge q)$ T | T | F | T | T | T T | F | T | T | F | F F | T | F | F | F | T F | F | T | T | F | F table$(p \\vee \\neg q) \\rightarrow (p \\wedge q)$ ifodasi uchun mantiqiy jadval.T7"
+      },
+      {
+        "id": "M01-L-EX-1.1-15",
+        "number": "15",
+        "section": "1.1",
+        "subsection": "1.1.6",
+        "text": "101010011 — uzunligi to'qqizga teng bo'lgan bitlar satri."
+      },
+      {
+        "id": "M01-L-EX-1.2-01",
+        "number": "1",
+        "section": "1.2",
+        "subsection": "1.2.2",
+        "text": "Ushbu o`zbek tili gapi qanday qilib mantiqiy ifodaga tarjima qilinishi mumkin? ``Siz kampusdan Internetga faqat kompyuter ilmlari yo'nalishi talabasi bo'lsangiz yoki birinchi kurs talabasi bo'lmasangizgina kira olasiz.” Yechilishi: Ushbu gapni mantiqiy ifodaga tarjima qilishning ko'plab usullari mavjud. Garchi gapni $p$ kabi yagona mulohazaviy o'zgaruvchi orqali ifodalash mumkin bo'lsa-da, bu uning ma'nosini tahlil qilish yoki u ustida mulohaza yuritishda foydali bo'lmaydi. Buning o'rniga, biz gapning har bir qismini ifodalash uchun mulohazaviy o'zgaruvchilardan foydalanamiz va ular orasidagi mos mantiqiy bog'lovchilarni aniqlaymiz. Xususan, biz $a, c$ va $f$ orqali mos ravishda ``Siz kampusdan Internetga kira olasiz”, ``Siz kompyuter ilmlari yo'nalishi talabasisiz” va ``Siz birinchi kurs talabasisiz” gaplarini belgilaymiz. ``Faqat... agar” (only if) iborasi shartli mulohazani ifodalashning bir usuli ekanligini inobatga olib, ushbu gapni quyidagicha ifodalash mumkin: \\[ a (c f). \\]"
+      },
+      {
+        "id": "M01-L-EX-1.2-02",
+        "number": "2",
+        "section": "1.2",
+        "subsection": "1.2.2",
+        "text": "Ushbu o`zbek tili gapi qanday qilib mantiqiy ifodaga tarjima qilinishi mumkin? ``Siz 'Amerika tepaliklari' (roller coaster) attraksionida ucha olmaysiz, agar bo'yingiz 4 futdan past bo'lsa, 16 yoshdan katta bo'lishingiz bundan mustasno.” Yechilishi: Keling, $q, r$ va $s$ orqali mos ravishda ``Siz attraksionda ucha olasiz”, ``Sizning bo'yingiz 4 futdan past” va ``Siz 16 yoshdan kattasiz” gaplarini belgilaymiz. U holda ushbu gapni quyidagicha tarjima qilish mumkin: \\[ (r s) q. \\] Asl gapni mantiqiy ifoda sifatida tasvirlashning boshqa usullari ham bor, lekin biz foydalangan usul bizning talablarimizga to'liq javob beradi."
+      },
+      {
+        "id": "M01-L-EX-1.2-03",
+        "number": "3",
+        "section": "1.2",
+        "subsection": "1.2.3",
+        "text": "Ushbu spetsifikatsiyani mantiqiy bog'lovchilar yordamida ifodalang: ``Fayl tizimi to'la bo'lganda, avtomatlashtirilgan javob yuborilmaydi”. Yechilishi: Buni tarjima qilishning bir usuli — $p$ orqali ``Avtomatlashtirilgan javob yuborilishi mumkin” va $q$ orqali ``Fayl tizimi to'la” mulohazalarini belgilashdir. U holda $\\neg p$ ``Avtomatlashtirilgan javob yuborilishi mumkin emas” (yoki ``Avtomatlashtirilgan javob yuborilmaydi”) degan ma'noni anglatadi. Natijada, bizning spetsifikatsiyamiz $q \\rightarrow \\neg p$ shartli mulohaza orqali ifodalanadi."
+      },
+      {
+        "id": "M01-L-EX-1.2-04",
+        "number": "4",
+        "section": "1.2",
+        "subsection": "1.2.3",
+        "text": "Ushbu tizim spetsifikatsiyalari ziddiyatsiz ekanligini aniqlang: • ``Diagnostik xabar buferda saqlanadi yoki u qayta uzatiladi.” • ``Diagnostik xabar buferda saqlanmaydi.” • ``Agar diagnostik xabar buferda saqlansa, u holda u qayta uzatiladi.” Yechilishi: Ushbu spetsifikatsiyalarning ziddiyatsiz ekanligini aniqlash uchun avval ularni mantiqiy ifodalar yordamida ifodalaymiz. $p$ orqali ``Diagnostik xabar buferda saqlanadi” va $q$ orqali ``Diagnostik xabar qayta uzatiladi” mulohazalarini belgilaymiz. U holda spetsifikatsiyalarni $p \\vee q$, $\\neg p$ va $p \\rightarrow q$ ko'rinishida yozish mumkin. Uchala spetsifikatsiyani ham rost qiladigan mantiqiy qiymatlar taqsimotini topish uchun tahlil qilamiz: $\\neg p$ rost bo'lishi uchun $p$ yolg'on bo'lishi shart. Biz $p \\vee q$ rost bo'lishini xohlaymiz, lekin $p$ yolg'on bo'lishi kerakligi sababli, $q$ rost bo'lishi majburiy. $p$ yolg'on va $q$ rost bo'lganda $p \\rightarrow q$ implikatsiyasi ham rost bo'ladi. Demak, $p$ yolg'on va $q$ rost bo'lganda barcha spetsifikatsiyalar rost bo'ladi, shuning uchun biz ushbu spetsifikatsiyalar ziddiyatsiz degan xulosaga kelamiz. Biz xuddi shu xulosaga $p$ va $q$ ning to'rtta mumkin bo'lgan qiymatlar taqsimotini tekshirish uchun mantiqiy jadvaldan foydalanish orqali ham kelishimiz mumkin edi."
+      },
+      {
+        "id": "M01-L-EX-1.2-05",
+        "number": "5",
+        "section": "1.2",
+        "subsection": "1.2.3",
+        "text": "Agar 4-misoldagi tizim spetsifikatsiyalariga ``Diagnostik xabar qayta uzatilmaydi” degan spetsifikatsiya qo'shilsa, ular ziddiyatsiz bo'lib qoladimi? Yechilishi: 4-misoldagi mulohazaga ko'ra, u yerdagi uchta spetsifikatsiya faqat $p$ yolg'on va $q$ rost bo'lgan holdagina rost bo'ladi. Biroq, bu yangi spetsifikatsiya $\\neg q$ bo'lib, $q$ rost bo'lganda u yolg'on bo'ladi. Natijada, ushbu to'rtta spetsifikatsiya ziddiyatlidir (inconsistent), chunki barcha spetsifikatsiyalarni bir vaqtda qanoatlantiradigan mantiqiy qiymatlar mavjud emas."
+      },
+      {
+        "id": "M01-L-EX-1.2-06",
+        "number": "6",
+        "section": "1.2",
+        "subsection": "1.2.4",
+        "text": "Veb-sahifalarni qidirish. Aksariyat veb-qidiruv tizimlari Bul qidiruvi texnikasini qo'llab-quvvatlaydi, bu esa ma'lum mavzular bo'yicha veb-sahifalarni topishda juda foydalidir. Masalan, Nyu-Meksiko shtatidagi universitetlar haqidagi veb-sahifalarni topish uchun biz NEW AND MEXICO AND UNIVERSITIES (YANGI VA MEKSIKA VA UNIVERSITETLAR) so'zlariga mos keladigan sahifalarni qidirishimiz mumkin. Ushbu qidiruv natijalari NEW, MEXICO va UNIVERSITIES degan uchta so'zning barchasini o'z ichiga olgan sahifalarni o'z ichiga oladi. Bu qiziqtirgan barcha sahifalarni, shuningdek, Meksikadagi yangi universitetlar haqidagi sahifalar kabi boshqalarni ham qamrab oladi. (Eslatma: Google va boshqa ko'plab qidiruv tizimlari aslida ``AND” dan foydalanishni talab qilmaydi, chunki bunday qidiruv tizimlari jimlikda barcha qidiruv so'zlarini ishlatadi). Aksariyat qidiruv tizimlari aniq iboralarni qidirish uchun qo'shtirnoqlardan foydalanishni qo'llab-quvvatlaydi. Shunday qilib, ``NEW MEXICO” AND UNIVERSITIES (``YANGI MEKSIKA” VA UNIVERSITETLAR) ga mos keladigan sahifalarni qidirish samaraliroq bo'lishi mumkin. Keyinchalik, Nyu-Meksiko yoki Arizona shtatidagi universitetlar bilan bog'liq sahifalarni topish uchun biz (NEW AND MEXICO OR ARIZONA) AND UNIVERSITIES so'zlariga mos sahifalarni qidirishimiz mumkin. (Izoh: Bu yerda AND operatori OR operatoriga nisbatan ustunlikka ega. Shuningdek, Googleda ushbu qidiruv uchun ishlatiladigan so'zlar NEW MEXICO OR ARIZONA bo'ladi). Ushbu qidiruv natijalari UNIVERSITIES so'zini va NEW va MEXICO so'zlarini yoki ARIZONA so'zini o'z ichiga olgan barcha sahifalarni o'z ichiga oladi. Yana, qiziqtirgan sahifalardan tashqari boshqa sahifalar ham ro'yxatda paydo bo'lishi mumkin. Nihoyat, Meksikadagi (Nyu-Meksikadagi emas) universitetlar bilan bog'liq veb-sahifalarni topish uchun biz avval MEXICO AND UNIVERSITIES so'zlariga mos sahifalarni qidirishimiz mumkin, ammo bu qidiruv natijalari Nyu-Meksikadagi universitetlar haqidagi sahifalarni ham o'z ichiga olganligi sababli, (MEXICO AND UNIVERSITIES) NOT NEW so'zlariga mos sahifalarni qidirish yaxshiroq bo'ladi. Ushbu qidiruv natijalari MEXICO va UNIVERSITIES so'zlarini o'z ichiga olgan, lekin NEW so'zini o'z ichiga olmaydigan sahifalarni o'z ichiga oladi. (Google va boshqa ko'plab qidiruv tizimlarida ``NOT” so'zi ``-” belgisi bilan almashtiriladi. Googleda ushbu oxirgi qidiruv uchun ishlatiladigan so'zlar MEXICO UNIVERSITIES -NEW bo'ladi)."
+      },
+      {
+        "id": "M01-L-EX-1.2-07",
+        "number": "7",
+        "section": "1.2",
+        "subsection": "1.2.5",
+        "text": "Qizini qaroqchilardan qutqarib qolgani uchun minnatdorchilik sifatida Qirol sizga uchta sandiqdan biriga yashirilgan xazinani yutib olish imkoniyatini berdi. Xazina yashirilmagan ikkita sandiq bo'sh. G'alaba qozonish uchun siz to'g'ri sandiqni tanlashingiz kerak. 1 va 2-sandiqlarning har biriga ``Bu sandiq bo'sh” degan yozuv, 3-sandiqqa esa ``Xazina 2-sandiqda” degan yozuv yozilgan. Hech qachon yolg'on gapirmaydigan Qirolicha sizga ushbu yozuvlardan faqat bittasi rost ekanligini, qolgan ikkitasi esa yolg'on ekanligini aytdi. Yutib olish uchun qaysi sandiqni tanlash kerak? Yechilishi: Keling, $p_i$ orqali xazina $i$-sandiqda ekanligini belgilaylik ($i = 1, 2, 3$). Qirolichaning yozuvlardan faqat bittasi rost ekanligi haqidagi gapini mulohazalar mantiqiga o'tkazish uchun, avvalo, 1, 2 va 3-sandiqlardagi yozuvlar mos ravishda $\\neg p_1$, $\\neg p_2$ va $p_2$ ekanligini aniqlab olamiz. Shunday qilib, qirolichaning gapi quyidagicha tarjima qilinadi: \\[ ( p_1 ( p_2) p_2) (( p_1) p_2 p_2) (( p_1) ( p_2) p_2). \\] Mulohazalar mantiqi qoidalaridan foydalanib, bu ifoda $(p_1 \\wedge \\neg p_2) \\vee (p_1 \\wedge p_2)$ ga ekvivalent ekanligini ko'rishimiz mumkin. Distributiv qonunga ko'ra, $(p_1 \\wedge \\neg p_2) \\vee (p_1 \\wedge p_2)$ ifodasi $p_1 \\wedge (\\neg p_2 \\vee p_2)$ ga ekvivalent. Ammo $\\neg p_2 \\vee p_2$ har doim rost bo'lgani uchun, bu ifoda $p_1 \\wedge \\mathbf{T}$ ga, va o'z navbatida $p_1$ ga ekvivalentdir. Demak, xazina 1-sandiqda ($p_1$ rost), $p_2$ va $p_3$ esa yolg'on; shuningdek, 2-sandiqdagi yozuv yagona rost yozuvdir. (Bu yerda biz 1.3-bo'limda muhokama qilinadigan mulohazaviy ekvivalentlik tushunchasidan foydalandik)."
+      },
+      {
+        "id": "M01-L-EX-1.2-08",
+        "number": "8",
+        "section": "1.2",
+        "subsection": "1.2.5",
+        "text": "Smullyan o'z asarida [Sm78] ikki turdagi aholi yashaydigan orol haqida ko'plab jumboqlarni keltirgan: har doim rost gapiradigan ritsarlar (knights) va har doim yolg'on gapiradigan ularning aksi — firibgarlar (knaves). Siz ikki kishi, $A$ va $B$ ni uchratdingiz. Agar $A$: ``$B$ — ritsar” desa va $B$: ``Biz ikkalamiz qarama-qarshi turdagi odamlarmiz” desa, $A$ va $B$ kimlar? Yechilishi: Keling, $p$ va $q$ orqali mos ravishda $A$ ritsar va $B$ ritsar ekanligini belgilaylik. U holda $\\neg p$ va $\\neg q$ mos ravishda $A$ firibgar va $B$ firibgar ekanligini bildiradi. Biz avval $A$ ritsar bo'lishi ehtimolini ko'rib chiqamiz; bu $p$ rost deganidir. Agar $A$ ritsar bo'lsa, u rost gapirayotgan bo'ladi, demak uning ``$B$ — ritsar” degan gapi rost, ya'ni $q$ rost. Agar $B$ ritsar bo'lsa, uning ham gapi rost bo'lishi kerak. $B$: ``Biz ikkalamiz qarama-qarshi turdagi odamlarmiz” deydi, bu $(p \\wedge \\neg q) \\vee (\\neg p \\wedge q)$ ifodaga mos keladi. Agar $A$ va $B$ ikkalasi ham ritsar bo'lsa, bu gap yolg'on bo'ladi (chunki ular bir xil turdagi odamlar). Demak, $A$ ritsar emas, ya'ni $p$ yolg'on. Agar $A$ firibgar bo'lsa, u holda firibgarning har qanday gapi yolg'on bo'lgani uchun, $A$ ning ``$B$ — ritsar” degan gapi yolg'on bo'ladi. Bu degani $B$ ritsar emas, ya'ni $q$ yolg'on va $B$ ham firibgar. Bundan tashqari, agar $B$ firibgar bo'lsa, $B$ ning ``$A$ va $B$ qarama-qarshi turlar” degan gapi yolg'on bo'lishi kerak. Ikkalasi ham ($A$ va $B$) firibgar bo'lgani uchun, ular aslida bir xil turga mansub, shuning uchun ``qarama-qarshi turlar” degan gap haqiqatan ham yolg'on. Bu holat $A$ va $B$ ikkalasi ham firibgar bo'lishi bilan ziddiyatli emas. Xulosa qilib aytganda, $A$ ham, $B$ ham firibgarlardir."
+      },
+      {
+        "id": "M01-L-EX-1.2-09",
+        "number": "9",
+        "section": "1.2",
+        "subsection": "1.2.5",
+        "text": "Ota o'zining ikki farzandiga (o'g'li va qiziga) orqa hovlida ust-boshini iflos qilmasdan o'ynashni tayinladi. Biroq, o'yin paytida ikkala bolaning ham peshonasiga loy tegdi. O'yin tugagach, ota: ``Hech bo'lmaganda biringizning peshonangizda loy bor”, dedi va keyin bolalardan: ``Peshonangizda loy bor-yo'qligini bilasizmi?” deb so'radi. Ota bu savolni ikki marta so'radi. Har safar savol berilganda bolalar nima deb javob berishadi? Faraz qilaylik, bolalar bir vaqtda javob berishadi va bola o'zining peshonasini ko'ra olmaydi, lekin ukasi/singlisining peshonasidagi loyni ko'ra oladi va ikkala bola ham rostgo'y hamda bir vaqtning o'zida mantiqiy xulosa chiqara oladi deb hisoblaymiz. Yechilishi: Keling, $s$ orqali o'g'ilning peshonasida loy borligini va $d$ orqali qizning peshonasida loy borligini belgilaylik. Ota hech bo'lmaganda bitta bolaning peshonasi loy ekanligini aytganda, u $s \\vee d$ dizyunksiyasi rost ekanligini ta'kidlamoqda. Ota birinchi marta savol berganda ikkala bola ham ``Yo'q” deb javob beradi, chunki har biri boshqasining peshonasidagi loyni ko'rib turibdi. Ya'ni, o'g'il $d$ rost ekanligini biladi, lekin o'zida ($s$) loy bor-yo'qligini bilmaydi; xuddi shunday qiz $s$ rost ekanligini biladi, lekin o'zida ($d$) loy bor-yo'qligini bilmaydi. O'g'il birinchi savolga ``Yo'q” deb javob bergandan so'ng, qiz $d$ rost bo'lishi kerakligini tushunib yetadi. Qizning mulohazasi quyidagicha: birinchi savol berilganda o'g'il $s \\vee d$ rostligini bilardi (otasi aytgani uchun), lekin u $s$ rostmi yoki yo'qmi, aniq aytolmadi. Agar $d$ yolg'on bo'lganda edi (ya'ni qizning peshonasi toza bo'lganda), o'g'il darhol o'zining peshonasi loy ekanligini ($s$ rostligini) bilgan bo'lar edi (chunki kamida bittasi loy bo'lishi shart). O'g'il birinchi urinishda buni bilolmaganligi shuni anglatadiki, $d$ yolg'on bo'lishi mumkin emas, demak $d$ rost. Xuddi shunday mulohaza bilan o'g'il ham o'zining peshonasi loy ekanligini ($s$ rostligini) aniqlaydi. Shunday qilib, ota ikkinchi marta savol berganda, ikkala bola ham ``Ha” deb javob beradi."
+      },
+      {
+        "id": "M01-L-EX-1.2-10",
+        "number": "10",
+        "section": "1.2",
+        "subsection": "1.2.6",
+        "text": "R2-rasmdagi kombinatorik sxema uchun chiqishni aniqlang. Yechilishi: R2-rasmda biz sxemadagi har bir mantiqiy elementning chiqishini ko'rsatamiz. Biz ko'rib turibmizki, VA elementi (AND gate) kirish sifatida $p$ va $\\neg q$ ni oladi (invertorning chiqishi $\\neg q$ ga teng), hamda $p \\wedge \\neg q$ ni hosil qiladi. Keyinchalik, YOKI elementi (OR gate) kirish sifatida $p \\wedge \\neg q$ va $\\neg r$ ni oladi ($\\neg r$ bu yerdagi ikkinchi invertorning chiqishi) va yakuniy chiqish $(p \\wedge \\neg q) \\vee \\neg r$ ni hosil qiladi."
+      }
+    ],
+    "tables": [
+      {
+        "id": "M01-L-TAB-1.1.1",
+        "number": "1.1.1",
+        "caption": "$p$ mulohaza inkorining mantiqiy jadvali."
+      },
+      {
+        "id": "M01-L-TAB-1.1.2",
+        "number": "1.1.2",
+        "caption": "Ikki mulohaza konyunksiyasining mantiqiy jadvali."
+      },
+      {
+        "id": "M01-L-TAB-1.1.3",
+        "number": "1.1.3",
+        "caption": "Ikki mulohaza dizyunksiyasining mantiqiy jadvali."
+      },
+      {
+        "id": "M01-L-TAB-1.1.4",
+        "number": "1.1.4",
+        "caption": "Ikki mulohaza eksklyuziv yoki amali uchun mantiqiy jadval."
+      },
+      {
+        "id": "M01-L-TAB-1.1.5",
+        "number": "1.1.5",
+        "caption": "Shartli mulohaza $p \\rightarrow q$ uchun mantiqiy jadval."
+      },
+      {
+        "id": "M01-L-TAB-1.1.6",
+        "number": "1.1.6",
+        "caption": "Bishartli mulohaza $p \\leftrightarrow q$ uchun mantiqiy jadval."
+      },
+      {
+        "id": "M01-L-TAB-1.1.7",
+        "number": "1.1.7",
+        "caption": "$(p \\vee \\neg q) \\rightarrow (p \\wedge q)$ ifodasi uchun mantiqiy jadval."
+      },
+      {
+        "id": "M01-L-TAB-1.1.8",
+        "number": "1.1.8",
+        "caption": "Mantiqiy operatorlarning ustuvorlik tartibi."
+      },
+      {
+        "id": "M01-L-TAB-1.1.9",
+        "number": "1.1.9",
+        "caption": "OR, AND va XOR bit amallari uchun jadval."
+      }
+    ],
+    "figures": [
+      {
+        "id": "M01-L-FIG-1.2.1",
+        "number": "1.2.1",
+        "caption": "Asosiy mantiqiy elementlar (ventillar).",
+        "illustration": "illustrations/M01-L-FIG-1.2.1.svg"
+      },
+      {
+        "id": "M01-L-FIG-1.2.2",
+        "number": "1.2.2",
+        "caption": "Kombinatorik sxema.",
+        "illustration": "illustrations/M01-L-FIG-1.2.2.svg"
+      }
+    ],
+    "margin_links": [
+      {
+        "text": "Qo'shimcha misollar",
+        "section": "1.1.2",
+        "target": null
+      },
+      {
+        "text": "Havolalar",
+        "section": "1.1.2",
+        "target": null
+      },
+      {
+        "text": "Baholash",
+        "section": "1.1.3",
+        "target": null
+      },
+      {
+        "text": "Havolalar",
+        "section": "1.1.6",
+        "target": null
+      }
+    ],
+    "exercises": [],
+    "images_missing": [
+      "aristotle.png",
+      "Bul.png",
+      "john_tukey.png",
+      "raymond_smullyan.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M01-S07",
+      "box": "MISOL 1",
+      "lecture": "M01-L-EX-1.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M01-S08",
+      "box": "MISOL 2",
+      "lecture": "M01-L-EX-1.1-02",
+      "exists": true
+    },
+    {
+      "slide": "M01-S11",
+      "box": "MISOL 3",
+      "lecture": "M01-L-EX-1.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M01-S11",
+      "box": "MISOL 4",
+      "lecture": "M01-L-EX-1.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M01-S13",
+      "box": "MISOL 5",
+      "lecture": "M01-L-EX-1.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M01-S15",
+      "box": "MISOL 6",
+      "lecture": "M01-L-EX-1.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M01-S15",
+      "box": "MISOL 7",
+      "lecture": "M01-L-EX-1.1-07",
+      "exists": true
+    },
+    {
+      "slide": "M01-S17",
+      "box": "MISOL 8",
+      "lecture": "M01-L-EX-1.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M01-S17",
+      "box": "MISOL 9",
+      "lecture": "M01-L-EX-1.1-09",
+      "exists": true
+    },
+    {
+      "slide": "M01-S22",
+      "box": "MISOL 10",
+      "lecture": "M01-L-EX-1.1-10",
+      "exists": true
+    },
+    {
+      "slide": "M01-S23",
+      "box": "MISOL 11",
+      "lecture": "M01-L-EX-1.1-11",
+      "exists": true
+    },
+    {
+      "slide": "M01-S25",
+      "box": "MISOL 12",
+      "lecture": "M01-L-EX-1.1-12",
+      "exists": true
+    },
+    {
+      "slide": "M01-S27",
+      "box": "MISOL 13",
+      "lecture": "M01-L-EX-1.1-13",
+      "exists": true
+    },
+    {
+      "slide": "M01-S28",
+      "box": "MISOL 14",
+      "lecture": "M01-L-EX-1.1-14",
+      "exists": true
+    },
+    {
+      "slide": "M01-S35",
+      "box": "MISOL 1.2.1",
+      "lecture": "M01-L-EX-1.2-01",
+      "exists": true
+    },
+    {
+      "slide": "M01-S36",
+      "box": "MISOL 1.2.2",
+      "lecture": "M01-L-EX-1.2-02",
+      "exists": true
+    },
+    {
+      "slide": "M01-S37",
+      "box": "MISOL 1.2.3",
+      "lecture": "M01-L-EX-1.2-03",
+      "exists": true
+    },
+    {
+      "slide": "M01-S38",
+      "box": "MISOL 1.2.4",
+      "lecture": "M01-L-EX-1.2-04",
+      "exists": true
+    },
+    {
+      "slide": "M01-S38",
+      "box": "MISOL 1.2.5",
+      "lecture": "M01-L-EX-1.2-05",
+      "exists": true
+    },
+    {
+      "slide": "M01-S39",
+      "box": "MISOL 1.2.6",
+      "lecture": "M01-L-EX-1.2-06",
+      "exists": true
+    },
+    {
+      "slide": "M01-S40",
+      "box": "MISOL 1.2.7",
+      "lecture": "M01-L-EX-1.2-07",
+      "exists": true
+    },
+    {
+      "slide": "M01-S42",
+      "box": "MISOL 1.2.8",
+      "lecture": "M01-L-EX-1.2-08",
+      "exists": true
+    },
+    {
+      "slide": "M01-S43",
+      "box": "MISOL 1.2.9",
+      "lecture": "M01-L-EX-1.2-09",
+      "exists": true
+    },
+    {
+      "slide": "M01-S45",
+      "box": "MISOL 1.2.10",
+      "lecture": "M01-L-EX-1.2-10",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M01-SEG-01",
+      "note": "Lecture text has no paragraph on 'diskret vs uzluksiz'; that idea comes only from slides S03–S04."
+    },
+    {
+      "segment": "M01-SEG-10",
+      "note": "Bitwise operations on strings (OR/AND/XOR of 01 1011 0110 and 11 0001 1101) are shown only on slide S31; the lecture stops at Ta'rif 7 and Misol 15. Reported as a lecture gap in qa_report."
+    },
+    {
+      "segment": "M01-SEG-18",
+      "note": "The case study, summary, control questions and independent work exist only on slides S48–S51 (no lecture counterpart)."
+    }
+  ]
+}

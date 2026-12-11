@@ -1,0 +1,588 @@
+{
+  "module": "M01",
+  "original_video": {
+    "id": "M01-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M01-SEG-01",
+      "video_id": "M01-VID-01",
+      "title": "Mavzuga kirish: diskret matematika nima va nima uchun kerak",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S01",
+        "M01-S02",
+        "M01-S03",
+        "M01-S04",
+        "M01-S05"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.1"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-01.vtt",
+      "exercise_ids": [
+        "M01-ML-01-E1",
+        "M01-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-02",
+      "video_id": "M01-VID-02",
+      "title": "Mulohaza nima?",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S06",
+        "M01-S07",
+        "M01-S08",
+        "M01-S09"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.2",
+        "M01-L-EX-1.1-01",
+        "M01-L-EX-1.1-02"
+      ],
+      "learning_outcomes": [
+        "M01-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-02.vtt",
+      "exercise_ids": [
+        "M01-ML-02-E1",
+        "M01-ML-02-E2",
+        "M01-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-03",
+      "video_id": "M01-VID-03",
+      "title": "Inkor (NOT)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S10",
+        "M01-S11"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-01",
+        "M01-L-EX-1.1-03",
+        "M01-L-EX-1.1-04",
+        "M01-L-TAB-1.1.1"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-03.vtt",
+      "exercise_ids": [
+        "M01-ML-03-E1",
+        "M01-ML-03-E2",
+        "M01-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-04",
+      "video_id": "M01-VID-04",
+      "title": "Konyunksiya (AND) va dizyunksiya (OR)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S12",
+        "M01-S13",
+        "M01-S14",
+        "M01-S15"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-02",
+        "M01-L-DEF-03",
+        "M01-L-EX-1.1-05",
+        "M01-L-EX-1.1-06",
+        "M01-L-EX-1.1-07",
+        "M01-L-TAB-1.1.2",
+        "M01-L-TAB-1.1.3"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-04.vtt",
+      "exercise_ids": [
+        "M01-ML-04-E1",
+        "M01-ML-04-E2",
+        "M01-ML-04-E3",
+        "M01-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-05",
+      "video_id": "M01-VID-05",
+      "title": "Eksklyuziv yoki (XOR)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S16",
+        "M01-S17",
+        "M01-S18"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-04",
+        "M01-L-EX-1.1-08",
+        "M01-L-EX-1.1-09",
+        "M01-L-TAB-1.1.4"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-05.vtt",
+      "exercise_ids": [
+        "M01-ML-05-E1",
+        "M01-ML-05-E2",
+        "M01-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-06",
+      "video_id": "M01-VID-06",
+      "title": "Shartli mulohaza (implikatsiya)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S19",
+        "M01-S20",
+        "M01-S21",
+        "M01-S22",
+        "M01-S23"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.3",
+        "M01-L-DEF-05",
+        "M01-L-EX-1.1-10",
+        "M01-L-EX-1.1-11",
+        "M01-L-TAB-1.1.5"
+      ],
+      "learning_outcomes": [
+        "M01-LO2",
+        "M01-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-06.vtt",
+      "exercise_ids": [
+        "M01-ML-06-E1",
+        "M01-ML-06-E2",
+        "M01-ML-06-E3",
+        "M01-ML-06-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-07",
+      "video_id": "M01-VID-07",
+      "title": "Teskari, kontrapozitiv va inversiya",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S24",
+        "M01-S25"
+      ],
+      "lecture_refs": [
+        "M01-L-EX-1.1-12"
+      ],
+      "learning_outcomes": [
+        "M01-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-07.vtt",
+      "exercise_ids": [
+        "M01-ML-07-E1",
+        "M01-ML-07-E2",
+        "M01-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-08",
+      "video_id": "M01-VID-08",
+      "title": "Bishartli mulohaza (ekvivalentlik)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S26",
+        "M01-S27"
+      ],
+      "lecture_refs": [
+        "M01-L-DEF-06",
+        "M01-L-EX-1.1-13",
+        "M01-L-TAB-1.1.6"
+      ],
+      "learning_outcomes": [
+        "M01-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-08.vtt",
+      "exercise_ids": [
+        "M01-ML-08-E1",
+        "M01-ML-08-E2",
+        "M01-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-09",
+      "video_id": "M01-VID-09",
+      "title": "Murakkab mulohazaning chinlik jadvali va ustuvorlik",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S28",
+        "M01-S29"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.4",
+        "M01-L-1.1.5",
+        "M01-L-EX-1.1-14",
+        "M01-L-TAB-1.1.7",
+        "M01-L-TAB-1.1.8"
+      ],
+      "learning_outcomes": [
+        "M01-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-09.vtt",
+      "exercise_ids": [
+        "M01-ML-09-E1",
+        "M01-ML-09-E2",
+        "M01-ML-09-E3",
+        "M01-ML-09-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-10",
+      "video_id": "M01-VID-10",
+      "title": "Mantiq va bit amallari",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S30",
+        "M01-S31"
+      ],
+      "lecture_refs": [
+        "M01-L-1.1.6",
+        "M01-L-DEF-07",
+        "M01-L-EX-1.1-15",
+        "M01-L-TAB-1.1.9"
+      ],
+      "learning_outcomes": [
+        "M01-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-10.vtt",
+      "exercise_ids": [
+        "M01-ML-10-E1",
+        "M01-ML-10-E2",
+        "M01-ML-10-E3",
+        "M01-ML-10-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-11",
+      "video_id": "M01-VID-11",
+      "title": "V-1. Operatorlar, chinlik jadvali va bitlar (faqat video)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S32",
+        "M01-S33"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M01-LO3",
+        "M01-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-11.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M01-SEG-12",
+      "video_id": "M01-VID-12",
+      "title": "Tabiiy tilni mantiq tiliga tarjima qilish",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S34",
+        "M01-S35",
+        "M01-S36"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.1",
+        "M01-L-1.2.2",
+        "M01-L-EX-1.2-01",
+        "M01-L-EX-1.2-02"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-12.vtt",
+      "exercise_ids": [
+        "M01-ML-12-E1",
+        "M01-ML-12-E2",
+        "M01-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-13",
+      "video_id": "M01-VID-13",
+      "title": "Tizim spetsifikatsiyalari va ziddiyatsizlik",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S37",
+        "M01-S38"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.3",
+        "M01-L-EX-1.2-03",
+        "M01-L-EX-1.2-04",
+        "M01-L-EX-1.2-05"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-13.vtt",
+      "exercise_ids": [
+        "M01-ML-13-E1",
+        "M01-ML-13-E2",
+        "M01-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-14",
+      "video_id": "M01-VID-14",
+      "title": "Bul qidiruvlari",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S39"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.4",
+        "M01-L-EX-1.2-06"
+      ],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-14.vtt",
+      "exercise_ids": [
+        "M01-ML-14-E1",
+        "M01-ML-14-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-15",
+      "video_id": "M01-VID-15",
+      "title": "Mantiqiy jumboqlar",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S40",
+        "M01-S41",
+        "M01-S42",
+        "M01-S43"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.5",
+        "M01-L-EX-1.2-07",
+        "M01-L-EX-1.2-08",
+        "M01-L-EX-1.2-09"
+      ],
+      "learning_outcomes": [
+        "M01-LO7"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-15.vtt",
+      "exercise_ids": [
+        "M01-ML-15-E1",
+        "M01-ML-15-E2",
+        "M01-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-16",
+      "video_id": "M01-VID-16",
+      "title": "Mantiqiy sxemalar",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S44",
+        "M01-S45"
+      ],
+      "lecture_refs": [
+        "M01-L-1.2.6",
+        "M01-L-EX-1.2-10",
+        "M01-L-FIG-1.2.1",
+        "M01-L-FIG-1.2.2"
+      ],
+      "learning_outcomes": [
+        "M01-LO7"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-16.vtt",
+      "exercise_ids": [
+        "M01-ML-16-E1",
+        "M01-ML-16-E2",
+        "M01-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M01-SEG-17",
+      "video_id": "M01-VID-17",
+      "title": "V-2. Tatbiqlar: tarjima, spetsifikatsiya, jumboq (faqat video)",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S46",
+        "M01-S47"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M01-LO4",
+        "M01-LO6",
+        "M01-LO7"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-17.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M01-SEG-18",
+      "video_id": "M01-VID-18",
+      "title": "Amaliy keys, xulosa va mustaqil ish",
+      "source_video": "M01-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M01-S48",
+        "M01-S49",
+        "M01-S50",
+        "M01-S51",
+        "M01-S52",
+        "M01-S53"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M01-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M01-VID-18.vtt",
+      "exercise_ids": [
+        "M01-ML-18-E1",
+        "M01-ML-18-E2",
+        "M01-ML-18-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

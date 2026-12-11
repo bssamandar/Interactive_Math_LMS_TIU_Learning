@@ -1,0 +1,104 @@
+# Interactive components used by M01 micro-lessons. `type` is a reusable widget in
+# lms/js/components.js; `config` is passed to it unchanged.
+M01-IC-01:
+  type: truth-table-lab
+  title: "Chinlik jadvali laboratoriyasi"
+  purpose: "Istalgan formula uchun oraliq ustunlari bilan chinlik jadvalini qurish; satrlarni ustiga olib, qiymatlarni kuzatish."
+  config:
+    dialect: logic
+    presets: ["¬p", "p ∧ q", "p ∨ q", "p ⊕ q", "p → q", "p ↔ q", "(p ∨ ¬q) → (p ∧ q)"]
+    initial: "(p ∨ ¬q) → (p ∧ q)"
+  source_refs: [M01-S28, M01-L-EX-1.1-14, M01-L-TAB-1.1.7]
+
+M01-IC-02:
+  type: implication-contract
+  title: "Va'da simulyatori: p → q"
+  purpose: "Shartli mulohazani va'da sifatida o'ynash: 4 holatdan qaysi birida va'da buziladi?"
+  config:
+    promise: "Agar men saylansam (p), soliqlarni kamaytiraman (q)."
+    p_label: "saylandi"
+    q_label: "soliq kamaydi"
+    alt_promise: "Imtihondan 100% olsangiz (p), A baho qo'yaman (q)."
+  source_refs: [M01-S20, M01-L-1.1.3]
+
+M01-IC-03:
+  type: formula-compare
+  title: "Teskari, kontrapozitiv, inversiya — ustunlarni solishtirish"
+  purpose: "p → q va undan hosil bo'lgan uchta shartli mulohazaning ustunlarini yonma-yon solishtirish; ekvivalent ustunlar yashil bilan belgilanadi."
+  config:
+    base: "p → q"
+    formulas:
+      - {label: "kontrapozitiv", formula: "¬q → ¬p"}
+      - {label: "teskari", formula: "q → p"}
+      - {label: "inversiya", formula: "¬p → ¬q"}
+  source_refs: [M01-S24]
+
+M01-IC-04:
+  type: precedence-tree
+  title: "Ustuvorlik daraxti"
+  purpose: "Qavssiz formulani kiriting — dastur ustuvorlik qoidalari bo'yicha uni qanday o'qishini daraxt va to'liq qavslangan ko'rinishda ko'rsatadi."
+  config:
+    presets: ["¬p ∧ q", "p ∨ q ∧ r", "p → q ∨ r", "p ∨ q → r"]
+    initial: "p ∨ q ∧ r"
+  source_refs: [M01-S29, M01-L-TAB-1.1.8]
+
+M01-IC-05:
+  type: bit-calculator
+  title: "Bitlar satri kalkulyatori"
+  purpose: "Ikki bitlar satri ustida OR, AND, XOR ni pozitsiyama-pozitsiya bajarish; bitni bosib o'zgartirish mumkin."
+  config:
+    x: "01 1011 0110"
+    y: "11 0001 1101"
+  source_refs: [M01-S31, M01-L-TAB-1.1.9]
+
+M01-IC-06:
+  type: spec-checker
+  title: "Spetsifikatsiya tekshirgichi"
+  purpose: "Bir nechta formulani kiriting: barchasini rost qiladigan qiymatlar (ziddiyatsizlik) avtomatik topiladi."
+  config:
+    presets:
+      - {label: "1.2.4-misol", formulas: ["p ∨ q", "¬p", "p → q"]}
+      - {label: "1.2.5-misol", formulas: ["p ∨ q", "¬p", "p → q", "¬q"]}
+      - {label: "Aqlli uy", formulas: ["(¬h ∧ e) → s", "s → m"]}
+  source_refs: [M01-S38, M01-S48, M01-L-EX-1.2-04, M01-L-EX-1.2-05]
+
+M01-IC-07:
+  type: boolean-search-venn
+  title: "Bul qidiruvi: Venn diagrammasi"
+  purpose: "A va B so'zlari uchun AND, OR, NOT so'rovlari qaysi sohani tanlashini ko'rish."
+  config:
+    a: "MEXICO"
+    b: "UNIVERSITIES"
+  source_refs: [M01-S39, M01-L-EX-1.2-06]
+
+M01-IC-08:
+  type: puzzle-lab
+  title: "Jumboqlar laboratoriyasi"
+  purpose: "Ritsar–firibgar va sandiq jumboqlarida barcha holatlarni avtomatik tekshirish."
+  config:
+    puzzles:
+      - kind: knights
+        title: "1.2.8-misol (Smullyan)"
+        people: {A: p, B: q}
+        statements: {A: "q", B: "(p ∧ ¬q) ∨ (¬p ∧ q)"}
+      - kind: chests
+        title: "1.2.7-misol (xazina)"
+        chests: 3
+        inscriptions: ["¬p1", "¬p2", "p2"]
+        rule: exactly_one_true
+  source_refs: [M01-S40, M01-S42, M01-L-EX-1.2-07, M01-L-EX-1.2-08]
+
+M01-IC-09:
+  type: circuit-sim
+  title: "Kombinatorik sxema simulyatori"
+  purpose: "Kirish bitlarini almashtirib, har bir element chiqishini kuzatish (1.2.2-rasm)."
+  config:
+    inputs: [p, q, r]
+    gates:
+      - {id: n1, type: NOT, in: [q], label: "¬q"}
+      - {id: n2, type: NOT, in: [r], label: "¬r"}
+      - {id: a1, type: AND, in: [p, n1], label: "p ∧ ¬q"}
+      - {id: o1, type: OR, in: [a1, n2], label: "(p ∧ ¬q) ∨ ¬r"}
+    output: o1
+    expected_formula: "(p ∧ ¬q) ∨ ¬r"
+  source_refs: [M01-S45, M01-L-EX-1.2-10, M01-L-FIG-1.2.2]
