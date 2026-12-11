@@ -12,15 +12,15 @@ import sys; sys.path.insert(0, str(ROOT / "tools"))  # noqa: E702
 from lmslib import predlogic as P  # noqa: E402
 
 HANDWRITTEN = [
-    {"f": "∀x∃y (x+y=0)"}, {"f": "∃y∀x (x + y = 0)"}, {"f": "∃z∀x∀y (x+y=z)"}, {"f": "¬∀x (x^2>x)"}, {"f": "∃x (x^2 ≤ x)"},
-    {"f": "∀x (S(x) → C(x))"}, {"f": "∃x (S(x) ∧ M(x))"}, {"f": "¬∀x (P(x) → Q(x))"}, {"f": "∃x (P(x) ∧ ¬Q(x))"},
-    {"f": "∀x∃y (B(x,y) ∧ ∀z ((z ≠ y) → ¬B(x,z)))"}, {"f": "∀x∃!y B(x,y)"}, {"f": "∀x P(x) ∧ Q(x)"}, {"f": "∀x<0 (x² > 0)"},
-    {"f": "∀x (xy = 1)"}, {"f": "∀x∃y (xy = 1)"}, {"f": "∀x (x² ≥ x)"}, {"f": "∀x (x/2 < x)"}, {"f": "∃x (2x - 1 = 0)"}, {"f": "∃x (x^-1 = 2)"},
+    {"f": "∀x∃y (x+y=1)"}, {"f": "∃y∀x (x · y = 0)"}, {"f": "∃z∀x∀y (x-y=z)"}, {"f": "¬∀x (x^2>2x)"}, {"f": "∃x (x^2 ≤ 2x)"},
+    {"f": "∀x (A(x) → B(x))"}, {"f": "∃x (A(x) ∧ C(x))"}, {"f": "¬∀x (R(x) → S(x))"}, {"f": "∃x (R(x) ∧ ¬S(x))"},
+    {"f": "∀x∃y (L(x,y) ∧ ∀z ((z ≠ y) → ¬L(x,z)))"}, {"f": "∀x∃!y L(x,y)"}, {"f": "∀x P(x) ∧ Q(x)"}, {"f": "∀x<0 (x² > 0)"},
+    {"f": "∀x (xy = 1)"}, {"f": "∀x∃y (xy = 2)"}, {"f": "∀x (x³ ≥ x)"}, {"f": "∀x (x/2 < x)"}, {"f": "∃x (2x - 1 = 0)"}, {"f": "∃x (x^-1 = 2)"},
     {"f": "∀x ((x+1)^2 > 0)"}, {"f": "∃x (x / 0 = 1)"}, {"f": "∀x∀y (P(x,y) ↔ P(y,x))"}, {"f": "∀x (P(x) ⊕ Q(x)) → ∃x R(x)"},
     {"f": "p ∧ ∃x P(x) → q"}, {"f": "∀x (P(x) ∨ Q(x)) ∧ ∀x (R(x) → ¬P(x))"}, {"f": "∀x∀y∀z (P(x,y) ∧ P(y,z) → P(x,z))"},
-    {"f": "∀x P(x)", "domain": [1, 2, 3, 4], "defs": {"P": {"args": ["x"], "def": "x^2 < 10"}}},
-    {"f": "∃x (x^2 > 10)", "domain": [1, 2, 3, 4]}, {"f": "∃!x (x^2 = 4)", "domain": [-2, -1, 0, 1, 2]},
-    {"f": "Q(3, 0) ∧ ¬Q(1, 2)", "domain": [0], "defs": {"Q": {"args": ["x", "y"], "def": "x = y + 3"}}},
+    {"f": "∀x P(x)", "domain": [1, 2, 3, 4], "defs": {"P": {"args": ["x"], "def": "x^3 < 20"}}},
+    {"f": "∃x (x^3 > 20)", "domain": [1, 2, 3, 4]}, {"f": "∃!x (x^2 = 4)", "domain": [-2, -1, 0, 1, 2]},
+    {"f": "Q(5, 1) ∧ ¬Q(2, 2)", "domain": [0], "defs": {"Q": {"args": ["x", "y"], "def": "x = y + 4"}}},
     {"f": "∀x ∃y (x < y)", "domain": [0.5, 1.5, 2]}, {"f": "∀x (x ≠"}, {"f": "P(x"}, {"f": "x + 1"},
 ]
 
@@ -78,5 +78,5 @@ def test_lecture_identities():
     assert not P.equivalent("∀x (P(x) ∨ Q(x))", "∀x P(x) ∨ ∀x Q(x)")
     assert P.equivalent("∃x (P(x) ∨ Q(x))", "∃x P(x) ∨ ∃x Q(x)")
     assert not P.equivalent("∀x∃y P(x,y)", "∃y∀x P(x,y)")
-    assert P.equivalent("∀x∃!y B(x,y)", "∀x∃y (B(x,y) ∧ ∀z (z ≠ y → ¬B(x,z)))")
-    assert P.value("∀x P(x)", [1, 2, 3, 4], {"P": {"args": ["x"], "def": "x^2 < 10"}}) is False
+    assert P.equivalent("∀x∃!y L(x,y)", "∀x∃y (L(x,y) ∧ ∀z (z ≠ y → ¬L(x,z)))")
+    assert P.value("∀x P(x)", [1, 2, 3, 4], {"P": {"args": ["x"], "def": "x^3 < 20"}}) is False

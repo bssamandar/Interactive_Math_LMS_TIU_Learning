@@ -410,7 +410,7 @@ def evaluate(f, domain: Sequence, preds: Dict[str, Callable] = None, env: Dict =
 
 
 def define(defs: Dict[str, Dict]) -> Dict[str, Callable]:
-    """{'P': {'args': ['x'], 'def': 'x^2 < 10'}} -> callables (definitions are arithmetic formulas)."""
+    """{'P': {'args': ['x'], 'def': 'x^3 < 20'}} -> callables (definitions are arithmetic formulas)."""
     out = {}
     for name, d in (defs or {}).items():
         node, args = parse(d["def"]), d["args"]
