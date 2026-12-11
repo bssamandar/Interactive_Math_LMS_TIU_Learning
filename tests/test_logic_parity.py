@@ -18,7 +18,8 @@ HANDWRITTEN = [
     ("p & q | !r", "logic"), ("p ⊕ q ∧ r", "logic"), ("p ↑ q", "logic"), ("p ↓ q", "logic"), ("T ∧ p", "logic"),
     ("x y + x' z", "boolean"), ("(x + y)'", "boolean"), ("x + y z'", "boolean"), ("x'' + 0", "boolean"), ("x y' z + 1 x", "boolean"),
     ("(x | y) | (x | y)", "boolean"), ("x ↓ x", "boolean"), ("(x ⊕ y)'", "boolean"), ("x(y + 0)", "boolean"), ("(x + y)(x + z)", "boolean"),
-    ("xyz' + xy'z' + x'yz'", "boolean"), ("xy + x'yz'", "boolean"), ("x'y + x'y", "boolean"), ("x_1'x_2x_3'x_4x_5", "boolean"),
+    ("xyz' + xy'z' + x'yz'", "boolean"), ("xyz' + xy'z' + x'y'z + x'y'z'", "boolean"), ("w'z + wyz' + wx'y", "boolean"),
+    ("wxyz + wxyz' + wxy'z' + wx'yz + wx'y'z + wx'y'z' + w'xy'z + w'x'yz + w'x'yz'", "boolean"), ("x ⊕ y ⊕ z", "boolean"), ("xy + x'yz'", "boolean"), ("x'y + x'y", "boolean"), ("x_1'x_2x_3'x_4x_5", "boolean"),
 ]
 
 
@@ -42,6 +43,13 @@ def corpus():
     return sorted(set(items))
 
 
+def _min(f, vs, d):
+    if d != "boolean" or not 1 <= len(vs) <= 4:
+        return None
+    r = L.minimal_sop(f, vs, d)
+    return {"primes": r["primes"], "essential": r["essential"], "covers": r["covers"]}
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_python_and_js_engines_agree():
     items = corpus()
@@ -56,7 +64,9 @@ def test_python_and_js_engines_agree():
             order = "binary" if d == "boolean" else "textbook"
             py = {"str": L.to_str(f, dialect=d), "full": L.to_str(f, True, dialect=d), "vars": vs,
                   "col": [int(b) for b in L.column(f, vs, d, order)], "lits": L.literal_count(f, d),
-                  "dnf": (L.normal_form_problem(f, vs, "minterm_sum", d) is None) if d == "boolean" else None}
+                  "dnf": (L.normal_form_problem(f, vs, "minterm_sum", d) is None) if d == "boolean" else None,
+                  "sop": (L.normal_form_problem(f, vs, "sop", d) is None) if d == "boolean" else None,
+                  "min": _min(f, vs, d)}
         except L.LogicSyntaxError:
             py = {"error": True}
         if py != j:

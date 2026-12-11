@@ -1,0 +1,27 @@
+{
+  "id": "M05-IC-03",
+  "type": "karnaugh-map",
+  "title": "Uch o'zgaruvchili K-xarita",
+  "purpose": "Ustunlar yz, yz̄, ȳz̄, ȳz tartibida — chetki ustunlar ham qo'shni (silindr). 3-misol bandlarini yuklab, bloklarni o'zingiz toping, keyin yechimni oching.",
+  "config": {
+    "dialect": "boolean",
+    "variables": [
+      "x",
+      "y",
+      "z"
+    ],
+    "initial": "xyz' + xy'z' + x'yz + x'y'z'",
+    "presets": [
+      "xyz' + xy'z' + x'yz + x'y'z'",
+      "xy'z + xy'z' + x'yz + x'y'z + x'y'z'",
+      "xyz + xyz' + xy'z + xy'z' + x'yz + x'y'z + x'y'z'",
+      "xyz' + xy'z' + x'y'z + x'y'z'"
+    ]
+  },
+  "source_refs": [
+    "M05-L-EX-3.4-03",
+    "M05-L-FIG-3.4.5",
+    "M05-L-FIG-3.4.6",
+    "M05-L-FIG-3.4.7"
+  ]
+}

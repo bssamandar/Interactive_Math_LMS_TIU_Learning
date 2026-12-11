@@ -363,11 +363,127 @@
       view.append(h('div', { class: 'inputs' }, cfg.inputs.map((v) => h('button', { type: 'button', class: 'bit b' + (st[v] ? 1 : 0), onclick: () => { st[v] = !st[v]; draw(); } }, `${v} = ${st[v] ? 1 : 0}`))));
       view.append(h('div', { class: 'diagram' }, circuitDiagram(cfg, vals)));
       view.append(h('div', { class: 'gates' }, cfg.gates.map((g) => h('div', { class: 'gate ' + (vals[g.id] ? 'on' : 'off') },
-        h('b', {}, GATE_UZ[g.type] || g.type), h('span', {}, ` (${g.in.join(', ')}) → ${g.label || g.id} = ${vals[g.id] ? 1 : 0}`)))));
+        h('b', {}, GATE_UZ[g.type] || g.type), h('span', {}, ` (${g.in.map((i) => (cfg.gates.find((q) => q.id === i) || {}).label || i).join(', ')}) → ${g.label || g.id} = ${vals[g.id] ? 1 : 0}`)))));
       view.append(h('div', { class: 'outs' }, circuitOutputs(cfg).map((o) =>
         h('div', { class: 'verdict ' + (vals[o.id] ? 'good' : 'bad') }, `Chiqish ${o.label}: ${vals[o.id] ? 1 : 0}`))));
     }
     draw();
+  }
+
+  // ------------------------------------------------------------ karnaugh-map (module 5)
+  // Layout as in the lecture: rows/columns in Gray order 1…, 0…: (x | x̄), (wx, wx̄, w̄x̄, w̄x); columns (y | ȳ) or (yz, yz̄, ȳz̄, ȳz).
+  const GRAY = { 1: ['1', '0'], 2: ['11', '10', '00', '01'] };
+  function kmapLayout(vars) {
+    const n = vars.length, nr = Math.floor(n / 2), rv = vars.slice(0, nr), cv = vars.slice(nr);
+    const lab = (vs, code) => vs.map((v, i) => (code[i] === '1' ? v : v + "'")).join('');
+    return { rv, cv, rows: GRAY[nr] || [''], cols: GRAY[cv.length], lab };
+  }
+  function karnaughMap(el, cfg) {
+    const vars = cfg.variables, n = vars.length, lay = kmapLayout(vars);
+    let st = new Array(2 ** n).fill(0);          // 0, 1, 2 (= d)
+    const load = (f) => {
+      st = new Array(2 ** n).fill(0);
+      L.onesIndex(f, vars, 'boolean').forEach((m) => { st[m] = 1; });
+      (cfg.dont_care || []).forEach((m) => { st[m] = 2; });
+    };
+    try { load(cfg.initial || '0'); } catch (e) { /* invalid preset is caught by the build */ }
+    const fi = formulaInput(cfg.initial || '', () => {}, 'boolean');
+    const msg = h('div', { class: 'hint' });
+    const grid = h('div', { class: 'kmap-wrap' }), out = h('div', { class: 'kmap-out' });
+    let showSol = !!cfg.show_solution, hi = null;
+    const solBtn = h('button', { type: 'button', class: 'toggle' }, '');
+    solBtn.onclick = () => { showSol = !showSol; draw(); };
+    const loadBtn = h('button', { type: 'button' }, 'Xaritaga joylash');
+    loadBtn.onclick = () => { try { load(fi.input.value); msg.textContent = ''; hi = null; draw(); } catch (e) { msg.textContent = 'Sintaksis xatosi: ' + e.message; } };
+    const presets = h('div', { class: 'presets' }, (cfg.presets || []).map((p) => h('button', { type: 'button', class: 'chip', onclick: () => { fi.input.value = p; loadBtn.onclick(); } }, p)));
+    el.append(presets, fi.el, h('div', { class: 'actions' }, loadBtn, solBtn), msg, grid, out);
+    function draw() {
+      const ones = [], dc = [];
+      st.forEach((v, m) => { if (v === 1) ones.push(m); if (v === 2) dc.push(m); });
+            const primes = L.primeImplicants(ones, n, dc), ess = L.essentialPrimes(primes, ones, n);
+      const covs = ones.length ? L.minimalCovers(ones, n, dc) : [[]];
+      const term = (p) => L.patternTerm(p, vars);
+      const tbl = h('table', { class: 'kmap' });
+      tbl.append(h('tr', {}, h('th', { class: 'corner' }, `${lay.rv.join('') || ''} \\ ${lay.cv.join('')}`), lay.cols.map((c) => h('th', {}, lay.lab(lay.cv, c)))));
+      lay.rows.forEach((r) => {
+        tbl.append(h('tr', {}, h('th', {}, lay.rv.length ? lay.lab(lay.rv, r) : ''), lay.cols.map((c) => {
+          const m = parseInt(r + c, 2), v = st[m];
+          const inHi = hi && L.covers(hi, m, n);
+          return h('td', { class: 'kc k' + v + (inHi ? ' hi' : ''), title: lay.lab(lay.rv, r) + lay.lab(lay.cv, c) + ` (m${m})`,
+            onclick: () => { st[m] = cfg.allow_dont_care ? (v + 1) % 3 : 1 - (v === 1 ? 1 : 0); hi = null; draw(); } }, v === 2 ? 'd' : String(v));
+        })));
+      });
+      grid.replaceChildren(tbl);
+      solBtn.textContent = showSol ? 'Yechimni yashirish' : 'Asosiy implikantlar va minimal ifoda';
+      if (!showSol) { out.replaceChildren(h('div', { class: 'hint' }, 'Katakni bosib 1/0' + (cfg.allow_dont_care ? '/d' : '') + ' qiling. Avval bloklarni o‘zingiz toping, so‘ng yechimni oching.')); return; }
+      if (!ones.length) { out.replaceChildren(h('div', {}, 'Funksiya aynan 0 ga teng.')); return; }
+      out.replaceChildren(
+        h('div', {}, h('b', {}, 'Asosiy implikantlar: '), primes.map((p) => h('button', { type: 'button', class: 'chip' + (hi === p ? ' on' : ''), title: 'Blokni xaritada ko‘rsatish',
+          onclick: () => { hi = hi === p ? null : p; draw(); } }, term(p) + (ess.includes(p) ? ' ★' : '')))),
+        h('div', { class: 'hint' }, '★ — zaruriy asosiy implikant (biror 1 ni faqat u qamrab oladi).'),
+        h('div', { class: 'verdict good' }, 'Minimal ifoda: ' + covs.map((c) => c.map(term).join(' + ')).join('   yoki   ')),
+        h('div', { class: 'hint' }, `Literallar soni: ${covs[0].reduce((a, p) => a + [...p].filter((ch) => ch !== '-').length, 0)}; DNSh da: ${ones.length * n}.`));
+    }
+    draw();
+  }
+
+  // ------------------------------------------------------------ quine-mccluskey (module 5)
+  function quineMcCluskey(el, cfg) {
+    // the variable set follows the entered formula (a 3-variable preset is shown with 3 columns);
+    // cfg.variables only fixes the order
+    let vars = cfg.variables, n = vars.length;
+    const fi = formulaInput(cfg.initial || '', () => {}, 'boolean');
+    const out = h('div', { class: 'qm' }), msg = h('div', { class: 'hint' });
+    const go = h('button', { type: 'button' }, 'Hisoblash');
+    const presets = h('div', { class: 'presets' }, (cfg.presets || []).map((p) => h('button', { type: 'button', class: 'chip', onclick: () => { fi.input.value = p; run(); } }, p)));
+    el.append(presets, fi.el, h('div', { class: 'actions' }, go), msg, out);
+    go.onclick = () => run();
+    const ones1 = (p) => [...p].filter((c) => c === '1').length;
+    const term = (p) => L.patternTerm(p, vars);
+    function run() {
+      let ones;
+      try {
+        const used = L.variables(fi.input.value, 'boolean');
+        const order = cfg.variables.filter((v) => used.includes(v));
+        vars = order.length === used.length ? order : used;
+        n = vars.length;
+        ones = L.onesIndex(fi.input.value, vars, 'boolean'); msg.textContent = ''; } catch (e) { msg.textContent = 'Sintaksis xatosi: ' + e.message; return; }
+      if (!ones.length) { out.replaceChildren(h('div', {}, 'Funksiya aynan 0.')); return; }
+      const bin = (m) => m.toString(2).padStart(n, '0');
+      const base = ones.map((m) => bin(m)).sort((a, b) => (ones1(b) - ones1(a)) || (b < a ? -1 : 1));
+      let level = base.map((p, i) => ({ p, src: [i + 1], used: false }));
+      const levels = [level];
+      for (;;) {
+        const seen = new Map();
+        for (let i = 0; i < level.length; i++) for (let j = i + 1; j < level.length; j++) {
+          const a = level[i], b = level[j];
+          const d = [...a.p].map((c, k) => (c !== b.p[k] ? k : -1)).filter((k) => k >= 0);
+          if (d.length === 1 && a.p[d[0]] !== '-' && b.p[d[0]] !== '-') {
+            const p = a.p.slice(0, d[0]) + '-' + a.p.slice(d[0] + 1);
+            a.used = b.used = true;
+            const src = [...new Set([...a.src, ...b.src])].sort((x, y) => x - y);
+            if (!seen.has(p)) seen.set(p, { p, src, used: false });
+          }
+        }
+        if (!seen.size) break;
+        level = [...seen.values()];
+        levels.push(level);
+      }
+      const primes = levels.flat().filter((t) => !t.used);
+      const ess = L.essentialPrimes(primes.map((t) => t.p), ones, n);
+      const covs = L.minimalCovers(ones, n);
+      const stepTables = levels.map((lv, k) => h('div', { class: 'qm-step' }, h('b', {}, k === 0 ? 'Mintermlar (1 lar soni bo‘yicha)' : `${k}-qadam`),
+        h('table', { class: 'tt' }, h('tr', {}, ['№', 'had', 'satr', ''].map((t) => h('th', {}, t))),
+          lv.map((t, i) => h('tr', { class: t.used ? 'used' : 'prime' }, h('td', {}, k === 0 ? String(i + 1) : `(${t.src.join(',')})`),
+            h('td', { class: 'mono' }, term(t.p)), h('td', { class: 'mono' }, t.p), h('td', {}, t.used ? '✓ ishlatildi' : 'asosiy'))))));
+      const chart = h('table', { class: 'tt qm-chart' }, h('tr', {}, h('th', {}, ''), base.map((b) => h('th', { class: 'mono' }, term(b)))),
+        primes.map((t) => h('tr', {}, h('th', { class: 'mono' }, term(t.p) + (ess.includes(t.p) ? ' ★' : '')),
+          base.map((b) => h('td', {}, L.covers(t.p, parseInt(b, 2), n) ? 'X' : '')))));
+      out.replaceChildren(h('div', { class: 'qm-steps' }, stepTables), h('b', {}, 'Qoplash jadvali'), chart,
+        h('div', { class: 'hint' }, '★ — zaruriy: biror ustunda yagona X.'),
+        h('div', { class: 'verdict good' }, 'Minimal ifoda: ' + covs.map((c) => c.map(term).join(' + ')).join('   yoki   ')));
+    }
+    run();
   }
 
   // ------------------------------------------------------------ binary-adder (module 4): ripple-carry
@@ -579,7 +695,7 @@
     'precedence-tree': precedenceTree, 'bit-calculator': bitCalculator, 'spec-checker': specChecker,
     'boolean-search-venn': booleanSearchVenn, 'puzzle-lab': puzzleLab, 'circuit-sim': circuitSim,
     'equivalence-chain': equivalenceChain, 'bool-function': boolFunction,
-    'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube, 'binary-adder': binaryAdder,
+    'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube, 'binary-adder': binaryAdder, 'karnaugh-map': karnaughMap, 'quine-mccluskey': quineMcCluskey,
   };
   root.Components = { REGISTRY, h, formulaInput, tvCell, circuitDiagram, circuitEval,
     mount(el, comp) {

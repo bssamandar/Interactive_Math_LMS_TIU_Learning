@@ -1,0 +1,26 @@
+{
+  "id": "M05-IC-02",
+  "type": "karnaugh-map",
+  "title": "Ikki o'zgaruvchili K-xarita",
+  "purpose": "Kataklarni bosib 1 qo'ying yoki formulani yuklang; so'ng qo'shni kataklar bloklarini va minimal ifodani ko'ring (1–2-misollar).",
+  "config": {
+    "dialect": "boolean",
+    "variables": [
+      "x",
+      "y"
+    ],
+    "initial": "xy + x'y",
+    "presets": [
+      "xy + x'y",
+      "xy' + x'y",
+      "x'y + x'y' + xy'"
+    ]
+  },
+  "source_refs": [
+    "M05-L-EX-3.4-01",
+    "M05-L-EX-3.4-02",
+    "M05-L-FIG-3.4.2",
+    "M05-L-FIG-3.4.3",
+    "M05-L-FIG-3.4.4"
+  ]
+}

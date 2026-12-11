@@ -97,7 +97,8 @@
         if (bad.length) return { ok: false, msg: `Bu masalada ${bad.map((o) => L.SYM[o] || o).join(', ')} amalidan foydalanish mumkin emas.` };
         if ((ex.key.match || 'equivalent') === 'structure') return { ok: L.sameStructure(node, ex.key.answer, ctx.dialect) };
         const col = L.column(node, ex.key.variables, ctx.dialect).map(L.tv);
-        if (!col.every((v, i) => v === ex.key.column[i])) return { ok: false };
+        const dc = new Set(ex.key.dont_care_rows || []);
+        if (!col.every((v, i) => dc.has(i) || v === ex.key.column[i])) return { ok: false };
         if (ex.key.form) { const p = L.normalFormProblem(node, ex.key.variables, ex.key.form, ctx.dialect); if (p) return { ok: false, msg: 'Qiymatlar to\'g\'ri, lekin ' + p + '.' }; }
         if (ex.key.max_literals != null && L.literalCount(node) > ex.key.max_literals) return { ok: false, msg: `Ifoda ekvivalent, lekin hali soddalashtirish mumkin (ko'pi bilan ${ex.key.max_literals} ta harf qatnashishi kerak).` };
         return { ok: true };

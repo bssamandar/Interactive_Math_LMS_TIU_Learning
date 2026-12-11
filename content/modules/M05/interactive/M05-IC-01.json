@@ -1,0 +1,77 @@
+{
+  "id": "M05-IC-01",
+  "type": "circuit-sim",
+  "title": "3.4.1-rasm: ikki sxema — bitta funksiya",
+  "purpose": "x, y, z ni almashtiring: DNSh bo'yicha qurilgan sxema (3 element + inverter) va bitta AND elementi har doim bir xil chiqish beradi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "z"
+    ],
+    "gates": [
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y",
+          "z"
+        ],
+        "label": "xyz"
+      },
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "y"
+        ],
+        "label": "y'"
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "in": [
+          "x",
+          "n1",
+          "z"
+        ],
+        "label": "xy'z"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "a2"
+        ],
+        "label": "xyz + xy'z"
+      },
+      {
+        "id": "a3",
+        "type": "AND",
+        "in": [
+          "x",
+          "z"
+        ],
+        "label": "xz"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "o1",
+        "label": "(a) DNSh",
+        "expected_formula": "(x ∧ y ∧ z) ∨ (x ∧ ¬y ∧ z)"
+      },
+      {
+        "id": "a3",
+        "label": "(b) xz",
+        "expected_formula": "x ∧ z"
+      }
+    ]
+  },
+  "source_refs": [
+    "M05-L-FIG-3.4.1",
+    "M05-S05"
+  ]
+}

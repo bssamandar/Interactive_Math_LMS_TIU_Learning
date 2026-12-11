@@ -1,0 +1,615 @@
+{
+  "module": "M05",
+  "original_video": {
+    "id": "M05-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M05-SEG-01",
+      "video_id": "M05-VID-01",
+      "title": "Kirish: DNSh dan eng qisqa ifodaga",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S01",
+        "M05-S02",
+        "M05-S03"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-01.vtt",
+      "exercise_ids": [
+        "M05-ML-01-E1",
+        "M05-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-02",
+      "video_id": "M05-VID-02",
+      "title": "Bir xil ish — turli narx",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S04",
+        "M05-S05"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1",
+        "M05-L-FIG-3.4.1"
+      ],
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-02.vtt",
+      "exercise_ids": [
+        "M05-ML-02-E1",
+        "M05-ML-02-E2",
+        "M05-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-03",
+      "video_id": "M05-VID-03",
+      "title": "Minimallashtirish nima va qanchalik qiyin?",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S06",
+        "M05-S07"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1"
+      ],
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-03.vtt",
+      "exercise_ids": [
+        "M05-ML-03-E1",
+        "M05-ML-03-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-04",
+      "video_id": "M05-VID-04",
+      "title": "Ikki o'zgaruvchili K-xarita",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S08",
+        "M05-S09",
+        "M05-S10"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.2",
+        "M05-L-EX-3.4-01",
+        "M05-L-FIG-3.4.3"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-04.vtt",
+      "exercise_ids": [
+        "M05-ML-04-E1",
+        "M05-ML-04-E2",
+        "M05-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-05",
+      "video_id": "M05-VID-05",
+      "title": "Birlashtirish qoidasi: 2-misol",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S11",
+        "M05-S12",
+        "M05-S13"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-EX-3.4-02",
+        "M05-L-FIG-3.4.4"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-05.vtt",
+      "exercise_ids": [
+        "M05-ML-05-E1",
+        "M05-ML-05-E2",
+        "M05-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-06",
+      "video_id": "M05-VID-06",
+      "title": "V-1. Ikki o'zgaruvchili K-xarita (faqat video)",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S14",
+        "M05-S15"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M05-LO1",
+        "M05-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-06.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M05-SEG-07",
+      "video_id": "M05-VID-07",
+      "title": "Uch o'zgaruvchili K-xarita va bloklar",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S16",
+        "M05-S17",
+        "M05-S18"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.5",
+        "M05-L-FIG-3.4.6"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-07.vtt",
+      "exercise_ids": [
+        "M05-ML-07-E1",
+        "M05-ML-07-E2",
+        "M05-ML-07-E3",
+        "M05-ML-07-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-08",
+      "video_id": "M05-VID-08",
+      "title": "Implikant, asosiy va zaruriy implikant",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S19"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2"
+      ],
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-08.vtt",
+      "exercise_ids": [
+        "M05-ML-08-E1",
+        "M05-ML-08-E2",
+        "M05-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-09",
+      "video_id": "M05-VID-09",
+      "title": "3-misol: uch o'zgaruvchili minimallashtirish",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S20",
+        "M05-S21"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-03",
+        "M05-L-FIG-3.4.7"
+      ],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-09.vtt",
+      "exercise_ids": [
+        "M05-ML-09-E1",
+        "M05-ML-09-E2",
+        "M05-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-10",
+      "video_id": "M05-VID-10",
+      "title": "V-2. Uch o'zgaruvchili K-xarita (faqat video)",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S22",
+        "M05-S23"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M05-SEG-11",
+      "video_id": "M05-VID-11",
+      "title": "To'rt o'zgaruvchili K-xarita",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S24",
+        "M05-S25",
+        "M05-S26"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.8",
+        "M05-L-FIG-3.4.9"
+      ],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-11.vtt",
+      "exercise_ids": [
+        "M05-ML-11-E1",
+        "M05-ML-11-E2",
+        "M05-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-12",
+      "video_id": "M05-VID-12",
+      "title": "4-misol: to'rt o'zgaruvchili minimallashtirish",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S27",
+        "M05-S28"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-04",
+        "M05-L-FIG-3.4.10"
+      ],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-12.vtt",
+      "exercise_ids": [
+        "M05-ML-12-E1",
+        "M05-ML-12-E2",
+        "M05-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-13",
+      "video_id": "M05-VID-13",
+      "title": "n o'zgaruvchi: Gray kodi",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S29"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-EX-3.4-05",
+        "M05-L-EX-3.4-06",
+        "M05-L-EX-3.4-07"
+      ],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-13.vtt",
+      "exercise_ids": [
+        "M05-ML-13-E1",
+        "M05-ML-13-E2",
+        "M05-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-14",
+      "video_id": "M05-VID-14",
+      "title": "Ahamiyatsiz shartlar: BCD misoli",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S30",
+        "M05-S31",
+        "M05-S32"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.3",
+        "M05-L-EX-3.4-08",
+        "M05-L-TAB-3.4.1",
+        "M05-L-FIG-3.4.11"
+      ],
+      "learning_outcomes": [
+        "M05-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-14.vtt",
+      "exercise_ids": [
+        "M05-ML-14-E1",
+        "M05-ML-14-E2",
+        "M05-ML-14-E3",
+        "M05-ML-14-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-15",
+      "video_id": "M05-VID-15",
+      "title": "Quine–McCluskey: birlashtirish bosqichi",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S33",
+        "M05-S34",
+        "M05-S35"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.4",
+        "M05-L-EX-3.4-09",
+        "M05-L-TAB-3.4.2",
+        "M05-L-TAB-3.4.3"
+      ],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-15.vtt",
+      "exercise_ids": [
+        "M05-ML-15-E1",
+        "M05-ML-15-E2",
+        "M05-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-16",
+      "video_id": "M05-VID-16",
+      "title": "Qoplash jadvali va algoritm",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S36",
+        "M05-S37"
+      ],
+      "lecture_refs": [
+        "M05-L-TAB-3.4.4",
+        "M05-L-3.4.4"
+      ],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-16.vtt",
+      "exercise_ids": [
+        "M05-ML-16-E1",
+        "M05-ML-16-E2",
+        "M05-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-17",
+      "video_id": "M05-VID-17",
+      "title": "10-misol: to'rt o'zgaruvchi",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S38",
+        "M05-S39"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-10",
+        "M05-L-TAB-3.4.5",
+        "M05-L-TAB-3.4.6",
+        "M05-L-TAB-3.4.7"
+      ],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-17.vtt",
+      "exercise_ids": [
+        "M05-ML-17-E1",
+        "M05-ML-17-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-18",
+      "video_id": "M05-VID-18",
+      "title": "V-3. To'rt o'zgaruvchili K-xarita va d-kataklar (faqat video)",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S40",
+        "M05-S41"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M05-LO4",
+        "M05-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-18.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M05-SEG-19",
+      "video_id": "M05-VID-19",
+      "title": "Amaliy keys: aqlli hovli",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S42",
+        "M05-S43",
+        "M05-S44"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.5",
+        "M05-L-FIG-3.4.12"
+      ],
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-19.vtt",
+      "exercise_ids": [
+        "M05-ML-19-E1",
+        "M05-ML-19-E2",
+        "M05-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M05-SEG-20",
+      "video_id": "M05-VID-20",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M05-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M05-S45",
+        "M05-S46",
+        "M05-S47",
+        "M05-S48"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3",
+        "M05-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M05-VID-20.vtt",
+      "exercise_ids": [
+        "M05-ML-20-E1",
+        "M05-ML-20-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

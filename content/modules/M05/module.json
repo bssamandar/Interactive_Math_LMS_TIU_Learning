@@ -1,0 +1,400 @@
+{
+  "id": "M05",
+  "slug": "sxemalarni-minimallashtirish",
+  "week": 5,
+  "title": "Sxemalarni minimallashtirish: Karnaugh xaritalari va Quine–McCluskey usuli",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "3.4"
+  ],
+  "dialect": "boolean",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M05-LO1",
+      "text": "Minimallashtirish maqsadini tushuntiradi va bitta o'zgaruvchida farq qiladigan ikki hadni birlashtiradi."
+    },
+    {
+      "id": "M05-LO2",
+      "text": "2 va 3 o'zgaruvchili Bul funksiyasi uchun K-xarita tuzadi, qo'shni kataklarni (o'ralish bilan) aniqlaydi va bloklar bo'yicha minimal ifodani topadi."
+    },
+    {
+      "id": "M05-LO3",
+      "text": "Implikant, asosiy implikant va zaruriy asosiy implikantni farqlaydi va ularni K-xaritada topadi."
+    },
+    {
+      "id": "M05-LO4",
+      "text": "4 va undan ko'p o'zgaruvchili K-xaritalarni Gray kodi bilan tuzadi va ulardan minimal ko'paytmalar yig'indisini oladi."
+    },
+    {
+      "id": "M05-LO5",
+      "text": "Ahamiyatsiz shartlardan (d-kataklar) bloklarni kattalashtirish uchun foydalanadi."
+    },
+    {
+      "id": "M05-LO6",
+      "text": "Quine–McCluskey usulida asosiy implikantlarni topadi va qoplash jadvali yordamida minimal ifodani tanlaydi."
+    }
+  ],
+  "concepts": {
+    "combining_terms": "Bitta o'zgaruvchida farq qiladigan hadlarni birlashtirish",
+    "minimization": "Bul funksiyasini minimallashtirish (eng kam literal)",
+    "minimization_complexity": "Minimallashtirish murakkabligi (NP-to'liq, evristikalar)",
+    "kmap": "Karnaugh xaritasi (K-xarita)",
+    "adjacency": "Qo'shni kataklar",
+    "kmap_grouping": "Bloklarga guruhlash qoidasi",
+    "kmap3": "Uch o'zgaruvchili K-xarita va o'ralish (silindr)",
+    "block_literals": "2^k katakli blok — n − k literal",
+    "implicant": "Implikant",
+    "prime_implicant": "Asosiy implikant",
+    "essential_prime": "Zaruriy asosiy implikant",
+    "kmap4": "To'rt o'zgaruvchili K-xarita (tor)",
+    "gray_code": "Gray kodi va n o'zgaruvchili K-xaritalar",
+    "dont_care": "Ahamiyatsiz shartlar (d-kataklar)",
+    "bcd": "Ikkilik-kodlangan o'nlik (BCD)",
+    "quine_mccluskey": "Quine–McCluskey usuli: birlashtirish bosqichi",
+    "qm_cover": "Qoplash jadvali va zaruriy implikantlar",
+    "smart_yard": "Amaliy keys: aqlli hovli"
+  },
+  "lessons": [
+    {
+      "id": "M05-ML-01",
+      "title": "Kirish: DNSh dan eng qisqa ifodaga",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-02",
+      "title": "Bir xil ish — turli narx",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-03",
+      "title": "Minimallashtirish nima va qanchalik qiyin?",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-04",
+      "title": "Ikki o'zgaruvchili K-xarita",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-05",
+      "title": "Birlashtirish qoidasi: 2-misol",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-06",
+      "title": "V-1. Ikki o'zgaruvchili K-xarita (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M05-ML-07",
+      "title": "Uch o'zgaruvchili K-xarita va bloklar",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-08",
+      "title": "Implikant, asosiy va zaruriy implikant",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-09",
+      "title": "3-misol: uch o'zgaruvchili minimallashtirish",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-10",
+      "title": "V-2. Uch o'zgaruvchili K-xarita (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M05-ML-11",
+      "title": "To'rt o'zgaruvchili K-xarita",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-12",
+      "title": "4-misol: to'rt o'zgaruvchili minimallashtirish",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-13",
+      "title": "n o'zgaruvchi: Gray kodi",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-14",
+      "title": "Ahamiyatsiz shartlar: BCD misoli",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-15",
+      "title": "Quine–McCluskey: birlashtirish bosqichi",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-16",
+      "title": "Qoplash jadvali va algoritm",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-17",
+      "title": "10-misol: to'rt o'zgaruvchi",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-18",
+      "title": "V-3. To'rt o'zgaruvchili K-xarita va d-kataklar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M05-ML-19",
+      "title": "Amaliy keys: aqlli hovli",
+      "video_only": false
+    },
+    {
+      "id": "M05-ML-20",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "xyz+x\\overline{y}z=(y+\\overline{y})xz=xz",
+        "label": "Birlashtirish (S05)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\overline{x}y+\\overline{x}\\,\\overline{y}+x\\overline{y}=\\overline{x}+\\overline{y}",
+        "label": "2-misol (c)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "2^k\\ \\text{katakli blok}\\ \\to\\ n-k\\ \\text{literal}",
+        "label": "Blok o'lchami va literallar (S18)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\text{(d)}\\ xy\\overline z+x\\overline y\\,\\overline z+\\overline x\\,\\overline yz+\\overline x\\,\\overline y\\,\\overline z=x\\overline z+\\overline x\\,\\overline y",
+        "label": "3-misol (d)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\text{(c)}\\ \\overline z+\\overline wx+w\\overline xy",
+        "label": "4-misol (c) javobi",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "F(w,x,y,z)=w+xy+xz",
+        "label": "BCD: raqam ≥ 5 (d-kataklar bilan)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "F=xy+yz+xz",
+        "label": "Aqlli hovli (= ko'pchilik ovozi)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M05-ML-04-E3",
+      "M05-ML-05-E2",
+      "M05-ML-07-E3",
+      "M05-ML-07-E4",
+      "M05-ML-08-E3",
+      "M05-ML-09-E2",
+      "M05-ML-11-E3",
+      "M05-ML-12-E2",
+      "M05-ML-13-E3",
+      "M05-ML-14-E3",
+      "M05-ML-14-E4",
+      "M05-ML-15-E3",
+      "M05-ML-16-E2",
+      "M05-ML-17-E2",
+      "M05-ML-19-E2",
+      "M05-ML-20-E1",
+      "M05-ML-20-E2"
+    ],
+    "independent_work": [
+      "M05-ML-20-E2"
+    ],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M05-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "5-mavzu_Sxemalarni_minimallashtirish_tahrirlangan.tex",
+      "present": true,
+      "bytes": 68735,
+      "sha256": "b38de4f8954c177b8e6029ed1536ecd5f4a323709dff484750139dd41b1a1d10",
+      "stored": "restricted/sources/M05/5-mavzu_Sxemalarni_minimallashtirish_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.tex",
+      "present": true,
+      "bytes": 61161,
+      "sha256": "37b1a643a67728621e6f9691448a2c05d181914f9f4f3056c083766c95efa879",
+      "stored": "restricted/sources/M05/5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.pdf",
+      "present": true,
+      "bytes": 726079,
+      "sha256": "9a6323f79f4825cf9f45acac0d1dbd39c09c87714c786f4f6239673dfb9f522b",
+      "stored": "restricted/sources/M05/5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 20,
+    "lessons": 20,
+    "exercises": 49,
+    "exercise_levels": {
+      "identify": 11,
+      "apply": 15,
+      "solve": 13,
+      "error_analysis": 6,
+      "transfer": 4
+    },
+    "components": 7,
+    "glossary_terms": 13,
+    "slide_frames": 48
+  }
+}
