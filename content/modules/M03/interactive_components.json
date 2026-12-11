@@ -1,0 +1,307 @@
+{
+  "module": "M03",
+  "components": [
+    {
+      "id": "M03-IC-01",
+      "type": "truth-table-lab",
+      "title": "Bul ifodasi qiymatlar jadvali",
+      "purpose": "Bul ifodasini kiriting: barcha oraliq ustunlar bilan qiymatlar jadvali va to'liq qavsli yozuvi chiqadi.",
+      "config": {
+        "dialect": "boolean",
+        "presets": [
+          "x + yz'",
+          "xy + z'",
+          "x(y + z)",
+          "xy + xz",
+          "x ⊕ y",
+          "x | y",
+          "x ↓ y"
+        ],
+        "initial": "x + yz'"
+      },
+      "source_refs": [
+        "M03-S07",
+        "M03-S08",
+        "M03-L-3.1.1",
+        "M03-L-TAB-3.1.2"
+      ]
+    },
+    {
+      "id": "M03-IC-02",
+      "type": "bool-cube",
+      "title": "Bul funksiyasi 3-kubda",
+      "purpose": "F(x, y, z) ni kiriting: F = 1 bo'lgan uchlar bo'yaladi (3.1.1-rasm kabi).",
+      "config": {
+        "presets": [
+          "xy + z'",
+          "x + yz",
+          "x'y",
+          "xyz",
+          "x ⊕ y ⊕ z"
+        ],
+        "initial": "xy + z'"
+      },
+      "source_refs": [
+        "M03-S11",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ]
+    },
+    {
+      "id": "M03-IC-03",
+      "type": "formula-compare",
+      "title": "Oddiy algebradan farqi: x + yz",
+      "purpose": "x + yz ni Bul taqsimot qonuni (x + y)(x + z) va tez-tez uchraydigan noto'g'ri variantlar bilan ustunma-ustun solishtirish.",
+      "config": {
+        "dialect": "boolean",
+        "base": "x + yz",
+        "formulas": [
+          {
+            "label": "taqsimot (Bul)",
+            "formula": "(x + y)(x + z)"
+          },
+          {
+            "label": "noto'g'ri",
+            "formula": "(x + y)z"
+          },
+          {
+            "label": "noto'g'ri",
+            "formula": "x + y"
+          }
+        ]
+      },
+      "source_refs": [
+        "M03-S15",
+        "M03-L-TAB-3.1.5"
+      ]
+    },
+    {
+      "id": "M03-IC-04",
+      "type": "equivalence-chain",
+      "title": "Ayniyatlar zanjiri konstruktori",
+      "purpose": "Har bir qadamda oldingi ifodaga teng ifoda yozing va ayniyatni tanlang; har bir o'tish qiymatlar jadvali bilan tekshiriladi.",
+      "config": {
+        "dialect": "boolean",
+        "start": "x + xy",
+        "goal": "x",
+        "laws": [
+          "ikki karra komplement",
+          "idempotentlik",
+          "ayniyat",
+          "dominatsiya",
+          "kommutativlik",
+          "assotsiativlik",
+          "taqsimot",
+          "De Morgan",
+          "yutilish",
+          "birlik xossasi",
+          "nol xossasi"
+        ],
+        "instructions": "Har bir qatorda oldingisiga teng Bul ifodasini yozing (x' — komplement) va ayniyat nomini tanlang."
+      },
+      "source_refs": [
+        "M03-S18",
+        "M03-L-EX-3.1-10",
+        "M03-L-TAB-3.1.5"
+      ]
+    },
+    {
+      "id": "M03-IC-05",
+      "type": "formula-compare",
+      "title": "Duallik: x(x + y) va uning duali",
+      "purpose": "Yutilish qonuni x(x + y) = x va uning duali x + xy = x: ikkala tomon ham x ga teng ekanini jadvalda ko'rish.",
+      "config": {
+        "dialect": "boolean",
+        "base": "x",
+        "formulas": [
+          {
+            "label": "yutilish",
+            "formula": "x(x + y)"
+          },
+          {
+            "label": "dual",
+            "formula": "x + xy"
+          },
+          {
+            "label": "noto'g'ri",
+            "formula": "x + y"
+          }
+        ]
+      },
+      "source_refs": [
+        "M03-S19",
+        "M03-L-EX-3.1-12"
+      ]
+    },
+    {
+      "id": "M03-IC-06",
+      "type": "bool-function",
+      "title": "Jadvaldan DNSh va KNSh ga",
+      "purpose": "Funksiyani kiriting: qiymatlar jadvali, F = 1 satrlar mintermlari yig'indisi (DNSh) va F = 0 satrlar makstermlari ko'paytmasi (KNSh) chiqadi.",
+      "config": {
+        "presets": [
+          "(x + y)z'",
+          "x + y + z",
+          "xy + z'",
+          "x ⊕ y ⊕ z"
+        ],
+        "initial": "(x + y)z'",
+        "show_maxterms": true
+      },
+      "source_refs": [
+        "M03-S23",
+        "M03-S24",
+        "M03-S25",
+        "M03-L-EX-3.2-13",
+        "M03-L-EX-3.2-15"
+      ]
+    },
+    {
+      "id": "M03-IC-07",
+      "type": "formula-compare",
+      "title": "x + y ni bitta amal bilan yozish",
+      "purpose": "Sheffer (NAND) va Pirs (NOR) ifodalarini x + y bilan solishtirish; x | y va x ↓ y ning o'zi esa boshqa funksiyalar.",
+      "config": {
+        "dialect": "boolean",
+        "base": "x + y",
+        "formulas": [
+          {
+            "label": "Sheffer",
+            "formula": "(x | x) | (y | y)"
+          },
+          {
+            "label": "Pirs",
+            "formula": "(x ↓ y) ↓ (x ↓ y)"
+          },
+          {
+            "label": "NAND",
+            "formula": "x | y"
+          },
+          {
+            "label": "NOR",
+            "formula": "x ↓ y"
+          }
+        ]
+      },
+      "source_refs": [
+        "M03-S27",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "id": "M03-IC-08",
+      "type": "circuit-sim",
+      "title": "Majoritar sxema: AND–OR",
+      "purpose": "Ruxsatlar A, B, C ni almashtiring: uchta AND va bitta OR element chiqishi qanday o'zgarishini kuzating.",
+      "config": {
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gates": [
+          {
+            "id": "a1",
+            "type": "AND",
+            "in": [
+              "A",
+              "B"
+            ],
+            "label": "AB"
+          },
+          {
+            "id": "a2",
+            "type": "AND",
+            "in": [
+              "A",
+              "C"
+            ],
+            "label": "AC"
+          },
+          {
+            "id": "a3",
+            "type": "AND",
+            "in": [
+              "B",
+              "C"
+            ],
+            "label": "BC"
+          },
+          {
+            "id": "o1",
+            "type": "OR",
+            "in": [
+              "a1",
+              "a2",
+              "a3"
+            ],
+            "label": "AB + AC + BC"
+          }
+        ],
+        "output": "o1",
+        "expected_formula": "(A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C)"
+      },
+      "source_refs": [
+        "M03-S31",
+        "M03-S32"
+      ]
+    },
+    {
+      "id": "M03-IC-09",
+      "type": "circuit-sim",
+      "title": "Majoritar sxema: faqat NAND",
+      "purpose": "Xuddi shu funksiya faqat NAND elementlari bilan: oraliq chiqishlar AND–OR sxemadagining komplementi, yakuniy chiqish esa bir xil.",
+      "config": {
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "gates": [
+          {
+            "id": "n1",
+            "type": "NAND",
+            "in": [
+              "A",
+              "B"
+            ],
+            "label": "(AB)'"
+          },
+          {
+            "id": "n2",
+            "type": "NAND",
+            "in": [
+              "A",
+              "C"
+            ],
+            "label": "(AC)'"
+          },
+          {
+            "id": "n3",
+            "type": "NAND",
+            "in": [
+              "B",
+              "C"
+            ],
+            "label": "(BC)'"
+          },
+          {
+            "id": "n4",
+            "type": "NAND",
+            "in": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "label": "((AB)'(AC)'(BC)')'"
+          }
+        ],
+        "output": "n4",
+        "expected_formula": "(A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C)"
+      },
+      "source_refs": [
+        "M03-S32"
+      ]
+    }
+  ]
+}

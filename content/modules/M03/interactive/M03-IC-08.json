@@ -1,0 +1,58 @@
+{
+  "id": "M03-IC-08",
+  "type": "circuit-sim",
+  "title": "Majoritar sxema: AND–OR",
+  "purpose": "Ruxsatlar A, B, C ni almashtiring: uchta AND va bitta OR element chiqishi qanday o'zgarishini kuzating.",
+  "config": {
+    "inputs": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gates": [
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "A",
+          "B"
+        ],
+        "label": "AB"
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "in": [
+          "A",
+          "C"
+        ],
+        "label": "AC"
+      },
+      {
+        "id": "a3",
+        "type": "AND",
+        "in": [
+          "B",
+          "C"
+        ],
+        "label": "BC"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "label": "AB + AC + BC"
+      }
+    ],
+    "output": "o1",
+    "expected_formula": "(A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C)"
+  },
+  "source_refs": [
+    "M03-S31",
+    "M03-S32"
+  ]
+}

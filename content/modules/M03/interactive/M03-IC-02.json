@@ -1,0 +1,21 @@
+{
+  "id": "M03-IC-02",
+  "type": "bool-cube",
+  "title": "Bul funksiyasi 3-kubda",
+  "purpose": "F(x, y, z) ni kiriting: F = 1 bo'lgan uchlar bo'yaladi (3.1.1-rasm kabi).",
+  "config": {
+    "presets": [
+      "xy + z'",
+      "x + yz",
+      "x'y",
+      "xyz",
+      "x ⊕ y ⊕ z"
+    ],
+    "initial": "xy + z'"
+  },
+  "source_refs": [
+    "M03-S11",
+    "M03-L-EX-3.1-06",
+    "M03-L-FIG-3.1.1"
+  ]
+}

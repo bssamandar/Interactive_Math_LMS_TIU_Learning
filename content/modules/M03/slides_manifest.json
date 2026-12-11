@@ -1,0 +1,1308 @@
+{
+  "module": "M03",
+  "source": "3-mavzu_Taqdimot_Bul_algebrasi.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 94,
+  "student_pages": 71,
+  "rendered_deck_pages": 94,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n3-Mavzu: Bul algebrasi\n[1mm]\nBul funksiyalari va ularni ifodalash\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M03-S01",
+      "segment_id": "M03-SEG-01",
+      "image": "presentations/slides/M03-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M03-S02",
+      "segment_id": "M03-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Kalit va chiroq: Bul algebrasi qayerdan keladi?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "1938-yil: Klod Shennon Jorj Bul mantiqini (1854) elektr sxemalarni loyihalashga qo'lladi — „XX asrning eng mashhur magistrlik dissertatsiyasi”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Har bir kalit (tranzistor) ikki holatda: yoqilgan (1) yoki o'chirilgan (0).\n• ketma-ket ulangan ikki kalit — chiroq faqat ikkalasi yoqilganda yonadi: $x\\cdot y$;\n• parallel ulangan — kamida bittasi yoqilsa yetarli: $x+y$.\n1938-yil: Klod Shennon Jorj Bul mantiqini (1854) elektr sxemalarni loyihalashga qo'lladi — „XX asrning eng mashhur magistrlik dissertatsiyasi”.\n[rasm]",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M03-S03",
+      "segment_id": "M03-SEG-01",
+      "image": "presentations/slides/M03-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tarixiy ma'lumot: Klod Shennon",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Reaktiv dvigatelli frizbi ixtirochisi; Bell laboratoriyasi yo'laklarida bir g'ildirakli velosipedda yurib, to'rtta to'p bilan jonglyorlik qilgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Klod Shennon]\n[1mm]\nKLOD ELVUD SHENNON\n1916–2001\n• Michigan universiteti (1936), so'ng MIT; V. Bush yaratgan differensial analizator bilan ishlagan;\n• magistrlik ishi — Bul algebrasining kommutatsion sxemalarga birinchi tatbiqi;\n• 1940-yildan Bell laboratoriyalari: axborotni bitlar bilan ifodalash, axborot nazariyasi asoschisi;\n• 1950-yillar: sun'iy intellekt sohasining asoschilaridan biri.\nReaktiv dvigatelli frizbi ixtirochisi; Bell laboratoriyasi yo'laklarida bir g'ildirakli velosipedda yurib, to'rtta to'p bilan jonglyorlik qilgan.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M03-S04",
+      "segment_id": "M03-SEG-01",
+      "image": "presentations/slides/M03-S04.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ma'ruza rejasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• [3.1] Bul funksiyalari\namallar, ifodalar, funksiyalar soni, ayniyatlar, duallik, abstrakt Bul algebrasi\n• [3.2] Bul funksiyalarini ifodalash\nminterm, ko'paytmalar yig'indisi (DNSh), funksional to'liqlik, NAND va NOR\n• [$\\star$] Keys: bank ombori — majoritar sxema\n• Bul ifodasini hisoblaysiz;\n• funksiyani jadval va kubda ko'rsatasiz;\n• ayniyatlar bilan soddalashtirasiz;\n• jadvaldan DNSh tuzasiz;\n• sxemani faqat NAND bilan qurasiz.",
+      "video_frame": 5,
+      "student_frame": 4,
+      "id": "M03-S05",
+      "segment_id": "M03-SEG-01",
+      "image": "presentations/slides/M03-S05.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Bul funksiyalari",
+      "video_frame": 6,
+      "student_frame": 5,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nBul funksiyalari",
+      "id": "M03-S06",
+      "segment_id": "M03-SEG-02",
+      "image": "presentations/slides/M03-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bul algebrasining uchta asosiy amali",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — USTUVORLIK",
+          "label": "— USTUVORLIK",
+          "appears_at_step": 1,
+          "text": "Qavs bo'lmasa: \\ 1) komplement, \\ 2) ko'paytma, \\ 3) yig'indi. Masalan: $x+y\\ov z=x+\\bigl(y\\cdot(\\ov z)\\bigr)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\ov0=1,\\qquad\\ov1=0$\n[2mm]\n$x$ | $\\ov x$\n0 | 1\n1 | 0\n$x$ | $y$ | $x+y$\n1 | 1 | 1\n1 | 0 | 1\n0 | 1 | 1\n0 | 0 | 0\n$1+1=1$ (2 emas!)\n$x$ | $y$ | $x\\cdot y$\n1 | 1 | 1\n1 | 0 | 0\n0 | 1 | 0\n0 | 0 | 0\n$\\cdot$ ko'pincha tushirib qoldiriladi: $xy$\nQavs bo'lmasa: \\ 1) komplement, \\ 2) ko'paytma, \\ 3) yig'indi. Masalan: $x+y\\ov z=x+\\bigl(y\\cdot(\\ov z)\\bigr)$.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M03-S07",
+      "segment_id": "M03-SEG-02",
+      "image": "presentations/slides/M03-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 1: ifodaning qiymati",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$1\\cdot0+\\ov{(0+1)}$ ifodaning qiymatini toping."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$1\\cdot0+\\ov{(0+1)}$ ifodaning qiymatini toping.\n• <2-> qavs ichi: $0+1=1$;\n• <3-> komplement: $\\ov1=0$;\n• <4-> ko'paytma: $1\\cdot0=0$;\n• <5-> yig'indi: $0+0=\\hl{0}$.\n[rasm]",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M03-S08",
+      "segment_id": "M03-SEG-02",
+      "image": "presentations/slides/M03-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bul algebrasi $\\longleftrightarrow$ mulohazalar mantiqi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$1\\cdot0+\\ov{(0+1)}=0$ ni mantiqqa o'giring.\n[1mm]\n$\\Rightarrow$ \\ $\\hl{(\\Tv\\wedge\\Fv)\\vee\\neg(\\Tv\\vee\\Fv)\\equiv\\Fv}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$(\\Tv\\wedge\\Tv)\\vee\\neg\\Fv\\equiv\\Tv$ ni Bul algebrasiga o'giring.\n[1mm]\n$\\Rightarrow$ \\ $\\hl{(1\\cdot1)+\\ov0=1}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Bul algebrasidagi har bir ayniyat — mantiqiy ekvivalentlik va aksincha. 2-mavzudagi qonunlarning hammasi bu yerda ham ishlaydi!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bul algebrasi | Mantiq\n$1$ | $\\Tv$\n$0$ | $\\Fv$\n$x+y$ | $p\\vee q$\n$x\\cdot y$ | $p\\wedge q$\n$\\ov x$ | $\\neg p$\n$=$ | $\\equiv$\n$1\\cdot0+\\ov{(0+1)}=0$ ni mantiqqa o'giring.\n[1mm]\n$\\Rightarrow$ \\ $\\hl{(\\Tv\\wedge\\Fv)\\vee\\neg(\\Tv\\vee\\Fv)\\equiv\\Fv}$.\n$(\\Tv\\wedge\\Tv)\\vee\\neg\\Fv\\equiv\\Tv$ ni Bul algebrasiga o'giring.\n[1mm]\n$\\Rightarrow$ \\ $\\hl{(1\\cdot1)+\\ov0=1}$.\nBul algebrasidagi har bir ayniyat — mantiqiy ekvivalentlik va aksincha. 2-mavzudagi qonunlarning hammasi bu yerda ham ishlaydi!",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M03-S09",
+      "segment_id": "M03-SEG-03",
+      "image": "presentations/slides/M03-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bul o'zgaruvchisi va Bul funksiyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3.1",
+          "label": "3.1",
+          "appears_at_step": 1,
+          "text": "$B=\\{0,1\\}$, \\ $B^n=\\{(x_1,\\dots,x_n)\\mid x_i\\in B\\}$ — 0 va 1 lardan tuzilgan $n$-liklar. Faqat $0$ va $1$ qiymat oladigan $x$ — Bul o'zgaruvchisi. $B^n\\to B$ akslantirish — $n$-darajali Bul funksiyasi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$F(x,y)=xy$ — 2-darajali Bul funksiyasi:\n$F(1,1)=1$, \\ $F(1,0)=F(0,1)=F(0,0)=0$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BUL IFODASI",
+          "label": "— BUL IFODASI",
+          "appears_at_step": 1,
+          "text": "$0,1,x_1,\\dots,x_n$ — Bul ifodalari; $E_1$, $E_2$ ifoda bo'lsa, $\\ov{E_1}$, $(E_1E_2)$, $(E_1+E_2)$ ham ifoda. Har bir ifoda — Bul funksiyasi."
+        }
+      ],
+      "tables": [
+        "3.1.1"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$B=\\{0,1\\}$, \\ $B^n=\\{(x_1,\\dots,x_n)\\mid x_i\\in B\\}$ — 0 va 1 lardan tuzilgan $n$-liklar. Faqat $0$ va $1$ qiymat oladigan $x$ — Bul o'zgaruvchisi. $B^n\\to B$ akslantirish — $n$-darajali Bul funksiyasi.\n$F(x,y)=xy$ — 2-darajali Bul funksiyasi:\n$F(1,1)=1$, \\ $F(1,0)=F(0,1)=F(0,0)=0$.\n$0,1,x_1,\\dots,x_n$ — Bul ifodalari; $E_1$, $E_2$ ifoda bo'lsa, $\\ov{E_1}$, $(E_1E_2)$, $(E_1+E_2)$ ham ifoda. Har bir ifoda — Bul funksiyasi.\n$x$ | $y$ | $F(x,y)=xy$\n1 | 1 | misolc!151\n1 | 0 | 0\n0 | 1 | 0\n0 | 0 | 0\n3.1.1-jadval",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M03-S10",
+      "segment_id": "M03-SEG-04",
+      "image": "presentations/slides/M03-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 5–6: $F(x,y,z)=xy+\\ov z$ — jadval va 3-kub",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 3,
+      "boxes": [],
+      "tables": [
+        "3.1.2"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $z$ | $xy$ | $\\ov z$ | $xy+\\ov z$\n1 | 1 | 1 | 1 | 0 | misolc!151\n1 | 1 | 0 | 1 | 1 | misolc!151\n1 | 0 | 1 | 0 | 0 | 0\n1 | 0 | 0 | 0 | 1 | misolc!151\n0 | 1 | 1 | 0 | 0 | 0\n0 | 1 | 0 | 0 | 1 | misolc!151\n0 | 0 | 1 | 0 | 0 | 0\n0 | 0 | 0 | 0 | 1 | misolc!151\n3.1.2-jadval\n[rasm]\nQizil uchlar — $F=1$ (5 ta), oq — $F=0$.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M03-S11",
+      "segment_id": "M03-SEG-04",
+      "image": "presentations/slides/M03-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksiyalar ustida amallar va 2-darajali 16 funksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 7",
+          "label": "7",
+          "appears_at_step": 1,
+          "text": "$n$-darajali nechta Bul funksiya bor? \\ $n$-liklar soni $2^n$; har biriga 0 yoki 1 $\\Rightarrow$ 2^2^n. $n=1{:}\\ 4$, \\ $n=2{:}\\ 16$, \\ $n=3{:}\\ 256$, \\ $n=4{:}\\ 65\\,536$, \\ $n=6{:}\\ \\approx1.8\\cdot10^{19}$."
+        }
+      ],
+      "tables": [
+        "3.1.3"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$F=G$ $\\Longleftrightarrow$ barcha $(b_1,\\dots,b_n)$ da qiymatlar teng. \\ $\\ov F(x)=\\ov{F(x)}$, \\ $(F+G)(x)=F(x)+G(x)$, \\ $(FG)(x)=F(x)G(x)$.\n3pt\n$x$ | $y$ | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | $F_6$ | $F_7$ | $F_8$ | $F_9$ | $F_{10}$ | $F_{11}$ | $F_{12}$ | $F_{13}$ | $F_{14}$ | $F_{15}$ | $F_{16}$\n1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0\n1 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0\n0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0\n0 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0\n2|c| | $1$ | teoremac!15$x{+}y$ | | | | | keysc!15$\\leftrightarrow$ | misolc!15$xy$ | videoc!15NAND | keysc!15$\\oplus$ | | | | | videoc!15NOR | $0$\n3.1.3-jadval. Pastki qatorda — tanish funksiyalar.\n$n$-darajali nechta Bul funksiya bor? \\ $n$-liklar soni $2^n$; har biriga 0 yoki 1 $\\Rightarrow$ 2^2^n. $n=1{:}\\ 4$, \\ $n=2{:}\\ 16$, \\ $n=3{:}\\ 256$, \\ $n=4{:}\\ 65\\,536$, \\ $n=6{:}\\ \\approx1.8\\cdot10^{19}$.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M03-S12",
+      "segment_id": "M03-SEG-05",
+      "image": "presentations/slides/M03-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Bul amallari va Bul funksiyalari",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 13,
+      "student_frame": null,
+      "id": "M03-S13",
+      "segment_id": "M03-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 14,
+      "student_frame": null,
+      "id": "M03-S14",
+      "segment_id": "M03-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Bul algebrasining ayniyatlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — ODDIY ALGEBRADAN FARQI",
+          "label": "— ODDIY ALGEBRADAN FARQI",
+          "appears_at_step": 1,
+          "text": "$x+x=x$ (2x emas), \\ $x+1=1$, \\ $x+yz=(x+y)(x+z)$ — oddiy sonlar uchun noto'g'ri, Bul algebrasida esa to'g'ri!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ayniyat | Nomi\n$\\ov{\\ov x}=x$ | Ikki karra komplement\n$x+x=x$, \\ $x\\cdot x=x$ | Idempotentlik\n$x+0=x$, \\ $x\\cdot1=x$ | Ayniyat\n$x+1=1$, \\ $x\\cdot0=0$ | Dominatsiya\n$x+y=y+x$, \\ $xy=yx$ | Kommutativlik\n$x+\\ov x=1$ | Birlik xossasi\n$x\\ov x=0$ | Nol xossasi\nAyniyat | Nomi\n$x+(y+z)=(x+y)+z$\n$x(yz)=(xy)z$ | Assotsiativlik\n$x+yz=(x+y)(x+z)$\n$x(y+z)=xy+xz$ | Taqsimot\n$\\ov{xy}=\\ov x+\\ov y$\n$\\ov{x+y}=\\ov x\\,\\ov y$ | De Morgan\n$x+xy=x$\n$x(x+y)=x$ | Yutilish\n$x+x=x$ (2x emas), \\ $x+1=1$, \\ $x+yz=(x+y)(x+z)$ — oddiy sonlar uchun noto'g'ri, Bul algebrasida esa to'g'ri!",
+      "video_frame": 15,
+      "student_frame": 12,
+      "id": "M03-S15",
+      "segment_id": "M03-SEG-07",
+      "image": "presentations/slides/M03-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 8: taqsimot qonunini jadval bilan tekshirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 8",
+          "label": "8",
+          "appears_at_step": 1,
+          "text": "$x(y+z)=xy+xz$ to'g'ri ekanligini ko'rsating."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x(y+z)=xy+xz$ to'g'ri ekanligini ko'rsating.\n$x$ | $y$ | $z$ | $y+z$ | $xy$ | $xz$ | $x(y+z)$ | $xy+xz$\n1 | 1 | 1 | 1 | 1 | 1 | misolc!121 | misolc!121\n1 | 1 | 0 | 1 | 1 | 0 | misolc!121 | misolc!121\n1 | 0 | 1 | 1 | 0 | 1 | misolc!121 | misolc!121\n1 | 0 | 0 | 0 | 0 | 0 | misolc!120 | misolc!120\n0 | 1 | 1 | 1 | 0 | 0 | misolc!120 | misolc!120\n0 | 1 | 0 | 1 | 0 | 0 | misolc!120 | misolc!120\n0 | 0 | 1 | 1 | 0 | 0 | misolc!120 | misolc!120\n0 | 0 | 0 | 0 | 0 | 0 | misolc!120 | misolc!120\nOxirgi ikki ustun bir xil $\\Rightarrow$ ayniyat to'g'ri.",
+      "video_frame": 16,
+      "student_frame": 13,
+      "id": "M03-S16",
+      "segment_id": "M03-SEG-07",
+      "image": "presentations/slides/M03-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 9: bitta qonun — uchta tuzilma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 9",
+          "label": "9",
+          "appears_at_step": 1,
+          "text": "$x+yz=(x+y)(x+z)$ ni mantiqiy ekvivalentlikka o'giring. \\ $\\Rightarrow$ \\ $\\hl{p\\vee(q\\wedge r)\\equiv(p\\vee q)\\wedge(p\\vee r)}$ (1.3.6-jadval)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Uchala tuzilma — bitta mavhum tuzilmaning (Bul algebrasining) xususiy hollari. Bitta ayniyatni isbotlasak, uchalasi uchun ham isbotlagan bo'lamiz."
+        }
+      ],
+      "tables": [
+        "1.3.6"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x+yz=(x+y)(x+z)$ ni mantiqiy ekvivalentlikka o'giring. \\ $\\Rightarrow$ \\ $\\hl{p\\vee(q\\wedge r)\\equiv(p\\vee q)\\wedge(p\\vee r)}$ (1.3.6-jadval).\nTuzilma | yig'indi | ko'paytma | komplement | 0 | 1\nBul ifodalari | $+$ | $\\cdot$ | $\\ov{\\ \\ }$ | $0$ | $1$\nMulohazalar | $\\vee$ | $\\wedge$ | $\\neg$ | $\\Fv$ | $\\Tv$\nTo'plamlar | $\\cup$ | $\\cap$ | to'ldiruvchi | $\\varnothing$ | $U$\nUchala tuzilma — bitta mavhum tuzilmaning (Bul algebrasining) xususiy hollari. Bitta ayniyatni isbotlasak, uchalasi uchun ham isbotlagan bo'lamiz.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M03-S17",
+      "segment_id": "M03-SEG-08",
+      "image": "presentations/slides/M03-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 10: yutilish qonunini ayniyatlar bilan isbotlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$x(x+y)=x$ ekanligini ayniyatlar yordamida isbotlang."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 7,
+          "text": "Ma'nosi: „$x$ va ($x$ yoki $y$)” — $x$ ning o'zi. $x+y$ ichidagi $y$ natijaga ta'sir qilmaydi — u „yutib yuboriladi”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x(x+y)=x$ ekanligini ayniyatlar yordamida isbotlang.\nx(x+y) | =(x+0)(x+y) | | (ayniyat: $x+0=x$)\n| =x+0 y | | (taqsimot: $x+yz=(x+y)(x+z)$)\n| =x+y0 | | (kommutativlik)\n| =x+0 | | (dominatsiya: $y\\cdot0=0$)\n| =x | | (ayniyat)\nMa'nosi: „$x$ va ($x$ yoki $y$)” — $x$ ning o'zi. $x+y$ ichidagi $y$ natijaga ta'sir qilmaydi — u „yutib yuboriladi”.",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M03-S18",
+      "segment_id": "M03-SEG-08",
+      "image": "presentations/slides/M03-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Duallik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — DUAL",
+          "label": "— DUAL",
+          "appears_at_step": 1,
+          "text": "Bul ifodasining duali: $+\\leftrightarrow\\cdot$ va $0\\leftrightarrow1$ almashtiriladi (o'zgaruvchilar va komplementlar o'zgarmaydi)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 11",
+          "label": "11",
+          "appears_at_step": 1,
+          "text": "$x(y+0)$ \\ $\\to$ \\ $\\hl{x+(y\\cdot1)}$\n[1mm]\n$\\ov x\\cdot1+(\\ov y+z)$ \\ $\\to$ \\ $\\hl{(\\ov x+0)(\\ov yz)}$"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 12",
+          "label": "12",
+          "appears_at_step": 1,
+          "text": "$x(x+y)=x$ \\ $\\xrightarrow{\\text{dual}}$ \\ $\\hl{x+xy=x}$ — ikkinchi yutilish qonuni."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — DUALLIK PRINSIPI",
+          "label": "— DUALLIK PRINSIPI",
+          "appears_at_step": 5,
+          "text": "Bul ifodalari orasidagi ayniyatning ikkala tomonining dualini olsak, yana ayniyat hosil bo'ladi. Shuning uchun ayniyatlar jadvali juft-juft keladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bul ifodasining duali: $+\\leftrightarrow\\cdot$ va $0\\leftrightarrow1$ almashtiriladi (o'zgaruvchilar va komplementlar o'zgarmaydi).\n$x(y+0)$ \\ $\\to$ \\ $\\hl{x+(y\\cdot1)}$\n[1mm]\n$\\ov x\\cdot1+(\\ov y+z)$ \\ $\\to$ \\ $\\hl{(\\ov x+0)(\\ov yz)}$\n$x(x+y)=x$ \\ $\\xrightarrow{\\text{dual}}$ \\ $\\hl{x+xy=x}$ — ikkinchi yutilish qonuni.\nBul ifodalari orasidagi ayniyatning ikkala tomonining dualini olsak, yana ayniyat hosil bo'ladi. Shuning uchun ayniyatlar jadvali juft-juft keladi.",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M03-S19",
+      "segment_id": "M03-SEG-09",
+      "image": "presentations/slides/M03-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bul algebrasining abstrakt ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bul funksiyalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3.1",
+          "label": "3.1",
+          "appears_at_step": 1,
+          "text": "Bul algebrasi — $\\vee$, $\\wedge$ binar amallari, $0$, $1$ elementlari va $\\ov{\\ \\ }$ unar amali aniqlangan $B$ to'plam bo'lib, barcha $x,y,z\\in B$ uchun:\n[0.5mm]\nayniyat: | $x\\vee0=x$, \\ $x\\wedge1=x$\nkomplement: | $x\\vee\\ov x=1$, \\ $x\\wedge\\ov x=0$\nassotsiativlik: | $(x\\vee y)\\vee z=x\\vee(y\\vee z)$,\nkommutativlik: | $x\\vee y=y\\vee x$, \\ $x\\wedge y=y\\wedge x$\ndistributivlik: | $x\\vee(y\\wedge z)=(x\\vee y)\\wedge(x\\vee z)$,"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Idempotentlik, dominatsiya, De Morgan — shu 10 ta aksiomadan isbotlanadi. Boshqa ta'rif: komplementlangan distributiv panjara."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bul algebrasi — $\\vee$, $\\wedge$ binar amallari, $0$, $1$ elementlari va $\\ov{\\ \\ }$ unar amali aniqlangan $B$ to'plam bo'lib, barcha $x,y,z\\in B$ uchun:\n[0.5mm]\nayniyat: | $x\\vee0=x$, \\ $x\\wedge1=x$\nkomplement: | $x\\vee\\ov x=1$, \\ $x\\wedge\\ov x=0$\nassotsiativlik: | $(x\\vee y)\\vee z=x\\vee(y\\vee z)$,\nkommutativlik: | $x\\vee y=y\\vee x$, \\ $x\\wedge y=y\\wedge x$\ndistributivlik: | $x\\vee(y\\wedge z)=(x\\vee y)\\wedge(x\\vee z)$,\nMisollar (modellar):\n• $\\{0,1\\}$ va $+,\\cdot,\\ov{\\ \\ }$;\n• mulohazalar va $\\vee,\\wedge,\\neg,\\Fv,\\Tv$;\n• $U$ ning qism to'plamlari va $\\cup,\\cap$, to'ldiruvchi, $\\varnothing$, $U$.\nIdempotentlik, dominatsiya, De Morgan — shu 10 ta aksiomadan isbotlanadi. Boshqa ta'rif: komplementlangan distributiv panjara.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M03-S20",
+      "segment_id": "M03-SEG-10",
+      "image": "presentations/slides/M03-S20.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Bul funksiyalarini ifodalash",
+      "video_frame": 21,
+      "student_frame": 18,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nBul funksiyalarini ifodalash",
+      "id": "M03-S21",
+      "segment_id": "M03-SEG-11",
+      "image": "presentations/slides/M03-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikki savol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikkala savol ham sxema loyihalashda amaliy: jadval — texnik topshiriq, formula — sxema, kam turdagi element — arzon ishlab chiqarish."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Funksiyaning qiymatlar jadvali berilgan. Uni ifodalovchi formulani qanday topamiz?\n[1mm]\nJavob: mintermlar yig'indisi (DNSh).\nBarcha funksiyalarni ifodalash uchun eng kam nechta amal kerak?\n[1mm]\nJavob: bitta — NAND yoki NOR!\nIkkala savol ham sxema loyihalashda amaliy: jadval — texnik topshiriq, formula — sxema, kam turdagi element — arzon ishlab chiqarish.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M03-S22",
+      "segment_id": "M03-SEG-11",
+      "image": "presentations/slides/M03-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 13: jadvaldan formulaga",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 13",
+          "label": "13",
+          "appears_at_step": 1,
+          "text": "$F$ va $G$ ni ifodalovchi Bul ifodalarni toping."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Qoida: $1$ — o'zgaruvchining o'zi, $0$ — uning komplementi."
+        }
+      ],
+      "tables": [
+        "3.2.1"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $z$ | $F$ | $G$\n1 | 1 | 1 | 0 | 0\n1 | 1 | 0 | 0 | teoremac!151\n1 | 0 | 1 | misolc!151 | 0\n1 | 0 | 0 | 0 | 0\n0 | 1 | 1 | 0 | 0\n0 | 1 | 0 | 0 | teoremac!151\n0 | 0 | 1 | 0 | 0\n0 | 0 | 0 | 0 | 0\n3.2.1-jadval\n$F$ va $G$ ni ifodalovchi Bul ifodalarni toping.\n$F=1$ faqat $x=1,\\ y=0,\\ z=1$ da: \\ $\\hl{F=x\\ov yz}$ — bu ko'paytma faqat shu holda 1.\n$G=1$ ikki holatda:\n• $x=y=1,\\ z=0$ \\ $\\to$ \\ $xy\\ov z$;\n• $x=0,\\ y=1,\\ z=0$ \\ $\\to$ \\ $\\ov xy\\ov z$.\n$\\hl{G=xy\\ov z+\\ov xy\\ov z}$.\nQoida: $1$ — o'zgaruvchining o'zi, $0$ — uning komplementi.",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M03-S23",
+      "segment_id": "M03-SEG-11",
+      "image": "presentations/slides/M03-S23.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Literal, minterm va DNSh",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3.2",
+          "label": "3.2",
+          "appears_at_step": 1,
+          "text": "Literal — Bul o'zgaruvchisi yoki uning komplementi. \\ $x_1,\\dots,x_n$ uchun minterm — $y_1y_2\\cdots y_n$ ko'paytma, bunda $y_i=x_i$ yoki $y_i=\\ov{x_i}$ (har bir o'zgaruvchidan aynan bitta literal)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 14",
+          "label": "14",
+          "appears_at_step": 1,
+          "text": "$x_1=x_3=0$, $x_2=x_4=x_5=1$ da 1 bo'ladigan minterm:\n$\\hl{\\ov{x_1}\\,x_2\\,\\ov{x_3}\\,x_4\\,x_5}$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — DNSh",
+          "label": "— DNSh",
+          "appears_at_step": 1,
+          "text": "Har qanday Bul funksiyasi — u $1$ ga teng bo'lgan holatlar mintermlarining yig'indisi. Bu ko'paytmalar yig'indisi yoki dizyunktiv normal shakl (DNSh)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Literal — Bul o'zgaruvchisi yoki uning komplementi. \\ $x_1,\\dots,x_n$ uchun minterm — $y_1y_2\\cdots y_n$ ko'paytma, bunda $y_i=x_i$ yoki $y_i=\\ov{x_i}$ (har bir o'zgaruvchidan aynan bitta literal).\nMinterm aynan bitta holatda $1$ ga teng.\n$x_1=x_3=0$, $x_2=x_4=x_5=1$ da 1 bo'ladigan minterm:\n$\\hl{\\ov{x_1}\\,x_2\\,\\ov{x_3}\\,x_4\\,x_5}$.\nHar qanday Bul funksiyasi — u $1$ ga teng bo'lgan holatlar mintermlarining yig'indisi. Bu ko'paytmalar yig'indisi yoki dizyunktiv normal shakl (DNSh).\n[rasm]",
+      "video_frame": 24,
+      "student_frame": 21,
+      "id": "M03-S24",
+      "segment_id": "M03-SEG-12",
+      "image": "presentations/slides/M03-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol 15: $F=(x+y)\\ov z$ ning DNSh i — ikki usul",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — KNSh",
+          "label": "— KNSh",
+          "appears_at_step": 7,
+          "text": "Funksiyani makstermlar ko'paytmasi (yig'indilar ko'paytmasi, konyunktiv normal shakl) bilan ham yozish mumkin: $F=0$ bo'lgan har bir holatga $y_1+\\dots+y_n$ maksterm ($x_i=1\\to\\ov{x_i}$, \\ $x_i=0\\to x_i$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "1-usul: ayniyatlar\n(x+y) z | =x z+y z | | (taqsimot)\n| =x(y+ y) z+(x+ x)y z | | (birlik xossasi)\n| =xy z+x y\\, z+xy z+ xy z | | (taqsimot)\n| =xy z+x y\\, z+ xy z | | (idempotentlik)\n2-usul: jadval\n$x$ | $y$ | $z$ | $(x+y)\\ov z$\n1 | 1 | 1 | 0\n1 | 1 | 0 | misolc!151\n1 | 0 | 1 | 0\n1 | 0 | 0 | misolc!151\n0 | 1 | 1 | 0\n0 | 1 | 0 | misolc!151\n0 | 0 | 1 | 0\n0 | 0 | 0 | 0\n3 ta „1” $\\Rightarrow$ 3 ta minterm — natija bir xil.\nFunksiyani makstermlar ko'paytmasi (yig'indilar ko'paytmasi, konyunktiv normal shakl) bilan ham yozish mumkin: $F=0$ bo'lgan har bir holatga $y_1+\\dots+y_n$ maksterm ($x_i=1\\to\\ov{x_i}$, \\ $x_i=0\\to x_i$).",
+      "video_frame": 25,
+      "student_frame": 22,
+      "id": "M03-S25",
+      "segment_id": "M03-SEG-13",
+      "image": "presentations/slides/M03-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksional to'liqlik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — FUNKSIONAL TO'LIQLIK",
+          "label": "— FUNKSIONAL TO'LIQLIK",
+          "appears_at_step": 1,
+          "text": "Amallar to'plami funksional to'liq, agar har qanday Bul funksiyasini faqat shu amallar bilan ifodalash mumkin bo'lsa."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — NEGA $\\{+,\\cdot\\}$ YETMAYDI?",
+          "label": "— NEGA $\\{+,\\cdot\\}$ YETMAYDI?",
+          "appears_at_step": 5,
+          "text": "Faqat $+$ va $\\cdot$ dan tuzilgan har qanday ifoda barcha o'zgaruvchilar $1$ bo'lganda $1$ ga teng. $\\ov x$ esa $x=1$ da $0$. Demak, $\\ov x$ ni hosil qilib bo'lmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Amallar to'plami funksional to'liq, agar har qanday Bul funksiyasini faqat shu amallar bilan ifodalash mumkin bo'lsa.\n• <2-> $\\{\\cdot,+,\\ov{\\ \\ }\\}$ — to'liq (DNSh tufayli);\n• <3-> $\\{\\cdot,\\ov{\\ \\ }\\}$ — to'liq: \\ $x+y=\\ov{\\ov x\\,\\ov y}$;\n• <4-> $\\{+,\\ov{\\ \\ }\\}$ — to'liq: \\ $xy=\\ov{\\ov x+\\ov y}$;\n• <5-> $\\{+,\\cdot\\}$ — to'liq emas: \\ $\\ov x$ ni hosil qilib bo'lmaydi.\nFaqat $+$ va $\\cdot$ dan tuzilgan har qanday ifoda barcha o'zgaruvchilar $1$ bo'lganda $1$ ga teng. $\\ov x$ esa $x=1$ da $0$. Demak, $\\ov x$ ni hosil qilib bo'lmaydi.",
+      "video_frame": 26,
+      "student_frame": 23,
+      "id": "M03-S26",
+      "segment_id": "M03-SEG-14",
+      "image": "presentations/slides/M03-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "NAND va NOR: bitta amal hammasiga yetadi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — SHEFFER (NAND)",
+          "label": "— SHEFFER (NAND)",
+          "appears_at_step": 1,
+          "text": "$\\ov x=x\\mid x$\n$xy=(x\\mid y)\\mid(x\\mid y)$\n$x+y=(x\\mid x)\\mid(y\\mid y)$"
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — PIRS (NOR)",
+          "label": "— PIRS (NOR)",
+          "appears_at_step": 1,
+          "text": "$\\ov x=x\\downarrow x$\n$x+y=(x\\downarrow y)\\downarrow(x\\downarrow y)$\n$xy=(x\\downarrow x)\\downarrow(y\\downarrow y)$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $x\\mid y$ (NAND) | $x\\downarrow y$ (NOR)\n1 | 1 | 0 | 0\n1 | 0 | 1 | 0\n0 | 1 | 1 | 0\n0 | 0 | 1 | 1\n$x\\mid y=\\ov{xy}$, $x\\downarrow y=\\ov{x+y}$\n[sxema]\n$\\ov x=x\\mid x$\n$xy=(x\\mid y)\\mid(x\\mid y)$\n$x+y=(x\\mid x)\\mid(y\\mid y)$\n$\\ov x=x\\downarrow x$\n$x+y=(x\\downarrow y)\\downarrow(x\\downarrow y)$\n$xy=(x\\downarrow x)\\downarrow(y\\downarrow y)$",
+      "video_frame": 27,
+      "student_frame": 24,
+      "id": "M03-S27",
+      "segment_id": "M03-SEG-15",
+      "image": "presentations/slides/M03-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun amalda NAND?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ANIQLIK UCHUN",
+          "label": "— ANIQLIK UCHUN",
+          "appears_at_step": 1,
+          "text": "Protsessorlar NAND/NOR elementlaridan keng foydalanadi, lekin tezkor xotira (RAM) boshqacha tuzilgan: SRAM — 6 tranzistorli yacheyka, DRAM — tranzistor va kondensator."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Tannarx: CMOS texnologiyasida NAND — 4 ta tranzistor, AND esa NAND + invertor = 6 ta tranzistor;\n• Tezlik: NAND elementlari tezroq kommutatsiya qiladi;\n• Universallik: bitta turdagi element bilan istalgan raqamli sxemani qurish mumkin — ishlab chiqarish soddalashadi;\n• NAND flesh-xotira (USB, SSD) — shu nom bilan atalgan.\nProtsessorlar NAND/NOR elementlaridan keng foydalanadi, lekin tezkor xotira (RAM) boshqacha tuzilgan: SRAM — 6 tranzistorli yacheyka, DRAM — tranzistor va kondensator.",
+      "video_frame": 28,
+      "student_frame": 25,
+      "id": "M03-S28",
+      "segment_id": "M03-SEG-15",
+      "image": "presentations/slides/M03-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Bul ayniyatlari va funksional to'liqlik",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 29,
+      "student_frame": null,
+      "id": "M03-S29",
+      "segment_id": "M03-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 30,
+      "student_frame": null,
+      "id": "M03-S30",
+      "segment_id": "M03-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: bank ombori xavfsizligi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — „ikkidan uchi” qoidasi",
+          "label": "— „ikkidan uchi” qoidasi",
+          "appears_at_step": 1,
+          "text": "Ombor eshigi ($F$) ochilishi uchun 3 ta shartdan kamida 2 tasi bajarilishi kerak: menejer ($A$), g'aznachi ($B$), markaziy tizim ($C$) ruxsati."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ombor eshigi ($F$) ochilishi uchun 3 ta shartdan kamida 2 tasi bajarilishi kerak: menejer ($A$), g'aznachi ($B$), markaziy tizim ($C$) ruxsati.\nDNSh: \\ $F=ABC+AB\\ov C+A\\ov BC+\\ov ABC$.\nSoddalashtirish ($ABC$ ni 3 marta yozamiz — idempotentlik):\n$F=(ABC+AB\\ov C)+(ABC+A\\ov BC)+(ABC+\\ov ABC)$\n$=AB+AC+BC$.\n$A$ | $B$ | $C$ | $F$\n1 | 1 | 1 | misolc!151\n1 | 1 | 0 | misolc!151\n1 | 0 | 1 | misolc!151\n1 | 0 | 0 | 0\n0 | 1 | 1 | misolc!151\n0 | 1 | 0 | 0\n0 | 0 | 1 | 0\n0 | 0 | 0 | 0",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M03-S31",
+      "segment_id": "M03-SEG-17",
+      "image": "presentations/slides/M03-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Majoritar sxema: AND–OR va faqat NAND",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — NEGA BIR XIL?",
+          "label": "— NEGA BIR XIL?",
+          "appears_at_step": 1,
+          "text": "De Morgan: $\\ov{\\ov{AB}\\cdot\\ov{AC}\\cdot\\ov{BC}}=\\ov{\\ov{AB}}+\\ov{\\ov{AC}}+\\ov{\\ov{BC}}=AB+AC+BC$. Ikki qavatli AND–OR sxemada barcha elementlarni NAND ga almashtirish mumkin."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "AND–OR\n[1mm]\n[sxema]\n$F=AB+AC+BC$\nfaqat NAND\n[1mm]\n[sxema]\n$F=\\ov{\\ov{AB}\\cdot\\ov{AC}\\cdot\\ov{BC}}$\nDe Morgan: $\\ov{\\ov{AB}\\cdot\\ov{AC}\\cdot\\ov{BC}}=\\ov{\\ov{AB}}+\\ov{\\ov{AC}}+\\ov{\\ov{BC}}=AB+AC+BC$. Ikki qavatli AND–OR sxemada barcha elementlarni NAND ga almashtirish mumkin.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M03-S32",
+      "segment_id": "M03-SEG-17",
+      "image": "presentations/slides/M03-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Oldinga qarash: Karno xaritasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qatorlar tartibi $00,01,11,10$ (Grey kodi): qo'shni kataklar bitta bitda farq qiladi. Karno xaritalari 3.4-bo'limda batafsil o'rganiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\nMajoritar funksiyaning qiymatlari $4\\times2$ katakda. Qo'shni „1” larni guruhlaymiz:\n• $AB$ — $AB=11$ qatori ($C$ yo'qoladi);\n• $AC$ — $C=1$, $AB\\in\\{11,10\\}$ ($B$ yo'qoladi);\n• $BC$ — $C=1$, $AB\\in\\{01,11\\}$ ($A$ yo'qoladi).\nQatorlar tartibi $00,01,11,10$ (Grey kodi): qo'shni kataklar bitta bitda farq qiladi. Karno xaritalari 3.4-bo'limda batafsil o'rganiladi.",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M03-S33",
+      "segment_id": "M03-SEG-17",
+      "image": "presentations/slides/M03-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Mintermlar va DNSh",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 34,
+      "student_frame": null,
+      "id": "M03-S34",
+      "segment_id": "M03-SEG-18",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 35,
+      "student_frame": null,
+      "id": "M03-S35",
+      "segment_id": "M03-SEG-18",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Bul algebrasi: $\\{0,1\\}$, \\ $\\ov{\\ \\ }$, $+$, $\\cdot$; \\ ustuvorlik: $\\ov{\\ \\ }\\ >\\ \\cdot\\ >\\ +$.\n• $n$-darajali Bul funksiyalari soni — $2^{2^n}$.\n• Ayniyatlar mantiq va to'plamlar qonunlariga mos; duallik prinsipi.\n• Har qanday funksiya — mintermlar yig'indisi (DNSh).\n• $\\{\\cdot,\\ov{\\ \\ }\\}$, $\\{+,\\ov{\\ \\ }\\}$, $\\{\\mid\\}$, $\\{\\downarrow\\}$ — funksional to'liq; $\\{+,\\cdot\\}$ — yo'q.\nHar qanday raqamli qurilma — jadval $\\to$ DNSh $\\to$ soddalashtirish $\\to$ NAND sxema.",
+      "video_frame": 36,
+      "student_frame": 29,
+      "id": "M03-S36",
+      "segment_id": "M03-SEG-19",
+      "image": "presentations/slides/M03-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nazorat savollari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Bul yig'indisi oddiy yig'indidan nimasi bilan farq qiladi?\n• Nega 2-darajali Bul funksiyalari soni 16 ta?\n• Duallik prinsipini misol bilan tushuntiring.\n• Minterm nima va u nechta holatda $1$ ga teng?\n• Jadvaldan DNSh qanday tuziladi?\n• Nega $\\{+,\\cdot\\}$ funksional to'liq emas, $\\{\\mid\\}$ esa to'liq?",
+      "video_frame": 37,
+      "student_frame": 30,
+      "id": "M03-S37",
+      "segment_id": "M03-SEG-19",
+      "image": "presentations/slides/M03-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Majburiy\n• 3.1-mashqlar: 1–6, 9–16;\n• 3.2-mashqlar: 1–4, 7–8, 14–15, 19;\n• Workbook: 3-mavzu, A–C bloklari va uy vazifasi.\n„Uchdan ikki” emas, „to'rtdan uch” qoidasi bilan ishlaydigan ovoz berish qurilmasini loyihalang: jadval, DNSh, soddalashtirilgan ifoda, faqat NAND sxemasi.",
+      "video_frame": 38,
+      "student_frame": 31,
+      "id": "M03-S38",
+      "segment_id": "M03-SEG-19",
+      "image": "presentations/slides/M03-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 39,
+      "student_frame": null,
+      "id": "M03-S39",
+      "segment_id": "M03-SEG-19",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bul funksiyalarini ifodalash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 40,
+      "student_frame": 32,
+      "id": "M03-S40",
+      "segment_id": "M03-SEG-19",
+      "image": "presentations/slides/M03-S40.png"
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M03-S08",
+      "box": "MISOL 1",
+      "lecture": "M03-L-EX-3.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M03-S09",
+      "box": "MISOL 2",
+      "lecture": "M03-L-EX-3.1-02",
+      "exists": true
+    },
+    {
+      "slide": "M03-S09",
+      "box": "MISOL 3",
+      "lecture": "M03-L-EX-3.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M03-S10",
+      "box": "MISOL 4",
+      "lecture": "M03-L-EX-3.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M03-S12",
+      "box": "MISOL 7",
+      "lecture": "M03-L-EX-3.1-07",
+      "exists": true
+    },
+    {
+      "slide": "M03-S16",
+      "box": "MISOL 8",
+      "lecture": "M03-L-EX-3.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M03-S17",
+      "box": "MISOL 9",
+      "lecture": "M03-L-EX-3.1-09",
+      "exists": true
+    },
+    {
+      "slide": "M03-S18",
+      "box": "MISOL 10",
+      "lecture": "M03-L-EX-3.1-10",
+      "exists": true
+    },
+    {
+      "slide": "M03-S19",
+      "box": "MISOL 11",
+      "lecture": "M03-L-EX-3.1-11",
+      "exists": true
+    },
+    {
+      "slide": "M03-S19",
+      "box": "MISOL 12",
+      "lecture": "M03-L-EX-3.1-12",
+      "exists": true
+    },
+    {
+      "slide": "M03-S23",
+      "box": "MISOL 13",
+      "lecture": "M03-L-EX-3.2-13",
+      "exists": true
+    },
+    {
+      "slide": "M03-S24",
+      "box": "MISOL 14",
+      "lecture": "M03-L-EX-3.2-14",
+      "exists": true
+    }
+  ]
+}

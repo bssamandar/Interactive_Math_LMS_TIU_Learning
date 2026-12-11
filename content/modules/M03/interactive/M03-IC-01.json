@@ -1,0 +1,25 @@
+{
+  "id": "M03-IC-01",
+  "type": "truth-table-lab",
+  "title": "Bul ifodasi qiymatlar jadvali",
+  "purpose": "Bul ifodasini kiriting: barcha oraliq ustunlar bilan qiymatlar jadvali va to'liq qavsli yozuvi chiqadi.",
+  "config": {
+    "dialect": "boolean",
+    "presets": [
+      "x + yz'",
+      "xy + z'",
+      "x(y + z)",
+      "xy + xz",
+      "x ⊕ y",
+      "x | y",
+      "x ↓ y"
+    ],
+    "initial": "x + yz'"
+  },
+  "source_refs": [
+    "M03-S07",
+    "M03-S08",
+    "M03-L-3.1.1",
+    "M03-L-TAB-3.1.2"
+  ]
+}

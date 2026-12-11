@@ -1,0 +1,30 @@
+{
+  "id": "M03-IC-04",
+  "type": "equivalence-chain",
+  "title": "Ayniyatlar zanjiri konstruktori",
+  "purpose": "Har bir qadamda oldingi ifodaga teng ifoda yozing va ayniyatni tanlang; har bir o'tish qiymatlar jadvali bilan tekshiriladi.",
+  "config": {
+    "dialect": "boolean",
+    "start": "x + xy",
+    "goal": "x",
+    "laws": [
+      "ikki karra komplement",
+      "idempotentlik",
+      "ayniyat",
+      "dominatsiya",
+      "kommutativlik",
+      "assotsiativlik",
+      "taqsimot",
+      "De Morgan",
+      "yutilish",
+      "birlik xossasi",
+      "nol xossasi"
+    ],
+    "instructions": "Har bir qatorda oldingisiga teng Bul ifodasini yozing (x' — komplement) va ayniyat nomini tanlang."
+  },
+  "source_refs": [
+    "M03-S18",
+    "M03-L-EX-3.1-10",
+    "M03-L-TAB-3.1.5"
+  ]
+}

@@ -1,0 +1,2760 @@
+{
+  "module": "M03",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "switching_circuits"
+      ],
+      "prompt": "S03 dagi ketma-ket ulangan ikki kalit $x$ va $y$: chiroq qachon yonadi?",
+      "options": [
+        {
+          "text": "Ikkala kalit ham yoqilganda — $x\\cdot y = 1$",
+          "correct": true
+        },
+        {
+          "text": "Kamida bittasi yoqilganda — $x + y = 1$"
+        },
+        {
+          "text": "Aynan bittasi yoqilganda"
+        },
+        {
+          "text": "Ikkala kalit o'chirilganda"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ketma-ket ulanishda tok ikkala kalitdan o'tishi kerak — bu Bul ko'paytmasi.",
+        "incorrect": "Ketma-ket ulanishda bitta o'chiq kalit zanjirni uzadi. Qaysi amal shunday ishlaydi?"
+      },
+      "id": "M03-ML-01-E1",
+      "lesson_id": "M03-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S01",
+        "M03-S02",
+        "M03-S03",
+        "M03-S04",
+        "M03-S05",
+        "M03-L-CH3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "switching_circuits"
+      ],
+      "prompt": "Uchta kalit $x, y, z$ parallel ulangan (chiroq kamida bittasi yoqilganda yonadi). Kalitlar holatlarining 8 ta kombinatsiyasidan nechtasida chiroq yonadi?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: faqat hammasi o'chiq bo'lgan holatda ($x = y = z = 0$) chiroq yonmaydi.",
+        "incorrect": "Parallel ulanish — Bul yig'indisi $x + y + z$. U qachon 0 bo'ladi?"
+      },
+      "id": "M03-ML-01-E2",
+      "lesson_id": "M03-ML-01",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S01",
+        "M03-S02",
+        "M03-S03",
+        "M03-S04",
+        "M03-S05",
+        "M03-L-CH3"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "bool_precedence"
+      ],
+      "prompt": "Qavslarsiz yozilgan $x + y\\overline{z}$ ifodada amallar qaysi tartibda bajariladi?",
+      "options": [
+        {
+          "text": "Komplement, so'ng ko'paytma, so'ng yig'indi",
+          "correct": true
+        },
+        {
+          "text": "Yig'indi, so'ng ko'paytma, so'ng komplement"
+        },
+        {
+          "text": "Chapdan o'ngga yozilish tartibida"
+        },
+        {
+          "text": "Ko'paytma, so'ng komplement, so'ng yig'indi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x + y\\overline{z} = x + \\bigl(y\\cdot(\\overline{z})\\bigr)$ (S07).",
+        "incorrect": "Oddiy algebradagi kabi: avval „daraja” (bu yerda komplement), keyin ko'paytma, oxirida yig'indi."
+      },
+      "id": "M03-ML-02-E1",
+      "lesson_id": "M03-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S06",
+        "M03-S07",
+        "M03-S08",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "complement",
+        "boolean_sum",
+        "boolean_product",
+        "bool_precedence"
+      ],
+      "prompt": "$(0 + 1)\\cdot\\overline{1} + \\overline{0}\\cdot 1$ ifodaning qiymatini toping (0 yoki 1).",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: $1\\cdot 0 + 1\\cdot 1 = 0 + 1 = 1$.",
+        "incorrect": "Avval qavs va komplementlarni hisoblang: $0 + 1 = 1$, $\\overline{1} = 0$, $\\overline{0} = 1$; so'ng ko'paytmalarni, oxirida yig'indini."
+      },
+      "id": "M03-ML-02-E2",
+      "lesson_id": "M03-ML-02",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S06",
+        "M03-S07",
+        "M03-S08",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-01"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "complement",
+        "boolean_sum",
+        "boolean_product",
+        "bool_precedence"
+      ],
+      "prompt": "$\\overline{(1 + 0\\cdot 1)} + 0\\cdot\\overline{0}$ ifodaning qiymatini toping (0 yoki 1).",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: qavs ichi $1 + 0 = 1$, uning komplementi $0$; $0\\cdot\\overline{0} = 0\\cdot 1 = 0$; $0 + 0 = 0$.",
+        "incorrect": "Qavs ichidagi ifodani butunlay hisoblab, keyin komplementini oling."
+      },
+      "id": "M03-ML-02-E3",
+      "lesson_id": "M03-ML-02",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S06",
+        "M03-S07",
+        "M03-S08",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-01"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "boolean_sum"
+      ],
+      "prompt": "Talaba: „Bul algebrasida $1 + 1 = 0$, chunki ikkilik sanoq sistemasida $1 + 1 = 10$.” Bu fikr to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: Bul yig'indisi — OR amali, $1 + 1 = 1$ (S07). Ikkilik qo'shishdagi kichik bit $1 \\oplus 1 = 0$ — bu boshqa amal.",
+        "incorrect": "Bul yig'indisi jadvaliga qarang: kamida bitta qo'shiluvchi 1 bo'lsa, natija 1."
+      },
+      "id": "M03-ML-02-E4",
+      "lesson_id": "M03-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S06",
+        "M03-S07",
+        "M03-S08",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-01"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "bool_logic_translation"
+      ],
+      "prompt": "Bul algebrasidagi $x\\cdot y$ mulohazalar mantiqida nimaga mos keladi?",
+      "options": [
+        {
+          "text": "$p \\wedge q$",
+          "correct": true
+        },
+        {
+          "text": "$p \\vee q$"
+        },
+        {
+          "text": "$\\neg p$"
+        },
+        {
+          "text": "$p \\rightarrow q$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Bul ko'paytmasi — konyunksiya, Bul yig'indisi — dizyunksiya (S09).",
+        "incorrect": "S09 dagi moslik jadvaliga qarang."
+      },
+      "id": "M03-ML-03-E1",
+      "lesson_id": "M03-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S09",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-02",
+        "M03-L-EX-3.1-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "bool_logic_translation"
+      ],
+      "prompt": "$(1 + 0)\\cdot\\overline{0} = 1$ tengligining mantiqiy ekvivalentlikka tarjimasi qaysi?",
+      "options": [
+        {
+          "text": "$(T \\vee F) \\wedge \\neg F \\equiv T$",
+          "logic": "(T ∨ F) ∧ ¬F",
+          "rhs": "T",
+          "correct": true
+        },
+        {
+          "text": "$(T \\wedge F) \\vee \\neg F \\equiv T$",
+          "logic": "(T ∧ F) ∨ ¬F",
+          "rhs": "T"
+        },
+        {
+          "text": "$(T \\vee F) \\wedge \\neg T \\equiv T$",
+          "logic": "(T ∨ F) ∧ ¬T",
+          "rhs": "T"
+        },
+        {
+          "text": "$(T \\vee F) \\wedge \\neg F \\equiv F$",
+          "logic": "(T ∨ F) ∧ ¬F",
+          "rhs": "F"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir belgini moslik bo'yicha almashtirdik, tuzilma o'zgarmadi.",
+        "incorrect": "Belgilarni bittadan almashtiring: $+ \\to \\vee$, $\\cdot \\to \\wedge$, $\\overline{\\phantom{x}} \\to \\neg$, $1 \\to T$, $0 \\to F$."
+      },
+      "id": "M03-ML-03-E2",
+      "lesson_id": "M03-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S09",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-02",
+        "M03-L-EX-3.1-03"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "bool_logic_translation"
+      ],
+      "prompt": "Mantiqiy ekvivalentlik $\\neg(F \\wedge T) \\vee F \\equiv T$ ning chap tomonini Bul algebrasiga o'giring (qavslarni saqlang).",
+      "answer": "(0·1)' + 0",
+      "match": "structure",
+      "feedback": {
+        "correct": "To'g'ri: $\\overline{(0\\cdot 1)} + 0 = 1$ — bu ham to'g'ri tenglik.",
+        "incorrect": "$F \\to 0$, $T \\to 1$, $\\wedge \\to \\cdot$, $\\vee \\to +$, $\\neg(\\dots) \\to (\\dots)'$. Masalan: (0·1)' + 0"
+      },
+      "id": "M03-ML-03-E3",
+      "lesson_id": "M03-ML-03",
+      "key": {
+        "answer": "(0·1)' + 0",
+        "match": "structure",
+        "forbid_ops": [],
+        "column": [
+          "T"
+        ],
+        "variables": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S09",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-02",
+        "M03-L-EX-3.1-03"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "bool_logic_translation"
+      ],
+      "prompt": "2-mavzudagi har bir mantiqiy ekvivalentlik (masalan, De Morgan qonuni) Bul algebrasida ham ayniyat sifatida o'rinli bo'ladi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: tarjima ikki tomonlama ishlaydi, shuning uchun 2-mavzudagi qonunlarning hammasi bu yerda ham ishlaydi (S09).",
+        "incorrect": "S09 dagi xulosani o'qing: Bul ayniyatlari va mantiqiy ekvivalentliklar bir-biriga tarjima qilinadi."
+      },
+      "id": "M03-ML-03-E4",
+      "lesson_id": "M03-ML-03",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S09",
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-02",
+        "M03-L-EX-3.1-03"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "boolean_expression"
+      ],
+      "prompt": "Rekursiv ta'rif bo'yicha quyidagilardan qaysi biri $x, y, z$ o'zgaruvchilardagi Bul ifodasi **emas**?",
+      "options": [
+        {
+          "text": "$x + 2y$",
+          "correct": true
+        },
+        {
+          "text": "$\\overline{x}\\,y$"
+        },
+        {
+          "text": "$(x + 1)\\cdot 0$"
+        },
+        {
+          "text": "$\\overline{\\overline{z}}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Bul ifodalari faqat $0, 1$, o'zgaruvchilar va $\\overline{\\phantom{x}}$, $\\cdot$, $+$ amallaridan tuziladi; $2$ — Bul qiymati emas.",
+        "incorrect": "Ta'rifni eslang: $0, 1, x_1, \\dots, x_n$ va ulardan komplement, ko'paytma, yig'indi orqali tuzilganlar."
+      },
+      "id": "M03-ML-04-E1",
+      "lesson_id": "M03-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S10",
+        "M03-S11",
+        "M03-L-3.1.2",
+        "M03-L-EX-3.1-04",
+        "M03-L-TAB-3.1.1",
+        "M03-L-EX-3.1-05",
+        "M03-L-TAB-3.1.2",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "boolean_function"
+      ],
+      "prompt": "$F(x,y,z) = \\overline{x} + yz$ funksiyaning qiymatlar jadvalini to'ldiring (3.1.2-jadval kabi).",
+      "formula": "x' + yz",
+      "feedback": {
+        "correct": "To'g'ri: $F = 0$ faqat $x = 1$ va $yz = 0$ bo'lgan uchta satrda.",
+        "incorrect": "Avval $\\overline{x}$ va $yz$ ustunlarini, so'ng ularning yig'indisini to'ldiring."
+      },
+      "id": "M03-ML-04-E2",
+      "lesson_id": "M03-ML-04",
+      "key": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "rows": [
+          [
+            "T",
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "T",
+            "F"
+          ],
+          [
+            "T",
+            "F",
+            "T"
+          ],
+          [
+            "T",
+            "F",
+            "F"
+          ],
+          [
+            "F",
+            "T",
+            "T"
+          ],
+          [
+            "F",
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "x'",
+            "values": [
+              "F",
+              "F",
+              "F",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          },
+          {
+            "label": "yz",
+            "values": [
+              "T",
+              "F",
+              "F",
+              "F",
+              "T",
+              "F",
+              "F",
+              "F"
+            ]
+          },
+          {
+            "label": "x' + yz",
+            "values": [
+              "T",
+              "F",
+              "F",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S10",
+        "M03-S11",
+        "M03-L-3.1.2",
+        "M03-L-EX-3.1-04",
+        "M03-L-TAB-3.1.1",
+        "M03-L-EX-3.1-05",
+        "M03-L-TAB-3.1.2",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "n_cube",
+        "boolean_function"
+      ],
+      "prompt": "$F(x,y,z) = x(\\overline{y} + z)$ funksiya 3-kubning qaysi uchlarida 1 ga teng? (Yozuv — $xyz$; barchasini belgilang. Laboratoriyada tekshirishingiz mumkin.)",
+      "options": [
+        {
+          "text": "111",
+          "row": "111",
+          "correct": true
+        },
+        {
+          "text": "110",
+          "row": "110"
+        },
+        {
+          "text": "101",
+          "row": "101",
+          "correct": true
+        },
+        {
+          "text": "100",
+          "row": "100",
+          "correct": true
+        },
+        {
+          "text": "011",
+          "row": "011"
+        },
+        {
+          "text": "001",
+          "row": "001"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x = 1$ bo'lishi shart, so'ng $y = 0$ yoki $z = 1$ — 3 ta uch.",
+        "incorrect": "Ko'paytma 1 bo'lishi uchun ikkala ko'paytuvchi 1 bo'lishi kerak: $x = 1$ va $\\overline{y} + z = 1$."
+      },
+      "id": "M03-ML-04-E3",
+      "lesson_id": "M03-ML-04",
+      "key": {
+        "correct": [
+          0,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S10",
+        "M03-S11",
+        "M03-L-3.1.2",
+        "M03-L-EX-3.1-04",
+        "M03-L-TAB-3.1.1",
+        "M03-L-EX-3.1-05",
+        "M03-L-TAB-3.1.2",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "boolean_function"
+      ],
+      "prompt": "Talaba: „3 o'zgaruvchili Bul funksiyaning qiymatlar jadvalida 6 ta satr bor: har bir o'zgaruvchiga 2 tadan.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: satrlar soni $2\\cdot 2\\cdot 2 = 2^3 = 8$ (ko'paytirish qoidasi), qo'shish emas.",
+        "incorrect": "3.1.2-jadvalni sanang: 8 ta satr. Har bir o'zgaruvchi satrlar sonini ikki baravar oshiradi."
+      },
+      "id": "M03-ML-04-E4",
+      "lesson_id": "M03-ML-04",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S10",
+        "M03-S11",
+        "M03-L-3.1.2",
+        "M03-L-EX-3.1-04",
+        "M03-L-TAB-3.1.1",
+        "M03-L-EX-3.1-05",
+        "M03-L-TAB-3.1.2",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "function_count",
+        "function_operations"
+      ],
+      "prompt": "3.1.3-jadvalda $F_9$ ustuni (satrlar $11, 10, 01, 00$ tartibida) $0, 1, 1, 1$. Bu qaysi funksiya?",
+      "options": [
+        {
+          "text": "$x \\mid y$ (NAND)",
+          "formula": "x | y",
+          "correct": true
+        },
+        {
+          "text": "$x \\downarrow y$ (NOR)",
+          "formula": "x ↓ y"
+        },
+        {
+          "text": "$x \\oplus y$",
+          "formula": "x ⊕ y"
+        },
+        {
+          "text": "$x + y$",
+          "formula": "x + y"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: faqat $x = y = 1$ da 0 — bu $\\overline{xy}$, ya'ni NAND.",
+        "incorrect": "Ustun faqat qaysi satrda 0? Bu ko'paytmaning komplementi emasmi?"
+      },
+      "id": "M03-ML-05-E2",
+      "lesson_id": "M03-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S12",
+        "M03-L-3.1.2",
+        "M03-L-TAB-3.1.3",
+        "M03-L-EX-3.1-07",
+        "M03-L-TAB-3.1.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "function_count"
+      ],
+      "prompt": "Darajasi 3 bo'lgan nechta turli Bul funksiya bor?",
+      "answer": 256,
+      "feedback": {
+        "correct": "To'g'ri: $2^3 = 8$ satr, har biriga 0 yoki 1 — $2^8 = 256$.",
+        "incorrect": "Avval satrlar sonini toping ($2^n$), keyin har bir satrga 2 xil qiymat: $2^{2^n}$."
+      },
+      "id": "M03-ML-05-E3",
+      "lesson_id": "M03-ML-05",
+      "key": {
+        "answer": 256
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S12",
+        "M03-L-3.1.2",
+        "M03-L-TAB-3.1.3",
+        "M03-L-EX-3.1-07",
+        "M03-L-TAB-3.1.4"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "function_count"
+      ],
+      "prompt": "Talaba: „2 o'zgaruvchili Bul funksiyalar soni $2^2 = 4$ ta.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $2^2 = 4$ — bu satrlar soni; funksiyalar soni $2^4 = 16$ (3.1.3-jadval).",
+        "incorrect": "3.1.3-jadvalda nechta $F_i$ ustuni bor?"
+      },
+      "id": "M03-ML-05-E4",
+      "lesson_id": "M03-ML-05",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S12",
+        "M03-L-3.1.2",
+        "M03-L-TAB-3.1.3",
+        "M03-L-EX-3.1-07",
+        "M03-L-TAB-3.1.4"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "function_count",
+        "complement"
+      ],
+      "prompt": "Barcha $x, y, z$ uchun $F(\\overline{x}, \\overline{y}, \\overline{z}) = F(x, y, z)$ shartni qanoatlantiruvchi nechta $F(x,y,z)$ Bul funksiya bor? (3.1-mashqlar, 22)",
+      "answer": 16,
+      "feedback": {
+        "correct": "To'g'ri: 8 ta uch 4 ta qarama-qarshi juftga bo'linadi ($000$–$111$, $001$–$110$, …), har bir juftga bitta qiymat: $2^4 = 16$.",
+        "incorrect": "Shart $xyz$ va uning „teskarisi” (barcha bitlari almashgan) uchida qiymat bir xil bo'lishini talab qiladi. Nechta bunday juftlik bor?"
+      },
+      "id": "M03-ML-05-E5",
+      "lesson_id": "M03-ML-05",
+      "key": {
+        "answer": 16
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S12",
+        "M03-L-3.1.2",
+        "M03-L-TAB-3.1.3",
+        "M03-L-EX-3.1-07",
+        "M03-L-TAB-3.1.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "boolean_identities"
+      ],
+      "prompt": "Har bir ayniyatning nomini tanlang (3.1.5-jadval).",
+      "categories": [
+        "idempotentlik",
+        "dominatsiya",
+        "nol xossasi",
+        "yutilish",
+        "De Morgan"
+      ],
+      "items": [
+        {
+          "text": "$x + x = x$",
+          "answer": "idempotentlik"
+        },
+        {
+          "text": "$x\\cdot 0 = 0$",
+          "answer": "dominatsiya"
+        },
+        {
+          "text": "$x\\overline{x} = 0$",
+          "answer": "nol xossasi"
+        },
+        {
+          "text": "$x(x + y) = x$",
+          "answer": "yutilish"
+        },
+        {
+          "text": "$\\overline{x + y} = \\overline{x}\\,\\overline{y}$",
+          "answer": "De Morgan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Nomlarni bilish soddalashtirish qadamlarini asoslashda kerak bo'ladi.",
+        "incorrect": "3.1.5-jadval va S15 dagi nomlar ustuniga qarang."
+      },
+      "id": "M03-ML-07-E1",
+      "lesson_id": "M03-ML-07",
+      "key": {
+        "answers": [
+          "idempotentlik",
+          "dominatsiya",
+          "nol xossasi",
+          "yutilish",
+          "De Morgan"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S15",
+        "M03-S16",
+        "M03-L-3.1.3",
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08",
+        "M03-L-TAB-3.1.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "boolean_identities"
+      ],
+      "prompt": "Qaysi tengliklar Bul algebrasida ayniyat (barcha qiymatlarda to'g'ri)?",
+      "categories": [
+        "ayniyat",
+        "ayniyat emas"
+      ],
+      "items": [
+        {
+          "text": "$x + 1 = 1$",
+          "a": "x + 1",
+          "b": "1",
+          "answer": "ayniyat"
+        },
+        {
+          "text": "$x + yz = (x + y)(x + z)$",
+          "a": "x + yz",
+          "b": "(x + y)(x + z)",
+          "answer": "ayniyat"
+        },
+        {
+          "text": "$x(y + z) = xy + z$",
+          "a": "x(y + z)",
+          "b": "xy + z",
+          "answer": "ayniyat emas"
+        },
+        {
+          "text": "$\\overline{xy} = \\overline{x}\\,\\overline{y}$",
+          "a": "(xy)'",
+          "b": "x'y'",
+          "answer": "ayniyat emas"
+        },
+        {
+          "text": "$x + \\overline{x}\\,y\\,\\overline{y} = x$",
+          "a": "x + x'yy'",
+          "b": "x",
+          "answer": "ayniyat"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. $x + 1 = 1$ va $x + yz = (x+y)(x+z)$ oddiy sonlar uchun noto'g'ri, Bul algebrasida esa to'g'ri (S15).",
+        "incorrect": "Shubhali tenglik uchun $x, y, z$ ning bir nechta qiymatlarini qo'yib ko'ring yoki laboratoriyadan foydalaning."
+      },
+      "id": "M03-ML-07-E2",
+      "lesson_id": "M03-ML-07",
+      "key": {
+        "answers": [
+          "ayniyat",
+          "ayniyat",
+          "ayniyat emas",
+          "ayniyat emas",
+          "ayniyat"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S15",
+        "M03-S16",
+        "M03-L-3.1.3",
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08",
+        "M03-L-TAB-3.1.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "boolean_identities"
+      ],
+      "prompt": "$x + yz = (x + y)(x + z)$ ni tekshirish uchun $(x + y)(x + z)$ ning qiymatlar jadvalini to'ldiring va $x + yz$ ustuni bilan solishtiring (8-misol kabi).",
+      "formula": "(x + y)(x + z)",
+      "feedback": {
+        "correct": "To'g'ri: oxirgi ustun $x + yz$ bilan bir xil — ayniyat to'g'ri.",
+        "incorrect": "Avval $x + y$ va $x + z$ ustunlarini, keyin ularning ko'paytmasini to'ldiring."
+      },
+      "id": "M03-ML-07-E3",
+      "lesson_id": "M03-ML-07",
+      "key": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "rows": [
+          [
+            "T",
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "T",
+            "F"
+          ],
+          [
+            "T",
+            "F",
+            "T"
+          ],
+          [
+            "T",
+            "F",
+            "F"
+          ],
+          [
+            "F",
+            "T",
+            "T"
+          ],
+          [
+            "F",
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "x + y",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ]
+          },
+          {
+            "label": "x + z",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "T",
+              "F"
+            ]
+          },
+          {
+            "label": "(x + y)(x + z)",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S15",
+        "M03-S16",
+        "M03-L-3.1.3",
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08",
+        "M03-L-TAB-3.1.6"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "boolean_identities"
+      ],
+      "prompt": "Talaba $\\overline{xy} = \\overline{x}\\,\\overline{y}$ deb yozdi. Qaysi qiymatlar bu tenglik noto'g'ri ekanini ko'rsatadi (kontrmisol)?",
+      "options": [
+        {
+          "text": "$x = 1,\\ y = 0$",
+          "env": {
+            "x": 1,
+            "y": 0
+          },
+          "correct": true
+        },
+        {
+          "text": "$x = 1,\\ y = 1$",
+          "env": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "text": "$x = 0,\\ y = 0$",
+          "env": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: chap tomon $\\overline{0} = 1$, o'ng tomon $0\\cdot 1 = 0$. To'g'ri qonun: $\\overline{xy} = \\overline{x} + \\overline{y}$.",
+        "incorrect": "Har bir variantda ikkala tomonni hisoblang."
+      },
+      "id": "M03-ML-07-E4",
+      "lesson_id": "M03-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S15",
+        "M03-S16",
+        "M03-L-3.1.3",
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08",
+        "M03-L-TAB-3.1.6"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "three_structures"
+      ],
+      "prompt": "To'plamlar tilida Bul yig'indisi $+$ ga qaysi amal mos keladi (S17)?",
+      "options": [
+        {
+          "text": "Birlashma $\\cup$",
+          "correct": true
+        },
+        {
+          "text": "Kesishma $\\cap$"
+        },
+        {
+          "text": "To'ldiruvchi"
+        },
+        {
+          "text": "Bo'sh to'plam $\\varnothing$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $+ \\leftrightarrow \\vee \\leftrightarrow \\cup$, $\\cdot \\leftrightarrow \\wedge \\leftrightarrow \\cap$, $0 \\leftrightarrow F \\leftrightarrow \\varnothing$, $1 \\leftrightarrow T \\leftrightarrow U$.",
+        "incorrect": "S17 dagi uch tuzilma jadvaliga qarang."
+      },
+      "id": "M03-ML-08-E1",
+      "lesson_id": "M03-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S17",
+        "M03-S18",
+        "M03-L-EX-3.1-09",
+        "M03-L-EX-3.1-10"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "identity_proof",
+        "boolean_identities"
+      ],
+      "prompt": "Ikkinchi yutilish qonuni $x + xy = x$ isbotining qadamlarini to'g'ri tartibga keltiring (3.1-mashqlar, 11).",
+      "steps": [
+        {
+          "expr": "x + xy",
+          "text": "$x + xy$"
+        },
+        {
+          "expr": "x·1 + xy",
+          "text": "$= x\\cdot 1 + xy$ — ayniyat"
+        },
+        {
+          "expr": "x(1 + y)",
+          "text": "$= x(1 + y)$ — taqsimot"
+        },
+        {
+          "expr": "x(y + 1)",
+          "text": "$= x(y + 1)$ — kommutativlik"
+        },
+        {
+          "expr": "x·1",
+          "text": "$= x\\cdot 1$ — dominatsiya"
+        },
+        {
+          "expr": "x",
+          "text": "$= x$ — ayniyat"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu 10-misoldagi isbotning duali — har bir qadamda $+$ va $\\cdot$, $0$ va $1$ almashgan.",
+        "incorrect": "10-misolga qarang: avval $x$ ni $x\\cdot 1$ ko'rinishida yozib, $x$ ni qavsdan tashqariga chiqaramiz."
+      },
+      "id": "M03-ML-08-E2",
+      "lesson_id": "M03-ML-08",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S17",
+        "M03-S18",
+        "M03-L-EX-3.1-09",
+        "M03-L-EX-3.1-10"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "equivalence_chain",
+      "requires": [
+        "identity_proof",
+        "boolean_identities"
+      ],
+      "prompt": "$x(\\overline{x} + y)$ ni ayniyatlar zanjiri bilan $xy$ ga keltiring. Oraliq qadamlarni yozing (har bir qadam oldingisiga ekvivalentligi tekshiriladi).",
+      "steps": [
+        {
+          "expr": "x(x' + y)"
+        },
+        {
+          "expr": "xx' + xy"
+        },
+        {
+          "expr": "0 + xy"
+        },
+        {
+          "expr": "xy"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: taqsimot, nol xossasi ($x\\overline{x} = 0$), ayniyat ($0 + a = a$).",
+        "incorrect": "Qavsni oching (taqsimot), so'ng $x\\overline{x}$ ga qaysi xossa tegishli ekanini eslang."
+      },
+      "id": "M03-ML-08-E3",
+      "lesson_id": "M03-ML-08",
+      "key": {
+        "steps": [
+          "x(x' + y)",
+          "xx' + xy",
+          "0 + xy",
+          "xy"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S17",
+        "M03-S18",
+        "M03-L-EX-3.1-09",
+        "M03-L-EX-3.1-10"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "three_structures",
+        "boolean_identities"
+      ],
+      "prompt": "Mulohazalar mantiqidagi $\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q$ qonuniga mos Bul ayniyatini yozing: $\\overline{xy} = \\;?$ (o'ng tomonda ko'paytma ishlatmang)",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "x' + y'",
+      "forbid_ops": [
+        "and"
+      ],
+      "max_literals": 2,
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: bu Bul algebrasidagi birinchi De Morgan qonuni.",
+        "incorrect": "$\\neg \\to \\overline{\\phantom{x}}$, $\\vee \\to +$, $p \\to x$, $q \\to y$. Masalan: x' + y'"
+      },
+      "id": "M03-ML-08-E4",
+      "lesson_id": "M03-ML-08",
+      "key": {
+        "answer": "x' + y'",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and"
+        ],
+        "column": [
+          "F",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ],
+        "max_literals": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S17",
+        "M03-S18",
+        "M03-L-EX-3.1-09",
+        "M03-L-EX-3.1-10"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "dual"
+      ],
+      "prompt": "$x + \\overline{y}\\cdot 0$ ifodaning duali qaysi?",
+      "options": [
+        {
+          "text": "$x(\\overline{y} + 1)$",
+          "formula": "x(y' + 1)",
+          "correct": true
+        },
+        {
+          "text": "$\\overline{x}(y + 1)$",
+          "formula": "x'(y + 1)"
+        },
+        {
+          "text": "$x + \\overline{y}\\cdot 1$",
+          "formula": "x + y'·1"
+        },
+        {
+          "text": "$x(\\overline{y} + 0)$",
+          "formula": "x(y' + 0)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $+ \\to \\cdot$, $\\cdot \\to +$, $0 \\to 1$; $x$ va $\\overline{y}$ o'zgarmaydi.",
+        "incorrect": "Faqat amallar ($+$, $\\cdot$) va konstantalar ($0$, $1$) almashadi."
+      },
+      "id": "M03-ML-09-E1",
+      "lesson_id": "M03-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S19",
+        "M03-L-3.1.4",
+        "M03-L-EX-3.1-11",
+        "M03-L-EX-3.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "dual"
+      ],
+      "prompt": "$\\overline{x}\\,y + y\\,\\overline{z}$ ifodaning dualini yozing.",
+      "dual_of": "x'y + yz'",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "(x' + y)(y + z')",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: har bir ko'paytma yig'indiga, yig'indi ko'paytmaga aylandi.",
+        "incorrect": "Har bir $ab$ ni $(a + b)$ ga, ular orasidagi $+$ ni ko'paytmaga almashtiring. Masalan: (x' + y)(y + z')"
+      },
+      "id": "M03-ML-09-E2",
+      "lesson_id": "M03-ML-09",
+      "key": {
+        "answer": "(x' + y)(y + z')",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "F",
+          "F",
+          "T",
+          "T",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S19",
+        "M03-L-3.1.4",
+        "M03-L-EX-3.1-11",
+        "M03-L-EX-3.1-12"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "dual"
+      ],
+      "prompt": "Talaba $x + 0$ ning dualini $x\\cdot 0$ deb yozdi. To'g'ri dual qaysi?",
+      "options": [
+        {
+          "text": "$x\\cdot 1$ — talaba $0 \\leftrightarrow 1$ almashtirishni unutgan",
+          "formula": "x·1",
+          "correct": true
+        },
+        {
+          "text": "$x\\cdot 0$ — talaba to'g'ri yozgan",
+          "formula": "x·0"
+        },
+        {
+          "text": "$\\overline{x}\\cdot 1$",
+          "formula": "x'·1"
+        },
+        {
+          "text": "$x + 1$",
+          "formula": "x + 1"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: dualda amal ham, konstanta ham almashadi. Ayniyat qonuni $x + 0 = x$ ning duali $x\\cdot 1 = x$.",
+        "incorrect": "Dual ta'rifi: $+ \\leftrightarrow \\cdot$ **va** $0 \\leftrightarrow 1$."
+      },
+      "id": "M03-ML-09-E3",
+      "lesson_id": "M03-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S19",
+        "M03-L-3.1.4",
+        "M03-L-EX-3.1-11",
+        "M03-L-EX-3.1-12"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "duality_principle"
+      ],
+      "prompt": "Duallik prinsipi bo'yicha $x + yz = (x + y)(x + z)$ ayniyatidan qaysi ayniyat hosil bo'ladi? $x(y + z) = \\;?$",
+      "options": [
+        {
+          "text": "$xy + xz$",
+          "formula": "xy + xz",
+          "correct": true
+        },
+        {
+          "text": "$x + yz$",
+          "formula": "x + yz"
+        },
+        {
+          "text": "$(x + y)(x + z)$",
+          "formula": "(x + y)(x + z)"
+        },
+        {
+          "text": "$xy + z$",
+          "formula": "xy + z"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikkinchi taqsimot qonuni — birinchisining duali. Shuning uchun jadvaldagi qonunlar juft-juft keladi.",
+        "incorrect": "Ayniyatning ikkala tomonining dualini oling: chap tomon $x + yz \\to x(y + z)$; o'ng tomon-chi?"
+      },
+      "id": "M03-ML-09-E4",
+      "lesson_id": "M03-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S19",
+        "M03-L-3.1.4",
+        "M03-L-EX-3.1-11",
+        "M03-L-EX-3.1-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "abstract_boolean_algebra"
+      ],
+      "prompt": "3.1-ta'rifdagi aksiomalar qatoriga qaysilar kiradi? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "Kommutativ qonunlar",
+          "correct": true
+        },
+        {
+          "text": "Distributiv qonunlar",
+          "correct": true
+        },
+        {
+          "text": "Komplement qonunlari $x \\vee \\overline{x} = 1$, $x \\wedge \\overline{x} = 0$",
+          "correct": true
+        },
+        {
+          "text": "Idempotent qonunlar"
+        },
+        {
+          "text": "De Morgan qonunlari"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: idempotentlik, dominatsiya, De Morgan aksioma emas — ular 10 ta aksiomadan isbotlanadi (S20).",
+        "incorrect": "Ta'rifda 5 juft qonun bor: birlik (ayniyat), komplement, assotsiativ, kommutativ, distributiv."
+      },
+      "id": "M03-ML-10-E1",
+      "lesson_id": "M03-ML-10",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S20",
+        "M03-L-3.1.5",
+        "M03-L-DEF-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "abstract_boolean_algebra",
+        "three_structures"
+      ],
+      "prompt": "Universal $U$ to'plamining qism to'plamlari Bul algebrasida $1$ elementiga nima mos keladi?",
+      "options": [
+        {
+          "text": "$U$ ning o'zi",
+          "correct": true
+        },
+        {
+          "text": "Bo'sh to'plam $\\varnothing$"
+        },
+        {
+          "text": "Kesishma amali"
+        },
+        {
+          "text": "Bir elementli to'plam $\\{1\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $A \\cup \\overline{A} = U$ — komplement qonuni $x \\vee \\overline{x} = 1$ ning to'plamlar tilidagi ko'rinishi.",
+        "incorrect": "Komplement qonunini to'plamlar tilida yozing: $A \\cup \\overline{A} = \\;?$"
+      },
+      "id": "M03-ML-10-E2",
+      "lesson_id": "M03-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S20",
+        "M03-L-3.1.5",
+        "M03-L-DEF-01"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "order_steps",
+      "requires": [
+        "abstract_boolean_algebra",
+        "identity_proof"
+      ],
+      "prompt": "Faqat 3.1-ta'rifdagi aksiomalardan foydalanib $x \\vee x = x$ (idempotentlik) isbotini tartibga keltiring (3.1-mashqlar, 26). Bul yozuvida: $x + x = x$.",
+      "steps": [
+        {
+          "expr": "x + x",
+          "text": "$x + x$"
+        },
+        {
+          "expr": "(x + x)·1",
+          "text": "$= (x + x)\\cdot 1$ — birlik (ayniyat) qonuni"
+        },
+        {
+          "expr": "(x + x)(x + x')",
+          "text": "$= (x + x)(x + \\overline{x})$ — komplement qonuni"
+        },
+        {
+          "expr": "x + xx'",
+          "text": "$= x + x\\overline{x}$ — distributiv qonun"
+        },
+        {
+          "expr": "x + 0",
+          "text": "$= x + 0$ — komplement qonuni"
+        },
+        {
+          "expr": "x",
+          "text": "$= x$ — birlik (ayniyat) qonuni"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: faqat aksiomalar ishlatildi, demak idempotentlik har qanday Bul algebrasida o'rinli.",
+        "incorrect": "Hiyla: $x + x$ ni $1$ ga ko'paytirib, $1$ ni $x + \\overline{x}$ bilan almashtiring."
+      },
+      "id": "M03-ML-10-E3",
+      "lesson_id": "M03-ML-10",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S20",
+        "M03-L-3.1.5",
+        "M03-L-DEF-01"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "table_to_formula"
+      ],
+      "prompt": "Faqat $x = 0,\\ y = 1,\\ z = 1$ da 1 ga teng bo'ladigan ko'paytma qaysi?",
+      "options": [
+        {
+          "text": "$\\overline{x}\\,y\\,z$",
+          "formula": "x'yz",
+          "correct": true
+        },
+        {
+          "text": "$x\\,\\overline{y}\\,\\overline{z}$",
+          "formula": "xy'z'"
+        },
+        {
+          "text": "$\\overline{x}\\,\\overline{y}\\,z$",
+          "formula": "x'y'z"
+        },
+        {
+          "text": "$\\overline{x} + y + z$",
+          "formula": "x' + y + z"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $1$ — o'zgaruvchining o'zi, $0$ — uning komplementi.",
+        "incorrect": "Qoida: qiymati 1 bo'lgan o'zgaruvchi o'zicha, 0 bo'lgani komplement bilan kiradi."
+      },
+      "id": "M03-ML-11-E1",
+      "lesson_id": "M03-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S21",
+        "M03-S22",
+        "M03-S23",
+        "M03-L-3.2",
+        "M03-L-3.2.1",
+        "M03-L-EX-3.2-13",
+        "M03-L-TAB-3.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "table_to_formula"
+      ],
+      "prompt": "Faqat $x = 1,\\ y = 1,\\ z = 0$ da 1 ga teng bo'ladigan ko'paytmani yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "xyz'",
+      "form": "minterm",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $xy\\overline{z}$ faqat shu holda 1.",
+        "incorrect": "Har bir o'zgaruvchidan bittadan literal: 1 → $x$, 0 → $x'$. Masalan: xyz'"
+      },
+      "id": "M03-ML-11-E2",
+      "lesson_id": "M03-ML-11",
+      "key": {
+        "answer": "xyz'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "form": "minterm"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S21",
+        "M03-S22",
+        "M03-S23",
+        "M03-L-3.2",
+        "M03-L-3.2.1",
+        "M03-L-EX-3.2-13",
+        "M03-L-TAB-3.2.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "table_to_formula"
+      ],
+      "prompt": "$H(x,y,z)$ funksiya faqat $(x,y,z) = (1,0,0)$ va $(0,1,1)$ da 1 ga teng. $H$ ni ifodalovchi Bul ifodani ko'paytmalar yig'indisi ko'rinishida yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "xy'z' + x'yz",
+      "form": "minterm_sum",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: har bir „1” satriga bitta ko'paytma, so'ng ularning yig'indisi (13-misoldagi $G$ kabi).",
+        "incorrect": "Har bir satr uchun alohida ko'paytma tuzing va ularni $+$ bilan birlashtiring."
+      },
+      "id": "M03-ML-11-E3",
+      "lesson_id": "M03-ML-11",
+      "key": {
+        "answer": "xy'z' + x'yz",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "F",
+          "F",
+          "T",
+          "T",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "form": "minterm_sum"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S21",
+        "M03-S22",
+        "M03-S23",
+        "M03-L-3.2",
+        "M03-L-3.2.1",
+        "M03-L-EX-3.2-13",
+        "M03-L-TAB-3.2.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "table_to_formula"
+      ],
+      "prompt": "Talaba 13-misoldagi $G$ ni $G = xy\\overline{z}\\cdot\\overline{x}y\\overline{z}$ (ko'paytma) deb yozdi. To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: ikki turli satr ko'paytmalari hech qachon bir vaqtda 1 bo'lmaydi, ularning ko'paytmasi doim 0. Kerakli amal — yig'indi.",
+        "incorrect": "$G$ ikki holatning **istalgan birida** 1 bo'lishi kerak — bu „yoki”, ya'ni $+$."
+      },
+      "id": "M03-ML-11-E4",
+      "lesson_id": "M03-ML-11",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S21",
+        "M03-S22",
+        "M03-S23",
+        "M03-L-3.2",
+        "M03-L-3.2.1",
+        "M03-L-EX-3.2-13",
+        "M03-L-TAB-3.2.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "minterm",
+        "literal"
+      ],
+      "prompt": "Qaysilari $x, y, z$ o'zgaruvchilar uchun minterm?",
+      "categories": [
+        "minterm",
+        "minterm emas"
+      ],
+      "items": [
+        {
+          "text": "$x\\overline{y}z$",
+          "formula": "xy'z",
+          "answer": "minterm"
+        },
+        {
+          "text": "$\\overline{x}\\,\\overline{y}\\,\\overline{z}$",
+          "formula": "x'y'z'",
+          "answer": "minterm"
+        },
+        {
+          "text": "$yz$",
+          "formula": "yz",
+          "answer": "minterm emas"
+        },
+        {
+          "text": "$x + y + z$",
+          "formula": "x + y + z",
+          "answer": "minterm emas"
+        },
+        {
+          "text": "$x\\overline{x}yz$",
+          "formula": "xx'yz",
+          "answer": "minterm emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: mintermda har bir o'zgaruvchidan **aynan bitta** literal bo'ladi.",
+        "incorrect": "3.2-ta'rif: $y_1y_2y_3$, bunda har bir $y_i$ — $x_i$ yoki $\\overline{x_i}$."
+      },
+      "id": "M03-ML-12-E1",
+      "lesson_id": "M03-ML-12",
+      "key": {
+        "answers": [
+          "minterm",
+          "minterm",
+          "minterm emas",
+          "minterm emas",
+          "minterm emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S24",
+        "M03-L-DEF-02",
+        "M03-L-EX-3.2-14",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "minterm"
+      ],
+      "prompt": "$x_1 = 1,\\ x_2 = 0,\\ x_3 = 0,\\ x_4 = 1$ bo'lganda 1 ga, boshqa hollarda 0 ga teng bo'ladigan mintermni yozing. (O'zgaruvchilarni x1, x2, x3, x4 deb yozing.)",
+      "variables": [
+        "x1",
+        "x2",
+        "x3",
+        "x4"
+      ],
+      "answer": "x1x2'x3'x4",
+      "form": "minterm",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $x_1\\overline{x_2}\\,\\overline{x_3}\\,x_4$ (14-misol kabi).",
+        "incorrect": "Qiymati 0 bo'lgan o'zgaruvchilarni komplement bilan oling. Masalan: x1x2'x3'x4"
+      },
+      "id": "M03-ML-12-E2",
+      "lesson_id": "M03-ML-12",
+      "key": {
+        "answer": "x1x2'x3'x4",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ],
+        "form": "minterm"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S24",
+        "M03-L-DEF-02",
+        "M03-L-EX-3.2-14",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "minterm"
+      ],
+      "prompt": "4 ta o'zgaruvchi ($w, x, y, z$) uchun nechta turli minterm bor?",
+      "answer": 16,
+      "feedback": {
+        "correct": "To'g'ri: har bir minterm jadvalning aynan bitta satriga mos keladi — $2^4 = 16$.",
+        "incorrect": "Har bir o'zgaruvchi uchun 2 ta tanlov ($x$ yoki $\\overline{x}$)."
+      },
+      "id": "M03-ML-12-E3",
+      "lesson_id": "M03-ML-12",
+      "key": {
+        "answer": 16
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S24",
+        "M03-L-DEF-02",
+        "M03-L-EX-3.2-14",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "dnf"
+      ],
+      "prompt": "$F(x,y) = x + y$ ning ko'paytmalar yig'indisi (DNSh) ko'rinishini yozing.",
+      "formula": "x + y",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "xy + xy' + x'y",
+      "form": "minterm_sum",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $x + y = 1$ uchta satrda — $11$, $10$, $01$ — demak uchta minterm.",
+        "incorrect": "Jadvalda $x + y = 1$ bo'lgan satrlarni toping va har biri uchun minterm yozing."
+      },
+      "id": "M03-ML-12-E4",
+      "lesson_id": "M03-ML-12",
+      "key": {
+        "answer": "xy + xy' + x'y",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ],
+        "form": "minterm_sum"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S24",
+        "M03-L-DEF-02",
+        "M03-L-EX-3.2-14",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "dnf",
+        "boolean_identities"
+      ],
+      "prompt": "$F = (x + y)z$ ning DNSh ini ayniyatlar bilan topish qadamlarini tartibga keltiring (15-misol kabi).",
+      "steps": [
+        {
+          "expr": "(x + y)z",
+          "text": "$(x + y)z$"
+        },
+        {
+          "expr": "xz + yz",
+          "text": "$= xz + yz$ — taqsimot"
+        },
+        {
+          "expr": "x(y + y')z + (x + x')yz",
+          "text": "$= x(y + \\overline{y})z + (x + \\overline{x})yz$ — ayniyat va birlik xossasi"
+        },
+        {
+          "expr": "xyz + xy'z + xyz + x'yz",
+          "text": "$= xyz + x\\overline{y}z + xyz + \\overline{x}yz$ — taqsimot"
+        },
+        {
+          "expr": "xyz + xy'z + x'yz",
+          "text": "$= xyz + x\\overline{y}z + \\overline{x}yz$ — idempotentlik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir hadga yetishmayotgan o'zgaruvchini $(v + \\overline{v}) = 1$ ko'rinishida kiritamiz.",
+        "incorrect": "Avval qavsni oching, so'ng har bir hadni yetishmayotgan o'zgaruvchi bilan „to'ldiring”."
+      },
+      "id": "M03-ML-13-E1",
+      "lesson_id": "M03-ML-13",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S25",
+        "M03-L-EX-3.2-15",
+        "M03-L-TAB-3.2.2",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "dnf"
+      ],
+      "prompt": "$F(x,y,z) = \\overline{x}(y + z)$ ning DNSh ini toping.",
+      "formula": "x'(y + z)",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "x'yz + x'yz' + x'y'z",
+      "form": "minterm_sum",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = 1$ satrlar $011$, $010$, $001$.",
+        "incorrect": "$x = 0$ bo'lishi shart va $y + z = 1$. Bunday satrlar nechta?"
+      },
+      "id": "M03-ML-13-E2",
+      "lesson_id": "M03-ML-13",
+      "key": {
+        "answer": "x'yz + x'yz' + x'y'z",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "F",
+          "F",
+          "F",
+          "T",
+          "T",
+          "T",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "form": "minterm_sum"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S25",
+        "M03-L-EX-3.2-15",
+        "M03-L-TAB-3.2.2",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "cnf_maxterm"
+      ],
+      "prompt": "Faqat $x = 0,\\ y = 1,\\ z = 1$ da 0 ga teng bo'ladigan makstermni yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "x + y' + z'",
+      "form": "maxterm",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: yig'indi 0 bo'lishi uchun har bir qo'shiluvchi 0: $x = 0$, $\\overline{y} = 0$, $\\overline{z} = 0$.",
+        "incorrect": "Makstermda mintermga teskari qoida: $x_i = 0 \\to x_i$, $x_i = 1 \\to \\overline{x_i}$. Masalan: x + y' + z'"
+      },
+      "id": "M03-ML-13-E3",
+      "lesson_id": "M03-ML-13",
+      "key": {
+        "answer": "x + y' + z'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "T",
+          "F",
+          "T",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "form": "maxterm"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S25",
+        "M03-L-EX-3.2-15",
+        "M03-L-TAB-3.2.2",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "cnf_maxterm"
+      ],
+      "prompt": "$F(x,y) = xy$ ni makstermlar ko'paytmasi (KNSh) ko'rinishida yozing.",
+      "formula": "xy",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "(x' + y)(x + y')(x + y)",
+      "form": "maxterm_product",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = 0$ satrlar $10$, $01$, $00$ — har biriga bitta maksterm.",
+        "incorrect": "$F = 0$ bo'lgan har bir satr uchun maksterm yozib, ularni ko'paytiring."
+      },
+      "id": "M03-ML-13-E4",
+      "lesson_id": "M03-ML-13",
+      "key": {
+        "answer": "(x' + y)(x + y')(x + y)",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ],
+        "form": "maxterm_product"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S25",
+        "M03-L-EX-3.2-15",
+        "M03-L-TAB-3.2.2",
+        "M03-L-3.2.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "functional_completeness"
+      ],
+      "prompt": "Qaysi amallar to'plamlari funksional to'liq? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$\\{\\cdot,\\ +,\\ \\overline{\\phantom{x}}\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{\\cdot,\\ \\overline{\\phantom{x}}\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{+,\\ \\overline{\\phantom{x}}\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{+,\\ \\cdot\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: De Morgan bilan $+$ yoki $\\cdot$ ni yo'qotish mumkin, lekin komplementsiz $\\overline{x}$ ni hosil qilib bo'lmaydi.",
+        "incorrect": "S26 ga qarang: qaysi to'plamda komplement yo'q?"
+      },
+      "id": "M03-ML-14-E1",
+      "lesson_id": "M03-ML-14",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S26",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "functional_completeness"
+      ],
+      "prompt": "$x + \\overline{y}$ ni faqat ko'paytma va komplement yordamida yozing ($+$ ishlatmang).",
+      "formula": "x + y'",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "(x'y)'",
+      "forbid_ops": [
+        "or",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $x + \\overline{y} = \\overline{\\overline{x}\\,\\overline{\\overline{y}}} = \\overline{\\overline{x}y}$.",
+        "incorrect": "$a + b = \\overline{\\overline{a}\\,\\overline{b}}$ ni $a = x$, $b = \\overline{y}$ bilan qo'llang. Masalan: (x'y)'"
+      },
+      "id": "M03-ML-14-E2",
+      "lesson_id": "M03-ML-14",
+      "key": {
+        "answer": "(x'y)'",
+        "match": "equivalent",
+        "forbid_ops": [
+          "nand",
+          "nor",
+          "or",
+          "xor"
+        ],
+        "column": [
+          "T",
+          "T",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S26",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "functional_completeness"
+      ],
+      "prompt": "$xy\\overline{z}$ ni faqat yig'indi va komplement yordamida yozing (ko'paytma ishlatmang).",
+      "formula": "xyz'",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "(x' + y' + z)'",
+      "forbid_ops": [
+        "and",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: umumlashgan De Morgan: $xy\\overline{z} = \\overline{\\overline{x} + \\overline{y} + z}$.",
+        "incorrect": "$abc = \\overline{\\overline{a} + \\overline{b} + \\overline{c}}$ va $\\overline{\\overline{z}} = z$. Masalan: (x' + y' + z)'"
+      },
+      "id": "M03-ML-14-E3",
+      "lesson_id": "M03-ML-14",
+      "key": {
+        "answer": "(x' + y' + z)'",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and",
+          "nand",
+          "nor",
+          "xor"
+        ],
+        "column": [
+          "F",
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S26",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "functional_completeness"
+      ],
+      "prompt": "Talaba: „Faqat $+$ va $\\cdot$ dan foydalanib, $x$ ning o'zidan $\\overline{x}$ ni hosil qiluvchi ifoda yozish mumkin.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: faqat $+$ va $\\cdot$ dan tuzilgan har qanday ifoda $x = 1$ da 1 ga teng, $\\overline{x}$ esa 0 (S26).",
+        "incorrect": "$x = 1$ ni qo'yib ko'ring: $1 + 1$, $1\\cdot 1$ — natija nima bo'ladi?"
+      },
+      "id": "M03-ML-14-E4",
+      "lesson_id": "M03-ML-14",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S26",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "nand_nor"
+      ],
+      "prompt": "$(0 \\mid 1) \\downarrow (1 \\mid 1)$ ni hisoblang (0 yoki 1).",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $0 \\mid 1 = 1$, $1 \\mid 1 = 0$, $1 \\downarrow 0 = 0$.",
+        "incorrect": "Avval ikkala qavsni (NAND) hisoblang, so'ng NOR ni."
+      },
+      "id": "M03-ML-15-E2",
+      "lesson_id": "M03-ML-15",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S27",
+        "M03-S28",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "nand_nor"
+      ],
+      "prompt": "$\\overline{x} + y$ ni faqat NAND ($\\mid$) amali orqali yozing. (Klaviaturadagi | belgisidan foydalaning.)",
+      "formula": "x' + y",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "x | (y | y)",
+      "forbid_ops": [
+        "not",
+        "and",
+        "or",
+        "xor",
+        "nor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $\\overline{x} + y = \\overline{x\\overline{y}} = x \\mid \\overline{y} = x \\mid (y \\mid y)$.",
+        "incorrect": "De Morgan: $\\overline{x} + y = \\overline{x\\,\\overline{y}}$ — bu $x$ va $\\overline{y}$ ning NAND i. $\\overline{y}$ ni qanday yozamiz? Masalan: x | (y | y)"
+      },
+      "id": "M03-ML-15-E3",
+      "lesson_id": "M03-ML-15",
+      "key": {
+        "answer": "x | (y | y)",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and",
+          "nor",
+          "not",
+          "or",
+          "xor"
+        ],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S27",
+        "M03-S28",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "nand_nor"
+      ],
+      "prompt": "$x\\overline{y}$ ni faqat NOR ($\\downarrow$) amali orqali yozing.",
+      "formula": "xy'",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "(x ↓ x) ↓ y",
+      "forbid_ops": [
+        "not",
+        "and",
+        "or",
+        "xor",
+        "nand"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $x\\overline{y} = \\overline{\\overline{x} + y} = \\overline{x} \\downarrow y = (x \\downarrow x) \\downarrow y$.",
+        "incorrect": "De Morgan: $x\\overline{y} = \\overline{\\overline{x} + y}$ — bu $\\overline{x}$ va $y$ ning NOR i. Masalan: (x ↓ x) ↓ y"
+      },
+      "id": "M03-ML-15-E4",
+      "lesson_id": "M03-ML-15",
+      "key": {
+        "answer": "(x ↓ x) ↓ y",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and",
+          "nand",
+          "not",
+          "or",
+          "xor"
+        ],
+        "column": [
+          "F",
+          "T",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S27",
+        "M03-S28",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "nand_nor"
+      ],
+      "prompt": "Talaba: „$x \\mid y$ (NAND) — bu $\\overline{x}\\,\\overline{y}$.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $x \\mid y = \\overline{xy} = \\overline{x} + \\overline{y}$ (De Morgan). $\\overline{x}\\,\\overline{y}$ esa NOR ga teng.",
+        "incorrect": "$x = 1, y = 0$ ni qo'ying: $\\overline{1\\cdot 0} = 1$, $\\overline{1}\\cdot\\overline{0} = 0$."
+      },
+      "id": "M03-ML-15-E5",
+      "lesson_id": "M03-ML-15",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S27",
+        "M03-S28",
+        "M03-L-3.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "majority_circuit",
+        "boolean_identities"
+      ],
+      "prompt": "Qoida o'zgardi: eshik faqat menejer ($A$) ruxsat berganda **va** qolgan ikkitadan kamida bittasi ($B$ yoki $C$) ruxsat berganda ochiladi. $F$ ni eng qisqa ko'rinishda yozing (ko'pi bilan 3 ta harf).",
+      "variables": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "A(B + C)",
+      "max_literals": 3,
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = A(B + C) = AB + AC$ — DNSh $ABC + AB\\overline{C} + A\\overline{B}C$ ni soddalashtirsak ham shu chiqadi.",
+        "incorrect": "„$A$ va ($B$ yoki $C$)” ni Bul tiliga o'giring. Masalan: A(B + C)"
+      },
+      "id": "M03-ML-17-E2",
+      "lesson_id": "M03-ML-17",
+      "key": {
+        "answer": "A(B + C)",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "A",
+          "B",
+          "C"
+        ],
+        "max_literals": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S31",
+        "M03-S32",
+        "M03-S33"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "majority_circuit",
+        "nand_nor"
+      ],
+      "prompt": "Talaba faqat NAND sxemasida oxirgi 3 kirishli NAND o'rniga AND qo'ydi: $\\overline{AB}\\cdot\\overline{AC}\\cdot\\overline{BC}$. Chiqishda nima hosil bo'ladi?",
+      "options": [
+        {
+          "text": "Majoritar funksiyaning komplementi $\\overline{F}$",
+          "formula": "(AB)'(AC)'(BC)'",
+          "correct": true
+        },
+        {
+          "text": "Majoritar funksiyaning o'zi $F$",
+          "formula": "AB + AC + BC"
+        },
+        {
+          "text": "$A + B + C$",
+          "formula": "A + B + C"
+        },
+        {
+          "text": "$ABC$",
+          "formula": "ABC"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: De Morgan bo'yicha $\\overline{AB}\\cdot\\overline{AC}\\cdot\\overline{BC} = \\overline{AB + AC + BC}$ — eshik teskari ishlaydi.",
+        "incorrect": "S32 dagi De Morgan izohiga qarang: oxirgi NAND aynan yakuniy komplementni beradi."
+      },
+      "id": "M03-ML-17-E3",
+      "lesson_id": "M03-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S31",
+        "M03-S32",
+        "M03-S33"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "karnaugh_preview"
+      ],
+      "prompt": "Karno xaritasida (S33) $AB$ qatorlari nega $00, 01, 11, 10$ tartibida yoziladi?",
+      "options": [
+        {
+          "text": "Qo'shni kataklar bitta bitda farq qilishi uchun (Grey kodi)",
+          "correct": true
+        },
+        {
+          "text": "Bu ikkilik sanoqdagi o'sish tartibi"
+        },
+        {
+          "text": "Jadval chiroyli ko'rinishi uchun, tartib ahamiyatsiz"
+        },
+        {
+          "text": "$F = 1$ kataklar yuqorida turishi uchun"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shunda qo'shni „1” larni guruhlaganda bitta o'zgaruvchi yo'qoladi.",
+        "incorrect": "$01$ va $11$, $11$ va $10$ ni solishtiring: nechta bit farq qiladi?"
+      },
+      "id": "M03-ML-17-E4",
+      "lesson_id": "M03-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S31",
+        "M03-S32",
+        "M03-S33"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "majority_circuit",
+        "dnf"
+      ],
+      "prompt": "„To'rtdan uch” qoidasi: $F(A,B,C,D) = 1 \\iff$ kamida uchta kirish 1 ga teng. $F$ ning DNSh i nechta mintermdan iborat?",
+      "answer": 5,
+      "feedback": {
+        "correct": "To'g'ri: uchtasi 1 bo'lgan 4 ta satr va hammasi 1 bo'lgan 1 ta satr.",
+        "incorrect": "4 ta o'zgaruvchidan aynan 3 tasi 1 bo'lgan nechta satr bor? Hammasi 1 bo'lgan satr-chi?"
+      },
+      "id": "M03-ML-17-E5",
+      "lesson_id": "M03-ML-17",
+      "key": {
+        "answer": 5
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M03-S31",
+        "M03-S32",
+        "M03-S33"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "function_count",
+        "dnf",
+        "functional_completeness",
+        "nand_nor",
+        "boolean_identities"
+      ],
+      "prompt": "Qaysi tasdiqlar to'g'ri? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$\\{\\mid\\}$ (faqat NAND) funksional to'liq",
+          "correct": true
+        },
+        {
+          "text": "Har qanday Bul funksiyasini mintermlar yig'indisi ko'rinishida yozish mumkin",
+          "correct": true
+        },
+        {
+          "text": "Bul algebrasida $x + yz = (x + y)(x + z)$",
+          "correct": true
+        },
+        {
+          "text": "$n$-darajali Bul funksiyalari soni $2^n$"
+        },
+        {
+          "text": "$\\{+,\\ \\cdot\\}$ funksional to'liq"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Funksiyalar soni $2^{2^n}$; $\\{+, \\cdot\\}$ bilan komplementni hosil qilib bo'lmaydi.",
+        "incorrect": "S36 dagi xulosani qayta o'qing."
+      },
+      "id": "M03-ML-19-E1",
+      "lesson_id": "M03-ML-19",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S36",
+        "M03-S37",
+        "M03-S38",
+        "M03-S39",
+        "M03-S40"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "project",
+      "requires": [
+        "majority_circuit",
+        "dnf",
+        "nand_nor"
+      ],
+      "prompt": "**Mini-loyiha (S38, juftlikda, 1 hafta):** „to'rtdan uch” qoidasi bilan ishlaydigan ovoz berish qurilmasini loyihalang: qiymatlar jadvali, DNSh, soddalashtirilgan ifoda va faqat NAND sxemasi. Shuningdek: 3.1-mashqlar 1–6, 9–16; 3.2-mashqlar 1–4, 7–8, 14–15, 19.",
+      "rubric": [
+        "Qiymatlar jadvali to'liq (16 satr) va to'g'ri (2 ball)",
+        "DNSh to'g'ri tuzilgan (5 ta minterm) (2 ball)",
+        "Soddalashtirish har bir qadamda ayniyat nomi bilan asoslangan (3 ball)",
+        "Faqat NAND sxemasi chizilgan va De Morgan bilan asoslangan (2 ball)",
+        "Sxema kamida 3 ta satrda qo'lda tekshirilgan (1 ball)"
+      ],
+      "feedback": {
+        "correct": "Ishingiz o'qituvchiga yuboriladi.",
+        "incorrect": "Ishingiz o'qituvchiga yuboriladi."
+      },
+      "id": "M03-ML-19-E2",
+      "lesson_id": "M03-ML-19",
+      "key": {
+        "manual": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M03-S36",
+        "M03-S37",
+        "M03-S38",
+        "M03-S39",
+        "M03-S40"
+      ]
+    }
+  ]
+}

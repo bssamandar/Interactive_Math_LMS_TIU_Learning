@@ -1,0 +1,32 @@
+{
+  "id": "M03-IC-07",
+  "type": "formula-compare",
+  "title": "x + y ni bitta amal bilan yozish",
+  "purpose": "Sheffer (NAND) va Pirs (NOR) ifodalarini x + y bilan solishtirish; x | y va x ↓ y ning o'zi esa boshqa funksiyalar.",
+  "config": {
+    "dialect": "boolean",
+    "base": "x + y",
+    "formulas": [
+      {
+        "label": "Sheffer",
+        "formula": "(x | x) | (y | y)"
+      },
+      {
+        "label": "Pirs",
+        "formula": "(x ↓ y) ↓ (x ↓ y)"
+      },
+      {
+        "label": "NAND",
+        "formula": "x | y"
+      },
+      {
+        "label": "NOR",
+        "formula": "x ↓ y"
+      }
+    ]
+  },
+  "source_refs": [
+    "M03-S27",
+    "M03-L-3.2.2"
+  ]
+}

@@ -6,7 +6,8 @@ process.stdin.on('data', (d) => (buf += d)).on('end', () => {
     try {
       const vars = L.variables(f, dialect);
       const order = dialect === 'boolean' ? 'binary' : 'textbook';
-      return { str: L.toStr(f, false, dialect), full: L.toStr(f, true, dialect), vars, col: L.column(f, vars, dialect, order).map((b) => (b ? 1 : 0)) };
+      return { str: L.toStr(f, false, dialect), full: L.toStr(f, true, dialect), vars, col: L.column(f, vars, dialect, order).map((b) => (b ? 1 : 0)), lits: L.literalCount(f, dialect),
+        dnf: dialect === 'boolean' ? L.normalFormProblem(f, vars, 'minterm_sum', dialect) === null : null };
     } catch (e) { return { error: true }; }
   });
   process.stdout.write(JSON.stringify(out));
