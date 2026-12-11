@@ -61,9 +61,10 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
         r"\\setcounter\{chapter\}\{(\d+)\}|\\chapter\*?\{|\\section(\*?)\{|\\subsection(\*?)\{|"
         r"\\begin\{definitionbox\}\{([^}]*)\}|\\begin\{examplebox\}\{([^}]*)\}|"
         r"\\captionof\{(table|figure)\}|\\caption(\*?)(?=\{)|\\marginlink\{|\\includegraphics(\[[^\]]*\])?\{([^}]*)\}|"
-        r"\\begin\{(tikzpicture|circuitikz)\}")
+        r"\\begin\{(tikzpicture|circuitikz)\}|\\begin\{definition\}")
     sec = sub = 0
     tab = fig = 0
+    plain_def = 0          # \begin{definition} (theorem-style, numbered per chapter: "3.1", "3.2")
     in_exercises = None
     out: List[str] = []
     pos = 0
@@ -89,7 +90,7 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
             end = _balanced(body, mt.end() - 1)
             chapter += 1
             title = body[mt.end():end - 1]
-            out.append(f"\n\n@@H1 {chapter}-BOB. {title}@@\n\n")
+            out.append(f"\n\n@@H1 {chapter}-BOB. {title} CHANCHOR{module_id}-L-CH{chapter}@@\n\n")
             pos = end
             continue
         if g.startswith("\\section"):
@@ -118,6 +119,16 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
             index["sections"].append({"id": sid, "label": label(sec, sub), "title": _plain(title), "level": 3})
             out.append(f"\n\n@@H3 {sid}::{label(sec, sub)} {title}@@\n\n")
             pos = end
+            continue
+        if g == "\\begin{definition}":
+            plain_def += 1
+            n = f"{chapter}.{plain_def}" if chapter else str(plain_def)
+            did = f"{module_id}-L-DEF-{plain_def:02d}"
+            close = body.find("\\end{definition}", mt.end())
+            index["definitions"].append({"id": did, "number": n, "section": label(sec), "subsection": label(sec, sub) if sub else None,
+                                         "text": _plain(body[mt.end():close])})
+            out.append(f"\n\n@@DEF {did}::{n}@@\n\n")
+            pos = mt.end()
             continue
         if g.startswith("\\begin{definitionbox}"):
             n = mt.group(4)
@@ -190,7 +201,7 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
 
     s = "".join(out)
     # exercises: "Mashqlar" lists keep their own enumerate numbering
-    s = s.replace("\\qed", " ∎").replace("\\end{definitionbox}", "\n\n@@ENDBOX@@\n\n").replace("\\end{examplebox}", "\n\n@@ENDBOX@@\n\n")
+    s = s.replace("\\qed", " ∎").replace("\\end{definitionbox}", "\n\n@@ENDBOX@@\n\n").replace("\\end{examplebox}", "\n\n@@ENDBOX@@\n\n").replace("\\end{definition}", "\n\n@@ENDBOX@@\n\n")
     s = re.sub(r"\\begin\{wrapfigure\}(\[[^\]]*\])?\{[^}]*\}\{[^}]*\}", "", s).replace("\\end{wrapfigure}", "")
     s = re.sub(r"\\noindent\{\\fontsize\{[^}]*\}\{[^}]*\}\\selectfont\\color\{[^}]*\}\s*([A-Za-z])\}", r"\1", s)
     s = re.sub(r"\\textcolor\{[^}]*\}", "", s)
@@ -231,7 +242,7 @@ def _post(md: str, index) -> str:
         ident, title = m.group(1).split("::", 1)
         return f'\n{"#" * level} {title.strip()} <a id="{ident}"></a>\n'
 
-    md = re.sub(r"@@H1 (.*?)@@", lambda m: f"\n# {m.group(1).strip()}\n", md)
+    md = re.sub(r"@@H1 (.*?)@@", lambda m: "\n# " + re.sub(r"\s*CHANCHOR(\S+)", lambda a: f' <a id="{a.group(1)}"></a>', m.group(1).strip()) + "\n", md)
     md = re.sub(r"@@H2 (.*?)@@", lambda m: h(2, m), md)
     md = re.sub(r"@@H3 (.*?)@@", lambda m: h(3, m), md)
     md = re.sub(r"@@DEF (.*?)::(.*?)@@", lambda m: f'\n<a id="{m.group(1)}"></a>\n> **Ta\'rif {m.group(2)}.**', md)

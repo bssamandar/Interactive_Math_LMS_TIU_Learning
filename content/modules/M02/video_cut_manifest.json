@@ -1,0 +1,476 @@
+{
+  "module": "M02",
+  "original_video": {
+    "id": "M02-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M02-SEG-01",
+      "video_id": "M02-VID-01",
+      "title": "Kirish: nega ekvivalentlik kerak?",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S01",
+        "M02-S02",
+        "M02-S03",
+        "M02-S04"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.1"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-01.vtt",
+      "exercise_ids": [
+        "M02-ML-01-E1",
+        "M02-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-02",
+      "video_id": "M02-VID-02",
+      "title": "Tavtologiya, ziddiyat, kontingensiya",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07"
+      ],
+      "lecture_refs": [
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ],
+      "learning_outcomes": [
+        "M02-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-02.vtt",
+      "exercise_ids": [
+        "M02-ML-02-E1",
+        "M02-ML-02-E2",
+        "M02-ML-02-E3",
+        "M02-ML-02-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-03",
+      "video_id": "M02-VID-03",
+      "title": "Mantiqiy ekvivalentlik va De Morgan qonunlari",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-03.vtt",
+      "exercise_ids": [
+        "M02-ML-03-E1",
+        "M02-ML-03-E2",
+        "M02-ML-03-E3",
+        "M02-ML-03-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-04",
+      "video_id": "M02-VID-04",
+      "title": "Shartli–dizyunksiya ekvivalentligi va distributivlik",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S11",
+        "M02-S12"
+      ],
+      "lecture_refs": [
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ],
+      "learning_outcomes": [
+        "M02-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-04.vtt",
+      "exercise_ids": [
+        "M02-ML-04-E1",
+        "M02-ML-04-E2",
+        "M02-ML-04-E3",
+        "M02-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-05",
+      "video_id": "M02-VID-05",
+      "title": "Muhim mantiqiy ekvivalentliklar",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15"
+      ],
+      "lecture_refs": [
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-05.vtt",
+      "exercise_ids": [
+        "M02-ML-05-E1",
+        "M02-ML-05-E2",
+        "M02-ML-05-E3",
+        "M02-ML-05-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-06",
+      "video_id": "M02-VID-06",
+      "title": "De Morgan qonunlari bilan inkor yozish",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ],
+      "learning_outcomes": [
+        "M02-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-06.vtt",
+      "exercise_ids": [
+        "M02-ML-06-E1",
+        "M02-ML-06-E2",
+        "M02-ML-06-E3",
+        "M02-ML-06-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-07",
+      "video_id": "M02-VID-07",
+      "title": "V-1. Tavtologiya, ziddiyat va De Morgan (faqat video)",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S19",
+        "M02-S20"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M02-LO1",
+        "M02-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-07.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M02-SEG-08",
+      "video_id": "M02-VID-08",
+      "title": "Yangi ekvivalentliklar: qonunlar zanjiri",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ],
+      "learning_outcomes": [
+        "M02-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-08.vtt",
+      "exercise_ids": [
+        "M02-ML-08-E1",
+        "M02-ML-08-E2",
+        "M02-ML-08-E3",
+        "M02-ML-08-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-09",
+      "video_id": "M02-VID-09",
+      "title": "V-2. Ekvivalentliklar zanjiri (faqat video)",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S25",
+        "M02-S26"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-09.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M02-SEG-10",
+      "video_id": "M02-VID-10",
+      "title": "Bajariluvchanlik",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ],
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-10.vtt",
+      "exercise_ids": [
+        "M02-ML-10-E1",
+        "M02-ML-10-E2",
+        "M02-ML-10-E3",
+        "M02-ML-10-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-11",
+      "video_id": "M02-VID-11",
+      "title": "Bajariluvchanlik tatbiqlari: n-ferz masalasi",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ],
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-11.vtt",
+      "exercise_ids": [
+        "M02-ML-11-E1",
+        "M02-ML-11-E2",
+        "M02-ML-11-E3",
+        "M02-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-12",
+      "video_id": "M02-VID-12",
+      "title": "Sudoku — SAT modeli",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S33",
+        "M02-S34"
+      ],
+      "lecture_refs": [
+        "M02-L-EX-1.1-11",
+        "M02-L-FIG-1.1.2"
+      ],
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-12.vtt",
+      "exercise_ids": [
+        "M02-ML-12-E1",
+        "M02-ML-12-E2",
+        "M02-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-13",
+      "video_id": "M02-VID-13",
+      "title": "Nega rostlik jadvali yetarli emas? Amaliy keys",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S35",
+        "M02-S36"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.7"
+      ],
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-13.vtt",
+      "exercise_ids": [
+        "M02-ML-13-E1",
+        "M02-ML-13-E2",
+        "M02-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M02-SEG-14",
+      "video_id": "M02-VID-14",
+      "title": "V-3. Bajariluvchanlik va n-ferz (faqat video)",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S37",
+        "M02-S38"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M02-LO5",
+        "M02-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-14.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M02-SEG-15",
+      "video_id": "M02-VID-15",
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "source_video": "M02-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M02-S39",
+        "M02-S40",
+        "M02-S41",
+        "M02-S42",
+        "M02-S43"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M02-VID-15.vtt",
+      "exercise_ids": [
+        "M02-ML-15-E1",
+        "M02-ML-15-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

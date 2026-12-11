@@ -23,7 +23,7 @@
     inp.addEventListener('input', () => onInput(inp.value));
     const keys = dialect === 'logic'
       ? OPS_KEYS.map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k))
-      : ["'", '+', '·', '(', ')', '0', '1'].map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k));
+      : ["'", '+', '·', '⊕', '|', '↓', '(', ')', '0', '1'].map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k));
     return { el: h('div', { class: 'formula-box' }, inp, h('div', { class: 'keys' }, keys)), input: inp };
   }
   function insertAt(inp, s) {
@@ -45,7 +45,7 @@
       out.innerHTML = ''; msg.textContent = '';
       if (!text.trim()) return;
       let tt;
-      try { tt = L.truthTable(text, null, dialect, dialect === 'boolean' ? 'binary' : 'textbook'); }
+      try { tt = L.truthTable(text, null, dialect, 'textbook'); }
       catch (e) { msg.textContent = e.message; msg.className = 'msg err'; return; }
       const bits = dialect === 'boolean';
       const head = h('tr', {}, tt.variables.map((v) => h('th', { class: 'var' }, v)), tt.columns.map((c, i) =>
@@ -53,9 +53,12 @@
       const rows = tt.rows.map((r) => h('tr', {}, tt.variables.map((v) => tvCell(r.env[v], bits)), r.columns.map((c) => tvCell(c, bits))));
       const nTrue = tt.rows.filter((r) => r.value).length;
       out.append(h('table', { class: 'tt' }, h('thead', {}, head), h('tbody', {}, rows)));
-      const kind = nTrue === tt.rows.length ? 'tavtologiya (har doim rost)' : nTrue === 0 ? 'ziddiyat (har doim yolg‘on)' : 'bajariluvchan';
+      const kind = nTrue === tt.rows.length ? 'tavtologiya (har doim rost)' : nTrue === 0 ? 'ziddiyat (har doim yolg‘on)'
+        : cfg.kind_terms ? 'kontingensiya (ba’zan rost, ba’zan yolg‘on)' : 'bajariluvchan';
       msg.className = 'msg';
-      msg.textContent = `${tt.variables.length} ta o‘zgaruvchi → ${tt.rows.length} satr. Rost satrlar: ${nTrue}. Ifoda: ${kind}. To‘liq qavslar: ${L.toStr(text, true, dialect)}`;
+      msg.textContent = bits
+        ? `${tt.variables.length} ta o‘zgaruvchi → ${tt.rows.length} satr. Funksiya 1 ga teng satrlar: ${nTrue}. To‘liq qavslar: ${L.toStr(text, true, dialect)}`
+        : `${tt.variables.length} ta o‘zgaruvchi → ${tt.rows.length} satr. Rost satrlar: ${nTrue}. Ifoda: ${kind}. To‘liq qavslar: ${L.toStr(text, true, dialect)}`;
     }
     render(fi.input.value);
   }
@@ -83,16 +86,17 @@
 
   // ------------------------------------------------------------ formula-compare
   function formulaCompare(el, cfg) {
+    const d = cfg.dialect || 'logic', bits = d === 'boolean';
     const all = [{ label: 'asl', formula: cfg.base }, ...cfg.formulas];
-    const vars = [...new Set(all.flatMap((f) => L.variables(f.formula)))].sort();
-    const cols = all.map((f) => L.column(f.formula, vars));
+    const vars = [...new Set(all.flatMap((f) => L.variables(f.formula, d)))].sort();
+    const cols = all.map((f) => L.column(f.formula, vars, d));
     const base = cols[0];
     const same = cols.map((c) => c.every((x, i) => x === base[i]));
     const head = h('tr', {}, vars.map((v) => h('th', {}, v)), all.map((f, i) => h('th', { class: same[i] ? 'eq' : 'neq' }, `${f.formula}`, h('br'), h('small', {}, f.label))));
     const rows = [];
     let i = 0;
     for (const env of L.assignments(vars)) {
-      rows.push(h('tr', {}, vars.map((v) => tvCell(env[v])), cols.map((c) => tvCell(c[i]))));
+      rows.push(h('tr', {}, vars.map((v) => tvCell(env[v], bits)), cols.map((c) => tvCell(c[i], bits))));
       i++;
     }
     el.append(h('table', { class: 'tt' }, h('thead', {}, head), h('tbody', {}, rows)),
@@ -294,16 +298,120 @@
       if (!text.trim()) return;
       let n; try { n = L.parse(text, 'boolean'); } catch (e) { out.append(h('div', { class: 'msg err' }, e.message)); return; }
       const vars = cfg.variables || L.variables(n, 'boolean');
-      const rows = [], minterms = [];
-      for (const env of L.assignments(vars, 'binary')) {
+      const rows = [], minterms = [], maxterms = [];
+      for (const env of L.assignments(vars, 'textbook')) {
         const v = L.evaluate(n, env, 'boolean');
-        if (v) minterms.push(vars.map((x) => (env[x] ? x : x + '̄')).join(''));
+        if (v) minterms.push(vars.map((x) => (env[x] ? x : x + "'")).join(''));
+        else maxterms.push(vars.map((x) => (env[x] ? x + "'" : x)).join(' + '));
         rows.push(h('tr', { class: v ? 'cur' : '' }, vars.map((x) => tvCell(env[x], true)), tvCell(v, true)));
       }
       out.append(h('table', { class: 'tt' }, h('tr', {}, vars.map((x) => h('th', {}, x)), h('th', {}, 'F')), rows),
-        h('p', {}, h('b', {}, 'Ko‘paytmalar yig‘indisi (minterm yoyilmasi): '), minterms.length ? minterms.join(' + ') : '0'));
+        h('p', {}, h('b', {}, 'Ko‘paytmalar yig‘indisi (DNSh): '), minterms.length ? minterms.join(' + ') : '0 (mintermlar yo‘q)'),
+        cfg.show_maxterms ? h('p', {}, h('b', {}, 'Makstermlar ko‘paytmasi (KNSh): '), maxterms.length ? maxterms.map((m) => `(${m})`).join('') : '1 (makstermlar yo‘q)') : null);
     }
     render(fi.input.value);
+  }
+
+
+  // ------------------------------------------------------------ bool-cube (module 3, 3-kub Q3)
+  // F(x,y,z) ni 3-kub uchlarida ko'rsatadi: F = 1 uchlar to'ldirilgan, F = 0 — oq (lecture fig. 3.1.1).
+  function boolCube(el, cfg) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const fi = formulaInput(cfg.initial || '', render, 'boolean');
+    const pic = h('div', { class: 'cube' }), msg = h('div', { class: 'msg' });
+    el.append(h('div', { class: 'presets' }, (cfg.presets || []).map((p) => h('button', { type: 'button', class: 'chip', onclick: () => { fi.input.value = p; render(p); } }, p))),
+      fi.el, h('p', { class: 'hint' }, 'O‘zgaruvchilar: x, y, z (uch yonidagi yozuv — xyz).'), pic, msg);
+    // oblique projection like the lecture TikZ: x → right, y → depth, z → up
+    const P = (x, y, z) => [60 + 150 * x + 70 * y, 220 - 150 * z - 55 * y];
+    const el2 = (tag, at) => { const e = document.createElementNS(svgNS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    function render(text) {
+      pic.replaceChildren(); msg.textContent = ''; msg.className = 'msg';
+      if (!text.trim()) return;
+      let n; try { n = L.parse(text, 'boolean'); } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; return; }
+      const extra = L.variables(n, 'boolean').filter((v) => !['x', 'y', 'z'].includes(v));
+      if (extra.length) { msg.className = 'msg err'; msg.textContent = 'Faqat x, y, z o‘zgaruvchilaridan foydalaning.'; return; }
+      const svg = el2('svg', { viewBox: '0 0 320 260', width: '320', height: '260' });
+      for (const a of [0, 1]) for (const b of [0, 1]) {
+        [[[0, a, b], [1, a, b]], [[a, 0, b], [a, 1, b]], [[a, b, 0], [a, b, 1]]].forEach(([u, v]) => {
+          const [x1, y1] = P(...u), [x2, y2] = P(...v);
+          svg.append(el2('line', { x1, y1, x2, y2, stroke: '#9aa4ad', 'stroke-width': 1.5 }));
+        });
+      }
+      const ones = [];
+      for (const x of [1, 0]) for (const y of [1, 0]) for (const z of [1, 0]) {
+        const v = L.evaluate(n, { x: !!x, y: !!y, z: !!z }, 'boolean');
+        const [cx, cy] = P(x, y, z);
+        if (v) ones.push(`${x}${y}${z}`);
+        svg.append(el2('circle', { cx, cy, r: 8, fill: v ? '#b0205a' : '#fff', stroke: '#222', 'stroke-width': 1.5, class: v ? 'v1' : 'v0' }));
+        const t = el2('text', { x: cx + (x ? 10 : -34), y: cy + (z ? -10 : 18), 'font-size': 13 }); t.textContent = `${x}${y}${z}`; svg.append(t);
+      }
+      pic.append(svg);
+      msg.textContent = `F = 1 bo‘lgan uchlar (${ones.length} ta): ${ones.join(', ') || '—'}`;
+    }
+    render(fi.input.value);
+  }
+
+  // ------------------------------------------------------------ queens-board (module 2, n-ferz)
+  // Places queens on an n×n board; shows which constraint families Q1..Q5 of the lecture's
+  // SAT model are violated. Only n values from cfg.sizes are offered.
+  function queensBoard(el, cfg) {
+    const sizes = cfg.sizes || [5, 6, 7, 8];
+    let n = cfg.n || sizes[sizes.length - 1];
+    let Q = new Set((cfg.preset && cfg.preset.n === n ? cfg.preset.cells : []).map((c) => c.join(',')));
+    const sel = h('select', {}, sizes.map((k) => h('option', { value: k, selected: k === n ? 'selected' : null }, `${k}×${k}`)));
+    const board = h('div', { class: 'qboard' }), out = h('div', { class: 'msg' });
+    const presetBtn = cfg.preset ? h('button', { type: 'button', class: 'chip', onclick: () => { n = cfg.preset.n; sel.value = n; Q = new Set(cfg.preset.cells.map((c) => c.join(','))); draw(); } }, cfg.preset.label) : null;
+    const clear = h('button', { type: 'button', class: 'chip', onclick: () => { Q.clear(); draw(); } }, 'Tozalash');
+    sel.onchange = () => { n = +sel.value; Q.clear(); draw(); };
+    el.append(h('div', { class: 'presets' }, sel, presetBtn, clear), board, out);
+    function violations() {
+      const cells = [...Q].map((s) => s.split(',').map(Number));
+      const v = { Q1: [], Q2: 0, Q3: 0, Q45: 0 };
+      for (let i = 1; i <= n; i++) if (!cells.some(([r]) => r === i)) v.Q1.push(i);
+      for (let a = 0; a < cells.length; a++) for (let b = a + 1; b < cells.length; b++) {
+        const [i, j] = cells[a], [k, l] = cells[b];
+        if (i === k) v.Q2++; else if (j === l) v.Q3++; else if (i + j === k + l || i - j === k - l) v.Q45++;
+      }
+      return v;
+    }
+    function draw() {
+      board.replaceChildren();
+      board.style.gridTemplateColumns = `repeat(${n}, 2.2em)`;
+      const bad = new Set();
+      const cells = [...Q].map((s) => s.split(',').map(Number));
+      cells.forEach(([i, j], a) => cells.forEach(([k, l], b) => { if (a !== b && (i === k || j === l || i + j === k + l || i - j === k - l)) bad.add(`${i},${j}`); }));
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+        const key = `${i},${j}`;
+        board.append(h('button', { type: 'button', class: 'qcell ' + ((i + j) % 2 ? 'dark' : 'light') + (Q.has(key) ? ' q' : '') + (bad.has(key) ? ' hit' : ''), title: `p(${i},${j})`,
+          onclick: () => { Q.has(key) ? Q.delete(key) : Q.add(key); draw(); } }, Q.has(key) ? '♛' : ''));
+      }
+      const v = violations();
+      const ok = !v.Q1.length && !v.Q2 && !v.Q3 && !v.Q45;
+      out.className = 'msg ' + (ok ? 'good' : '');
+      out.replaceChildren(
+        h('div', {}, `Q₁ (har qatorda kamida bitta): ${v.Q1.length ? 'buzilgan — bo‘sh qatorlar: ' + v.Q1.join(', ') : 'bajarilgan'}`),
+        h('div', {}, `Q₂ (qatorda ko‘pi bilan bitta): ${v.Q2 ? v.Q2 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', {}, `Q₃ (ustunda ko‘pi bilan bitta): ${v.Q3 ? v.Q3 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', {}, `Q₄, Q₅ (diagonallar): ${v.Q45 ? v.Q45 + ' ta juftlik buzadi' : 'bajarilgan'}`),
+        h('div', { class: 'verdict ' + (ok ? 'ok' : '') }, ok ? `Q = Q₁ ∧ … ∧ Q₅ rost: bu ${n}-ferz masalasining yechimi.` : 'Q yolg‘on.'));
+    }
+    draw();
+  }
+
+  // ------------------------------------------------------------ growth-explorer (module 2, 2^n)
+  function growthExplorer(el, cfg) {
+    const rate = cfg.rows_per_second || 1e9;
+    const inp = h('input', { type: 'range', min: 1, max: cfg.max || 100, value: cfg.initial || 20 });
+    const out = h('div', { class: 'msg' });
+    const fmt = (x) => (x < 1e6 ? Math.round(x).toLocaleString('uz') : x.toExponential(2).replace('e+', '·10^'));
+    const dur = (sec) => sec < 1 ? `${(sec * 1000).toPrecision(2)} ms` : sec < 3600 ? `${sec.toPrecision(3)} s` : sec < 86400 * 365 ? `${(sec / 3600).toPrecision(3)} soat` : `${fmt(sec / (86400 * 365))} yil`;
+    function draw() {
+      const k = +inp.value, rows = Math.pow(2, k);
+      out.replaceChildren(h('div', {}, h('b', {}, `${k} ta o‘zgaruvchi`), ` → 2^${k} = ${fmt(rows)} satr`),
+        h('div', { class: 'hint' }, `Sekundiga ${fmt(rate)} satr tekshiradigan kompyuter uchun: ${dur(rows / rate)}`));
+    }
+    inp.addEventListener('input', draw);
+    el.append(inp, out); draw();
   }
 
   const REGISTRY = {
@@ -311,6 +419,7 @@
     'precedence-tree': precedenceTree, 'bit-calculator': bitCalculator, 'spec-checker': specChecker,
     'boolean-search-venn': booleanSearchVenn, 'puzzle-lab': puzzleLab, 'circuit-sim': circuitSim,
     'equivalence-chain': equivalenceChain, 'bool-function': boolFunction,
+    'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube,
   };
   root.Components = { REGISTRY, h, formulaInput, tvCell,
     mount(el, comp) {

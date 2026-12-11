@@ -17,6 +17,8 @@ HANDWRITTEN = [
     ("¬(p ⊕ q) ↔ (p ↔ q)", "logic"), ("(p ∨ ¬q) → (p ∧ q)", "logic"), ("p -> q <-> ~q -> ~p", "logic"),
     ("p & q | !r", "logic"), ("p ⊕ q ∧ r", "logic"), ("p ↑ q", "logic"), ("p ↓ q", "logic"), ("T ∧ p", "logic"),
     ("x y + x' z", "boolean"), ("(x + y)'", "boolean"), ("x + y z'", "boolean"), ("x'' + 0", "boolean"), ("x y' z + 1 x", "boolean"),
+    ("(x | y) | (x | y)", "boolean"), ("x ↓ x", "boolean"), ("(x ⊕ y)'", "boolean"), ("x(y + 0)", "boolean"), ("(x + y)(x + z)", "boolean"),
+    ("xyz' + xy'z' + x'yz'", "boolean"), ("xy + x'yz'", "boolean"), ("x'y + x'y", "boolean"), ("x_1'x_2x_3'x_4x_5", "boolean"),
 ]
 
 
@@ -53,7 +55,8 @@ def test_python_and_js_engines_agree():
             vs = L.variables(f, d)
             order = "binary" if d == "boolean" else "textbook"
             py = {"str": L.to_str(f, dialect=d), "full": L.to_str(f, True, dialect=d), "vars": vs,
-                  "col": [int(b) for b in L.column(f, vs, d, order)]}
+                  "col": [int(b) for b in L.column(f, vs, d, order)], "lits": L.literal_count(f, d),
+                  "dnf": (L.normal_form_problem(f, vs, "minterm_sum", d) is None) if d == "boolean" else None}
         except L.LogicSyntaxError:
             py = {"error": True}
         if py != j:

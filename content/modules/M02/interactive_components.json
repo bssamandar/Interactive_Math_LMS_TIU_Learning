@@ -1,0 +1,273 @@
+{
+  "module": "M02",
+  "components": [
+    {
+      "id": "M02-IC-01",
+      "type": "truth-table-lab",
+      "title": "Ifoda turini aniqlash laboratoriyasi",
+      "purpose": "Formula kiriting: chinlik jadvali va ifoda turi (tavtologiya, ziddiyat yoki kontingensiya) avtomatik chiqadi.",
+      "config": {
+        "dialect": "logic",
+        "kind_terms": true,
+        "presets": [
+          "p ∨ ¬p",
+          "p ∧ ¬p",
+          "p → q",
+          "(p ∧ q) → (p ∨ q)",
+          "¬(p ∨ q) ↔ (¬p ∧ ¬q)",
+          "(p ∨ q) ∧ ¬p"
+        ],
+        "initial": "p ∨ ¬p"
+      },
+      "source_refs": [
+        "M02-S06",
+        "M02-S07",
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01"
+      ]
+    },
+    {
+      "id": "M02-IC-02",
+      "type": "formula-compare",
+      "title": "De Morgan: to'g'ri inkor va tipik xato",
+      "purpose": "¬(p ∧ q) ustunini to'g'ri (¬p ∨ ¬q) va noto'g'ri (¬p ∧ ¬q) „inkor” bilan solishtirish: qaysi satrda farq bor?",
+      "config": {
+        "base": "¬(p ∧ q)",
+        "formulas": [
+          {
+            "label": "De Morgan",
+            "formula": "¬p ∨ ¬q"
+          },
+          {
+            "label": "tipik xato",
+            "formula": "¬p ∧ ¬q"
+          },
+          {
+            "label": "„va” ni saqlab qolish",
+            "formula": "p ∧ ¬q"
+          }
+        ]
+      },
+      "source_refs": [
+        "M02-S09",
+        "M02-S18",
+        "M02-L-TAB-1.1.2"
+      ]
+    },
+    {
+      "id": "M02-IC-03",
+      "type": "formula-compare",
+      "title": "Implikatsiyani yo'qotish: p → q ning ekvivalentlari",
+      "purpose": "p → q ni ¬p ∨ q, kontrapozitiv va teskari bilan ustunma-ustun solishtirish.",
+      "config": {
+        "base": "p → q",
+        "formulas": [
+          {
+            "label": "shartli–dizyunksiya",
+            "formula": "¬p ∨ q"
+          },
+          {
+            "label": "kontrapozitiv",
+            "formula": "¬q → ¬p"
+          },
+          {
+            "label": "teskari",
+            "formula": "q → p"
+          },
+          {
+            "label": "p ∨ ¬q",
+            "formula": "p ∨ ¬q"
+          }
+        ]
+      },
+      "source_refs": [
+        "M02-S11",
+        "M02-S14",
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.7"
+      ]
+    },
+    {
+      "id": "M02-IC-04",
+      "type": "formula-compare",
+      "title": "Uch o'zgaruvchi: distributivlik",
+      "purpose": "8 satrli jadvalda p ∨ (q ∧ r) ni (p ∨ q) ∧ (p ∨ r) va tez-tez uchraydigan noto'g'ri variantlar bilan solishtirish.",
+      "config": {
+        "base": "p ∨ (q ∧ r)",
+        "formulas": [
+          {
+            "label": "distributivlik",
+            "formula": "(p ∨ q) ∧ (p ∨ r)"
+          },
+          {
+            "label": "noto'g'ri",
+            "formula": "(p ∨ q) ∧ r"
+          },
+          {
+            "label": "noto'g'ri",
+            "formula": "(p ∧ q) ∨ (p ∧ r)"
+          }
+        ]
+      },
+      "source_refs": [
+        "M02-S12",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ]
+    },
+    {
+      "id": "M02-IC-05",
+      "type": "equivalence-chain",
+      "title": "Ekvivalentliklar zanjiri konstruktori",
+      "purpose": "Har bir qadamda oldingi ifodaga ekvivalent ifoda yozing va qonunni tanlang; har bir o'tishni dastur chinlik jadvali bilan tekshiradi.",
+      "config": {
+        "dialect": "logic",
+        "start": "¬(p → q)",
+        "goal": "p ∧ ¬q",
+        "laws": [
+          "shartli–dizyunksiya",
+          "De Morgan",
+          "ikki karra inkor",
+          "distributivlik",
+          "kommutativlik",
+          "assotsiativlik",
+          "ayniyat",
+          "ustunlik",
+          "idempotentlik",
+          "yutilish",
+          "inkor qonuni"
+        ]
+      },
+      "source_refs": [
+        "M02-S21",
+        "M02-S22",
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-TAB-1.1.6"
+      ]
+    },
+    {
+      "id": "M02-IC-06",
+      "type": "spec-checker",
+      "title": "Bajariluvchanlik tekshirgichi",
+      "purpose": "Formulalarni kiriting (har qatorga bittadan): ularni birga rost qiladigan barcha qiymatlar to'plamlari topiladi.",
+      "config": {
+        "presets": [
+          {
+            "label": "9-misol: A",
+            "formulas": [
+              "p ∨ ¬q",
+              "q ∨ ¬r",
+              "r ∨ ¬p"
+            ]
+          },
+          {
+            "label": "9-misol: B",
+            "formulas": [
+              "p ∨ q ∨ r",
+              "¬p ∨ ¬q ∨ ¬r"
+            ]
+          },
+          {
+            "label": "9-misol: A ∧ B",
+            "formulas": [
+              "p ∨ ¬q",
+              "q ∨ ¬r",
+              "r ∨ ¬p",
+              "p ∨ q ∨ r",
+              "¬p ∨ ¬q ∨ ¬r"
+            ]
+          },
+          {
+            "label": "Aqlli uy",
+            "formulas": [
+              "p → q",
+              "¬p ∨ r",
+              "¬q ∧ r"
+            ]
+          }
+        ]
+      },
+      "source_refs": [
+        "M02-S28",
+        "M02-S29",
+        "M02-S36",
+        "M02-L-EX-1.1-09"
+      ]
+    },
+    {
+      "id": "M02-IC-07",
+      "type": "queens-board",
+      "title": "n-ferz taxtasi va Q₁–Q₅ shartlari",
+      "purpose": "Ferzlarni bosib joylashtiring: qaysi shart (qator, ustun, diagonal) buzilayotgani formulalar tilida ko'rsatiladi.",
+      "config": {
+        "sizes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "n": 8,
+        "preset": {
+          "label": "1.1.1-rasmdagi yechim",
+          "n": 8,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              6
+            ]
+          ]
+        }
+      },
+      "source_refs": [
+        "M02-S31",
+        "M02-S32",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ]
+    },
+    {
+      "id": "M02-IC-08",
+      "type": "growth-explorer",
+      "title": "Kombinator portlash: 2ⁿ satr",
+      "purpose": "O'zgaruvchilar sonini o'zgartiring: chinlik jadvali satrlari va ularni tekshirish vaqti qanday o'sishini kuzating.",
+      "config": {
+        "initial": 20,
+        "max": 100,
+        "rows_per_second": 1000000000
+      },
+      "source_refs": [
+        "M02-S35",
+        "M02-L-1.1.7"
+      ]
+    }
+  ]
+}

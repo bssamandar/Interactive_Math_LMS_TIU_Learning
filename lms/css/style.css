@@ -66,3 +66,6 @@ dl.glossary dt{font-weight:600;margin-top:12px}dl.glossary dd{margin-left:16px}.
 .venn svg{max-width:360px}.circuit svg{max-width:100%}.gates{display:flex;gap:6px;flex-wrap:wrap}.gate{font-family:ui-monospace,monospace}
 .contract,.puzzle,.lab{display:flex;flex-direction:column;gap:6px}.toggle{background:#fff;color:var(--fg);border-color:var(--line)}
 .promise{font-style:italic}.gap{height:8px}.inputs{display:flex;gap:8px;flex-wrap:wrap}.stepst{font-family:ui-monospace,monospace}
+.qboard{display:grid;gap:0;margin:8px 0;width:max-content;border:2px solid #333}.qcell{width:2.2em;height:2.2em;border:0;border-radius:0;padding:0;font-size:1.2em;color:#111}
+.qcell.light{background:#f3e7cf}.qcell.dark{background:#c8a97e}.qcell.hit{background:#f4a3a3}.verdict.ok,.msg.good{color:var(--ok)}
+.stepst.good{color:var(--ok)}.stepst.bad{color:var(--bad)}

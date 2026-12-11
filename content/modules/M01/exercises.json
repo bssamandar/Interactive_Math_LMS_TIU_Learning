@@ -1716,8 +1716,8 @@
         "forbid_ops": [],
         "column": [
           "T",
-          "T",
           "F",
+          "T",
           "T",
           "T",
           "T",
@@ -1725,9 +1725,9 @@
           "T"
         ],
         "variables": [
+          "r",
           "k",
-          "o",
-          "r"
+          "o"
         ]
       },
       "origin": "authored",

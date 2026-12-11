@@ -239,14 +239,14 @@
           "kind": "theory",
           "items": [
             {
-              "ref": "M01-L-1.1.2",
-              "origin": "lecture_verbatim",
-              "markdown": "***Eslatma:*** Inkor operatorining belgilanishi standartlashtirilmagan. Matematikada $p$ ning inkorini ifodalash uchun $\\neg p$ va $\\bar{p}$ eng ko’p qo’llaniladigan belgilar bo’lsada, siz $\\sim p, -p, p', Np$ va $!p$ kabi boshqa belgilarni ham uchratishingiz mumkin."
-            },
-            {
               "ref": "M01-L-DEF-01",
               "origin": "lecture_verbatim",
               "markdown": "> **Ta'rif 1.**\n>\n> Faraz qilaylik, $p$ mulohaza bo’lsin. $p$ ning **inkori**, $\\neg p$ (shuningdek, $\\bar{p}$ kabi ham belgilanadi) bilan belgilanadi va quyidagi tasdiqdir:\n>\n> “$p$ bo’lishi noto’g’ri.”\n>\n> $\\neg p$ mulohazasi “$p$ emas” deb o’qiladi. $p$ ning inkorining mantiqiy qiymati, $\\neg p$, $p$ ning mantiqiy qiymatiga qarama-qarshidir.\n>"
+            },
+            {
+              "ref": "M01-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** Inkor operatorining belgilanishi standartlashtirilmagan. Matematikada $p$ ning inkorini ifodalash uchun $\\neg p$ va $\\bar{p}$ eng ko’p qo’llaniladigan belgilar bo’lsada, siz $\\sim p, -p, p', Np$ va $!p$ kabi boshqa belgilarni ham uchratishingiz mumkin."
             }
           ]
         },
@@ -343,16 +343,6 @@
           "kind": "theory",
           "items": [
             {
-              "ref": "M01-L-1.1.2",
-              "origin": "lecture_verbatim",
-              "markdown": "Mantiqda ba’zan konyunksiyada “va” so‘zi o‘rniga “lekin” so’zi ham ishlatiladi. Masalan, “Quyosh charaqlamoqda, lekin yomg’ir yog’yapti” gapi “Quyosh charaqlamoqda va yomg’ir yog’yapti” deyishning yana bir usulidir."
-            },
-            {
-              "ref": "M01-L-1.1.2",
-              "origin": "lecture_verbatim",
-              "markdown": "Dizyunksiyada “yoki” bog’lovchisining qo’llanilishi ingliz tilidagi (va o’zbek tilidagi) “yoki” so’zining ikki xil ishlatilishidan biri — **inklyuziv yoki** (inclusive or) ma’nosiga mos keladi. Dizyunksiya kamida bitta mulohaza rost bo’lganda rost bo’ladi. Ya’ni, $p \\vee q$ mulohazasi $p$ va $q$ ning ikkalasi ham rost bo’lganda yoki ulardan aynan bittasi rost bo’lganda rostdir."
-            },
-            {
               "ref": "M01-L-DEF-02",
               "origin": "lecture_verbatim",
               "markdown": "> **Ta'rif 2.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. $p$ va $q$ ning **konyunksiyasi** (conjunction), $p \\wedge q$ kabi belgilanadi va bu “$p$ va $q$” mulohazasidir. $p \\wedge q$ konyunksiyasi faqat $p$ va $q$ ning ikkalasi ham rost bo‘lgandagina rost, qolgan barcha hollarda yolg‘ondir.\n>"
@@ -361,6 +351,16 @@
               "ref": "M01-L-DEF-03",
               "origin": "lecture_verbatim",
               "markdown": "> **Ta'rif 3.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. $p$ va $q$ ning **dizyunksiyasi** (disjunction), $p \\vee q$ kabi belgilanadi va bu “$p$ yoki $q$” mulohazasidir. $p \\vee q$ dizyunksiyasi faqat $p$ va $q$ ning ikkalasi ham yolg’on bo’lgandagina yolg’on, qolgan hollarda rostdir.\n>"
+            },
+            {
+              "ref": "M01-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Mantiqda ba’zan konyunksiyada “va” so‘zi o‘rniga “lekin” so’zi ham ishlatiladi. Masalan, “Quyosh charaqlamoqda, lekin yomg’ir yog’yapti” gapi “Quyosh charaqlamoqda va yomg’ir yog’yapti” deyishning yana bir usulidir."
+            },
+            {
+              "ref": "M01-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Dizyunksiyada “yoki” bog’lovchisining qo’llanilishi ingliz tilidagi (va o’zbek tilidagi) “yoki” so’zining ikki xil ishlatilishidan biri — **inklyuziv yoki** (inclusive or) ma’nosiga mos keladi. Dizyunksiya kamida bitta mulohaza rost bo’lganda rost bo’ladi. Ya’ni, $p \\vee q$ mulohazasi $p$ va $q$ ning ikkalasi ham rost bo’lganda yoki ulardan aynan bittasi rost bo’lganda rostdir."
             }
           ]
         },
@@ -477,11 +477,6 @@
           "kind": "theory",
           "items": [
             {
-              "ref": "M01-L-1.1.2",
-              "origin": "lecture_verbatim",
-              "markdown": "Dizyunksiyadan tashqari, “yoki” bog’lovchisi **eksklyuziv yoki** (exclusive or) ma’nosini ifodalash uchun ham qo’llaniladi. Ikki mulohazaning dizyunksiyasidan farqli o’laroq, $p$ va $q$ ning eksklyuziv yoki amali $p$ va $q$ mulohazalarining *aynan bittasi* rost bo’lganda rost bo’ladi; ikkalasi ham rost bo’lganda esa yolg’on bo’ladi (ikkalasi yolg’on bo’lganda ham yolg’on)."
-            },
-            {
               "ref": "M01-L-DEF-04",
               "origin": "lecture_verbatim",
               "markdown": "> **Ta'rif 4.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. $p$ va $q$ ning **eksklyuziv yoki** amali, $p \\oplus q$ (yoki $p \\text{ XOR } q$) kabi belgilanadi va u $p$ va $q$ dan aynan bittasi rost bo’lganda rost, qolgan hollarda yolg’on bo’ladigan mulohazadir.\n>"
@@ -490,6 +485,11 @@
               "ref": "M01-L-EX-1.1-08",
               "origin": "lecture_verbatim",
               "markdown": "**MISOL 8**\n\nFaraz qilaylik, $p$ va $q$ quyidagi mulohazalar bo’lsin: $p$ — “Talaba kechki ovqatga salat yeyishi mumkin” va $q$ — “Talaba kechki ovqatga sho’rva ichishi mumkin”. $p \\oplus q$, ya’ni $p$ va $q$ ning eksklyuziv yoki amali nima bo’ladi?\n\n*Yechilishi:* $p$ va $q$ ning eksklyuziv yoki amali shunday tasdiqki, u faqat $p$ va $q$ dan aynan bittasi rost bo’lganda rost bo’ladi. Ya’ni, $p \\oplus q$: “Talaba kechki ovqatga sho’rva yoki salat yeyishi mumkin, lekin ikkalasini birga emas”. E’tibor bering, bu ko’pincha kundalik tilda “Talaba kechki ovqatga sho’rva yoki salat yeyishi mumkin” deb aytiladi va ikkalasini birga tanlash mumkin emasligi ochiq ta’kidlanmaydi. ∎"
+            },
+            {
+              "ref": "M01-L-1.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Dizyunksiyadan tashqari, “yoki” bog’lovchisi **eksklyuziv yoki** (exclusive or) ma’nosini ifodalash uchun ham qo’llaniladi. Ikki mulohazaning dizyunksiyasidan farqli o’laroq, $p$ va $q$ ning eksklyuziv yoki amali $p$ va $q$ mulohazalarining *aynan bittasi* rost bo’lganda rost bo’ladi; ikkalasi ham rost bo’lganda esa yolg’on bo’ladi (ikkalasi yolg’on bo’lganda ham yolg’on)."
             }
           ]
         },
@@ -595,6 +595,11 @@
           "kind": "theory",
           "items": [
             {
+              "ref": "M01-L-DEF-05",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 5.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. **Shartli mulohaza** $p \\rightarrow q$, bu “agar $p$, u holda $q$” tasdig’idir. $p \\rightarrow q$ shartli mulohazasi faqat $p$ rost va $q$ yolg’on bo’lganda yolg’on, qolgan barcha hollarda rostdir. $p \\rightarrow q$ shartli mulohazasida $p$ **gipoteza** (yoki **antetsedent**, **shart**), $q$ esa **xulosa** (yoki **konsekvent**, **natija**) deb ataladi.\n>"
+            },
+            {
               "ref": "M01-L-1.1.3",
               "origin": "lecture_verbatim",
               "markdown": "Shartli mulohazaning mantiqiy qiymatini tushunishning foydali usuli — uni majburiyat yoki shartnoma deb tasavvur qilishdir. Masalan, ko’plab siyosatchilar saylovoldi kampaniyasida beradigan va’dasi:"
@@ -613,11 +618,6 @@
               "ref": "M01-L-1.1.3",
               "origin": "lecture_verbatim",
               "markdown": "Dasturlash tillarida qo’llaniladigan `if-then` konstruksiyasi mantiqdagi shartli mulohazadan farq qiladi. Aksariyat dasturlash tillarida `if `$p$` then `$S$ ko’rinishidagi buyruqlar mavjud bo’lib, bunda $p$ mulohaza va $S$ dasturiy segment (bajarilishi kerak bo’lgan bir yoki bir nechta buyruqlar) hisoblanadi. Garchi bu shartli mulohazaga o’xshasada, $S$ mulohaza emas, balki buyruqlar to’plamidir. Dastur bajarilayotganda, agar $p$ rost bo’lsa, $S$ segmenti ijro etiladi, agar $p$ yolg’on bo’lsa, $S$ segmenti bajarilmasdan o’tkazib yuboriladi."
-            },
-            {
-              "ref": "M01-L-DEF-05",
-              "origin": "lecture_verbatim",
-              "markdown": "> **Ta'rif 5.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. **Shartli mulohaza** $p \\rightarrow q$, bu “agar $p$, u holda $q$” tasdig’idir. $p \\rightarrow q$ shartli mulohazasi faqat $p$ rost va $q$ yolg’on bo’lganda yolg’on, qolgan barcha hollarda rostdir. $p \\rightarrow q$ shartli mulohazasida $p$ **gipoteza** (yoki **antetsedent**, **shart**), $q$ esa **xulosa** (yoki **konsekvent**, **natija**) deb ataladi.\n>"
             }
           ]
         },
@@ -850,6 +850,11 @@
           "kind": "theory",
           "items": [
             {
+              "ref": "M01-L-DEF-06",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 6.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. **Bishartli mulohaza** $p \\leftrightarrow q$, bu “$p$ faqat va faqat o’shanda $q$” tasdig’idir. $p \\leftrightarrow q$ bishartli mulohazasi $p$ va $q$ bir xil mantiqiy qiymatga ega bo’lganda rost, qolgan hollarda esa yolg’ondir. Bishartli mulohazalar, shuningdek, **bi-implikatsiyalar** deb ham ataladi.\n>"
+            },
+            {
               "ref": "M01-L-1.1.3",
               "origin": "lecture_verbatim",
               "markdown": "E’tibor bering, $p \\leftrightarrow q$ mulohazasi $(p \\rightarrow q) \\wedge (q \\rightarrow p)$ bilan aynan bir xil mantiqiy qiymatga ega."
@@ -858,11 +863,6 @@
               "ref": "M01-L-1.1.3",
               "origin": "lecture_verbatim",
               "markdown": "Bu yerda aslida nazarda tutilgan narsa: “Siz faqat va faqat o’shanda ovqatingizni oxirigacha yesangizgina desert olasiz”. Bu tasdiq mantiqan ikkita gapga ekvivalentdir: “Agar ovqatni yesangiz, desert olasiz” va “Agar desert olsangiz, demak ovqatni yegansiz”. Kundalik tildagi bunday noaniqliklar sababli, biz mantiqiy mulohaza yuritishda har doim shartli mulohaza ($p \\rightarrow q$) va bishartli mulohaza ($p \\leftrightarrow q$) o’rtasidagi farqni aniq belgilab olishimiz kerak."
-            },
-            {
-              "ref": "M01-L-DEF-06",
-              "origin": "lecture_verbatim",
-              "markdown": "> **Ta'rif 6.**\n>\n> Faraz qilaylik, $p$ va $q$ mulohazalar bo’lsin. **Bishartli mulohaza** $p \\leftrightarrow q$, bu “$p$ faqat va faqat o’shanda $q$” tasdig’idir. $p \\leftrightarrow q$ bishartli mulohazasi $p$ va $q$ bir xil mantiqiy qiymatga ega bo’lganda rost, qolgan hollarda esa yolg’ondir. Bishartli mulohazalar, shuningdek, **bi-implikatsiyalar** deb ham ataladi.\n>"
             }
           ]
         },

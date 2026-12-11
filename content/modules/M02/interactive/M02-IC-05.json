@@ -1,0 +1,31 @@
+{
+  "id": "M02-IC-05",
+  "type": "equivalence-chain",
+  "title": "Ekvivalentliklar zanjiri konstruktori",
+  "purpose": "Har bir qadamda oldingi ifodaga ekvivalent ifoda yozing va qonunni tanlang; har bir o'tishni dastur chinlik jadvali bilan tekshiradi.",
+  "config": {
+    "dialect": "logic",
+    "start": "¬(p → q)",
+    "goal": "p ∧ ¬q",
+    "laws": [
+      "shartli–dizyunksiya",
+      "De Morgan",
+      "ikki karra inkor",
+      "distributivlik",
+      "kommutativlik",
+      "assotsiativlik",
+      "ayniyat",
+      "ustunlik",
+      "idempotentlik",
+      "yutilish",
+      "inkor qonuni"
+    ]
+  },
+  "source_refs": [
+    "M02-S21",
+    "M02-S22",
+    "M02-L-1.1.4",
+    "M02-L-EX-1.1-06",
+    "M02-L-TAB-1.1.6"
+  ]
+}

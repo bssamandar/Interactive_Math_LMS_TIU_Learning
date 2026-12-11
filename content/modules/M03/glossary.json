@@ -1,0 +1,322 @@
+{
+  "module": "M03",
+  "terms": [
+    {
+      "id": "M03-G01",
+      "term": "Bul algebrasi",
+      "en": "Boolean algebra",
+      "definition": "{0, 1} to'plami ustida komplement, Bul yig'indisi va Bul ko'paytmasi amallari va ularning qoidalari; abstrakt ko'rinishi — 3.1-ta'rif.",
+      "refs": [
+        "M03-L-3.1.1",
+        "M03-L-DEF-01"
+      ],
+      "first_segment": "M03-SEG-01"
+    },
+    {
+      "id": "M03-G02",
+      "term": "komplement",
+      "symbol": "x̄ (x')",
+      "en": "complement",
+      "definition": "0̄ = 1, 1̄ = 0; mantiqdagi inkorga mos.",
+      "refs": [
+        "M03-L-3.1.1",
+        "M03-S07"
+      ],
+      "first_segment": "M03-SEG-02"
+    },
+    {
+      "id": "M03-G03",
+      "term": "Bul yig'indisi",
+      "symbol": "x + y (OR)",
+      "en": "Boolean sum",
+      "definition": "Kamida bitta qo'shiluvchi 1 bo'lsa 1; 1 + 1 = 1.",
+      "refs": [
+        "M03-L-3.1.1",
+        "M03-S07"
+      ],
+      "first_segment": "M03-SEG-02"
+    },
+    {
+      "id": "M03-G04",
+      "term": "Bul ko'paytmasi",
+      "symbol": "x · y, xy (AND)",
+      "en": "Boolean product",
+      "definition": "Ikkala ko'paytuvchi 1 bo'lgandagina 1.",
+      "refs": [
+        "M03-L-3.1.1",
+        "M03-S07"
+      ],
+      "first_segment": "M03-SEG-02"
+    },
+    {
+      "id": "M03-G05",
+      "term": "Bul o'zgaruvchisi",
+      "en": "Boolean variable",
+      "definition": "Faqat 0 va 1 qiymat oladigan o'zgaruvchi.",
+      "refs": [
+        "M03-L-3.1.2",
+        "M03-S10"
+      ],
+      "first_segment": "M03-SEG-04"
+    },
+    {
+      "id": "M03-G06",
+      "term": "n-darajali Bul funksiyasi",
+      "symbol": "F: Bⁿ → B",
+      "en": "Boolean function of degree n",
+      "definition": "0 va 1 lardan tuzilgan n-liklar to'plamidan {0, 1} ga akslantirish.",
+      "refs": [
+        "M03-L-3.1.2",
+        "M03-S10"
+      ],
+      "first_segment": "M03-SEG-04"
+    },
+    {
+      "id": "M03-G07",
+      "term": "Bul ifodasi",
+      "en": "Boolean expression",
+      "definition": "0, 1, o'zgaruvchilar va ulardan komplement, ko'paytma, yig'indi orqali rekursiv tuzilgan ifoda.",
+      "refs": [
+        "M03-L-3.1.2",
+        "M03-S10"
+      ],
+      "first_segment": "M03-SEG-04"
+    },
+    {
+      "id": "M03-G08",
+      "term": "n-kub (3-kub Q₃)",
+      "en": "n-cube",
+      "definition": "Uchlari bit n-liklari bo'lgan kub; Bul funksiyasini F = 1 uchlarini belgilab tasvirlash mumkin.",
+      "refs": [
+        "M03-L-EX-3.1-06",
+        "M03-S11"
+      ],
+      "first_segment": "M03-SEG-04"
+    },
+    {
+      "id": "M03-G09",
+      "term": "ekvivalent Bul ifodalari",
+      "en": "equivalent Boolean expressions",
+      "definition": "Bir xil funksiyani ifodalovchi ikki xil Bul ifodasi.",
+      "refs": [
+        "M03-L-3.1.2"
+      ],
+      "first_segment": "M03-SEG-05"
+    },
+    {
+      "id": "M03-G10",
+      "term": "Bul funksiyalari soni",
+      "symbol": "2^(2ⁿ)",
+      "en": "number of Boolean functions",
+      "definition": "n-darajali turli Bul funksiyalari soni.",
+      "refs": [
+        "M03-L-EX-3.1-07",
+        "M03-S12"
+      ],
+      "first_segment": "M03-SEG-05"
+    },
+    {
+      "id": "M03-G11",
+      "term": "Bul ayniyatlari",
+      "en": "Boolean identities",
+      "definition": "Barcha qiymatlarda to'g'ri bo'lgan tengliklar (3.1.5-jadval).",
+      "refs": [
+        "M03-L-TAB-3.1.5",
+        "M03-S15"
+      ],
+      "first_segment": "M03-SEG-07"
+    },
+    {
+      "id": "M03-G12",
+      "term": "dominatsiya qonunlari",
+      "symbol": "x + 1 = 1, x · 0 = 0",
+      "en": "domination laws",
+      "definition": "1 bilan yig'indi doim 1, 0 bilan ko'paytma doim 0.",
+      "refs": [
+        "M03-L-TAB-3.1.5"
+      ],
+      "first_segment": "M03-SEG-07"
+    },
+    {
+      "id": "M03-G13",
+      "term": "taqsimot (distributiv) qonunlari",
+      "symbol": "x + yz = (x + y)(x + z), x(y + z) = xy + xz",
+      "en": "distributive laws",
+      "definition": "Bul algebrasida ikkala taqsimot qonuni ham o'rinli.",
+      "refs": [
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08"
+      ],
+      "first_segment": "M03-SEG-07"
+    },
+    {
+      "id": "M03-G14",
+      "term": "yutilish (absorbsiya) qonunlari",
+      "symbol": "x + xy = x, x(x + y) = x",
+      "en": "absorption laws",
+      "definition": "x bilan bog'langan qism yutiladi.",
+      "refs": [
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-10"
+      ],
+      "first_segment": "M03-SEG-07"
+    },
+    {
+      "id": "M03-G15",
+      "term": "birlik va nol xossalari",
+      "symbol": "x + x̄ = 1, x x̄ = 0",
+      "en": "unit and zero properties",
+      "definition": "Element va uning komplementi yig'indisi 1, ko'paytmasi 0.",
+      "refs": [
+        "M03-L-TAB-3.1.5"
+      ],
+      "first_segment": "M03-SEG-07"
+    },
+    {
+      "id": "M03-G16",
+      "term": "dual",
+      "en": "dual",
+      "definition": "Bul ifodasida + va · hamda 0 va 1 ni o'zaro almashtirishdan hosil bo'lgan ifoda (o'zgaruvchilar va komplementlar o'zgarmaydi).",
+      "refs": [
+        "M03-L-3.1.4",
+        "M03-S19"
+      ],
+      "first_segment": "M03-SEG-09"
+    },
+    {
+      "id": "M03-G17",
+      "term": "duallik prinsipi",
+      "en": "duality principle",
+      "definition": "Ayniyatning ikkala tomonining duali olinsa, yana ayniyat hosil bo'ladi.",
+      "refs": [
+        "M03-L-3.1.4",
+        "M03-S19"
+      ],
+      "first_segment": "M03-SEG-09"
+    },
+    {
+      "id": "M03-G18",
+      "term": "komplementlangan distributiv panjara",
+      "en": "complemented distributive lattice",
+      "definition": "Bul algebrasining panjara orqali ekvivalent ta'rifi.",
+      "refs": [
+        "M03-L-3.1.5",
+        "M03-S20"
+      ],
+      "first_segment": "M03-SEG-10"
+    },
+    {
+      "id": "M03-G19",
+      "term": "literal",
+      "en": "literal",
+      "definition": "Bul o'zgaruvchisi yoki uning komplementi.",
+      "refs": [
+        "M03-L-DEF-02",
+        "M03-S24"
+      ],
+      "first_segment": "M03-SEG-12"
+    },
+    {
+      "id": "M03-G20",
+      "term": "minterm",
+      "en": "minterm",
+      "definition": "Har bir o'zgaruvchidan aynan bitta literal olingan ko'paytma; aynan bitta holatda 1 ga teng.",
+      "refs": [
+        "M03-L-DEF-02",
+        "M03-S24"
+      ],
+      "first_segment": "M03-SEG-12"
+    },
+    {
+      "id": "M03-G21",
+      "term": "ko'paytmalar yig'indisi (dizyunktiv normal shakl, DNSh)",
+      "en": "sum-of-products expansion (disjunctive normal form)",
+      "definition": "Funksiya 1 ga teng bo'lgan holatlar mintermlarining yig'indisi.",
+      "refs": [
+        "M03-L-3.2.1",
+        "M03-S24"
+      ],
+      "first_segment": "M03-SEG-12"
+    },
+    {
+      "id": "M03-G22",
+      "term": "maksterm",
+      "en": "maxterm",
+      "definition": "Har bir o'zgaruvchidan aynan bitta literal olingan yig'indi; aynan bitta holatda 0 ga teng.",
+      "refs": [
+        "M03-L-MSQ-3.2-09",
+        "M03-S25"
+      ],
+      "first_segment": "M03-SEG-13"
+    },
+    {
+      "id": "M03-G23",
+      "term": "yig'indilar ko'paytmasi (konyunktiv normal shakl, KNSh)",
+      "en": "product-of-sums expansion (conjunctive normal form)",
+      "definition": "Funksiya 0 ga teng bo'lgan holatlar makstermlarining ko'paytmasi.",
+      "refs": [
+        "M03-L-3.2.1",
+        "M03-S25"
+      ],
+      "first_segment": "M03-SEG-13"
+    },
+    {
+      "id": "M03-G24",
+      "term": "funksional to'liq",
+      "en": "functionally complete",
+      "definition": "Har qanday Bul funksiyasini faqat shu amallar bilan ifodalash mumkin bo'lgan amallar to'plami.",
+      "refs": [
+        "M03-L-3.2.2",
+        "M03-S26"
+      ],
+      "first_segment": "M03-SEG-14"
+    },
+    {
+      "id": "M03-G25",
+      "term": "NAND (Sheffer shtrixi)",
+      "symbol": "x | y = (xy)'",
+      "en": "NAND (Sheffer stroke)",
+      "definition": "Ko'paytmaning komplementi; {|} funksional to'liq.",
+      "refs": [
+        "M03-L-3.2.2",
+        "M03-S27"
+      ],
+      "first_segment": "M03-SEG-15"
+    },
+    {
+      "id": "M03-G26",
+      "term": "NOR (Pirs strelkasi)",
+      "symbol": "x ↓ y = (x + y)'",
+      "en": "NOR (Peirce arrow)",
+      "definition": "Yig'indining komplementi; {↓} funksional to'liq.",
+      "refs": [
+        "M03-L-3.2.2",
+        "M03-S27"
+      ],
+      "first_segment": "M03-SEG-15"
+    },
+    {
+      "id": "M03-G27",
+      "term": "majoritar funksiya",
+      "symbol": "AB + AC + BC",
+      "en": "majority function",
+      "definition": "Kirishlarning kamida yarmidan ko'pi (3 tadan kamida 2 tasi) 1 bo'lganda 1 ga teng funksiya.",
+      "refs": [
+        "M03-S31",
+        "M03-S32",
+        "M03-L-MSQ-3.1-12"
+      ],
+      "first_segment": "M03-SEG-17"
+    },
+    {
+      "id": "M03-G28",
+      "term": "Karno xaritasi",
+      "en": "Karnaugh map",
+      "definition": "Qo'shni kataklari bitta bitda farq qiladigan (Grey kodi) jadval; qo'shni 1 larni guruhlab ifodani soddalashtirish uchun.",
+      "refs": [
+        "M03-S33"
+      ],
+      "first_segment": "M03-SEG-17"
+    }
+  ]
+}

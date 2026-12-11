@@ -1,0 +1,33 @@
+{
+  "id": "M02-IC-03",
+  "type": "formula-compare",
+  "title": "Implikatsiyani yo'qotish: p → q ning ekvivalentlari",
+  "purpose": "p → q ni ¬p ∨ q, kontrapozitiv va teskari bilan ustunma-ustun solishtirish.",
+  "config": {
+    "base": "p → q",
+    "formulas": [
+      {
+        "label": "shartli–dizyunksiya",
+        "formula": "¬p ∨ q"
+      },
+      {
+        "label": "kontrapozitiv",
+        "formula": "¬q → ¬p"
+      },
+      {
+        "label": "teskari",
+        "formula": "q → p"
+      },
+      {
+        "label": "p ∨ ¬q",
+        "formula": "p ∨ ¬q"
+      }
+    ]
+  },
+  "source_refs": [
+    "M02-S11",
+    "M02-S14",
+    "M02-L-EX-1.1-03",
+    "M02-L-TAB-1.1.7"
+  ]
+}

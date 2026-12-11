@@ -1,0 +1,592 @@
+{
+  "module": "M03",
+  "original_video": {
+    "id": "M03-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M03-SEG-01",
+      "video_id": "M03-VID-01",
+      "title": "Kirish: kalit, chiroq va Bul algebrasi",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S01",
+        "M03-S02",
+        "M03-S03",
+        "M03-S04",
+        "M03-S05"
+      ],
+      "lecture_refs": [
+        "M03-L-CH3"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-01.vtt",
+      "exercise_ids": [
+        "M03-ML-01-E1",
+        "M03-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-02",
+      "video_id": "M03-VID-02",
+      "title": "Uchta asosiy amal va ustuvorlik",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S06",
+        "M03-S07",
+        "M03-S08"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-01"
+      ],
+      "learning_outcomes": [
+        "M03-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-02.vtt",
+      "exercise_ids": [
+        "M03-ML-02-E1",
+        "M03-ML-02-E2",
+        "M03-ML-02-E3",
+        "M03-ML-02-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-03",
+      "video_id": "M03-VID-03",
+      "title": "Bul algebrasi va mulohazalar mantiqi",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S09"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.1",
+        "M03-L-EX-3.1-02",
+        "M03-L-EX-3.1-03"
+      ],
+      "learning_outcomes": [
+        "M03-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-03.vtt",
+      "exercise_ids": [
+        "M03-ML-03-E1",
+        "M03-ML-03-E2",
+        "M03-ML-03-E3",
+        "M03-ML-03-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-04",
+      "video_id": "M03-VID-04",
+      "title": "Bul funksiyasi, qiymatlar jadvali va 3-kub",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S10",
+        "M03-S11"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.2",
+        "M03-L-EX-3.1-04",
+        "M03-L-TAB-3.1.1",
+        "M03-L-EX-3.1-05",
+        "M03-L-TAB-3.1.2",
+        "M03-L-EX-3.1-06",
+        "M03-L-FIG-3.1.1"
+      ],
+      "learning_outcomes": [
+        "M03-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-04.vtt",
+      "exercise_ids": [
+        "M03-ML-04-E1",
+        "M03-ML-04-E2",
+        "M03-ML-04-E3",
+        "M03-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-05",
+      "video_id": "M03-VID-05",
+      "title": "Funksiyalar ustida amallar va 2^(2^n) funksiya",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S12"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.2",
+        "M03-L-TAB-3.1.3",
+        "M03-L-EX-3.1-07",
+        "M03-L-TAB-3.1.4"
+      ],
+      "learning_outcomes": [
+        "M03-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-05.vtt",
+      "exercise_ids": [
+        "M03-ML-05-E2",
+        "M03-ML-05-E3",
+        "M03-ML-05-E4",
+        "M03-ML-05-E5"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-06",
+      "video_id": "M03-VID-06",
+      "title": "V-1. Bul amallari va Bul funksiyalari (faqat video)",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S13",
+        "M03-S14"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M03-LO1",
+        "M03-LO2",
+        "M03-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-06.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M03-SEG-07",
+      "video_id": "M03-VID-07",
+      "title": "Bul algebrasining ayniyatlari",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S15",
+        "M03-S16"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.3",
+        "M03-L-TAB-3.1.5",
+        "M03-L-EX-3.1-08",
+        "M03-L-TAB-3.1.6"
+      ],
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-07.vtt",
+      "exercise_ids": [
+        "M03-ML-07-E1",
+        "M03-ML-07-E2",
+        "M03-ML-07-E3",
+        "M03-ML-07-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-08",
+      "video_id": "M03-VID-08",
+      "title": "Bitta qonun — uchta tuzilma; ayniyatni isbotlash",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S17",
+        "M03-S18"
+      ],
+      "lecture_refs": [
+        "M03-L-EX-3.1-09",
+        "M03-L-EX-3.1-10"
+      ],
+      "learning_outcomes": [
+        "M03-LO1",
+        "M03-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-08.vtt",
+      "exercise_ids": [
+        "M03-ML-08-E1",
+        "M03-ML-08-E2",
+        "M03-ML-08-E3",
+        "M03-ML-08-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-09",
+      "video_id": "M03-VID-09",
+      "title": "Duallik",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S19"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.4",
+        "M03-L-EX-3.1-11",
+        "M03-L-EX-3.1-12"
+      ],
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-09.vtt",
+      "exercise_ids": [
+        "M03-ML-09-E1",
+        "M03-ML-09-E2",
+        "M03-ML-09-E3",
+        "M03-ML-09-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-10",
+      "video_id": "M03-VID-10",
+      "title": "Bul algebrasining abstrakt ta'rifi",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S20"
+      ],
+      "lecture_refs": [
+        "M03-L-3.1.5",
+        "M03-L-DEF-01"
+      ],
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-10.vtt",
+      "exercise_ids": [
+        "M03-ML-10-E1",
+        "M03-ML-10-E2",
+        "M03-ML-10-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-11",
+      "video_id": "M03-VID-11",
+      "title": "Jadvaldan formulaga",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S21",
+        "M03-S22",
+        "M03-S23"
+      ],
+      "lecture_refs": [
+        "M03-L-3.2",
+        "M03-L-3.2.1",
+        "M03-L-EX-3.2-13",
+        "M03-L-TAB-3.2.1"
+      ],
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-11.vtt",
+      "exercise_ids": [
+        "M03-ML-11-E1",
+        "M03-ML-11-E2",
+        "M03-ML-11-E3",
+        "M03-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-12",
+      "video_id": "M03-VID-12",
+      "title": "Literal, minterm va DNSh",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S24"
+      ],
+      "lecture_refs": [
+        "M03-L-DEF-02",
+        "M03-L-EX-3.2-14",
+        "M03-L-3.2.1"
+      ],
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-12.vtt",
+      "exercise_ids": [
+        "M03-ML-12-E1",
+        "M03-ML-12-E2",
+        "M03-ML-12-E3",
+        "M03-ML-12-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-13",
+      "video_id": "M03-VID-13",
+      "title": "DNSh ni ikki usulda topish; KNSh",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S25"
+      ],
+      "lecture_refs": [
+        "M03-L-EX-3.2-15",
+        "M03-L-TAB-3.2.2",
+        "M03-L-3.2.1"
+      ],
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-13.vtt",
+      "exercise_ids": [
+        "M03-ML-13-E1",
+        "M03-ML-13-E2",
+        "M03-ML-13-E3",
+        "M03-ML-13-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-14",
+      "video_id": "M03-VID-14",
+      "title": "Funksional to'liqlik",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S26"
+      ],
+      "lecture_refs": [
+        "M03-L-3.2.2"
+      ],
+      "learning_outcomes": [
+        "M03-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-14.vtt",
+      "exercise_ids": [
+        "M03-ML-14-E1",
+        "M03-ML-14-E2",
+        "M03-ML-14-E3",
+        "M03-ML-14-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-15",
+      "video_id": "M03-VID-15",
+      "title": "NAND va NOR: bitta amal hammasiga yetadi",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S27",
+        "M03-S28"
+      ],
+      "lecture_refs": [
+        "M03-L-3.2.2"
+      ],
+      "learning_outcomes": [
+        "M03-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-15.vtt",
+      "exercise_ids": [
+        "M03-ML-15-E2",
+        "M03-ML-15-E3",
+        "M03-ML-15-E4",
+        "M03-ML-15-E5"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-16",
+      "video_id": "M03-VID-16",
+      "title": "V-2. Ayniyatlar va funksional to'liqlik (faqat video)",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S29",
+        "M03-S30"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M03-LO3",
+        "M03-LO4",
+        "M03-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-16.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M03-SEG-17",
+      "video_id": "M03-VID-17",
+      "title": "Keys: bank ombori — majoritar sxema va Karno xaritasi",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S31",
+        "M03-S32",
+        "M03-S33"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M03-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-17.vtt",
+      "exercise_ids": [
+        "M03-ML-17-E2",
+        "M03-ML-17-E3",
+        "M03-ML-17-E4",
+        "M03-ML-17-E5"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M03-SEG-18",
+      "video_id": "M03-VID-18",
+      "title": "V-3. Mintermlar va DNSh (faqat video)",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S34",
+        "M03-S35"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-18.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M03-SEG-19",
+      "video_id": "M03-VID-19",
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "source_video": "M03-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M03-S36",
+        "M03-S37",
+        "M03-S38",
+        "M03-S39",
+        "M03-S40"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M03-LO4",
+        "M03-LO5",
+        "M03-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M03-VID-19.vtt",
+      "exercise_ids": [
+        "M03-ML-19-E1",
+        "M03-ML-19-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "M02-IC-04",
+  "type": "formula-compare",
+  "title": "Uch o'zgaruvchi: distributivlik",
+  "purpose": "8 satrli jadvalda p ∨ (q ∧ r) ni (p ∨ q) ∧ (p ∨ r) va tez-tez uchraydigan noto'g'ri variantlar bilan solishtirish.",
+  "config": {
+    "base": "p ∨ (q ∧ r)",
+    "formulas": [
+      {
+        "label": "distributivlik",
+        "formula": "(p ∨ q) ∧ (p ∨ r)"
+      },
+      {
+        "label": "noto'g'ri",
+        "formula": "(p ∨ q) ∧ r"
+      },
+      {
+        "label": "noto'g'ri",
+        "formula": "(p ∧ q) ∨ (p ∧ r)"
+      }
+    ]
+  },
+  "source_refs": [
+    "M02-S12",
+    "M02-L-EX-1.1-04",
+    "M02-L-TAB-1.1.5"
+  ]
+}

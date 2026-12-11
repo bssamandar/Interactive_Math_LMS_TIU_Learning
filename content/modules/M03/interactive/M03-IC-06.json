@@ -1,0 +1,23 @@
+{
+  "id": "M03-IC-06",
+  "type": "bool-function",
+  "title": "Jadvaldan DNSh va KNSh ga",
+  "purpose": "Funksiyani kiriting: qiymatlar jadvali, F = 1 satrlar mintermlari yig'indisi (DNSh) va F = 0 satrlar makstermlari ko'paytmasi (KNSh) chiqadi.",
+  "config": {
+    "presets": [
+      "(x + y)z'",
+      "x + y + z",
+      "xy + z'",
+      "x ⊕ y ⊕ z"
+    ],
+    "initial": "(x + y)z'",
+    "show_maxterms": true
+  },
+  "source_refs": [
+    "M03-S23",
+    "M03-S24",
+    "M03-S25",
+    "M03-L-EX-3.2-13",
+    "M03-L-EX-3.2-15"
+  ]
+}

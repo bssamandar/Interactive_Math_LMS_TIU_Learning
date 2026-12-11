@@ -1,0 +1,28 @@
+{
+  "id": "M02-IC-02",
+  "type": "formula-compare",
+  "title": "De Morgan: to'g'ri inkor va tipik xato",
+  "purpose": "¬(p ∧ q) ustunini to'g'ri (¬p ∨ ¬q) va noto'g'ri (¬p ∧ ¬q) „inkor” bilan solishtirish: qaysi satrda farq bor?",
+  "config": {
+    "base": "¬(p ∧ q)",
+    "formulas": [
+      {
+        "label": "De Morgan",
+        "formula": "¬p ∨ ¬q"
+      },
+      {
+        "label": "tipik xato",
+        "formula": "¬p ∧ ¬q"
+      },
+      {
+        "label": "„va” ni saqlab qolish",
+        "formula": "p ∧ ¬q"
+      }
+    ]
+  },
+  "source_refs": [
+    "M02-S09",
+    "M02-S18",
+    "M02-L-TAB-1.1.2"
+  ]
+}
