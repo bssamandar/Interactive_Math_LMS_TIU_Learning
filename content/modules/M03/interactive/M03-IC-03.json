@@ -1,0 +1,28 @@
+{
+  "id": "M03-IC-03",
+  "type": "formula-compare",
+  "title": "Oddiy algebradan farqi: x + yz",
+  "purpose": "x + yz ni Bul taqsimot qonuni (x + y)(x + z) va tez-tez uchraydigan noto'g'ri variantlar bilan ustunma-ustun solishtirish.",
+  "config": {
+    "dialect": "boolean",
+    "base": "x + yz",
+    "formulas": [
+      {
+        "label": "taqsimot (Bul)",
+        "formula": "(x + y)(x + z)"
+      },
+      {
+        "label": "noto'g'ri",
+        "formula": "(x + y)z"
+      },
+      {
+        "label": "noto'g'ri",
+        "formula": "x + y"
+      }
+    ]
+  },
+  "source_refs": [
+    "M03-S15",
+    "M03-L-TAB-3.1.5"
+  ]
+}

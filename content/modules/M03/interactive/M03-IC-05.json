@@ -1,0 +1,28 @@
+{
+  "id": "M03-IC-05",
+  "type": "formula-compare",
+  "title": "Duallik: x(x + y) va uning duali",
+  "purpose": "Yutilish qonuni x(x + y) = x va uning duali x + xy = x: ikkala tomon ham x ga teng ekanini jadvalda ko'rish.",
+  "config": {
+    "dialect": "boolean",
+    "base": "x",
+    "formulas": [
+      {
+        "label": "yutilish",
+        "formula": "x(x + y)"
+      },
+      {
+        "label": "dual",
+        "formula": "x + xy"
+      },
+      {
+        "label": "noto'g'ri",
+        "formula": "x + y"
+      }
+    ]
+  },
+  "source_refs": [
+    "M03-S19",
+    "M03-L-EX-3.1-12"
+  ]
+}

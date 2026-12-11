@@ -1,0 +1,57 @@
+{
+  "id": "M03-IC-09",
+  "type": "circuit-sim",
+  "title": "Majoritar sxema: faqat NAND",
+  "purpose": "Xuddi shu funksiya faqat NAND elementlari bilan: oraliq chiqishlar AND–OR sxemadagining komplementi, yakuniy chiqish esa bir xil.",
+  "config": {
+    "inputs": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NAND",
+        "in": [
+          "A",
+          "B"
+        ],
+        "label": "(AB)'"
+      },
+      {
+        "id": "n2",
+        "type": "NAND",
+        "in": [
+          "A",
+          "C"
+        ],
+        "label": "(AC)'"
+      },
+      {
+        "id": "n3",
+        "type": "NAND",
+        "in": [
+          "B",
+          "C"
+        ],
+        "label": "(BC)'"
+      },
+      {
+        "id": "n4",
+        "type": "NAND",
+        "in": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "label": "((AB)'(AC)'(BC)')'"
+      }
+    ],
+    "output": "n4",
+    "expected_formula": "(A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C)"
+  },
+  "source_refs": [
+    "M03-S32"
+  ]
+}

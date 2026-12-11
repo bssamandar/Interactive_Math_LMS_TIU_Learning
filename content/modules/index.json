@@ -23,8 +23,11 @@
     {
       "id": "M03",
       "week": 3,
-      "title": "3-mavzu",
-      "status": "pending_sources"
+      "title": "Bul algebrasi: Bul funksiyalari va ularni ifodalash",
+      "status": "ready",
+      "lessons": 19,
+      "exercises": 59,
+      "qa": null
     },
     {
       "id": "M04",

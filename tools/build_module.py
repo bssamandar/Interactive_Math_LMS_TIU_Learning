@@ -158,7 +158,8 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     frames = deck["frames"]
     fmap = {f["video_frame"]: f for f in frames if f["video_frame"]}
     md, lix = convert_lecture(lecture_tex, mod)
-    lecture_ids = {x["id"] for k in ("sections", "definitions", "examples", "tables", "figures") for x in lix[k]}
+    lecture_ids = {x["id"] for k in ("sections", "definitions", "examples", "tables", "figures", "exercises") for x in lix[k]}
+    lecture_ids |= set(re.findall(r'^# .*<a id="([^"]+)"></a>', md, re.M))     # chapter anchors (…-L-CH3)
 
     # rendered-deck verification (page count of the video build)
     pdf_pages = None
@@ -515,19 +516,19 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
         # no public exercise may reuse an assessment formula verbatim
         pub_formulas = set()
         for e in exercises:
-            for k in ("formula", "answer"):
+            for k in ("formula", "answer", "dual_of"):
                 if isinstance(e.get(k), str):
                     try:
-                        pub_formulas.add(L.to_str(e[k]))
+                        pub_formulas.add(L.to_str(e[k], dialect=dialect))
                     except Exception:
                         pass
             for fml in e.get("formulas", []) or []:
-                pub_formulas.add(L.to_str(fml))
+                pub_formulas.add(L.to_str(fml, dialect=dialect))
         for it in ra["items"]:
-            for k in ("formula",):
-                if isinstance(it.get(k), str) and L.to_str(it[k]) in pub_formulas:
+            for k in ("formula", "dual_of"):
+                if isinstance(it.get(k), str) and L.to_str(it[k], dialect=dialect) in pub_formulas:
                     leaks.append(f"assessment formula reused publicly: {it[k]}")
-            if it.get("formulas") and {L.to_str(x) for x in it["formulas"]} <= pub_formulas:
+            if it.get("formulas") and {L.to_str(x, dialect=dialect) for x in it["formulas"]} <= pub_formulas:
                 leaks.append(f"assessment formula set reused publicly: {it['formulas']}")
     check("public package does not contain video-only slide content or control codes", not leaks, f"leaks: {sorted(set(leaks))[:10]}")
     qa["summary"] = {"errors": len(qa["errors"]), "warnings": len(qa["warnings"]), "checks": len(qa["checks"]),
@@ -605,7 +606,10 @@ def _circuit_equivalent(cfg) -> bool:
         ins = [expr(i) for i in g["in"]]
         if g["type"] == "NOT":
             return f"¬({ins[0]})"
-        op = {"AND": "∧", "OR": "∨", "XOR": "⊕", "NAND": "↑", "NOR": "↓"}[g["type"]]
+        if g["type"] in ("NAND", "NOR"):      # k-input NAND/NOR = complement of the k-input AND/OR
+            op = "∧" if g["type"] == "NAND" else "∨"
+            return "¬(" + f" {op} ".join(f"({x})" for x in ins) + ")"
+        op = {"AND": "∧", "OR": "∨", "XOR": "⊕"}[g["type"]]
         return "(" + f" {op} ".join(f"({x})" for x in ins) + ")"
 
     try:

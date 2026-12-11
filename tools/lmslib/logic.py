@@ -26,6 +26,7 @@ __all__ = [
     "Node", "parse", "evaluate", "variables", "truth_table", "equivalent",
     "is_tautology", "is_contradiction", "is_satisfiable", "satisfying_assignments",
     "to_str", "subformulas", "bitwise", "LogicSyntaxError", "tv", "column", "same_structure",
+    "dual", "flatten", "literal", "literal_count", "normal_form_problem",
 ]
 
 
@@ -61,6 +62,8 @@ _LOGIC_RE = re.compile("|".join(f"(?P<{n}>{p})" for n, p in _LOGIC_TOKENS))
 
 _BOOL_TOKENS = [
     ("XOR", r"⊕"),
+    ("NAND", r"\||↑"),      # Sheffer stroke x | y = (xy)'
+    ("NOR", r"↓"),          # Peirce arrow  x ↓ y = (x + y)'
     ("OR", r"\+"),
     ("AND", r"·|\*|⋅"),
     ("PRIME", r"'|′|’"),
@@ -160,9 +163,9 @@ class _Parser:
     # boolean dialect ------------------------------------------------
     def b_sum(self):
         node = self.b_prod()
-        while self.peek() in ("OR", "XOR"):
+        while self.peek() in ("OR", "XOR", "NAND", "NOR"):
             k = self.take()[0]
-            node = Node("or" if k == "OR" else "xor", (node, self.b_prod()))
+            node = Node({"OR": "or", "XOR": "xor", "NAND": "nand", "NOR": "nor"}[k], (node, self.b_prod()))
         return node
 
     def b_prod(self):
@@ -286,6 +289,8 @@ def to_str(f: Union[str, Node], full_parens: bool = False, dialect: str = "logic
     """Canonical text. full_parens=True writes every binary sub-formula in parentheses
     (used for the 'qavslar bilan yozing' exercises)."""
     n = _as_node(f, dialect)
+    if dialect == "boolean":
+        return _bool_str(n, full_parens)
 
     def s(x: Node, top=False) -> str:
         if x.op == "var":
@@ -317,6 +322,43 @@ def to_str(f: Union[str, Node], full_parens: bool = False, dialect: str = "logic
     return s(n, top=True)
 
 
+_BPREC = {"or": 1, "xor": 1, "nand": 1, "nor": 1, "and": 2, "not": 3, "var": 4, "const": 4}
+_BSYM = {"or": " + ", "xor": " ⊕ ", "nand": " | ", "nor": " ↓ "}
+
+
+def _bool_str(n: Node, full_parens: bool = False) -> str:
+    """Boolean-algebra notation that the boolean dialect parses back to the same tree:
+    complement x' (or (…)'), product by juxtaposition (· next to constants), sum +."""
+    def s(x: Node, top=False) -> str:
+        if x.op == "var":
+            return x.name
+        if x.op == "const":
+            return "1" if x.value else "0"
+        if x.op == "not":
+            c = x.args[0]
+            inner = s(c)
+            return inner + "'" if c.op in ("var", "const", "not") else f"({inner})'"
+        if x.op not in _BPREC or x.op in ("imp", "iff"):
+            raise ValueError(f"operator {x.op} has no Boolean-algebra notation")
+        l, r = x.args
+        ls, rs = s(l), s(r)
+        p = _BPREC[x.op]
+        binary = lambda c: c.op not in ("var", "const", "not")
+        if full_parens or x.op in ("nand", "nor"):
+            ls = f"({ls})" if binary(l) else ls
+            rs = f"({rs})" if binary(r) else rs
+        else:
+            if _BPREC[l.op] < p or (_BPREC[l.op] == p and l.op != x.op):
+                ls = f"({ls})"
+            if _BPREC[r.op] <= p and binary(r):
+                rs = f"({rs})"
+        if x.op == "and":
+            sep = "·" if "const" in (l.op, r.op) else ""
+            return f"{ls}{sep}{rs}"
+        return f"{ls}{_BSYM[x.op]}{rs}"
+    return s(n, top=True)
+
+
 def subformulas(f: Union[str, Node], dialect: str = "logic") -> List[Node]:
     """Post-order list of distinct non-variable sub-formulas (columns of a truth table)."""
     n = _as_node(f, dialect)
@@ -345,7 +387,7 @@ def truth_table(f: Union[str, Node], vars_: Optional[Sequence[str]] = None, dial
             "columns": [evaluate(c, env) for c in cols],
             "value": evaluate(n, env),
         })
-    return {"variables": vs, "columns": [to_str(c) for c in cols], "rows": rows}
+    return {"variables": vs, "columns": [to_str(c, dialect=dialect) for c in cols], "rows": rows}
 
 
 def column(f: Union[str, Node], vars_: Sequence[str], dialect: str = "logic", order: str = "textbook") -> List[bool]:
@@ -404,6 +446,76 @@ def bitwise(x: str, y: str, op: str) -> str:
         else:
             out.append(raw[k]); k += 1
     return "".join(out)
+
+
+# ---------------------------------------------------------------- Boolean-algebra helpers (module 3)
+_DUAL_OP = {"and": "or", "or": "and", "nand": "nor", "nor": "nand"}
+
+
+def dual(f: Union[str, Node], dialect: str = "boolean") -> Node:
+    """Dual of a Boolean expression: + <-> ·, 0 <-> 1 (and | <-> ↓); variables and
+    complements stay (lecture 3.1.4). ⊕, →, ↔ have no dual in this course."""
+    n = _as_node(f, dialect)
+
+    def d(x: Node) -> Node:
+        if x.op == "var":
+            return x
+        if x.op == "const":
+            return Node("const", value=not x.value)
+        if x.op == "not":
+            return Node("not", (d(x.args[0]),))
+        if x.op not in _DUAL_OP:
+            raise ValueError(f"dual is not defined for operator {x.op}")
+        return Node(_DUAL_OP[x.op], tuple(d(c) for c in x.args))
+
+    return d(n)
+
+
+def flatten(n: Node, op: str) -> List[Node]:
+    """Operands of a chain of the same associative operator (x+y+z -> [x, y, z])."""
+    if n.op == op:
+        return [c for a in n.args for c in flatten(a, op)]
+    return [n]
+
+
+def literal(n: Node) -> Optional[Tuple[str, bool]]:
+    """(name, positive) for a variable or the complement of a variable, else None."""
+    if n.op == "var":
+        return (n.name, True)
+    if n.op == "not" and n.args[0].op == "var":
+        return (n.args[0].name, False)
+    return None
+
+
+def literal_count(f: Union[str, Node], dialect: str = "logic") -> int:
+    n = _as_node(f, dialect)
+    return (1 if n.op == "var" else 0) + sum(literal_count(c) for c in n.args)
+
+
+def normal_form_problem(f: Union[str, Node], vars_: Sequence[str], form: str, dialect: str = "boolean") -> Optional[str]:
+    """None if f has the requested syntactic form over vars_, else a short Uzbek reason.
+    form: minterm | maxterm | minterm_sum (DNSh) | maxterm_product (KNSh)."""
+    n = _as_node(f, dialect)
+    want = sorted(vars_, key=_var_key)
+
+    def full(term: Node, op: str) -> bool:
+        lits = [literal(x) for x in flatten(term, op)]
+        return all(lits) and sorted((l[0] for l in lits), key=_var_key) == want
+
+    if form == "minterm":
+        return None if full(n, "and") else "javob minterm emas: har bir o'zgaruvchi aynan bir marta (o'zi yoki komplementi) qatnashgan ko'paytma bo'lishi kerak"
+    if form == "maxterm":
+        return None if full(n, "or") else "javob maksterm emas: har bir o'zgaruvchi aynan bir marta (o'zi yoki komplementi) qatnashgan yig'indi bo'lishi kerak"
+    if form in ("minterm_sum", "maxterm_product"):
+        outer, inner, name = ("or", "and", "mintermlar yig'indisi (DNSh)") if form == "minterm_sum" else ("and", "or", "makstermlar ko'paytmasi (KNSh)")
+        terms = flatten(n, outer)
+        if not all(full(t, inner) for t in terms):
+            return f"javob {name} ko'rinishida emas: har bir hadda barcha o'zgaruvchilar bittadan qatnashishi kerak"
+        keys = [tuple(sorted((literal(x) for x in flatten(t, inner)), key=lambda l: _var_key(l[0]))) for t in terms]
+        if len(set(keys)) != len(keys):
+            return "bir xil had ikki marta yozilgan (idempotentlik: x + x = x)"
+        return None
+    raise ValueError(f"unknown form {form}")
 
 
 def tv(b: bool) -> str:
