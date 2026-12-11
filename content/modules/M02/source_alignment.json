@@ -12,7 +12,7 @@
         "M02-S04"
       ],
       "lecture_refs": [
-        "M02-L-1.1.1"
+        "M02-L-1.3.1"
       ],
       "concepts": [],
       "learning_outcomes": [],
@@ -41,8 +41,8 @@
       ],
       "lecture_refs": [
         "M02-L-DEF-01",
-        "M02-L-EX-1.1-01",
-        "M02-L-TAB-1.1.1"
+        "M02-L-EX-1.3-01",
+        "M02-L-TAB-1.3.1"
       ],
       "concepts": [
         "tautology",
@@ -56,7 +56,7 @@
         {
           "slide": "M02-S07",
           "box": "MISOL 1",
-          "lecture": "M02-L-EX-1.1-01",
+          "lecture": "M02-L-EX-1.3-01",
           "exists": true
         }
       ],
@@ -87,11 +87,11 @@
         "M02-S10"
       ],
       "lecture_refs": [
-        "M02-L-1.1.2",
+        "M02-L-1.3.2",
         "M02-L-DEF-02",
-        "M02-L-TAB-1.1.2",
-        "M02-L-EX-1.1-02",
-        "M02-L-TAB-1.1.3"
+        "M02-L-TAB-1.3.2",
+        "M02-L-EX-1.3-02",
+        "M02-L-TAB-1.3.3"
       ],
       "concepts": [
         "logical_equivalence",
@@ -105,7 +105,7 @@
         {
           "slide": "M02-S10",
           "box": "MISOL 2",
-          "lecture": "M02-L-EX-1.1-02",
+          "lecture": "M02-L-EX-1.3-02",
           "exists": true
         }
       ],
@@ -135,10 +135,10 @@
         "M02-S12"
       ],
       "lecture_refs": [
-        "M02-L-EX-1.1-03",
-        "M02-L-TAB-1.1.4",
-        "M02-L-EX-1.1-04",
-        "M02-L-TAB-1.1.5"
+        "M02-L-EX-1.3-03",
+        "M02-L-TAB-1.3.4",
+        "M02-L-EX-1.3-04",
+        "M02-L-TAB-1.3.5"
       ],
       "concepts": [
         "conditional_disjunction",
@@ -152,13 +152,13 @@
         {
           "slide": "M02-S11",
           "box": "MISOL 3",
-          "lecture": "M02-L-EX-1.1-03",
+          "lecture": "M02-L-EX-1.3-03",
           "exists": true
         },
         {
           "slide": "M02-S12",
           "box": "MISOL 4",
-          "lecture": "M02-L-EX-1.1-04",
+          "lecture": "M02-L-EX-1.3-04",
           "exists": true
         }
       ],
@@ -190,9 +190,9 @@
         "M02-S15"
       ],
       "lecture_refs": [
-        "M02-L-TAB-1.1.6",
-        "M02-L-TAB-1.1.7",
-        "M02-L-TAB-1.1.8"
+        "M02-L-TAB-1.3.6",
+        "M02-L-TAB-1.3.7",
+        "M02-L-TAB-1.3.8"
       ],
       "concepts": [
         "equivalence_laws",
@@ -230,8 +230,8 @@
         "M02-S18"
       ],
       "lecture_refs": [
-        "M02-L-1.1.3",
-        "M02-L-EX-1.1-05"
+        "M02-L-1.3.3",
+        "M02-L-EX-1.3-05"
       ],
       "concepts": [
         "negating_with_de_morgan"
@@ -243,7 +243,7 @@
         {
           "slide": "M02-S18",
           "box": "MISOL 5",
-          "lecture": "M02-L-EX-1.1-05",
+          "lecture": "M02-L-EX-1.3-05",
           "exists": true
         }
       ],
@@ -300,10 +300,10 @@
         "M02-S24"
       ],
       "lecture_refs": [
-        "M02-L-1.1.4",
-        "M02-L-EX-1.1-06",
-        "M02-L-EX-1.1-07",
-        "M02-L-EX-1.1-08"
+        "M02-L-1.3.4",
+        "M02-L-EX-1.3-06",
+        "M02-L-EX-1.3-07",
+        "M02-L-EX-1.3-08"
       ],
       "concepts": [
         "substitution_chain",
@@ -316,19 +316,19 @@
         {
           "slide": "M02-S22",
           "box": "MISOL 6",
-          "lecture": "M02-L-EX-1.1-06",
+          "lecture": "M02-L-EX-1.3-06",
           "exists": true
         },
         {
           "slide": "M02-S23",
           "box": "MISOL 7",
-          "lecture": "M02-L-EX-1.1-07",
+          "lecture": "M02-L-EX-1.3-07",
           "exists": true
         },
         {
           "slide": "M02-S24",
           "box": "MISOL 8",
-          "lecture": "M02-L-EX-1.1-08",
+          "lecture": "M02-L-EX-1.3-08",
           "exists": true
         }
       ],
@@ -384,8 +384,8 @@
         "M02-S29"
       ],
       "lecture_refs": [
-        "M02-L-1.1.5",
-        "M02-L-EX-1.1-09"
+        "M02-L-1.3.5",
+        "M02-L-EX-1.3-09"
       ],
       "concepts": [
         "satisfiability"
@@ -397,7 +397,7 @@
         {
           "slide": "M02-S29",
           "box": "MISOL 9",
-          "lecture": "M02-L-EX-1.1-09",
+          "lecture": "M02-L-EX-1.3-09",
           "exists": true
         }
       ],
@@ -428,9 +428,9 @@
         "M02-S32"
       ],
       "lecture_refs": [
-        "M02-L-1.1.6",
-        "M02-L-EX-1.1-10",
-        "M02-L-FIG-1.1.1"
+        "M02-L-1.3.6",
+        "M02-L-EX-1.3-10",
+        "M02-L-FIG-1.3.1"
       ],
       "concepts": [
         "sat_applications",
@@ -466,8 +466,8 @@
         "M02-S34"
       ],
       "lecture_refs": [
-        "M02-L-EX-1.1-11",
-        "M02-L-FIG-1.1.2"
+        "M02-L-EX-1.3-11",
+        "M02-L-FIG-1.3.2"
       ],
       "concepts": [
         "sudoku_model"
@@ -499,7 +499,7 @@
         "M02-S36"
       ],
       "lecture_refs": [
-        "M02-L-1.1.7"
+        "M02-L-1.3.7"
       ],
       "concepts": [
         "sat_complexity"
@@ -585,56 +585,56 @@
   "lecture_index": {
     "sections": [
       {
-        "id": "M02-L-1.1",
-        "label": "1.1-§",
+        "id": "M02-L-1.3",
+        "label": "1.3-§",
         "title": "Mulohazalar teng kuchliligi",
         "level": 2
       },
       {
-        "id": "M02-L-1.1.1",
-        "label": "1.1.1",
+        "id": "M02-L-1.3.1",
+        "label": "1.3.1",
         "title": "Kirish",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.2",
-        "label": "1.1.2",
+        "id": "M02-L-1.3.2",
+        "label": "1.3.2",
         "title": "Mantiqiy teng kuchlilik",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.3",
-        "label": "1.1.3",
+        "id": "M02-L-1.3.3",
+        "label": "1.3.3",
         "title": "De Morgan qonunlaridan foydalanish",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.4",
-        "label": "1.1.4",
+        "id": "M02-L-1.3.4",
+        "label": "1.3.4",
         "title": "Yangi mantiqiy tengkuchliliklar tuzish",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.5",
-        "label": "1.1.5",
+        "id": "M02-L-1.3.5",
+        "label": "1.3.5",
         "title": "Bajariluvchanlik",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.6",
-        "label": "1.1.6",
+        "id": "M02-L-1.3.6",
+        "label": "1.3.6",
         "title": "Bajariluvchanlikning tatbiqlari",
         "level": 3
       },
       {
-        "id": "M02-L-1.1.7",
-        "label": "1.1.7",
+        "id": "M02-L-1.3.7",
+        "label": "1.3.7",
         "title": "Bajariluvchanlik masalalarini yechish",
         "level": 3
       },
       {
-        "id": "M02-L-MSQ-1.1",
-        "label": "1.1 mashqlar",
+        "id": "M02-L-MSQ-1.3",
+        "label": "1.3 mashqlar",
         "title": "Mashqlar",
         "level": 2
       }
@@ -643,369 +643,369 @@
       {
         "id": "M02-L-DEF-01",
         "number": "1",
-        "section": "1.1",
-        "subsection": "1.1.1",
+        "section": "1.3",
+        "subsection": "1.3.1",
         "text": "Rostlik qiymati qanday bo‘lishidan qat’i nazar, tarkibidagi mulohaza o‘zgaruvchilarning har qanday qiymatida doimo rost bo‘ladigan murakkab mulohaza tavtologiya deb ataladi. Har doim yolg‘on bo‘ladigan murakkab mulohaza ziddiyat (contradiction) deb ataladi. Tavtologiya ham, ziddiyat ham bo‘lmagan murakkab mulohaza esa kontingensiya deb ataladi."
       },
       {
         "id": "M02-L-DEF-02",
         "number": "2",
-        "section": "1.1",
-        "subsection": "1.1.2",
+        "section": "1.3",
+        "subsection": "1.3.2",
         "text": "Murakkab mulohazalar $p$ va $q$ mantiqiy ekvivalent deyiladi, agar $p \\leftrightarrow q$ tavtologiya bo‘lsa. $p \\equiv q$ yozuvi $p$ va $q$ mantiqiy ekvivalent ekanligini bildiradi."
       }
     ],
     "examples": [
       {
-        "id": "M02-L-EX-1.1-01",
+        "id": "M02-L-EX-1.3-01",
         "number": "1",
-        "section": "1.1",
-        "subsection": "1.1.1",
+        "section": "1.3",
+        "subsection": "1.3.1",
         "text": "Biz faqat bitta mulohaza o‘zgaruvchi yordamida tavtologiya va ziddiyat misollarini qurishimiz mumkin. T2.1-jadvalda ko‘rsatilgan $p \\lor \\neg p$ va $p \\land \\neg p$ ning rostlik jadvallarini ko‘rib chiqamiz. $p \\lor \\neg p$ har doim rost bo‘lgani uchun u tavtologiyadir. $p \\land \\neg p$ esa har doim yolg‘on bo‘lgani uchun ziddiyatdir."
       },
       {
-        "id": "M02-L-EX-1.1-02",
+        "id": "M02-L-EX-1.3-02",
         "number": "2",
-        "section": "1.1",
-        "subsection": "1.1.2",
+        "section": "1.3",
+        "subsection": "1.3.2",
         "text": "$\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mantiqiy ekvivalent ekanligini ko‘rsating. Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvallari T2.3-jadvalda keltirilgan. $\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mulohazalarining rostlik qiymatlari $p$ va $q$ ning barcha mumkin bo‘lgan qiymatlar kombinatsiyalarida bir xil bo‘lganligi sababli, $\\neg(p \\lor q) \\leftrightarrow (\\neg p \\land \\neg q)$ tavtologiya bo‘ladi va bu murakkab mulohazalar mantiqiy ekvivalent hisoblanadi."
       },
       {
-        "id": "M02-L-EX-1.1-03",
+        "id": "M02-L-EX-1.3-03",
         "number": "3",
-        "section": "1.1",
-        "subsection": "1.1.2",
+        "section": "1.3",
+        "subsection": "1.3.2",
         "text": "$p \\to q$ va $\\neg p \\lor q$ mantiqiy ekvivalent ekanligini ko‘rsating. (Bu shartli–dizyunksiya ekvivalentligi deb ataladi.) Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvali T2.4-jadvalda tuzilgan. $\\neg p \\lor q$ va $p \\to q$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lgani sababli, ular mantiqiy ekvivalentdir."
       },
       {
-        "id": "M02-L-EX-1.1-04",
+        "id": "M02-L-EX-1.3-04",
         "number": "4",
-        "section": "1.1",
-        "subsection": "1.1.2",
+        "section": "1.3",
+        "subsection": "1.3.2",
         "text": "$p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ mantiqiy ekvivalent ekanligini ko‘rsating. Bu dizyunksiyaning kon’yunksiyaga nisbatan distributiv qonunidir. Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvali T2.5-jadvalda tuzilgan. $p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lganligi sababli, ular mantiqiy ekvivalentdir."
       },
       {
-        "id": "M02-L-EX-1.1-05",
+        "id": "M02-L-EX-1.3-05",
         "number": "5",
-        "section": "1.1",
-        "subsection": "1.1.3",
+        "section": "1.3",
+        "subsection": "1.3.3",
         "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini ifodalang: ``Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” hamda ``Sarvar konsertga boradi yoki Jaloliddin konsertga boradi.” Yechim: $p$ ni ``Sardorning uyali telefoni bor” va $q$ ni ``Sardorning noutbuk kompyuteri bor” deb olaylik. U holda ``Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” mulohazasi $p \\land q$ ko‘rinishida ifodalanadi. De Morgan qonunlarining birinchisiga ko‘ra, \\[ (p q) p q. \\] Shunday qilib, dastlabki mulohazaning inkori quyidagicha ifodalanadi: ``Sardorning uyali telefoni yo‘q yoki uning noutbuk kompyuteri yo‘q.” Endi $r$ ni ``Sarvar konsertga boradi” va $s$ ni ``Jaloliddin konsertga boradi” deb olaylik. ``Sarvar konsertga boradi yoki Jaloliddin konsertga boradi” mulohazasi $r \\lor s$ ko‘rinishida ifodalanadi. De Morgan qonunlarining ikkinchisiga ko‘ra, \\[ (r s) r s. \\] Demak, dastlabki mulohazaning inkori quyidagicha ifodalanadi: ``Sarvar konsertga bormaydi va Jaloliddin konsertga bormaydi.”"
       },
       {
-        "id": "M02-L-EX-1.1-06",
+        "id": "M02-L-EX-1.3-06",
         "number": "6",
-        "section": "1.1",
-        "subsection": "1.1.4",
+        "section": "1.3",
+        "subsection": "1.3.4",
         "text": "$\\neg(p \\to q)$ va $p \\land \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating. Yechim: Bu murakkab mulohazalarning ekvivalentligini rostlik jadvali yordamida ko‘rsatish mumkin (4-misoldagi kabi). Darhaqiqat, buni qilish qiyin emas. Biroq, biz allaqachon ma’lum bo‘lgan mantiqiy ayniyatlardan foydalanib yangi mantiqiy ayniyatlarni qanday hosil qilish mumkinligini ko‘rsatmoqchimiz. Bu, ayniqsa, ko‘p o‘zgaruvchili murakkab mulohazalarning ekvivalentligini aniqlashda amaliy ahamiyatga ega. Shuning uchun, biz ushbu ekvivalentlikni T2.6-jadvaldagi ekvivalentliklardan birma-bir foydalanib, $\\neg(p \\to q)$ dan boshlab $p \\land \\neg q$ ga kelguncha isbotlaymiz. Quyidagi ekvivalentliklar mavjud: (p q) | ( p q) | | (3-misol) | ( p) q | | (De Morgan qonuni) | p q | | (ikki martalik inkor qonuni)."
       },
       {
-        "id": "M02-L-EX-1.1-07",
+        "id": "M02-L-EX-1.3-07",
         "number": "7",
-        "section": "1.1",
-        "subsection": "1.1.4",
+        "section": "1.3",
+        "subsection": "1.3.4",
         "text": "$\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ va $\\neg p \\land \\neg q$ mantiqan ekvivalent ekanligini bir qator mantiqiy ekvivalentliklar yordamida ko‘rsating. Yechim: Biz T2.6-jadvaldagi ekvivalentliklardan birma-bir foydalanamiz, $\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ dan boshlab va $\\neg p \\land \\neg q$ ga kelguncha. (Eslatma: bu ekvivalentlikni rostlik jadvali yordamida ham osonlik bilan ko‘rsatish mumkin.) Quyidagi ekvivalentliklar mavjud: | (p ( p q)) | p ( p q) | | (De Morgan qonuni) | p (( p) q) | | (De Morgan qonuni) | p (p q) | | (ikki martalik inkor qonuni) | ( p p) ( p q) | | (distributiv qonun) | F ( p q) | | (inkor qonuni, chunki p p F) | ( p q) F | | (kommutativlik) | p q | | (ayniyat qonuni, p F p)."
       },
       {
-        "id": "M02-L-EX-1.1-08",
+        "id": "M02-L-EX-1.3-08",
         "number": "8",
-        "section": "1.1",
-        "subsection": "1.1.4",
+        "section": "1.3",
+        "subsection": "1.3.4",
         "text": "$(p \\land q) \\to (p \\lor q)$ tavtologiya ekanligini ko‘rsating. Yechim: Ushbu mulohaza tavtologiya ekanligini ko‘rsatish uchun, biz mantiqiy ekvivalentliklardan foydalanib, uning $\\mathrm{T}$ ga mantiqan ekvivalent ekanligini isbotlaymiz. (Eslatma: buni rostlik jadvali yordamida ham ko‘rsatish mumkin.) | (p q) (p q) | (p q) (p q) | | (shartli–dizyunksiya ekvivalentligi) | ( p q) (p q) | | (De Morgan qonuni) | ( p p) ( q q) | | (assots. va kommut.) | T T | | (inkor qonuni, p p T) | T | | (ustunlik qonuni)."
       },
       {
-        "id": "M02-L-EX-1.1-09",
+        "id": "M02-L-EX-1.3-09",
         "number": "9",
-        "section": "1.1",
-        "subsection": "1.1.5",
+        "section": "1.3",
+        "subsection": "1.3.5",
         "text": "Quyidagi murakkab mulohazalarning bajariluvchan yoki bajarilmaydigan ekanligini aniqlang: \\[ (p q) (q r) (r p), \\] \\[ (p q r) ( p q r), \\] va \\[ (p q) (q r) (r p) (p q r) ( p q r). \\] Yechilishi: Ushbu masalani yechish uchun rostlik jadvalidan foydalanish o'rniga, biz rostlik qiymatlari ustida mulohaza yuritamiz. E'tibor bering, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ifodasi uchala $p, q$ va $r$ o'zgaruvchilari bir xil rostlik qiymatiga ega bo'lganda rost bo'ladi (1.1-bo'limning 42-mashqiga qarang). Demak, u bajariluvchan (satisfiable), chunki $p, q$ va $r$ uchun uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud. Xuddi shunday, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi $p, q$ va $r$ larning kamida bittasi rost va kamida bittasi yolg'on bo'lganda rost bo'lishiga e'tibor bering (1.1-bo'limning 43-mashqiga qarang). Demak, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ bajariluvchan, chunki uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud. Nihoyat, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi rost bo'lishi uchun, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ham, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ham rost bo'lishi shart. Birinchisi rost bo'lishi uchun, uchala o'zgaruvchi bir xil rostlik qiymatiga ega bo'lishi kerak, ikkinchisi rost bo'lishi uchun esa, uchala o'zgaruvchining kamida bittasi rost va kamida bittasi yolg'on bo'lishi lozim. Biroq, bu shartlar ziddiyatlidir. Ushbu kuzatishlardan xulosa qilishimiz mumkinki, $p, q$ va $r$ ga berilgan hech qanday rostlik qiymatlari taqsimoti $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasini rost qila olmaydi. Demak, u bajarilmaydigan (unsatisfiable) ifodadir."
       },
       {
-        "id": "M02-L-EX-1.1-10",
+        "id": "M02-L-EX-1.3-10",
         "number": "10",
-        "section": "1.1",
-        "subsection": "1.1.6",
+        "section": "1.3",
+        "subsection": "1.3.6",
         "text": "$n$-Ferz masalasi. $n$-ferzlar masalasi $n \\times n$ o‘lchamli shaxmat taxtasiga $n$ ta ferzni shunday joylashtirishni talab qiladi-ki, biror ferz boshqasiga hujum qila olmasin. Bu shuni anglatadiki, hech qaysi ikki ferz bir xil qatorda, bir xil ustunda yoki bir xil diagonalda joylashmasligi kerak. Sakkiz ferz masalasining bir yechimi R_ferz-rasmda ko‘rsatilgan. (Sakkiz ferz masalasi 1848-yilda Max Bezzel tomonidan taklif etilgan va 1850-yilda Franz Nauck tomonidan to‘liq yechilgan. Biz 11.4-bo‘limda yana $n$-ferzlar masalasiga qaytamiz.)"
       },
       {
-        "id": "M02-L-EX-1.1-11",
+        "id": "M02-L-EX-1.3-11",
         "number": "11",
-        "section": "1.1",
-        "subsection": "1.1.6",
+        "section": "1.3",
+        "subsection": "1.3.6",
         "text": "Sudoku. Sudoku boshqotirmalari 9 $\\times$ 9 o‘lchamli jadval asosida tuziladi; bu jadval 3 $\\times$ 3 o‘lchamli to‘qqizta kichik kvadratga (bloklarga) bo‘lingan (R_sudoku-rasmga qarang). Har bir boshqotirmada 81 ta katakning ba’zilariga (ular berilganlar deb ataladi) 1, 2, $\\dots$, 9 sonlaridan biri yoziladi, qolgan kataklar esa bo‘sh qoladi. Masala shunday yechiladi-ki, har bir bo‘sh katakka son yoziladi va natijada har bir qator, har bir ustun hamda 3 $\\times$ 3 o‘lchamli to‘qqizta blokning har birida 1 dan 9 gacha bo‘lgan barcha sonlar aynan bir martadan qatnashadi. E’tibor bering, faqat 9 $\\times$ 9 jadval bilan cheklanib qolmasdan, Sudoku boshqotirmalari istalgan musbat butun $n$ uchun $n^2 \\times n^2$ o‘lchamli jadval asosida ham tuzilishi mumkin; bunda jadval $n^2$ ta $n \\times n$ o‘lchamli kichik bloklardan iborat bo‘ladi. Sudoku mashhurligi 1980-yillarga borib taqaladi, u ilk bor Yaponiyada ommalashgan. Sudoku butun dunyoga tarqalishi uchun qariyb 20 yil kerak bo‘ldi, ammo 2005-yilga kelib u global miqyosda ommaviy boshqotirma tusini oldi. “Sudoku” nomi yaponcha suuji wa dokushin ni kagiru iborasining qisqartmasi bo‘lib, “raqamlar yakka qolishi kerak” degan ma’noni anglatadi. Zamonaviy Sudoku o‘yini ehtimol 1970-yillarning oxirida amerikalik boshqotirma yaratuvchisi tomonidan ishlab chiqilgan. Biroq Sudoku g‘oyasining ildizlari undan ham oldinroqqa borib taqaladi; 1890-yillarda fransuz gazetalarida chop etilgan boshqotirmalar zamonaviy Sudoku’ga o‘xshash bo‘lgan, ammo aynan bir xil emas edi."
       }
     ],
     "tables": [
       {
-        "id": "M02-L-TAB-1.1.1",
-        "number": "1.1.1",
+        "id": "M02-L-TAB-1.3.1",
+        "number": "1.3.1",
         "caption": "Tavtologiya va Ziddiyatga Misollar"
       },
       {
-        "id": "M02-L-TAB-1.1.2",
-        "number": "1.1.2",
+        "id": "M02-L-TAB-1.3.2",
+        "number": "1.3.2",
         "caption": "De Morgan qonunlari"
       },
       {
-        "id": "M02-L-TAB-1.1.3",
-        "number": "1.1.3",
+        "id": "M02-L-TAB-1.3.3",
+        "number": "1.3.3",
         "caption": "$\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ uchun rostlik jadvallari"
       },
       {
-        "id": "M02-L-TAB-1.1.4",
-        "number": "1.1.4",
+        "id": "M02-L-TAB-1.3.4",
+        "number": "1.3.4",
         "caption": "$\\neg p \\lor q$ va $p \\to q$ uchun rostlik jadvallari"
       },
       {
-        "id": "M02-L-TAB-1.1.5",
-        "number": "1.1.5",
+        "id": "M02-L-TAB-1.3.5",
+        "number": "1.3.5",
         "caption": "$p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning mantiqiy ekvivalentligini ko‘rsatish"
       },
       {
-        "id": "M02-L-TAB-1.1.6",
-        "number": "1.1.6",
+        "id": "M02-L-TAB-1.3.6",
+        "number": "1.3.6",
         "caption": "Mantiqiy ekvivalentliklar"
       },
       {
-        "id": "M02-L-TAB-1.1.7",
-        "number": "1.1.7",
+        "id": "M02-L-TAB-1.3.7",
+        "number": "1.3.7",
         "caption": "Shartli mulohazalarga oid mantiqiy ekvivalentliklar"
       },
       {
-        "id": "M02-L-TAB-1.1.8",
-        "number": "1.1.8",
+        "id": "M02-L-TAB-1.3.8",
+        "number": "1.3.8",
         "caption": "Ikki tomonlama shartli mulohazalarga oid mantiqiy ekvivalentliklar"
       }
     ],
     "figures": [
       {
-        "id": "M02-L-FIG-1.1.1",
-        "number": "1.1.1",
+        "id": "M02-L-FIG-1.3.1",
+        "number": "1.3.1",
         "caption": "Sakkiz ferz masalasining bir yechimi ($p(i,j)$: $i$-qator, $j$-ustun).",
-        "illustration": "illustrations/M02-L-FIG-1.1.1.svg"
+        "illustration": "illustrations/M02-L-FIG-1.3.1.svg"
       },
       {
-        "id": "M02-L-FIG-1.1.2",
-        "number": "1.1.2",
+        "id": "M02-L-FIG-1.3.2",
+        "number": "1.3.2",
         "caption": "9 $\\times$ 9 o‘lchamli Sudoku boshqotirmasi.",
-        "illustration": "illustrations/M02-L-FIG-1.1.2.svg"
+        "illustration": "illustrations/M02-L-FIG-1.3.2.svg"
       }
     ],
     "margin_links": [],
     "exercises": [
       {
-        "id": "M02-L-MSQ-1.1-01",
+        "id": "M02-L-MSQ-1.3-01",
         "number": 1,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvallari yordamida quyidagi ekvivalentliklarni tekshiring."
       },
       {
-        "id": "M02-L-MSQ-1.1-02",
+        "id": "M02-L-MSQ-1.3-02",
         "number": 2,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg(\\neg p)$ va $p$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-03",
+        "id": "M02-L-MSQ-1.3-03",
         "number": 3,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvallari yordamida kommutativ qonunlarni tekshiring:"
       },
       {
-        "id": "M02-L-MSQ-1.1-04",
+        "id": "M02-L-MSQ-1.3-04",
         "number": 4,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvallari yordamida assotsiativ qonunlarni tekshiring:"
       },
       {
-        "id": "M02-L-MSQ-1.1-05",
+        "id": "M02-L-MSQ-1.3-05",
         "number": 5,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvali yordamida distributiv qonunni tekshiring: $$p \\land (q \\lor r) \\equiv (p \\land q) \\lor (p \\land r).$$"
       },
       {
-        "id": "M02-L-MSQ-1.1-06",
+        "id": "M02-L-MSQ-1.3-06",
         "number": 6,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvali yordamida birinchi De Morgan qonunini tekshiring: $$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q.$$"
       },
       {
-        "id": "M02-L-MSQ-1.1-07",
+        "id": "M02-L-MSQ-1.3-07",
         "number": 7,
-        "section": "1.1",
+        "section": "1.3",
         "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini toping:"
       },
       {
-        "id": "M02-L-MSQ-1.1-08",
+        "id": "M02-L-MSQ-1.3-08",
         "number": 8,
-        "section": "1.1",
+        "section": "1.3",
         "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini toping:"
       },
       {
-        "id": "M02-L-MSQ-1.1-09",
+        "id": "M02-L-MSQ-1.3-09",
         "number": 9,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Quyidagi murakkab mulohazalar uchun shartli–dizyunksiya ekvivalentligidan foydalanib (3-misol), implikatsiyasiz ekvivalent mulohaza toping:"
       },
       {
-        "id": "M02-L-MSQ-1.1-10",
+        "id": "M02-L-MSQ-1.3-10",
         "number": 10,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Quyidagi murakkab mulohazalar uchun shartli–dizyunksiya ekvivalentligidan foydalanib (3-misol), implikatsiyasiz ekvivalent mulohaza toping:"
       },
       {
-        "id": "M02-L-MSQ-1.1-11",
+        "id": "M02-L-MSQ-1.3-11",
         "number": 11,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Quyidagi har bir shartli mulohaza tavtologiya ekanligini rostlik jadvali yordamida ko‘rsating:"
       },
       {
-        "id": "M02-L-MSQ-1.1-12",
+        "id": "M02-L-MSQ-1.3-12",
         "number": 12,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Quyidagi har bir shartli mulohaza tavtologiya ekanligini rostlik jadvali yordamida ko‘rsating:"
       },
       {
-        "id": "M02-L-MSQ-1.1-13",
+        "id": "M02-L-MSQ-1.3-13",
         "number": 13,
-        "section": "1.1",
+        "section": "1.3",
         "text": "11-mashqdagi har bir shartli mulohaza tavtologiya ekanligini shartli mulohaza yolg‘on bo‘lishi uchun uning gipotezasi rost va xulosasi yolg‘on bo‘lishi kerakligi faktidan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
       },
       {
-        "id": "M02-L-MSQ-1.1-14",
+        "id": "M02-L-MSQ-1.3-14",
         "number": 14,
-        "section": "1.1",
+        "section": "1.3",
         "text": "12-mashqdagi har bir shartli mulohaza tavtologiya ekanligini yuqoridagi fakt yordamida ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
       },
       {
-        "id": "M02-L-MSQ-1.1-15",
+        "id": "M02-L-MSQ-1.3-15",
         "number": 15,
-        "section": "1.1",
+        "section": "1.3",
         "text": "11-mashqdagi har bir shartli mulohaza tavtologiya ekanligini 8-misoldagidek mantiqiy ekvivalentliklar zanjiridan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
       },
       {
-        "id": "M02-L-MSQ-1.1-16",
+        "id": "M02-L-MSQ-1.3-16",
         "number": 16,
-        "section": "1.1",
+        "section": "1.3",
         "text": "12-mashqdagi har bir shartli mulohaza tavtologiya ekanligini 8-misoldagidek mantiqiy ekvivalentliklar zanjiridan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
       },
       {
-        "id": "M02-L-MSQ-1.1-17",
+        "id": "M02-L-MSQ-1.3-17",
         "number": 17,
-        "section": "1.1",
+        "section": "1.3",
         "text": "Rostlik jadvallari yordamida yutilish (absorption) qonunlarini tekshiring:"
       },
       {
-        "id": "M02-L-MSQ-1.1-18",
+        "id": "M02-L-MSQ-1.3-18",
         "number": 18,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg(p \\land (p \\to q)) \\to \\neg q$ tavtologiya ekanligini aniqlang."
       },
       {
-        "id": "M02-L-MSQ-1.1-19",
+        "id": "M02-L-MSQ-1.3-19",
         "number": 19,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg(p \\land (p \\to q)) \\to p$ tavtologiya ekanligini aniqlang."
       },
       {
-        "id": "M02-L-MSQ-1.1-20",
+        "id": "M02-L-MSQ-1.3-20",
         "number": 20,
-        "section": "1.1",
+        "section": "1.3",
         "text": "*20–35-mashqlarda mulohazalarning mantiqan ekvivalent (yoki ekvivalent emas) ekanligini yoki tavtologiya ekanligini ko‘rsating. Buning uchun rostlik jadvallari yoki ekvivalentliklar zanjiridan foydalaning.*"
       },
       {
-        "id": "M02-L-MSQ-1.1-21",
+        "id": "M02-L-MSQ-1.3-21",
         "number": 21,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$p \\leftrightarrow q$ va $(p \\land q) \\lor (\\neg p \\land \\neg q)$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-22",
+        "id": "M02-L-MSQ-1.3-22",
         "number": 22,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg(p \\leftrightarrow q)$ va $p \\leftrightarrow \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-23",
+        "id": "M02-L-MSQ-1.3-23",
         "number": 23,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$p \\leftrightarrow q$ va $\\neg p \\leftrightarrow \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-24",
+        "id": "M02-L-MSQ-1.3-24",
         "number": 24,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\leftrightarrow q)$ va $p \\to q$ mantiqan ekvivalent emasligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-25",
+        "id": "M02-L-MSQ-1.3-25",
         "number": 25,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to q)$ va $\\neg p \\lor q$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-26",
+        "id": "M02-L-MSQ-1.3-26",
         "number": 26,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to q) \\land (q \\to r)$ va $p \\to r$ mantiqan ekvivalent emasligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-27",
+        "id": "M02-L-MSQ-1.3-27",
         "number": 27,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to r) \\land (q \\to r)$ va $(p \\lor q) \\to r$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-28",
+        "id": "M02-L-MSQ-1.3-28",
         "number": 28,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to q) \\lor (p \\to r)$ va $p \\to (q \\lor r)$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-29",
+        "id": "M02-L-MSQ-1.3-29",
         "number": 29,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to r) \\lor (q \\to r)$ va $(p \\land q) \\to r$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-30",
+        "id": "M02-L-MSQ-1.3-30",
         "number": 30,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg p \\to (q \\to r)$ va $q \\to (p \\lor r)$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-31",
+        "id": "M02-L-MSQ-1.3-31",
         "number": 31,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$p \\leftrightarrow q$ va $(p \\to q) \\land (q \\to p)$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-32",
+        "id": "M02-L-MSQ-1.3-32",
         "number": 32,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$\\neg(p \\oplus q)$ va $p \\leftrightarrow q$ mantiqan ekvivalent ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-33",
+        "id": "M02-L-MSQ-1.3-33",
         "number": 33,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$[(p \\to q) \\land (q \\to r)] \\to (p \\to r)$ tavtologiya ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-34",
+        "id": "M02-L-MSQ-1.3-34",
         "number": 34,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\lor q) \\land (\\neg p \\lor r) \\to (q \\lor r)$ tavtologiya ekanligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-35",
+        "id": "M02-L-MSQ-1.3-35",
         "number": 35,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\to q) \\to r$ va $p \\to (q \\to r)$ mantiqan ekvivalent emasligini ko‘rsating."
       },
       {
-        "id": "M02-L-MSQ-1.1-36",
+        "id": "M02-L-MSQ-1.3-36",
         "number": 36,
-        "section": "1.1",
+        "section": "1.3",
         "text": "$(p \\land q) \\to r$ va $(p \\to r) \\land (q \\to r)$ mantiqan ekvivalent emasligini ko‘rsating."
       }
     ],
@@ -1020,55 +1020,55 @@
     {
       "slide": "M02-S07",
       "box": "MISOL 1",
-      "lecture": "M02-L-EX-1.1-01",
+      "lecture": "M02-L-EX-1.3-01",
       "exists": true
     },
     {
       "slide": "M02-S10",
       "box": "MISOL 2",
-      "lecture": "M02-L-EX-1.1-02",
+      "lecture": "M02-L-EX-1.3-02",
       "exists": true
     },
     {
       "slide": "M02-S11",
       "box": "MISOL 3",
-      "lecture": "M02-L-EX-1.1-03",
+      "lecture": "M02-L-EX-1.3-03",
       "exists": true
     },
     {
       "slide": "M02-S12",
       "box": "MISOL 4",
-      "lecture": "M02-L-EX-1.1-04",
+      "lecture": "M02-L-EX-1.3-04",
       "exists": true
     },
     {
       "slide": "M02-S18",
       "box": "MISOL 5",
-      "lecture": "M02-L-EX-1.1-05",
+      "lecture": "M02-L-EX-1.3-05",
       "exists": true
     },
     {
       "slide": "M02-S22",
       "box": "MISOL 6",
-      "lecture": "M02-L-EX-1.1-06",
+      "lecture": "M02-L-EX-1.3-06",
       "exists": true
     },
     {
       "slide": "M02-S23",
       "box": "MISOL 7",
-      "lecture": "M02-L-EX-1.1-07",
+      "lecture": "M02-L-EX-1.3-07",
       "exists": true
     },
     {
       "slide": "M02-S24",
       "box": "MISOL 8",
-      "lecture": "M02-L-EX-1.1-08",
+      "lecture": "M02-L-EX-1.3-08",
       "exists": true
     },
     {
       "slide": "M02-S29",
       "box": "MISOL 9",
-      "lecture": "M02-L-EX-1.1-09",
+      "lecture": "M02-L-EX-1.3-09",
       "exists": true
     }
   ],

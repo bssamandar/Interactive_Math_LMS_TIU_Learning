@@ -1,0 +1,67 @@
+{
+  "id": "M04-IC-07",
+  "type": "circuit-sim",
+  "title": "Yarim jamlovchi (ko'p chiqishli sxema)",
+  "purpose": "x va y bitlarini qo'shing: s — yig'indi biti, c — ko'chirish biti; xy ikki joyda ishlatiladi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y"
+    ],
+    "gates": [
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "x + y"
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "xy"
+      },
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "a1"
+        ],
+        "label": "(xy)'"
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "in": [
+          "o1",
+          "n1"
+        ],
+        "label": "s"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "a2",
+        "label": "s",
+        "expected_formula": "x ⊕ y"
+      },
+      {
+        "id": "a1",
+        "label": "c",
+        "expected_formula": "x ∧ y"
+      }
+    ]
+  },
+  "source_refs": [
+    "M04-S29",
+    "M04-S30",
+    "M04-L-TAB-3.3.3",
+    "M04-L-FIG-3.3.8"
+  ]
+}

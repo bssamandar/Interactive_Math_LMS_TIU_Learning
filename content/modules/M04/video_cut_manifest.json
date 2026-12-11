@@ -1,0 +1,530 @@
+{
+  "module": "M04",
+  "original_video": {
+    "id": "M04-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M04-SEG-01",
+      "video_id": "M04-VID-01",
+      "title": "Kirish: zinapoyadagi ikki kalit va mavzu rejasi",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S01",
+        "M04-S02",
+        "M04-S03",
+        "M04-S04"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-01.vtt",
+      "exercise_ids": [
+        "M04-ML-01-E1",
+        "M04-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-02",
+      "video_id": "M04-VID-02",
+      "title": "Kombinatsion sxemalar va uchta asosiy element",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S05",
+        "M04-S06",
+        "M04-S07",
+        "M04-S08"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.1"
+      ],
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-02.vtt",
+      "exercise_ids": [
+        "M04-ML-02-E1",
+        "M04-ML-02-E2",
+        "M04-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-03",
+      "video_id": "M04-VID-03",
+      "title": "n kirishli AND va OR elementlari",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S09",
+        "M04-S10"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.2"
+      ],
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-03.vtt",
+      "exercise_ids": [
+        "M04-ML-03-E1",
+        "M04-ML-03-E2",
+        "M04-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-04",
+      "video_id": "M04-VID-04",
+      "title": "Sxemani chizish va o'qish",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ],
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-04.vtt",
+      "exercise_ids": [
+        "M04-ML-04-E1",
+        "M04-ML-04-E2",
+        "M04-ML-04-E3",
+        "M04-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-05",
+      "video_id": "M04-VID-05",
+      "title": "Formuladan sxemaga: 1-misol",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S14",
+        "M04-S15"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-01",
+        "M04-L-FIG-3.3.4"
+      ],
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-05.vtt",
+      "exercise_ids": [
+        "M04-ML-05-E1",
+        "M04-ML-05-E2",
+        "M04-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-06",
+      "video_id": "M04-VID-06",
+      "title": "V-1. Sxemani o'qish va soddalashtirish (faqat video)",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S16",
+        "M04-S17"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M04-LO1",
+        "M04-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-06.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M04-SEG-07",
+      "video_id": "M04-VID-07",
+      "title": "Ko'pchilik ovoz berish sxemasi",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-07.vtt",
+      "exercise_ids": [
+        "M04-ML-07-E1",
+        "M04-ML-07-E2",
+        "M04-ML-07-E3",
+        "M04-ML-07-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-08",
+      "video_id": "M04-VID-08",
+      "title": "Ikki kalitli chiroq",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S21",
+        "M04-S22"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.1",
+        "M04-L-FIG-3.3.6"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-08.vtt",
+      "exercise_ids": [
+        "M04-ML-08-E1",
+        "M04-ML-08-E2",
+        "M04-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-09",
+      "video_id": "M04-VID-09",
+      "title": "Uch kalitli chiroq",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S23",
+        "M04-S24"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-09.vtt",
+      "exercise_ids": [
+        "M04-ML-09-E1",
+        "M04-ML-09-E2",
+        "M04-ML-09-E3",
+        "M04-ML-09-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-10",
+      "video_id": "M04-VID-10",
+      "title": "V-2. Ko'p kalitli chiroq (faqat video)",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S25",
+        "M04-S26"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M04-SEG-11",
+      "video_id": "M04-VID-11",
+      "title": "Ikkilik qo'shish va yarim jamlovchi",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ],
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-11.vtt",
+      "exercise_ids": [
+        "M04-ML-11-E1",
+        "M04-ML-11-E2",
+        "M04-ML-11-E3",
+        "M04-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-12",
+      "video_id": "M04-VID-12",
+      "title": "To'liq jamlovchi",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ],
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-12.vtt",
+      "exercise_ids": [
+        "M04-ML-12-E1",
+        "M04-ML-12-E2",
+        "M04-ML-12-E3",
+        "M04-ML-12-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-13",
+      "video_id": "M04-VID-13",
+      "title": "Uch bitli sonlarni qo'shish",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S34",
+        "M04-S35"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ],
+      "learning_outcomes": [
+        "M04-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-13.vtt",
+      "exercise_ids": [
+        "M04-ML-13-E1",
+        "M04-ML-13-E2",
+        "M04-ML-13-E3",
+        "M04-ML-13-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-14",
+      "video_id": "M04-VID-14",
+      "title": "V-3. Jamlovchilar (faqat video)",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S36",
+        "M04-S37"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-14.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M04-SEG-15",
+      "video_id": "M04-VID-15",
+      "title": "Amaliy keys: aqlli issiqxona",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S38",
+        "M04-S39",
+        "M04-S40"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.6"
+      ],
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-15.vtt",
+      "exercise_ids": [
+        "M04-ML-15-E1",
+        "M04-ML-15-E2",
+        "M04-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-16",
+      "video_id": "M04-VID-16",
+      "title": "Universal elementlar: NAND va NOR",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S41"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-16.vtt",
+      "exercise_ids": [
+        "M04-ML-16-E1",
+        "M04-ML-16-E2",
+        "M04-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M04-SEG-17",
+      "video_id": "M04-VID-17",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M04-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M04-S42",
+        "M04-S43",
+        "M04-S44",
+        "M04-S45"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3"
+      ],
+      "learning_outcomes": [
+        "M04-LO2",
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M04-VID-17.vtt",
+      "exercise_ids": [
+        "M04-ML-17-E1",
+        "M04-ML-17-E2",
+        "M04-ML-17-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

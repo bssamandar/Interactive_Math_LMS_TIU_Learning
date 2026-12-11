@@ -11,7 +11,7 @@ from typing import Dict, List, Tuple
 
 from . import logic as L
 
-TV = {"T": True, "F": False, True: True, False: False}
+TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
 
 def _env(d: Dict) -> Dict[str, bool]:
@@ -56,6 +56,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 errs.append("formula_input: answer uses variables outside `variables`")
             if isinstance(ex.get("formula"), str) and not L.equivalent(ex["formula"], ans, dialect):
                 errs.append(f"formula_input: answer {ex['answer']!r} is not equivalent to the given {ex['formula']!r}")
+            if ex.get("circuit") and not L.equivalent(circuit_output(ex["circuit"], ex.get("circuit_output")), to_logic(ex["answer"], dialect)):
+                errs.append(f"formula_input: answer {ex['answer']!r} is not what the circuit computes")
             forbid = set(ex.get("forbid_ops", []))
             if forbid & _ops(ans):
                 errs.append(f"formula_input: reference answer uses forbidden operators {forbid & _ops(ans)}")
@@ -108,6 +110,12 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     val = 2 ** (2 ** int(chk["n"]))
                 elif chk["kind"] == "minterm_count":
                     val = sum(L.column(n, chk.get("variables") or L.variables(n), dialect))
+                elif chk["kind"] == "gate_count":
+                    val = len(ex["circuit"]["gates"])
+                elif chk["kind"] == "circuit_value":
+                    val = int(L.evaluate(circuit_output(ex["circuit"], chk.get("output")), _env(chk["env"]), "logic"))
+                elif chk["kind"] == "binary_sum":
+                    val = int(bin(int(chk["x"], 2) + int(chk["y"], 2))[2:])
                 elif chk["kind"] == "symmetric_count":
                     val = _count_functions(int(chk["n"]), chk["relation"])
                 else:
@@ -172,6 +180,31 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
     except (L.LogicSyntaxError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
+
+
+def circuit_expr(cfg: Dict, node: str) -> str:
+    """Logic-dialect formula computed by a gate network at `node`."""
+    if node in cfg["inputs"]:
+        return node
+    g = next(x for x in cfg["gates"] if x["id"] == node)
+    ins = [circuit_expr(cfg, i) for i in g["in"]]
+    if g["type"] == "NOT":
+        return f"¬({ins[0]})"
+    if g["type"] == "BUF":
+        return ins[0]
+    if g["type"] in ("NAND", "NOR"):      # k-input NAND/NOR = complement of the k-input AND/OR
+        op = "∧" if g["type"] == "NAND" else "∨"
+        return "¬(" + f" {op} ".join(f"({x})" for x in ins) + ")"
+    op = {"AND": "∧", "OR": "∨", "XOR": "⊕"}[g["type"]]
+    return "(" + f" {op} ".join(f"({x})" for x in ins) + ")"
+
+
+def circuit_output(cfg: Dict, out: str = None) -> str:
+    return circuit_expr(cfg, out or cfg.get("output") or cfg["outputs"][0]["id"])
+
+
+def to_logic(f: str, dialect: str) -> str:
+    return L.to_str(L.parse(f, dialect), dialect="logic")
 
 
 def check_chain(exprs: List[str], dialect="logic") -> List[str]:

@@ -1,0 +1,953 @@
+{
+  "module": "M04",
+  "generated": "2026-12-11T11:31:11+00:00",
+  "checks": [
+    {
+      "check": "slides: overlay pages of the video build match the rendered deck",
+      "status": "pass",
+      "detail": "parsed 73 pages, rendered deck has 73"
+    },
+    {
+      "check": "segment M04-SEG-01: frame S01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-01: frame S02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-01: frame S03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-01: frame S04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-01: lecture ref M04-L-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: frame S05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: frame S06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: frame S07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: frame S08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: lecture ref M04-L-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-02: lecture ref M04-L-FIG-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-03: frame S09 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-03: frame S10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-03: lecture ref M04-L-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-03: lecture ref M04-L-FIG-3.3.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-04: frame S11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-04: frame S12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-04: frame S13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-04: lecture ref M04-L-3.3.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-04: lecture ref M04-L-FIG-3.3.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-05: frame S14 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-05: frame S15 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-05: lecture ref M04-L-EX-3.3-01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-05: lecture ref M04-L-FIG-3.3.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-06: frame S16 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-06: frame S17 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: frame S18 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: frame S19 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: frame S20 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: lecture ref M04-L-3.3.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: lecture ref M04-L-EX-3.3-02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-07: lecture ref M04-L-FIG-3.3.5 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-08: frame S21 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-08: frame S22 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-08: lecture ref M04-L-EX-3.3-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-08: lecture ref M04-L-TAB-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-08: lecture ref M04-L-FIG-3.3.6 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-09: frame S23 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-09: frame S24 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-09: lecture ref M04-L-EX-3.3-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-09: lecture ref M04-L-TAB-3.3.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-09: lecture ref M04-L-FIG-3.3.7 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-10: frame S25 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-10: frame S26 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: frame S27 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: frame S28 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: frame S29 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: frame S30 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-3.3.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-TAB-3.3.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-FIG-3.3.8 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-3.3.5 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-DEF-3.3.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-11: lecture ref M04-L-EX-3.3-04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: frame S31 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: frame S32 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: frame S33 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: lecture ref M04-L-3.3.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: lecture ref M04-L-TAB-3.3.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: lecture ref M04-L-FIG-3.3.9 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-12: lecture ref M04-L-DEF-3.3.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-13: frame S34 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-13: frame S35 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-13: lecture ref M04-L-3.3.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-13: lecture ref M04-L-FIG-3.3.10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-13: lecture ref M04-L-EX-3.3-05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-14: frame S36 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-14: frame S37 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-15: frame S38 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-15: frame S39 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-15: frame S40 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-15: lecture ref M04-L-3.3.6 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-16: frame S41 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-17: frame S42 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-17: frame S43 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-17: frame S44 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-17: frame S45 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M04-SEG-17: lecture ref M04-L-3.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "every slide frame belongs to exactly one segment",
+      "status": "pass",
+      "detail": "unassigned: []"
+    },
+    {
+      "check": "concept combinational_circuit declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept inverter declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept or_gate declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept and_gate declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept n_input_gates declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept branching declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept circuit_reading declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept circuit_simplification declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept formula_to_circuit declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept majority_vote declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept two_switch_lamp declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept three_switch_lamp declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept binary_addition declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept half_adder declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept multiple_output declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept full_adder declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept ripple_carry declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept greenhouse_case declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept universal_gates declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M04-IC-01: circuit output n1 computes expected formula",
+      "status": "pass",
+      "detail": "¬x"
+    },
+    {
+      "check": "component M04-IC-01: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "x ∨ y"
+    },
+    {
+      "check": "component M04-IC-01: circuit output a1 computes expected formula",
+      "status": "pass",
+      "detail": "x ∧ y"
+    },
+    {
+      "check": "component M04-IC-02: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "y"
+    },
+    {
+      "check": "component M04-IC-03: circuit output a1 computes expected formula",
+      "status": "pass",
+      "detail": "¬x ∧ (y ∨ ¬z)"
+    },
+    {
+      "check": "component M04-IC-04: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "(x ∧ y) ∨ (x ∧ z) ∨ (y ∧ z)"
+    },
+    {
+      "check": "component M04-IC-05: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "x ↔ y"
+    },
+    {
+      "check": "component M04-IC-06: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "x ⊕ y ⊕ z"
+    },
+    {
+      "check": "component M04-IC-07: circuit output a2 computes expected formula",
+      "status": "pass",
+      "detail": "x ⊕ y"
+    },
+    {
+      "check": "component M04-IC-07: circuit output a1 computes expected formula",
+      "status": "pass",
+      "detail": "x ∧ y"
+    },
+    {
+      "check": "component M04-IC-08: circuit output s2 computes expected formula",
+      "status": "pass",
+      "detail": "x ⊕ y ⊕ c"
+    },
+    {
+      "check": "component M04-IC-08: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "(x ∧ y) ∨ (x ∧ c) ∨ (y ∧ c)"
+    },
+    {
+      "check": "component M04-IC-10: circuit output o1 computes expected formula",
+      "status": "pass",
+      "detail": "(x ∧ y ∧ ¬z) ∨ m"
+    },
+    {
+      "check": "component M04-IC-11: circuit output n3 computes expected formula",
+      "status": "pass",
+      "detail": "x ∨ y"
+    },
+    {
+      "check": "M04-ML-01-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-01-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-02: component M04-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-02-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-02-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-02-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-03: formula 'Assotsiativlik: n kirishli AND = ikki kirishlilar zanjiri' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-03-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-03-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-03-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-04: formula '3.3.3-rasmdagi sxemani soddalashtirish (S13)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-04: component M04-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-04-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-04-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-04-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-04-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-05: component M04-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-05-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-05-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-05-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-07: formula 'Majoritar funksiya (S19)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-07: component M04-IC-04 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-07-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-07-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-07-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-07-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-08: formula 'Ikki kalitli chiroq: $F=1 \\iff x=y$' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-08: component M04-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-08-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-08-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-08-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-09: formula 'Uch kalitli chiroq' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-09: component M04-IC-06 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-09-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-09-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-09-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-09-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-11: formula 'Yarim jamlovchi' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-11: component M04-IC-07 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-11-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-11-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-11-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-11-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-12: formula 'Yig'indi biti: birlar soni toq (S31)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-12: formula 'Ko'chirish: kamida ikkitasi 1 (S31)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-12: component M04-IC-08 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-12-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-12-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-12-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-12-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-13: component M04-IC-09 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-13-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-13-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-13-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-13-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-15: component M04-IC-10 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-15-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-15-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-15-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-16: formula 'Faqat NAND (S41)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-16: component M04-IC-11 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M04-ML-16-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-16-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-16-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-17-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-17-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M04-ML-17-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "assessment: every item recomputed by the engine",
+      "status": "pass",
+      "detail": "18 items"
+    },
+    {
+      "check": "public package does not contain video-only slide content or control codes",
+      "status": "pass",
+      "detail": "leaks: []"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "M04-ML-16: no lecture text for this segment (slide-only content)"
+  ],
+  "missing_content": [
+    {
+      "what": "lecture_pdf",
+      "impact": ""
+    },
+    {
+      "what": "slides_text",
+      "impact": ""
+    },
+    {
+      "what": "syllabus",
+      "impact": "sillabus bilan moslash (SOURCE ALIGNMENT 1-band) bajarilmadi"
+    },
+    {
+      "what": "textbook_original",
+      "impact": "original darslik paragraflari bilan solishtirish bajarilmadi"
+    },
+    {
+      "what": "video_full",
+      "impact": "transkripsiya, taymkodlar, kesish bajarilmadi"
+    }
+  ],
+  "limitations": [
+    "Videolar hali yuklanmagan: transkripsiya, slide→taymkod moslash va kesish bajarilmagan; taymkodlar null.",
+    "Mikrodars nazariyasi ma'ruzadan so'zma-so'z olingan; slaydlarda bor, ma'ruzada yo'q mazmun 'notes_for_reviewers' da ko'rsatilgan.",
+    "Avtomatik matematik tekshiruv formula/jadval/bit/qiymat turidagi kalitlarni qamraydi; matnli variantlar mazmuni pedagogik ekspertizada ko'rilishi kerak."
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "checks": 182,
+    "checks_failed": 0
+  }
+}

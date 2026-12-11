@@ -69,3 +69,7 @@ dl.glossary dt{font-weight:600;margin-top:12px}dl.glossary dd{margin-left:16px}.
 .qboard{display:grid;gap:0;margin:8px 0;width:max-content;border:2px solid #333}.qcell{width:2.2em;height:2.2em;border:0;border-radius:0;padding:0;font-size:1.2em;color:#111}
 .qcell.light{background:#f3e7cf}.qcell.dark{background:#c8a97e}.qcell.hit{background:#f4a3a3}.verdict.ok,.msg.good{color:var(--ok)}
 .stepst.good{color:var(--ok)}.stepst.bad{color:var(--bad)}
+.circuit-svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}.circuit-svg .wire{stroke:#555;stroke-width:1.6}
+.circuit-svg .wire.w1{stroke:#c0392b;stroke-width:2.2}.circuit-svg .wire.w0{stroke:#7f8c8d}.circuit-svg .body{fill:#fff;stroke:#222;stroke-width:1.6}
+.circuit-svg .g.on .body{fill:#fde2dd}.circuit-svg .dot{fill:#222}.circuit-svg .pin{font:13px ui-monospace,monospace;fill:#222}.circuit-svg .pin.out{font-weight:700}
+.circuit-svg .glabel{font:11px ui-monospace,monospace;fill:#555}.diagram{overflow-x:auto;margin:6px 0}.adder .lbl{min-width:2.5em;display:inline-block}.mono{font-family:ui-monospace,monospace}

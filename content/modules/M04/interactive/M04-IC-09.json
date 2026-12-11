@@ -1,0 +1,17 @@
+{
+  "id": "M04-IC-09",
+  "type": "binary-adder",
+  "title": "Uch bitli jamlovchi: razryadma-razryad",
+  "purpose": "x va y bitlarini bosib o'zgartiring: har bir razryadda qaysi jamlovchi ishlashi, s va ko'chirish ko'rinadi (5-misol: 110 + 011).",
+  "config": {
+    "bits": 3,
+    "x": "110",
+    "y": "011"
+  },
+  "source_refs": [
+    "M04-S34",
+    "M04-S35",
+    "M04-L-EX-3.3-05",
+    "M04-L-FIG-3.3.10"
+  ]
+}

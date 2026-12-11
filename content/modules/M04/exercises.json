@@ -1,0 +1,2263 @@
+{
+  "module": "M04",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "logic_circuits"
+      ],
+      "prompt": "Mantiqiy element (gate) nima qiladi?",
+      "options": [
+        {
+          "text": "Kirishidagi bitlar ustida bitta Bul amalini bajaradi",
+          "correct": true
+        },
+        {
+          "text": "Bitlarni xotirada saqlaydi"
+        },
+        {
+          "text": "Sonlarni o'nlik sanoq sistemasida qo'shadi"
+        },
+        {
+          "text": "Faqat chiroqni yoqib-o'chiradi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir mantiqiy element ma'lum bir Bul amalini bajaradi (3.3.1).",
+        "incorrect": "3.3.1 dagi ta'rifni qayta o'qing: element — Bul amalining „temir” ko'rinishi."
+      },
+      "id": "M04-ML-01-E1",
+      "lesson_id": "M04-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S01",
+        "M04-S02",
+        "M04-S03",
+        "M04-S04",
+        "M04-L-3.3.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "boolean_function",
+        "switching_circuits"
+      ],
+      "prompt": "Zinapoyaning pastida va tepasida kalit bor; istalganini bossangiz chiroq holati o'zgaradi. Bu chiroq holatini nimaning funksiyasi sifatida qarash mumkin?",
+      "options": [
+        {
+          "text": "Ikki o'zgaruvchili Bul funksiyasi $F(x, y)$ — har bir kalit 0 yoki 1",
+          "correct": true
+        },
+        {
+          "text": "Bitta o'zgaruvchili funksiya — faqat oxirgi bosilgan kalit muhim"
+        },
+        {
+          "text": "Vaqtning funksiyasi — kalitlar holatiga bog'liq emas"
+        },
+        {
+          "text": "Bu Bul funksiyasi emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: chiroq holati faqat ikki kalit holatiga bog'liq — $F(x, y)$. Uning formulasini 3-misolda topamiz.",
+        "incorrect": "Chiroq holatini nima aniqlaydi? Ikkala kalitning hozirgi holati."
+      },
+      "id": "M04-ML-01-E2",
+      "lesson_id": "M04-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S01",
+        "M04-S02",
+        "M04-S03",
+        "M04-S04",
+        "M04-L-3.3.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "combinational_circuit"
+      ],
+      "prompt": "Qaysi qurilmani kombinatsion sxema bilan qurish mumkin (chiqish faqat joriy kirishlarga bog'liq), qaysi biri uchun xotira kerak?",
+      "categories": [
+        "kombinatsion",
+        "xotira kerak"
+      ],
+      "items": [
+        {
+          "text": "Ikki bitni qo'shuvchi qurilma",
+          "answer": "kombinatsion"
+        },
+        {
+          "text": "Tugma necha marta bosilganini sanovchi hisoblagich",
+          "answer": "xotira kerak"
+        },
+        {
+          "text": "Uch datchikdan kamida ikkitasi „issiq” desa sovutishni yoquvchi blok",
+          "answer": "kombinatsion"
+        },
+        {
+          "text": "Oxirgi kiritilgan raqamni eslab qoladigan registr",
+          "answer": "xotira kerak"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: hisoblagich va registr oldingi holatni eslashi kerak — ular ketma-ket (sequential) sxemalar.",
+        "incorrect": "Savol bering: chiqishni topish uchun faqat hozirgi kirishlar yetarlimi yoki oldin nima bo'lganini ham bilish kerakmi?"
+      },
+      "id": "M04-ML-02-E1",
+      "lesson_id": "M04-ML-02",
+      "key": {
+        "answers": [
+          "kombinatsion",
+          "xotira kerak",
+          "kombinatsion",
+          "xotira kerak"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S05",
+        "M04-S06",
+        "M04-S07",
+        "M04-S08",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "inverter",
+        "or_gate",
+        "and_gate"
+      ],
+      "prompt": "$x = 1$, $y = 0$. Sxemaning chiqishini toping (0 yoki 1).",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "gates": [
+          {
+            "id": "g1",
+            "type": "NOT",
+            "in": [
+              "y"
+            ]
+          },
+          {
+            "id": "g2",
+            "type": "AND",
+            "in": [
+              "x",
+              "g1"
+            ]
+          }
+        ],
+        "output": "g2"
+      },
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: inkorlovchi $\\overline{0} = 1$ beradi, VA elementi $1\\cdot 1 = 1$.",
+        "incorrect": "Avval inkorlovchining chiqishini toping, keyin uni $x$ bilan VA elementiga bering."
+      },
+      "id": "M04-ML-02-E2",
+      "lesson_id": "M04-ML-02",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S05",
+        "M04-S06",
+        "M04-S07",
+        "M04-S08",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "or_gate",
+        "boolean_sum"
+      ],
+      "prompt": "Talaba: „Ikkala kirishi 1 bo'lgan YOKI elementining chiqishi 0, chunki $1 + 1 = 10$ va kichik bit 0.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: YOKI elementi Bul yig'indisini beradi: $1 + 1 = 1$ (S08). Arifmetik qo'shish — jamlovchining ishi (4-qism).",
+        "incorrect": "S08 dagi OR jadvalining oxirgi satriga qarang."
+      },
+      "id": "M04-ML-02-E3",
+      "lesson_id": "M04-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S05",
+        "M04-S06",
+        "M04-S07",
+        "M04-S08",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "n_input_gates"
+      ],
+      "prompt": "$x_1 = 0,\\ x_2 = 1,\\ x_3 = 1,\\ x_4 = 1,\\ x_5 = 1$. 5 kirishli AND elementining chiqishi nechaga teng?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: bitta nol yetarli — AND chiqishi 0.",
+        "incorrect": "AND „hammasi 1 bo'lsa 1”. Kirishlarda nol bormi?"
+      },
+      "id": "M04-ML-03-E1",
+      "lesson_id": "M04-ML-03",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S09",
+        "M04-S10",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "n_input_gates",
+        "inverter"
+      ],
+      "prompt": "Kirishlar $x_1 = 0,\\ x_2 = 1,\\ x_3 = 0$. Sxemaning chiqishini toping.",
+      "circuit": {
+        "inputs": [
+          "x1",
+          "x2",
+          "x3"
+        ],
+        "gates": [
+          {
+            "id": "n1",
+            "type": "NOT",
+            "in": [
+              "x1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "NOT",
+            "in": [
+              "x3"
+            ]
+          },
+          {
+            "id": "a1",
+            "type": "AND",
+            "in": [
+              "n1",
+              "x2",
+              "n3"
+            ]
+          }
+        ],
+        "output": "a1"
+      },
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: $\\overline{0}\\cdot 1\\cdot\\overline{0} = 1\\cdot 1\\cdot 1 = 1$.",
+        "incorrect": "3 kirishli AND ga $\\overline{x_1}$, $x_2$, $\\overline{x_3}$ kiradi. Har birini hisoblang."
+      },
+      "id": "M04-ML-03-E2",
+      "lesson_id": "M04-ML-03",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S09",
+        "M04-S10",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "n_input_gates"
+      ],
+      "prompt": "8 kirishli AND elementi faqat ikki kirishli AND elementlari zanjiri bilan almashtirilsa (S09), eng kamida nechta ikki kirishli element kerak?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: har bir ikki kirishli element „kirishlar sonini” bittaga kamaytiradi: $8 - 1 = 7$.",
+        "incorrect": "3 kirish uchun $(x_1x_2)x_3$ — 2 ta element. 4 kirish uchun-chi? Qonuniyatni toping."
+      },
+      "id": "M04-ML-03-E3",
+      "lesson_id": "M04-ML-03",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S09",
+        "M04-S10",
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "branching"
+      ],
+      "prompt": "Sxema chizmasidagi tarmoqlanish (branching) nimani bildiradi?",
+      "options": [
+        {
+          "text": "Bitta kirish (sim) bir nechta elementga uzatiladi",
+          "correct": true
+        },
+        {
+          "text": "Element ikki xil chiqish beradi"
+        },
+        {
+          "text": "Sxemada xotira bor"
+        },
+        {
+          "text": "Kirish inkor qilinadi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: sim nuqtada ajraladi va bir xil qiymat bir nechta elementga boradi (S12).",
+        "incorrect": "3.3.3-rasmning pastki chizmasiga qarang: $x$ sim qayerlarga boradi?"
+      },
+      "id": "M04-ML-04-E1",
+      "lesson_id": "M04-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13",
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "circuit_reading"
+      ],
+      "prompt": "Sxemaning chiqish formulasini yozing.",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y",
+          "z"
+        ],
+        "gates": [
+          {
+            "id": "g1",
+            "type": "OR",
+            "in": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "id": "g2",
+            "type": "NOT",
+            "in": [
+              "z"
+            ]
+          },
+          {
+            "id": "g3",
+            "type": "AND",
+            "in": [
+              "g1",
+              "g2"
+            ]
+          }
+        ],
+        "output": "g3"
+      },
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "(x + y)z'",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: YOKI elementi $x + y$, inkorlovchi $\\overline{z}$, VA esa ularni ko'paytiradi.",
+        "incorrect": "Har bir element chiqishiga uning ifodasini yozing (chapdan o'ngga). Masalan: (x + y)z'"
+      },
+      "id": "M04-ML-04-E2",
+      "lesson_id": "M04-ML-04",
+      "key": {
+        "answer": "(x + y)z'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13",
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "circuit_reading",
+        "circuit_simplification",
+        "boolean_identities"
+      ],
+      "prompt": "Sxemaning chiqishini yozing va Bul qonunlari bilan eng qisqa ko'rinishga keltiring (ko'pi bilan 1 ta harf).",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "gates": [
+          {
+            "id": "g1",
+            "type": "NOT",
+            "in": [
+              "y"
+            ]
+          },
+          {
+            "id": "g2",
+            "type": "AND",
+            "in": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "id": "g3",
+            "type": "AND",
+            "in": [
+              "x",
+              "g1"
+            ]
+          },
+          {
+            "id": "g4",
+            "type": "OR",
+            "in": [
+              "g2",
+              "g3"
+            ]
+          }
+        ],
+        "output": "g4"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "x",
+      "max_literals": 1,
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $xy + x\\overline{y} = x(y + \\overline{y}) = x\\cdot 1 = x$ — to'rtta element o'rniga bitta sim.",
+        "incorrect": "Avval formulani yozing: $xy + x\\overline{y}$. So'ng $x$ ni qavsdan chiqaring."
+      },
+      "id": "M04-ML-04-E3",
+      "lesson_id": "M04-ML-04",
+      "key": {
+        "answer": "x",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ],
+        "max_literals": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13",
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "circuit_reading"
+      ],
+      "prompt": "Shu sxema uchun talaba $\\overline{x + y}$ deb yozdi. Xatosi nimada?",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "gates": [
+          {
+            "id": "g1",
+            "type": "NOT",
+            "in": [
+              "x"
+            ]
+          },
+          {
+            "id": "g2",
+            "type": "OR",
+            "in": [
+              "g1",
+              "y"
+            ]
+          }
+        ],
+        "output": "g2"
+      },
+      "options": [
+        {
+          "text": "Inkorlovchi faqat $x$ ga qo'llangan: to'g'ri javob $\\overline{x} + y$",
+          "formula": "x' + y",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q: $\\overline{x + y}$ to'g'ri",
+          "formula": "(x + y)'"
+        },
+        {
+          "text": "To'g'ri javob $\\overline{x}\\,\\overline{y}$",
+          "formula": "x'y'"
+        },
+        {
+          "text": "To'g'ri javob $x + \\overline{y}$",
+          "formula": "x + y'"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: inkorlovchi YOKI elementidan oldin turibdi va faqat $x$ simida.",
+        "incorrect": "Inkorlovchi qayerda turibdi: YOKI elementidan oldinmi yoki keyinmi? Qaysi simda?"
+      },
+      "id": "M04-ML-04-E4",
+      "lesson_id": "M04-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13",
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "formula_to_circuit",
+        "bool_precedence"
+      ],
+      "prompt": "$\\overline{x}y + z$ sxemasida chiqishda (eng o'ngda) qaysi element turadi?",
+      "options": [
+        {
+          "text": "YOKI (OR)",
+          "correct": true
+        },
+        {
+          "text": "VA (AND)"
+        },
+        {
+          "text": "Inkorlovchi (NOT)"
+        },
+        {
+          "text": "NAND"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ustuvorlik bo'yicha oxirgi bajariladigan amal — yig'indi, demak chiqishda OR.",
+        "incorrect": "Qaysi amal oxirida bajariladi: komplement, ko'paytma yoki yig'indi?"
+      },
+      "id": "M04-ML-05-E1",
+      "lesson_id": "M04-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S14",
+        "M04-S15",
+        "M04-L-EX-3.3-01",
+        "M04-L-FIG-3.3.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "formula_to_circuit"
+      ],
+      "prompt": "$\\overline{x}(y + \\overline{z})$ ni (1-misol, b) har bir amal uchun alohida element qo'yib quring. Nechta element kerak (inkorlovchilarni ham sanang)?",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y",
+          "z"
+        ],
+        "gates": [
+          {
+            "id": "n1",
+            "type": "NOT",
+            "in": [
+              "x"
+            ]
+          },
+          {
+            "id": "n2",
+            "type": "NOT",
+            "in": [
+              "z"
+            ]
+          },
+          {
+            "id": "o1",
+            "type": "OR",
+            "in": [
+              "y",
+              "n2"
+            ]
+          },
+          {
+            "id": "a1",
+            "type": "AND",
+            "in": [
+              "n1",
+              "o1"
+            ]
+          }
+        ],
+        "output": "a1"
+      },
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: ikki inkorlovchi ($\\overline{x}$, $\\overline{z}$), bitta OR va bitta AND.",
+        "incorrect": "Ifodadagi amallarni sanang: nechta komplement, nechta yig'indi, nechta ko'paytma?"
+      },
+      "id": "M04-ML-05-E2",
+      "lesson_id": "M04-ML-05",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S14",
+        "M04-S15",
+        "M04-L-EX-3.3-01",
+        "M04-L-FIG-3.3.4"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "formula_to_circuit",
+        "boolean_identities"
+      ],
+      "prompt": "1-misol (c) dagi $(x + y + z)(\\overline{x}\\,\\overline{y}\\,\\overline{z})$ sxemasi qurildi. Uni nima bilan almashtirish mumkin?",
+      "options": [
+        {
+          "text": "Doim 0 beradigan chiqish (elementlarsiz)",
+          "formula": "0",
+          "correct": true
+        },
+        {
+          "text": "Doim 1 beradigan chiqish",
+          "formula": "1"
+        },
+        {
+          "text": "Bitta 3 kirishli OR",
+          "formula": "x + y + z"
+        },
+        {
+          "text": "Bitta 3 kirishli NOR",
+          "formula": "(x + y + z)'"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\overline{x}\\,\\overline{y}\\,\\overline{z} = \\overline{x + y + z}$ (De Morgan), demak ko'paytma $a\\cdot\\overline{a} = 0$ (S15).",
+        "incorrect": "De Morgan: $\\overline{x}\\,\\overline{y}\\,\\overline{z} = \\overline{x + y + z}$. Element va uning komplementining ko'paytmasi nechaga teng?"
+      },
+      "id": "M04-ML-05-E3",
+      "lesson_id": "M04-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S14",
+        "M04-S15",
+        "M04-L-EX-3.3-01",
+        "M04-L-FIG-3.3.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "majority_vote",
+        "minterm"
+      ],
+      "prompt": "Uch kishilik qo'mitada taklif kamida ikki „ha” bilan qabul qilinadi. 8 ta ovoz berish holatidan nechtasida taklif qabul qilinadi?",
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: uchala „ha” (1 holat) va aynan ikkita „ha” (3 holat).",
+        "incorrect": "Aynan ikkita „ha” bo'lgan holatlarni sanang, keyin uchala „ha” holatini qo'shing."
+      },
+      "id": "M04-ML-07-E1",
+      "lesson_id": "M04-ML-07",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20",
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "majority_vote",
+        "dnf"
+      ],
+      "prompt": "Qoida o'zgardi: taklif faqat **uchala** a'zo „ha” desa qabul qilinadi. $F(x, y, z)$ ni yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "xyz",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: bitta minterm — bitta 3 kirishli AND elementi.",
+        "incorrect": "Qaysi satrda $F = 1$? Shu satrning mintermini yozing."
+      },
+      "id": "M04-ML-07-E2",
+      "lesson_id": "M04-ML-07",
+      "key": {
+        "answer": "xyz",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20",
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "majority_vote",
+        "dnf",
+        "boolean_identities"
+      ],
+      "prompt": "Qo'mitada rais ($x$) bor: taklif rais „ha” desa **va** qolgan ikkitadan ($y$, $z$) kamida bittasi „ha” desa qabul qilinadi. $F$ ni eng qisqa ko'rinishda yozing (ko'pi bilan 3 ta harf).",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "answer": "x(y + z)",
+      "max_literals": 3,
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = x(y + z)$ — bitta OR va bitta AND element.",
+        "incorrect": "„$x$ va ($y$ yoki $z$)” ni Bul tiliga o'giring. Masalan: x(y + z)"
+      },
+      "id": "M04-ML-07-E3",
+      "lesson_id": "M04-ML-07",
+      "key": {
+        "answer": "x(y + z)",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "max_literals": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20",
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "majority_vote",
+        "boolean_identities"
+      ],
+      "prompt": "Talaba: „Majoritar funksiyaning DNSh idan $xyz$ mintermini olib tashlasak, sxema buzilmaydi, chunki $xy + xz + yz$ da $xyz$ yo'q.” Ya'ni $xy\\overline{z} + x\\overline{y}z + \\overline{x}yz$ ham majoritar funksiyami?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $xyz$ minterm $xy$ ga „singib ketgan”, lekin u yo'qolmagan. $xy\\overline{z} + x\\overline{y}z + \\overline{x}yz$ da $x = y = z = 1$ bo'lsa 0 chiqadi — bu „aynan ikkitasi” funksiyasi.",
+        "incorrect": "$x = y = z = 1$ holatini ikkala ifodaga qo'yib ko'ring."
+      },
+      "id": "M04-ML-07-E4",
+      "lesson_id": "M04-ML-07",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20",
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "two_switch_lamp"
+      ],
+      "prompt": "Ikki kalitli chiroqda (3-misol) kelishuv bo'yicha $F(1,1) = 1$. Nega $F(1,0) = 0$?",
+      "options": [
+        {
+          "text": "$(1,1)$ dan bitta kalitni o'zgartirib $(1,0)$ ga o'tamiz — chiroq holati o'zgaradi",
+          "correct": true
+        },
+        {
+          "text": "Chunki $1\\cdot 0 = 0$"
+        },
+        {
+          "text": "Chunki ikkinchi kalit har doim chiroqni o'chiradi"
+        },
+        {
+          "text": "Bu ham kelishuv, boshqacha tanlash mumkin"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bitta kelishuv ($F(1,1) = 1$) qolgan barcha qiymatlarni aniqlaydi.",
+        "incorrect": "Masala sharti: istalgan kalitni o'zgartirish chiroq holatini teskarisiga almashtiradi."
+      },
+      "id": "M04-ML-08-E1",
+      "lesson_id": "M04-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S21",
+        "M04-S22",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.1",
+        "M04-L-FIG-3.3.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "truth_table",
+      "requires": [
+        "two_switch_lamp"
+      ],
+      "prompt": "Kelishuv o'zgardi: ikkala kalit ham yopiq bo'lganda chiroq **o'chiq** ($G(1,1) = 0$). Shu kelishuv bilan $G(x, y)$ jadvalini to'ldiring (u $x \\oplus y$ ga teng chiqadi).",
+      "formula": "x ⊕ y",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $G = x\\oplus y = x\\overline{y} + \\overline{x}y$ — kelishuvni almashtirsak, funksiya komplementiga almashadi.",
+        "incorrect": "$G(1,1) = 0$ dan boshlang va har bir kalit o'zgarishida qiymatni teskarisiga almashtiring."
+      },
+      "id": "M04-ML-08-E2",
+      "lesson_id": "M04-ML-08",
+      "key": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "T",
+            "T"
+          ],
+          [
+            "T",
+            "F"
+          ],
+          [
+            "F",
+            "T"
+          ],
+          [
+            "F",
+            "F"
+          ]
+        ],
+        "columns": [
+          {
+            "label": "x ⊕ y",
+            "values": [
+              "F",
+              "T",
+              "T",
+              "F"
+            ]
+          }
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S21",
+        "M04-S22",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.1",
+        "M04-L-FIG-3.3.6"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "formula_input",
+      "requires": [
+        "two_switch_lamp",
+        "nand_nor",
+        "functional_completeness"
+      ],
+      "prompt": "Ikki kalitli chiroq funksiyasi $F = xy + \\overline{x}\\,\\overline{y}$ ni $\\oplus$ va komplement orqali yozing.",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "(x ⊕ y)'",
+      "formula": "xy + x'y'",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = 1$ faqat $x = y$ da, bu $x\\oplus y$ ning komplementi (XNOR).",
+        "incorrect": "$x\\oplus y$ qachon 1? $F$ qachon 1? Ular bir-birining teskarisi. Masalan: (x ⊕ y)'"
+      },
+      "id": "M04-ML-08-E3",
+      "lesson_id": "M04-ML-08",
+      "key": {
+        "answer": "(x ⊕ y)'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S21",
+        "M04-S22",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.1",
+        "M04-L-FIG-3.3.6"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "three_switch_lamp"
+      ],
+      "prompt": "Uch kalitli chiroqda ($F(1,1,1) = 1$) qaysi holatda chiroq **yonadi**?",
+      "options": [
+        {
+          "text": "$x = 0,\\ y = 0,\\ z = 1$ — yopiq kalitlar soni toq",
+          "correct": true
+        },
+        {
+          "text": "$x = 1,\\ y = 1,\\ z = 0$"
+        },
+        {
+          "text": "$x = 0,\\ y = 1,\\ z = 1$"
+        },
+        {
+          "text": "$x = 0,\\ y = 0,\\ z = 0$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 3.3.2-jadvalga ko'ra chiroq yopiq kalitlar soni toq bo'lganda yonadi.",
+        "incorrect": "Har bir variantda nechta kalit yopiq ($= 1$)? Toq yoki juft?"
+      },
+      "id": "M04-ML-09-E1",
+      "lesson_id": "M04-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S23",
+        "M04-S24",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "three_switch_lamp",
+        "minterm"
+      ],
+      "prompt": "S24 dagi uch kalitli chiroq sxemasida har bir minterm uchun bitta uch kirishli AND bor. Agar inkorlovchilarni ham sanasak ($\\overline{x}, \\overline{y}, \\overline{z}$ — bittadan), sxemada jami nechta element bor?",
+      "answer": 8,
+      "feedback": {
+        "correct": "To'g'ri: 3 ta inkorlovchi + 4 ta AND + 1 ta to'rt kirishli OR = 8.",
+        "incorrect": "Inkorlovchilar (3), har bir minterm uchun AND (nechta minterm?), va ularni birlashtiruvchi OR."
+      },
+      "id": "M04-ML-09-E2",
+      "lesson_id": "M04-ML-09",
+      "key": {
+        "answer": 8
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S23",
+        "M04-S24",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "three_switch_lamp",
+        "xor"
+      ],
+      "prompt": "Chiroq **to'rtta** kalit $x, y, z, w$ bilan boshqariladi, kelishuv: hammasi yopiq bo'lsa chiroq yonadi. $F$ ni $\\oplus$ va komplement orqali yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "answer": "(x ⊕ y ⊕ z ⊕ w)'",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F(1,1,1,1) = 1$, har bir o'zgarish holatni almashtiradi — yopiq kalitlar soni juft bo'lsa yonadi (S43).",
+        "incorrect": "$x\\oplus y\\oplus z\\oplus w$ ning $1111$ dagi qiymati nechaga teng? Kelishuvga mos keladimi?"
+      },
+      "id": "M04-ML-09-E3",
+      "lesson_id": "M04-ML-09",
+      "key": {
+        "answer": "(x ⊕ y ⊕ z ⊕ w)'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "T",
+          "F",
+          "T",
+          "T",
+          "F",
+          "F",
+          "T",
+          "T",
+          "F",
+          "T",
+          "F",
+          "F",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z",
+          "w"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S23",
+        "M04-S24",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "three_switch_lamp",
+        "dnf"
+      ],
+      "prompt": "Ba'zi manbalarda uch kalitli chiroq uchun $F = xyz$ deb yozilgan (S24). Bu formula qaysi holatda **noto'g'ri** natija beradi?",
+      "options": [
+        {
+          "text": "$x = 0,\\ y = 1,\\ z = 0$ — chiroq yonishi kerak, formula 0 beradi",
+          "correct": true
+        },
+        {
+          "text": "$x = y = z = 1$"
+        },
+        {
+          "text": "$x = 1,\\ y = 1,\\ z = 0$"
+        },
+        {
+          "text": "Hech qaysi holatda — formula to'g'ri"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $xyz$ faqat „hammasi yopiq” holatini qamraydi; qolgan uchta $F = 1$ holati yo'qoladi.",
+        "incorrect": "3.3.2-jadvalda $F = 1$ bo'lgan satrlarni $xyz$ bilan solishtiring."
+      },
+      "id": "M04-ML-09-E4",
+      "lesson_id": "M04-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S23",
+        "M04-S24",
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "binary_addition",
+        "half_adder"
+      ],
+      "prompt": "Nega yarim jamlovchining chiqishi ikki bitdan ($s$ va $c$) iborat?",
+      "options": [
+        {
+          "text": "Ikki bit yig'indisi 2 gacha bo'ladi, $2 = 10_2$ esa ikki xonali",
+          "correct": true
+        },
+        {
+          "text": "Chunki uning ikkita kirishi bor"
+        },
+        {
+          "text": "Ikkinchi chiqish xatolarni tekshirish uchun"
+        },
+        {
+          "text": "Chunki Bul yig'indisida $1 + 1 = 1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $1 + 1 = 10_2$ — kichik bit $s = 0$, ko'chirish $c = 1$ (S28).",
+        "incorrect": "$1 + 1$ ni ikkilikda yozing. Necha xonali son chiqadi?"
+      },
+      "id": "M04-ML-11-E1",
+      "lesson_id": "M04-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "half_adder"
+      ],
+      "prompt": "Yarim jamlovchining $s$ va $c$ chiqishlari qaysi amalga teng? Har bir formulani to'g'ri chiqishga moslang.",
+      "categories": [
+        "s ga teng",
+        "c ga teng",
+        "hech biriga teng emas"
+      ],
+      "items": [
+        {
+          "text": "$x\\overline{y} + \\overline{x}y$",
+          "answer": "s ga teng"
+        },
+        {
+          "text": "$xy$",
+          "answer": "c ga teng"
+        },
+        {
+          "text": "$(x + y)\\overline{(xy)}$",
+          "answer": "s ga teng"
+        },
+        {
+          "text": "$x + y$",
+          "answer": "hech biriga teng emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $s = x\\oplus y$ ikki xil ko'rinishda yoziladi, $c = xy$; $x + y$ esa $1 + 1$ da 1 beradi — bu $s$ emas.",
+        "incorrect": "3.3.3-jadvaldagi $s$ va $c$ ustunlarini har bir formula ustuni bilan solishtiring."
+      },
+      "id": "M04-ML-11-E2",
+      "lesson_id": "M04-ML-11",
+      "key": {
+        "answers": [
+          "s ga teng",
+          "c ga teng",
+          "s ga teng",
+          "hech biriga teng emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "half_adder",
+        "multiple_output"
+      ],
+      "prompt": "$s = (x + y)\\overline{(xy)}$ va $c = xy$ ko'rinishida qurilgan ko'p chiqishli yarim jamlovchida (S30) jami nechta element bor ($xy$ ikki marta ishlatiladi, lekin bir marta quriladi)?",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "gates": [
+          {
+            "id": "o1",
+            "type": "OR",
+            "in": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "id": "a1",
+            "type": "AND",
+            "in": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "id": "n1",
+            "type": "NOT",
+            "in": [
+              "a1"
+            ]
+          },
+          {
+            "id": "a2",
+            "type": "AND",
+            "in": [
+              "o1",
+              "n1"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "a2",
+            "label": "s"
+          },
+          {
+            "id": "a1",
+            "label": "c"
+          }
+        ]
+      },
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: OR, AND ($xy$), NOT va yana bitta AND — 4 ta element, $c$ chiqishi $xy$ dan olinadi.",
+        "incorrect": "Sxemadagi elementlarni sanang: $x + y$, $xy$, $\\overline{xy}$ va yakuniy ko'paytma."
+      },
+      "id": "M04-ML-11-E3",
+      "lesson_id": "M04-ML-11",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "binary_addition",
+        "boolean_sum"
+      ],
+      "prompt": "Talaba: „Yarim jamlovchining $s$ chiqishi uchun bitta YOKI elementi yetarli, chunki $s$ — bu $x + y$.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $x = y = 1$ da $x + y = 1$, lekin $s = 0$. Jamlovchi arifmetik qo'shadi, YOKI esa Bul yig'indisini beradi.",
+        "incorrect": "$x = 1,\\ y = 1$ holatini tekshiring: $s$ nechaga teng, $x + y$ nechaga teng?"
+      },
+      "id": "M04-ML-11-E4",
+      "lesson_id": "M04-ML-11",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "full_adder"
+      ],
+      "prompt": "To'liq jamlovchining yarim jamlovchidan farqi nima?",
+      "options": [
+        {
+          "text": "U oldingi razryaddan kelgan ko'chirish bitini ham qo'shadi (uchta kirish)",
+          "correct": true
+        },
+        {
+          "text": "U ikkita emas, to'rtta bitni qo'shadi"
+        },
+        {
+          "text": "Uning chiqishi bitta"
+        },
+        {
+          "text": "U faqat NAND elementlaridan quriladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kirishlar $x$, $y$ va $c_i$; chiqishlar $s$ va $c_{i+1}$ (3.3.2-ta'rif).",
+        "incorrect": "3.3.4-jadvaldagi kirish ustunlarini sanang."
+      },
+      "id": "M04-ML-12-E1",
+      "lesson_id": "M04-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "full_adder"
+      ],
+      "prompt": "To'liq jamlovchida $x = 1,\\ y = 1,\\ c_i = 0$. Yig'indi biti $s$ nechaga teng?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $1 + 1 + 0 = 2 = 10_2$, ya'ni $s = 0$, $c_{i+1} = 1$.",
+        "incorrect": "Uch bitni arifmetik qo'shing va natijani ikkilikda yozing."
+      },
+      "id": "M04-ML-12-E2",
+      "lesson_id": "M04-ML-12",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "full_adder",
+        "half_adder"
+      ],
+      "prompt": "To'liq jamlovchi ikki yarim jamlovchi va OR dan qurilgan (3.3.9-rasm). $x = 1,\\ y = 1,\\ c_i = 1$ bo'lsa, OR elementiga kiradigan ikki ko'chirishdan nechtasi 1 ga teng?",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: 1-yarim jamlovchi $1 + 1$ dan ko'chirish 1 va yig'indi 0 beradi; 2-si $0 + 1$ — ko'chirish 0. Ikkala ko'chirish hech qachon bir vaqtda 1 bo'lmaydi (S32).",
+        "incorrect": "Avval 1-yarim jamlovchining $s$ va $c$ chiqishlarini toping, so'ng 2-sining kirishlari $s$ va $c_i$."
+      },
+      "id": "M04-ML-12-E3",
+      "lesson_id": "M04-ML-12",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "full_adder",
+        "boolean_identities",
+        "majority_vote"
+      ],
+      "prompt": "Ikki yarim jamlovchili qurilmada $c_{i+1} = xy + (x\\oplus y)c_i$. Shu ifodani $\\oplus$ siz, eng qisqa ko'paytmalar yig'indisi ko'rinishida yozing (ko'pi bilan 6 ta harf).",
+      "variables": [
+        "x",
+        "y",
+        "c"
+      ],
+      "formula": "xy + (x ⊕ y)c",
+      "answer": "xy + xc + yc",
+      "max_literals": 6,
+      "forbid_ops": [
+        "xor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: bu yana majoritar funksiya — „kamida ikkitasi 1”. Kirishda $c_i$ ni $c$ deb yozdik.",
+        "incorrect": "$c_{i+1} = 1$ qachon? Kamida ikkita kirish 1 bo'lganda. Masalan: xy + xc + yc"
+      },
+      "id": "M04-ML-12-E4",
+      "lesson_id": "M04-ML-12",
+      "key": {
+        "answer": "xy + xc + yc",
+        "match": "equivalent",
+        "forbid_ops": [
+          "xor"
+        ],
+        "column": [
+          "T",
+          "T",
+          "T",
+          "F",
+          "T",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "c"
+        ],
+        "max_literals": 6
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33",
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "ripple_carry"
+      ],
+      "prompt": "Uch bitli jamlovchida eng kichik razryad ($x_0 + y_0$) uchun nega yarim jamlovchi yetarli?",
+      "options": [
+        {
+          "text": "Eng kichik razryadga oldingi razryaddan ko'chirish kelmaydi",
+          "correct": true
+        },
+        {
+          "text": "Eng kichik razryad har doim 0"
+        },
+        {
+          "text": "Yarim jamlovchi tezroq, aniqlik muhim emas"
+        },
+        {
+          "text": "Bu xato: u yerda ham to'liq jamlovchi kerak"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x_0 + y_0$ da faqat ikki bit qo'shiladi; keyingi razryadlarda esa uchta (S34).",
+        "incorrect": "Eng o'ngdagi ustunda nechta bit qo'shiladi?"
+      },
+      "id": "M04-ML-13-E1",
+      "lesson_id": "M04-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S34",
+        "M04-S35",
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "ripple_carry",
+        "binary_addition"
+      ],
+      "prompt": "Uch bitli jamlovchi bilan $(011)_2 + (010)_2$ ni hisoblang. Natijani ikkilikda yozing ($s_3s_2s_1s_0$, masalan 0110).",
+      "answer": 101,
+      "feedback": {
+        "correct": "To'g'ri: $3 + 2 = 5 = (0101)_2$; $s_3 = c_2 = 0$.",
+        "incorrect": "O'ngdan boshlang: $1 + 0$, so'ng $1 + 1 + c_0$, so'ng $0 + 0 + c_1$."
+      },
+      "id": "M04-ML-13-E2",
+      "lesson_id": "M04-ML-13",
+      "key": {
+        "answer": 101
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S34",
+        "M04-S35",
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "ripple_carry"
+      ],
+      "prompt": "8 bitli ikki sonni qo'shuvchi ketma-ket ko'chirishli jamlovchida nechta **to'liq** jamlovchi bor?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: $n$ bitli qo'shish uchun 1 ta yarim va $n - 1 = 7$ ta to'liq jamlovchi.",
+        "incorrect": "Eng kichik razryadda yarim jamlovchi, qolgan har bir razryadda to'liq jamlovchi."
+      },
+      "id": "M04-ML-13-E3",
+      "lesson_id": "M04-ML-13",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S34",
+        "M04-S35",
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "ripple_carry",
+        "binary_addition"
+      ],
+      "prompt": "Talaba $(111)_2 + (011)_2$ ni hisoblab, $(010)_2$ javobini oldi. Xatosi nimada?",
+      "options": [
+        {
+          "text": "Oxirgi ko'chirish $c_2$ tashlab yuborilgan: to'g'ri javob $(1010)_2$",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q: $7 + 3 = 2$"
+        },
+        {
+          "text": "Bul yig'indisi ishlatilgan: to'g'ri javob $(111)_2$"
+        },
+        {
+          "text": "Razryadlar teskari qo'shilgan: to'g'ri javob $(100)_2$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $7 + 3 = 10 = (1010)_2$; natija 4 bitli, $s_3 = c_2 = 1$.",
+        "incorrect": "Javobni o'nlikda tekshiring: $7 + 3 = ?$"
+      },
+      "id": "M04-ML-13-E4",
+      "lesson_id": "M04-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S34",
+        "M04-S35",
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "greenhouse_case",
+        "or_gate"
+      ],
+      "prompt": "Issiqxonada tutun ($x$) **yoki** suv toshqini ($y$) datchigi ishga tushsa, signal chalinadi. Qaysi element kerak?",
+      "options": [
+        {
+          "text": "YOKI (OR): $F = x + y$",
+          "correct": true
+        },
+        {
+          "text": "VA (AND): $F = xy$"
+        },
+        {
+          "text": "Inkorlovchi: $F = \\overline{x}$"
+        },
+        {
+          "text": "Majoritar sxema"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kamida bitta xavf bo'lsa signal kerak.",
+        "incorrect": "Signal uchun ikkala xavf bir vaqtda bo'lishi shartmi?"
+      },
+      "id": "M04-ML-15-E1",
+      "lesson_id": "M04-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S38",
+        "M04-S39",
+        "M04-S40",
+        "M04-L-3.3.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "greenhouse_case",
+        "formula_to_circuit"
+      ],
+      "prompt": "S40: sug'orish tuproq quruq ($x$) VA kechki payt ($y$) VA yomg'ir yo'q ($z = 0$) bo'lganda ishlaydi; qo'lda yoqish tugmasi $m$ bosilsa, har qanday holatda ishlaydi. $F$ ni yozing.",
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "m"
+      ],
+      "answer": "xyz' + m",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = xy\\overline{z} + m$ — NOT, uch kirishli AND va OR (3 ta element).",
+        "incorrect": "„yomg'ir yo'q” — $\\overline{z}$. Avtomatik shart va qo'lda yoqishni qaysi amal bilan birlashtirasiz? Masalan: xyz' + m"
+      },
+      "id": "M04-ML-15-E2",
+      "lesson_id": "M04-ML-15",
+      "key": {
+        "answer": "xyz' + m",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "T",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z",
+          "m"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S38",
+        "M04-S39",
+        "M04-S40",
+        "M04-L-3.3.6"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "greenhouse_case",
+        "majority_vote"
+      ],
+      "prompt": "Shamollatish oynasi harorat yuqori ($t$) bo'lganda ochiladi, lekin kuchli shamol ($w$) bo'lsa — yopiq qoladi. Ammo tutun ($d$) bo'lsa, shamoldan qat'i nazar ochiladi. $F(t, w, d)$ ni yozing.",
+      "variables": [
+        "t",
+        "w",
+        "d"
+      ],
+      "answer": "tw' + d",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $F = t\\overline{w} + d$.",
+        "incorrect": "Oddiy holat: „$t$ va shamol yo'q”; favqulodda holat: „$d$”. Ularni YOKI bilan birlashtiring. Masalan: tw' + d"
+      },
+      "id": "M04-ML-15-E3",
+      "lesson_id": "M04-ML-15",
+      "key": {
+        "answer": "tw' + d",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T",
+          "T",
+          "F",
+          "T",
+          "F"
+        ],
+        "variables": [
+          "t",
+          "w",
+          "d"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S38",
+        "M04-S39",
+        "M04-S40",
+        "M04-L-3.3.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "universal_gates",
+        "nand_nor"
+      ],
+      "prompt": "$xy$ ni faqat NAND ($\\mid$) amali orqali yozing.",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "answer": "(x | y) | (x | y)",
+      "forbid_ops": [
+        "not",
+        "and",
+        "or",
+        "xor",
+        "nor"
+      ],
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $x\\mid y = \\overline{xy}$, uni o'zi bilan NAND qilsak komplement olinadi.",
+        "incorrect": "$\\overline{a} = a\\mid a$. $xy$ — bu $\\overline{x\\mid y}$."
+      },
+      "id": "M04-ML-16-E1",
+      "lesson_id": "M04-ML-16",
+      "key": {
+        "answer": "(x | y) | (x | y)",
+        "match": "equivalent",
+        "forbid_ops": [
+          "and",
+          "nor",
+          "not",
+          "or",
+          "xor"
+        ],
+        "column": [
+          "T",
+          "F",
+          "F",
+          "F"
+        ],
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S41"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "universal_gates",
+        "half_adder",
+        "nand_nor"
+      ],
+      "prompt": "Yarim jamlovchini faqat ikki kirishli NAND elementlari bilan qurish kerak (S43). Sxema: $n_1 = x\\mid y$, $n_2 = x\\mid n_1$, $n_3 = y\\mid n_1$, $s = n_2\\mid n_3$, $c = n_1\\mid n_1$. Nechta NAND elementi ishlatildi?",
+      "circuit": {
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "gates": [
+          {
+            "id": "n1",
+            "type": "NAND",
+            "in": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "id": "n2",
+            "type": "NAND",
+            "in": [
+              "x",
+              "n1"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "NAND",
+            "in": [
+              "y",
+              "n1"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "NAND",
+            "in": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "NAND",
+            "in": [
+              "n1",
+              "n1"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "n4",
+            "label": "s"
+          },
+          {
+            "id": "n5",
+            "label": "c"
+          }
+        ]
+      },
+      "answer": 5,
+      "feedback": {
+        "correct": "To'g'ri: $s = x\\oplus y$ uchun 4 ta, $c = xy$ uchun yana 1 ta NAND ($n_1$ umumiy).",
+        "incorrect": "Sxemadagi elementlarni sanang: $n_1$ ikkala chiqish uchun umumiy."
+      },
+      "id": "M04-ML-16-E2",
+      "lesson_id": "M04-ML-16",
+      "key": {
+        "answer": 5
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S41"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "universal_gates",
+        "functional_completeness"
+      ],
+      "prompt": "„Faqat NOR elementlaridan istalgan kombinatsion sxemani qurish mumkin.” To'g'rimi?",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $\\{\\downarrow\\}$ funksional to'liq (3.2-bo'lim), NOR ham universal element.",
+        "incorrect": "3-moduldagi funksional to'liqlikni eslang: $\\{\\mid\\}$ va $\\{\\downarrow\\}$ to'plamlar haqida nima deyilgan edi?"
+      },
+      "id": "M04-ML-16-E3",
+      "lesson_id": "M04-ML-16",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S41"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "half_adder",
+        "full_adder",
+        "ripple_carry",
+        "majority_vote",
+        "three_switch_lamp",
+        "combinational_circuit"
+      ],
+      "prompt": "Qaysi tasdiqlar to'g'ri? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "To'liq jamlovchining ko'chirish chiqishi — majoritar funksiya",
+          "correct": true
+        },
+        {
+          "text": "$n$ bitli qo'shish uchun 1 ta yarim va $n - 1$ ta to'liq jamlovchi kerak",
+          "correct": true
+        },
+        {
+          "text": "Uch kalitli chiroq funksiyasi to'liq jamlovchining yig'indi bitiga teng",
+          "correct": true
+        },
+        {
+          "text": "Yarim jamlovchining yig'indi chiqishi — YOKI elementi"
+        },
+        {
+          "text": "Kombinatsion sxema oldingi kirishlarni eslab qoladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Yarim jamlovchida $s = x\\oplus y$ (YOKI emas), kombinatsion sxemada xotira yo'q.",
+        "incorrect": "S42 dagi xulosani qayta o'qing."
+      },
+      "id": "M04-ML-17-E1",
+      "lesson_id": "M04-ML-17",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S42",
+        "M04-S43",
+        "M04-S44",
+        "M04-S45",
+        "M04-L-3.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "formula_to_circuit",
+        "circuit_reading"
+      ],
+      "prompt": "S43: $(x + \\overline{y})\\overline{(xz)}$ sxemasi qurildi. Uning chiqishini ko'paytmalar yig'indisi ko'rinishida yozing (har qanday teng kuchli javob qabul qilinadi).",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "formula": "(x + y')(xz)'",
+      "answer": "xz' + x'y'",
+      "match": "equivalent",
+      "feedback": {
+        "correct": "To'g'ri: $\\overline{xz} = \\overline{x} + \\overline{z}$; ko'paytirib $x\\overline{z} + \\overline{x}\\,\\overline{y} + \\overline{y}\\,\\overline{z}$, oxirgisi qolgan ikkitasiga singadi.",
+        "incorrect": "De Morgan bilan $\\overline{xz}$ ni oching va qavslarni ko'paytiring."
+      },
+      "id": "M04-ML-17-E2",
+      "lesson_id": "M04-ML-17",
+      "key": {
+        "answer": "xz' + x'y'",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "F",
+          "T",
+          "F",
+          "T",
+          "F",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M04-S42",
+        "M04-S43",
+        "M04-S44",
+        "M04-S45",
+        "M04-L-3.3"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "project",
+      "requires": [
+        "full_adder",
+        "ripple_carry",
+        "universal_gates",
+        "three_switch_lamp"
+      ],
+      "prompt": "**Mustaqil ish (S43):** 1) $\\overline{x}y + z$ sxemasini chizing; 2) $(x + \\overline{y})\\overline{(xz)}$ sxemasini tuzing; 3) to'rt kalitli chiroq uchun $F$ ni $\\oplus$ orqali yozing; 4) 4 bitli jamlovchini chizing va $(1011)_2 + (0110)_2$ ni bosqichma-bosqich hisoblang; 5) yarim jamlovchini faqat NAND bilan quring.",
+      "rubric": [
+        "1–2-sxemalar to'g'ri va elementlar soni ko'rsatilgan (2 ball)",
+        "To'rt kalitli chiroq formulasi kelishuv bilan asoslangan (2 ball)",
+        "4 bitli jamlovchi: 1 yarim + 3 to'liq, har bir razryadda s va c (3 ball)",
+        "Faqat NAND yarim jamlovchi (5 element) va tekshiruv jadvali (3 ball)"
+      ],
+      "feedback": {
+        "correct": "Ishingiz o'qituvchiga yuboriladi.",
+        "incorrect": "Ishingiz o'qituvchiga yuboriladi."
+      },
+      "id": "M04-ML-17-E3",
+      "lesson_id": "M04-ML-17",
+      "key": {
+        "manual": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M04-S42",
+        "M04-S43",
+        "M04-S44",
+        "M04-S45",
+        "M04-L-3.3"
+      ]
+    }
+  ]
+}

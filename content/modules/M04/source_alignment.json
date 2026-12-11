@@ -1,0 +1,854 @@
+{
+  "module": "M04",
+  "segments": [
+    {
+      "segment_id": "M04-SEG-01",
+      "lesson_id": "M04-ML-01",
+      "title": "Kirish: zinapoyadagi ikki kalit va mavzu rejasi",
+      "slides": [
+        "M04-S01",
+        "M04-S02",
+        "M04-S03",
+        "M04-S04"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1"
+      ],
+      "concepts": [],
+      "learning_outcomes": [],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-01-E1",
+        "M04-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-02",
+      "lesson_id": "M04-ML-02",
+      "title": "Kombinatsion sxemalar va uchta asosiy element",
+      "slides": [
+        "M04-S05",
+        "M04-S06",
+        "M04-S07",
+        "M04-S08"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.1"
+      ],
+      "concepts": [
+        "combinational_circuit",
+        "inverter",
+        "or_gate",
+        "and_gate"
+      ],
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-02-E1",
+        "M04-ML-02-E2",
+        "M04-ML-02-E3"
+      ],
+      "components": [
+        "M04-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-03",
+      "lesson_id": "M04-ML-03",
+      "title": "n kirishli AND va OR elementlari",
+      "slides": [
+        "M04-S09",
+        "M04-S10"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.1",
+        "M04-L-FIG-3.3.2"
+      ],
+      "concepts": [
+        "n_input_gates"
+      ],
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-03-E1",
+        "M04-ML-03-E2",
+        "M04-ML-03-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-04",
+      "lesson_id": "M04-ML-04",
+      "title": "Sxemani chizish va o'qish",
+      "slides": [
+        "M04-S11",
+        "M04-S12",
+        "M04-S13"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.2",
+        "M04-L-FIG-3.3.3"
+      ],
+      "concepts": [
+        "branching",
+        "circuit_reading",
+        "circuit_simplification"
+      ],
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-04-E1",
+        "M04-ML-04-E2",
+        "M04-ML-04-E3",
+        "M04-ML-04-E4"
+      ],
+      "components": [
+        "M04-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-05",
+      "lesson_id": "M04-ML-05",
+      "title": "Formuladan sxemaga: 1-misol",
+      "slides": [
+        "M04-S14",
+        "M04-S15"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-01",
+        "M04-L-FIG-3.3.4"
+      ],
+      "concepts": [
+        "formula_to_circuit"
+      ],
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M04-S14",
+          "box": "MISOL 1",
+          "lecture": "M04-L-EX-3.3-01",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M04-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-05-E1",
+        "M04-ML-05-E2",
+        "M04-ML-05-E3"
+      ],
+      "components": [
+        "M04-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-06",
+      "lesson_id": "M04-ML-06",
+      "title": "V-1. Sxemani o'qish va soddalashtirish (faqat video)",
+      "slides": [
+        "M04-S16",
+        "M04-S17"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M04-LO1",
+        "M04-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M04-SEG-07",
+      "lesson_id": "M04-ML-07",
+      "title": "Ko'pchilik ovoz berish sxemasi",
+      "slides": [
+        "M04-S18",
+        "M04-S19",
+        "M04-S20"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.3",
+        "M04-L-EX-3.3-02",
+        "M04-L-FIG-3.3.5"
+      ],
+      "concepts": [
+        "majority_vote"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M04-S19",
+          "box": "MISOL 2",
+          "lecture": "M04-L-EX-3.3-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M04-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-07-E1",
+        "M04-ML-07-E2",
+        "M04-ML-07-E3",
+        "M04-ML-07-E4"
+      ],
+      "components": [
+        "M04-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-08",
+      "lesson_id": "M04-ML-08",
+      "title": "Ikki kalitli chiroq",
+      "slides": [
+        "M04-S21",
+        "M04-S22"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.1",
+        "M04-L-FIG-3.3.6"
+      ],
+      "concepts": [
+        "two_switch_lamp"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M04-S21",
+          "box": "MISOL 3",
+          "lecture": "M04-L-EX-3.3-03",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M04-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-08-E1",
+        "M04-ML-08-E2",
+        "M04-ML-08-E3"
+      ],
+      "components": [
+        "M04-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-09",
+      "lesson_id": "M04-ML-09",
+      "title": "Uch kalitli chiroq",
+      "slides": [
+        "M04-S23",
+        "M04-S24"
+      ],
+      "lecture_refs": [
+        "M04-L-EX-3.3-03",
+        "M04-L-TAB-3.3.2",
+        "M04-L-FIG-3.3.7"
+      ],
+      "concepts": [
+        "three_switch_lamp"
+      ],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-09-E1",
+        "M04-ML-09-E2",
+        "M04-ML-09-E3",
+        "M04-ML-09-E4"
+      ],
+      "components": [
+        "M04-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-10",
+      "lesson_id": "M04-ML-10",
+      "title": "V-2. Ko'p kalitli chiroq (faqat video)",
+      "slides": [
+        "M04-S25",
+        "M04-S26"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M04-SEG-11",
+      "lesson_id": "M04-ML-11",
+      "title": "Ikkilik qo'shish va yarim jamlovchi",
+      "slides": [
+        "M04-S27",
+        "M04-S28",
+        "M04-S29",
+        "M04-S30"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.3",
+        "M04-L-FIG-3.3.8",
+        "M04-L-3.3.5",
+        "M04-L-DEF-3.3.1",
+        "M04-L-EX-3.3-04"
+      ],
+      "concepts": [
+        "binary_addition",
+        "half_adder",
+        "multiple_output"
+      ],
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-11-E1",
+        "M04-ML-11-E2",
+        "M04-ML-11-E3",
+        "M04-ML-11-E4"
+      ],
+      "components": [
+        "M04-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-12",
+      "lesson_id": "M04-ML-12",
+      "title": "To'liq jamlovchi",
+      "slides": [
+        "M04-S31",
+        "M04-S32",
+        "M04-S33"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-TAB-3.3.4",
+        "M04-L-FIG-3.3.9",
+        "M04-L-DEF-3.3.2"
+      ],
+      "concepts": [
+        "full_adder"
+      ],
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M04-S33",
+          "box": "MISOL 4",
+          "lecture": "M04-L-EX-3.3-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M04-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-12-E1",
+        "M04-ML-12-E2",
+        "M04-ML-12-E3",
+        "M04-ML-12-E4"
+      ],
+      "components": [
+        "M04-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-13",
+      "lesson_id": "M04-ML-13",
+      "title": "Uch bitli sonlarni qo'shish",
+      "slides": [
+        "M04-S34",
+        "M04-S35"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.4",
+        "M04-L-FIG-3.3.10",
+        "M04-L-EX-3.3-05"
+      ],
+      "concepts": [
+        "ripple_carry"
+      ],
+      "learning_outcomes": [
+        "M04-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M04-S35",
+          "box": "MISOL 5",
+          "lecture": "M04-L-EX-3.3-05",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M04-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-13-E1",
+        "M04-ML-13-E2",
+        "M04-ML-13-E3",
+        "M04-ML-13-E4"
+      ],
+      "components": [
+        "M04-IC-09"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-14",
+      "lesson_id": "M04-ML-14",
+      "title": "V-3. Jamlovchilar (faqat video)",
+      "slides": [
+        "M04-S36",
+        "M04-S37"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M04-SEG-15",
+      "lesson_id": "M04-ML-15",
+      "title": "Amaliy keys: aqlli issiqxona",
+      "slides": [
+        "M04-S38",
+        "M04-S39",
+        "M04-S40"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3.6"
+      ],
+      "concepts": [
+        "greenhouse_case"
+      ],
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-15-E1",
+        "M04-ML-15-E2",
+        "M04-ML-15-E3"
+      ],
+      "components": [
+        "M04-IC-10"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-16",
+      "lesson_id": "M04-ML-16",
+      "title": "Universal elementlar: NAND va NOR",
+      "slides": [
+        "M04-S41"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "universal_gates"
+      ],
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-16-E1",
+        "M04-ML-16-E2",
+        "M04-ML-16-E3"
+      ],
+      "components": [
+        "M04-IC-11"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M04-SEG-17",
+      "lesson_id": "M04-ML-17",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "slides": [
+        "M04-S42",
+        "M04-S43",
+        "M04-S44",
+        "M04-S45"
+      ],
+      "lecture_refs": [
+        "M04-L-3.3"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M04-LO2",
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M04-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M04-ML-17-E1",
+        "M04-ML-17-E2",
+        "M04-ML-17-E3"
+      ],
+      "components": [],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M04-L-3.3",
+        "label": "3.3-§",
+        "title": "Mantiqiy elementlar (Logic Gates)",
+        "level": 2
+      },
+      {
+        "id": "M04-L-3.3.1",
+        "label": "3.3.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M04-L-3.3.2",
+        "label": "3.3.2",
+        "title": "Mantiqiy elementlar kombinatsiyalari",
+        "level": 3
+      },
+      {
+        "id": "M04-L-3.3.3",
+        "label": "3.3.3",
+        "title": "Sxemalarga misollar",
+        "level": 3
+      },
+      {
+        "id": "M04-L-3.3.4",
+        "label": "3.3.4",
+        "title": "Jamlovchilar (Adders)",
+        "level": 3
+      },
+      {
+        "id": "M04-L-3.3.5",
+        "label": "3.3.5",
+        "title": "Jamlovchilarning ishlash prinsipi (Tushuntirish)",
+        "level": 3
+      },
+      {
+        "id": "M04-L-3.3.6",
+        "label": "3.3.6",
+        "title": "Amaliy keys: ``Aqlli issiqxona” avtomatlashtirish tizimi",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M04-L-DEF-3.3.1",
+        "number": "3.3.1",
+        "section": "3.3",
+        "subsection": "3.3.5",
+        "text": "Yarim jamlovchi (Half Adder) — faqat ikkita $x$ va $y$ bitlarini qo'shuvchi qurilma. U oldingi xonadan o'tgan ko'chirish bitini hisobga olmaydi."
+      },
+      {
+        "id": "M04-L-DEF-3.3.2",
+        "number": "3.3.2",
+        "section": "3.3",
+        "subsection": "3.3.5",
+        "text": "To'liq jamlovchi (Full Adder) — uchta bitni qo'shish imkoniyatiga ega qurilma: ikkita joriy bit ($x, y$) va oldingi pastki razryaddan kelgan ko'chirish biti ($c_i$)."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M04-L-EX-3.3-01",
+        "number": "1",
+        "section": "3.3",
+        "subsection": "3.3.2",
+        "text": "Quyidagi chiqishlarni hosil qiluvchi sxemalarni tuzing: • $(x+y)\\overline{x}$, • $\\overline{x}(y+\\overline{z})$, • $(x+y+z)(\\overline{x}\\,\\overline{y}\\,\\overline{z})$. Yechilishi: Ushbu chiqishlarni hosil qiluvchi sxemalar R_m1-rasmda ko‘rsatilgan."
+      },
+      {
+        "id": "M04-L-EX-3.3-02",
+        "number": "2",
+        "section": "3.3",
+        "subsection": "3.3.3",
+        "text": "Uch kishidan iborat qo‘mita tashkilot uchun masalalar bo‘yicha qaror qabul qiladi. Har bir shaxs yuzaga kelgan har bir taklif bo‘yicha ha yoki yo‘q deb ovoz beradi. Agar taklif kamida ikki kishining ha ovozini olsa, u qabul qilingan hisoblanadi. Taklif qabul qilingan-qilinmaganini aniqlovchi sxemani loyihalang. Yechilishi: Agar birinchi shaxs ha deb ovoz bersa, $x=1$, aks holda $x=0$ bo‘lsin; ikkinchi shaxs ha deb ovoz bersa, $y=1$, aks holda $y=0$ bo‘lsin; uchinchi shaxs ha deb ovoz bersa, $z=1$, aks holda $z=0$ bo‘lsin. Demak, $x$, $y$ va $z$ kirishlardan kamida ikkitasi $1$ ga teng bo‘lganda chiqishda $1$ hosil qiladigan sxema loyihalanishi kerak. Ushbu chiqish qiymatlariga ega bo‘lgan Bul funksiyasining bitta ifodasi $ xy + xz + yz$ ko‘rinishida beriladi (3.1-bo‘limdagi 12-mashqqa qarang). Ushbu funksiyani amalga oshiruvchi sxema R_maj-rasmda ko‘rsatilgan."
+      },
+      {
+        "id": "M04-L-EX-3.3-03",
+        "number": "3",
+        "section": "3.3",
+        "subsection": "3.3.3",
+        "text": "Ba’zan yoritish moslamalari bir nechta kalit yordamida boshqariladi. Shunday sxemalar loyihalash kerakki, kalitlardan istalgan bittasini o‘zgartirish (yoqish yoki o‘chirish) chiroq o‘chiq bo‘lsa uni yoqsin, yoqilgan bo‘lsa esa uni o‘chirsin. Ikkita kalit bo‘lganda va uchta kalit bo‘lganda bu vazifani bajaradigan sxemalarni loyihalang."
+      },
+      {
+        "id": "M04-L-EX-3.3-04",
+        "number": "4",
+        "section": "3.3",
+        "subsection": "3.3.5",
+        "text": "Agar $x=1$ va $y=1$ bo'lsa: \\[ s = 1 1 + 1 1 = 1 0 + 0 1 = 0 \\] \\[ c = 1 1 = 1 \\] Natija: $10_2$ (ikkilikda 2 soni). Bu yerda $0$ yig'indi, $1$ esa keyingi xonaga ko'chishdir."
+      },
+      {
+        "id": "M04-L-EX-3.3-05",
+        "number": "5",
+        "section": "3.3",
+        "subsection": "3.3.5",
+        "text": "Uch bitli sonlarni qo'shish zanjiri (R_3bit-rasm): • $x_0 + y_0 \\rightarrow$ Yarim jamlovchi orqali qo'shiladi, $s_0$ chiqadi va $c_0$ keyingi bosqichga o'tadi. • $x_1 + y_1 + c_0 \\rightarrow$ To'liq jamlovchi orqali qo'shiladi, $s_1$ chiqadi va $c_1$ keyingisiga o'tadi. • $x_2 + y_2 + c_1 \\rightarrow$ To'liq jamlovchi orqali qo'shiladi, $s_2$ va eng oxirgi ko'chirish biti $c_2$ hosil bo'ladi; u natijaning eng katta razryadi: $s_3=c_2$."
+      }
+    ],
+    "tables": [
+      {
+        "id": "M04-L-TAB-3.3.1",
+        "number": "3.3.1",
+        "caption": "Ikki kalit uchun $F(x,y)$"
+      },
+      {
+        "id": "M04-L-TAB-3.3.2",
+        "number": "3.3.2",
+        "caption": "Uch kalit uchun $F(x,y,z)$"
+      },
+      {
+        "id": "M04-L-TAB-3.3.3",
+        "number": "3.3.3",
+        "caption": "Yarim jamlovchi uchun kirish va chiqishlar"
+      },
+      {
+        "id": "M04-L-TAB-3.3.4",
+        "number": "3.3.4",
+        "caption": "To‘liq jamlovchi uchun kirish va chiqishlar"
+      }
+    ],
+    "figures": [
+      {
+        "id": "M04-L-FIG-3.3.1",
+        "number": "3.3.1",
+        "caption": "Mantiqiy elementlarning asosiy turlari: (a) inkorlovchi (NOT), (b) YOKI (OR), (c) VA (AND).",
+        "illustration": "illustrations/M04-L-FIG-3.3.1.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.2",
+        "number": "3.3.2",
+        "caption": "$n$ ta kirishga ega bo‘lgan VA va YOKI elementlari.",
+        "illustration": "illustrations/M04-L-FIG-3.3.2.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.3",
+        "number": "3.3.3",
+        "caption": "Bir xil sxemani chizishning ikki xil usuli: yuqorida — har bir kirish alohida, pastda — tarmoqlanish bilan.",
+        "illustration": "illustrations/M04-L-FIG-3.3.3.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.4",
+        "number": "3.3.4",
+        "caption": "1-misoldagi chiqishlarni hosil qiluvchi sxemalar.",
+        "illustration": "illustrations/M04-L-FIG-3.3.4.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.5",
+        "number": "3.3.5",
+        "caption": "Ko‘pchilik ovoz berish (majoritar) sxemasi.",
+        "illustration": "illustrations/M04-L-FIG-3.3.5.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.6",
+        "number": "3.3.6",
+        "caption": "Ikki kalit yordamida boshqariladigan chiroq uchun sxema.",
+        "illustration": "illustrations/M04-L-FIG-3.3.6.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.7",
+        "number": "3.3.7",
+        "caption": "Uchta kalit yordamida boshqariladigan yoritish moslamasi uchun sxema.",
+        "illustration": "illustrations/M04-L-FIG-3.3.7.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.8",
+        "number": "3.3.8",
+        "caption": "Yarim jamlovchi.",
+        "illustration": "illustrations/M04-L-FIG-3.3.8.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.9",
+        "number": "3.3.9",
+        "caption": "Ikkita yarim jamlovchi va YOKI elementidan tuzilgan to‘liq jamlovchi.",
+        "illustration": "illustrations/M04-L-FIG-3.3.9.svg"
+      },
+      {
+        "id": "M04-L-FIG-3.3.10",
+        "number": "3.3.10",
+        "caption": "To‘liq va yarim jamlovchilar yordamida ikkita uch bitli butun sonni qo‘shish.",
+        "illustration": "illustrations/M04-L-FIG-3.3.10.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": []
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M04-S14",
+      "box": "MISOL 1",
+      "lecture": "M04-L-EX-3.3-01",
+      "exists": true
+    },
+    {
+      "slide": "M04-S19",
+      "box": "MISOL 2",
+      "lecture": "M04-L-EX-3.3-02",
+      "exists": true
+    },
+    {
+      "slide": "M04-S21",
+      "box": "MISOL 3",
+      "lecture": "M04-L-EX-3.3-03",
+      "exists": true
+    },
+    {
+      "slide": "M04-S33",
+      "box": "MISOL 4",
+      "lecture": "M04-L-EX-3.3-04",
+      "exists": true
+    },
+    {
+      "slide": "M04-S35",
+      "box": "MISOL 5",
+      "lecture": "M04-L-EX-3.3-05",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M04-SEG-01",
+      "note": "Reja va „bugun nimani o'rganamiz” (S03–S04) faqat slaydda; zinapoyadagi ikki kalit savoliga javob 3-misolda beriladi. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M04-SEG-16",
+      "note": "Universal elementlar (S41) ma'ruzaning 3.3-bo'limida yo'q; ular 3.2-bo'limda (3-modul) funksional to'liqlik sifatida o'rganilgan. Bu yerda faqat slayd asosida takrorlanadi."
+    },
+    {
+      "segment": "M04-SEG-17",
+      "note": "Xulosa va „O'zingizni tekshiring” (S42–S43) slaydda. S44 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

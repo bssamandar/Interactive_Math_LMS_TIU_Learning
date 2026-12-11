@@ -8,7 +8,7 @@ title: "Mantiqiy ekvivalentlik va qonunlar"
 lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
 lecture_authors: null       # the lecture .tex does not name its authors
 language: uz-Latn
-textbook_sections: ["1.3"]  # slides number it 1.3.x; the lecture file numbers it 1.1.x (see M02-NOT-01)
+textbook_sections: ["1.3"]
 
 sources:
   lecture_tex: "2-mavzu_Mantiqiy_ekvivalentlik_tahrirlangan.tex"
@@ -47,7 +47,7 @@ concepts:
   conditional_disjunction: "Shartli–dizyunksiya ekvivalentligi p → q ≡ ¬p ∨ q"
   distributive_law: "Distributivlik qonunlari"
   rows_2n: "n o'zgaruvchi — 2ⁿ satr"
-  equivalence_laws: "Asosiy mantiqiy ekvivalentliklar (1.1.6–1.1.8-jadvallar)"
+  equivalence_laws: "Asosiy mantiqiy ekvivalentliklar (1.3.6–1.3.8-jadvallar)"
   generalized_de_morgan: "Umumlashgan De Morgan qonunlari"
   negating_with_de_morgan: "De Morgan bilan gapning inkorini yozish"
   substitution_chain: "Almashtirish tamoyili va ekvivalentliklar zanjiri"
@@ -59,19 +59,19 @@ concepts:
   sat_complexity: "Kombinator portlash: 2ⁿ"
 
 segments:
-  - {id: M02-SEG-01, title: "Kirish: nega ekvivalentlik kerak?", frames: [1, 4], teaches: [], lecture: [M02-L-1.1.1], objectives: []}
-  - {id: M02-SEG-02, title: "Tavtologiya, ziddiyat, kontingensiya", frames: [5, 7], teaches: [tautology, contradiction, contingency], lecture: [M02-L-DEF-01, M02-L-EX-1.1-01, M02-L-TAB-1.1.1], objectives: [M02-LO1]}
-  - {id: M02-SEG-03, title: "Mantiqiy ekvivalentlik va De Morgan qonunlari", frames: [8, 10], teaches: [logical_equivalence, de_morgan], lecture: [M02-L-1.1.2, M02-L-DEF-02, M02-L-TAB-1.1.2, M02-L-EX-1.1-02, M02-L-TAB-1.1.3], objectives: [M02-LO2, M02-LO3]}
-  - {id: M02-SEG-04, title: "Shartli–dizyunksiya ekvivalentligi va distributivlik", frames: [11, 12], teaches: [conditional_disjunction, distributive_law, rows_2n], lecture: [M02-L-EX-1.1-03, M02-L-TAB-1.1.4, M02-L-EX-1.1-04, M02-L-TAB-1.1.5], objectives: [M02-LO2]}
-  - {id: M02-SEG-05, title: "Muhim mantiqiy ekvivalentliklar", frames: [13, 15], teaches: [equivalence_laws, generalized_de_morgan], lecture: [M02-L-TAB-1.1.6, M02-L-TAB-1.1.7, M02-L-TAB-1.1.8], objectives: [M02-LO2, M02-LO4]}
-  - {id: M02-SEG-06, title: "De Morgan qonunlari bilan inkor yozish", frames: [16, 18], teaches: [negating_with_de_morgan], lecture: [M02-L-1.1.3, M02-L-EX-1.1-05], objectives: [M02-LO3]}
+  - {id: M02-SEG-01, title: "Kirish: nega ekvivalentlik kerak?", frames: [1, 4], teaches: [], lecture: [M02-L-1.3.1], objectives: []}
+  - {id: M02-SEG-02, title: "Tavtologiya, ziddiyat, kontingensiya", frames: [5, 7], teaches: [tautology, contradiction, contingency], lecture: [M02-L-DEF-01, M02-L-EX-1.3-01, M02-L-TAB-1.3.1], objectives: [M02-LO1]}
+  - {id: M02-SEG-03, title: "Mantiqiy ekvivalentlik va De Morgan qonunlari", frames: [8, 10], teaches: [logical_equivalence, de_morgan], lecture: [M02-L-1.3.2, M02-L-DEF-02, M02-L-TAB-1.3.2, M02-L-EX-1.3-02, M02-L-TAB-1.3.3], objectives: [M02-LO2, M02-LO3]}
+  - {id: M02-SEG-04, title: "Shartli–dizyunksiya ekvivalentligi va distributivlik", frames: [11, 12], teaches: [conditional_disjunction, distributive_law, rows_2n], lecture: [M02-L-EX-1.3-03, M02-L-TAB-1.3.4, M02-L-EX-1.3-04, M02-L-TAB-1.3.5], objectives: [M02-LO2]}
+  - {id: M02-SEG-05, title: "Muhim mantiqiy ekvivalentliklar", frames: [13, 15], teaches: [equivalence_laws, generalized_de_morgan], lecture: [M02-L-TAB-1.3.6, M02-L-TAB-1.3.7, M02-L-TAB-1.3.8], objectives: [M02-LO2, M02-LO4]}
+  - {id: M02-SEG-06, title: "De Morgan qonunlari bilan inkor yozish", frames: [16, 18], teaches: [negating_with_de_morgan], lecture: [M02-L-1.3.3, M02-L-EX-1.3-05], objectives: [M02-LO3]}
   - {id: M02-SEG-07, title: "V-1. Tavtologiya, ziddiyat va De Morgan (faqat video)", frames: [19, 20], teaches: [], video_only: true, lecture: [], objectives: [M02-LO1, M02-LO3]}
-  - {id: M02-SEG-08, title: "Yangi ekvivalentliklar: qonunlar zanjiri", frames: [21, 24], teaches: [substitution_chain, tautology_by_chain], lecture: [M02-L-1.1.4, M02-L-EX-1.1-06, M02-L-EX-1.1-07, M02-L-EX-1.1-08], objectives: [M02-LO4]}
+  - {id: M02-SEG-08, title: "Yangi ekvivalentliklar: qonunlar zanjiri", frames: [21, 24], teaches: [substitution_chain, tautology_by_chain], lecture: [M02-L-1.3.4, M02-L-EX-1.3-06, M02-L-EX-1.3-07, M02-L-EX-1.3-08], objectives: [M02-LO4]}
   - {id: M02-SEG-09, title: "V-2. Ekvivalentliklar zanjiri (faqat video)", frames: [25, 26], teaches: [], video_only: true, lecture: [], objectives: [M02-LO2, M02-LO4]}
-  - {id: M02-SEG-10, title: "Bajariluvchanlik", frames: [27, 29], teaches: [satisfiability], lecture: [M02-L-1.1.5, M02-L-EX-1.1-09], objectives: [M02-LO5]}
-  - {id: M02-SEG-11, title: "Bajariluvchanlik tatbiqlari: n-ferz masalasi", frames: [30, 32], teaches: [sat_applications, n_queens], lecture: [M02-L-1.1.6, M02-L-EX-1.1-10, M02-L-FIG-1.1.1], objectives: [M02-LO6]}
-  - {id: M02-SEG-12, title: "Sudoku — SAT modeli", frames: [33, 34], teaches: [sudoku_model], lecture: [M02-L-EX-1.1-11, M02-L-FIG-1.1.2], objectives: [M02-LO6]}
-  - {id: M02-SEG-13, title: "Nega rostlik jadvali yetarli emas? Amaliy keys", frames: [35, 36], teaches: [sat_complexity], lecture: [M02-L-1.1.7], objectives: [M02-LO5]}
+  - {id: M02-SEG-10, title: "Bajariluvchanlik", frames: [27, 29], teaches: [satisfiability], lecture: [M02-L-1.3.5, M02-L-EX-1.3-09], objectives: [M02-LO5]}
+  - {id: M02-SEG-11, title: "Bajariluvchanlik tatbiqlari: n-ferz masalasi", frames: [30, 32], teaches: [sat_applications, n_queens], lecture: [M02-L-1.3.6, M02-L-EX-1.3-10, M02-L-FIG-1.3.1], objectives: [M02-LO6]}
+  - {id: M02-SEG-12, title: "Sudoku — SAT modeli", frames: [33, 34], teaches: [sudoku_model], lecture: [M02-L-EX-1.3-11, M02-L-FIG-1.3.2], objectives: [M02-LO6]}
+  - {id: M02-SEG-13, title: "Nega rostlik jadvali yetarli emas? Amaliy keys", frames: [35, 36], teaches: [sat_complexity], lecture: [M02-L-1.3.7], objectives: [M02-LO5]}
   - {id: M02-SEG-14, title: "V-3. Bajariluvchanlik va n-ferz (faqat video)", frames: [37, 38], teaches: [], video_only: true, lecture: [], objectives: [M02-LO5, M02-LO6]}
   - {id: M02-SEG-15, title: "Xulosa, nazorat savollari va mustaqil ish", frames: [39, 43], teaches: [], lecture: [], objectives: [M02-LO2, M02-LO4]}
-slide_example_map: {"1": "1.1", "2": "1.1", "3": "1.1"}
+slide_example_map: {"1": "1.3", "2": "1.3", "3": "1.3"}
