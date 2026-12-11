@@ -1,0 +1,192 @@
+"""Answer keys and mathematical validation for exercises and assessment items.
+
+Every key that can be derived from mathematics is RECOMPUTED here from the item
+definition (formula, variables, bit strings ...). An authored key is accepted only if it
+agrees with the engine; otherwise a validation error is produced. This is the
+"dasturiy validatsiya" step of the pipeline.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Tuple
+
+from . import logic as L
+
+TV = {"T": True, "F": False, True: True, False: False}
+
+
+def _env(d: Dict) -> Dict[str, bool]:
+    return {k: TV[v] if not isinstance(v, bool) else v for k, v in d.items()}
+
+
+def _ops(node: L.Node) -> set:
+    out = set()
+
+    def walk(n):
+        if n.op not in ("var", "const"):
+            out.add(n.op)
+        for c in n.args:
+            walk(c)
+
+    walk(node)
+    return out
+
+
+def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
+    """Return (key, errors) for one exercise / assessment item."""
+    t = ex["type"]
+    errs: List[str] = []
+    key: Dict = {}
+    try:
+        if t == "truth_table":
+            f = L.parse(ex["formula"], dialect)
+            vs = ex.get("variables") or L.variables(f)
+            tt = L.truth_table(f, vs, dialect, order=ex.get("row_order", "textbook"))
+            cols = [{"label": c, "values": [L.tv(r["columns"][i]) for r in tt["rows"]]} for i, c in enumerate(tt["columns"])]
+            for extra in ex.get("extra_columns", []):
+                cols.insert(len(cols) - 1, {"label": L.to_str(extra), "values": [L.tv(v) for v in L.column(extra, vs, dialect)]})
+            key = {"variables": vs, "rows": [[L.tv(r["env"][v]) for v in vs] for r in tt["rows"]], "columns": cols}
+        elif t == "parenthesize":
+            if not L.same_structure(ex["formula"], ex["answer"], dialect):
+                errs.append(f"parenthesize: answer {ex['answer']!r} is not the precedence reading of {ex['formula']!r}")
+            key = {"structure": L.to_str(ex["formula"], full_parens=True), "match": "structure"}
+        elif t == "formula_input":
+            ans = L.parse(ex["answer"], dialect)
+            allowed = set(ex.get("variables", []))
+            if allowed and not set(L.variables(ans)) <= allowed:
+                errs.append("formula_input: answer uses variables outside `variables`")
+            forbid = set(ex.get("forbid_ops", []))
+            if forbid & _ops(ans):
+                errs.append(f"formula_input: reference answer uses forbidden operators {forbid & _ops(ans)}")
+            vs = sorted(allowed) if allowed else L.variables(ans)
+            key = {"answer": L.to_str(ans), "match": ex.get("match", "equivalent"), "forbid_ops": sorted(forbid),
+                   "column": [L.tv(v) for v in L.column(ans, vs, dialect)], "variables": vs}
+        elif t == "bitwise":
+            key = {"answer": L.bitwise(ex["x"], ex["y"], ex["op"])}
+            if "answer" in ex and ex["answer"].replace(" ", "") != key["answer"].replace(" ", ""):
+                errs.append(f"bitwise: authored answer {ex['answer']} != engine {key['answer']}")
+        elif t == "assignment":
+            fixed = _env(ex.get("fixed", {}))
+            sols = [s for s in L.satisfying_assignments(ex["formulas"], dialect, ex["variables"])
+                    if all(s[k] == v for k, v in fixed.items())]
+            if not sols:
+                errs.append("assignment: no assignment satisfies the formulas — the item is unsolvable")
+            if ex.get("expect_unique") and len(sols) != 1:
+                errs.append(f"assignment: expected a unique solution, engine found {len(sols)}")
+            key = {"solutions": [{k: L.tv(v) for k, v in s.items()} for s in sols], "fixed": {k: L.tv(v) for k, v in fixed.items()}}
+        elif t == "assignment_value":
+            key = {"answer": L.tv(L.evaluate(ex["formula"], _env(ex["env"]), dialect))}
+        elif t == "numeric":
+            key = {"answer": ex["answer"]}
+            chk = ex.get("check")
+            if chk:
+                n = L.parse(chk["formula"], dialect)
+                if chk["kind"] == "rows":
+                    val = 2 ** len(L.variables(n))
+                elif chk["kind"] == "count_true":
+                    val = sum(L.column(n, L.variables(n), dialect))
+                else:
+                    val = None
+                if val is not None and val != ex["answer"]:
+                    errs.append(f"numeric: authored {ex['answer']} != engine {val}")
+        elif t in ("mcq", "multi"):
+            correct = [i for i, o in enumerate(ex["options"]) if o.get("correct")]
+            if t == "mcq" and len(correct) != 1:
+                errs.append(f"mcq must have exactly one correct option (has {len(correct)})")
+            if t == "multi" and not correct:
+                errs.append("multi must have at least one correct option")
+            errs += _check_choice(ex, correct, dialect)
+            key = {"correct": correct}
+        elif t == "true_false":
+            key = {"answer": bool(ex["answer"])}
+        elif t == "classify":
+            cats = ex["categories"]
+            for it in ex["items"]:
+                if it["answer"] not in cats:
+                    errs.append(f"classify: answer {it['answer']!r} not among categories")
+            key = {"answers": [it["answer"] for it in ex["items"]]}
+            chk = ex.get("check")
+            if chk and chk["kind"] == "implication_rows":
+                for it, row in zip(ex["items"], chk["rows"]):
+                    v = L.evaluate(chk["formula"], dict(zip(["p", "q"], [TV[x] for x in row])), dialect)
+                    if (it["answer"] == cats[0]) != v:
+                        errs.append(f"classify: item {it['text']!r} disagrees with the truth table")
+        elif t == "order_steps":
+            key = {"order": list(range(len(ex["steps"])))}
+            errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
+        elif t == "equivalence_chain":
+            errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
+            key = {"steps": [s["expr"] for s in ex["steps"]]}
+        elif t == "control_code":
+            key = {"answer": ex["answer"]}
+        elif t == "project":
+            key = {"manual": True}
+        else:
+            errs.append(f"unknown exercise type {t}")
+    except (L.LogicSyntaxError, KeyError, ValueError) as e:
+        errs.append(f"{t}: {e}")
+    return key, errs
+
+
+def check_chain(exprs: List[str], dialect="logic") -> List[str]:
+    errs = []
+    for a, b in zip(exprs, exprs[1:]):
+        if not L.equivalent(a, b, dialect):
+            errs.append(f"chain step not equivalent: {a!r} ≢ {b!r}")
+    return errs
+
+
+def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
+    chk = ex.get("check")
+    if not chk:
+        return []
+    errs = []
+    k = chk["kind"]
+    if k == "values":
+        env = _env(chk["env"])
+        got = [L.tv(L.evaluate(f, env, dialect)) for f in chk["formulas"]]
+        if got != chk["expect"]:
+            errs.append(f"check values: engine {got} != expected {chk['expect']}")
+    elif k == "equivalent":
+        if L.equivalent(chk["a"], chk["b"], dialect) != chk.get("expect", True):
+            errs.append("check equivalent failed")
+    elif k == "equivalent_options":
+        truth = [i for i, o in enumerate(ex["options"]) if L.equivalent(o["formula"], chk["target"], dialect)]
+        if truth != correct:
+            errs.append(f"equivalent_options: engine says correct={truth}, authored={correct}")
+    elif k == "satisfiable":
+        sat = L.is_satisfiable(chk["formulas"], dialect)
+        if sat != chk["expect"]:
+            errs.append(f"satisfiable: engine={sat}, expected={chk['expect']}")
+        opt_says_sat = ex["options"][correct[0]]["text"].lower().startswith(("ha", "yes"))
+        if correct and opt_says_sat != sat:
+            errs.append("satisfiable: keyed option contradicts the engine")
+    elif k == "exactly_one_true":
+        winners = []
+        for label, var in chk["cases"].items():
+            env = {v: (v == var) for v in chk["cases"].values()}
+            n_true = sum(L.evaluate(s, env, dialect) for s in chk["statements"])
+            if n_true == 1:
+                winners.append(label)
+        if winners != [chk["expect"]]:
+            errs.append(f"exactly_one_true: engine winners {winners}")
+        keyed = [ex["options"][i]["text"] for i in correct]
+        if keyed != winners:
+            errs.append(f"exactly_one_true: keyed {keyed} != engine {winners}")
+    elif k == "knights":
+        sols = knights_solutions(chk["statements"], chk["people"], dialect)
+        exp = {k2: TV[v] for k2, v in chk["expect"].items()}
+        if sols != [exp]:
+            errs.append(f"knights: engine solutions {sols} != expected {exp}")
+    elif k == "values_only":
+        pass
+    return errs
+
+
+def knights_solutions(statements: Dict[str, str], people: Dict[str, str], dialect="logic") -> List[Dict[str, bool]]:
+    """People are knights (var = T) or knaves (var = F); speaker is a knight ⇔ statement true."""
+    vs = sorted(people.values())
+    out = []
+    for env in L.assignments(vs):
+        if all(env[people[sp]] == L.evaluate(st, env, dialect) for sp, st in statements.items()):
+            out.append(env)
+    return out

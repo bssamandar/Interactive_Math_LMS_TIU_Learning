@@ -1,0 +1,315 @@
+{
+  "module": "M01",
+  "terms": [
+    {
+      "id": "M01-G01",
+      "term": "mulohaza",
+      "en": "proposition",
+      "definition": "Rost yoki yolg'on bo'lishi mumkin bo'lgan, lekin bir vaqtda ham rost, ham yolg'on bo'la olmaydigan darak gap.",
+      "refs": [
+        "M01-L-1.1.2",
+        "M01-S07"
+      ],
+      "first_segment": "M01-SEG-02"
+    },
+    {
+      "id": "M01-G02",
+      "term": "mulohazaviy o'zgaruvchi",
+      "en": "propositional (sentential) variable",
+      "definition": "Mulohazani belgilovchi harf: p, q, r, s, …",
+      "refs": [
+        "M01-L-1.1.2",
+        "M01-S09"
+      ],
+      "first_segment": "M01-SEG-02"
+    },
+    {
+      "id": "M01-G03",
+      "term": "mantiqiy qiymat",
+      "en": "truth value",
+      "definition": "Mulohazaning qiymati: rost — T, yolg'on — F.",
+      "refs": [
+        "M01-L-1.1.2"
+      ],
+      "first_segment": "M01-SEG-02"
+    },
+    {
+      "id": "M01-G04",
+      "term": "atomar mulohaza",
+      "en": "atomic proposition",
+      "definition": "Sodda mulohazalar orqali ifodalab bo'lmaydigan mulohaza.",
+      "refs": [
+        "M01-L-1.1.2"
+      ],
+      "first_segment": "M01-SEG-02"
+    },
+    {
+      "id": "M01-G05",
+      "term": "murakkab mulohaza",
+      "en": "compound proposition",
+      "definition": "Mavjud mulohazalardan mantiqiy operatorlar yordamida hosil qilingan mulohaza.",
+      "refs": [
+        "M01-L-1.1.2"
+      ],
+      "first_segment": "M01-SEG-02"
+    },
+    {
+      "id": "M01-G06",
+      "term": "inkor",
+      "symbol": "¬p",
+      "en": "negation",
+      "definition": "„p bo'lishi noto'g'ri” tasdig'i; qiymati p ga qarama-qarshi.",
+      "refs": [
+        "M01-L-DEF-01",
+        "M01-S10"
+      ],
+      "first_segment": "M01-SEG-03"
+    },
+    {
+      "id": "M01-G07",
+      "term": "konyunksiya",
+      "symbol": "p ∧ q",
+      "en": "conjunction",
+      "definition": "„p va q”; faqat ikkalasi rost bo'lganda rost.",
+      "refs": [
+        "M01-L-DEF-02",
+        "M01-S12"
+      ],
+      "first_segment": "M01-SEG-04"
+    },
+    {
+      "id": "M01-G08",
+      "term": "dizyunksiya (inklyuziv yoki)",
+      "symbol": "p ∨ q",
+      "en": "disjunction (inclusive or)",
+      "definition": "„p yoki q”; faqat ikkalasi yolg'on bo'lganda yolg'on.",
+      "refs": [
+        "M01-L-DEF-03",
+        "M01-S14"
+      ],
+      "first_segment": "M01-SEG-04"
+    },
+    {
+      "id": "M01-G09",
+      "term": "eksklyuziv yoki",
+      "symbol": "p ⊕ q",
+      "en": "exclusive or (XOR)",
+      "definition": "Aynan bittasi rost bo'lganda rost.",
+      "refs": [
+        "M01-L-DEF-04",
+        "M01-S16"
+      ],
+      "first_segment": "M01-SEG-05"
+    },
+    {
+      "id": "M01-G10",
+      "term": "shartli mulohaza (implikatsiya)",
+      "symbol": "p → q",
+      "en": "conditional statement (implication)",
+      "definition": "„agar p, u holda q”; faqat p rost, q yolg'on bo'lganda yolg'on.",
+      "refs": [
+        "M01-L-DEF-05",
+        "M01-S19"
+      ],
+      "first_segment": "M01-SEG-06"
+    },
+    {
+      "id": "M01-G11",
+      "term": "gipoteza (antetsedent, shart)",
+      "en": "hypothesis (antecedent, premise)",
+      "definition": "p → q dagi p.",
+      "refs": [
+        "M01-L-DEF-05"
+      ],
+      "first_segment": "M01-SEG-06"
+    },
+    {
+      "id": "M01-G12",
+      "term": "xulosa (konsekvent, natija)",
+      "en": "conclusion (consequence)",
+      "definition": "p → q dagi q.",
+      "refs": [
+        "M01-L-DEF-05"
+      ],
+      "first_segment": "M01-SEG-06"
+    },
+    {
+      "id": "M01-G13",
+      "term": "teskari",
+      "symbol": "q → p",
+      "en": "converse",
+      "definition": "p → q ning teskarisi.",
+      "refs": [
+        "M01-L-1.1.3",
+        "M01-S24"
+      ],
+      "first_segment": "M01-SEG-07"
+    },
+    {
+      "id": "M01-G14",
+      "term": "kontrapozitiv",
+      "symbol": "¬q → ¬p",
+      "en": "contrapositive",
+      "definition": "p → q ning kontrapozitivi; asl mulohazaga ekvivalent.",
+      "refs": [
+        "M01-L-1.1.3",
+        "M01-S24"
+      ],
+      "first_segment": "M01-SEG-07"
+    },
+    {
+      "id": "M01-G15",
+      "term": "inversiya",
+      "symbol": "¬p → ¬q",
+      "en": "inverse",
+      "definition": "p → q ning inversiyasi; teskariga ekvivalent, asl mulohazaga emas.",
+      "refs": [
+        "M01-L-1.1.3",
+        "M01-S24"
+      ],
+      "first_segment": "M01-SEG-07"
+    },
+    {
+      "id": "M01-G16",
+      "term": "ekvivalent mulohazalar",
+      "en": "equivalent propositions",
+      "definition": "O'zgaruvchilarning har qanday qiymatlarida bir xil natija beradigan ikki murakkab mulohaza.",
+      "refs": [
+        "M01-L-1.1.3"
+      ],
+      "first_segment": "M01-SEG-07"
+    },
+    {
+      "id": "M01-G17",
+      "term": "bishartli mulohaza (bi-implikatsiya)",
+      "symbol": "p ↔ q",
+      "en": "biconditional",
+      "definition": "„p faqat va faqat o'shanda q”; p va q bir xil qiymatga ega bo'lganda rost.",
+      "refs": [
+        "M01-L-DEF-06",
+        "M01-S26"
+      ],
+      "first_segment": "M01-SEG-08"
+    },
+    {
+      "id": "M01-G18",
+      "term": "chinlik (mantiqiy) jadvali",
+      "en": "truth table",
+      "definition": "O'zgaruvchilar qiymatlarining barcha kombinatsiyalari uchun mulohaza qiymatlari jadvali; n ta o'zgaruvchi — 2ⁿ satr.",
+      "refs": [
+        "M01-L-1.1.4",
+        "M01-S28"
+      ],
+      "first_segment": "M01-SEG-03"
+    },
+    {
+      "id": "M01-G19",
+      "term": "ustuvorlik",
+      "en": "precedence",
+      "definition": "Operatorlarning bajarilish tartibi: ¬ > ∧ > ∨ > → > ↔.",
+      "refs": [
+        "M01-L-TAB-1.1.8",
+        "M01-S29"
+      ],
+      "first_segment": "M01-SEG-09"
+    },
+    {
+      "id": "M01-G20",
+      "term": "bit",
+      "en": "bit (binary digit)",
+      "definition": "0 yoki 1 qiymatli belgi; 1 — rost, 0 — yolg'on.",
+      "refs": [
+        "M01-L-1.1.6",
+        "M01-S30"
+      ],
+      "first_segment": "M01-SEG-10"
+    },
+    {
+      "id": "M01-G21",
+      "term": "Bul o'zgaruvchisi",
+      "en": "Boolean variable",
+      "definition": "Qiymati yo rost, yo yolg'on bo'lgan o'zgaruvchi.",
+      "refs": [
+        "M01-L-1.1.6"
+      ],
+      "first_segment": "M01-SEG-10"
+    },
+    {
+      "id": "M01-G22",
+      "term": "bitlar satri",
+      "en": "bit string",
+      "definition": "Nol yoki undan ortiq bitlar ketma-ketligi; uzunligi — bitlar soni.",
+      "refs": [
+        "M01-L-DEF-07",
+        "M01-S31"
+      ],
+      "first_segment": "M01-SEG-10"
+    },
+    {
+      "id": "M01-G23",
+      "term": "spetsifikatsiya",
+      "en": "specification",
+      "definition": "Tizim talablarining aniq, bir ma'noli mantiqiy ifodasi.",
+      "refs": [
+        "M01-L-1.2.3",
+        "M01-S37"
+      ],
+      "first_segment": "M01-SEG-13"
+    },
+    {
+      "id": "M01-G24",
+      "term": "ziddiyatsiz (spetsifikatsiyalar)",
+      "en": "consistent",
+      "definition": "Barcha spetsifikatsiyalarni bir vaqtda rost qiladigan qiymatlar mavjud.",
+      "refs": [
+        "M01-L-1.2.3",
+        "M01-S37"
+      ],
+      "first_segment": "M01-SEG-13"
+    },
+    {
+      "id": "M01-G25",
+      "term": "Bul qidiruvi",
+      "en": "Boolean search",
+      "definition": "AND, OR, NOT bog'lovchilari bilan axborot qidirish.",
+      "refs": [
+        "M01-L-1.2.4",
+        "M01-S39"
+      ],
+      "first_segment": "M01-SEG-14"
+    },
+    {
+      "id": "M01-G26",
+      "term": "ritsar / firibgar",
+      "en": "knight / knave",
+      "definition": "Smullyan jumboqlarida doim rost / doim yolg'on gapiradigan odamlar.",
+      "refs": [
+        "M01-L-EX-1.2-08",
+        "M01-S42"
+      ],
+      "first_segment": "M01-SEG-15"
+    },
+    {
+      "id": "M01-G27",
+      "term": "mantiqiy element (ventil)",
+      "en": "logic gate",
+      "definition": "Invertor (NOT), YOKI (OR), VA (AND) elementlari.",
+      "refs": [
+        "M01-L-1.2.6",
+        "M01-S44"
+      ],
+      "first_segment": "M01-SEG-16"
+    },
+    {
+      "id": "M01-G28",
+      "term": "kombinatorik sxema",
+      "en": "combinational circuit",
+      "definition": "Chiqishi faqat joriy kirishlarga bog'liq bo'lgan sxema.",
+      "refs": [
+        "M01-L-1.2.6",
+        "M01-S44"
+      ],
+      "first_segment": "M01-SEG-16"
+    }
+  ]
+}

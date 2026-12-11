@@ -1,0 +1,56 @@
+{
+  "id": "M01-IC-09",
+  "type": "circuit-sim",
+  "title": "Kombinatorik sxema simulyatori",
+  "purpose": "Kirish bitlarini almashtirib, har bir element chiqishini kuzatish (1.2.2-rasm).",
+  "config": {
+    "inputs": [
+      "p",
+      "q",
+      "r"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "q"
+        ],
+        "label": "¬q"
+      },
+      {
+        "id": "n2",
+        "type": "NOT",
+        "in": [
+          "r"
+        ],
+        "label": "¬r"
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "p",
+          "n1"
+        ],
+        "label": "p ∧ ¬q"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "n2"
+        ],
+        "label": "(p ∧ ¬q) ∨ ¬r"
+      }
+    ],
+    "output": "o1",
+    "expected_formula": "(p ∧ ¬q) ∨ ¬r"
+  },
+  "source_refs": [
+    "M01-S45",
+    "M01-L-EX-1.2-10",
+    "M01-L-FIG-1.2.2"
+  ]
+}

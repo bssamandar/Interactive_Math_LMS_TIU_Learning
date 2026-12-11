@@ -1,0 +1,16 @@
+{
+  "id": "M01-IC-02",
+  "type": "implication-contract",
+  "title": "Va'da simulyatori: p → q",
+  "purpose": "Shartli mulohazani va'da sifatida o'ynash: 4 holatdan qaysi birida va'da buziladi?",
+  "config": {
+    "promise": "Agar men saylansam (p), soliqlarni kamaytiraman (q).",
+    "p_label": "saylandi",
+    "q_label": "soliq kamaydi",
+    "alt_promise": "Imtihondan 100% olsangiz (p), A baho qo'yaman (q)."
+  },
+  "source_refs": [
+    "M01-S20",
+    "M01-L-1.1.3"
+  ]
+}

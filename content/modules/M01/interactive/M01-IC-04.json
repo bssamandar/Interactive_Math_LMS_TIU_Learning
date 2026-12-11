@@ -1,0 +1,19 @@
+{
+  "id": "M01-IC-04",
+  "type": "precedence-tree",
+  "title": "Ustuvorlik daraxti",
+  "purpose": "Qavssiz formulani kiriting — dastur ustuvorlik qoidalari bo'yicha uni qanday o'qishini daraxt va to'liq qavslangan ko'rinishda ko'rsatadi.",
+  "config": {
+    "presets": [
+      "¬p ∧ q",
+      "p ∨ q ∧ r",
+      "p → q ∨ r",
+      "p ∨ q → r"
+    ],
+    "initial": "p ∨ q ∧ r"
+  },
+  "source_refs": [
+    "M01-S29",
+    "M01-L-TAB-1.1.8"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "M01-IC-06",
+  "type": "spec-checker",
+  "title": "Spetsifikatsiya tekshirgichi",
+  "purpose": "Bir nechta formulani kiriting: barchasini rost qiladigan qiymatlar (ziddiyatsizlik) avtomatik topiladi.",
+  "config": {
+    "presets": [
+      {
+        "label": "1.2.4-misol",
+        "formulas": [
+          "p ∨ q",
+          "¬p",
+          "p → q"
+        ]
+      },
+      {
+        "label": "1.2.5-misol",
+        "formulas": [
+          "p ∨ q",
+          "¬p",
+          "p → q",
+          "¬q"
+        ]
+      },
+      {
+        "label": "Aqlli uy",
+        "formulas": [
+          "(¬h ∧ e) → s",
+          "s → m"
+        ]
+      }
+    ]
+  },
+  "source_refs": [
+    "M01-S38",
+    "M01-S48",
+    "M01-L-EX-1.2-04",
+    "M01-L-EX-1.2-05"
+  ]
+}
