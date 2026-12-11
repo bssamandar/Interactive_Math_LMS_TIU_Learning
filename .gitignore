@@ -1,0 +1,11 @@
+# Restricted material (test keys, video-only slide content, original sources).
+# Decision 2026-12-11: the repository is public, so these never go to git.
+restricted/
+content/modules/*/original/*
+!content/modules/*/original/README.md
+content/modules/*/videos/*.mp4
+content/modules/*/videos/hls/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
