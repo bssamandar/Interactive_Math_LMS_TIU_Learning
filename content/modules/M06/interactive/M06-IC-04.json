@@ -1,0 +1,65 @@
+{
+  "id": "M06-IC-04",
+  "type": "predicate-world",
+  "title": "Tarjima: ∀ bilan →, ∃ bilan ∧",
+  "purpose": "Kichik „dunyo”da kim talaba (T) va kim kutubxonaga a'zo (K) ekanini o'zgartiring. To'g'ri va noto'g'ri tarjimalar qachon turli qiymat olishini kuzating.",
+  "config": {
+    "individuals": [
+      "Aziza",
+      "Bobur",
+      "Dilshod",
+      "Kamola",
+      "Nodir"
+    ],
+    "predicates": [
+      {
+        "name": "T",
+        "label": "T(x): x talaba"
+      },
+      {
+        "name": "K",
+        "label": "K(x): x kutubxonaga a'zo"
+      }
+    ],
+    "initial": {
+      "T": [
+        0,
+        1,
+        2
+      ],
+      "K": [
+        0,
+        1,
+        2
+      ]
+    },
+    "formulas": [
+      {
+        "formula": "∀x (T(x) → K(x))",
+        "label": "„har bir talaba a'zo” — to'g'ri",
+        "expect": true
+      },
+      {
+        "formula": "∀x (T(x) ∧ K(x))",
+        "label": "„hamma talaba va a'zo” — noto'g'ri tarjima",
+        "expect": false
+      },
+      {
+        "formula": "∃x (T(x) ∧ ¬K(x))",
+        "label": "„a'zo bo'lmagan talaba bor”",
+        "expect": false
+      },
+      {
+        "formula": "∃x (T(x) → ¬K(x))",
+        "label": "noto'g'ri tarjima — talaba bo'lmagan odam tufayli rost",
+        "expect": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M06-L-1.4.10",
+    "M06-L-EX-1.4-23",
+    "M06-L-EX-1.4-24",
+    "M06-S22"
+  ]
+}

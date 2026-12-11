@@ -1,0 +1,77 @@
+{
+  "id": "M06-IC-06",
+  "type": "predicate-world",
+  "title": "Amaliy keys: LMS qoidalarini tekshirish",
+  "purpose": "Foydalanuvchilar rolini (S — talaba, P — professor) va akkaunt holatini (A — faol) o'zgartiring: qaysi qoida buziladi?",
+  "config": {
+    "individuals": [
+      "user1",
+      "user2",
+      "user3",
+      "user4",
+      "user5"
+    ],
+    "predicates": [
+      {
+        "name": "S",
+        "label": "S(x): talaba"
+      },
+      {
+        "name": "P",
+        "label": "P(x): professor"
+      },
+      {
+        "name": "A",
+        "label": "A(x): akkaunt faol"
+      }
+    ],
+    "initial": {
+      "S": [
+        0,
+        1,
+        2
+      ],
+      "P": [
+        3,
+        4
+      ],
+      "A": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "formulas": [
+      {
+        "formula": "¬∃x (S(x) ∧ P(x))",
+        "label": "hech kim ham talaba, ham professor emas",
+        "expect": true
+      },
+      {
+        "formula": "∀x (P(x) → A(x))",
+        "label": "har bir professorning akkaunti faol",
+        "expect": true
+      },
+      {
+        "formula": "∀x (S(x) → A(x))",
+        "label": "har bir talabaning akkaunti faol",
+        "expect": false
+      },
+      {
+        "formula": "∀x (S(x) ∨ P(x))",
+        "label": "har bir foydalanuvchi — talaba yoki professor",
+        "expect": true
+      },
+      {
+        "formula": "∃x (A(x) ∧ ¬S(x) ∧ ¬P(x))",
+        "label": "rolsiz faol akkaunt bor (anomaliya)",
+        "expect": false
+      }
+    ]
+  },
+  "source_refs": [
+    "M06-S39",
+    "M06-S40"
+  ]
+}

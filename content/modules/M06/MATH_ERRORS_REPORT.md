@@ -1,0 +1,12 @@
+# M06 — manbalardagi matematik va izchillik topilmalari
+
+Asl manbalar o'zgartirilmagan. Har bir topilma bo'yicha qaror loyiha egasiniki.
+
+| ID | Turkum | Darajasi | Joyi | Topilma | Taklif |
+|---|---|---|---|---|---|
+| M06-GAP-01 | content_gap | low | lecture: ['M06-L-1.4.2', 'M06-L-1.5.1'], slides: ['M06-S09', 'M06-S24'] | Portret fayllari (1.png — Charles S. Peirce, 2.png — Lewis Carroll) yuklanmagan: ma'ruzada \IfFileExists tufayli rasm chiqmaydi, S09 va S24 slaydlarida esa portret o'rniga bo'sh ramka chiqadi. | Litsenziyasi aniq portret fayllarini berish (yoki ramkalarni olib tashlash). |
+| M06-GAP-02 | content_gap | medium | lecture: ['M06-L-1.5.1'], slides: ['M06-S34'] | 1.5.1-bandda „ichma-ich kvantorlar qatnashgan mulohazalarning inkorlarini qanday yozishni ham o'rganamiz” deyilgan, lekin 1.5-§ da bunga bag'ishlangan band yo'q. Mavzu faqat S34 slaydida (va V-3 da) bor; mikrodars (M06-SEG-19) slayd asosida tuzildi. | Ma'ruzaga „Ichma-ich kvantorlarning inkori” bandini qo'shish yoki 1.5.1 dagi va'dani olib tashlash. |
+| M06-EX-24 | terminology | medium | lecture: ['M06-L-EX-1.4-24'] | 24-misolda „biz bu yerda qat'iy emas, balki istisnosiz „yoki” ni ko'zda tutyapmiz” deyilgan. Ma'noga ko'ra bu inklyuziv (inclusive) „yoki” — ∨; „istisnosiz” so'zi aksincha „exclusive” (⊕) ni eslatadi va 1-mavzu atamalariga zid. Formula (C(x) ∨ M(x)) to'g'ri. | „istisnosiz” → „inklyuziv (qat'iy bo'lmagan)”. |
+| M06-MSQ-9.4 | ambiguity | low | lecture: ['M06-L-MSQ-1.4'] | 1.4-§ mashq 9(4): „Maktabingizdagi hech bir talaba rus tilida gapira olmaydi yoki C++ ni bilmaydi.” O'zbekcha jumla ikki xil o'qiladi: ¬∃x (P(x) ∨ Q(x)) (asl inglizcha „No student … can speak Russian or knows C++”) yoki ∀x (¬P(x) ∨ ¬Q(x)). Bu ikki ifoda teng kuchli emas (engine tekshiruvi). | „Maktabingizda rus tilida gapira oladigan yoki C++ ni biladigan birorta ham talaba yo'q.” |
+| M06-LING-01 | linguistic | low | lecture: ['M06-L-1.4.1', 'M06-L-1.5.1'] | Ma'ruzada tutuq belgisi ikki xil: 1.4-§ da asosan ’ (U+2019, ~160 marta), 1.5-§ da asosan ‘ (U+2018, ~190 marta). Ekranda deyarli farq qilmaydi, lekin qidiruv va matn solishtirishda farq qiladi. | Butun ma'ruzada bitta belgini ishlatish. |
+| M06-S42 | notation | low | slides: ['M06-S42'] | S42 3-savoli („Sinfda suza olmaydigan talaba bor”) javobida S(x) ishlatilgan, lekin S(x) shu slaydda aniqlanmagan; bundan tashqari, mavzuda S harfi turli slaydlarda turli predikatlar uchun ishlatiladi (S22: „sinfda”, S39: „talaba”). | Savolga „S(x): x suza oladi” ni qo'shish. |

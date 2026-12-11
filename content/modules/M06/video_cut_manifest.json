@@ -1,0 +1,725 @@
+{
+  "module": "M06",
+  "original_video": {
+    "id": "M06-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M06-SEG-01",
+      "video_id": "M06-VID-01",
+      "title": "Kirish: nega mulohazalar mantiqi yetmaydi?",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S01",
+        "M06-S02",
+        "M06-S03",
+        "M06-S04"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.1"
+      ],
+      "learning_outcomes": [],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-01.vtt",
+      "exercise_ids": [
+        "M06-ML-01-E1",
+        "M06-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-02",
+      "video_id": "M06-VID-02",
+      "title": "Predikat va mulohazaviy funksiya",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S05",
+        "M06-S06"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-01",
+        "M06-L-EX-1.4-02"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-02.vtt",
+      "exercise_ids": [
+        "M06-ML-02-E1",
+        "M06-ML-02-E2",
+        "M06-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-03",
+      "video_id": "M06-VID-03",
+      "title": "Ko'p o'rinli predikatlar",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S07"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-03",
+        "M06-L-EX-1.4-04",
+        "M06-L-EX-1.4-05"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-03.vtt",
+      "exercise_ids": [
+        "M06-ML-03-E1",
+        "M06-ML-03-E2",
+        "M06-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-04",
+      "video_id": "M06-VID-04",
+      "title": "Predikatlar dasturlarda: predshart va postshart",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S08",
+        "M06-S09"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-06",
+        "M06-L-EX-1.4-07"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-04.vtt",
+      "exercise_ids": [
+        "M06-ML-04-E1",
+        "M06-ML-04-E2",
+        "M06-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-05",
+      "video_id": "M06-VID-05",
+      "title": "Umumiylik kvantori va soha",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-05.vtt",
+      "exercise_ids": [
+        "M06-ML-05-E1",
+        "M06-ML-05-E2",
+        "M06-ML-05-E3",
+        "M06-ML-05-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-06",
+      "video_id": "M06-VID-06",
+      "title": "Mavjudlik va yagonalik kvantorlari",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S13"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-06.vtt",
+      "exercise_ids": [
+        "M06-ML-06-E1",
+        "M06-ML-06-E2",
+        "M06-ML-06-E3",
+        "M06-ML-06-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-07",
+      "video_id": "M06-VID-07",
+      "title": "Chekli soha: kvantor = kon'yunksiya / diz'yunksiya",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S14"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.4",
+        "M06-L-EX-1.4-15",
+        "M06-L-EX-1.4-16"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-07.vtt",
+      "exercise_ids": [
+        "M06-ML-07-E1",
+        "M06-ML-07-E2",
+        "M06-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-08",
+      "video_id": "M06-VID-08",
+      "title": "Cheklangan kvantorlar, ustunlik va bog'lash",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S15"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ],
+      "learning_outcomes": [
+        "M06-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-08.vtt",
+      "exercise_ids": [
+        "M06-ML-08-E1",
+        "M06-ML-08-E2",
+        "M06-ML-08-E3",
+        "M06-ML-08-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-09",
+      "video_id": "M06-VID-09",
+      "title": "Kvantorli ekvivalentlik",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S16"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.8",
+        "M06-L-DEF-1.4.3",
+        "M06-L-EX-1.4-19"
+      ],
+      "learning_outcomes": [
+        "M06-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-09.vtt",
+      "exercise_ids": [
+        "M06-ML-09-E1",
+        "M06-ML-09-E2",
+        "M06-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-10",
+      "video_id": "M06-VID-10",
+      "title": "V-1. Predikatlar va kvantorlar qiymati (faqat video)",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S17",
+        "M06-S18"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO1",
+        "M06-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M06-SEG-11",
+      "video_id": "M06-VID-11",
+      "title": "Kvantorlar uchun De Morgan qonunlari",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ],
+      "learning_outcomes": [
+        "M06-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-11.vtt",
+      "exercise_ids": [
+        "M06-ML-11-E1",
+        "M06-ML-11-E2",
+        "M06-ML-11-E3",
+        "M06-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-12",
+      "video_id": "M06-VID-12",
+      "title": "Tabiiy tildan tarjima: ∀ bilan →, ∃ bilan ∧",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S22"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ],
+      "learning_outcomes": [
+        "M06-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-12.vtt",
+      "exercise_ids": [
+        "M06-ML-12-E1",
+        "M06-ML-12-E2",
+        "M06-ML-12-E3",
+        "M06-ML-12-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-13",
+      "video_id": "M06-VID-13",
+      "title": "Tizim spetsifikatsiyalari va Lewis Carroll misollari",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S23",
+        "M06-S24"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.11",
+        "M06-L-1.4.12",
+        "M06-L-EX-1.4-25",
+        "M06-L-EX-1.4-26",
+        "M06-L-EX-1.4-27"
+      ],
+      "learning_outcomes": [
+        "M06-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-13.vtt",
+      "exercise_ids": [
+        "M06-ML-13-E1",
+        "M06-ML-13-E2",
+        "M06-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-14",
+      "video_id": "M06-VID-14",
+      "title": "V-2. Inkor va tarjima (faqat video)",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S25",
+        "M06-S26"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO4",
+        "M06-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-14.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M06-SEG-15",
+      "video_id": "M06-VID-15",
+      "title": "Ichma-ich kvantorlar",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S27",
+        "M06-S28"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.1",
+        "M06-L-1.5.2",
+        "M06-L-EX-1.5-01",
+        "M06-L-EX-1.5-02"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-15.vtt",
+      "exercise_ids": [
+        "M06-ML-15-E1",
+        "M06-ML-15-E2",
+        "M06-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-16",
+      "video_id": "M06-VID-16",
+      "title": "Kvantorlar tartibi muhim",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S29",
+        "M06-S30"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-16.vtt",
+      "exercise_ids": [
+        "M06-ML-16-E1",
+        "M06-ML-16-E2",
+        "M06-ML-16-E3",
+        "M06-ML-16-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-17",
+      "video_id": "M06-VID-17",
+      "title": "Matematik gaplarni ichma-ich kvantorlarga tarjima qilish",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S31"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.4",
+        "M06-L-EX-1.5-06",
+        "M06-L-EX-1.5-07",
+        "M06-L-EX-1.5-08"
+      ],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-17.vtt",
+      "exercise_ids": [
+        "M06-ML-17-E1",
+        "M06-ML-17-E2",
+        "M06-ML-17-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-18",
+      "video_id": "M06-VID-18",
+      "title": "Ichma-ich kvantorlar va tabiiy til",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S32",
+        "M06-S33"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-18.vtt",
+      "exercise_ids": [
+        "M06-ML-18-E1",
+        "M06-ML-18-E2",
+        "M06-ML-18-E3",
+        "M06-ML-18-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-19",
+      "video_id": "M06-VID-19",
+      "title": "Ichma-ich kvantorlarning inkori",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S34"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-19.vtt",
+      "exercise_ids": [
+        "M06-ML-19-E1",
+        "M06-ML-19-E2",
+        "M06-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-20",
+      "video_id": "M06-VID-20",
+      "title": "V-3. Ichma-ich kvantorlar (faqat video)",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S35",
+        "M06-S36"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO4",
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-20.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M06-SEG-21",
+      "video_id": "M06-VID-21",
+      "title": "Mantiqiy dasturlash: Prolog",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S37",
+        "M06-S38"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.13",
+        "M06-L-EX-1.4-28"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-21.vtt",
+      "exercise_ids": [
+        "M06-ML-21-E1",
+        "M06-ML-21-E2",
+        "M06-ML-21-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-22",
+      "video_id": "M06-VID-22",
+      "title": "Amaliy keys: LMS qoidalarini formallashtirish",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S39",
+        "M06-S40"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-22.vtt",
+      "exercise_ids": [
+        "M06-ML-22-E1",
+        "M06-ML-22-E2",
+        "M06-ML-22-E3",
+        "M06-ML-22-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M06-SEG-23",
+      "video_id": "M06-VID-23",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M06-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M06-LO2",
+        "M06-LO4",
+        "M06-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M06-VID-23.vtt",
+      "exercise_ids": [
+        "M06-ML-23-E1",
+        "M06-ML-23-E2",
+        "M06-ML-23-E3",
+        "M06-ML-23-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

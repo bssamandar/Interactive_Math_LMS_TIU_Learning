@@ -1,0 +1,102 @@
+# Interactive components used by M06 micro-lessons (widgets in lms/js/predwidgets.js).
+# All values are computed live by the predicate engine lms/js/predlogic.js, which is
+# parity-tested against tools/lmslib/predlogic.py (tests/test_predlogic_parity.py).
+# Presets deliberately avoid the V-slide (video-only) problems.
+M06-IC-01:
+  type: quantifier-lab
+  title: "Kvantor laboratoriyasi: ∀, ∃, ∃! chekli sohada"
+  purpose: "Sohani va P(x) ni o'zgartiring: jadvalda P ning qiymatlari, ∀ — kon'yunksiya, ∃ — diz'yunksiya sifatida; kontrmisol va guvoh avtomatik ko'rsatiladi."
+  config:
+    var: x
+    domain: [0, 1, 2, 3]
+    def: "x < 2"
+    presets:
+      - {label: "x < 2, {0,1,2,3}", domain: [0, 1, 2, 3], def: "x < 2"}
+      - {label: "x + 1 > x, {−2,…,2}", domain: [-2, -1, 0, 1, 2], def: "x + 1 > x"}
+      - {label: "x = x², {−1,0,1,2}", domain: [-1, 0, 1, 2], def: "x = x^2"}
+      - {label: "2x = 4, {0,…,4}", domain: [0, 1, 2, 3, 4], def: "2x = 4"}
+      - {label: "x² = 1, {−1,0,1}", domain: [-1, 0, 1], def: "x^2 = 1"}
+  source_refs: [M06-L-1.4.3, M06-L-1.4.4, M06-L-TAB-1.4.1, M06-S11, M06-S13, M06-S14]
+
+M06-IC-02:
+  type: predicate-world
+  title: "∀ va ∃ bog'lovchilar ustida taqsimlanadimi?"
+  purpose: "P va Q qiymatlarini almashtirib, chap va o'ng tomon qachon farq qilishini toping: ∀ ∧ ustida va ∃ ∨ ustida doim teng; ∀ ∨ ustida — yo'q."
+  config:
+    individuals: ["1", "2", "3", "4"]
+    predicates:
+      - {name: P, label: "P(x): x juft"}
+      - {name: Q, label: "Q(x): x toq"}
+    initial: {P: [1, 3], Q: [0, 2]}
+    formulas:
+      - {formula: "∀x (P(x) ∧ Q(x))", label: "chap tomon (∧)"}
+      - {formula: "∀x P(x) ∧ ∀x Q(x)", label: "o'ng tomon (∧) — doim chap bilan teng"}
+      - {formula: "∀x (P(x) ∨ Q(x))", label: "chap tomon (∨)", expect: true}
+      - {formula: "∀x P(x) ∨ ∀x Q(x)", label: "o'ng tomon (∨) — bu dunyoda farq qiladi!", expect: false}
+      - {formula: "∃x (P(x) ∧ Q(x))", label: "∃ ∧ ustida"}
+      - {formula: "∃x P(x) ∧ ∃x Q(x)", label: "— ham teng emas"}
+  source_refs: [M06-L-1.4.8, M06-L-EX-1.4-19, M06-S16]
+
+M06-IC-03:
+  type: negation-stepper
+  title: "Inkorni qadamma-qadam ichkariga kiritish"
+  purpose: "Ifodani kiriting yoki tanlang va „Inkorni ichkariga kiritish” ni bosing: har qadamda qaysi qonun (kvantorlar uchun De Morgan, oddiy De Morgan, ¬→, ikki karra inkor) qo'llanganini ko'rasiz; oxirida ¬ faqat predikatlar oldida qoladi."
+  config:
+    initial: "¬∀x (P(x) ∨ ¬Q(x))"
+    presets:
+      - "¬∀x (P(x) ∨ ¬Q(x))"
+      - "¬∃x (P(x) ∧ Q(x))"
+      - "¬∃x∀y (x < y)"
+      - "¬∃x∀y (P(x, y) ∨ Q(y))"
+      - "¬∀x (x > 0 → ∃y (x = y^2))"
+  source_refs: [M06-L-1.4.9, M06-L-TAB-1.4.2, M06-S20, M06-S21, M06-S34]
+
+M06-IC-04:
+  type: predicate-world
+  title: "Tarjima: ∀ bilan →, ∃ bilan ∧"
+  purpose: "Kichik „dunyo”da kim talaba (T) va kim kutubxonaga a'zo (K) ekanini o'zgartiring. To'g'ri va noto'g'ri tarjimalar qachon turli qiymat olishini kuzating."
+  config:
+    individuals: ["Aziza", "Bobur", "Dilshod", "Kamola", "Nodir"]
+    predicates:
+      - {name: T, label: "T(x): x talaba"}
+      - {name: K, label: "K(x): x kutubxonaga a'zo"}
+    initial: {T: [0, 1, 2], K: [0, 1, 2]}
+    formulas:
+      - {formula: "∀x (T(x) → K(x))", label: "„har bir talaba a'zo” — to'g'ri", expect: true}
+      - {formula: "∀x (T(x) ∧ K(x))", label: "„hamma talaba va a'zo” — noto'g'ri tarjima", expect: false}
+      - {formula: "∃x (T(x) ∧ ¬K(x))", label: "„a'zo bo'lmagan talaba bor”", expect: false}
+      - {formula: "∃x (T(x) → ¬K(x))", label: "noto'g'ri tarjima — talaba bo'lmagan odam tufayli rost", expect: true}
+  source_refs: [M06-L-1.4.10, M06-L-EX-1.4-23, M06-L-EX-1.4-24, M06-S22]
+
+M06-IC-05:
+  type: nested-quantifiers
+  title: "Ichma-ich kvantorlar: x×y jadvali"
+  purpose: "Har bir qator — tashqi sikl (x), ustun — ichki sikl (y). ∀y/∃y ustunlari va ∀x/∃x qatori orqali ∀x∃y, ∃y∀x va boshqa to'rt tartibni solishtiring."
+  config:
+    domain: [1, 2, 3, 4]
+    def: "x < y"
+    presets:
+      - {label: "x < y, {1,…,4}", domain: [1, 2, 3, 4], def: "x < y"}
+      - {label: "x + y = 4, {0,…,4}", domain: [0, 1, 2, 3, 4], def: "x + y = 4"}
+      - {label: "x ≤ y, {0,…,3}", domain: [0, 1, 2, 3], def: "x ≤ y"}
+      - {label: "x·y = 0, {−1,0,1}", domain: [-1, 0, 1], def: "x·y = 0"}
+  source_refs: [M06-L-1.5.2, M06-L-1.5.3, M06-L-TAB-1.5.1, M06-S28, M06-S29]
+
+M06-IC-06:
+  type: predicate-world
+  title: "Amaliy keys: LMS qoidalarini tekshirish"
+  purpose: "Foydalanuvchilar rolini (S — talaba, P — professor) va akkaunt holatini (A — faol) o'zgartiring: qaysi qoida buziladi?"
+  config:
+    individuals: ["user1", "user2", "user3", "user4", "user5"]
+    predicates:
+      - {name: S, label: "S(x): talaba"}
+      - {name: P, label: "P(x): professor"}
+      - {name: A, label: "A(x): akkaunt faol"}
+    initial: {S: [0, 1, 2], P: [3, 4], A: [0, 1, 3, 4]}
+    formulas:
+      - {formula: "¬∃x (S(x) ∧ P(x))", label: "hech kim ham talaba, ham professor emas", expect: true}
+      - {formula: "∀x (P(x) → A(x))", label: "har bir professorning akkaunti faol", expect: true}
+      - {formula: "∀x (S(x) → A(x))", label: "har bir talabaning akkaunti faol", expect: false}
+      - {formula: "∀x (S(x) ∨ P(x))", label: "har bir foydalanuvchi — talaba yoki professor", expect: true}
+      - {formula: "∃x (A(x) ∧ ¬S(x) ∧ ¬P(x))", label: "rolsiz faol akkaunt bor (anomaliya)", expect: false}
+  source_refs: [M06-S39, M06-S40]

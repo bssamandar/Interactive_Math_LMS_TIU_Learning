@@ -1,0 +1,2878 @@
+{
+  "module": "M06",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "proposition"
+      ],
+      "prompt": "„Tarmoqqa ulangan har bir kompyuter to'g'ri ishlamoqda” mulohazasidan „MATH3 to'g'ri ishlamoqda” degan xulosani mulohazalar mantiqi nega chiqara olmaydi?",
+      "options": [
+        {
+          "text": "Mulohazalar mantiqida „har bir” va „biror” tushunchalari yo'q: gap bitta bo'linmas mulohaza deb qaraladi",
+          "correct": true
+        },
+        {
+          "text": "Chunki birinchi gap yolg'on"
+        },
+        {
+          "text": "Chunki ikkinchi gap mulohaza emas"
+        },
+        {
+          "text": "Chunki implikatsiyaning teskarisi har doim yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: predikatlar mantiqi obyektlar, ularning xossalari va „barcha / mavjud” so'zlarini (kvantorlarni) qo'shadi.",
+        "incorrect": "S04: mulohazalar mantiqida gapning ichki tuzilishi (obyekt va uning xossasi) ko'rinmaydi."
+      },
+      "id": "M06-ML-01-E1",
+      "lesson_id": "M06-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S01",
+        "M06-S02",
+        "M06-S03",
+        "M06-S04",
+        "M06-L-1.4.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "proposition",
+        "truth_value"
+      ],
+      "prompt": "„$x > 3$” — mulohaza (u rost yoki yolg'on).",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $x$ ga qiymat berilmaguncha bu gap rost ham, yolg'on ham emas. Bunday gaplar — predikatlar.",
+        "incorrect": "$x$ nimaga teng? Qiymat berilmasa, gapning rostlik qiymati aniqlanmaydi."
+      },
+      "id": "M06-ML-01-E2",
+      "lesson_id": "M06-ML-01",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S01",
+        "M06-S02",
+        "M06-S03",
+        "M06-S04",
+        "M06-L-1.4.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "predicate"
+      ],
+      "prompt": "$P(x)$: „$x \\le 4$” (1.4-§ mashqlari, 1). Har bir mulohazaning rostlik qiymatini aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$P(0)$",
+          "formula": "0 ≤ 4",
+          "answer": "rost"
+        },
+        {
+          "text": "$P(4)$",
+          "formula": "4 ≤ 4",
+          "answer": "rost"
+        },
+        {
+          "text": "$P(6)$",
+          "formula": "6 ≤ 4",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x$ o'rniga son qo'yilgach, predikat mulohazaga aylanadi. $4 \\le 4$ rost — „≤” tenglikni ham qamraydi.",
+        "incorrect": "$x$ o'rniga sonni qo'ying va hosil bo'lgan tengsizlikni tekshiring."
+      },
+      "id": "M06-ML-02-E1",
+      "lesson_id": "M06-ML-02",
+      "key": {
+        "answers": [
+          "rost",
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S05",
+        "M06-S06",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-01",
+        "M06-L-EX-1.4-02"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "predicate"
+      ],
+      "prompt": "„$x$ kompyuteri to'g'ri ishlamoqda” gapida predikat qaysi qism?",
+      "options": [
+        {
+          "text": "„to'g'ri ishlamoqda”",
+          "correct": true
+        },
+        {
+          "text": "„$x$ kompyuteri”"
+        },
+        {
+          "text": "butun gap"
+        },
+        {
+          "text": "gapda predikat yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x$ — ega (subyekt), „to'g'ri ishlamoqda” — u ega bo'lishi mumkin bo'lgan xossa, ya'ni predikat.",
+        "incorrect": "Ega — kim/nima haqida gap ketmoqda; predikat — unga beriladigan xossa."
+      },
+      "id": "M06-ML-02-E2",
+      "lesson_id": "M06-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S05",
+        "M06-S06",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-01",
+        "M06-L-EX-1.4-02"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "predicate"
+      ],
+      "prompt": "2-misol: hujum ostida faqat CS2 va MATH1. Talaba: „$A(\\text{CS1})$ — rost, chunki CS1 ham kampusdagi kompyuter”. To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $A(x)$ „$x$ hujum ostida” degani; CS1 ro'yxatda yo'q, demak $A(\\text{CS1})$ — yolg'on.",
+        "incorrect": "$A(x)$ predikati nimani bildiradi? CS1 hujum ostidagilar ro'yxatidami?"
+      },
+      "id": "M06-ML-02-E3",
+      "lesson_id": "M06-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S05",
+        "M06-S06",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-01",
+        "M06-L-EX-1.4-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "n_ary_predicate"
+      ],
+      "prompt": "$R(x, y, z)$: „$x + y = z$”. Har bir mulohazaning qiymatini aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$R(2, 3, 5)$",
+          "formula": "R(2, 3, 5)",
+          "answer": "rost"
+        },
+        {
+          "text": "$R(1, 1, 3)$",
+          "formula": "R(1, 1, 3)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$R(-2, 2, 0)$",
+          "formula": "R(-2, 2, 0)",
+          "answer": "rost"
+        },
+        {
+          "text": "$R(4, 0, 0)$",
+          "formula": "R(4, 0, 0)",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: argumentlar tartib bilan $x, y, z$ o'rniga qo'yiladi.",
+        "incorrect": "Birinchi argument — $x$, ikkinchisi — $y$, uchinchisi — $z$. $x + y = z$ ni tekshiring."
+      },
+      "id": "M06-ML-03-E1",
+      "lesson_id": "M06-ML-03",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on",
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S07",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-03",
+        "M06-L-EX-1.4-04",
+        "M06-L-EX-1.4-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "n_ary_predicate"
+      ],
+      "prompt": "$x$ va $y$ ning sohasi $\\{0, 1, 2, 3, 4\\}$; $Q(x, y)$: „$x = 2y$”. $Q(x, y)$ rost bo'ladigan $(x, y)$ juftliklar nechta?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $(0,0)$, $(2,1)$, $(4,2)$.",
+        "incorrect": "Har bir $y$ uchun $x = 2y$ ni hisoblang va u sohada bormi, tekshiring."
+      },
+      "id": "M06-ML-03-E2",
+      "lesson_id": "M06-ML-03",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S07",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-03",
+        "M06-L-EX-1.4-04",
+        "M06-L-EX-1.4-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "n_ary_predicate"
+      ],
+      "prompt": "4-misoldagi $A(c, n)$: „$c$ kompyuter $n$ tarmoqqa ulangan” qanday predikat?",
+      "options": [
+        {
+          "text": "2-o'rinli (binar) predikat",
+          "correct": true
+        },
+        {
+          "text": "1-o'rinli predikat"
+        },
+        {
+          "text": "mulohaza"
+        },
+        {
+          "text": "3-o'rinli predikat"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikkita o'zgaruvchi — $c$ va $n$; $P(x_1, \\dots, x_n)$ — $n$-o'rinli predikat.",
+        "incorrect": "Predikatda nechta o'zgaruvchi bor?"
+      },
+      "id": "M06-ML-03-E3",
+      "lesson_id": "M06-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S07",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-03",
+        "M06-L-EX-1.4-04",
+        "M06-L-EX-1.4-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "predicate",
+        "pre_postcondition"
+      ],
+      "prompt": "$P(x)$: „$x > 1$” (1.4-§ mashqlari, 4). Operator $\\textbf{if } P(x) \\textbf{ then } x := 1$ bajarilishidan oldin $x = 3$ edi. Bajarilgandan keyin $x$ nechaga teng?",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: $P(3)$ rost, shuning uchun o'zlashtirish bajariladi va $x = 1$.",
+        "incorrect": "Avval $P(3)$ ning qiymatini toping: agar rost bo'lsa, $x := 1$ bajariladi."
+      },
+      "id": "M06-ML-04-E1",
+      "lesson_id": "M06-ML-04",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S08",
+        "M06-S09",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-06",
+        "M06-L-EX-1.4-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "pre_postcondition"
+      ],
+      "prompt": "$x$ va $y$ ni almashtiruvchi dasturning predsharti „$x = a \\wedge y = b$”. Qaysi biri uning to'g'ri postsharti?",
+      "options": [
+        {
+          "text": "$x = b \\wedge y = a$",
+          "correct": true
+        },
+        {
+          "text": "$x = a \\wedge y = b$"
+        },
+        {
+          "text": "$x = y$"
+        },
+        {
+          "text": "$\\text{temp} = b$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: dastur yakunida qiymatlar almashgan bo'lishi kerak.",
+        "incorrect": "7-misol: uch qadamdan keyin $x$ va $y$ da qanday qiymatlar bo'ladi?"
+      },
+      "id": "M06-ML-04-E2",
+      "lesson_id": "M06-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S08",
+        "M06-S09",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-06",
+        "M06-L-EX-1.4-07"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "predicate"
+      ],
+      "prompt": "$\\textbf{if } x > 0 \\textbf{ then } x := x + 1$ operatori ketma-ket ikki marta bajariladi. Boshida $x = 1$ bo'lsa, oxirida $x$ nechaga teng?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $P(1)$ rost → $x = 2$; $P(2)$ rost → $x = 3$.",
+        "incorrect": "Har bir bajarilishda avval $x > 0$ ni tekshiring, keyin o'zlashtiring."
+      },
+      "id": "M06-ML-04-E3",
+      "lesson_id": "M06-ML-04",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S08",
+        "M06-S09",
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-06",
+        "M06-L-EX-1.4-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "universal_quantifier",
+        "domain"
+      ],
+      "prompt": "Soha $\\{-2, -1, 0, 1, 2\\}$. Har bir mulohazaning qiymatini aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\forall x\\,(x^2 \\ge 0)$",
+          "formula": "∀x (x^2 ≥ 0)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\forall x\\,(2x > x)$",
+          "formula": "∀x (2x > x)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$\\forall x\\,(x + 1 > x)$",
+          "formula": "∀x (x + 1 > x)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\forall x\\,(x^3 \\ge x)$",
+          "formula": "∀x (x^3 ≥ x)",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $2x > x$ uchun $x = 0$, $x^3 \\ge x$ uchun $x = -2$ kontrmisol.",
+        "incorrect": "Har bir $\\forall$ uchun sohadan bitta kontrmisol qidiring; topilmasa — rost."
+      },
+      "id": "M06-ML-05-E1",
+      "lesson_id": "M06-ML-05",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on",
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "universal_quantifier",
+        "counterexample"
+      ],
+      "prompt": "Butun sonlar sohasida $\\forall n\\,(n^2 \\ge 2n)$ yolg'on. Uning yagona kontrmisolini toping: $n = ?$",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: $n^2 - 2n = n(n-2) < 0$ faqat $0 < n < 2$ da, butun sonlardan bu yerda faqat $n = 1$: $1 \\ge 2$ yolg'on.",
+        "incorrect": "$n^2 - 2n = n(n-2)$ qachon manfiy? Shu oraliqdagi butun sonni toping."
+      },
+      "id": "M06-ML-05-E2",
+      "lesson_id": "M06-ML-05",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "universal_quantifier",
+        "counterexample"
+      ],
+      "prompt": "Talaba: „$\\forall x\\,P(x)$ yolg'on ekanini ko'rsatish uchun kamida ikkita kontrmisol kerak.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bitta kontrmisol yetarli — u $P(x)$ ning „barcha $x$ da rost” emasligini ko'rsatadi.",
+        "incorrect": "1.4.1-jadval: $\\forall x\\,P(x)$ qachon yolg'on?"
+      },
+      "id": "M06-ML-05-E3",
+      "lesson_id": "M06-ML-05",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "universal_quantifier",
+        "domain"
+      ],
+      "prompt": "$\\forall x\\,(x^3 \\ge x)$ qaysi sohada rost?",
+      "options": [
+        {
+          "text": "musbat butun sonlar $\\{1, 2, 3, \\dots\\}$",
+          "correct": true
+        },
+        {
+          "text": "butun sonlar"
+        },
+        {
+          "text": "haqiqiy sonlar"
+        },
+        {
+          "text": "$[0, 1]$ oraliqdagi haqiqiy sonlar"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x \\ge 1$ da $x^3 \\ge x$. Butun sonlarda $x = -2$, haqiqiy sonlarda va $[0,1]$ da $x = \\tfrac12$ kontrmisol.",
+        "incorrect": "Har bir soha uchun kontrmisol qidiring: $x = -2$? $x = \\tfrac12$?"
+      },
+      "id": "M06-ML-05-E4",
+      "lesson_id": "M06-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "existential_quantifier",
+        "uniqueness_quantifier"
+      ],
+      "prompt": "Soha $\\{-2, -1, 0, 1, 2, 3\\}$. Har bir mulohazaning qiymatini aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\exists x\\,(x^2 = 4)$",
+          "formula": "∃x (x^2 = 4)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists! x\\,(x^2 = 4)$",
+          "formula": "∃!x (x^2 = 4)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$\\exists! x\\,(x^3 = 8)$",
+          "formula": "∃!x (x^3 = 8)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists x\\,(x = x + 1)$",
+          "formula": "∃x (x = x + 1)",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x^2 = 4$ ning ikki yechimi ($\\pm2$) bor — „mavjud” rost, „yagona” yolg'on.",
+        "incorrect": "$\\exists$ uchun bitta guvoh yetarli; $\\exists!$ uchun aynan bitta element kerak."
+      },
+      "id": "M06-ML-06-E1",
+      "lesson_id": "M06-ML-06",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on",
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S13",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "existential_quantifier"
+      ],
+      "prompt": "Soha $\\{1, 2, \\dots, 10\\}$, $P(x)$: „$x^2 - 5x + 6 = 0$”. Sohaning nechta elementi uchun $P(x)$ rost? (Shundan $\\exists x\\,P(x)$ va $\\exists! x\\,P(x)$ qiymatini ham chiqaring.)",
+      "answer": 2,
+      "feedback": {
+        "correct": "To'g'ri: $x = 2$ va $x = 3$. Demak $\\exists x\\,P(x)$ rost, $\\exists! x\\,P(x)$ yolg'on.",
+        "incorrect": "$x^2 - 5x + 6 = (x-2)(x-3)$."
+      },
+      "id": "M06-ML-06-E2",
+      "lesson_id": "M06-ML-06",
+      "key": {
+        "answer": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S13",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "existential_quantifier"
+      ],
+      "prompt": "$\\exists x\\,P(x)$ qachon yolg'on?",
+      "options": [
+        {
+          "text": "Sohadagi har bir $x$ uchun $P(x)$ yolg'on bo'lsa",
+          "correct": true
+        },
+        {
+          "text": "Kamida bitta $x$ uchun $P(x)$ yolg'on bo'lsa"
+        },
+        {
+          "text": "Aynan bitta $x$ uchun $P(x)$ rost bo'lsa"
+        },
+        {
+          "text": "$P(x)$ ikki va undan ortiq $x$ da rost bo'lsa"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (1.4.1-jadval): rost qiluvchi birorta ham element bo'lmasa.",
+        "incorrect": "1.4.1-jadvalning ikkinchi qatoriga qarang."
+      },
+      "id": "M06-ML-06-E3",
+      "lesson_id": "M06-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S13",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "existential_quantifier",
+        "domain"
+      ],
+      "prompt": "Soha bo'sh bo'lsa, har qanday $Q(x)$ uchun $\\exists x\\,Q(x)$ yolg'on.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: bo'sh sohada guvoh bo'ladigan element yo'q (va aksincha, $\\forall x\\,Q(x)$ rost bo'ladi).",
+        "incorrect": "Ma'ruzadagi izohni eslang: bo'sh sohada $Q(x)$ rost bo'ladigan element bormi?"
+      },
+      "id": "M06-ML-06-E4",
+      "lesson_id": "M06-ML-06",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S13",
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "finite_domain",
+        "de_morgan"
+      ],
+      "prompt": "$P(x)$ ning sohasi $\\{0, 1, 2, 3, 4\\}$ (1.4-§ mashqlari, 17). Qaysi ifodalar $\\exists x\\,\\neg P(x)$ ga teng? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$\\neg P(0) \\vee \\neg P(1) \\vee \\neg P(2) \\vee \\neg P(3) \\vee \\neg P(4)$",
+          "formula": "¬P(0) ∨ ¬P(1) ∨ ¬P(2) ∨ ¬P(3) ∨ ¬P(4)",
+          "correct": true
+        },
+        {
+          "text": "$\\neg P(0) \\wedge \\neg P(1) \\wedge \\neg P(2) \\wedge \\neg P(3) \\wedge \\neg P(4)$",
+          "formula": "¬P(0) ∧ ¬P(1) ∧ ¬P(2) ∧ ¬P(3) ∧ ¬P(4)"
+        },
+        {
+          "text": "$\\neg\\bigl(P(0) \\wedge P(1) \\wedge P(2) \\wedge P(3) \\wedge P(4)\\bigr)$",
+          "formula": "¬(P(0) ∧ P(1) ∧ P(2) ∧ P(3) ∧ P(4))",
+          "correct": true
+        },
+        {
+          "text": "$\\neg\\bigl(P(0) \\vee P(1) \\vee P(2) \\vee P(3) \\vee P(4)\\bigr)$",
+          "formula": "¬(P(0) ∨ P(1) ∨ P(2) ∨ P(3) ∨ P(4))"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\exists$ — diz'yunksiya; uchinchi ifoda ham unga De Morgan qonuni bo'yicha teng.",
+        "incorrect": "$\\exists$ diz'yunksiyaga aylanadi. Keyin De Morgan: $\\neg(A \\wedge B) \\equiv \\neg A \\vee \\neg B$."
+      },
+      "id": "M06-ML-07-E1",
+      "lesson_id": "M06-ML-07",
+      "key": {
+        "correct": [
+          0,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S14",
+        "M06-L-1.4.4",
+        "M06-L-EX-1.4-15",
+        "M06-L-EX-1.4-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "finite_domain"
+      ],
+      "prompt": "Soha $\\{1, 2, 3, 4, 5\\}$. Kvantorni kon'yunksiya/diz'yunksiyaga yoyib, qiymatini aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\forall x\\,(x < 6)$",
+          "formula": "∀x (x < 6)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists x\\,(x^2 = 9)$",
+          "formula": "∃x (x^2 = 9)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\forall x\\,(2x > 5)$",
+          "formula": "∀x (2x > 5)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$\\exists x\\,(x > 5)$",
+          "formula": "∃x (x > 5)",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\forall$ — beshta mulohazaning kon'yunksiyasi, $\\exists$ — diz'yunksiyasi.",
+        "incorrect": "Masalan, $\\forall x\\,(2x > 5) \\equiv (2 > 5) \\wedge (4 > 5) \\wedge \\cdots$ — birinchi hadning o'zi yolg'on."
+      },
+      "id": "M06-ML-07-E2",
+      "lesson_id": "M06-ML-07",
+      "key": {
+        "answers": [
+          "rost",
+          "rost",
+          "yolg'on",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S14",
+        "M06-L-1.4.4",
+        "M06-L-EX-1.4-15",
+        "M06-L-EX-1.4-16"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "finite_domain",
+        "counterexample"
+      ],
+      "prompt": "Soha $\\{-2, -1, 0, 1, 2\\}$, $P(x)$: „$x^2 < 3$”. $\\forall x\\,P(x)$ ni sikl bilan tekshirganda nechta element kontrmisol bo'ladi?",
+      "answer": 2,
+      "feedback": {
+        "correct": "To'g'ri: $x = -2$ va $x = 2$ ($4 < 3$ yolg'on). Sikl birinchisida ($x = -2$) to'xtaydi.",
+        "incorrect": "Har bir element uchun $x^2 < 3$ ni tekshiring."
+      },
+      "id": "M06-ML-07-E3",
+      "lesson_id": "M06-ML-07",
+      "key": {
+        "answer": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S14",
+        "M06-L-1.4.4",
+        "M06-L-EX-1.4-15",
+        "M06-L-EX-1.4-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "restricted_quantifier"
+      ],
+      "prompt": "$\\exists z > 0\\;Q(z)$ qaysi ifodaga teng?",
+      "options": [
+        {
+          "text": "$\\exists z\\,(z > 0 \\wedge Q(z))$",
+          "formula": "∃z (z > 0 ∧ Q(z))",
+          "correct": true
+        },
+        {
+          "text": "$\\exists z\\,(z > 0 \\to Q(z))$",
+          "formula": "∃z (z > 0 → Q(z))"
+        },
+        {
+          "text": "$\\forall z\\,(z > 0 \\to Q(z))$",
+          "formula": "∀z (z > 0 → Q(z))"
+        },
+        {
+          "text": "$\\exists z\\,(Q(z) \\to z > 0)$",
+          "formula": "∃z (Q(z) → z > 0)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: cheklangan $\\exists$ — kon'yunksiya, cheklangan $\\forall$ — implikatsiya.",
+        "incorrect": "$\\exists z\\,(z > 0 \\to Q(z))$ manfiy $z$ bo'lsa ham rost bo'lib qoladi. Cheklangan $\\exists$ qaysi bog'lovchiga aylanadi?"
+      },
+      "id": "M06-ML-08-E1",
+      "lesson_id": "M06-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S15",
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "quantifier_precedence"
+      ],
+      "prompt": "$\\forall x\\,P(x) \\vee Q(x)$ qanday o'qiladi?",
+      "options": [
+        {
+          "text": "$(\\forall x\\,P(x)) \\vee Q(x)$ — oxirgi $x$ erkin",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,(P(x) \\vee Q(x))$"
+        },
+        {
+          "text": "$\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$"
+        },
+        {
+          "text": "bunday yozuv ma'nosiz"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\forall$ va $\\exists$ barcha bog'lovchilardan oldin bajariladi (1.4.6).",
+        "incorrect": "Kvantorlarning ustunligi bog'lovchilarnikidan yuqori."
+      },
+      "id": "M06-ML-08-E2",
+      "lesson_id": "M06-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S15",
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "bound_free"
+      ],
+      "prompt": "O'zgaruvchilarni turkumlang.",
+      "categories": [
+        "bog'langan",
+        "erkin"
+      ],
+      "items": [
+        {
+          "text": "$\\exists x\\,(x + y = 1)$ dagi $x$",
+          "answer": "bog'langan"
+        },
+        {
+          "text": "$\\exists x\\,(x + y = 1)$ dagi $y$",
+          "answer": "erkin"
+        },
+        {
+          "text": "$\\forall x\\,P(x) \\wedge Q(x)$ dagi oxirgi $x$",
+          "answer": "erkin"
+        },
+        {
+          "text": "$\\exists x\\,(P(x) \\wedge Q(x)) \\vee \\forall x\\,R(x)$ dagi barcha $x$",
+          "answer": "bog'langan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: o'zgaruvchi o'z kvantorining ta'sir sohasidan tashqarida bo'lsa — erkin.",
+        "incorrect": "Har bir kvantorning ta'sir sohasi qayerda tugaydi? (18-misol)"
+      },
+      "id": "M06-ML-08-E3",
+      "lesson_id": "M06-ML-08",
+      "key": {
+        "answers": [
+          "bog'langan",
+          "erkin",
+          "erkin",
+          "bog'langan"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S15",
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "restricted_quantifier",
+        "universal_quantifier"
+      ],
+      "prompt": "„Har bir manfiy $x$ uchun $R(x)$” ni yozing (soha — haqiqiy sonlar).",
+      "answer": "∀x (x < 0 → R(x))",
+      "feedback": {
+        "correct": "To'g'ri. Qisqa yozuv: $\\forall x < 0\\;R(x)$.",
+        "incorrect": "Cheklangan $\\forall$ implikatsiyaga aylanadi: $\\forall x\\,(\\text{shart} \\to R(x))$. Masalan: ∀x (x < 0 → R(x))"
+      },
+      "id": "M06-ML-08-E4",
+      "lesson_id": "M06-ML-08",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x (x < 0 → R(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "R": 1
+          },
+          "arith": true
+        },
+        "fingerprint": "TTTTTTTTTTTTTTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTFFFFFFFTTTTTTTTTTTTTTTTTFFFFFFFFFFFFFFFTTTTTTTTTTTTTTTTTTTTTFTFTFTTTTTTTFFFTFFFTFFFTFFFTTTTTFTFTTTTTTTTT",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S15",
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "quantified_equivalence"
+      ],
+      "prompt": "Juftliklarni turkumlang: ular har qanday $P$, $Q$ va har qanday sohada teng kuchlimi?",
+      "categories": [
+        "ekvivalent",
+        "ekvivalent emas"
+      ],
+      "items": [
+        {
+          "text": "$\\exists x\\,(P(x) \\vee Q(x))$ va $\\exists x\\,P(x) \\vee \\exists x\\,Q(x)$",
+          "a": "∃x (P(x) ∨ Q(x))",
+          "b": "∃x P(x) ∨ ∃x Q(x)",
+          "answer": "ekvivalent"
+        },
+        {
+          "text": "$\\exists x\\,(P(x) \\wedge Q(x))$ va $\\exists x\\,P(x) \\wedge \\exists x\\,Q(x)$",
+          "a": "∃x (P(x) ∧ Q(x))",
+          "b": "∃x P(x) ∧ ∃x Q(x)",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "$\\forall x\\,(P(x) \\vee Q(x))$ va $\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$",
+          "a": "∀x (P(x) ∨ Q(x))",
+          "b": "∀x P(x) ∨ ∀x Q(x)",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "$\\forall x\\,\\neg\\neg P(x)$ va $\\forall x\\,P(x)$",
+          "a": "∀x ¬¬P(x)",
+          "b": "∀x P(x)",
+          "answer": "ekvivalent"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\forall$ kon'yunksiya ustida, $\\exists$ diz'yunksiya ustida taqsimlanadi; boshqa juftliklar emas.",
+        "incorrect": "Kontrmisol qidiring: soha $\\{1, 2\\}$, $P$ faqat 1 da, $Q$ faqat 2 da rost."
+      },
+      "id": "M06-ML-09-E1",
+      "lesson_id": "M06-ML-09",
+      "key": {
+        "answers": [
+          "ekvivalent",
+          "ekvivalent emas",
+          "ekvivalent emas",
+          "ekvivalent"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S16",
+        "M06-L-1.4.8",
+        "M06-L-DEF-1.4.3",
+        "M06-L-EX-1.4-19"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "quantified_equivalence",
+        "counterexample"
+      ],
+      "prompt": "Qaysi holat $\\forall x\\,(P(x) \\vee Q(x))$ va $\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$ teng emasligini ko'rsatadi (chap tomon rost, o'ng tomon yolg'on)?",
+      "options": [
+        {
+          "text": "Soha $\\{1, 2\\}$, $P$: „juft”, $Q$: „toq”",
+          "formula": "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))",
+          "domain": [
+            1,
+            2
+          ],
+          "defs": {
+            "P": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = 1"
+            },
+            "Q": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = -1"
+            }
+          },
+          "correct": true
+        },
+        {
+          "text": "Soha $\\{2, 4\\}$, $P$: „juft”, $Q$: „toq”",
+          "formula": "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))",
+          "domain": [
+            2,
+            4
+          ],
+          "defs": {
+            "P": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = 1"
+            },
+            "Q": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = -1"
+            }
+          }
+        },
+        {
+          "text": "Soha $\\{1, 2\\}$, $P$: „$x > 0$”, $Q$: „$x > 5$”",
+          "formula": "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))",
+          "domain": [
+            1,
+            2
+          ],
+          "defs": {
+            "P": {
+              "args": [
+                "x"
+              ],
+              "def": "x > 0"
+            },
+            "Q": {
+              "args": [
+                "x"
+              ],
+              "def": "x > 5"
+            }
+          }
+        },
+        {
+          "text": "Soha $\\{1, 3\\}$, $P$: „juft”, $Q$: „toq”",
+          "formula": "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))",
+          "domain": [
+            1,
+            3
+          ],
+          "defs": {
+            "P": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = 1"
+            },
+            "Q": {
+              "args": [
+                "x"
+              ],
+              "def": "(-1)^x = -1"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir son juft yoki toq, lekin hammasi juft ham, hammasi toq ham emas (S16).",
+        "incorrect": "Chap tomon rost bo'lishi, lekin $\\forall x\\,P(x)$ va $\\forall x\\,Q(x)$ ikkalasi ham yolg'on bo'lishi kerak."
+      },
+      "id": "M06-ML-09-E2",
+      "lesson_id": "M06-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S16",
+        "M06-L-1.4.8",
+        "M06-L-DEF-1.4.3",
+        "M06-L-EX-1.4-19"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "quantified_equivalence"
+      ],
+      "prompt": "Talaba: „$\\exists x\\,(P(x) \\wedge Q(x)) \\equiv \\exists x\\,P(x) \\wedge \\exists x\\,Q(x)$, chunki $\\forall$ uchun ham shunday.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: o'ng tomonda guvohlar turli elementlar bo'lishi mumkin (bir talaba futbol, boshqasi shaxmat o'ynaydi), chap tomonda esa bitta element ikkala xossaga ega.",
+        "incorrect": "Ikkala xossaga ega bitta element bo'lmasa-chi?"
+      },
+      "id": "M06-ML-09-E3",
+      "lesson_id": "M06-ML-09",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S16",
+        "M06-L-1.4.8",
+        "M06-L-DEF-1.4.3",
+        "M06-L-EX-1.4-19"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantifier_de_morgan"
+      ],
+      "prompt": "$\\neg\\exists x\\,(x^2 < 0)$ ni inkor belgisi kvantor oldida turmaydigan shaklda yozing.",
+      "formula": "¬∃x (x^2 < 0)",
+      "answer": "∀x (x^2 ≥ 0)",
+      "form": "neg_atoms",
+      "feedback": {
+        "correct": "To'g'ri: $\\neg\\exists \\to \\forall\\neg$, so'ng $\\neg(x^2 < 0) \\equiv x^2 \\ge 0$.",
+        "incorrect": "Avval kvantorni almashtiring ($\\neg\\exists x \\equiv \\forall x\\,\\neg$), so'ng tengsizlikni inkor qiling. Masalan: ∀x (x^2 ≥ 0)"
+      },
+      "id": "M06-ML-11-E1",
+      "lesson_id": "M06-ML-11",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x (x^2 ≥ 0)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {},
+          "arith": true
+        },
+        "fingerprint": "TTTTTTTTTTTTTT",
+        "forbid_ops": [],
+        "form": "neg_atoms",
+        "quantifiers": [
+          "all"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21",
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantifier_de_morgan",
+        "de_morgan"
+      ],
+      "prompt": "$\\neg\\forall x\\,(P(x) \\vee Q(x))$ ni inkor faqat predikatlar oldida turadigan shaklda yozing.",
+      "formula": "¬∀x (P(x) ∨ Q(x))",
+      "answer": "∃x (¬P(x) ∧ ¬Q(x))",
+      "form": "neg_atoms",
+      "feedback": {
+        "correct": "To'g'ri: $\\exists x\\,\\neg(P(x) \\vee Q(x)) \\equiv \\exists x\\,(\\neg P(x) \\wedge \\neg Q(x))$.",
+        "incorrect": "Ikki qadam: kvantor uchun De Morgan, keyin diz'yunksiya uchun De Morgan."
+      },
+      "id": "M06-ML-11-E2",
+      "lesson_id": "M06-ML-11",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x (¬P(x) ∧ ¬Q(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 1,
+            "Q": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TFFFTTTFTTFFTFTFFFFFTTTTTTTFTTTTTTFFTTTTTFTFTTTTFFFFTTTFTTTFTTFFTTFFTFTFTFTFFFFFFFFF",
+        "forbid_ops": [],
+        "form": "neg_atoms"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21",
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "quantifier_de_morgan"
+      ],
+      "prompt": "„Guruhdagi har bir talaba darsga keldi” ning inkori qaysi?",
+      "options": [
+        {
+          "text": "„Guruhda darsga kelmagan kamida bitta talaba bor”",
+          "correct": true
+        },
+        {
+          "text": "„Guruhdagi hech bir talaba darsga kelmadi”"
+        },
+        {
+          "text": "„Guruhdagi ba'zi talabalar darsga keldi”"
+        },
+        {
+          "text": "„Guruhdagi har bir talaba darsga kelmadi”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg\\forall x\\,K(x) \\equiv \\exists x\\,\\neg K(x)$.",
+        "incorrect": "„Hech kim kelmadi” — $\\forall x\\,\\neg K(x)$, bu inkordan kuchliroq. Inkor uchun bitta kelmagan talaba yetarli."
+      },
+      "id": "M06-ML-11-E3",
+      "lesson_id": "M06-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21",
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "quantifier_de_morgan",
+        "implication"
+      ],
+      "prompt": "$\\neg\\exists x\\,(P(x) \\wedge \\neg Q(x))$ ga teng va inkor belgisi umuman qatnashmaydigan ifodani yozing.",
+      "formula": "¬∃x (P(x) ∧ ¬Q(x))",
+      "answer": "∀x (P(x) → Q(x))",
+      "forbid_ops": [
+        "not"
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\forall x\\,(\\neg P(x) \\vee Q(x)) \\equiv \\forall x\\,(P(x) \\to Q(x))$.",
+        "incorrect": "De Morgan bilan $\\forall x\\,(\\neg P(x) \\vee Q(x))$ ni oling; $\\neg p \\vee q$ qaysi bog'lovchiga teng?"
+      },
+      "id": "M06-ML-11-E4",
+      "lesson_id": "M06-ML-11",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x (P(x) → Q(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 1,
+            "Q": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TFTTTFFFTTFFTFTFTTTTTFFFFFFFTTFFFFFFTFTFFFFFTTTTFFFFTFFFTFFFTTFFTTFFTFTFTFTFTTTTTTTT",
+        "forbid_ops": [
+          "not"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21",
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantified_translation"
+      ],
+      "prompt": "Soha — barcha odamlar; $T(x)$: „$x$ talaba”, $K(x)$: „$x$ kutubxonaga a'zo”. „Har bir talaba kutubxonaga a'zo” ni yozing.",
+      "answer": "∀x (T(x) → K(x))",
+      "feedback": {
+        "correct": "To'g'ri: $\\forall$ bilan implikatsiya.",
+        "incorrect": "$\\forall x\\,(T(x) \\wedge K(x))$ „hamma odamlar talaba va a'zo” degani. Masalan: ∀x (T(x) → K(x))"
+      },
+      "id": "M06-ML-12-E1",
+      "lesson_id": "M06-ML-12",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x (T(x) → K(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "K": 1,
+            "T": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TTFTTTTTFTFTFFTTFFFTTTTTTTTTFTFTFTFTFFTTFFTTFFFTFFFTFFFFTTTTFFFFFTFTFFFFFFTTFFFFFFFT",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S22",
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantified_translation"
+      ],
+      "prompt": "Xuddi shu predikatlar bilan: „Ba'zi talabalar kutubxonaga a'zo emas.”",
+      "answer": "∃x (T(x) ∧ ¬K(x))",
+      "feedback": {
+        "correct": "To'g'ri: $\\exists$ bilan kon'yunksiya.",
+        "incorrect": "Shunday $x$ bor: u talaba VA a'zo emas."
+      },
+      "id": "M06-ML-12-E2",
+      "lesson_id": "M06-ML-12",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x (T(x) ∧ ¬K(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "K": 1,
+            "T": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "FFTFFFFFTFTFTTFFTTTFFFFFFFFFTFTFTFTFTTFFTTFFTTTFTTTFTTTTFFFFTTTTTFTFTTTTTTFFTTTTTTTF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S22",
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "quantified_translation",
+        "implication"
+      ],
+      "prompt": "„Kutubxonaga a'zo talaba bor” ni talaba $\\exists x\\,(T(x) \\to K(x))$ deb yozdi. Nima uchun bu xato?",
+      "options": [
+        {
+          "text": "Talaba bo'lmagan bitta odam bo'lsa ham formula rost bo'lib qoladi",
+          "correct": true
+        },
+        {
+          "text": "$\\exists$ bilan implikatsiya yozish taqiqlangan, formula ma'nosiz"
+        },
+        {
+          "text": "Formula hech qachon rost bo'lmaydi"
+        },
+        {
+          "text": "Xato yo'q, bu to'g'ri tarjima"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $T(x)$ yolg'on bo'lgan $x$ uchun $T(x) \\to K(x)$ rost — guvoh topiladi (S22).",
+        "incorrect": "Talaba bo'lmagan odam $x$ uchun $T(x) \\to K(x)$ qiymati qanday?"
+      },
+      "id": "M06-ML-12-E3",
+      "lesson_id": "M06-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S22",
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantified_translation"
+      ],
+      "prompt": "1.4-§ mashqlari, 9: soha — maktab talabalari; $P(x)$: „$x$ rus tilida gapira oladi”, $Q(x)$: „$x$ C++ ni biladi”. „Maktabingizda rus tilida gapira oladigan va C++ ni biladigan talaba mavjud.”",
+      "answer": "∃x (P(x) ∧ Q(x))",
+      "feedback": {
+        "correct": "To'g'ri.",
+        "incorrect": "Bitta talaba ikkala xossaga ham ega: $\\exists x\\,(\\ldots \\wedge \\ldots)$."
+      },
+      "id": "M06-ML-12-E4",
+      "lesson_id": "M06-ML-12",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x (P(x) ∧ Q(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 1,
+            "Q": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "FFFTFFFFFTFTFFTTFTTTFFFFFFFFFTFTFTFTFFTTFFTTFTTTFTTTFFFFTTTTFTFTTTTTFFTTTTTTFTTTTTTT",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S22",
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "quantified_spec",
+        "quantifier_de_morgan"
+      ],
+      "prompt": "„Hech bir katta qush asal bilan oziqlanmaydi” ($Q$: katta qush, $R$: asal bilan oziqlanadi) qaysi ifodaga teng?",
+      "options": [
+        {
+          "text": "$\\forall x\\,(Q(x) \\to \\neg R(x))$",
+          "formula": "∀x (Q(x) → ¬R(x))",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,(\\neg Q(x) \\to R(x))$",
+          "formula": "∀x (¬Q(x) → R(x))"
+        },
+        {
+          "text": "$\\exists x\\,(Q(x) \\wedge \\neg R(x))$",
+          "formula": "∃x (Q(x) ∧ ¬R(x))"
+        },
+        {
+          "text": "$\\neg\\forall x\\,(Q(x) \\to R(x))$",
+          "formula": "¬∀x (Q(x) → R(x))"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg\\exists x\\,(Q \\wedge R) \\equiv \\forall x\\,(\\neg Q \\vee \\neg R) \\equiv \\forall x\\,(Q \\to \\neg R)$.",
+        "incorrect": "27-misol: $\\neg\\exists x\\,(Q(x) \\wedge R(x))$ ni De Morgan bilan o'zgartiring."
+      },
+      "id": "M06-ML-13-E1",
+      "lesson_id": "M06-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S23",
+        "M06-S24",
+        "M06-L-1.4.11",
+        "M06-L-1.4.12",
+        "M06-L-EX-1.4-25",
+        "M06-L-EX-1.4-26",
+        "M06-L-EX-1.4-27"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantified_spec"
+      ],
+      "prompt": "Soha — barcha hayvonlar; $M(x)$: „$x$ mushuk”, $B(x)$: „$x$ baliq yeydi”. „Ba'zi mushuklar baliq yemaydi” ni yozing.",
+      "answer": "∃x (M(x) ∧ ¬B(x))",
+      "feedback": {
+        "correct": "To'g'ri. 26-misoldagi „Ba'zi sherlar qahva ichmaydi” bilan bir xil shakl.",
+        "incorrect": "$\\exists x\\,(M(x) \\to \\neg B(x))$ mushuk bo'lmagan hayvon uchun ham rost — 26-misol eslatmasi."
+      },
+      "id": "M06-ML-13-E2",
+      "lesson_id": "M06-ML-13",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x (M(x) ∧ ¬B(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "B": 1,
+            "M": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "FFTFFFFFTFTFTTFFTTTFFFFFFFFFTFTFTFTFTTFFTTFFTTTFTTTFTTTTFFFFTTTTTFTFTTTTTTFFTTTTTTTF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S23",
+        "M06-S24",
+        "M06-L-1.4.11",
+        "M06-L-1.4.12",
+        "M06-L-EX-1.4-25",
+        "M06-L-EX-1.4-26",
+        "M06-L-EX-1.4-27"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "quantified_spec"
+      ],
+      "prompt": "Spetsifikatsiya: „Hech bir bloklangan foydalanuvchi faol emas.” Soha — foydalanuvchilar; $B(u)$: „$u$ bloklangan”, $A(u)$: „$u$ faol”.",
+      "answer": "¬∃u (B(u) ∧ A(u))",
+      "feedback": {
+        "correct": "To'g'ri (teng kuchli shakl: $\\forall u\\,(B(u) \\to \\neg A(u))$).",
+        "incorrect": "„Hech bir … emas” — $\\neg\\exists$ yoki $\\forall \\ldots \\to \\neg$."
+      },
+      "id": "M06-ML-13-E3",
+      "lesson_id": "M06-ML-13",
+      "key": {
+        "dialect": "predicate",
+        "answer": "¬∃u (B(u) ∧ A(u))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "A": 1,
+            "B": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TTTFTTTTTFTFTTFFTFFFTTTTTTTTTFTFTFTFTTFFTTFFTFFFTFFFTTTTFFFFTFTFFFFFTTFFFFFFTFFFFFFF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S23",
+        "M06-S24",
+        "M06-L-1.4.11",
+        "M06-L-1.4.12",
+        "M06-L-EX-1.4-25",
+        "M06-L-EX-1.4-26",
+        "M06-L-EX-1.4-27"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "nested_quantifier"
+      ],
+      "prompt": "$x$ va $y$ ning sohasi $\\{0, 1, 2\\}$. Qiymatlarni aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\forall x\\,\\exists y\\,(x \\le y)$",
+          "formula": "∀x∃y (x ≤ y)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists y\\,\\forall x\\,(x \\le y)$",
+          "formula": "∃y∀x (x ≤ y)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,(x < y)$",
+          "formula": "∀x∃y (x < y)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$\\exists x\\,\\forall y\\,(x \\le y)$",
+          "formula": "∃x∀y (x ≤ y)",
+          "answer": "rost"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $y = 2$ — eng katta element, $x = 0$ — eng kichik; $x = 2$ uchun $x < y$ bo'ladigan $y$ yo'q.",
+        "incorrect": "Jadval tuzing: qator — $x$, ustun — $y$. $\\forall x\\exists y$ — har bir qatorda T bormi?"
+      },
+      "id": "M06-ML-15-E1",
+      "lesson_id": "M06-ML-15",
+      "key": {
+        "answers": [
+          "rost",
+          "rost",
+          "yolg'on",
+          "rost"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S27",
+        "M06-S28",
+        "M06-L-1.5.1",
+        "M06-L-1.5.2",
+        "M06-L-EX-1.5-01",
+        "M06-L-EX-1.5-02"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "nested_quantifier"
+      ],
+      "prompt": "$\\forall x\\,\\forall y\\,((x < 0) \\wedge (y < 0) \\to (xy > 0))$ (soha — haqiqiy sonlar) so'z bilan qanday aytiladi?",
+      "options": [
+        {
+          "text": "Ikki manfiy sonning ko'paytmasi musbat",
+          "correct": true
+        },
+        {
+          "text": "Shunday ikki manfiy son borki, ko'paytmasi musbat"
+        },
+        {
+          "text": "Ko'paytmasi musbat bo'lgan sonlar manfiy"
+        },
+        {
+          "text": "Manfiy va musbat sonning ko'paytmasi manfiy"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (2-misolga o'xshash): ikki $\\forall$ — „har qanday ikki”.",
+        "incorrect": "Kvantorlarni ($\\forall\\forall$) va implikatsiyaning shartini o'qing."
+      },
+      "id": "M06-ML-15-E2",
+      "lesson_id": "M06-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S27",
+        "M06-S28",
+        "M06-L-1.5.1",
+        "M06-L-1.5.2",
+        "M06-L-EX-1.5-01",
+        "M06-L-EX-1.5-02"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "nested_quantifier"
+      ],
+      "prompt": "Soha $\\{1, 2, 3\\}$. $Q(x) = \\exists y\\,(x + y = 4)$ — sohaning nechta $x$ elementi uchun rost?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $x = 1, 2, 3$ uchun mos ravishda $y = 3, 2, 1$. Demak $\\forall x\\,\\exists y\\,(x + y = 4)$ bu sohada rost.",
+        "incorrect": "Har bir $x$ uchun $y = 4 - x$ sohada bormi?"
+      },
+      "id": "M06-ML-15-E3",
+      "lesson_id": "M06-ML-15",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S27",
+        "M06-S28",
+        "M06-L-1.5.1",
+        "M06-L-1.5.2",
+        "M06-L-EX-1.5-01",
+        "M06-L-EX-1.5-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "quantifier_order"
+      ],
+      "prompt": "Qaysi biri har qanday $P$ va har qanday sohada rost?",
+      "options": [
+        {
+          "text": "$\\exists y\\,\\forall x\\,P(x,y) \\to \\forall x\\,\\exists y\\,P(x,y)$",
+          "formula": "∃y∀x P(x,y) → ∀x∃y P(x,y)",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,P(x,y) \\to \\exists y\\,\\forall x\\,P(x,y)$",
+          "formula": "∀x∃y P(x,y) → ∃y∀x P(x,y)"
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,P(x,y) \\leftrightarrow \\exists y\\,\\forall x\\,P(x,y)$",
+          "formula": "∀x∃y P(x,y) ↔ ∃y∀x P(x,y)"
+        },
+        {
+          "text": "$\\exists x\\,\\forall y\\,P(x,y) \\leftrightarrow \\forall y\\,\\exists x\\,P(x,y)$",
+          "formula": "∃x∀y P(x,y) ↔ ∀y∃x P(x,y)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: hamma $x$ ga yaraydigan bitta $y$ bo'lsa, u har bir $x$ uchun ham yaraydi. Teskarisi har doim emas.",
+        "incorrect": "Kuchliroq shart: $y$ hamma $x$ uchun bir xil ($\\exists y\\forall x$). Qaysi tomonga xulosa chiqarish mumkin?"
+      },
+      "id": "M06-ML-16-E1",
+      "lesson_id": "M06-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S29",
+        "M06-S30",
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "quantifier_order"
+      ],
+      "prompt": "Soha $\\{1, 2, 3\\}$, $P(x, y)$: „$x + y = 4$”. Qiymatlarni aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\forall x\\,\\exists y\\,P(x,y)$",
+          "formula": "∀x∃y (x + y = 4)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists y\\,\\forall x\\,P(x,y)$",
+          "formula": "∃y∀x (x + y = 4)",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$\\exists x\\,\\exists y\\,P(x,y)$",
+          "formula": "∃x∃y (x + y = 4)",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\forall x\\,\\forall y\\,P(x,y)$",
+          "formula": "∀x∀y (x + y = 4)",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir $x$ ga o'z $y = 4 - x$ si bor, lekin hamma $x$ ga yaraydigan bitta $y$ yo'q.",
+        "incorrect": "1.5.1-jadval: $\\forall x\\exists y$ — har bir qatorda T; $\\exists y\\forall x$ — butunlay T bo'lgan ustun."
+      },
+      "id": "M06-ML-16-E2",
+      "lesson_id": "M06-ML-16",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on",
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S29",
+        "M06-S30",
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "quantifier_order"
+      ],
+      "prompt": "Butun sonlar sohasida $\\forall x\\,\\exists y\\,(x + y = 1)$ rost.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: har bir $x$ uchun $y = 1 - x$ butun son.",
+        "incorrect": "Berilgan $x$ uchun $y$ ni $x$ orqali ifodalang."
+      },
+      "id": "M06-ML-16-E3",
+      "lesson_id": "M06-ML-16",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S29",
+        "M06-S30",
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "quantifier_order"
+      ],
+      "prompt": "Talaba: „$\\forall x\\,\\exists y\\,P(x,y)$ va $\\exists y\\,\\forall x\\,P(x,y)$ bir xil — faqat kvantorlar joyi almashgan.” To'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: birinchisida $y$ $x$ ga bog'liq bo'lishi mumkin, ikkinchisida — yo'q. Turli kvantorlar tartibi ma'noni o'zgartiradi.",
+        "incorrect": "4-misolni eslang: $x + y = 0$ uchun bu ikki mulohazaning qiymati turlicha."
+      },
+      "id": "M06-ML-16-E4",
+      "lesson_id": "M06-ML-16",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S29",
+        "M06-S30",
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_math_translation"
+      ],
+      "prompt": "„Ikki manfiy haqiqiy sonning yig'indisi manfiy” ni yozing (soha — haqiqiy sonlar, $x$ va $y$ dan foydalaning).",
+      "answer": "∀x∀y ((x < 0) ∧ (y < 0) → (x + y < 0))",
+      "feedback": {
+        "correct": "To'g'ri: 6-misol bilan bir xil shakl.",
+        "incorrect": "Yashirin kvantorlar: „har qanday ikki son uchun, agar … bo'lsa, …”. Masalan: ∀x∀y ((x < 0) ∧ (y < 0) → (x + y < 0))"
+      },
+      "id": "M06-ML-17-E1",
+      "lesson_id": "M06-ML-17",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x∀y (x < 0 ∧ y < 0 → x + y < 0)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {},
+          "arith": true
+        },
+        "fingerprint": "TTTTTTTTTTTTTT",
+        "forbid_ops": [],
+        "quantifiers": [
+          "all",
+          "all"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S31",
+        "M06-L-1.5.4",
+        "M06-L-EX-1.5-06",
+        "M06-L-EX-1.5-07",
+        "M06-L-EX-1.5-08"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "nested_math_translation",
+        "restricted_quantifier"
+      ],
+      "prompt": "„Har bir musbat haqiqiy sonning kvadrat ildizi bor” (soha — haqiqiy sonlar) qaysi ifoda?",
+      "options": [
+        {
+          "text": "$\\forall x\\,(x > 0 \\to \\exists y\\,(y^2 = x))$",
+          "correct": true
+        },
+        {
+          "text": "$\\exists y\\,\\forall x\\,(x > 0 \\to y^2 = x)$"
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,(x > 0 \\wedge y^2 = x)$"
+        },
+        {
+          "text": "$\\exists x\\,(x > 0 \\wedge \\exists y\\,(y^2 = x))$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 7-misoldagi kabi — $\\forall$ bilan implikatsiya, ildiz $y$ esa $x$ ga bog'liq.",
+        "incorrect": "Uchinchi variant manfiy $x$ da yolg'on; ikkinchisida bitta $y$ hamma $x$ ga ildiz bo'lishi kerak."
+      },
+      "id": "M06-ML-17-E2",
+      "lesson_id": "M06-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S31",
+        "M06-L-1.5.4",
+        "M06-L-EX-1.5-06",
+        "M06-L-EX-1.5-07",
+        "M06-L-EX-1.5-08"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "nested_math_translation",
+        "quantifier_order"
+      ],
+      "prompt": "Limit ta'rifida $\\forall\\varepsilon > 0\\;\\exists\\delta > 0$ o'rniga $\\exists\\delta > 0\\;\\forall\\varepsilon > 0$ yozilsa nima o'zgaradi?",
+      "options": [
+        {
+          "text": "$\\delta$ endi $\\varepsilon$ ga bog'liq bo'lmaydi — bitta $\\delta$ barcha $\\varepsilon$ uchun yaroqli bo'lishi kerak: bu boshqa (xato) ta'rif",
+          "correct": true
+        },
+        {
+          "text": "Hech narsa: kvantorlar tartibi ahamiyatsiz"
+        },
+        {
+          "text": "Ta'rif kuchsizroq bo'ladi"
+        },
+        {
+          "text": "$x$ ning sohasi o'zgaradi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S31): avval $\\varepsilon$, keyin unga bog'liq $\\delta$.",
+        "incorrect": "Turli kvantorlar tartibini almashtirish ma'noni o'zgartiradi (S29)."
+      },
+      "id": "M06-ML-17-E3",
+      "lesson_id": "M06-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S31",
+        "M06-L-1.5.4",
+        "M06-L-EX-1.5-06",
+        "M06-L-EX-1.5-07",
+        "M06-L-EX-1.5-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "nested_translation"
+      ],
+      "prompt": "$F(x, y)$: „$x$ va $y$ do'st”, soha — maktab talabalari. $\\forall x\\,\\exists y\\,F(x, y)$ nimani bildiradi?",
+      "options": [
+        {
+          "text": "Har bir talabaning kamida bitta do'sti bor",
+          "correct": true
+        },
+        {
+          "text": "Hammaning do'sti bo'lgan talaba bor"
+        },
+        {
+          "text": "Hamma talabalar o'zaro do'st"
+        },
+        {
+          "text": "Kamida ikki talaba do'st"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir $x$ uchun o'z $y$ si.",
+        "incorrect": "Tashqi kvantor — $\\forall x$, ichkisi — $\\exists y$: „har bir … uchun shunday … bor”."
+      },
+      "id": "M06-ML-18-E1",
+      "lesson_id": "M06-ML-18",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S32",
+        "M06-S33",
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_translation"
+      ],
+      "prompt": "Soha — barcha odamlar; $L(x, y)$: „$x$ $y$ ni hurmat qiladi”. „Hamma hurmat qiladigan odam bor” ni yozing.",
+      "answer": "∃y∀x L(x, y)",
+      "feedback": {
+        "correct": "To'g'ri: bitta $y$, uni barcha $x$ hurmat qiladi.",
+        "incorrect": "Avval „odam bor” ($\\exists y$), keyin „hamma uni hurmat qiladi” ($\\forall x\\,L(x, y)$)."
+      },
+      "id": "M06-ML-18-E2",
+      "lesson_id": "M06-ML-18",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃y∀x L(x, y)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "L": 2
+          },
+          "arith": false
+        },
+        "fingerprint": "FTFFFFFTFTFFTTFTTTFFFTTTTFFTTFFTTTTTFTFFFFTTFFFFTFFFTTFFFFFTFTTFFFFFFFTTFFFTFFTFFT",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S32",
+        "M06-S33",
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_translation"
+      ],
+      "prompt": "Xuddi shu $L$ bilan: „Har kimni hurmat qiladigan odam bor.”",
+      "answer": "∃x∀y L(x, y)",
+      "feedback": {
+        "correct": "To'g'ri: endi bitta $x$ barcha $y$ ni hurmat qiladi — argumentlar o'rni muhim.",
+        "incorrect": "Kim hurmat qiladi (birinchi argument) va kimni (ikkinchi argument)?"
+      },
+      "id": "M06-ML-18-E3",
+      "lesson_id": "M06-ML-18",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x∀y L(x, y)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "L": 2
+          },
+          "arith": false
+        },
+        "fingerprint": "FTFFFTFFFTFFFTTTTTFFFFFTTFFTFFFFTFFFFFFFTTTFFFFFTFFTFTTFFFFTFTFFTFFTFTTTFFFTFFTFFT",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S32",
+        "M06-S33",
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "nested_translation",
+        "quantifier_order"
+      ],
+      "prompt": "„Hamma hurmat qiladigan odam bor” ni talaba $\\forall x\\,\\exists y\\,L(x, y)$ deb yozdi. Bu to'g'ri tarjimami?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $\\forall x\\,\\exists y\\,L(x, y)$ — „har kim kimnidir hurmat qiladi”; hurmat qilinadiganlar turli odamlar bo'lishi mumkin.",
+        "incorrect": "Kvantorlar tartibini o'qing: har bir $x$ uchun o'z $y$ si — bu boshqa gap."
+      },
+      "id": "M06-ML-18-E4",
+      "lesson_id": "M06-ML-18",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S32",
+        "M06-S33",
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_negation"
+      ],
+      "prompt": "$\\neg\\exists x\\,\\forall y\\,(x + y > 0)$ ni inkor belgisi umuman qatnashmaydigan shaklda yozing.",
+      "formula": "¬∃x∀y (x + y > 0)",
+      "answer": "∀x∃y (x + y ≤ 0)",
+      "form": "neg_atoms",
+      "feedback": {
+        "correct": "To'g'ri: har bir kvantor almashadi, oxirida $\\neg(x + y > 0) \\equiv x + y \\le 0$.",
+        "incorrect": "Inkorni chapdan o'ngga o'tkazing: $\\neg\\exists \\to \\forall\\neg$, $\\neg\\forall \\to \\exists\\neg$."
+      },
+      "id": "M06-ML-19-E1",
+      "lesson_id": "M06-ML-19",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x∃y (x + y ≤ 0)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {},
+          "arith": true
+        },
+        "fingerprint": "TFTFFTTTFFTFTF",
+        "forbid_ops": [],
+        "form": "neg_atoms",
+        "quantifiers": [
+          "all",
+          "ex"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S34"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_negation",
+        "de_morgan"
+      ],
+      "prompt": "$\\neg\\forall x\\,\\exists y\\,(P(x, y) \\wedge Q(y))$ ni inkor faqat predikatlar oldida turadigan shaklda yozing.",
+      "formula": "¬∀x∃y (P(x, y) ∧ Q(y))",
+      "answer": "∃x∀y (¬P(x, y) ∨ ¬Q(y))",
+      "form": "neg_atoms",
+      "feedback": {
+        "correct": "To'g'ri: $\\exists x\\,\\forall y\\,\\neg(P \\wedge Q)$, so'ng De Morgan.",
+        "incorrect": "Ikkala kvantorni ham almashtiring, keyin kon'yunksiyaning inkori."
+      },
+      "id": "M06-ML-19-E2",
+      "lesson_id": "M06-ML-19",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x∀y (¬P(x, y) ∨ ¬Q(y))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 2,
+            "Q": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TTTFTTTTTTTTTTTTTTTTTTTTTFTFTTTTTFTFTTTTTTTTTTFFTTFFTTTTTFFFTFFFTFFFTFFFFFTTTFTTTTTTFTTTTTFFTTTFFTTTTTTTTTTTTTTTTTTTTFFTTTFTTTTTTTTT",
+        "forbid_ops": [],
+        "form": "neg_atoms"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S34"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "nested_negation"
+      ],
+      "prompt": "$\\neg\\exists x\\,\\forall y\\,\\exists z\\,P(x, y, z)$ ga qaysi ifoda teng?",
+      "options": [
+        {
+          "text": "$\\forall x\\,\\exists y\\,\\forall z\\,\\neg P(x, y, z)$",
+          "formula": "∀x∃y∀z ¬P(x, y, z)",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,\\forall y\\,\\exists z\\,\\neg P(x, y, z)$",
+          "formula": "∀x∀y∃z ¬P(x, y, z)"
+        },
+        {
+          "text": "$\\exists x\\,\\exists y\\,\\forall z\\,\\neg P(x, y, z)$",
+          "formula": "∃x∃y∀z ¬P(x, y, z)"
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,\\forall z\\,P(x, y, z)$",
+          "formula": "∀x∃y∀z P(x, y, z)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: uchala kvantor almashadi, inkor predikat oldiga keladi.",
+        "incorrect": "Tipik xato — faqat birinchi kvantorni almashtirish. Har bir kvantor $\\forall \\leftrightarrow \\exists$."
+      },
+      "id": "M06-ML-19-E3",
+      "lesson_id": "M06-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S34"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "logic_programming"
+      ],
+      "prompt": "28-misoldagi dastur uchun `?teaches(X,kevin)` so'roviga Prolog nima javob beradi?",
+      "options": [
+        {
+          "text": "chan",
+          "correct": true
+        },
+        {
+          "text": "patel"
+        },
+        {
+          "text": "chan, grossman"
+        },
+        {
+          "text": "no"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kevin faqat math273 ga yozilgan, uni chan o'qitadi.",
+        "incorrect": "`teaches(P,S) :- instructor(P,C), enrolled(S,C)`: kevin qaysi kursga yozilgan?"
+      },
+      "id": "M06-ML-21-E1",
+      "lesson_id": "M06-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S37",
+        "M06-S38",
+        "M06-L-1.4.13",
+        "M06-L-EX-1.4-28"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "logic_programming"
+      ],
+      "prompt": "Shu dasturda `?enrolled(X,cs301)` so'roviga nechta javob qaytadi?",
+      "answer": 2,
+      "feedback": {
+        "correct": "To'g'ri: juana va kiko.",
+        "incorrect": "Faktlar ro'yxatida `enrolled(…,cs301)` nechta?"
+      },
+      "id": "M06-ML-21-E2",
+      "lesson_id": "M06-ML-21",
+      "key": {
+        "answer": 2
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S37",
+        "M06-S38",
+        "M06-L-1.4.13",
+        "M06-L-EX-1.4-28"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "logic_programming",
+        "nested_quantifier"
+      ],
+      "prompt": "Prolog qoidasini predikatlar mantiqida yozing: $I(p, c)$ — instructor, $E(s, c)$ — enrolled, $T(p, s)$ — teaches. Har qanday $p$, $s$ uchun: agar shunday kurs $c$ bo'lsaki, $p$ uni o'qitsa va $s$ unga yozilgan bo'lsa, $p$ $s$ ga dars beradi.",
+      "answer": "∀p∀s (∃c (I(p, c) ∧ E(s, c)) → T(p, s))",
+      "feedback": {
+        "correct": "To'g'ri. Teng kuchli shakl: $\\forall p\\,\\forall s\\,\\forall c\\,((I(p,c) \\wedge E(s,c)) \\to T(p,s))$.",
+        "incorrect": "Qoidaning tanasi — „shunday $c$ bor” ($\\exists c$, vergul — $\\wedge$), boshi — $T(p, s)$; qoida — implikatsiya."
+      },
+      "id": "M06-ML-21-E3",
+      "lesson_id": "M06-ML-21",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀p∀s (∃c (I(p, c) ∧ E(s, c)) → T(p, s))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "E": 2,
+            "I": 2,
+            "T": 2
+          },
+          "arith": false
+        },
+        "fingerprint": "TTTFTTTTFTFFTFTTFFFFFTFTTTFFFFTFFFTTTFFFFFFFFTFTFTFFFTTFFFFFFFTFTFTTFFFFFFTFFFFFFFFFFFFFFFFFFTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S37",
+        "M06-S38",
+        "M06-L-1.4.13",
+        "M06-L-EX-1.4-28"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "lms_rules",
+        "quantified_translation"
+      ],
+      "prompt": "$S(x)$: „$x$ talaba”, $P(x)$: „$x$ professor”. „Hech kim ham talaba, ham professor emas” ni yozing.",
+      "answer": "¬∃x (S(x) ∧ P(x))",
+      "feedback": {
+        "correct": "To'g'ri (S39 dagi shakllar: $\\forall x\\,\\neg(S(x) \\wedge P(x)) \\equiv \\forall x\\,(S(x) \\to \\neg P(x))$).",
+        "incorrect": "„Hech kim … emas” — $\\neg\\exists$."
+      },
+      "id": "M06-ML-22-E1",
+      "lesson_id": "M06-ML-22",
+      "key": {
+        "dialect": "predicate",
+        "answer": "¬∃x (S(x) ∧ P(x))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 1,
+            "S": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TTTFTTTTTFTFTTFFTFFFTTTTTTTTTFTFTFTFTTFFTTFFTFFFTFFFTTTTFFFFTFTFFFFFTTFFFFFFTFFFFFFF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S39",
+        "M06-S40"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "lms_rules",
+        "quantifier_de_morgan"
+      ],
+      "prompt": "„Faol bo'lmagan professor dars bera olmaydi”: $\\neg\\exists x\\,\\exists y\\,(P(x) \\wedge \\neg A(x) \\wedge C(y) \\wedge T(x, y))$. Uning $\\forall$ ko'rinishi qaysi?",
+      "options": [
+        {
+          "text": "$\\forall x\\,\\forall y\\,((P(x) \\wedge C(y) \\wedge T(x, y)) \\to A(x))$",
+          "formula": "∀x∀y ((P(x) ∧ C(y) ∧ T(x, y)) → A(x))",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,\\forall y\\,((P(x) \\wedge A(x)) \\to T(x, y))$",
+          "formula": "∀x∀y ((P(x) ∧ A(x)) → T(x, y))"
+        },
+        {
+          "text": "$\\forall x\\,\\exists y\\,((P(x) \\wedge C(y) \\wedge T(x, y)) \\to A(x))$",
+          "formula": "∀x∃y ((P(x) ∧ C(y) ∧ T(x, y)) → A(x))"
+        },
+        {
+          "text": "$\\forall x\\,\\forall y\\,(T(x, y) \\to \\neg A(x))$",
+          "formula": "∀x∀y (T(x, y) → ¬A(x))"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S40, 3-vazifa): $\\neg\\exists\\exists \\to \\forall\\forall\\neg$, so'ng $\\neg(a \\wedge \\neg b) \\equiv a \\to b$.",
+        "incorrect": "Inkorni ichkariga kiriting va $\\neg(X \\wedge \\neg A) \\equiv X \\to A$ dan foydalaning."
+      },
+      "id": "M06-ML-22-E2",
+      "lesson_id": "M06-ML-22",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S39",
+        "M06-S40"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "formula_input",
+      "requires": [
+        "lms_rules",
+        "nested_quantifier"
+      ],
+      "prompt": "$C(y)$: „$y$ kurs”, $S(x)$: „$x$ talaba”, $R(x, y)$: „$x$ $y$ ga yozilgan”. „Hech kim yozilmagan kurs bor” ni yozing.",
+      "answer": "∃y (C(y) ∧ ¬∃x (S(x) ∧ R(x, y)))",
+      "feedback": {
+        "correct": "To'g'ri (S40, 2-vazifa; teng kuchli: $\\exists y\\,(C(y) \\wedge \\forall x\\,(S(x) \\to \\neg R(x, y)))$).",
+        "incorrect": "Shunday kurs $y$ bor: u kurs VA unga yozilgan talaba yo'q."
+      },
+      "id": "M06-ML-22-E3",
+      "lesson_id": "M06-ML-22",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃y (C(y) ∧ ¬∃x (S(x) ∧ R(x, y)))",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "C": 1,
+            "R": 2,
+            "S": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "FTFTFTFFFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFTTTFFTTFTFTFFFFFTTTFFTTFTFTFFFFFTTTFFTTFTFTFFFFFTTTFFTTFTFTFFFFFTTTFTTTFTTTFTTTFFTTFFTTFFTTFFTTFTFTFTFTFTFTFTFTFFFFFFFFFFFFFFFFFTTTFFTTFTFTFFFFFFTTFFTTFFFFFFFFFTFTFFFFFTFTFFFFFFFFFFFFFFFFFFFFTTFFFTFFFTFFTFFTFFFFTTFFTFTTTFTTFTFFTTFTFTTTTTFTFTTTTFFFFFFFTTFF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S39",
+        "M06-S40"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "lms_rules",
+        "nested_translation"
+      ],
+      "prompt": "$\\exists x\\,(S(x) \\wedge \\forall y\\,(C(y) \\to R(x, y)))$ ni so'z bilan ayting.",
+      "options": [
+        {
+          "text": "Barcha kurslarga yozilgan talaba bor",
+          "correct": true
+        },
+        {
+          "text": "Har bir kursga kamida bitta talaba yozilgan"
+        },
+        {
+          "text": "Har bir talaba kamida bitta kursga yozilgan"
+        },
+        {
+          "text": "Hech bir talaba kursga yozilmagan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. Real tizimda bu odatiy emas — test akkaunti yoki xato bo'lishi mumkin (S40).",
+        "incorrect": "Tashqi kvantor $\\exists x$ (bitta talaba), ichkisi $\\forall y$ (barcha kurslar)."
+      },
+      "id": "M06-ML-22-E4",
+      "lesson_id": "M06-ML-22",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S39",
+        "M06-S40"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "existential_quantifier",
+        "universal_quantifier",
+        "uniqueness_quantifier"
+      ],
+      "prompt": "S42, 1: $P(x)$: „$x = x^2$”, soha — butun sonlar. Qaysi mulohazalar rost? (Barchasini belgilang.)",
+      "options": [
+        {
+          "text": "$\\exists x\\,P(x)$",
+          "correct": true
+        },
+        {
+          "text": "$\\forall x\\,P(x)$"
+        },
+        {
+          "text": "$\\exists! x\\,P(x)$"
+        },
+        {
+          "text": "$\\exists x\\,\\neg P(x)$",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x = x^2$ faqat $x = 0$ va $x = 1$ da — guvoh bor, lekin yagona emas; $x = 2$ kontrmisol.",
+        "incorrect": "$x^2 - x = x(x - 1) = 0$ ning butun yechimlari nechta?"
+      },
+      "id": "M06-ML-23-E1",
+      "lesson_id": "M06-ML-23",
+      "key": {
+        "correct": [
+          0,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "quantified_translation",
+        "existential_quantifier"
+      ],
+      "prompt": "S42, 3: soha — sinf talabalari, $S(x)$: „$x$ suza oladi”. „Sinfda suza olmaydigan talaba bor” ni yozing.",
+      "answer": "∃x ¬S(x)",
+      "feedback": {
+        "correct": "To'g'ri: soha allaqachon sinf talabalari, shuning uchun qo'shimcha predikat kerak emas.",
+        "incorrect": "„… bor” — $\\exists$; „suza olmaydi” — $\\neg S(x)$."
+      },
+      "id": "M06-ML-23-E2",
+      "lesson_id": "M06-ML-23",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∃x ¬S(x)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "S": 1
+          },
+          "arith": false
+        },
+        "fingerprint": "TFTTTFTTTTTTTF",
+        "forbid_ops": []
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "nested_negation"
+      ],
+      "prompt": "S42, 4: $\\neg\\exists x\\,\\forall y\\,P(x, y)$ ni inkor faqat predikat oldida turadigan shaklda yozing.",
+      "formula": "¬∃x∀y P(x, y)",
+      "answer": "∀x∃y ¬P(x, y)",
+      "form": "neg_atoms",
+      "feedback": {
+        "correct": "To'g'ri.",
+        "incorrect": "Ikkala kvantor ham almashadi."
+      },
+      "id": "M06-ML-23-E3",
+      "lesson_id": "M06-ML-23",
+      "key": {
+        "dialect": "predicate",
+        "answer": "∀x∃y ¬P(x, y)",
+        "match": "equivalent",
+        "sig": {
+          "preds": {
+            "P": 2
+          },
+          "arith": false
+        },
+        "fingerprint": "TFTTTFTTTFTTTFFFFFTTTTTFFTTFTTTTFTTTTTTTFFFTTTTTFTTFTFFTTTTFTFTTFTTFTFFFTTTFTTFTTF",
+        "forbid_ops": [],
+        "form": "neg_atoms"
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "quantifier_order"
+      ],
+      "prompt": "S42, 5: soha — butun sonlar. Qiymatlarni aniqlang.",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$\\forall x\\,\\exists y\\,(x < y)$",
+          "answer": "rost"
+        },
+        {
+          "text": "$\\exists y\\,\\forall x\\,(x < y)$",
+          "answer": "yolg'on"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir $x$ dan katta $y = x + 1$ bor, lekin eng katta butun son yo'q.",
+        "incorrect": "$\\exists y\\,\\forall x\\,(x < y)$ — barcha butun sonlardan katta bitta butun son. U bormi?"
+      },
+      "id": "M06-ML-23-E4",
+      "lesson_id": "M06-ML-23",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ]
+    }
+  ]
+}

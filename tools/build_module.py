@@ -30,6 +30,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lmslib import logic as L  # noqa: E402
+from lmslib import predlogic as PL  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -227,12 +228,33 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
         components.append({"id": cid, **c})
         dump(out / "interactive" / f"{cid}.json", {"id": cid, **c})
         for e in c.get("config", {}).get("presets", []) if isinstance(c.get("config", {}).get("presets"), list) else []:
-            fs = e["formulas"] if isinstance(e, dict) else [e]
+            fs = (e.get("formulas") or ([e["def"]] if "def" in e else [])) if isinstance(e, dict) else [e]
             for fml in fs:
                 try:
                     L.parse(fml, c["config"].get("dialect", dialect))
                 except L.LogicSyntaxError as err:
                     qa["errors"].append(f"component {cid}: preset {fml!r}: {err}")
+        if c["type"] in ("quantifier-lab", "nested-quantifiers", "predicate-world", "negation-stepper"):
+            cfg = c["config"]
+            allowed = {"quantifier-lab": {cfg.get("var", "x")}, "nested-quantifiers": {"x", "y"}}.get(c["type"], set())
+            fs = [cfg[k] for k in ("def", "initial") if isinstance(cfg.get(k), str)] + [f.get("formula", f) if isinstance(f, dict) else f for f in cfg.get("formulas", [])]
+            fs += [p["def"] if isinstance(p, dict) else p for p in cfg.get("presets", [])]
+            for fml in fs:
+                try:
+                    extra = set(PL.free_vars(fml)) - allowed
+                    if extra:
+                        qa["errors"].append(f"component {cid}: {fml!r} has unbound variables {sorted(extra)}")
+                    if c["type"] == "predicate-world":
+                        unknown = set(PL.signature(fml)["preds"]) - {p["name"] for p in cfg["predicates"]}
+                        if unknown:
+                            qa["errors"].append(f"component {cid}: {fml!r} uses undeclared predicates {sorted(unknown)}")
+                except PL.PredSyntaxError as err:
+                    qa["errors"].append(f"component {cid}: {fml!r}: {err}")
+            for f in cfg.get("formulas", []):
+                if isinstance(f, dict) and "expect" in f:
+                    world = {p["name"]: (lambda s: lambda i: i in s)(set(cfg.get("initial", {}).get(p["name"], []))) for p in cfg["predicates"]}
+                    got = PL.evaluate(f["formula"], list(range(len(cfg["individuals"]))), world)
+                    check(f"component {cid}: {f['formula']} is {f['expect']} in the initial world", got == f["expect"])
         if c["type"] in ("karnaugh-map", "quine-mccluskey"):
             cfg = c["config"]
             for fml in [cfg.get("initial")] if cfg.get("initial") else []:

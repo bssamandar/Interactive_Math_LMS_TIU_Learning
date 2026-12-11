@@ -1,0 +1,177 @@
+{
+  "module": "M06",
+  "terms": [
+    {
+      "id": "M06-G01",
+      "term": "predikat",
+      "en": "predicate",
+      "definition": "Gapning egasi (subyekti) haqidagi xossa yoki munosabatni bildiruvchi qism; P(x) — „x ning P xossasi bor”.",
+      "refs": [
+        "M06-L-1.4.2",
+        "M06-S06"
+      ],
+      "first_segment": "M06-SEG-02"
+    },
+    {
+      "id": "M06-G02",
+      "term": "mulohazaviy funksiya",
+      "symbol": "P(x)",
+      "en": "propositional function",
+      "definition": "O'zgaruvchiga qiymat berilganda mulohazaga aylanadigan, rostlik qiymati o'zgaruvchiga bog'liq ifoda.",
+      "refs": [
+        "M06-L-1.4.2",
+        "M06-S06"
+      ],
+      "first_segment": "M06-SEG-02"
+    },
+    {
+      "id": "M06-G03",
+      "term": "n o'rinli predikat",
+      "symbol": "P(x₁, …, xₙ)",
+      "en": "n-place (n-ary) predicate",
+      "definition": "n ta o'zgaruvchiga bog'liq mulohazaviy funksiya; masalan, Q(x, y): „x = y + 3”.",
+      "refs": [
+        "M06-L-1.4.2",
+        "M06-S07"
+      ],
+      "first_segment": "M06-SEG-03"
+    },
+    {
+      "id": "M06-G04",
+      "term": "predshart va postshart",
+      "en": "precondition and postcondition",
+      "definition": "Dasturning to'g'ri kirish qiymatlarini (predshart) va natija qanoatlantirishi kerak bo'lgan shartni (postshart) ifodalovchi predikatlar.",
+      "refs": [
+        "M06-L-1.4.2",
+        "M06-S08"
+      ],
+      "first_segment": "M06-SEG-04"
+    },
+    {
+      "id": "M06-G05",
+      "term": "mulohaza sohasi",
+      "en": "domain of discourse",
+      "definition": "O'zgaruvchi qabul qila oladigan qiymatlar to'plami; kvantorli ifodaning qiymati sohaga bog'liq.",
+      "refs": [
+        "M06-L-1.4.3",
+        "M06-S12"
+      ],
+      "first_segment": "M06-SEG-05"
+    },
+    {
+      "id": "M06-G06",
+      "term": "umumiylik kvantori",
+      "symbol": "∀",
+      "en": "universal quantifier",
+      "definition": "∀x P(x) — „sohadagi barcha x uchun P(x)”; sohadagi har bir element uchun P rost bo'lsa rost.",
+      "refs": [
+        "M06-L-DEF-1.4.1",
+        "M06-S11"
+      ],
+      "first_segment": "M06-SEG-05"
+    },
+    {
+      "id": "M06-G07",
+      "term": "kontrmisol",
+      "en": "counterexample",
+      "definition": "∀x P(x) ni rad etuvchi, P(x) yolg'on bo'ladigan bitta element.",
+      "refs": [
+        "M06-L-1.4.3",
+        "M06-S11"
+      ],
+      "first_segment": "M06-SEG-05"
+    },
+    {
+      "id": "M06-G08",
+      "term": "mavjudlik kvantori",
+      "symbol": "∃",
+      "en": "existential quantifier",
+      "definition": "∃x P(x) — „sohada P(x) rost bo'ladigan kamida bitta x bor”.",
+      "refs": [
+        "M06-L-DEF-1.4.2",
+        "M06-S13"
+      ],
+      "first_segment": "M06-SEG-06"
+    },
+    {
+      "id": "M06-G09",
+      "term": "yagonalik kvantori",
+      "symbol": "∃!",
+      "en": "uniqueness quantifier",
+      "definition": "∃!x P(x) — „P(x) rost bo'ladigan aynan bitta x bor”.",
+      "refs": [
+        "M06-L-1.4.3",
+        "M06-S13"
+      ],
+      "first_segment": "M06-SEG-06"
+    },
+    {
+      "id": "M06-G10",
+      "term": "cheklangan kvantor",
+      "en": "restricted quantifier",
+      "definition": "O'zgaruvchiga shart qo'yilgan kvantor: ∀x<0 P(x) ≡ ∀x (x<0 → P(x)), ∃z>0 P(z) ≡ ∃z (z>0 ∧ P(z)).",
+      "refs": [
+        "M06-L-1.4.5",
+        "M06-S15"
+      ],
+      "first_segment": "M06-SEG-08"
+    },
+    {
+      "id": "M06-G11",
+      "term": "bog'langan o'zgaruvchi",
+      "en": "bound variable",
+      "definition": "Kvantor bilan bog'langan (uning ta'sir sohasidagi) o'zgaruvchi; bog'lanmagan o'zgaruvchi — erkin.",
+      "refs": [
+        "M06-L-1.4.7",
+        "M06-S15"
+      ],
+      "first_segment": "M06-SEG-08"
+    },
+    {
+      "id": "M06-G12",
+      "term": "ta'sir sohasi",
+      "en": "scope",
+      "definition": "Kvantor amal qiladigan ifoda qismi.",
+      "refs": [
+        "M06-L-1.4.7",
+        "M06-S15"
+      ],
+      "first_segment": "M06-SEG-08"
+    },
+    {
+      "id": "M06-G13",
+      "term": "kvantorlar uchun De Morgan qonunlari",
+      "symbol": "¬∀x P(x) ≡ ∃x ¬P(x)",
+      "en": "De Morgan's laws for quantifiers",
+      "definition": "¬∀x P(x) ≡ ∃x ¬P(x) va ¬∃x P(x) ≡ ∀x ¬P(x): inkor kvantorni almashtirib ichkariga o'tadi.",
+      "refs": [
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-S20"
+      ],
+      "first_segment": "M06-SEG-11"
+    },
+    {
+      "id": "M06-G14",
+      "term": "ichma-ich kvantorlar",
+      "en": "nested quantifiers",
+      "definition": "Biri ikkinchisining ta'sir sohasida turgan kvantorlar, masalan ∀x ∃y (x + y = 0).",
+      "refs": [
+        "M06-L-1.5.1",
+        "M06-S27"
+      ],
+      "first_segment": "M06-SEG-15"
+    },
+    {
+      "id": "M06-G15",
+      "term": "mantiqiy dasturlash (Prolog)",
+      "en": "logic programming",
+      "definition": "Dastur faktlar va qoidalardan (predikatlar mantiqi ifodalari) iborat bo'lgan dasturlash usuli; so'rovlarga javob mantiqiy xulosa orqali topiladi.",
+      "refs": [
+        "M06-L-1.4.13",
+        "M06-S37"
+      ],
+      "first_segment": "M06-SEG-21"
+    }
+  ]
+}

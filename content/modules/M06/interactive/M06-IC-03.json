@@ -1,0 +1,23 @@
+{
+  "id": "M06-IC-03",
+  "type": "negation-stepper",
+  "title": "Inkorni qadamma-qadam ichkariga kiritish",
+  "purpose": "Ifodani kiriting yoki tanlang va „Inkorni ichkariga kiritish” ni bosing: har qadamda qaysi qonun (kvantorlar uchun De Morgan, oddiy De Morgan, ¬→, ikki karra inkor) qo'llanganini ko'rasiz; oxirida ¬ faqat predikatlar oldida qoladi.",
+  "config": {
+    "initial": "¬∀x (P(x) ∨ ¬Q(x))",
+    "presets": [
+      "¬∀x (P(x) ∨ ¬Q(x))",
+      "¬∃x (P(x) ∧ Q(x))",
+      "¬∃x∀y (x < y)",
+      "¬∃x∀y (P(x, y) ∨ Q(y))",
+      "¬∀x (x > 0 → ∃y (x = y^2))"
+    ]
+  },
+  "source_refs": [
+    "M06-L-1.4.9",
+    "M06-L-TAB-1.4.2",
+    "M06-S20",
+    "M06-S21",
+    "M06-S34"
+  ]
+}

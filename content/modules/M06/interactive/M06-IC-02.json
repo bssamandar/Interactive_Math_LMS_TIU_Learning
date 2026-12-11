@@ -1,0 +1,67 @@
+{
+  "id": "M06-IC-02",
+  "type": "predicate-world",
+  "title": "∀ va ∃ bog'lovchilar ustida taqsimlanadimi?",
+  "purpose": "P va Q qiymatlarini almashtirib, chap va o'ng tomon qachon farq qilishini toping: ∀ ∧ ustida va ∃ ∨ ustida doim teng; ∀ ∨ ustida — yo'q.",
+  "config": {
+    "individuals": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "predicates": [
+      {
+        "name": "P",
+        "label": "P(x): x juft"
+      },
+      {
+        "name": "Q",
+        "label": "Q(x): x toq"
+      }
+    ],
+    "initial": {
+      "P": [
+        1,
+        3
+      ],
+      "Q": [
+        0,
+        2
+      ]
+    },
+    "formulas": [
+      {
+        "formula": "∀x (P(x) ∧ Q(x))",
+        "label": "chap tomon (∧)"
+      },
+      {
+        "formula": "∀x P(x) ∧ ∀x Q(x)",
+        "label": "o'ng tomon (∧) — doim chap bilan teng"
+      },
+      {
+        "formula": "∀x (P(x) ∨ Q(x))",
+        "label": "chap tomon (∨)",
+        "expect": true
+      },
+      {
+        "formula": "∀x P(x) ∨ ∀x Q(x)",
+        "label": "o'ng tomon (∨) — bu dunyoda farq qiladi!",
+        "expect": false
+      },
+      {
+        "formula": "∃x (P(x) ∧ Q(x))",
+        "label": "∃ ∧ ustida"
+      },
+      {
+        "formula": "∃x P(x) ∧ ∃x Q(x)",
+        "label": "— ham teng emas"
+      }
+    ]
+  },
+  "source_refs": [
+    "M06-L-1.4.8",
+    "M06-L-EX-1.4-19",
+    "M06-S16"
+  ]
+}
