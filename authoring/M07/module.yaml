@@ -1,0 +1,102 @@
+# Authoring source of truth for module M07 (same standard as M01–M06).
+id: M07
+slug: isbotlash-usullari-va-induksiya
+week: 7
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Isbotlash usullari va matematik induksiya"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["7.1", "7.2"]   # numbering of the lecture .tex itself (§7.1 isbotlarga kirish, §7.2 matematik induksiya)
+dialect: logic              # formula items use propositional logic; numbers and claims use tools/lmslib/numexpr.py
+
+sources:
+  lecture_tex: "7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.tex"
+  slides_text: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf.txt"   # text layer of the video PDF (45 frames)
+  slides_pdf: null          # NOT RECEIVED — slide images pending (math_notes M07-GAP-01)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1, 2 and 6 that module 7 builds on.
+prior_concepts: [proposition, truth_value, negation, conjunction, disjunction, implication, converse_contrapositive_inverse,
+                 biconditional, knights_knaves, tautology, contradiction, logical_equivalence, de_morgan,
+                 predicate, domain, universal_quantifier, existential_quantifier, counterexample, quantifier_de_morgan]
+
+learning_outcomes:
+  - id: M07-LO1
+    text: "Isbot, teorema, aksioma, lemma, natija va gipoteza tushunchalarini farqlaydi; teoremadagi yashirin umumiylik kvantorini ko'radi."
+  - id: M07-LO2
+    text: "Juft, toq, ratsional va to'la kvadrat ta'riflaridan foydalanib to'g'ridan-to'g'ri va kontrapozitsiya yordamida isbot quradi."
+  - id: M07-LO3
+    text: "Bo'sh va trivial isbotlarni, qarama-qarshilik yordamida isbotni (Dirixle tamoyili, √2 irratsionalligi) va ekvivalentlik isbotlarini qo'llaydi."
+  - id: M07-LO4
+    text: "Umumiy tasdiqni kontrmisol bilan rad etadi va isbotlardagi tipik xatolarni (nolga bo'lish, xulosani tasdiqlash, gipotezani inkor etish, aylanma mantiq) aniqlaydi."
+  - id: M07-LO5
+    text: "Matematik induksiya bilan yig'indi formulalari, tengsizliklar va bo'linuvchanlikni isbotlaydi: asosni to'g'ri tanlaydi, induktiv farazni aniq qo'llaydi."
+  - id: M07-LO6
+    text: "Noto'g'ri induksiya isbotlaridagi xatoni topadi va sikl invarianti yordamida dastur to'g'riligini asoslaydi."
+
+concepts:
+  proof_concept: "Isbot va „ko'p misol isbot emas”"
+  proof_terms: "Teorema, aksioma, lemma, natija, gipoteza"
+  hidden_quantifier: "Teoremadagi yashirin kvantor va umumlashtirish"
+  direct_proof: "To'g'ridan-to'g'ri isbot"
+  parity: "Juft va toq sonlar ta'rifi"
+  rational: "Ratsional va irratsional sonlar"
+  contraposition: "Kontrapozitsiya yordamida isbotlash"
+  vacuous_trivial: "Bo'sh va trivial isbotlar"
+  proof_strategy: "Isbot usulini tanlash"
+  contradiction_proof: "Qarama-qarshilik yordamida isbotlash"
+  pigeonhole: "Dirixle tamoyili"
+  sqrt2: "√2 ning irratsionalligi"
+  knights_proof: "Ritsarlar va yolg'onchilar: qarama-qarshilik bilan yechish"
+  equivalence_proof: "Ekvivalentlik isbotlari va implikatsiyalar zanjiri"
+  counterexample_proof: "Kontrmisol bilan rad etish"
+  algebra_error: "Isbotdagi algebraik xato (nolga bo'lish)"
+  logical_fallacy: "Mantiqiy xatolar va aylanma mantiq"
+  method_choice: "Tasdiqqa mos isbot usuli"
+  induction_idea: "Cheksiz narvon va dominolar"
+  induction_principle: "Matematik induksiya prinsipi"
+  induction_template: "Induksiya bo'yicha isbot shabloni"
+  induction_sums: "Yig'indi formulalarini taxmin qilish va isbotlash"
+  induction_base: "Induksiya asosini tanlash; tengsizliklar"
+  induction_divisibility: "Bo'linuvchanlikni induksiya bilan isbotlash"
+  induction_error: "Noto'g'ri induksiya isbotlari"
+  loop_invariant: "Sikl invarianti: dastur to'g'riligi"
+
+segments:
+  - {id: M07-SEG-01, title: "Kirish: nega „ko'p misolda tekshirdim” — isbot emas?", frames: [1, 4], teaches: [proof_concept], lecture: [M07-L-7.1.1], objectives: [M07-LO1, M07-LO4]}
+  - {id: M07-SEG-02, title: "Asosiy atamalar: teorema, aksioma, lemma, natija, gipoteza", frames: [5, 7], teaches: [proof_terms], lecture: [M07-L-7.1.2], objectives: [M07-LO1]}
+  - {id: M07-SEG-03, title: "Teoremalar qanday ifodalanadi: yashirin kvantor", frames: [8, 8], teaches: [hidden_quantifier], lecture: [M07-L-7.1.3, M07-L-7.1.4], objectives: [M07-LO1]}
+  - {id: M07-SEG-04, title: "To'g'ridan-to'g'ri isbot", frames: [9, 10], teaches: [direct_proof, parity], lecture: [M07-L-7.1.5, M07-L-DEF-01, M07-L-EX-7.1-01, M07-L-EX-7.1-02], objectives: [M07-LO2]}
+  - {id: M07-SEG-05, title: "Misol: ikki ratsional sonning yig'indisi", frames: [11, 11], teaches: [rational], lecture: [M07-L-DEF-02, M07-L-EX-7.1-08], objectives: [M07-LO2]}
+  - {id: M07-SEG-06, title: "Kontrapozitsiya yordamida isbotlash", frames: [12, 13], teaches: [contraposition], lecture: [M07-L-7.1.6, M07-L-EX-7.1-03], objectives: [M07-LO2]}
+  - {id: M07-SEG-07, title: "Qachon kontrapozitsiya qulay?", frames: [14, 14], teaches: [], lecture: [M07-L-EX-7.1-04, M07-L-EX-7.1-09], objectives: [M07-LO2]}
+  - {id: M07-SEG-08, title: "Bo'sh va trivial isbotlar", frames: [15, 15], teaches: [vacuous_trivial], lecture: [M07-L-EX-7.1-05, M07-L-EX-7.1-06, M07-L-EX-7.1-07], objectives: [M07-LO3]}
+  - {id: M07-SEG-09, title: "Kichik isbotlash strategiyasi", frames: [16, 16], teaches: [proof_strategy], lecture: [], objectives: [M07-LO2]}
+  - {id: M07-SEG-10, title: "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari (faqat video)", frames: [17, 18], teaches: [], video_only: true, lecture: [], objectives: [M07-LO2, M07-LO3]}
+  - {id: M07-SEG-11, title: "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyili", frames: [19, 20], teaches: [contradiction_proof, pigeonhole], lecture: [M07-L-7.1.7, M07-L-EX-7.1-10, M07-L-EX-7.1-12], objectives: [M07-LO3]}
+  - {id: M07-SEG-12, title: "Klassika: √2 irratsional", frames: [21, 21], teaches: [sqrt2], lecture: [M07-L-EX-7.1-11], objectives: [M07-LO3]}
+  - {id: M07-SEG-13, title: "Raymond Smullyan va ritsarlar oroli", frames: [22, 22], teaches: [knights_proof], lecture: [], objectives: [M07-LO3]}
+  - {id: M07-SEG-14, title: "Ekvivalentlik isbotlari", frames: [23, 24], teaches: [equivalence_proof], lecture: [M07-L-EX-7.1-13, M07-L-EX-7.1-14], objectives: [M07-LO3]}
+  - {id: M07-SEG-15, title: "Kontrmisollar: rad etish uchun bittasi yetarli", frames: [25, 25], teaches: [counterexample_proof], lecture: [M07-L-EX-7.1-15], objectives: [M07-LO4]}
+  - {id: M07-SEG-16, title: "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol (faqat video)", frames: [26, 27], teaches: [], video_only: true, lecture: [], objectives: [M07-LO3, M07-LO4]}
+  - {id: M07-SEG-17, title: "„1 = 2” isboti: xato qayerda?", frames: [28, 29], teaches: [algebra_error], lecture: [M07-L-7.1.8, M07-L-EX-7.1-16], objectives: [M07-LO4]}
+  - {id: M07-SEG-18, title: "Mantiqiy xatolar va aylanma mantiq", frames: [30, 30], teaches: [logical_fallacy], lecture: [M07-L-EX-7.1-17, M07-L-EX-7.1-18, M07-L-EX-7.1-19, M07-L-7.1.9], objectives: [M07-LO4]}
+  - {id: M07-SEG-19, title: "Aqliy hujum: qaysi usul?", frames: [31, 31], teaches: [method_choice], lecture: [M07-L-7.1.10], objectives: [M07-LO2, M07-LO3, M07-LO4]}
+  - {id: M07-SEG-20, title: "Cheksiz narvon va dominolar", frames: [32, 33], teaches: [induction_idea], lecture: [M07-L-7.2, M07-L-7.2.1, M07-L-FIG-7.2.1, M07-L-FIG-7.2.2], objectives: [M07-LO5]}
+  - {id: M07-SEG-21, title: "Matematik induksiya prinsipi", frames: [34, 34], teaches: [induction_principle], lecture: [M07-L-7.2.2, M07-L-7.2.3], objectives: [M07-LO5]}
+  - {id: M07-SEG-22, title: "Induksiya bo'yicha isbot shabloni", frames: [35, 35], teaches: [induction_template], lecture: [M07-L-7.2.5, M07-L-7.2.7, M07-L-EX-7.2-01], objectives: [M07-LO5]}
+  - {id: M07-SEG-23, title: "Formulani avval taxmin qilamiz, keyin isbotlaymiz", frames: [36, 36], teaches: [induction_sums], lecture: [M07-L-7.2.6, M07-L-EX-7.2-02], objectives: [M07-LO5]}
+  - {id: M07-SEG-24, title: "Geometrik progressiya va tengsizliklar", frames: [37, 37], teaches: [induction_base], lecture: [M07-L-7.2.4, M07-L-EX-7.2-03, M07-L-EX-7.2-04, M07-L-EX-7.2-05, M07-L-EX-7.2-06], objectives: [M07-LO5]}
+  - {id: M07-SEG-25, title: "Bo'linuvchanlik va xato induksiya", frames: [38, 38], teaches: [induction_divisibility, induction_error], lecture: [M07-L-EX-7.2-07, M07-L-EX-7.2-08], objectives: [M07-LO5, M07-LO6]}
+  - {id: M07-SEG-26, title: "V-3. Matematik induksiya (faqat video)", frames: [39, 40], teaches: [], video_only: true, lecture: [], objectives: [M07-LO5, M07-LO6]}
+  - {id: M07-SEG-27, title: "Amaliy keys: dastur to'g'riligini isbotlash", frames: [41, 41], teaches: [loop_invariant], lecture: [M07-L-7.2.8], objectives: [M07-LO6]}
+  - {id: M07-SEG-28, title: "Xulosa va o'zingizni tekshiring", frames: [42, 45], teaches: [], lecture: [M07-L-7.2.9], objectives: [M07-LO2, M07-LO3, M07-LO5]}
+
+# The slide parts 1–5 follow §7.1 of the lecture, part 6 follows §7.2.
+slide_example_map: {"1": "7.1", "2": "7.1", "3": "7.1", "4": "7.1", "5": "7.1", "6": "7.2"}

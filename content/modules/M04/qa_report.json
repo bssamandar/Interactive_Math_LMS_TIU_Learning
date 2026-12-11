@@ -1,6 +1,6 @@
 {
   "module": "M04",
-  "generated": "2026-12-11T14:28:54+00:00",
+  "generated": "2026-12-11T14:49:02+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
@@ -598,7 +598,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-03: formula 'Assotsiativlik: n kirishli AND = ikki kirishlilar zanjiri' is a valid equivalence",
+      "check": "M04-ML-03: formula 'Assotsiativlik: n kirishli AND = ikki kirishlilar zanjiri' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -618,7 +618,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-04: formula '3.3.3-rasmdagi sxemani soddalashtirish (S13)' is a valid equivalence",
+      "check": "M04-ML-04: formula '3.3.3-rasmdagi sxemani soddalashtirish (S13)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -668,7 +668,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-07: formula 'Majoritar funksiya (S19)' is a valid equivalence",
+      "check": "M04-ML-07: formula 'Majoritar funksiya (S19)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -698,7 +698,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-08: formula 'Ikki kalitli chiroq: $F=1 \\iff x=y$' is a valid equivalence",
+      "check": "M04-ML-08: formula 'Ikki kalitli chiroq: $F=1 \\iff x=y$' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -723,7 +723,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-09: formula 'Uch kalitli chiroq' is a valid equivalence",
+      "check": "M04-ML-09: formula 'Uch kalitli chiroq' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -753,7 +753,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-11: formula 'Yarim jamlovchi' is a valid equivalence",
+      "check": "M04-ML-11: formula 'Yarim jamlovchi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -783,12 +783,12 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-12: formula 'Yig'indi biti: birlar soni toq (S31)' is a valid equivalence",
+      "check": "M04-ML-12: formula 'Yig'indi biti: birlar soni toq (S31)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M04-ML-12: formula 'Ko'chirish: kamida ikkitasi 1 (S31)' is a valid equivalence",
+      "check": "M04-ML-12: formula 'Ko'chirish: kamida ikkitasi 1 (S31)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -863,7 +863,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M04-ML-16: formula 'Faqat NAND (S41)' is a valid equivalence",
+      "check": "M04-ML-16: formula 'Faqat NAND (S41)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
