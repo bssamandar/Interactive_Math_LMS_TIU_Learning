@@ -1,0 +1,66 @@
+{
+  "id": "M04-IC-05",
+  "type": "circuit-sim",
+  "title": "Ikki kalitli chiroq",
+  "purpose": "Istalgan kalitni bosing — chiroq holati o'zgaradi. Yuqori AND „ikkalasi yopiq”, pastki AND „ikkalasi ochiq” holatini taniydi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y"
+    ],
+    "gates": [
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "xy"
+      },
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "x"
+        ],
+        "label": "x'"
+      },
+      {
+        "id": "n2",
+        "type": "NOT",
+        "in": [
+          "y"
+        ],
+        "label": "y'"
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "in": [
+          "n1",
+          "n2"
+        ],
+        "label": "x'y'"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "a2"
+        ],
+        "label": "F"
+      }
+    ],
+    "output": "o1",
+    "output_label": "chiroq",
+    "expected_formula": "x ↔ y"
+  },
+  "source_refs": [
+    "M04-S21",
+    "M04-S22",
+    "M04-L-TAB-3.3.1",
+    "M04-L-FIG-3.3.6"
+  ]
+}

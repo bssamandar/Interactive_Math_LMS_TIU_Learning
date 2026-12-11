@@ -1,0 +1,79 @@
+{
+  "id": "M04-IC-08",
+  "type": "circuit-sim",
+  "title": "To'liq jamlovchi = 2 ta yarim jamlovchi + OR",
+  "purpose": "x, y va oldingi ko'chirish c ni almashtiring: ikki yarim jamlovchining ko'chirishlari hech qachon bir vaqtda 1 bo'lmaydi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "c"
+    ],
+    "gates": [
+      {
+        "id": "s1",
+        "type": "XOR",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "1-YJ: x ⊕ y"
+      },
+      {
+        "id": "c1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "1-YJ: xy"
+      },
+      {
+        "id": "s2",
+        "type": "XOR",
+        "in": [
+          "s1",
+          "c"
+        ],
+        "label": "2-YJ: s"
+      },
+      {
+        "id": "c2",
+        "type": "AND",
+        "in": [
+          "s1",
+          "c"
+        ],
+        "label": "2-YJ: (x ⊕ y)c"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "c1",
+          "c2"
+        ],
+        "label": "c(i+1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "s2",
+        "label": "s",
+        "expected_formula": "x ⊕ y ⊕ c"
+      },
+      {
+        "id": "o1",
+        "label": "c(i+1)",
+        "expected_formula": "(x ∧ y) ∨ (x ∧ c) ∨ (y ∧ c)"
+      }
+    ]
+  },
+  "source_refs": [
+    "M04-S31",
+    "M04-S32",
+    "M04-S33",
+    "M04-L-TAB-3.3.4",
+    "M04-L-FIG-3.3.9"
+  ]
+}

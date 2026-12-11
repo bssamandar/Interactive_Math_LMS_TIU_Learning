@@ -223,24 +223,184 @@
     }
   }
 
+  // ------------------------------------------------------------ circuit model + diagram (modules 3–4)
+  // cfg: {inputs: [x, y], gates: [{id, type: NOT|AND|OR|XOR|NAND|NOR, in: [...], label}], output: id | outputs: [{id, label}]}
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs = {}, ...kids) => {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, v);
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return e;
+  };
+  const GATE_FN = { NOT: (a) => !a[0], AND: (a) => a.every(Boolean), OR: (a) => a.some(Boolean), XOR: (a) => a.reduce((p, q) => p !== q),
+    NAND: (a) => !a.every(Boolean), NOR: (a) => !a.some(Boolean), BUF: (a) => a[0] };
+  const GATE_UZ = { NOT: 'Invertor', AND: 'VA', OR: 'YOKI', XOR: 'XOR', NAND: 'NAND', NOR: 'NOR', BUF: 'BUF' };
+  function circuitOutputs(cfg) {
+    return cfg.outputs || [{ id: cfg.output, label: cfg.output_label || 'F' }];
+  }
+  function circuitEval(cfg, env) {
+    const memo = {};
+    const val = (id) => {
+      if (id in env) return env[id];
+      if (id in memo) return memo[id];
+      const g = cfg.gates.find((x) => x.id === id);
+      if (!g) throw new Error('circuit: unknown node ' + id);
+      return (memo[id] = GATE_FN[g.type](g.in.map(val)));
+    };
+    const out = {};
+    for (const g of cfg.gates) out[g.id] = val(g.id);
+    return out;
+  }
+  function circuitDiagram(cfg, values) {
+    const gates = cfg.gates, byId = Object.fromEntries(gates.map((g) => [g.id, g]));
+    const depth = {};
+    const d = (id) => { if (cfg.inputs.includes(id)) return 0; if (id in depth) return depth[id]; return (depth[id] = 1 + Math.max(...byId[id].in.map(d))); };
+    gates.forEach((g) => d(g.id));
+    const maxD = Math.max(1, ...Object.values(depth));
+    const cols = Array.from({ length: maxD + 1 }, () => []);
+    cols[0] = cfg.inputs.slice();
+    gates.forEach((g) => cols[depth[g.id]].push(g.id));
+    const GW = 46, colW = 120, rowH = 62, padL = 46, padT = 24;
+    const gh = (g) => Math.max(34, 14 * g.in.length + 6);
+    const pos = {};
+    // barycentric ordering, then stacking
+    cols.forEach((c, ci) => {
+      if (ci > 0) {
+        const bc = (id) => { const ys = byId[id].in.map((s) => (pos[s] ? pos[s].y : 0)); return ys.reduce((a, b) => a + b, 0) / ys.length; };
+        c.sort((p, q) => bc(p) - bc(q));
+      }
+      let y = padT;
+      c.forEach((id) => {
+        const hgt = ci === 0 ? 0 : gh(byId[id]);
+        const want = ci === 0 ? y : Math.max(y, byId[id].in.map((s) => pos[s].y).reduce((a, b) => a + b, 0) / byId[id].in.length - hgt / 2);
+        pos[id] = { x: ci === 0 ? padL : padL + ci * colW - GW, y: ci === 0 ? want : want + hgt / 2, h: hgt, top: want };
+        y = (ci === 0 ? want : want + hgt) + (ci === 0 ? rowH * 0.75 : 18);
+      });
+    });
+    const outs = circuitOutputs(cfg);
+    const labLen = Math.max(...outs.map((o) => (o.label || '').length + (values ? 4 : 0)));
+    const W = padL + maxD * colW + 30 + 8 * labLen, H = Math.max(...Object.values(pos).map((p) => (p.top || p.y) + (p.h || 0))) + padT + 10;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'circuit-svg', role: 'img', 'aria-label': 'Mantiqiy sxema' });
+    const wcls = (id) => (values ? (values[id] ? 'wire w1' : 'wire w0') : 'wire');
+    const outX = (id) => (cfg.inputs.includes(id) ? pos[id].x : pos[id].x + GW + (/^(NOT|NAND|NOR)$/.test(byId[id].type) ? 8 : 0));
+    // wires
+    // long wires that would cross a gate in an intermediate column detour along a free lane below the gates
+    const colOf = (id) => (cfg.inputs.includes(id) ? 0 : depth[id]);
+    const bottom = Math.max(...gates.map((g) => pos[g.id].top + pos[g.id].h));
+    let lane = 0;
+    const blocked = (y, c0, c1) => gates.some((g) => depth[g.id] > c0 && depth[g.id] < c1 && y > pos[g.id].top - 5 && y < pos[g.id].top + pos[g.id].h + 5);
+    function route(sx, sy, c0, c1, mx, ty, tx) {
+      if (!blocked(sy, c0, c1)) return `M${sx},${sy} H${mx} V${ty} H${tx}`;
+      const ly = bottom + 14 + 12 * lane, jx = sx + 8 + 5 * (lane % 4);
+      lane++;
+      return `M${sx},${sy} H${jx} V${ly} H${mx} V${ty} H${tx}`;
+    }
+    // every wire entering a column gets its own vertical channel in the gap before that column
+    const chan = {};
+    cols.forEach((c, ci) => {
+      if (!ci) return;
+      const ws = [];
+      c.forEach((id) => byId[id].in.forEach((src, k) => ws.push([id, k, pos[src].y])));
+      ws.sort((a, b) => a[2] - b[2]);
+      const left = padL + (ci - 1) * colW + 12, right = padL + ci * colW - GW - 10;
+      ws.forEach((w, i) => { chan[w[0] + ':' + w[1]] = ws.length === 1 ? (left + right) / 2 : left + ((right - left) * i) / (ws.length - 1); });
+    });
+    gates.forEach((g) => {
+      const p = pos[g.id];
+      g.in.forEach((src, k) => {
+        const ty = p.top + (p.h * (k + 1)) / (g.in.length + 1);
+        const sx = outX(src), sy = pos[src].y;
+        const inset = g.type === 'OR' || g.type === 'NOR' || g.type === 'XOR' ? 6 : 0;
+        const mx = chan[g.id + ':' + k];
+        svg.append(sv('path', { d: route(sx, sy, colOf(src), depth[g.id], mx, ty, p.x + inset), class: wcls(src), fill: 'none' }));
+        if (cfg.inputs.includes(src) || gates.filter((o) => o.in.includes(src)).length > 1) svg.append(sv('circle', { cx: mx, cy: sy, r: 2.2, class: 'dot' }));
+      });
+    });
+    // inputs
+    cfg.inputs.forEach((v) => {
+      const p = pos[v];
+      svg.append(sv('text', { x: p.x - 8, y: p.y + 4, 'text-anchor': 'end', class: 'pin' }, v + (values ? ` = ${values[v] ? 1 : 0}` : '')));
+    });
+    // gates
+    gates.forEach((g) => {
+      const p = pos[g.id], x = p.x, t = p.top, hh = p.h, cy = t + hh / 2;
+      const grp = sv('g', { class: 'g ' + (values ? (values[g.id] ? 'on' : 'off') : '') });
+      const bubble = () => grp.append(sv('circle', { cx: x + GW + 4, cy, r: 4, class: 'body' }));
+      if (g.type === 'NOT' || g.type === 'BUF') {
+        grp.append(sv('path', { d: `M${x},${cy - 14} L${x + GW - 4},${cy} L${x},${cy + 14} Z`, class: 'body' }));
+        if (g.type === 'NOT') grp.append(sv('circle', { cx: x + GW, cy, r: 4, class: 'body' }));
+      } else if (g.type === 'AND' || g.type === 'NAND') {
+        grp.append(sv('path', { d: `M${x},${t} H${x + GW / 2} A${GW / 2},${hh / 2} 0 0 1 ${x + GW / 2},${t + hh} H${x} Z`, class: 'body' }));
+        if (g.type === 'NAND') bubble();
+      } else {
+        grp.append(sv('path', { d: `M${x},${t} Q${x + GW * 0.55},${t} ${x + GW},${cy} Q${x + GW * 0.55},${t + hh} ${x},${t + hh} Q${x + 12},${cy} ${x},${t} Z`, class: 'body' }));
+        if (g.type === 'XOR') grp.append(sv('path', { d: `M${x - 6},${t} Q${x + 6},${cy} ${x - 6},${t + hh}`, class: 'body', fill: 'none' }));
+        if (g.type === 'NOR') bubble();
+      }
+      if (g.label) grp.append(sv('text', { x: x + GW / 2, y: t - 4, 'text-anchor': 'middle', class: 'glabel' }, g.label));
+      svg.append(grp);
+    });
+    // outputs
+    outs.forEach((o) => {
+      const sx = outX(o.id), sy = pos[o.id].y;
+      const ex = W - 8 * labLen - 14;
+      svg.append(sv('path', { d: route(sx, sy, colOf(o.id), maxD + 1, ex - 8, sy, ex), class: wcls(o.id), fill: 'none' }));
+      svg.append(sv('text', { x: ex + 4, y: sy + 4, class: 'pin out' }, o.label + (values ? ` = ${values[o.id] ? 1 : 0}` : '')));
+    });
+    const H2 = Math.max(H, bottom + 14 + 12 * lane + 4);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H2}`); svg.setAttribute('height', H2);
+    return svg;
+  }
+
   // ------------------------------------------------------------ circuit-sim
   function circuitSim(el, cfg) {
-    const st = Object.fromEntries(cfg.inputs.map((v) => [v, true]));
+    const st = Object.fromEntries(cfg.inputs.map((v) => [v, cfg.initial ? !!cfg.initial[v] : true]));
     const view = h('div', { class: 'circuit' });
     el.append(view);
-    function val(id) {
-      if (id in st) return st[id];
-      const g = cfg.gates.find((x) => x.id === id);
-      const ins = g.in.map(val);
-      return { NOT: () => !ins[0], AND: () => ins.every(Boolean), OR: () => ins.some(Boolean), XOR: () => ins.reduce((a, b) => a !== b),
-        NAND: () => !ins.every(Boolean), NOR: () => !ins.some(Boolean) }[g.type]();
-    }
     function draw() {
+      const vals = Object.assign({}, st, circuitEval(cfg, st));
       view.innerHTML = '';
       view.append(h('div', { class: 'inputs' }, cfg.inputs.map((v) => h('button', { type: 'button', class: 'bit b' + (st[v] ? 1 : 0), onclick: () => { st[v] = !st[v]; draw(); } }, `${v} = ${st[v] ? 1 : 0}`))));
-      view.append(h('div', { class: 'gates' }, cfg.gates.map((g) => h('div', { class: 'gate ' + (val(g.id) ? 'on' : 'off') + (g.id === cfg.output ? ' out' : '') },
-        h('b', {}, g.type === 'NOT' ? 'Invertor' : g.type === 'AND' ? 'VA' : g.type === 'OR' ? 'YOKI' : g.type), h('span', {}, ` (${g.in.join(', ')}) → ${g.label} = ${val(g.id) ? 1 : 0}`)))));
-      view.append(h('div', { class: 'verdict ' + (val(cfg.output) ? 'good' : 'bad') }, `Chiqish: ${val(cfg.output) ? 1 : 0}`));
+      view.append(h('div', { class: 'diagram' }, circuitDiagram(cfg, vals)));
+      view.append(h('div', { class: 'gates' }, cfg.gates.map((g) => h('div', { class: 'gate ' + (vals[g.id] ? 'on' : 'off') },
+        h('b', {}, GATE_UZ[g.type] || g.type), h('span', {}, ` (${g.in.join(', ')}) → ${g.label || g.id} = ${vals[g.id] ? 1 : 0}`)))));
+      view.append(h('div', { class: 'outs' }, circuitOutputs(cfg).map((o) =>
+        h('div', { class: 'verdict ' + (vals[o.id] ? 'good' : 'bad') }, `Chiqish ${o.label}: ${vals[o.id] ? 1 : 0}`))));
+    }
+    draw();
+  }
+
+  // ------------------------------------------------------------ binary-adder (module 4): ripple-carry
+  function binaryAdder(el, cfg) {
+    const n = cfg.bits || 3;
+    const st = { x: (cfg.x || '0'.repeat(n)).split('').map(Number), y: (cfg.y || '0'.repeat(n)).split('').map(Number) };
+    const view = h('div', { class: 'adder' });
+    el.append(view);
+    const num = (a) => a.reduce((acc, b) => acc * 2 + b, 0);
+    function row(name) {
+      return h('div', { class: 'bitrow' }, h('span', { class: 'lbl' }, `${name} =`), st[name].map((b, i) =>
+        h('button', { type: 'button', class: 'bit b' + b, title: `${name}${n - 1 - i}`, onclick: () => { st[name][i] = 1 - b; draw(); } }, String(b))),
+        h('span', { class: 'hint' }, ` = ${num(st[name])}`));
+    }
+    function draw() {
+      const steps = [];
+      let c = 0;
+      for (let i = 0; i < n; i++) {
+        const xi = st.x[n - 1 - i], yi = st.y[n - 1 - i];
+        const half = i === 0;
+        const sum = xi + yi + (half ? 0 : c);
+        steps.push({ i, xi, yi, cin: half ? null : c, s: sum % 2, cout: sum >> 1, half });
+        c = sum >> 1;
+      }
+      const sbits = [c].concat(steps.slice().reverse().map((t) => t.s));
+      view.replaceChildren(row('x'), row('y'),
+        h('table', { class: 'tt adder-steps' },
+          h('tr', {}, ['razryad', 'jamlovchi', 'kirishlar', 's', 'ko‘chirish'].map((t) => h('th', {}, t))),
+          steps.map((t) => h('tr', {}, h('td', {}, String(t.i)), h('td', {}, t.half ? 'yarim' : 'to‘liq'),
+            h('td', { class: 'mono' }, t.half ? `x${t.i} + y${t.i} = ${t.xi} + ${t.yi}` : `x${t.i} + y${t.i} + c${t.i - 1} = ${t.xi} + ${t.yi} + ${t.cin}`),
+            h('td', {}, `s${t.i} = ${t.s}`), h('td', {}, `c${t.i} = ${t.cout}`)))),
+        h('div', { class: 'verdict good' }, `(${sbits.join('')})₂ = ${num(sbits)}  (${num(st.x)} + ${num(st.y)}); s${n} = c${n - 1} = ${c}`),
+        h('div', { class: 'hint' }, `${n} bitli qo‘shish: 1 ta yarim va ${n - 1} ta to‘liq jamlovchi.`));
     }
     draw();
   }
@@ -419,9 +579,9 @@
     'precedence-tree': precedenceTree, 'bit-calculator': bitCalculator, 'spec-checker': specChecker,
     'boolean-search-venn': booleanSearchVenn, 'puzzle-lab': puzzleLab, 'circuit-sim': circuitSim,
     'equivalence-chain': equivalenceChain, 'bool-function': boolFunction,
-    'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube,
+    'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube, 'binary-adder': binaryAdder,
   };
-  root.Components = { REGISTRY, h, formulaInput, tvCell,
+  root.Components = { REGISTRY, h, formulaInput, tvCell, circuitDiagram, circuitEval,
     mount(el, comp) {
       const fn = REGISTRY[comp.type];
       if (!fn) { el.append(h('div', { class: 'msg err' }, `Noma‘lum komponent: ${comp.type}`)); return; }

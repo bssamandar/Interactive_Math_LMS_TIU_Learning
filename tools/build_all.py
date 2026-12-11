@@ -44,7 +44,8 @@ def main() -> int:
                             "lessons": len(m["lessons"]), "exercises": m["stats"].get("exercises"),
                             "qa": m["stats"].get("qa")})
         else:
-            modules.append({"id": mid, "week": week, "title": f"{week}-mavzu", "status": "pending_sources"})
+            has_src = (ROOT / "restricted" / "sources" / mid).is_dir() or (ROOT / "authoring" / mid).is_dir()
+            modules.append({"id": mid, "week": week, "title": f"{week}-mavzu", "status": "in_preparation" if has_src else "pending_sources"})
     (out / "index.json").write_text(json.dumps({"course": COURSE, "department": DEPARTMENT, "modules": modules},
                                                ensure_ascii=False, indent=2) + "\n")
     if failed:

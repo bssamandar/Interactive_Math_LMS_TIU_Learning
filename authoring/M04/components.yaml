@@ -1,0 +1,172 @@
+# Interactive components used by M04 micro-lessons (widgets in lms/js/components.js).
+# circuit-sim: the LMS draws the gate network (SVG) and colours every wire by its current value;
+# the build verifies every output against `expected_formula` (logic notation) with the engine.
+M04-IC-01:
+  type: circuit-sim
+  title: "Uchta asosiy element"
+  purpose: "x va y ni almashtiring: inkorlovchi, YOKI va VA elementlarining chiqishlari bir vaqtda ko'rinadi."
+  config:
+    inputs: [x, y]
+    gates:
+      - {id: n1, type: NOT, in: [x], label: "x'"}
+      - {id: o1, type: OR, in: [x, y], label: "x + y"}
+      - {id: a1, type: AND, in: [x, y], label: "xy"}
+    outputs:
+      - {id: n1, label: "NOT", expected_formula: "¬x"}
+      - {id: o1, label: "OR", expected_formula: "x ∨ y"}
+      - {id: a1, label: "AND", expected_formula: "x ∧ y"}
+  source_refs: [M04-S07, M04-S08, M04-L-FIG-3.3.1]
+
+M04-IC-02:
+  type: circuit-sim
+  title: "xy + x'y sxemasi: aslida faqat y"
+  purpose: "Kirishlarni almashtirib, 4 elementli sxema chiqishi doim y ga teng ekanini kuzating (S13)."
+  config:
+    inputs: [x, y]
+    gates:
+      - {id: a1, type: AND, in: [x, y], label: "xy"}
+      - {id: n1, type: NOT, in: [x], label: "x'"}
+      - {id: a2, type: AND, in: [n1, y], label: "x'y"}
+      - {id: o1, type: OR, in: [a1, a2], label: "xy + x'y"}
+    output: o1
+    expected_formula: "y"
+  source_refs: [M04-S12, M04-S13, M04-L-FIG-3.3.3]
+
+M04-IC-03:
+  type: circuit-sim
+  title: "1-misol (b): x'(y + z')"
+  purpose: "Formuladan qurilgan sxema: chiqishdagi AND, uning kirishlari — inkorlovchi va OR."
+  config:
+    inputs: [x, y, z]
+    gates:
+      - {id: n1, type: NOT, in: [x], label: "x'"}
+      - {id: n2, type: NOT, in: [z], label: "z'"}
+      - {id: o1, type: OR, in: [y, n2], label: "y + z'"}
+      - {id: a1, type: AND, in: [n1, o1], label: "x'(y + z')"}
+    output: a1
+    expected_formula: "¬x ∧ (y ∨ ¬z)"
+  source_refs: [M04-S14, M04-S15, M04-L-EX-3.3-01, M04-L-FIG-3.3.4]
+
+M04-IC-04:
+  type: circuit-sim
+  title: "Ko'pchilik ovoz berish sxemasi"
+  purpose: "Uch a'zoning ovozini (x, y, z) almashtiring: taklif kamida ikki „ha” bilan qabul qilinadi."
+  config:
+    inputs: [x, y, z]
+    gates:
+      - {id: a1, type: AND, in: [x, y], label: "xy"}
+      - {id: a2, type: AND, in: [x, z], label: "xz"}
+      - {id: a3, type: AND, in: [y, z], label: "yz"}
+      - {id: o1, type: OR, in: [a1, a2, a3], label: "xy + xz + yz"}
+    output: o1
+    expected_formula: "(x ∧ y) ∨ (x ∧ z) ∨ (y ∧ z)"
+  source_refs: [M04-S19, M04-S20, M04-L-EX-3.3-02, M04-L-FIG-3.3.5]
+
+M04-IC-05:
+  type: circuit-sim
+  title: "Ikki kalitli chiroq"
+  purpose: "Istalgan kalitni bosing — chiroq holati o'zgaradi. Yuqori AND „ikkalasi yopiq”, pastki AND „ikkalasi ochiq” holatini taniydi."
+  config:
+    inputs: [x, y]
+    gates:
+      - {id: a1, type: AND, in: [x, y], label: "xy"}
+      - {id: n1, type: NOT, in: [x], label: "x'"}
+      - {id: n2, type: NOT, in: [y], label: "y'"}
+      - {id: a2, type: AND, in: [n1, n2], label: "x'y'"}
+      - {id: o1, type: OR, in: [a1, a2], label: "F"}
+    output: o1
+    output_label: "chiroq"
+    expected_formula: "x ↔ y"
+  source_refs: [M04-S21, M04-S22, M04-L-TAB-3.3.1, M04-L-FIG-3.3.6]
+
+M04-IC-06:
+  type: circuit-sim
+  title: "Uch kalitli chiroq"
+  purpose: "Har bir kalit chiroq holatini almashtiradi: chiroq yopiq kalitlar soni toq bo'lganda yonadi."
+  config:
+    inputs: [x, y, z]
+    gates:
+      - {id: nx, type: NOT, in: [x], label: "x'"}
+      - {id: ny, type: NOT, in: [y], label: "y'"}
+      - {id: nz, type: NOT, in: [z], label: "z'"}
+      - {id: m1, type: AND, in: [x, y, z], label: "xyz"}
+      - {id: m2, type: AND, in: [x, ny, nz], label: "xy'z'"}
+      - {id: m3, type: AND, in: [nx, y, nz], label: "x'yz'"}
+      - {id: m4, type: AND, in: [nx, ny, z], label: "x'y'z"}
+      - {id: o1, type: OR, in: [m1, m2, m3, m4], label: "F"}
+    output: o1
+    output_label: "chiroq"
+    expected_formula: "x ⊕ y ⊕ z"
+  source_refs: [M04-S23, M04-S24, M04-L-TAB-3.3.2, M04-L-FIG-3.3.7]
+
+M04-IC-07:
+  type: circuit-sim
+  title: "Yarim jamlovchi (ko'p chiqishli sxema)"
+  purpose: "x va y bitlarini qo'shing: s — yig'indi biti, c — ko'chirish biti; xy ikki joyda ishlatiladi."
+  config:
+    inputs: [x, y]
+    gates:
+      - {id: o1, type: OR, in: [x, y], label: "x + y"}
+      - {id: a1, type: AND, in: [x, y], label: "xy"}
+      - {id: n1, type: NOT, in: [a1], label: "(xy)'"}
+      - {id: a2, type: AND, in: [o1, n1], label: "s"}
+    outputs:
+      - {id: a2, label: "s", expected_formula: "x ⊕ y"}
+      - {id: a1, label: "c", expected_formula: "x ∧ y"}
+  source_refs: [M04-S29, M04-S30, M04-L-TAB-3.3.3, M04-L-FIG-3.3.8]
+
+M04-IC-08:
+  type: circuit-sim
+  title: "To'liq jamlovchi = 2 ta yarim jamlovchi + OR"
+  purpose: "x, y va oldingi ko'chirish c ni almashtiring: ikki yarim jamlovchining ko'chirishlari hech qachon bir vaqtda 1 bo'lmaydi."
+  config:
+    inputs: [x, y, c]
+    gates:
+      - {id: s1, type: XOR, in: [x, y], label: "1-YJ: x ⊕ y"}
+      - {id: c1, type: AND, in: [x, y], label: "1-YJ: xy"}
+      - {id: s2, type: XOR, in: [s1, c], label: "2-YJ: s"}
+      - {id: c2, type: AND, in: [s1, c], label: "2-YJ: (x ⊕ y)c"}
+      - {id: o1, type: OR, in: [c1, c2], label: "c(i+1)"}
+    outputs:
+      - {id: s2, label: "s", expected_formula: "x ⊕ y ⊕ c"}
+      - {id: o1, label: "c(i+1)", expected_formula: "(x ∧ y) ∨ (x ∧ c) ∨ (y ∧ c)"}
+  source_refs: [M04-S31, M04-S32, M04-S33, M04-L-TAB-3.3.4, M04-L-FIG-3.3.9]
+
+M04-IC-09:
+  type: binary-adder
+  title: "Uch bitli jamlovchi: razryadma-razryad"
+  purpose: "x va y bitlarini bosib o'zgartiring: har bir razryadda qaysi jamlovchi ishlashi, s va ko'chirish ko'rinadi (5-misol: 110 + 011)."
+  config:
+    bits: 3
+    x: "110"
+    y: "011"
+  source_refs: [M04-S34, M04-S35, M04-L-EX-3.3-05, M04-L-FIG-3.3.10]
+
+M04-IC-10:
+  type: circuit-sim
+  title: "Aqlli issiqxona: sug'orish"
+  purpose: "Tuproq quruq (x), kechki payt (y), yomg'ir (z) va qo'lda yoqish tugmasi (m): nasos qachon ishlaydi?"
+  config:
+    inputs: [x, y, z, m]
+    gates:
+      - {id: n1, type: NOT, in: [z], label: "z'"}
+      - {id: a1, type: AND, in: [x, y, n1], label: "xyz'"}
+      - {id: o1, type: OR, in: [a1, m], label: "F"}
+    output: o1
+    output_label: "nasos"
+    expected_formula: "(x ∧ y ∧ ¬z) ∨ m"
+  source_refs: [M04-S39, M04-S40, M04-L-3.3.6]
+
+M04-IC-11:
+  type: circuit-sim
+  title: "Faqat NAND: x + y"
+  purpose: "Uchta NAND elementi YOKI elementini almashtiradi: x + y = (x | x) | (y | y)."
+  config:
+    inputs: [x, y]
+    gates:
+      - {id: n1, type: NAND, in: [x, x], label: "x'"}
+      - {id: n2, type: NAND, in: [y, y], label: "y'"}
+      - {id: n3, type: NAND, in: [n1, n2], label: "x + y"}
+    output: n3
+    expected_formula: "x ∨ y"
+  source_refs: [M04-S41]

@@ -1,0 +1,57 @@
+{
+  "id": "M04-IC-03",
+  "type": "circuit-sim",
+  "title": "1-misol (b): x'(y + z')",
+  "purpose": "Formuladan qurilgan sxema: chiqishdagi AND, uning kirishlari — inkorlovchi va OR.",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "z"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NOT",
+        "in": [
+          "x"
+        ],
+        "label": "x'"
+      },
+      {
+        "id": "n2",
+        "type": "NOT",
+        "in": [
+          "z"
+        ],
+        "label": "z'"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "y",
+          "n2"
+        ],
+        "label": "y + z'"
+      },
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "n1",
+          "o1"
+        ],
+        "label": "x'(y + z')"
+      }
+    ],
+    "output": "a1",
+    "expected_formula": "¬x ∧ (y ∨ ¬z)"
+  },
+  "source_refs": [
+    "M04-S14",
+    "M04-S15",
+    "M04-L-EX-3.3-01",
+    "M04-L-FIG-3.3.4"
+  ]
+}

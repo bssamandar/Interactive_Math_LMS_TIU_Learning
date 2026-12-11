@@ -1,8 +1,8 @@
 <!-- Generated from 2-mavzu_Mantiqiy_ekvivalentlik_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
 
-## 1.1-§. Mulohazalar teng kuchliligi <a id="M02-L-1.1"></a>
+## 1.3-§. Mulohazalar teng kuchliligi <a id="M02-L-1.3"></a>
 
-### 1.1.1 Kirish <a id="M02-L-1.1.1"></a>
+### 1.3.1 Kirish <a id="M02-L-1.3.1"></a>
 
 Matematik isbotda qo‘llaniladigan muhim bosqichlardan biri — biror mulohaza shu bilan bir xil rostlik qiymatiga ega bo‘lgan boshqa mulohaza bilan almashtirishdir. Shu sababli, berilgan murakkab mulohaza bilan bir xil rostlik qiymatiga ega bo‘lgan mulohazalarni hosil qiluvchi usullar matematik argumentlarni qurishda keng qo‘llaniladi. E’tibor bering, biz “murakkab mulohaza” atamasini mantiqiy operatorlar yordamida mulohaza o‘zgaruvchilardan tuzilgan ifodani anglatish uchun ishlatamiz, masalan, $p \land q$.
 
@@ -17,22 +17,22 @@ Biz muhokamani murakkab mulohazalarni ularning mumkin bo‘lgan rostlik qiymatla
 
 Tavtologiyalar va ziddiyatlar matematik mulohazalarda ko‘pincha muhim ahamiyatga ega. 1-misol ushbu turdagi murakkab mulohazalarni ko‘rsatadi.
 
-<a id="M02-L-EX-1.1-01"></a>
+<a id="M02-L-EX-1.3-01"></a>
 **MISOL 1**
 
-Biz faqat bitta mulohaza o‘zgaruvchi yordamida tavtologiya va ziddiyat misollarini qurishimiz mumkin. 1.1.1-jadvalda ko‘rsatilgan $p \lor \neg p$ va $p \land \neg p$ ning rostlik jadvallarini ko‘rib chiqamiz. $p \lor \neg p$ har doim rost bo‘lgani uchun u tavtologiyadir. $p \land \neg p$ esa har doim yolg‘on bo‘lgani uchun ziddiyatdir. ∎
+Biz faqat bitta mulohaza o‘zgaruvchi yordamida tavtologiya va ziddiyat misollarini qurishimiz mumkin. 1.3.1-jadvalda ko‘rsatilgan $p \lor \neg p$ va $p \land \neg p$ ning rostlik jadvallarini ko‘rib chiqamiz. $p \lor \neg p$ har doim rost bo‘lgani uchun u tavtologiyadir. $p \land \neg p$ esa har doim yolg‘on bo‘lgani uchun ziddiyatdir. ∎
 
 ---
 
-<a id="M02-L-TAB-1.1.1"></a>
-*Jadval 1.1.1: Tavtologiya va Ziddiyatga Misollar*
+<a id="M02-L-TAB-1.3.1"></a>
+*Jadval 1.3.1: Tavtologiya va Ziddiyatga Misollar*
 
 | $p$ | $\neg p$ | $p \lor \neg p$ | $p \land \neg p$ |
 |:---:|:--------:|:---------------:|:----------------:|
 |  T  |    F     |        T        |        F         |
 |  F  |    T     |        T        |        F         |
 
-### 1.1.2 Mantiqiy teng kuchlilik <a id="M02-L-1.1.2"></a>
+### 1.3.2 Mantiqiy teng kuchlilik <a id="M02-L-1.3.2"></a>
 
 Barcha mumkin bo‘lgan holatlarda bir xil rostlik qiymatlariga ega bo‘lgan murakkab mulohazalar *mantiqiy ekvivalent* deyiladi. Ushbu tushunchani quyidagicha ham aniqlash mumkin.
 
@@ -45,26 +45,26 @@ Barcha mumkin bo‘lgan holatlarda bir xil rostlik qiymatlariga ega bo‘lgan mu
 
 ***Eslatma:*** $\equiv$ belgisi mantiqiy bog‘lovchi emas, va $p \equiv q$ murakkab mulohaza emas, balki $p \leftrightarrow q$ tavtologiya ekanligini bildiruvchi ifodadir. Ba’zan $\Leftrightarrow$ belgisi ham $\equiv$ o‘rnida mantiqiy ekvivalentlikni ifodalash uchun ishlatiladi.
 
-Ikki murakkab mulohazaning ekvivalent yoki ekvivalent emasligini aniqlashning bir usuli — rostlik jadvalidan foydalanishdir. Xususan, $p$ va $q$ murakkab mulohazalari ekvivalent bo‘ladi, faqat va faqat ularning rostlik qiymatlarini beruvchi ustunlar bir xil bo‘lsa. 2-misol ushbu usul yordamida juda muhim va foydali mantiqiy ekvivalentlikni ko‘rsatadi, ya’ni $\neg(p \lor q)$ ning $\neg p \land \neg q$ bilan ekvivalentligini. Ushbu mantiqiy ekvivalentlik XIX asr o‘rtalarida yashagan ingliz matematigi Augustus De Morgan nomi bilan atalgan *De Morgan qonunlari* dan biridir (1.1.2-jadvalga qarang).
+Ikki murakkab mulohazaning ekvivalent yoki ekvivalent emasligini aniqlashning bir usuli — rostlik jadvalidan foydalanishdir. Xususan, $p$ va $q$ murakkab mulohazalari ekvivalent bo‘ladi, faqat va faqat ularning rostlik qiymatlarini beruvchi ustunlar bir xil bo‘lsa. 2-misol ushbu usul yordamida juda muhim va foydali mantiqiy ekvivalentlikni ko‘rsatadi, ya’ni $\neg(p \lor q)$ ning $\neg p \land \neg q$ bilan ekvivalentligini. Ushbu mantiqiy ekvivalentlik XIX asr o‘rtalarida yashagan ingliz matematigi Augustus De Morgan nomi bilan atalgan *De Morgan qonunlari* dan biridir (1.3.2-jadvalga qarang).
 
-<a id="M02-L-TAB-1.1.2"></a>
-*Jadval 1.1.2: De Morgan qonunlari*
+<a id="M02-L-TAB-1.3.2"></a>
+*Jadval 1.3.2: De Morgan qonunlari*
 
 | $\neg(p \land q) \equiv \neg p \lor \neg q$ |
 |:-------------------------------------------:|
 | $\neg(p \lor q) \equiv \neg p \land \neg q$ |
 
-<a id="M02-L-EX-1.1-02"></a>
+<a id="M02-L-EX-1.3-02"></a>
 **MISOL 2**
 
 $\neg(p \lor q)$ va $\neg p \land \neg q$ mantiqiy ekvivalent ekanligini ko‘rsating.
 
-*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvallari 1.1.3-jadvalda keltirilgan. $\neg(p \lor q)$ va $\neg p \land \neg q$ mulohazalarining rostlik qiymatlari $p$ va $q$ ning barcha mumkin bo‘lgan qiymatlar kombinatsiyalarida bir xil bo‘lganligi sababli, $\neg(p \lor q) \leftrightarrow (\neg p \land \neg q)$ tavtologiya bo‘ladi va bu murakkab mulohazalar mantiqiy ekvivalent hisoblanadi. ∎
+*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvallari 1.3.3-jadvalda keltirilgan. $\neg(p \lor q)$ va $\neg p \land \neg q$ mulohazalarining rostlik qiymatlari $p$ va $q$ ning barcha mumkin bo‘lgan qiymatlar kombinatsiyalarida bir xil bo‘lganligi sababli, $\neg(p \lor q) \leftrightarrow (\neg p \land \neg q)$ tavtologiya bo‘ladi va bu murakkab mulohazalar mantiqiy ekvivalent hisoblanadi. ∎
 
 ---
 
-<a id="M02-L-TAB-1.1.3"></a>
-*Jadval 1.1.3: $\neg(p \lor q)$ va $\neg p \land \neg q$ uchun rostlik jadvallari*
+<a id="M02-L-TAB-1.3.3"></a>
+*Jadval 1.3.3: $\neg(p \lor q)$ va $\neg p \land \neg q$ uchun rostlik jadvallari*
 
 | $p$ | $q$ | $p \lor q$ | $\neg(p \lor q)$ | $\neg p$ | $\neg q$ | $\neg p \land \neg q$ |
 |:---:|:---:|:----------:|:----------------:|:--------:|:--------:|:---------------------:|
@@ -75,17 +75,17 @@ $\neg(p \lor q)$ va $\neg p \land \neg q$ mantiqiy ekvivalent ekanligini ko‘rs
 
 Keyingi misol juda muhim ekvivalentlikni ko‘rsatadi. U shartli mulohazalarni inkor va dizyunksiya yordamida almashtirish imkonini beradi.
 
-<a id="M02-L-EX-1.1-03"></a>
+<a id="M02-L-EX-1.3-03"></a>
 **MISOL 3**
 
 $p \to q$ va $\neg p \lor q$ mantiqiy ekvivalent ekanligini ko‘rsating. (Bu *shartli–dizyunksiya ekvivalentligi* deb ataladi.)
 
-*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvali 1.1.4-jadvalda tuzilgan. $\neg p \lor q$ va $p \to q$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lgani sababli, ular mantiqiy ekvivalentdir. ∎
+*Yechim:* Ushbu murakkab mulohazalar uchun rostlik jadvali 1.3.4-jadvalda tuzilgan. $\neg p \lor q$ va $p \to q$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lgani sababli, ular mantiqiy ekvivalentdir. ∎
 
 ---
 
-<a id="M02-L-TAB-1.1.4"></a>
-*Jadval 1.1.4: $\neg p \lor q$ va $p \to q$ uchun rostlik jadvallari*
+<a id="M02-L-TAB-1.3.4"></a>
+*Jadval 1.3.4: $\neg p \lor q$ va $p \to q$ uchun rostlik jadvallari*
 
 | $p$ | $q$ | $\neg p$ | $\neg p \lor q$ | $p \to q$ |
 |:---:|:---:|:--------:|:---------------:|:---------:|
@@ -96,17 +96,17 @@ $p \to q$ va $\neg p \lor q$ mantiqiy ekvivalent ekanligini ko‘rsating. (Bu *s
 
 Endi biz uchta turli mulohaza o‘zgaruvchi $p$, $q$ va $r$ ni o‘z ichiga olgan ikkita murakkab mulohazaning mantiqiy ekvivalentligini ko‘rsatamiz. Bunday mantiqiy ekvivalentlikni rostlik jadvali yordamida aniqlash uchun sakkizta satr kerak bo‘ladi, chunki bu uch o‘zgaruvchining barcha mumkin bo‘lgan rostlik qiymatlari kombinatsiyalariga mos keladi. Ushbu kombinatsiyalarni biz $p$, $q$ va $r$ ning rostlik qiymatlarini ketma-ket yozish orqali ifodalaymiz. Bu sakkiz kombinatsiya: TTT, TTF, TFT, TFF, FTT, FTF, FFT va FFF. Rostlik jadvalida satrlarni ko‘rsatishda biz shu tartibdan foydalanamiz. E’tibor bering, har bir qo‘shimcha mulohaza o‘zgaruvchi uchun murakkab mulohazalar ekvivalentligini ko‘rsatishda jadval satrlari soni ikki baravar oshadi. Masalan, to‘rtta o‘zgaruvchi ishtirok etsa, 16 ta satr kerak bo‘ladi. Umuman olganda, agar murakkab mulohaza $n$ ta mulohaza o‘zgaruvchini o‘z ichiga olsa, $2^n$ ta satr talab qilinadi. $2^n$ ning tez o‘sishi sababli, mantiqiy ekvivalentliklarni aniqlash uchun yanada samaraliroq usullar zarur bo‘ladi, masalan, oldindan ma’lum bo‘lgan ekvivalentliklardan foydalanish. Bu usul keyinroq muhokama qilinadi.
 
-<a id="M02-L-EX-1.1-04"></a>
+<a id="M02-L-EX-1.3-04"></a>
 **MISOL 4**
 
 $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ mantiqiy ekvivalent ekanligini ko‘rsating. Bu dizyunksiyaning kon’yunksiyaga nisbatan distributiv qonunidir.
 
-***Yechim:*** Ushbu murakkab mulohazalar uchun rostlik jadvali 1.1.5-jadvalda tuzilgan. $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lganligi sababli, ular mantiqiy ekvivalentdir. ∎
+***Yechim:*** Ushbu murakkab mulohazalar uchun rostlik jadvali 1.3.5-jadvalda tuzilgan. $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lganligi sababli, ular mantiqiy ekvivalentdir. ∎
 
 ---
 
-<a id="M02-L-TAB-1.1.5"></a>
-*Jadval 1.1.5: $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ ning mantiqiy ekvivalentligini ko‘rsatish*
+<a id="M02-L-TAB-1.3.5"></a>
+*Jadval 1.3.5: $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ ning mantiqiy ekvivalentligini ko‘rsatish*
 
 | $p$ | $q$ | $r$ | $q \land r$ | $p \lor (q \land r)$ | $p \lor q$ | $p \lor r$ | $(p \lor q) \land (p \lor r)$ |
 |:---:|:---:|:---:|:-----------:|:--------------------:|:----------:|:----------:|:-----------------------------:|
@@ -119,8 +119,8 @@ $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ mantiqiy ekvivalent ekanli
 |  F  |  F  |  T  |      F      |          F           |     F      |     T      |               F               |
 |  F  |  F  |  F  |      F      |          F           |     F      |     F      |               F               |
 
-<a id="M02-L-TAB-1.1.6"></a>
-*Jadval 1.1.6: Mantiqiy ekvivalentliklar*
+<a id="M02-L-TAB-1.3.6"></a>
+*Jadval 1.3.6: Mantiqiy ekvivalentliklar*
 
 | **Ekvivalentlik**                                                                                                | **Nomi**                        |
 |:-----------------------------------------------------------------------------------------------------------------|:--------------------------------|
@@ -135,10 +135,10 @@ $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ mantiqiy ekvivalent ekanli
 | $p \lor (p \land q) \equiv p$ $p \land (p \lor q) \equiv p$                                                      | Absorbsiya qonunlari            |
 | $p \lor \neg p \equiv \mathrm{T}$ $p \land \neg p \equiv \mathrm{F}$                                             | Inkor qonunlari                 |
 
-1.1.6-jadvalda ba’zi muhim ekvivalentliklar keltirilgan. Bu ekvivalentliklarda $\mathrm{T}$ har doim rost bo‘lgan murakkab mulohaza, $\mathrm{F}$ esa har doim yolg‘on bo‘lgan murakkab mulohaza bildiradi. Shuningdek, shartli va ikki tomonlama shartli mulohazalarga oid foydali ekvivalentliklar mos ravishda 1.1.7 va 1.1.8-jadvallarda keltirilgan. O‘quvchidan 1.1.6–1.1.8-jadvallardagi ekvivalentliklarni mashqlarda tekshirish so‘raladi.
+1.3.6-jadvalda ba’zi muhim ekvivalentliklar keltirilgan. Bu ekvivalentliklarda $\mathrm{T}$ har doim rost bo‘lgan murakkab mulohaza, $\mathrm{F}$ esa har doim yolg‘on bo‘lgan murakkab mulohaza bildiradi. Shuningdek, shartli va ikki tomonlama shartli mulohazalarga oid foydali ekvivalentliklar mos ravishda 1.3.7 va 1.3.8-jadvallarda keltirilgan. O‘quvchidan 1.3.6–1.3.8-jadvallardagi ekvivalentliklarni mashqlarda tekshirish so‘raladi.
 
-<a id="M02-L-TAB-1.1.7"></a>
-*Jadval 1.1.7: Shartli mulohazalarga oid mantiqiy ekvivalentliklar*
+<a id="M02-L-TAB-1.3.7"></a>
+*Jadval 1.3.7: Shartli mulohazalarga oid mantiqiy ekvivalentliklar*
 
 |                                                      |
 |:-----------------------------------------------------|
@@ -152,8 +152,8 @@ $p \lor (q \land r)$ va $(p \lor q) \land (p \lor r)$ mantiqiy ekvivalent ekanli
 | $(p \to q) \lor (p \to r) \equiv p \to (q \lor r)$   |
 | $(p \to r) \lor (q \to r) \equiv (p \land q) \to r$  |
 
-<a id="M02-L-TAB-1.1.8"></a>
-*Jadval 1.1.8: Ikki tomonlama shartli mulohazalarga oid mantiqiy ekvivalentliklar*
+<a id="M02-L-TAB-1.3.8"></a>
+*Jadval 1.3.8: Ikki tomonlama shartli mulohazalarga oid mantiqiy ekvivalentliklar*
 
 |                                                                     |
 |:--------------------------------------------------------------------|
@@ -170,11 +170,11 @@ Ba’zan biz $p_1 \lor p_2 \lor \dots \lor p_n$ uchun $\bigvee_{j=1}^{n} p_j$ va
 \quad \text{va} \quad
 \neg\!\left(\bigwedge_{j=1}^{n} p_j\right) \equiv \bigvee_{j=1}^{n} \neg p_j.$$ $n$ ta o‘zgaruvchini o‘z ichiga olgan ikkita murakkab mulohazaning ekvivalentligini isbotlash uchun $2^n$ ta satrdan iborat rostlik jadvali talab qilinadi. (Har bir qo‘shimcha mulohaza o‘zgaruvchi qo‘shilganda satrlar soni ikki barobar ortadi. Bunday hisoblash masalalari haqida batafsil ma’lumot 6-bobda berilgan.) $n$ ortgani sari $2^n$ juda tez o‘sadi (qarang 3.2-bo‘lim), shu sababli o‘zgaruvchilar soni ko‘payganda rostlik jadvalidan foydalanish amaliy jihatdan noqulay bo‘lib qoladi. Bunday hollarda, oldindan ma’lum bo‘lgan mantiqiy ekvivalentliklardan foydalanish kabi boshqa usullar tezroq va qulayroq hisoblanadi. Bu qanday amalga oshirilishi ushbu bo‘limning keyingi qismida muhokama qilinadi.
 
-### 1.1.3 De Morgan qonunlaridan foydalanish <a id="M02-L-1.1.3"></a>
+### 1.3.3 De Morgan qonunlaridan foydalanish <a id="M02-L-1.3.3"></a>
 
 De Morgan [^1] qonunlari deb ataluvchi ikki mantiqiy ekvivalentlik ayniqsa muhimdir. Ular bizga kon’yunksiyani qanday inkor qilish va dizyunksiyani qanday inkor qilish kerakligini ko‘rsatadi. Xususan, $$\neg(p \lor q) \equiv \neg p \land \neg q$$ ekvivalentlik shuni bildiradiki, dizyunksiyaning inkori uning tarkibiy mulohazalari inkorlarining kon’yunksiyasidan hosil qilinadi. Xuddi shuningdek, $$\neg(p \land q) \equiv \neg p \lor \neg q$$ ekvivalentlik shuni bildiradiki, kon’yunksiyaning inkori uning tarkibiy mulohazalari inkorlarining dizyunksiyasidan hosil qilinadi. 5-misol De Morgan qonunlaridan foydalanishni ko‘rsatadi.
 
-<a id="M02-L-EX-1.1-05"></a>
+<a id="M02-L-EX-1.3-05"></a>
 **MISOL 5**
 
 De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini ifodalang: “Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” hamda “Sarvar konsertga boradi yoki Jaloliddin konsertga boradi.”
@@ -185,16 +185,16 @@ Endi $r$ ni “Sarvar konsertga boradi” va $s$ ni “Jaloliddin konsertga bora
 
 ---
 
-### 1.1.4 Yangi mantiqiy tengkuchliliklar tuzish <a id="M02-L-1.1.4"></a>
+### 1.3.4 Yangi mantiqiy tengkuchliliklar tuzish <a id="M02-L-1.3.4"></a>
 
-1.1.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek ilgari o‘rnatilgan boshqa ekvivalentliklar (masalan, 1.1.7 va 1.1.8-jadvallarda keltirilganlar) yangi mantiqiy ekvivalentliklarni qurishda qo‘llanilishi mumkin. Buning sababi shundaki, murakkab mulohaza ichidagi biror mulohaza unga mantiqan ekvivalent bo‘lgan boshqa murakkab mulohaza bilan almashtirish orqali asl murakkab mulohazaning rostlik qiymatini o‘zgartirmasdan saqlab qolish mumkin. Bu usul 6–8-misollarda ko‘rsatiladi, bu yerda agar $p$ va $q$ mantiqan ekvivalent, hamda $q$ va $r$ mantiqan ekvivalent bo‘lsa, u holda $p$ va $r$ ham mantiqan ekvivalent bo‘lishidan foydalaniladi.
+1.3.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek ilgari o‘rnatilgan boshqa ekvivalentliklar (masalan, 1.3.7 va 1.3.8-jadvallarda keltirilganlar) yangi mantiqiy ekvivalentliklarni qurishda qo‘llanilishi mumkin. Buning sababi shundaki, murakkab mulohaza ichidagi biror mulohaza unga mantiqan ekvivalent bo‘lgan boshqa murakkab mulohaza bilan almashtirish orqali asl murakkab mulohazaning rostlik qiymatini o‘zgartirmasdan saqlab qolish mumkin. Bu usul 6–8-misollarda ko‘rsatiladi, bu yerda agar $p$ va $q$ mantiqan ekvivalent, hamda $q$ va $r$ mantiqan ekvivalent bo‘lsa, u holda $p$ va $r$ ham mantiqan ekvivalent bo‘lishidan foydalaniladi.
 
-<a id="M02-L-EX-1.1-06"></a>
+<a id="M02-L-EX-1.3-06"></a>
 **MISOL 6**
 
 $\neg(p \to q)$ va $p \land \neg q$ mantiqan ekvivalent ekanligini ko‘rsating.
 
-*Yechim:* Bu murakkab mulohazalarning ekvivalentligini rostlik jadvali yordamida ko‘rsatish mumkin (4-misoldagi kabi). Darhaqiqat, buni qilish qiyin emas. Biroq, biz allaqachon ma’lum bo‘lgan mantiqiy ayniyatlardan foydalanib yangi mantiqiy ayniyatlarni qanday hosil qilish mumkinligini ko‘rsatmoqchimiz. Bu, ayniqsa, ko‘p o‘zgaruvchili murakkab mulohazalarning ekvivalentligini aniqlashda amaliy ahamiyatga ega. Shuning uchun, biz ushbu ekvivalentlikni 1.1.6-jadvaldagi ekvivalentliklardan birma-bir foydalanib, $\neg(p \to q)$ dan boshlab $p \land \neg q$ ga kelguncha isbotlaymiz. Quyidagi ekvivalentliklar mavjud: $$\begin{aligned}
+*Yechim:* Bu murakkab mulohazalarning ekvivalentligini rostlik jadvali yordamida ko‘rsatish mumkin (4-misoldagi kabi). Darhaqiqat, buni qilish qiyin emas. Biroq, biz allaqachon ma’lum bo‘lgan mantiqiy ayniyatlardan foydalanib yangi mantiqiy ayniyatlarni qanday hosil qilish mumkinligini ko‘rsatmoqchimiz. Bu, ayniqsa, ko‘p o‘zgaruvchili murakkab mulohazalarning ekvivalentligini aniqlashda amaliy ahamiyatga ega. Shuning uchun, biz ushbu ekvivalentlikni 1.3.6-jadvaldagi ekvivalentliklardan birma-bir foydalanib, $\neg(p \to q)$ dan boshlab $p \land \neg q$ ga kelguncha isbotlaymiz. Quyidagi ekvivalentliklar mavjud: $$\begin{aligned}
 \neg(p \to q) 
 &\equiv \neg(\neg p \lor q) 
 && \text{(3-misol)} \\
@@ -206,12 +206,12 @@ $\neg(p \to q)$ va $p \land \neg q$ mantiqan ekvivalent ekanligini ko‘rsating.
 
 ---
 
-<a id="M02-L-EX-1.1-07"></a>
+<a id="M02-L-EX-1.3-07"></a>
 **MISOL 7**
 
 $\neg\bigl(p \lor (\neg p \land q)\bigr)$ va $\neg p \land \neg q$ mantiqan ekvivalent ekanligini bir qator mantiqiy ekvivalentliklar yordamida ko‘rsating.
 
-*Yechim:* Biz 1.1.6-jadvaldagi ekvivalentliklardan birma-bir foydalanamiz, $\neg\bigl(p \lor (\neg p \land q)\bigr)$ dan boshlab va $\neg p \land \neg q$ ga kelguncha. (Eslatma: bu ekvivalentlikni rostlik jadvali yordamida ham osonlik bilan ko‘rsatish mumkin.) Quyidagi ekvivalentliklar mavjud: $$\begin{aligned}
+*Yechim:* Biz 1.3.6-jadvaldagi ekvivalentliklardan birma-bir foydalanamiz, $\neg\bigl(p \lor (\neg p \land q)\bigr)$ dan boshlab va $\neg p \land \neg q$ ga kelguncha. (Eslatma: bu ekvivalentlikni rostlik jadvali yordamida ham osonlik bilan ko‘rsatish mumkin.) Quyidagi ekvivalentliklar mavjud: $$\begin{aligned}
 &\neg\bigl(p \lor (\neg p \land q)\bigr)\\
 &\equiv \neg p \land \neg(\neg p \land q)
 && \text{(De Morgan qonuni)} \\
@@ -233,7 +233,7 @@ $\neg\bigl(p \lor (\neg p \land q)\bigr)$ va $\neg p \land \neg q$ mantiqan ekvi
 
 Shunday qilib, $\neg\bigl(p \lor (\neg p \land q)\bigr)$ va $\neg p \land \neg q$ mantiqan ekvivalentdir.
 
-<a id="M02-L-EX-1.1-08"></a>
+<a id="M02-L-EX-1.3-08"></a>
 **MISOL 8**
 
 $(p \land q) \to (p \lor q)$ tavtologiya ekanligini ko‘rsating.
@@ -256,13 +256,13 @@ $(p \land q) \to (p \lor q)$ tavtologiya ekanligini ko‘rsating.
 
 Tarixiy ma’lumot: [^2]
 
-### 1.1.5 Bajariluvchanlik <a id="M02-L-1.1.5"></a>
+### 1.3.5 Bajariluvchanlik <a id="M02-L-1.3.5"></a>
 
 Murakkab mulohaza *bajariluvchan* (satisfiable) deyiladi, agar uning o‘zgaruvchilariga shunday rostlik qiymatlari berish mumkin bo‘lsa-ki, u rost bo‘lsin (ya’ni, u tavtologiya yoki kontingensiya bo‘lsa). Agar bunday qiymatlar mavjud bo‘lmasa, ya’ni murakkab mulohaza barcha mumkin bo‘lgan rostlik qiymatlarida yolg‘on bo‘lsa, u *bajarilmaydigan* (unsatisfiable) deyiladi. E’tibor bering, murakkab mulohaza bajarilmaydigan bo‘lishi uchun uning inkori barcha mumkin bo‘lgan qiymatlarda rost bo‘lishi, ya’ni inkori tavtologiya bo‘lishi zarur va yetarli.
 
 Agar biz murakkab mulohazani rost qiladigan aniq bir rostlik qiymatlari to‘plamini topsak, u holda biz uning bajariluvchanligini ko‘rsatgan bo‘lamiz; bunday qiymatlar to‘plami ushbu bajariluvchanlik masalasining *yechimi* deb ataladi. Biroq, murakkab mulohaza bajarilmaydigan ekanligini ko‘rsatish uchun, uning o‘zgaruvchilariga berilishi mumkin bo‘lgan *har bir* rostlik qiymati uni yolg‘on qilishini ko‘rsatish zarur. Garchi murakkab mulohazaning bajariluvchan yoki yo‘qligini aniqlash uchun har doim rostlik jadvalidan foydalanish mumkin bo‘lsa-da, ko‘pincha bunga ehtiyoj yo‘q; 9-misol buni ko‘rsatadi.
 
-<a id="M02-L-EX-1.1-09"></a>
+<a id="M02-L-EX-1.3-09"></a>
 **MISOL 9**
 
 Quyidagi murakkab mulohazalarning bajariluvchan yoki bajarilmaydigan ekanligini aniqlang: $$(p \lor \neg q) \land (q \lor \neg r) \land (r \lor \neg p),$$ $$(p \lor q \lor r) \land (\neg p \lor \neg q \lor \neg r),$$ va $$(p \lor \neg q) \land (q \lor \neg r) \land (r \lor \neg p)
@@ -274,14 +274,14 @@ Nihoyat, $(p \vee \neg q) \wedge (q \vee \neg r) \wedge (r \vee \neg p) \wedge (
 
 ---
 
-### 1.1.6 Bajariluvchanlikning tatbiqlari <a id="M02-L-1.1.6"></a>
+### 1.3.6 Bajariluvchanlikning tatbiqlari <a id="M02-L-1.3.6"></a>
 
 Robototexnika, dasturiy ta’minotni sinash, sun’iy intellektni rejalashtirish, kompyuter yordamida loyihalash (CAD), mashina ko’rish, integral mikrosxemalarni loyihalash, jadvallashtirish, kompyuter tarmoqlari va genetika kabi turli sohalardagi ko’plab muammolar mulohazaviy bajariluvchanlik nuqtai nazaridan modellashtirilishi mumkin. Garchi aksariyat tatbiqlar juda murakkab va ushbu kitob doirasidan tashqarida bo’lsa-da, biz ikkita jumboqni bajariluvchanlik masalalari sifatida qanday modellashtirish mumkinligini ko’rsatib beramiz.
 
-<a id="M02-L-EX-1.1-10"></a>
+<a id="M02-L-EX-1.3-10"></a>
 **MISOL 10**
 
-**$n$-Ferz masalasi.** $n$-ferzlar masalasi $n \times n$ o‘lchamli shaxmat taxtasiga $n$ ta ferzni shunday joylashtirishni talab qiladi-ki, biror ferz boshqasiga hujum qila olmasin. Bu shuni anglatadiki, hech qaysi ikki ferz bir xil qatorda, bir xil ustunda yoki bir xil diagonalda joylashmasligi kerak. Sakkiz ferz masalasining bir yechimi 1.1.1-rasmda ko‘rsatilgan. (Sakkiz ferz masalasi 1848-yilda Max Bezzel tomonidan taklif etilgan va 1850-yilda Franz Nauck tomonidan to‘liq yechilgan. Biz 11.4-bo‘limda yana $n$-ferzlar masalasiga qaytamiz.)
+**$n$-Ferz masalasi.** $n$-ferzlar masalasi $n \times n$ o‘lchamli shaxmat taxtasiga $n$ ta ferzni shunday joylashtirishni talab qiladi-ki, biror ferz boshqasiga hujum qila olmasin. Bu shuni anglatadiki, hech qaysi ikki ferz bir xil qatorda, bir xil ustunda yoki bir xil diagonalda joylashmasligi kerak. Sakkiz ferz masalasining bir yechimi 1.3.1-rasmda ko‘rsatilgan. (Sakkiz ferz masalasi 1848-yilda Max Bezzel tomonidan taklif etilgan va 1850-yilda Franz Nauck tomonidan to‘liq yechilgan. Biz 11.4-bo‘limda yana $n$-ferzlar masalasiga qaytamiz.)
 
 ---
 
@@ -290,14 +290,14 @@ Robototexnika, dasturiy ta’minotni sinash, sun’iy intellektni rejalashtirish
 *[Chizma: `illustrations/` papkasidagi SVG — pastdagi rasm sarlavhasiga qarang]*
 </p>
 <p>
-<a id="M02-L-FIG-1.1.1"></a>
-*Rasm 1.1.1: Sakkiz ferz masalasining bir yechimi (<span class="math inline"><em>p</em>(<em>i</em>,<em>j</em>)</span>: <span class="math inline"><em>i</em></span>-qator, <span class="math inline"><em>j</em></span>-ustun).*
+<a id="M02-L-FIG-1.3.1"></a>
+*Rasm 1.3.1: Sakkiz ferz masalasining bir yechimi (<span class="math inline"><em>p</em>(<em>i</em>,<em>j</em>)</span>: <span class="math inline"><em>i</em></span>-qator, <span class="math inline"><em>j</em></span>-ustun).*
 </p>
 </figure>
 
 $n$-ferzlar masalasini bajariluvchanlik masalasi sifatida modellashtirish uchun biz $n^2$ ta o‘zgaruvchi kiritamiz: $p(i,j)$, bu yerda $i = 1,2,\dots,n$ va $j = 1,2,\dots,n$. Shaxmat taxtasidagi ferzlar joylashuvining ma’lum bir holati uchun $p(i,j)$ rost bo‘ladi, agar $i$-qator va $j$-ustundagi katakda ferz joylashgan bo‘lsa; aks holda u yolg‘on bo‘ladi.
 
-E’tibor bering, $(i,j)$ va $(i',j')$ kataklar bir xil diagonalda joylashgan bo‘ladi, agar $i + j = i' + j'$ yoki $i - j = i' - j'$ tengliklardan biri bajarilsa. 1.1.1-rasmda ko‘rsatilgan shaxmat taxtasida $p(6,2)$ va $p(2,1)$ rost, $p(3,4)$ va $p(5,4)$ esa yolg‘ondir.
+E’tibor bering, $(i,j)$ va $(i',j')$ kataklar bir xil diagonalda joylashgan bo‘ladi, agar $i + j = i' + j'$ yoki $i - j = i' - j'$ tengliklardan biri bajarilsa. 1.3.1-rasmda ko‘rsatilgan shaxmat taxtasida $p(6,2)$ va $p(2,1)$ rost, $p(3,4)$ va $p(5,4)$ esa yolg‘ondir.
 
 Hech qaysi ikki ferz bir xil qatorda bo‘lmasligi uchun har bir qatorda aynan bitta ferz bo‘lishi kerak. Har bir qatorda aynan bitta ferz borligini ko‘rsatish uchun, har bir qatorda kamida bitta ferz borligini va har bir qatorda ko‘pi bilan bitta ferz borligini tekshiramiz. Avvalo, $$\bigvee_{j=1}^{n} p(i,j)$$ ifodasi $i$-qatorida kamida bitta ferz borligini bildiradi. Shunda $$Q_1 = \bigwedge_{i=1}^{n} \bigvee_{j=1}^{n} p(i,j)$$ ifodasi har bir qatorda kamida bitta ferz borligini bildiradi.
 
@@ -331,10 +331,10 @@ Bularning barchasini birlashtirib, $n$-ferzlar masalasining yechimlari $p(i,j)$ 
 
 Ushbu va boshqa yondashuvlar yordamida $n \le 27$ uchun shaxmat taxtasiga $n$ ta ferzni bir-biriga hujum qilmaydigan tarzda joylashtirish usullari soni hisoblab chiqilgan. Masalan, $n=8$ bo‘lganda 92 ta yechim mavjud, $n=16$ bo‘lganda esa bu son 14 772 512 taga yetadi. (Batafsil ma’lumot uchun 2.4-bo‘limda muhokama qilingan OEISga qarang.) ∎
 
-<a id="M02-L-EX-1.1-11"></a>
+<a id="M02-L-EX-1.3-11"></a>
 **MISOL 11**
 
-**Sudoku.** Sudoku boshqotirmalari 9 $\times$ 9 o‘lchamli jadval asosida tuziladi; bu jadval 3 $\times$ 3 o‘lchamli to‘qqizta kichik kvadratga (bloklarga) bo‘lingan (1.1.2-rasmga qarang). Har bir boshqotirmada 81 ta katakning ba’zilariga (ular *berilganlar* deb ataladi) 1, 2, $\dots$, 9 sonlaridan biri yoziladi, qolgan kataklar esa bo‘sh qoladi. Masala shunday yechiladi-ki, har bir bo‘sh katakka son yoziladi va natijada har bir qator, har bir ustun hamda 3 $\times$ 3 o‘lchamli to‘qqizta blokning har birida 1 dan 9 gacha bo‘lgan barcha sonlar aynan bir martadan qatnashadi.
+**Sudoku.** Sudoku boshqotirmalari 9 $\times$ 9 o‘lchamli jadval asosida tuziladi; bu jadval 3 $\times$ 3 o‘lchamli to‘qqizta kichik kvadratga (bloklarga) bo‘lingan (1.3.2-rasmga qarang). Har bir boshqotirmada 81 ta katakning ba’zilariga (ular *berilganlar* deb ataladi) 1, 2, $\dots$, 9 sonlaridan biri yoziladi, qolgan kataklar esa bo‘sh qoladi. Masala shunday yechiladi-ki, har bir bo‘sh katakka son yoziladi va natijada har bir qator, har bir ustun hamda 3 $\times$ 3 o‘lchamli to‘qqizta blokning har birida 1 dan 9 gacha bo‘lgan barcha sonlar aynan bir martadan qatnashadi.
 
 E’tibor bering, faqat 9 $\times$ 9 jadval bilan cheklanib qolmasdan, Sudoku boshqotirmalari istalgan musbat butun $n$ uchun $n^2 \times n^2$ o‘lchamli jadval asosida ham tuzilishi mumkin; bunda jadval $n^2$ ta $n \times n$ o‘lchamli kichik bloklardan iborat bo‘ladi.
 
@@ -344,18 +344,18 @@ Sudoku mashhurligi 1980-yillarga borib taqaladi, u ilk bor Yaponiyada ommalashga
 
 Ko‘ngilochar maqsadlarda tuzilgan Sudoku boshqotirmalari yana ikkita muhim xususiyatga ega. Birinchidan, ularning aynan bitta yechimi mavjud bo‘ladi. Ikkinchidan, ularni faqat mantiqiy mulohaza yuritish orqali yechish mumkin, ya’ni kataklarga sonlarning barcha mumkin bo‘lgan joylashuvlarini tekshirib chiqish talab etilmaydi. Sudoku boshqotirmasi yechilayotganida, bo‘sh kataklarga sonlar oldindan ma’lum bo‘lgan qiymatlar asosida bosqichma-bosqich aniqlanadi.
 
-Masalan, 1.1.2-rasmdagi jadvalda 4 soni ikkinchi qatorda aynan bitta katakda joylashishi kerak. U yettita bo‘sh katakning qaysi birida bo‘lishini qanday aniqlaymiz? Avvalo, 4 soni ushbu qatorning birinchi uchta katagida ham, oxirgi uchta katagida ham bo‘la olmaydi, chunki u bu kataklar joylashgan 3 $\times$ 3 bloklarning har birida allaqachon mavjud. Shuningdek, 4 soni ushbu qatorning beshinchi katagida ham bo‘la olmaydi, chunki u to‘rtinchi qatordagi beshinchi ustunda allaqachon bor. Demak, 4 soni ikkinchi qatorning oltinchi katagida joylashishi kerak.
+Masalan, 1.3.2-rasmdagi jadvalda 4 soni ikkinchi qatorda aynan bitta katakda joylashishi kerak. U yettita bo‘sh katakning qaysi birida bo‘lishini qanday aniqlaymiz? Avvalo, 4 soni ushbu qatorning birinchi uchta katagida ham, oxirgi uchta katagida ham bo‘la olmaydi, chunki u bu kataklar joylashgan 3 $\times$ 3 bloklarning har birida allaqachon mavjud. Shuningdek, 4 soni ushbu qatorning beshinchi katagida ham bo‘la olmaydi, chunki u to‘rtinchi qatordagi beshinchi ustunda allaqachon bor. Demak, 4 soni ikkinchi qatorning oltinchi katagida joylashishi kerak.
 
 <figure>
 <p>
-<a id="M02-L-FIG-1.1.2"></a>
-*Rasm 1.1.2: 9 <span class="math inline">×</span> 9 o‘lchamli Sudoku boshqotirmasi.*
+<a id="M02-L-FIG-1.3.2"></a>
+*Rasm 1.3.2: 9 <span class="math inline">×</span> 9 o‘lchamli Sudoku boshqotirmasi.*
 </p>
 </figure>
 
 Mantiq va matematika asosida Sudoku boshqotirmalarini yechish uchun ko‘plab strategiyalar ishlab chiqilgan (masalan, \[Da10\] ga qarang). Bu yerda biz Sudoku boshqotirmalarini kompyuter yordamida yechishning usullaridan birini muhokama qilamiz; bu usul boshqotirmani mulohazaviy bajariluvchanlik masalasi sifatida modellashtirishga asoslanadi. Biz tasvirlaydigan model yordamida aniq Sudoku boshqotirmalarini bajariluvchanlik masalalarini yechish uchun yaratilgan dasturiy ta’minot orqali yechish mumkin. Hozirgi vaqtda Sudoku boshqotirmalarini shu usul bilan 10 millisekunddan kam vaqt ichida yechish mumkin. Shuni ham ta’kidlash kerakki, kompyuter yordamida Sudoku boshqotirmalarini yechishning boshqa ko‘plab usullari ham mavjud.
 
-Sudoku boshqotirmasini kodlash uchun $p(i,j,n)$ belgilanadi; bu mulohaza $i$-qator va $j$-ustundagi katakka $n$ soni yozilgan bo‘lsa rost bo‘ladi. Bu yerda $i$, $j$ va $n$ 1 dan 9 gacha qiymatlarni qabul qiladi. Shuning uchun jami $9 \times 9 \times 9 = 729$ ta shunday mulohaza mavjud. Masalan, 1.1.2-rasmdagi boshqotirmada 6 soni beshinchi qatorning birinchi ustunida berilgan. Demak, $p(5,1,6)$ rost, ammo $j = 2,3,\dots,9$ uchun $p(5,j,6)$ yolg‘ondir.
+Sudoku boshqotirmasini kodlash uchun $p(i,j,n)$ belgilanadi; bu mulohaza $i$-qator va $j$-ustundagi katakka $n$ soni yozilgan bo‘lsa rost bo‘ladi. Bu yerda $i$, $j$ va $n$ 1 dan 9 gacha qiymatlarni qabul qiladi. Shuning uchun jami $9 \times 9 \times 9 = 729$ ta shunday mulohaza mavjud. Masalan, 1.3.2-rasmdagi boshqotirmada 6 soni beshinchi qatorning birinchi ustunida berilgan. Demak, $p(5,1,6)$ rost, ammo $j = 2,3,\dots,9$ uchun $p(5,j,6)$ yolg‘ondir.
 
 Ma’lum bir Sudoku boshqotirmasi berilganda, avvalo barcha berilgan qiymatlar kodlanadi. So‘ngra quyidagi shartlarni ifodalovchi murakkab mulohazalar tuziladi: har bir qator har bir sonni o‘z ichiga oladi; har bir ustun har bir sonni o‘z ichiga oladi; har bir $3 \times 3$ blok har bir sonni o‘z ichiga oladi; va har bir katakda ko‘pi bilan bitta son bo‘ladi. O‘quvchi tekshirishi mumkinki, Sudoku boshqotirmasi $i$, $j$ va $n$ 1 dan 9 gacha bo‘lgan 729 ta $p(i,j,n)$ mulohazalariga shunday rostlik qiymatlari berilganda yechiladi-ki, yuqoridagi barcha murakkab mulohazalarning kon’yunksiyasi rost bo‘ladi. Ushbu shartlarni keltirgandan so‘ng, har bir qator 1 dan 9 gacha bo‘lgan barcha sonlarni o‘z ichiga olishini ifodalovchi mulohaza qanday tuzishni ko‘rsatamiz. Qolgan shartlarni — ya’ni har bir ustun har bir sonni o‘z ichiga olishi va har bir $3 \times 3$ blok har bir sonni o‘z ichiga olishini — o‘quvchiga mashq sifatida qoldiramiz.
 
@@ -399,7 +399,7 @@ p(i,j,n).$$
 
 Ma’lum bir Sudoku boshqotirmasi berilganda, uni yechish uchun biz 729 ta $p(i,j,n)$ o‘zgaruvchiga shunday rostlik qiymatlari to‘plamini topishimiz kerakki, yuqorida keltirilgan barcha mulohazalarning kon’yunksiyasi rost bo‘lsin.
 
-### 1.1.7 Bajariluvchanlik masalalarini yechish <a id="M02-L-1.1.7"></a>
+### 1.3.7 Bajariluvchanlik masalalarini yechish <a id="M02-L-1.3.7"></a>
 
 Rostlik jadvali murakkab mulohaza bajariluvchan yoki yo‘qligini aniqlash uchun ishlatilishi mumkin; ya’ni, uning inkori tavtologiya ekanligini tekshirish orqali ham shuni aniqlash mumkin (qarang 64-mashq). O‘zgaruvchilar soni kam bo‘lgan murakkab mulohazalar uchun buni qo‘lda bajarish mumkin, ammo o‘zgaruvchilar soni ortgan sari bu usul amaliy emas bo‘lib qoladi. Masalan, 20 ta o‘zgaruvchili murakkab mulohaza uchun rostlik jadvalida $2^{20} = 1\,048\,576$ ta satr mavjud bo‘ladi. Shunday ekan, 20 ta o‘zgaruvchili murakkab mulohaza bajariluvchan yoki yo‘qligini shu usulda aniqlash uchun kompyuter zarur bo‘ladi.
 
@@ -413,7 +413,7 @@ Sheffer 1913-yilda hozir “Sheffer chizig‘i” (Sheffer stroke) nomi bilan ma
 
 Sheffer matematik mantiq bo‘yicha fidoyi o‘qituvchi bo‘lgan. U kichik guruhlarda dars berishni yoqtirgan va auditorlarni ma’qul ko‘rmagan. Sinfida notanish odamlar paydo bo‘lsa, u hatto Garvardga tashrif buyurgan hamkasblari yoki nufuzli mehmonlar bo‘lsa ham, ularni chiqarib yuborgan. Sheffer bo‘yi past (taxminan 150 sm atrofida) bo‘lgan, kuchli iroda va serg‘ayratligi bilan ajralib turgan, biroq asabiy va tez jahli chiqadigan inson sifatida ham tanilgan. Keng hurmat qilingan bo‘lsa-da, u ancha yolg‘iz hayot kechirgan. Nafaqaga chiqqanida aytgan hazili bilan mashhur: “Qari professorlar o‘lmaydi, ular shunchaki emeritus bo‘lishadi.” Sheffer, shuningdek, “Bul algebra” (ushbu matnning 12-bobiga qarang) atamasini kiritgan shaxs sifatida ham e’tirof etiladi. U qisqa muddat turmush qurgan va hayotining katta qismini mehmonxonadagi kichik xonalarda, mantiqqa oid kitoblari va g‘oyalari yozilgan ko‘plab qog‘oz parchalari bilan yashagan. Afsuski, hayotining so‘nggi yigirma yilida u og‘ir depressiyadan aziyat chekkan.
 
-## Mashqlar (1.1-§) <a id="M02-L-MSQ-1.1"></a>
+## Mashqlar (1.3-§) <a id="M02-L-MSQ-1.3"></a>
 
 1.  Rostlik jadvallari yordamida quyidagi ekvivalentliklarni tekshiring.
 

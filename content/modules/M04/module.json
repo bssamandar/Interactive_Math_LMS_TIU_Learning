@@ -1,0 +1,426 @@
+{
+  "id": "M04",
+  "slug": "mantiqiy-elementlar",
+  "week": 4,
+  "title": "Mantiqiy elementlar: raqamli sxemalar va jamlovchilar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "3.3"
+  ],
+  "dialect": "boolean",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M04-LO1",
+      "text": "NOT, OR va AND elementlarining (shu jumladan n kirishli) chiqishini hisoblaydi va kombinatsion sxema tushunchasini tushuntiradi."
+    },
+    {
+      "id": "M04-LO2",
+      "text": "Bul ifodasi bo'yicha sxema tuzadi va berilgan sxemaning chiqish formulasini yozadi, kerak bo'lsa uni soddalashtiradi."
+    },
+    {
+      "id": "M04-LO3",
+      "text": "So'z bilan berilgan masaladan (ovoz berish, ko'p kalitli chiroq) qiymatlar jadvali, DNSh va sxemaga o'tadi."
+    },
+    {
+      "id": "M04-LO4",
+      "text": "Yarim va to'liq jamlovchining chiqishlarini hisoblaydi va ularning formulalarini asoslaydi."
+    },
+    {
+      "id": "M04-LO5",
+      "text": "Ketma-ket ko'chirishli jamlovchi yordamida n bitli sonlarni qo'shadi va kerakli jamlovchilar sonini topadi."
+    },
+    {
+      "id": "M04-LO6",
+      "text": "Amaliy shartdan (aqlli issiqxona) mantiqiy formula va sxema tuzadi; NAND/NOR universal elementlarini qo'llaydi."
+    }
+  ],
+  "concepts": {
+    "combinational_circuit": "Kombinatsion sxema (mantiqiy tarmoq)",
+    "inverter": "Inkorlovchi element (NOT)",
+    "or_gate": "YOKI elementi (OR)",
+    "and_gate": "VA elementi (AND)",
+    "n_input_gates": "n kirishli AND va OR elementlari",
+    "branching": "Tarmoqlanish: bir kirish bir nechta elementga",
+    "circuit_reading": "Sxemani o'qish: chiqish formulasini yozish",
+    "circuit_simplification": "Sxemani Bul qonunlari bilan soddalashtirish",
+    "formula_to_circuit": "Formuladan sxemaga: tashqi amaldan boshlab",
+    "majority_vote": "Ko'pchilik ovoz berish (majoritar) sxemasi",
+    "two_switch_lamp": "Ikki kalitli chiroq (XNOR)",
+    "three_switch_lamp": "Uch kalitli chiroq (x ⊕ y ⊕ z)",
+    "binary_addition": "Ikkilik qo'shish: yig'indi va ko'chirish bitlari",
+    "half_adder": "Yarim jamlovchi",
+    "multiple_output": "Ko'p chiqishli sxema",
+    "full_adder": "To'liq jamlovchi",
+    "ripple_carry": "n bitli (ketma-ket ko'chirishli) jamlovchi",
+    "greenhouse_case": "Amaliy keys: aqlli issiqxona",
+    "universal_gates": "Universal elementlar: NAND va NOR"
+  },
+  "lessons": [
+    {
+      "id": "M04-ML-01",
+      "title": "Kirish: zinapoyadagi ikki kalit va mavzu rejasi",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-02",
+      "title": "Kombinatsion sxemalar va uchta asosiy element",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-03",
+      "title": "n kirishli AND va OR elementlari",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-04",
+      "title": "Sxemani chizish va o'qish",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-05",
+      "title": "Formuladan sxemaga: 1-misol",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-06",
+      "title": "V-1. Sxemani o'qish va soddalashtirish (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M04-ML-07",
+      "title": "Ko'pchilik ovoz berish sxemasi",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-08",
+      "title": "Ikki kalitli chiroq",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-09",
+      "title": "Uch kalitli chiroq",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-10",
+      "title": "V-2. Ko'p kalitli chiroq (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M04-ML-11",
+      "title": "Ikkilik qo'shish va yarim jamlovchi",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-12",
+      "title": "To'liq jamlovchi",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-13",
+      "title": "Uch bitli sonlarni qo'shish",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-14",
+      "title": "V-3. Jamlovchilar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M04-ML-15",
+      "title": "Amaliy keys: aqlli issiqxona",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-16",
+      "title": "Universal elementlar: NAND va NOR",
+      "video_only": false
+    },
+    {
+      "id": "M04-ML-17",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "\\text{NOT: }\\overline{x},\\qquad \\text{OR: }x+y,\\qquad \\text{AND: }xy",
+        "label": "Uchta asosiy element",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "x_1x_2\\cdots x_n,\\qquad x_1+x_2+\\cdots+x_n",
+        "label": "n kirishli AND va OR",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "x_1x_2x_3=(x_1x_2)x_3",
+        "label": "Assotsiativlik: n kirishli AND = ikki kirishlilar zanjiri",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "xy+\\overline{x}y=(x+\\overline{x})y=1\\cdot y=y",
+        "label": "3.3.3-rasmdagi sxemani soddalashtirish (S13)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "(x+y)\\overline{x}:\\ \\text{chiqishda AND, kirishlari } x+y \\text{ (OR) va } \\overline{x} \\text{ (NOT)}",
+        "label": "Tashqi amal — chiqishdagi element (S14)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "F=xyz+xy\\overline{z}+x\\overline{y}z+\\overline{x}yz=xy+xz+yz",
+        "label": "Majoritar funksiya (S19)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "F(x,y)=xy+\\overline{x}\\,\\overline{y}",
+        "label": "Ikki kalitli chiroq: $F=1 \\iff x=y$",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "F=xyz+x\\overline{y}\\,\\overline{z}+\\overline{x}y\\overline{z}+\\overline{x}\\,\\overline{y}z=x\\oplus y\\oplus z",
+        "label": "Uch kalitli chiroq",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "c=xy,\\qquad s=x\\overline{y}+\\overline{x}y=(x+y)\\overline{(xy)}=x\\oplus y",
+        "label": "Yarim jamlovchi",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "s=x\\oplus y\\oplus c_i",
+        "label": "Yig'indi biti: birlar soni toq (S31)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "c_{i+1}=xy+xc_i+yc_i",
+        "label": "Ko'chirish: kamida ikkitasi 1 (S31)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "(x_2x_1x_0)_2+(y_2y_1y_0)_2=(s_3s_2s_1s_0)_2,\\qquad s_3=c_2",
+        "label": "Uch bitli qo'shish",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "F=xy+xz+yz,\\qquad F=x+y,\\qquad F=xy,\\qquad F=\\overline{x}",
+        "label": "Sovutish, signalizatsiya, sug'orish, tungi yoritish",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\overline{x}=x\\mid x,\\qquad xy=(x\\mid y)\\mid(x\\mid y),\\qquad x+y=(x\\mid x)\\mid(y\\mid y)",
+        "label": "Faqat NAND (S41)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      }
+    ],
+    "practice": [
+      "M04-ML-03-E2",
+      "M04-ML-03-E3",
+      "M04-ML-04-E3",
+      "M04-ML-05-E3",
+      "M04-ML-07-E3",
+      "M04-ML-08-E3",
+      "M04-ML-09-E3",
+      "M04-ML-11-E3",
+      "M04-ML-12-E3",
+      "M04-ML-12-E4",
+      "M04-ML-13-E3",
+      "M04-ML-15-E3",
+      "M04-ML-16-E2",
+      "M04-ML-17-E1",
+      "M04-ML-17-E3"
+    ],
+    "independent_work": [
+      "M04-ML-17-E3"
+    ],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M04-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "4-mavzu_Mantiqiy_elementlar_tahrirlangan.tex",
+      "present": true,
+      "bytes": 36372,
+      "sha256": "41cf207a516d3e5eb96c588c5440bce05cfae46bba29e0b6188ab4af678c0dc3",
+      "stored": "restricted/sources/M04/4-mavzu_Mantiqiy_elementlar_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "4-mavzu_Taqdimot_mantiqiy_elementlar.tex",
+      "present": true,
+      "bytes": 54120,
+      "sha256": "a1b76a34be940540dde43e6aa796e69a4801dbbb25660208034d96d63c85ba2e",
+      "stored": "restricted/sources/M04/4-mavzu_Taqdimot_mantiqiy_elementlar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "4-mavzu_Taqdimot_mantiqiy_elementlar.pdf",
+      "present": true,
+      "bytes": 556870,
+      "sha256": "fd8e784c7d9e7d61b7a31db3de8b21ebcfac22ab99f968f6163d5f8fddbe5a80",
+      "stored": "restricted/sources/M04/4-mavzu_Taqdimot_mantiqiy_elementlar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 17,
+    "lessons": 17,
+    "exercises": 47,
+    "exercise_levels": {
+      "identify": 12,
+      "apply": 14,
+      "solve": 9,
+      "error_analysis": 6,
+      "transfer": 6
+    },
+    "components": 11,
+    "glossary_terms": 17,
+    "slide_frames": 45
+  }
+}
