@@ -1,0 +1,39 @@
+{
+  "id": "M01-IC-08",
+  "type": "puzzle-lab",
+  "title": "Jumboqlar laboratoriyasi",
+  "purpose": "Ritsar–firibgar va sandiq jumboqlarida barcha holatlarni avtomatik tekshirish.",
+  "config": {
+    "puzzles": [
+      {
+        "kind": "knights",
+        "title": "1.2.8-misol (Smullyan)",
+        "people": {
+          "A": "p",
+          "B": "q"
+        },
+        "statements": {
+          "A": "q",
+          "B": "(p ∧ ¬q) ∨ (¬p ∧ q)"
+        }
+      },
+      {
+        "kind": "chests",
+        "title": "1.2.7-misol (xazina)",
+        "chests": 3,
+        "inscriptions": [
+          "¬p1",
+          "¬p2",
+          "p2"
+        ],
+        "rule": "exactly_one_true"
+      }
+    ]
+  },
+  "source_refs": [
+    "M01-S40",
+    "M01-S42",
+    "M01-L-EX-1.2-07",
+    "M01-L-EX-1.2-08"
+  ]
+}

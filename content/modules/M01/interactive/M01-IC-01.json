@@ -1,0 +1,24 @@
+{
+  "id": "M01-IC-01",
+  "type": "truth-table-lab",
+  "title": "Chinlik jadvali laboratoriyasi",
+  "purpose": "Istalgan formula uchun oraliq ustunlari bilan chinlik jadvalini qurish; satrlarni ustiga olib, qiymatlarni kuzatish.",
+  "config": {
+    "dialect": "logic",
+    "presets": [
+      "¬p",
+      "p ∧ q",
+      "p ∨ q",
+      "p ⊕ q",
+      "p → q",
+      "p ↔ q",
+      "(p ∨ ¬q) → (p ∧ q)"
+    ],
+    "initial": "(p ∨ ¬q) → (p ∧ q)"
+  },
+  "source_refs": [
+    "M01-S28",
+    "M01-L-EX-1.1-14",
+    "M01-L-TAB-1.1.7"
+  ]
+}

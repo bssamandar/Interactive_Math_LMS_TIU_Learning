@@ -1,0 +1,97 @@
+{
+  "module": "M01",
+  "status": "restricted_items",
+  "items": [
+    {
+      "id": "M01-AS-Q01",
+      "type": "parenthesize",
+      "points": 1,
+      "source_slide": "M01-S32",
+      "band": 1
+    },
+    {
+      "id": "M01-AS-Q02",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M01-S32",
+      "band": 2
+    },
+    {
+      "id": "M01-AS-Q03",
+      "type": "assignment_value",
+      "points": 1,
+      "source_slide": "M01-S32",
+      "band": 3
+    },
+    {
+      "id": "M01-AS-Q04",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M01-S32",
+      "band": 4
+    },
+    {
+      "id": "M01-AS-Q05",
+      "type": "bitwise",
+      "points": 1,
+      "source_slide": "M01-S32",
+      "band": 5
+    },
+    {
+      "id": "M01-AS-Q06",
+      "type": "formula_input",
+      "points": 1,
+      "source_slide": "M01-S46",
+      "band": 1
+    },
+    {
+      "id": "M01-AS-Q07",
+      "type": "formula_input",
+      "points": 1,
+      "source_slide": "M01-S46",
+      "band": 2
+    },
+    {
+      "id": "M01-AS-Q08",
+      "type": "assignment",
+      "points": 1,
+      "source_slide": "M01-S46",
+      "band": 3
+    },
+    {
+      "id": "M01-AS-Q09",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M01-S46",
+      "band": 4
+    },
+    {
+      "id": "M01-AS-Q10",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M01-S46",
+      "band": 5
+    },
+    {
+      "id": "M01-AS-Q11",
+      "type": "control_code",
+      "points": 0,
+      "source_slide": "M01-S32",
+      "band": null
+    },
+    {
+      "id": "M01-AS-Q12",
+      "type": "control_code",
+      "points": 0,
+      "source_slide": "M01-S46",
+      "band": null
+    }
+  ],
+  "settings": {
+    "time_limit_min": 25,
+    "attempts": 2,
+    "pass_percent": 60,
+    "shuffle_options": true
+  },
+  "note": "Savollar matni va kalitlari ochiq repozitoriyda saqlanmaydi (V-slaydlar test manbasi). To'liq fayl: restricted/build/M01/assessment.json"
+}

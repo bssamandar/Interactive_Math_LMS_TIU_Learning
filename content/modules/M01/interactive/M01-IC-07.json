@@ -1,0 +1,14 @@
+{
+  "id": "M01-IC-07",
+  "type": "boolean-search-venn",
+  "title": "Bul qidiruvi: Venn diagrammasi",
+  "purpose": "A va B so'zlari uchun AND, OR, NOT so'rovlari qaysi sohani tanlashini ko'rish.",
+  "config": {
+    "a": "MEXICO",
+    "b": "UNIVERSITIES"
+  },
+  "source_refs": [
+    "M01-S39",
+    "M01-L-EX-1.2-06"
+  ]
+}

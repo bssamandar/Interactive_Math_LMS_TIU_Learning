@@ -1,0 +1,828 @@
+# Micro-lessons of module M01 (one per video segment).
+#
+# theory.blocks      lecture blocks copied VERBATIM from lecture.md (definitions/examples)
+# theory.paragraphs  lecture paragraphs copied VERBATIM, addressed by their first words
+# formulas           key formulas; `check` lines are verified by the logic engine
+# exercises          `requires` must be taught in this or an earlier segment (validator)
+#                    answers of truth_table / formula_input / assignment / bitwise items
+#                    are recomputed by the engine during validation
+# Everything that is not a verbatim lecture/slide quotation is marked origin: authored
+# in the generated JSON so reviewers can see exactly what was added.
+
+M01-SEG-01:
+  objective: "Diskret matematika nimani o'rganishini va bu fan IT uchun nima sababdan poydevor ekanini tushuntira olish."
+  theory:
+    paragraphs:
+      - "M01-L-1.1.1::Mantiq qoidalari matematik tasdiqlarga aniq ma"
+      - "M01-L-1.1.1::Matematik mulohazalarni tushunishdagi ahamiyatidan"
+  slides_note: "Lecture text has no paragraph on 'diskret vs uzluksiz'; that idea comes only from slides S03–S04."
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: []
+      prompt: "Qaysi kattaliklar **diskret** (alohida-alohida qiymatlar), qaysilari **uzluksiz** (istalgan oraliq qiymat)?"
+      categories: ["diskret", "uzluksiz"]
+      items:
+        - {text: "Guruhdagi talabalar soni", answer: "diskret"}
+        - {text: "Xonadagi havo harorati", answer: "uzluksiz"}
+        - {text: "Paroldagi belgilar soni", answer: "diskret"}
+        - {text: "Avtomobilning aniq tezligi", answer: "uzluksiz"}
+      feedback:
+        correct: "To'g'ri: sanaladigan kattaliklar diskret, o'lchanadigan kattaliklar odatda uzluksiz."
+        incorrect: "Slayddagi farqni eslang: diskret — alohida nuqtalar, uzluksiz — har qanday oraliq qiymat."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: []
+      prompt: "Slayddagi „Oddiy tilda” blokiga ko'ra, kompyuter ichidagi hamma narsa nimadan iborat?"
+      options:
+        - {text: "0 va 1 lardan", correct: true}
+        - {text: "Faqat o'nlik sonlardan"}
+        - {text: "Uzluksiz signallardan"}
+        - {text: "Harflardan"}
+      feedback:
+        correct: "Ha. 0 va 1 ni boshqaradigan qoidalar — bugungi mavzu: mantiq."
+        incorrect: "S03 slayddagi „Oddiy tilda” blokini qayta ko'ring."
+  summary: "Diskret matematika alohida (diskret) obyektlarni o'rganadi; kompyuter ichidagi 0 va 1 larni boshqaradigan qoidalar — mantiq. Bu mavzu ikki qismdan iborat: mulohazalar mantiqi va uning tatbiqlari."
+
+M01-SEG-02:
+  objective: "Gapning mulohaza bo'lish-bo'lmasligini aniqlash va mulohazalarni p, q, r, … bilan belgilash."
+  theory:
+    paragraphs:
+      - "M01-L-1.1.2::Biz mantiqning asosiy qurilish bloklari"
+      - "M01-L-1.1.2::Biz mulohazalarni belgilash uchun"
+      - "M01-L-1.1.2::Endi e’tiborimizni mavjud mulohazalardan"
+    blocks: [M01-L-EX-1.1-01]
+  formulas:
+    - {latex: "\\text{rost} \\Rightarrow T,\\quad \\text{yolg'on} \\Rightarrow F", label: "Mantiqiy qiymatlar"}
+  worked_example: M01-L-EX-1.1-02
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [proposition]
+      prompt: "Har bir gapni turkumlang."
+      categories: ["mulohaza", "mulohaza emas"]
+      items:
+        - {text: "$5 + 3 = 8$.", answer: "mulohaza"}
+        - {text: "Toshkent — O'zbekistonning poytaxti.", answer: "mulohaza"}
+        - {text: "Eshikni yoping.", answer: "mulohaza emas"}
+        - {text: "$x - 3 = 7$.", answer: "mulohaza emas"}
+        - {text: "7 — juft son.", answer: "mulohaza"}
+        - {text: "Bugun nechanchi sana?", answer: "mulohaza emas"}
+      feedback:
+        correct: "To'g'ri. Darak gap rost yoki yolg'on bo'lsa — mulohaza; so'roq, buyruq va o'zgaruvchili gaplar — mulohaza emas."
+        incorrect: "Tekshiring: gapga „rostmi yoki yolg'onmi?” deb aniq javob berish mumkinmi? „7 — juft son” yolg'on, lekin baribir mulohaza."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [proposition]
+      prompt: "$x + 1 = 2$ gapi qachon mulohazaga aylanadi?"
+      options:
+        - {text: "$x$ ga aniq qiymat berilganda", correct: true}
+        - {text: "Hech qachon — unda o'zgaruvchi bor"}
+        - {text: "Faqat $x = 1$ bo'lganda; boshqa qiymatlarda u mulohaza emas"}
+        - {text: "Gapni so'roq gapga aylantirganda"}
+      feedback:
+        correct: "Ha. Masalan, $x = 1$ da rost mulohaza, $x = 5$ da yolg'on mulohaza hosil bo'ladi."
+        incorrect: "2-misolga qarang: o'zgaruvchiga istalgan aniq qiymat berilsa, gap rost yoki yolg'on mulohazaga aylanadi."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [proposition, truth_value]
+      prompt: "Talaba shunday dedi: „$2 + 2 = 5$ — mulohaza emas, chunki u yolg'on.” Bu fikr to'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: yolg'on gap ham mulohaza. Muhimi — qiymati aniq (bu yerda F)."
+        incorrect: "S07 slayd: „Yolg'on gap ham — mulohaza!” $2 + 2 = 5$ ning qiymati F, demak u mulohaza."
+  summary: "Mulohaza — rost (T) yoki yolg'on (F) bo'ladigan darak gap. So'roq, buyruq va qiymati berilmagan o'zgaruvchili gaplar mulohaza emas. Mulohazalar p, q, r, … bilan belgilanadi; operatorlar yordamida murakkab mulohazalar hosil qilinadi."
+
+M01-SEG-03:
+  objective: "Mulohazaning inkorini tuzish va uni oddiy tilda to'g'ri ifodalash."
+  theory:
+    blocks: [M01-L-DEF-01]
+    paragraphs:
+      - "M01-L-1.1.2::Eslatma: Inkor operatorining belgilanishi"
+  formulas:
+    - {latex: "\\neg p = T \\iff p = F", label: "Inkorning qiymati"}
+  worked_example: M01-L-EX-1.1-04
+  components: [M01-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: truth_table
+      requires: [negation]
+      prompt: "$\\neg\\neg p$ (ikki karra inkor) uchun chinlik jadvalini to'ldiring."
+      formula: "¬¬p"
+      feedback:
+        correct: "To'g'ri: ikki marta inkor qilsak, $p$ ning o'z qiymati qaytadi."
+        incorrect: "Avval $\\neg p$ ustunini, keyin uning inkorini to'ldiring."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [negation]
+      prompt: "„Diyorning noutbuki **kamida** 8 GB tezkor xotiraga ega” mulohazasining to'g'ri inkori qaysi?"
+      options:
+        - {text: "Diyorning noutbuki 8 GB dan kam tezkor xotiraga ega.", correct: true}
+        - {text: "Diyorning noutbuki ko'pi bilan 8 GB tezkor xotiraga ega.", feedback: "Aynan 8 GB bo'lsa, asl gap ham, bu gap ham rost bo'lib qoladi — bu inkor emas."}
+        - {text: "Diyorning noutbuki 8 GB dan ko'p tezkor xotiraga ega."}
+        - {text: "Diyorning noutbuki aynan 8 GB tezkor xotiraga ega."}
+      feedback:
+        correct: "Ha: „kamida 8” ning inkori — „8 dan kam”."
+        incorrect: "4-misol va S11 dagi „Tipik xato” blokini qayta ko'ring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [negation]
+      prompt: "„Harorat 20°C dan yuqori” gapining inkori sifatida talaba „Harorat 20°C dan past” deb yozdi. Xato nimada?"
+      options:
+        - {text: "Harorat aynan 20°C bo'lgan hol qolib ketdi; to'g'ri inkor: „Harorat 20°C dan yuqori emas”, ya'ni „20°C yoki undan past”.", correct: true}
+        - {text: "Xato yo'q, bu to'g'ri inkor."}
+        - {text: "Inkorda „yuqori” so'zini saqlash kerak edi: „Harorat 20°C dan yuqori”."}
+        - {text: "To'g'ri inkor: „Harorat 20°C dan ancha past”."}
+      feedback:
+        correct: "To'g'ri. Asl gap va inkori har qanday holatda qarama-qarshi qiymat olishi kerak."
+        incorrect: "Harorat aynan 20°C bo'lsa, asl gap ham, talabaning gapi ham yolg'on — demak u inkor emas."
+  summary: "¬p ning qiymati p ga qarama-qarshi. Oddiy tilda inkorni tuzganda chegaraviy holatni tekshiring: „kamida 32 GB” ning inkori „32 GB dan kam”, „ko'pi bilan 32 GB” emas."
+
+M01-SEG-04:
+  objective: "Konyunksiya va dizyunksiyaning qiymatini topish, „va/lekin” va inklyuziv „yoki” ni mantiq tiliga o'girish."
+  theory:
+    blocks: [M01-L-DEF-02, M01-L-DEF-03]
+    paragraphs:
+      - "M01-L-1.1.2::Mantiqda ba’zan konyunksiyada"
+      - "M01-L-1.1.2::Dizyunksiyada “yoki” bog’lovchisining qo’llanilishi"
+  formulas:
+    - {latex: "p \\wedge q = T \\iff p = T \\text{ va } q = T", label: "Konyunksiya"}
+    - {latex: "p \\vee q = F \\iff p = F \\text{ va } q = F", label: "Dizyunksiya"}
+  worked_example: M01-L-EX-1.1-07
+  components: [M01-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: truth_table
+      requires: [negation, conjunction]
+      prompt: "$p \\wedge \\neg q$ uchun chinlik jadvalini to'ldiring."
+      formula: "p ∧ ¬q"
+      feedback:
+        correct: "To'g'ri: faqat $p = T$, $q = F$ satrida rost."
+        incorrect: "Avval $\\neg q$ ni toping, so'ng $p$ bilan konyunksiyani — ikkalasi ham T bo'lgandagina T."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [conjunction, disjunction]
+      prompt: "$p = F$, $q = T$ bo'lsa, $p \\wedge q$ va $p \\vee q$ ning qiymatlari qanday?"
+      options:
+        - {text: "$p \\wedge q = F$, $p \\vee q = T$", correct: true}
+        - {text: "$p \\wedge q = T$, $p \\vee q = T$"}
+        - {text: "$p \\wedge q = F$, $p \\vee q = F$"}
+        - {text: "$p \\wedge q = T$, $p \\vee q = F$"}
+      check: {kind: values, env: {p: F, q: T}, formulas: ["p ∧ q", "p ∨ q"], expect: [F, T]}
+      feedback:
+        correct: "To'g'ri."
+        incorrect: "∧ uchun ikkalasi ham T bo'lishi kerak; ∨ uchun bittasi T bo'lsa yetarli."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [disjunction]
+      prompt: "„Matematika yoki fizika olimpiadasi g'olibi bo'lgan o'quvchilar imtihonsiz qabul qilinadi.” Ikkala olimpiadaning g'olibi bo'lgan o'quvchi imtihonsiz qabul qilinadimi?"
+      options:
+        - {text: "Ha — bu inklyuziv „yoki” ($p \\vee q$), ikkalasi rost bo'lishi ham mumkin.", correct: true}
+        - {text: "Yo'q — „yoki” faqat bittasini bildiradi."}
+        - {text: "Bu gapdan aniqlab bo'lmaydi."}
+      feedback:
+        correct: "To'g'ri, xuddi 6-misoldagi kabi."
+        incorrect: "6-misolga qarang: ikkala kursni o'qigan talaba ham guruhga kira oladi — bu inklyuziv yoki."
+    - id: E4
+      level: error_analysis
+      type: formula_input
+      requires: [conjunction]
+      prompt: "$p$: „Quyosh charaqlamoqda”, $q$: „Havo sovuq”. Talaba „Quyosh charaqlamoqda, **lekin** havo sovuq” gapini $p \\vee q$ deb yozdi. To'g'ri ifodani kiriting."
+      variables: [p, q]
+      answer: "p ∧ q"
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: mantiqda „lekin” konyunksiya sifatida o'qiladi."
+        incorrect: "S12 dagi eslatma: „lekin” = „va”."
+  summary: "p ∧ q faqat ikkalasi rost bo'lganda rost; p ∨ q faqat ikkalasi yolg'on bo'lganda yolg'on (inklyuziv yoki). „Lekin” so'zi ham konyunksiyani bildiradi."
+
+M01-SEG-05:
+  objective: "Eksklyuziv va inklyuziv „yoki”ni farqlash, p ⊕ q ning qiymatini topish."
+  theory:
+    blocks: [M01-L-DEF-04, M01-L-EX-1.1-08]
+    paragraphs:
+      - "M01-L-1.1.2::Dizyunksiyadan tashqari"
+  formulas:
+    - {latex: "p \\oplus q = T \\iff p \\ne q", label: "XOR"}
+  worked_example: M01-L-EX-1.1-09
+  components: [M01-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: truth_table
+      requires: [xor, disjunction]
+      prompt: "$p \\oplus q$ va $p \\vee q$ ni bitta jadvalda solishtiring: ikkala ustunni to'ldiring."
+      formula: "p ⊕ q"
+      extra_columns: ["p ∨ q"]
+      feedback:
+        correct: "To'g'ri: farq faqat birinchi satrda ($p = q = T$)."
+        incorrect: "1.1.4-jadval: ⊕ aynan bittasi rost bo'lganda T."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [xor, disjunction]
+      prompt: "Har bir gapdagi „yoki” qaysi ma'noda?"
+      categories: ["inklyuziv (∨)", "eksklyuziv (⊕)"]
+      items:
+        - {text: "Nonushtaga choy yoki qahva beriladi — ulardan bittasini tanlaysiz.", answer: "eksklyuziv (⊕)"}
+        - {text: "Ingliz yoki nemis tilini biladigan nomzodlar ishga qabul qilinadi.", answer: "inklyuziv (∨)"}
+        - {text: "Barcha jamg'armamni telefon yoki noutbuk sotib olishga sarflayman.", answer: "eksklyuziv (⊕)"}
+        - {text: "Kurs ishi yoki referat topshirgan talaba (ikkalasini topshirgan ham) kredit oladi.", answer: "inklyuziv (∨)"}
+      feedback:
+        correct: "To'g'ri. Ikkalasi birga bo'la olmasa — ⊕; birga bo'lishi mumkin bo'lsa — ∨."
+        incorrect: "9-misol: har bir variant barcha jamg'armani talab qilgani uchun ikkalasi birga bo'lmaydi — ⊕."
+    - id: E3
+      level: transfer
+      type: formula_input
+      requires: [xor, conjunction, disjunction, negation]
+      prompt: "$p \\oplus q$ ni faqat $\\neg$, $\\wedge$, $\\vee$ yordamida ifodalang („bittasi rost, lekin ikkalasi birga emas”)."
+      variables: [p, q]
+      answer: "(p ∨ q) ∧ ¬(p ∧ q)"
+      match: equivalent
+      forbid_ops: [xor, imp, iff]
+      hints: ["8-misoldagi so'zlarni formulaga o'giring: „p yoki q, lekin ikkalasi birga emas”."]
+      feedback:
+        correct: "Zo'r! Masalan, $(p \\vee q) \\wedge \\neg(p \\wedge q)$ yoki $(p \\wedge \\neg q) \\vee (\\neg p \\wedge q)$."
+        incorrect: "Jadvalni solishtiring: formulangiz qaysi satrda $p \\oplus q$ dan farq qiladi?"
+  summary: "p ⊕ q aynan bittasi rost bo'lganda rost. ∨ dan farqi — faqat p = q = T satrida: ∨ T, ⊕ F. Kundalik tilda „lekin ikkalasi birga emas” qismi ko'pincha aytilmaydi."
+
+M01-SEG-06:
+  objective: "p → q ning qiymatini topish, uni turli iboralar bilan tanish va dasturlashdagi if–then dan farqlash."
+  theory:
+    blocks: [M01-L-DEF-05]
+    paragraphs:
+      - "M01-L-1.1.3::Shartli mulohazaning mantiqiy qiymatini tushunishning foydali usuli"
+      - "M01-L-1.1.3::Agar siyosatchi saylansa"
+      - "M01-L-1.1.3::Agar siz A baho olsangiz"
+      - "M01-L-1.1.3::Dasturlash tillarida qo’llaniladigan"
+  formulas:
+    - {latex: "p \\rightarrow q = F \\iff p = T \\text{ va } q = F", label: "Shartli mulohaza"}
+  worked_example: M01-L-EX-1.1-10
+  components: [M01-IC-02, M01-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [implication]
+      prompt: "$p \\rightarrow q$ qachon yolg'on bo'ladi?"
+      options:
+        - {text: "Faqat $p$ rost, $q$ yolg'on bo'lganda", correct: true}
+        - {text: "$p$ yolg'on bo'lganda"}
+        - {text: "$q$ yolg'on bo'lganda (har doim)"}
+        - {text: "$p$ va $q$ ikkalasi yolg'on bo'lganda"}
+      feedback:
+        correct: "To'g'ri: va'da faqat shart bajarilib, natija bo'lmaganda buziladi."
+        incorrect: "1.1.5-jadval: F faqat ikkinchi satrda (T, F)."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [implication]
+      prompt: "Va'da: „Agar yomg'ir yog'sa, men soyabon olaman.” Har bir holatda va'da (shartli mulohaza) rostmi?"
+      categories: ["rost (va'da buzilmadi)", "yolg'on (va'da buzildi)"]
+      items:
+        - {text: "Yomg'ir yog'di, soyabon oldim.", answer: "rost (va'da buzilmadi)"}
+        - {text: "Yomg'ir yog'di, soyabon olmadim.", answer: "yolg'on (va'da buzildi)"}
+        - {text: "Yomg'ir yog'madi, soyabon oldim.", answer: "rost (va'da buzilmadi)"}
+        - {text: "Yomg'ir yog'madi, soyabon olmadim.", answer: "rost (va'da buzilmadi)"}
+      check: {kind: implication_rows, formula: "p → q", rows: [[T, T], [T, F], [F, T], [F, F]]}
+      feedback:
+        correct: "To'g'ri: shart bajarilmasa, va'da buzilmaydi."
+        incorrect: "Siyosatchi misolini eslang (S20): faqat „saylandi, lekin soliq kamaymadi” holatida va'da buziladi."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [implication_phrasing]
+      prompt: "$p$: „Siz imtihondan o'tasiz”, $q$: „Siz barcha laboratoriya ishlarini topshirgansiz”. „Imtihondan o'tishingiz uchun barcha laboratoriya ishlarini topshirishingiz **zarur**.” Bu qaysi formula?"
+      options:
+        - {text: "$p \\rightarrow q$", correct: true}
+        - {text: "$q \\rightarrow p$", feedback: "„q uchun yetarli shart p” shakli $p \\rightarrow q$; „zarur” esa xulosani belgilaydi."}
+        - {text: "$p \\leftrightarrow q$"}
+        - {text: "$p \\wedge q$"}
+      feedback:
+        correct: "To'g'ri: „p bo'lishi uchun q zarur” = $p \\rightarrow q$."
+        incorrect: "S21 dagi ro'yxat: „p bo'lishi uchun q zarur” — $p \\rightarrow q$."
+    - id: E4
+      level: solve
+      type: numeric
+      requires: [if_then_programming]
+      prompt: "$x = 3$ bo'lsin. Quyidagi buyruqlar ketma-ket bajarilgandan keyin $x$ ning qiymati nechaga teng?\n\n`if 5 > 2 then x := x + 4`\n\n`if 1 + 1 = 3 then x := 2 * x`"
+      answer: 7
+      feedback:
+        correct: "To'g'ri: birinchi shart rost ($x = 7$), ikkinchisi yolg'on — buyruq o'tkazib yuboriladi."
+        incorrect: "Har bir shart — mulohaza: rost bo'lsa buyruq bajariladi, yolg'on bo'lsa o'tkazib yuboriladi (11-misol)."
+  summary: "p → q faqat p = T, q = F bo'lganda yolg'on. „p bo'lishi q uchun yetarli”, „p bo'lishi uchun q zarur”, „faqat agar q bo'lsa, p” — hammasi p → q. Mantiqda p va q orasida sabab-oqibat bo'lishi shart emas. Dasturdagi if p then S da S — buyruq, mulohaza emas."
+
+M01-SEG-07:
+  objective: "p → q dan teskari, kontrapozitiv va inversiyani tuzish; faqat kontrapozitiv asl mulohazaga ekvivalent ekanini asoslash."
+  theory:
+    paragraphs:
+      - "M01-L-1.1.3::Biz $p \\rightarrow q$ shartli mulohazasi asosida"
+      - "M01-L-1.1.3::Dastlab, shartli mulohaza"
+      - "M01-L-1.1.3::Ikki murakkab mulohaza har qanday holatda"
+  formulas:
+    - {latex: "p \\rightarrow q \\;\\equiv\\; \\neg q \\rightarrow \\neg p", label: "Kontrapozitiv ekvivalent", check: {kind: equivalent, a: "p → q", b: "¬q → ¬p"}}
+    - {latex: "q \\rightarrow p \\;\\equiv\\; \\neg p \\rightarrow \\neg q", label: "Teskari va inversiya o'zaro ekvivalent", check: {kind: equivalent, a: "q → p", b: "¬p → ¬q"}}
+  worked_example: M01-L-EX-1.1-12
+  components: [M01-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [converse_contrapositive_inverse]
+      prompt: "„Agar talaba darsga kelsa, u yo'qlamada belgilanadi.” Uning **kontrapozitivi** qaysi?"
+      options:
+        - {text: "Agar talaba yo'qlamada belgilanmagan bo'lsa, u darsga kelmagan.", correct: true}
+        - {text: "Agar talaba yo'qlamada belgilangan bo'lsa, u darsga kelgan.", feedback: "Bu teskari ($q \\rightarrow p$)."}
+        - {text: "Agar talaba darsga kelmasa, u yo'qlamada belgilanmaydi.", feedback: "Bu inversiya ($\\neg p \\rightarrow \\neg q$)."}
+        - {text: "Talaba darsga keladi va yo'qlamada belgilanadi."}
+      feedback:
+        correct: "To'g'ri: $\\neg q \\rightarrow \\neg p$."
+        incorrect: "Kontrapozitiv: ikkala qismni inkor qilib, o'rnini almashtiramiz."
+    - id: E2
+      level: solve
+      type: multi
+      requires: [converse_contrapositive_inverse]
+      prompt: "Qaysi formulalar $p \\rightarrow q$ ga **ekvivalent**? (Barchasini belgilang.)"
+      options:
+        - {text: "$\\neg q \\rightarrow \\neg p$", formula: "¬q → ¬p", correct: true}
+        - {text: "$q \\rightarrow p$", formula: "q → p"}
+        - {text: "$\\neg p \\rightarrow \\neg q$", formula: "¬p → ¬q"}
+        - {text: "$\\neg\\neg p \\rightarrow \\neg\\neg q$", formula: "¬¬p → ¬¬q", correct: true}
+      check: {kind: equivalent_options, target: "p → q"}
+      feedback:
+        correct: "To'g'ri. Oxirgi variantda ikki karra inkor: $\\neg\\neg p = p$, demak bu $p \\rightarrow q$ ning o'zi."
+        incorrect: "Chinlik jadvali vositasida har bir ustunni $p \\rightarrow q$ bilan solishtiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [converse_contrapositive_inverse]
+      prompt: "„Yomg'ir yog'sa, yo'l ho'l bo'ladi. Yo'l ho'l. Demak, yomg'ir yoqqan.” Bu fikrlashda qanday xato bor?"
+      options:
+        - {text: "Teskari mulohaza ($q \\rightarrow p$) asl mulohazaga ekvivalent deb olingan.", correct: true}
+        - {text: "Kontrapozitiv noto'g'ri tuzilgan."}
+        - {text: "Xato yo'q — xulosa to'g'ri."}
+        - {text: "Inkor noto'g'ri olingan."}
+      feedback:
+        correct: "To'g'ri: yo'l boshqa sababdan ham ho'l bo'lishi mumkin (S24, „Eng ko'p tarqalgan mantiqiy xato”)."
+        incorrect: "S24 dagi „Diqqat” blokini qayta ko'ring."
+  summary: "q → p — teskari, ¬q → ¬p — kontrapozitiv, ¬p → ¬q — inversiya. Faqat kontrapozitiv p → q ga ekvivalent; teskari va inversiya o'zaro ekvivalent, lekin asl mulohazaga emas."
+
+M01-SEG-08:
+  objective: "p ↔ q ning qiymatini topish va kundalik tildagi yashirin bishartli mulohazalarni ajratish."
+  theory:
+    blocks: [M01-L-DEF-06]
+    paragraphs:
+      - "M01-L-1.1.3::E’tibor bering, $p \\leftrightarrow q$ mulohazasi"
+      - "M01-L-1.1.3::Bu yerda aslida nazarda tutilgan narsa"
+  formulas:
+    - {latex: "p \\leftrightarrow q \\;\\equiv\\; (p \\rightarrow q) \\wedge (q \\rightarrow p)", label: "Bishartli mulohaza", check: {kind: equivalent, a: "p ↔ q", b: "(p → q) ∧ (q → p)"}}
+  worked_example: M01-L-EX-1.1-13
+  components: [M01-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: truth_table
+      requires: [biconditional, negation]
+      prompt: "$p \\leftrightarrow \\neg q$ uchun chinlik jadvalini to'ldiring."
+      formula: "p ↔ ¬q"
+      feedback:
+        correct: "To'g'ri. E'tibor bering: natija $p \\oplus q$ ustuni bilan bir xil."
+        incorrect: "↔ ikkala tomon bir xil qiymatga ega bo'lganda T."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [biconditional]
+      prompt: "$p$: „Siz stipendiya olasiz”, $q$: „O'rtacha ballingiz 4,5 dan yuqori”. „Siz stipendiyani **faqat va faqat** o'rtacha ballingiz 4,5 dan yuqori bo'lsa olasiz.”"
+      options:
+        - {text: "$p \\leftrightarrow q$", correct: true}
+        - {text: "$p \\rightarrow q$"}
+        - {text: "$q \\rightarrow p$"}
+        - {text: "$p \\oplus q$"}
+      feedback:
+        correct: "To'g'ri: „faqat va faqat” — bishartli mulohaza."
+        incorrect: "Ta'rif 6: „p faqat va faqat o'shanda q” — $p \\leftrightarrow q$."
+    - id: E3
+      level: transfer
+      type: formula_input
+      requires: [biconditional, implication, conjunction]
+      prompt: "$p \\leftrightarrow q$ ni ↔ belgisini ishlatmasdan, faqat → va ∧ yordamida yozing."
+      variables: [p, q]
+      answer: "(p → q) ∧ (q → p)"
+      match: equivalent
+      forbid_ops: [iff, xor]
+      feedback:
+        correct: "To'g'ri — shuning uchun ↔ belgisi → va ← dan yasalgan."
+        incorrect: "S26 dagi eslatmani ko'ring."
+  summary: "p ↔ q — p va q bir xil qiymatga ega bo'lganda rost; u (p → q) ∧ (q → p) bilan bir xil. Kundalik tilda „agar…” deb aytilgan gap ko'pincha aslida „faqat va faqat” ma'nosida bo'ladi — mantiqda → va ↔ ni aniq farqlaymiz."
+
+M01-SEG-09:
+  objective: "Murakkab mulohazaning chinlik jadvalini bosqichma-bosqich tuzish va ustuvorlik qoidalariga ko'ra qavslarni tiklash."
+  theory:
+    paragraphs:
+      - "M01-L-1.1.4::Biz hozirgacha beshta muhim mantiqiy bog’lovchini"
+      - "M01-L-1.1.5::Biz murakkab mulohazalarni inkor operatori"
+      - "M01-L-1.1.5::Yana bir umumiy ustuvorlik qoidasi"
+      - "M01-L-1.1.5::Nihoyat, qabul qilingan qoidaga ko’ra"
+  formulas:
+    - {latex: "\\neg \\;>\\; \\wedge \\;>\\; \\vee \\;>\\; \\rightarrow \\;>\\; \\leftrightarrow", label: "Ustuvorlik (1.1.8-jadval)"}
+    - {latex: "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}", label: "Jadval satrlari soni"}
+  worked_example: M01-L-EX-1.1-14
+  components: [M01-IC-01, M01-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: parenthesize
+      requires: [precedence]
+      prompt: "$p \\wedge q \\vee \\neg r \\rightarrow s$ ni ustuvorlik qoidalari bo'yicha to'liq qavslar bilan yozing."
+      formula: "p ∧ q ∨ ¬r → s"
+      answer: "((p ∧ q) ∨ ¬r) → s"
+      feedback:
+        correct: "To'g'ri: avval ¬, keyin ∧, so'ng ∨, eng oxirida →."
+        incorrect: "1.1.8-jadval: ¬ (1) > ∧ (2) > ∨ (3) > → (4)."
+    - id: E2
+      level: identify
+      type: numeric
+      requires: [compound_truth_table]
+      prompt: "5 ta mulohazaviy o'zgaruvchili ifodaning chinlik jadvalida nechta satr bo'ladi?"
+      answer: 32
+      feedback:
+        correct: "To'g'ri: $2^5 = 32$."
+        incorrect: "$n$ ta o'zgaruvchi uchun $2^n$ satr."
+    - id: E3
+      level: solve
+      type: truth_table
+      requires: [compound_truth_table, implication, conjunction, negation]
+      prompt: "$(p \\rightarrow q) \\wedge (\\neg p \\rightarrow r)$ uchun chinlik jadvalini to'ldiring (8 satr, oraliq ustunlar bilan)."
+      formula: "(p → q) ∧ (¬p → r)"
+      feedback:
+        correct: "To'g'ri. Ifoda „p bo'lsa q, aks holda r” degan tanlovni ifodalaydi."
+        incorrect: "Ichkaridan tashqariga: $\\neg p$, $p \\rightarrow q$, $\\neg p \\rightarrow r$, so'ng konyunksiya."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [precedence, negation, conjunction]
+      prompt: "Talaba $\\neg p \\wedge q$ ni $\\neg(p \\wedge q)$ deb o'qidi. $p = F$, $q = F$ bo'lganda bu ikki ifodaning qiymatlari qanday?"
+      options:
+        - {text: "$\\neg p \\wedge q = F$, $\\neg(p \\wedge q) = T$ — xato natijani o'zgartiradi", correct: true}
+        - {text: "Ikkalasi ham T"}
+        - {text: "Ikkalasi ham F"}
+        - {text: "$\\neg p \\wedge q = T$, $\\neg(p \\wedge q) = F$"}
+      check: {kind: values, env: {p: F, q: F}, formulas: ["¬p ∧ q", "¬(p ∧ q)"], expect: [F, T]}
+      feedback:
+        correct: "To'g'ri: ¬ faqat yonidagi $p$ ga tegishli."
+        incorrect: "$\\neg p \\wedge q = (\\neg p) \\wedge q$: $T \\wedge F = F$."
+  summary: "Jadvalni ichkaridan tashqariga, har bir kichik ifodaga alohida ustun ochib tuzamiz; n ta o'zgaruvchi — 2ⁿ satr. Ustuvorlik: ¬ > ∧ > ∨ > → > ↔; shubha bo'lsa — qavs qo'ying."
+
+M01-SEG-10:
+  objective: "Mantiqiy qiymatlarni bitlar bilan ifodalash va bitlar satrlari ustida OR, AND, XOR amallarini bajarish."
+  theory:
+    paragraphs:
+      - "M01-L-1.1.6::Kompyuterlar axborotni bitlar yordamida ifodalaydi"
+      - "M01-L-1.1.6::Kompyuter **bit amallari** mantiqiy bog’lovchilarga mos keladi"
+      - "M01-L-1.1.6::Axborot ko’pincha nollar va birlar"
+    blocks: [M01-L-DEF-07]
+  slides_note: "Bitwise operations on strings (OR/AND/XOR of 01 1011 0110 and 11 0001 1101) are shown only on slide S31; the lecture stops at Ta'rif 7 and Misol 15. Reported as a lecture gap in qa_report."
+  formulas:
+    - {latex: "T \\leftrightarrow 1,\\quad F \\leftrightarrow 0", label: "Bit va mantiqiy qiymat"}
+  worked_example: M01-L-EX-1.1-15
+  components: [M01-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: bitwise
+      requires: [bitwise_ops]
+      prompt: "Bitli **OR** ni hisoblang: $1100\\,1010 \\vee 0101\\,0110$."
+      x: "1100 1010"
+      y: "0101 0110"
+      op: OR
+      feedback:
+        correct: "To'g'ri: har bir pozitsiyada kamida bitta 1 bo'lsa — 1."
+        incorrect: "Pozitsiyama-pozitsiya 1.1.9-jadvalni qo'llang."
+    - id: E2
+      level: apply
+      type: bitwise
+      requires: [bitwise_ops]
+      prompt: "Bitli **XOR** ni hisoblang: $1100\\,1010 \\oplus 0101\\,0110$."
+      x: "1100 1010"
+      y: "0101 0110"
+      op: XOR
+      feedback:
+        correct: "To'g'ri: bitlar har xil bo'lsa — 1."
+        incorrect: "XOR ni OR bilan adashtirmang: $1 \\oplus 1 = 0$."
+    - id: E3
+      level: transfer
+      type: bitwise
+      requires: [bitwise_ops]
+      prompt: "Tarmoq niqobi (subnet mask) bitli AND bilan ishlaydi. Manzil baytini $1101\\,0110$ va niqob $1111\\,0000$ uchun **AND** ni hisoblang."
+      x: "1101 0110"
+      y: "1111 0000"
+      op: AND
+      feedback:
+        correct: "To'g'ri: niqob 1 bo'lgan joylarda bit saqlanadi, 0 bo'lgan joylarda nolga aylanadi."
+        incorrect: "AND: ikkala bit ham 1 bo'lgandagina 1."
+    - id: E4
+      level: identify
+      type: numeric
+      requires: [bitwise_ops]
+      prompt: "$0110\\,1100\\,01$ bitlar satrining uzunligi nechaga teng?"
+      answer: 10
+      feedback:
+        correct: "To'g'ri: uzunlik — bitlar soni."
+        incorrect: "Ta'rif 7: uzunlik — undagi bitlar soni (bo'sh joylar hisobga olinmaydi)."
+  summary: "1 — rost, 0 — yolg'on. OR, AND, XOR bit amallari ∨, ∧, ⊕ ga mos; bitlar satrlarida amallar har bir pozitsiyada alohida bajariladi (dasturlashda x | y, x & y, x ^ y)."
+
+M01-SEG-11:
+  video_only: true
+  objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  components: []
+  exercises: []
+  summary: "V-1 topshirig'i ustuvorlik, chinlik jadvali va bit amallarini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M01-SEG-12:
+  objective: "Tabiiy tildagi gapni sodda qismlarga ajratib, mulohazalar tiliga o'girish; „faqat … bo'lsa” va „… dan mustasno” iboralarini to'g'ri talqin qilish."
+  theory:
+    paragraphs:
+      - "M01-L-1.2.1::Mantiq matematika, kompyuter fanlari"
+      - "M01-L-1.2.2::O`zbek tili (yoki boshqa tabiiy til) gaplarini"
+    blocks: [M01-L-EX-1.2-01]
+  worked_example: M01-L-EX-1.2-02
+  components: [M01-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [translation, implication, disjunction]
+      prompt: "$a$: „Siz kutubxonadan kitob ola olasiz”, $g$: „Sizda talaba guvohnomasi bor”, $r$: „Siz ro'yxatdan o'tgansiz”.\n\n„Siz kutubxonadan kitobni **faqat** talaba guvohnomangiz bo'lsa yoki ro'yxatdan o'tgan bo'lsangizgina ola olasiz.”"
+      variables: [a, g, r]
+      answer: "a → (g ∨ r)"
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: „faqat … bo'lsa” — shartli mulohaza, xulosa $g \\vee r$."
+        incorrect: "1.2-bo'lim, 1-misolni ko'ring: $a \\rightarrow (c \\vee \\neg f)$ ko'rinishi."
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [translation, implication, conjunction, negation]
+      prompt: "$r$: „Siz tanlovda qatnasha olasiz”, $k$: „Siz 14 yoshdan kichiksiz”, $o$: „Ota-onangizning yozma roziligi bor”.\n\n„Siz tanlovda qatnasha olmaysiz, agar 14 yoshdan kichik bo'lsangiz, ota-onangizning yozma roziligi bo'lishi bundan mustasno.”"
+      variables: [r, k, o]
+      answer: "(k ∧ ¬o) → ¬r"
+      match: equivalent
+      hints: ["„… dan mustasno” → $\\wedge \\neg$ (S36 dagi algoritm)."]
+      feedback:
+        correct: "To'g'ri — 2-misol bilan bir xil tuzilma."
+        incorrect: "Shart: „yosh kichik VA rozilik YO'Q”; xulosa: „qatnasha olmaysiz”."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [translation, implication, biconditional]
+      prompt: "$u$: „Siz Wi-Fi tarmog'iga ulanasiz”, $p$: „Siz parolni bilasiz”. „Siz Wi-Fi tarmog'iga **faqat** parolni bilsangizgina ulanasiz.” Qaysi yozuv to'g'ri?"
+      options:
+        - {text: "$u \\rightarrow p$", correct: true}
+        - {text: "$p \\rightarrow u$", feedback: "Bu teskari yo'nalish: parolni bilish ulanishni kafolatlamaydi."}
+        - {text: "$u \\leftrightarrow p$", feedback: "„Faqat va faqat” deyilmagan — bir tomonli shart."}
+        - {text: "$u \\wedge p$"}
+      feedback:
+        correct: "To'g'ri: ulangan bo'lsangiz, demak parolni bilasiz."
+        incorrect: "S35 dagi „„Faqat” so'zi hal qiluvchi” blokini ko'ring."
+  summary: "Algoritm: gapni sodda qismlarga ajrating, har biriga harf bering, bog'lovchilarni toping: „va” → ∧, „yoki” → ∨, „emas” → ¬, „agar … u holda” → →, „… dan mustasno” → ∧¬. „Faqat … bo'lsa” — bir tomonli →; „faqat va faqat” — ↔."
+
+M01-SEG-13:
+  objective: "Tizim talablarini mantiqiy spetsifikatsiyaga aylantirish va spetsifikatsiyalar to'plamining ziddiyatsizligini tekshirish."
+  theory:
+    paragraphs:
+      - "M01-L-1.2.3::Tabiiy tildagi (masalan, o`zbek tilidagi) gaplarni"
+      - "M01-L-1.2.3::Tizim spetsifikatsiyalari ziddiyatsiz (consistent)"
+    blocks: [M01-L-EX-1.2-03, M01-L-EX-1.2-05]
+  worked_example: M01-L-EX-1.2-04
+  components: [M01-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [system_spec, implication, negation]
+      prompt: "$p$: „Tizim yangilanmoqda”, $q$: „Foydalanuvchi tizimga kira oladi”. Spetsifikatsiyani yozing: „Tizim yangilanayotganda foydalanuvchi tizimga kira olmaydi.”"
+      variables: [p, q]
+      answer: "p → ¬q"
+      match: equivalent
+      feedback:
+        correct: "To'g'ri (3-misoldagi $q \\rightarrow \\neg p$ bilan bir xil tuzilma)."
+        incorrect: "„… bo'lganda, … emas” — shartli mulohaza, xulosasi inkor."
+    - id: E2
+      level: solve
+      type: assignment
+      requires: [consistency, implication, negation]
+      prompt: "Spetsifikatsiyalar: $p \\rightarrow q$, $\\; q \\rightarrow \\neg r$, $\\; r$. Hammasini bir vaqtda rost qiladigan $p, q, r$ qiymatlarini tanlang."
+      variables: [p, q, r]
+      formulas: ["p → q", "q → ¬r", "r"]
+      feedback:
+        correct: "To'g'ri: $r = T \\Rightarrow q = F \\Rightarrow p = F$. Demak, spetsifikatsiyalar ziddiyatsiz."
+        incorrect: "Oxiridan boshlang: $r$ rost bo'lishi shart; so'ng $q \\rightarrow \\neg r$ dan $q$ ni toping."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [consistency]
+      prompt: "Oldingi topshiriqdagi uchta spetsifikatsiyaga $p$ qo'shilsa, to'plam ziddiyatsiz bo'lib qoladimi?"
+      options:
+        - {text: "Yo'q — ziddiyatli bo'ladi", correct: true}
+        - {text: "Ha — ziddiyatsiz qoladi"}
+      check: {kind: satisfiable, formulas: ["p → q", "q → ¬r", "r", "p"], expect: false}
+      feedback:
+        correct: "To'g'ri: yagona mos holatda $p = F$ edi, endi $p$ rost bo'lishi talab qilinadi."
+        incorrect: "5-misoldagi fikrni takrorlang: yagona mos qiymatlar to'plami yangi shartni buzadi."
+  summary: "Spetsifikatsiyalar ziddiyatsiz — barchasini bir vaqtda rost qiladigan qiymatlar mavjud bo'lsa. Tekshirish: zanjir bo'ylab qiymatlarni chiqarish yoki chinlik jadvali."
+
+M01-SEG-14:
+  objective: "AND, OR, NOT bog'lovchilari bilan qidiruv so'rovini tuzish."
+  theory:
+    paragraphs:
+      - "M01-L-1.2.4::Mantiqiy bog’lovchilar veb-sahifalar indekslari"
+      - "M01-L-1.2.4::Bul qidiruvlarida AND (VA) bog’lovchisi"
+  worked_example: M01-L-EX-1.2-06
+  components: [M01-IC-07]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [boolean_search]
+      prompt: "Toshkent **yoki** Samarqanddagi muzeylar haqidagi sahifalarni topish uchun qaysi so'rov to'g'ri?"
+      options:
+        - {text: "(TOSHKENT OR SAMARQAND) AND MUZEY", correct: true}
+        - {text: "TOSHKENT AND SAMARQAND AND MUZEY", feedback: "Bu ikkala shahar nomi ham bo'lgan sahifalarnigina topadi."}
+        - {text: "TOSHKENT OR SAMARQAND OR MUZEY"}
+        - {text: "(TOSHKENT OR SAMARQAND) NOT MUZEY"}
+      feedback:
+        correct: "To'g'ri: shaharlardan kamida bittasi va „muzey” so'zi."
+        incorrect: "6-misoldagi (NEW MEXICO OR ARIZONA) AND UNIVERSITIES so'roviga qarang."
+    - id: E2
+      level: transfer
+      type: mcq
+      requires: [boolean_search]
+      prompt: "„Python” dasturlash tili haqida qidiryapsiz, lekin ilon (snake) haqidagi sahifalar chiqmasin. Google uslubidagi so'rov qaysi?"
+      options:
+        - {text: "PYTHON -ILON", correct: true}
+        - {text: "PYTHON ILON"}
+        - {text: "PYTHON OR ILON"}
+        - {text: "-PYTHON ILON"}
+      feedback:
+        correct: "To'g'ri: Google'da NOT o'rniga „-” ishlatiladi."
+        incorrect: "Chiqarib tashlanadigan so'z oldiga „-” qo'yiladi."
+  summary: "Bul qidiruvi: AND — ikkala so'z ham, OR — kamida bittasi, NOT (Google'da „-”) — so'zni chiqarib tashlash. Qavslar va qo'shtirnoqlar natijani aniqlashtiradi."
+
+M01-SEG-15:
+  objective: "Mantiqiy jumboqlarni mulohazaviy o'zgaruvchilar va holatlarni tekshirish orqali yechish."
+  theory:
+    paragraphs:
+      - "M01-L-1.2.5::Mantiqiy fikrlash yordamida yechilishi mumkin bo’lgan jumboqlar"
+    blocks: [M01-L-EX-1.2-07]
+  worked_example: M01-L-EX-1.2-08
+  components: [M01-IC-08]
+  exercises:
+    - id: E1
+      level: solve
+      type: mcq
+      requires: [logic_puzzles]
+      prompt: "Uchta sandiqdan birida xazina bor. Yozuvlar: 1-sandiqda „Xazina shu yerda”, 2-sandiqda „Xazina 1-sandiqda emas”, 3-sandiqda „Xazina 2-sandiqda emas”. Yozuvlardan **faqat bittasi** rost. Xazina qayerda?"
+      options:
+        - {text: "1-sandiqda"}
+        - {text: "2-sandiqda", correct: true}
+        - {text: "3-sandiqda"}
+      check: {kind: exactly_one_true, statements: ["p1", "¬p1", "¬p2"], cases: {"1-sandiqda": "p1", "2-sandiqda": "p2", "3-sandiqda": "p3"}, expect: "2-sandiqda"}
+      feedback:
+        correct: "To'g'ri: xazina 2-sandiqda bo'lsa, faqat 2-yozuv rost."
+        incorrect: "Har bir holat uchun rost yozuvlar sonini sanang (S40 dagi jadval kabi)."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [knights_knaves]
+      prompt: "Ritsarlar doim rost, firibgarlar doim yolg'on gapiradi. A: „Ikkalamiz ham firibgarmiz.” A va B kimlar?"
+      options:
+        - {text: "A — firibgar, B — ritsar", correct: true}
+        - {text: "A — ritsar, B — firibgar"}
+        - {text: "Ikkalasi ham firibgar"}
+        - {text: "Ikkalasi ham ritsar"}
+      check: {kind: knights, statements: {A: "¬a ∧ ¬b"}, people: {A: a, B: b}, expect: {a: F, b: T}}
+      feedback:
+        correct: "To'g'ri: ritsar o'zini firibgar demaydi, demak A firibgar; uning gapi yolg'on, shuning uchun B ritsar."
+        incorrect: "Har bir holat uchun tekshiring: gapiruvchi ritsar bo'lsa gapi rost, firibgar bo'lsa yolg'on bo'lishi kerak."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [logic_puzzles]
+      prompt: "Loy peshonali bolalar jumbog'ida faqat o'g'ilning peshonasida loy bor, qizniki toza. Ota „Hech bo'lmaganda biringizda loy bor” deb, birinchi marta so'raganda o'g'il nima deb javob beradi?"
+      options:
+        - {text: "„Ha” — u qizning peshonasi toza ekanini ko'radi, demak loy o'zida.", correct: true}
+        - {text: "„Yo'q” — u o'z peshonasini ko'rmaydi."}
+        - {text: "Ikkinchi savolgacha javob bera olmaydi."}
+      feedback:
+        correct: "To'g'ri: $s \\vee d$ rost va $d$ yolg'on bo'lsa, $s$ rost."
+        incorrect: "Qizning mulohazasini (S43) teskari tomondan qo'llang: $d = F$ bo'lsa, $s \\vee d$ dan darhol $s$ kelib chiqadi."
+  summary: "Jumboqni yechish: har bir tasdiqni mulohaza sifatida belgilang, barcha holatlarni (yoki ziddiyat orqali) tekshiring. Ritsar–firibgar masalasida gapiruvchi ritsar ⇔ uning gapi rost."
+
+M01-SEG-16:
+  objective: "Invertor, VA, YOKI elementlaridan tuzilgan sxemaning chiqishini aniqlash."
+  theory:
+    paragraphs:
+      - "M01-L-1.2.6::Mulohazalar mantiqi kompyuter apparat ta’minotini"
+      - "M01-L-1.2.6::Murakkab raqamli sxemalar"
+  worked_example: M01-L-EX-1.2-10
+  components: [M01-IC-09]
+  exercises:
+    - id: E1
+      level: apply
+      type: assignment_value
+      requires: [logic_circuits]
+      prompt: "Sxema: $p$ va $q$ YOKI elementiga, $r$ invertorga beriladi; ikkala chiqish VA elementiga kiradi. Chiqish $(p \\vee q) \\wedge \\neg r$. $p = 1, q = 0, r = 0$ da chiqish nechaga teng?"
+      formula: "(p ∨ q) ∧ ¬r"
+      env: {p: T, q: F, r: F}
+      feedback:
+        correct: "To'g'ri: $1 \\vee 0 = 1$, $\\neg 0 = 1$, $1 \\wedge 1 = 1$."
+        incorrect: "Sxema bo'ylab chapdan o'ngga yuring: avval har bir elementning chiqishini toping."
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [logic_circuits]
+      prompt: "Sxema: $p$ va $q$ VA elementiga kiradi; uning chiqishi va $r$ YOKI elementiga kiradi; YOKI elementining chiqishi invertordan o'tadi. Chiqish formulasini yozing."
+      variables: [p, q, r]
+      answer: "¬((p ∧ q) ∨ r)"
+      match: equivalent
+      feedback:
+        correct: "To'g'ri."
+        incorrect: "Elementlarni ketma-ket yozing: VA → YOKI → invertor."
+    - id: E3
+      level: solve
+      type: truth_table
+      requires: [logic_circuits, compound_truth_table]
+      prompt: "10-misoldagi sxema chiqishi $(p \\wedge \\neg q) \\vee \\neg r$ uchun chinlik jadvalini to'ldiring."
+      formula: "(p ∧ ¬q) ∨ ¬r"
+      feedback:
+        correct: "To'g'ri. Slayddagi tekshirish: $p=1, q=0, r=1$ da 1; $p=0, q=1, r=1$ da 0."
+        incorrect: "Oraliq ustunlar: $\\neg q$, $\\neg r$, $p \\wedge \\neg q$."
+  summary: "Invertor ¬p, YOKI elementi p ∨ q, VA elementi p ∧ q beradi. Kombinatorik sxemaning chiqishi faqat joriy kirishlarga bog'liq; uni sxema bo'ylab elementma-element yurib aniqlaymiz."
+
+M01-SEG-17:
+  video_only: true
+  objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Shartni (a), (b), (c) bandlari bilan ko'chiring, 5 ta savolga mustaqil javob bering, so'ng videodagi yechim bilan solishtiring. Nazorat kodini yozib oling."
+  components: []
+  exercises: []
+  summary: "V-2 topshirig'i tarjima, kontrapozitiv, spetsifikatsiya va ritsar–firibgar jumbog'ini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M01-SEG-18:
+  objective: "Mavzuni amaliy keys (aqlli uy tizimi) orqali umumlashtirish va o'z bilimini nazorat savollari bilan tekshirish."
+  theory:
+    paragraphs: []
+  slides_note: "The case study, summary, control questions and independent work exist only on slides S48–S51 (no lecture counterpart)."
+  components: [M01-IC-06]
+  exercises:
+    - id: E1
+      level: transfer
+      type: mcq
+      requires: [system_spec, implication]
+      prompt: "Aqlli uy: $(\\neg h \\wedge e) \\rightarrow s$, $\\; s \\rightarrow m$ ($h$: uyda kimdir bor, $e$: eshik ochiq, $s$: signalizatsiya, $m$: SMS). Uyda hech kim yo'q, eshik ochiq, lekin signalizatsiya yoqilmadi. Spetsifikatsiya bajarildimi?"
+      options:
+        - {text: "Yo'q — $(\\neg h \\wedge e) \\rightarrow s$ buzildi", correct: true}
+        - {text: "Ha — SMS yuborilmagani uchun hammasi to'g'ri"}
+        - {text: "Ha — implikatsiya har doim rost"}
+      check: {kind: values, env: {h: F, e: T, s: F, m: F}, formulas: ["(¬h ∧ e) → s"], expect: [F]}
+      feedback:
+        correct: "To'g'ri: gipoteza rost, xulosa yolg'on."
+        incorrect: "$\\neg h \\wedge e = T$, $s = F$ ⇒ $T \\rightarrow F = F$."
+    - id: E2
+      level: transfer
+      type: assignment
+      requires: [system_spec, consistency]
+      prompt: "SMS kelmadi ($m = F$). Ikkala spetsifikatsiya bajarilgan holda $h, e, s$ uchun mumkin bo'lgan qiymatlardan birini tanlang."
+      variables: [h, e, s, m]
+      fixed: {m: F}
+      formulas: ["(¬h ∧ e) → s", "s → m", "¬m"]
+      feedback:
+        correct: "To'g'ri. Kontrapozitiv: $\\neg m \\Rightarrow \\neg s \\Rightarrow \\neg(\\neg h \\wedge e)$ — yo uyda kimdir bor, yo eshik yopiq."
+        incorrect: "$m = F$ bo'lsa, $s \\rightarrow m$ dan $s = F$; so'ng birinchi spetsifikatsiyani tekshiring."
+    - id: E3
+      level: transfer
+      type: project
+      requires: [translation, system_spec, consistency]
+      prompt: "**Mini-loyiha (juftlikda, 1 hafta, S51):** o'zingiz ishlatadigan ilova (bank, taksi, onlayn do'kon) qoidalaridan 4–5 tasini tanlang, ularni mulohazalar mantiqiga o'giring va ziddiyatsizligini chinlik jadvali bilan tekshiring. Natijani interaktiv „Spetsifikatsiya tekshirgichi” da sinab ko'ring."
+      rubric:
+        - "Har bir qoida uchun mulohazaviy o'zgaruvchilar aniq belgilangan (2 ball)"
+        - "Tarjimalar to'g'ri: →, ↔, ∧¬ to'g'ri tanlangan (3 ball)"
+        - "Ziddiyatsizlik chinlik jadvali yoki qiymatlar zanjiri bilan asoslangan (3 ball)"
+        - "Natija tahlili: qaysi holatlar taqiqlanadi (2 ball)"
+      feedback:
+        correct: "Topshiriq o'qituvchi tomonidan baholanadi."
+        incorrect: "Topshiriq o'qituvchi tomonidan baholanadi."
+  summary: "Mavzu bo'yicha asosiy g'oyalar: mulohaza va 6 ta operator; chinlik jadvali (2ⁿ satr); ustuvorlik; p → q ≡ ¬q → ¬p; tatbiqlar — tarjima, spetsifikatsiya ziddiyatsizligi, Bul qidiruvi, jumboqlar, mantiqiy sxemalar."
