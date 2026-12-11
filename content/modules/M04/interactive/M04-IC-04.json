@@ -1,0 +1,60 @@
+{
+  "id": "M04-IC-04",
+  "type": "circuit-sim",
+  "title": "Ko'pchilik ovoz berish sxemasi",
+  "purpose": "Uch a'zoning ovozini (x, y, z) almashtiring: taklif kamida ikki „ha” bilan qabul qilinadi.",
+  "config": {
+    "inputs": [
+      "x",
+      "y",
+      "z"
+    ],
+    "gates": [
+      {
+        "id": "a1",
+        "type": "AND",
+        "in": [
+          "x",
+          "y"
+        ],
+        "label": "xy"
+      },
+      {
+        "id": "a2",
+        "type": "AND",
+        "in": [
+          "x",
+          "z"
+        ],
+        "label": "xz"
+      },
+      {
+        "id": "a3",
+        "type": "AND",
+        "in": [
+          "y",
+          "z"
+        ],
+        "label": "yz"
+      },
+      {
+        "id": "o1",
+        "type": "OR",
+        "in": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "label": "xy + xz + yz"
+      }
+    ],
+    "output": "o1",
+    "expected_formula": "(x ∧ y) ∨ (x ∧ z) ∨ (y ∧ z)"
+  },
+  "source_refs": [
+    "M04-S19",
+    "M04-S20",
+    "M04-L-EX-3.3-02",
+    "M04-L-FIG-3.3.5"
+  ]
+}

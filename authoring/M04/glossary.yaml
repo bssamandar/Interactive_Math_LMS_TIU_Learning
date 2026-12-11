@@ -1,0 +1,18 @@
+# Terms as used in the lecture and slides (term text = source wording).
+- {term: "mantiqiy element", en: "logic gate", definition: "Ma'lum bir Bul amalini bajaradigan sxemaning asosiy qurilish bloki.", refs: [M04-L-3.3.1, M04-S06], first_segment: M04-SEG-01}
+- {term: "kombinatsion sxema (mantiqiy tarmoq)", en: "combinational circuit (gating network)", definition: "Chiqishi faqat joriy kirish qiymatlariga bog'liq, xotirasi yo'q sxema.", refs: [M04-L-3.3.1, M04-S06], first_segment: M04-SEG-02}
+- {term: "inkorlovchi element (inverter)", symbol: "NOT", en: "inverter", definition: "Bitta kirish x, chiqish x̄.", refs: [M04-L-3.3.1, M04-L-FIG-3.3.1], first_segment: M04-SEG-02}
+- {term: "YOKI elementi", symbol: "OR", en: "OR gate", definition: "Chiqish — kirishlarning Bul yig'indisi.", refs: [M04-L-3.3.1, M04-L-FIG-3.3.1], first_segment: M04-SEG-02}
+- {term: "VA elementi", symbol: "AND", en: "AND gate", definition: "Chiqish — kirishlarning Bul ko'paytmasi.", refs: [M04-L-3.3.1, M04-L-FIG-3.3.1], first_segment: M04-SEG-02}
+- {term: "n kirishli element", en: "n-input gate", definition: "Ikkitadan ko'p kirishli AND (x₁x₂…xₙ) yoki OR (x₁ + … + xₙ) elementi.", refs: [M04-L-3.3.1, M04-L-FIG-3.3.2], first_segment: M04-SEG-03}
+- {term: "tarmoqlanish", en: "branching", definition: "Bitta kirish simining bir nechta elementga ajralishi.", refs: [M04-L-3.3.2, M04-L-FIG-3.3.3], first_segment: M04-SEG-04}
+- {term: "majoritar (ko'pchilik ovozi) funksiya", symbol: "xy + xz + yz", en: "majority function", definition: "Kirishlardan kamida ikkitasi 1 bo'lganda 1.", refs: [M04-L-EX-3.3-02, M04-L-FIG-3.3.5], first_segment: M04-SEG-07}
+- {term: "uch karra zaxiralash", symbol: "TMR", en: "triple modular redundancy", definition: "Uchta bir xil qurilma natijasini ko'pchilik ovozi bilan olish.", refs: [M04-S20, M04-L-3.3], first_segment: M04-SEG-07}
+- {term: "XNOR (ekvivalentlik)", symbol: "(x ⊕ y)‾", en: "XNOR", definition: "x = y bo'lganda 1; ikki kalitli chiroq funksiyasi.", refs: [M04-S21, M04-L-EX-3.3-03], first_segment: M04-SEG-08}
+- {term: "yig'indi biti", symbol: "s", en: "sum bit", definition: "Ikkilik qo'shishda shu razryadga yoziladigan bit.", refs: [M04-L-3.3.4, M04-S28], first_segment: M04-SEG-11}
+- {term: "ko'chirish biti", symbol: "c", en: "carry bit", definition: "Keyingi (kattaroq) razryadga o'tadigan bit.", refs: [M04-L-3.3.4, M04-S28], first_segment: M04-SEG-11}
+- {term: "ko'p chiqishli sxema", en: "multiple output circuit", definition: "Bir nechta chiqishga ega sxema (masalan, s va c).", refs: [M04-L-3.3.4, M04-S30], first_segment: M04-SEG-11}
+- {term: "yarim jamlovchi", en: "half adder", definition: "Ikki bitni qo'shib s = x ⊕ y va c = xy ni beradi; oldingi ko'chirishni hisobga olmaydi.", refs: [M04-L-DEF-3.3.1, M04-L-TAB-3.3.3], first_segment: M04-SEG-11}
+- {term: "to'liq jamlovchi", en: "full adder", definition: "x, y va ko'chirish cᵢ ni qo'shib s = x ⊕ y ⊕ cᵢ va cᵢ₊₁ = xy + xcᵢ + ycᵢ ni beradi.", refs: [M04-L-DEF-3.3.2, M04-L-TAB-3.3.4], first_segment: M04-SEG-12}
+- {term: "ketma-ket ko'chirishli jamlovchi", en: "ripple-carry adder", definition: "1 ta yarim va n − 1 ta to'liq jamlovchidan iborat n bitli jamlovchi; ko'chirish razryaddan razryadga o'tadi.", refs: [M04-L-FIG-3.3.10, M04-S34], first_segment: M04-SEG-13}
+- {term: "universal element", en: "universal gate", definition: "Faqat o'zidan istalgan sxemani yig'ish mumkin bo'lgan element (NAND, NOR).", refs: [M04-S41], first_segment: M04-SEG-16}

@@ -1,0 +1,1659 @@
+{
+  "module": "M04",
+  "lessons": [
+    {
+      "id": "M04-ML-01",
+      "segment_id": "M04-SEG-01",
+      "order": 1,
+      "title": "Kirish: zinapoyadagi ikki kalit va mavzu rejasi",
+      "video_only": false,
+      "objective": "Mantiqiy elementlar Bul algebrasining elektron qurilmadagi ko'rinishi ekanini tushunish va mavzu rejasini bilish.",
+      "learning_outcomes": [],
+      "concepts": [],
+      "slide_range": [
+        "M04-S01",
+        "M04-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebrasi elektron qurilmalar sxemalarini modellashtirish uchun qo‘llaniladi. Bunday qurilmaning har bir kirishi va har bir chiqishi $\\{0,1\\}$ to‘plamining elementi sifatida qaralishi mumkin. Kompyuter yoki boshqa elektron qurilma bir nechta sxemalardan tashkil topadi. Har bir sxema 3.1 va 3.2-bo‘limlarda o‘rganilgan Bul algebrasi qoidalari asosida loyihalanishi mumkin."
+            },
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Sxemalarning asosiy qurilish elementlari **mantiqiy elementlar** (gates) deb ataladi va ular 1.2-bo‘limda kiritilgan. Har bir mantiqiy element ma’lum bir Bul amalini bajaradi. Ushbu bo‘limda biz mantiqiy elementlarning bir nechta turlarini aniqlaymiz. Bu elementlardan foydalanib, turli xil vazifalarni bajaradigan sxemalarni loyihalashda Bul algebrasi qoidalarini qo‘llaymiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M04-S01.png"
+            },
+            {
+              "id": "M04-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M04-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M04-S03.png"
+            },
+            {
+              "id": "M04-S04",
+              "title": "Bugun nimani o'rganamiz?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M04-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-01-E1",
+            "M04-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sxemaning har bir kirishi va chiqishi $\\{0,1\\}$ elementi. Mantiqiy element — bitta Bul amali. Bu mavzuda formula ↔ sxema tarjimasi, misollar (ovoz berish, ko'p kalitli chiroq) va jamlovchilarni o'rganamiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "Reja va „bugun nimani o'rganamiz” (S03–S04) faqat slaydda; zinapoyadagi ikki kalit savoliga javob 3-misolda beriladi. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M04-ML-02",
+      "segment_id": "M04-SEG-02",
+      "order": 2,
+      "title": "Kombinatsion sxemalar va uchta asosiy element",
+      "video_only": false,
+      "objective": "Kombinatsion sxema tushunchasini va NOT, OR, AND elementlarining ishlashini bilish.",
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "concepts": [
+        "combinational_circuit",
+        "inverter",
+        "or_gate",
+        "and_gate"
+      ],
+      "slide_range": [
+        "M04-S05",
+        "M04-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebrasi qoidalariga asoslanib loyihalangan ushbu sxemalar turli xil vazifalarni bajaradi. Bu bobda o‘rganiladigan sxemalar shunday chiqish hosil qiladiki, u faqat kirish qiymatlariga bog‘liq bo‘ladi va sxemaning joriy holatiga bog‘liq bo‘lmaydi. Boshqacha aytganda, bunday sxemalar xotira imkoniyatiga ega emas."
+            },
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Shunday sxemalar **kombinatsion sxemalar** (*combinational circuits*) yoki **mantiqiy tarmoqlar** (*gating networks*) deb ataladi."
+            },
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz kombinatsion sxemalarni uch turdagi mantiqiy elementlar yordamida quramiz. Birinchi tur — bu **inkorlovchi element (inverter)**. U bitta Bul o‘zgaruvchisining qiymatini kirish sifatida qabul qiladi va uning inkorini chiqish sifatida hosil qiladi. Inkorlovchi element uchun ishlatiladigan belgi 3.3.1-rasmda ko‘rsatilgan. Inkorlovchi elementning kirishi chap tomondan elementga kirib keladi, chiqishi esa o‘ng tomondan elementdan chiqib ketadi."
+            },
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi foydalaniladigan element turi — bu **YOKI elementi (OR gate)**. Ushbu elementning kirishlari ikki yoki undan ortiq Bul o‘zgaruvchilarining qiymatlaridan iborat bo‘ladi. Chiqish qiymati esa ushbu qiymatlarning Bul yig‘indisi bo‘ladi. OR elementi uchun belgi 3.3.1-rasmda keltirilgan. OR elementining kirishlari chap tomondan elementga kiradi, chiqishi esa o‘ng tomondan chiqadi."
+            },
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Uchinchi turdagi element — bu **VA elementi (AND gate)**. Ushbu elementning kirishlari ham ikki yoki undan ortiq Bul o‘zgaruvchilarining qiymatlaridan iborat. Chiqish qiymati esa ushbu qiymatlarning Bul ko‘paytmasiga teng bo‘ladi. AND elementi uchun belgi 3.3.1-rasmda ko‘rsatilgan. AND elementining kirishlari chap tomondan kiradi, chiqishi esa o‘ng tomondan chiqadi."
+            },
+            {
+              "ref": "M04-L-FIG-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.1: Mantiqiy elementlarning asosiy turlari: (a) inkorlovchi (NOT), (b) YOKI (OR), (c) VA (AND).*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S05",
+              "title": "1-QISM. Asosiy mantiqiy elementlar",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M04-S05.png"
+            },
+            {
+              "id": "M04-S06",
+              "title": "Kombinatsion sxemalar",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M04-S06.png"
+            },
+            {
+              "id": "M04-S07",
+              "title": "Uchta asosiy element",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M04-S07.png"
+            },
+            {
+              "id": "M04-S08",
+              "title": "Chinlik jadvallari",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M04-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{NOT: }\\overline{x},\\qquad \\text{OR: }x+y,\\qquad \\text{AND: }xy",
+              "label": "Uchta asosiy element",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-02-E1",
+            "M04-ML-02-E2",
+            "M04-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Kombinatsion sxemaning chiqishi faqat joriy kirishlarga bog'liq (xotira yo'q). Uchta „g'isht”: inkorlovchi $\\overline{x}$, YOKI $x + y$, VA $xy$. Kirishlar chapdan, chiqish o'ngdan."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-03"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-03",
+      "segment_id": "M04-SEG-03",
+      "order": 3,
+      "title": "n kirishli AND va OR elementlari",
+      "video_only": false,
+      "objective": "n kirishli AND va OR elementlarining chiqishini hisoblash.",
+      "learning_outcomes": [
+        "M04-LO1"
+      ],
+      "concepts": [
+        "n_input_gates"
+      ],
+      "slide_range": [
+        "M04-S09",
+        "M04-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz AND va OR elementlariga bir nechta kirishlar berilishiga ruxsat beramiz. Bu elementlarning barcha kirishlari chap tomondan elementga ulanadi, chiqish esa o‘ng tomondan olinadi. $n$ ta kirishga ega bo‘lgan AND va OR elementlariga misollar 3.3.2-rasmda ko‘rsatilgan."
+            },
+            {
+              "ref": "M04-L-FIG-3.3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.2: <span class=\"math inline\"><em>n</em></span> ta kirishga ega bo‘lgan VA va YOKI elementlari.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S09",
+              "title": "$n$ kirishli AND va OR elementlari",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M04-S09.png"
+            },
+            {
+              "id": "M04-S10",
+              "title": "Sinab ko'ring: element chiqishlari",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M04-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x_1x_2\\cdots x_n,\\qquad x_1+x_2+\\cdots+x_n",
+              "label": "n kirishli AND va OR",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "x_1x_2x_3=(x_1x_2)x_3",
+              "label": "Assotsiativlik: n kirishli AND = ikki kirishlilar zanjiri",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-03-E1",
+            "M04-ML-03-E2",
+            "M04-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "n kirishli AND — „hammasi 1 bo'lsa 1”, n kirishli OR — „kamida bittasi 1 bo'lsa 1”. Assotsiativlik tufayli ularni ikki kirishli elementlar zanjiri bilan almashtirish mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-04",
+      "segment_id": "M04-SEG-04",
+      "order": 4,
+      "title": "Sxemani chizish va o'qish",
+      "video_only": false,
+      "objective": "Sxemaning chiqish formulasini chapdan o'ngga yozish va Bul qonunlari bilan soddalashtirish.",
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "concepts": [
+        "branching",
+        "circuit_reading",
+        "circuit_simplification"
+      ],
+      "slide_range": [
+        "M04-S11",
+        "M04-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Kombinatsion sxemalar inkorlovchi elementlar (inverter), YOKI (OR) va VA (AND) mantiqiy elementlarining kombinatsiyasi yordamida qurilishi mumkin. Kombinatsion sxemalar tuzilganda, ayrim mantiqiy elementlar bir xil kirishlardan foydalanishi mumkin. Bu holat sxemalarni tasvirlashda ikki xil usulda ko‘rsatiladi. Birinchi usulda, ma’lum bir kirishdan foydalanadigan barcha mantiqiy elementlarni ko‘rsatish uchun tarmoqlanish (branching) ishlatiladi. Ikkinchi usulda esa, ushbu kirish har bir mantiqiy element uchun alohida-alohida ko‘rsatiladi."
+            },
+            {
+              "ref": "M04-L-3.3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "3.3.3-rasmda bir xil kirish qiymatlariga ega bo‘lgan mantiqiy elementlarni tasvirlashning ushbu ikki usuli ko‘rsatilgan. Shuningdek, 3.3.3-rasmdan ko‘rinib turibdiki, bir mantiqiy elementdan olingan chiqish boshqa bir yoki bir nechta mantiqiy elementlar uchun kirish sifatida ishlatilishi mumkin. 3.3.3-rasmdagi ikkala chizma ham $$xy+\\overline{x}y$$ ifodani hosil qiladigan sxemani tasvirlaydi."
+            },
+            {
+              "ref": "M04-L-FIG-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.3: Bir xil sxemani chizishning ikki xil usuli: yuqorida — har bir kirish alohida, pastda — tarmoqlanish bilan.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S11",
+              "title": "2-QISM. Elementlar kombinatsiyasi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M04-S11.png"
+            },
+            {
+              "id": "M04-S12",
+              "title": "Bir xil sxemani ikki usulda chizish",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M04-S12.png"
+            },
+            {
+              "id": "M04-S13",
+              "title": "Sxemani o'qish: chiqishdan ortga",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M04-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "xy+\\overline{x}y=(x+\\overline{x})y=1\\cdot y=y",
+              "label": "3.3.3-rasmdagi sxemani soddalashtirish (S13)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-04-E1",
+            "M04-ML-04-E2",
+            "M04-ML-04-E3",
+            "M04-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sxemani o'qish: har bir element chiqishiga uning ifodasini chapdan o'ngga yozamiz; oxirgi element ifodasi — sxema funksiyasi. Soddalashtirish arzonroq va tezroq sxema beradi: $xy + \\overline{x}y = y$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-05",
+      "segment_id": "M04-SEG-05",
+      "order": 5,
+      "title": "Formuladan sxemaga: 1-misol",
+      "video_only": false,
+      "objective": "Berilgan Bul ifodasi bo'yicha sxema tuzish: tashqi (oxirgi bajariladigan) amaldan boshlash.",
+      "learning_outcomes": [
+        "M04-LO2"
+      ],
+      "concepts": [
+        "formula_to_circuit"
+      ],
+      "slide_range": [
+        "M04-S14",
+        "M04-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-FIG-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.4: 1-misoldagi chiqishlarni hosil qiluvchi sxemalar.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S14",
+              "title": "Formuladan sxemaga: 1-misol",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M04-S14.png"
+            },
+            {
+              "id": "M04-S15",
+              "title": "1-misol: sxemalar",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M04-S15.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(x+y)\\overline{x}:\\ \\text{chiqishda AND, kirishlari } x+y \\text{ (OR) va } \\overline{x} \\text{ (NOT)}",
+              "label": "Tashqi amal — chiqishdagi element (S14)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M04-L-EX-3.3-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nQuyidagi chiqishlarni hosil qiluvchi sxemalarni tuzing:\n\n1.  $(x+y)\\overline{x}$,\n\n2.  $\\overline{x}(y+\\overline{z})$,\n\n3.  $(x+y+z)(\\overline{x}\\,\\overline{y}\\,\\overline{z})$.\n\n*Yechilishi:* Ushbu chiqishlarni hosil qiluvchi sxemalar 3.3.4-rasmda ko‘rsatilgan. ∎",
+          "slides": [
+            "M04-S14"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-05-E1",
+            "M04-ML-05-E2",
+            "M04-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Formuladan sxemaga: oxirgi bajariladigan amal — chiqishdagi element; uning kirishlari — ichki ifodalar. Har doim avval soddalashtirish mumkinligini tekshiring: masalan, 1-misol (c) aslida doim 0."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-06",
+      "segment_id": "M04-SEG-06",
+      "order": 6,
+      "title": "V-1. Sxemani o'qish va soddalashtirish (faqat video)",
+      "video_only": true,
+      "objective": "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M04-LO1",
+        "M04-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M04-S16",
+        "M04-S17"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S16",
+              "title": "V-1. Sxemani o'qish va soddalashtirish",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M04-S17",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1 topshirig'i sxemani o'qish, qiymat hisoblash va soddalashtirishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M04-ML-07",
+      "segment_id": "M04-SEG-07",
+      "order": 7,
+      "title": "Ko'pchilik ovoz berish sxemasi",
+      "video_only": false,
+      "objective": "So'z bilan berilgan ovoz berish qoidasidan jadval, DNSh va majoritar sxemaga o'tish.",
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "concepts": [
+        "majority_vote"
+      ],
+      "slide_range": [
+        "M04-S18",
+        "M04-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ba’zi foydali funksiyalarni bajaradigan zanjirlarga doir bir nechta misollar keltiramiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S18",
+              "title": "3-QISM. Sxemalarga misollar",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M04-S18.png"
+            },
+            {
+              "id": "M04-S19",
+              "title": "2-misol: ko'pchilik ovoz berish",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M04-S19.png"
+            },
+            {
+              "id": "M04-S20",
+              "title": "2-misol: majoritar sxema",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M04-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=xyz+xy\\overline{z}+x\\overline{y}z+\\overline{x}yz=xy+xz+yz",
+              "label": "Majoritar funksiya (S19)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M04-L-EX-3.3-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\nUch kishidan iborat qo‘mita tashkilot uchun masalalar bo‘yicha qaror qabul qiladi. Har bir shaxs yuzaga kelgan har bir taklif bo‘yicha *ha* yoki *yo‘q* deb ovoz beradi. Agar taklif kamida ikki kishining *ha* ovozini olsa, u qabul qilingan hisoblanadi. Taklif qabul qilingan-qilinmaganini aniqlovchi sxemani loyihalang.\n\n*Yechilishi:* Agar birinchi shaxs *ha* deb ovoz bersa, $x=1$, aks holda $x=0$ bo‘lsin; ikkinchi shaxs *ha* deb ovoz bersa, $y=1$, aks holda $y=0$ bo‘lsin; uchinchi shaxs *ha* deb ovoz bersa, $z=1$, aks holda $z=0$ bo‘lsin. Demak, $x$, $y$ va $z$ kirishlardan kamida ikkitasi $1$ ga teng bo‘lganda chiqishda $1$ hosil qiladigan sxema loyihalanishi kerak.\n\nUshbu chiqish qiymatlariga ega bo‘lgan Bul funksiyasining bitta ifodasi $xy + xz + yz$ ko‘rinishida beriladi (3.1-bo‘limdagi 12-mashqqa qarang). Ushbu funksiyani amalga oshiruvchi sxema 3.3.5-rasmda ko‘rsatilgan. ∎",
+          "slides": [
+            "M04-S19"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-07-E1",
+            "M04-ML-07-E2",
+            "M04-ML-07-E3",
+            "M04-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ovoz berish: „kamida ikkitasi 1” — majoritar funksiya $F = xy + xz + yz$ (DNSh dagi $xyz$ har bir juft ko'paytmaga singib ketadi). Sxema: uchta AND va bitta uch kirishli OR. Bu g'oya uch karra zaxiralashda (TMR) ishlatiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-08",
+      "segment_id": "M04-SEG-08",
+      "order": 8,
+      "title": "Ikki kalitli chiroq",
+      "video_only": false,
+      "objective": "Ikki kalitli chiroq uchun qiymatlar jadvali va formulani tuzish.",
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "concepts": [
+        "two_switch_lamp"
+      ],
+      "slide_range": [
+        "M04-S21",
+        "M04-S22"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Yechilishi:* Avval ikki xil kalit ishlatilganda yoritish moslamasini boshqaradigan sxemani loyihalashdan boshlaymiz. Birinchi kalit yopiq (yoqilgan) bo‘lsa $x=1$, ochiq (o‘chirilgan) bo‘lsa $x=0$ bo‘lsin; ikkinchi kalit yopiq bo‘lsa $y=1$, ochiq bo‘lsa $y=0$ bo‘lsin. Chiroq yoqilgan bo‘lsa $F(x,y)=1$, o‘chiq bo‘lsa $F(x,y)=0$ bo‘lsin."
+            },
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ixtiyoriy ravishda shunday kelishib olamizki, ikkala kalit ham yopiq bo‘lganda chiroq yoqilgan bo‘lsin, ya’ni $F(1,1)=1$. Bu tanlov $F$ funksiyaning boshqa qiymatlarini aniqlab beradi. Ikki kalitdan bittasi ochiq bo‘lganda chiroq o‘chadi, ya’ni $F(1,0)=0$ va $F(0,1)=0$. Agar ikkala kalit ham ochiq bo‘lsa, chiroq yana yoqiladi, ya’ni $F(0,0)=1$. Bu qiymatlar 3.3.1-jadvalda keltirilgan."
+            },
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, bu holda $$F(x,y)=xy+\\overline{x}\\,\\overline{y}.$$ Ushbu funksiya 3.3.6-rasmda ko‘rsatilgan sxema yordamida amalga oshiriladi."
+            },
+            {
+              "ref": "M04-L-TAB-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.3.1: Ikki kalit uchun $F(x,y)$*\n\n| $x$ | $y$ | $F(x,y)$ |\n|:---:|:---:|:--------:|\n|  1  |  1  |    1     |\n|  1  |  0  |    0     |\n|  0  |  1  |    0     |\n|  0  |  0  |    1     |"
+            },
+            {
+              "ref": "M04-L-FIG-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.6: Ikki kalit yordamida boshqariladigan chiroq uchun sxema.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S21",
+              "title": "3-misol: ko'p kalitli chiroq",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M04-S21.png"
+            },
+            {
+              "id": "M04-S22",
+              "title": "Ikki kalitli chiroq sxemasi",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M04-S22.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F(x,y)=xy+\\overline{x}\\,\\overline{y}",
+              "label": "Ikki kalitli chiroq: $F=1 \\iff x=y$",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-08-E1",
+            "M04-ML-08-E2",
+            "M04-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ikki kalitli chiroq: $F(1,1) = 1$ kelishuvi bilan $F = xy + \\overline{x}\\,\\overline{y}$ — kalitlar bir xil holatda bo'lsa chiroq yonadi (XNOR). Sxema: ikkita AND, ikki inkorlovchi va bitta OR."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-09",
+      "segment_id": "M04-SEG-09",
+      "order": 9,
+      "title": "Uch kalitli chiroq",
+      "video_only": false,
+      "objective": "Uch kalitli chiroq uchun jadval, DNSh va $\\oplus$ orqali ixcham formulani topish.",
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "concepts": [
+        "three_switch_lamp"
+      ],
+      "slide_range": [
+        "M04-S23",
+        "M04-S24"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi uchta kalit uchun sxema loyihalaymiz. $x$, $y$ va $z$ — uchta kalitning har biri yopiq yoki ochiq ekanligini ko‘rsatuvchi Bul o‘zgaruvchilar bo‘lsin. Birinchi kalit yopiq bo‘lsa $x=1$, ochiq bo‘lsa $x=0$; ikkinchi kalit yopiq bo‘lsa $y=1$, ochiq bo‘lsa $y=0$; uchinchi kalit yopiq bo‘lsa $z=1$, ochiq bo‘lsa $z=0$ bo‘lsin. Chiroq yoqilgan bo‘lsa $F(x,y,z)=1$, o‘chirilgan bo‘lsa $F(x,y,z)=0$ bo‘lsin."
+            },
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ixtiyoriy ravishda shunday belgilaymizki, uchala kalit ham yopiq bo‘lganda chiroq yoqilgan bo‘lsin, ya’ni $F(1,1,1)=1$. Bu tanlov $F$ funksiyaning boshqa barcha qiymatlarini aniqlab beradi. Agar biror bitta kalit ochilsa, chiroq o‘chadi, ya’ni $$F(1,1,0)=F(1,0,1)=F(0,1,1)=0.$$ Agar yana bir (ikkinchi) kalit ochilsa, chiroq yonadi, shuning uchun $$F(1,0,0)=F(0,1,0)=F(0,0,1)=1.$$ Nihoyat, uchala kalit ham ochiq bo‘lganda chiroq yana o‘chadi, ya’ni $F(0,0,0)=0$. Bu qiymatlar 3.3.2-jadvalda keltirilgan."
+            },
+            {
+              "ref": "M04-L-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "$F$ funksiyani ko‘paytmalar yig‘indisi (sum-of-products) yoyilmasi orqali quyidagicha ifodalash mumkin: $$F(x,y,z)=xyz+x\\overline{y}\\,\\overline{z}+\\overline{x}y\\overline{z}+\\overline{x}\\,\\overline{y}z.$$ (Bu — $x\\oplus y\\oplus z$: yopiq kalitlar soni toq bo‘lganda chiroq yonadi.) Ushbu funksiyani amalga oshiruvchi sxema 3.3.7-rasmda ko‘rsatilgan. ∎"
+            },
+            {
+              "ref": "M04-L-TAB-3.3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.3.2: Uch kalit uchun $F(x,y,z)$*\n\n| $x$ | $y$ | $z$ | $F(x,y,z)$ |\n|:---:|:---:|:---:|:----------:|\n|  1  |  1  |  1  |     1      |\n|  1  |  1  |  0  |     0      |\n|  1  |  0  |  1  |     0      |\n|  1  |  0  |  0  |     1      |\n|  0  |  1  |  1  |     0      |\n|  0  |  1  |  0  |     1      |\n|  0  |  0  |  1  |     1      |\n|  0  |  0  |  0  |     0      |"
+            },
+            {
+              "ref": "M04-L-FIG-3.3.7",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.7: Uchta kalit yordamida boshqariladigan yoritish moslamasi uchun sxema.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S23",
+              "title": "Uch kalit: jadval",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M04-S23.png"
+            },
+            {
+              "id": "M04-S24",
+              "title": "Uch kalitli chiroq sxemasi",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M04-S24.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=xyz+x\\overline{y}\\,\\overline{z}+\\overline{x}y\\overline{z}+\\overline{x}\\,\\overline{y}z=x\\oplus y\\oplus z",
+              "label": "Uch kalitli chiroq",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-09-E1",
+            "M04-ML-09-E2",
+            "M04-ML-09-E3",
+            "M04-ML-09-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Uch kalitli chiroq: $F(1,1,1) = 1$ kelishuvi bilan $F = 1 \\iff$ yopiq kalitlar soni toq, ya'ni $F = x\\oplus y\\oplus z$. DNSh 4 ta mintermdan iborat; sxema — inkorlovchilar, to'rtta AND va bitta OR."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-10",
+      "segment_id": "M04-SEG-10",
+      "order": 10,
+      "title": "V-2. Ko'p kalitli chiroq (faqat video)",
+      "video_only": true,
+      "objective": "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M04-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M04-S25",
+        "M04-S26"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S25",
+              "title": "V-2. Ko'p kalitli chiroq",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M04-S26",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2 topshirig'i ko'p kalitli chiroq funksiyalariga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M04-ML-11",
+      "segment_id": "M04-SEG-11",
+      "order": 11,
+      "title": "Ikkilik qo'shish va yarim jamlovchi",
+      "video_only": false,
+      "objective": "Ikki bitni arifmetik qo'shish va yarim jamlovchining $s$, $c$ chiqishlarini topish.",
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "concepts": [
+        "binary_addition",
+        "half_adder",
+        "multiple_output"
+      ],
+      "slide_range": [
+        "M04-S27",
+        "M04-S30"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz mantiqiy sxemalar yordamida ikkita musbat butun sonni ularning ikkilik (binary) yozuvi orqali qanday qo‘shish mumkinligini ko‘rsatamiz. Bu qo‘shishni bajaruvchi sxemani bir nechta tarkibiy sxemalardan bosqichma-bosqich quramiz."
+            },
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Avvalo, $x+y$ ni hisoblay oladigan sxemani quramiz, bu yerda $x$ va $y$ ikki bitdan iborat bo‘ladi. Sxemaga kirishlar $x$ va $y$ bo‘ladi, chunki ularning har biri $0$ yoki $1$ qiymatni qabul qiladi. Chiqish esa ikkita bitdan iborat bo‘ladi, ya’ni $s$ va $c$, bu yerda $s$ — yig‘indi biti (sum bit), $c$ esa — ko‘chirish biti (carry bit)."
+            },
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu sxema bir nechta chiqishga ega bo‘lgani sababli **ko‘p chiqishli sxema** (multiple output circuit) deb ataladi. Biz hozir loyihalayotgan sxema **yarim jamlovchi** (*half adder*) deb ataladi, chunki u oldingi qo‘shishdan keladigan ko‘chirishni hisobga olmasdan ikki bitni qo‘shadi."
+            },
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Yarim jamlovchi uchun kirish va chiqishlar 3.3.3-jadvalda keltirilgan. 3.3.3-jadvaldan ko‘rinib turibdiki, $$c = xy$$ va $$s = x\\overline{y} + \\overline{x}y = (x+y)(\\overline{xy}).$$ Demak, 3.3.8-rasmda ko‘rsatilgan sxema $x$ va $y$ bitlaridan yig‘indi biti $s$ hamda ko‘chirish biti $c$ ni hisoblab beradi."
+            },
+            {
+              "ref": "M04-L-TAB-3.3.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.3.3: Yarim jamlovchi uchun kirish va chiqishlar*\n\n| Kirish |     | Chiqish |     |\n|:------:|:---:|:-------:|:---:|\n|  $x$   | $y$ |   $s$   | $c$ |\n|   1    |  1  |    0    |  1  |\n|   1    |  0  |    1    |  0  |\n|   0    |  1  |    1    |  0  |\n|   0    |  0  |    0    |  0  |"
+            },
+            {
+              "ref": "M04-L-FIG-3.3.8",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.8: Yarim jamlovchi.*"
+            },
+            {
+              "ref": "M04-L-DEF-3.3.1",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.3.1.**\n>\n> **Yarim jamlovchi (Half Adder)** — faqat ikkita $x$ va $y$ bitlarini qo’shuvchi qurilma. U oldingi xonadan o’tgan ko’chirish bitini hisobga olmaydi.\n>"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S27",
+              "title": "4-QISM. Jamlovchilar",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M04-S27.png"
+            },
+            {
+              "id": "M04-S28",
+              "title": "Ikkilik qo'shish: kompyuter qanday hisoblaydi?",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M04-S28.png"
+            },
+            {
+              "id": "M04-S29",
+              "title": "Yarim jamlovchi (half adder)",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M04-S29.png"
+            },
+            {
+              "id": "M04-S30",
+              "title": "Nega „yarim”?",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M04-S30.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "c=xy,\\qquad s=x\\overline{y}+\\overline{x}y=(x+y)\\overline{(xy)}=x\\oplus y",
+              "label": "Yarim jamlovchi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M04-L-EX-3.3-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\nAgar $x=1$ va $y=1$ bo’lsa: $$s = 1 \\cdot \\overline{1} + \\overline{1} \\cdot 1 = 1 \\cdot 0 + 0 \\cdot 1 = 0$$ $$c = 1 \\cdot 1 = 1$$ Natija: $10_2$ (ikkilikda 2 soni). Bu yerda $0$ yig’indi, $1$ esa keyingi xonaga ko’chishdir. ∎",
+          "slides": [
+            "M04-S33"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-11-E1",
+            "M04-ML-11-E2",
+            "M04-ML-11-E3",
+            "M04-ML-11-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ikki bitni qo'shish: $0 + 0 = 00$, $0 + 1 = 01$, $1 + 1 = 10$. Yarim jamlovchi: $s = x\\oplus y = (x + y)\\overline{(xy)}$, $c = xy$; u ko'p chiqishli sxema va oldingi ko'chirishni hisobga olmaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-12",
+      "segment_id": "M04-SEG-12",
+      "order": 12,
+      "title": "To'liq jamlovchi",
+      "video_only": false,
+      "objective": "To'liq jamlovchining chiqishlarini hisoblash va uni ikki yarim jamlovchi hamda OR bilan qurishni tushunish.",
+      "learning_outcomes": [
+        "M04-LO4"
+      ],
+      "concepts": [
+        "full_adder"
+      ],
+      "slide_range": [
+        "M04-S31",
+        "M04-S33"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki bit va ko‘chirish biti birgalikda qo‘shilganda, yig‘indi va ko‘chirishni hisoblash uchun **to‘liq jamlovchi** (*full adder*) ishlatiladi. To‘liq jamlovchining kirishlari $x$, $y$ bitlari va ko‘chirish biti $c_i$ dan iborat bo‘ladi. Chiqishlar esa yig‘indi biti $s$ va yangi ko‘chirish biti $c_{i+1}$ dan iborat. To‘liq jamlovchi uchun kirish va chiqishlar 3.3.4-jadvalda ko‘rsatilgan."
+            },
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "To‘liq jamlovchining ikkita chiqishi — yig‘indi biti $s$ va ko‘chirish biti $c_{i+1}$ — mos ravishda quyidagi yig‘indi–ko‘paytma (sum-of-products) yoyilmalari bilan beriladi: $$s = xyc_i + x\\overline{y}\\,\\overline{c_i} + \\overline{x}y\\,\\overline{c_i}\n    + \\overline{x}\\,\\overline{y}\\,c_i$$ va $$c_{i+1} = xyc_i + xy\\,\\overline{c_i} + x\\overline{y}\\,c_i + \\overline{x}y\\,c_i.$$"
+            },
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biroq, to‘liq jamlovchini boshidan (noldan) loyihalash o‘rniga, kerakli chiqishni hosil qilish uchun yarim jamlovchilardan foydalanamiz. Yarim jamlovchilar yordamida qurilgan to‘liq jamlovchi sxemasi 3.3.9-rasmda ko‘rsatilgan."
+            },
+            {
+              "ref": "M04-L-TAB-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.3.4: To‘liq jamlovchi uchun kirish va chiqishlar*\n\n| Kirish |     |       | Chiqish |           |\n|:------:|:---:|:-----:|:-------:|:---------:|\n|  $x$   | $y$ | $c_i$ |   $s$   | $c_{i+1}$ |\n|   1    |  1  |   1   |    1    |     1     |\n|   1    |  1  |   0   |    0    |     1     |\n|   1    |  0  |   1   |    0    |     1     |\n|   1    |  0  |   0   |    1    |     0     |\n|   0    |  1  |   1   |    0    |     1     |\n|   0    |  1  |   0   |    1    |     0     |\n|   0    |  0  |   1   |    1    |     0     |\n|   0    |  0  |   0   |    0    |     0     |"
+            },
+            {
+              "ref": "M04-L-FIG-3.3.9",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.9: Ikkita yarim jamlovchi va YOKI elementidan tuzilgan to‘liq jamlovchi.*"
+            },
+            {
+              "ref": "M04-L-DEF-3.3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.3.2.**\n>\n> **To’liq jamlovchi (Full Adder)** — uchta bitni qo’shish imkoniyatiga ega qurilma: ikkita joriy bit ($x, y$) va oldingi pastki razryaddan kelgan ko’chirish biti ($c_i$).\n>"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S31",
+              "title": "To'liq jamlovchi (full adder)",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M04-S31.png"
+            },
+            {
+              "id": "M04-S32",
+              "title": "To'liq jamlovchi = 2 ta yarim jamlovchi + OR",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M04-S32.png"
+            },
+            {
+              "id": "M04-S33",
+              "title": "To'liq jamlovchini tekshiramiz",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M04-S33.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "s=x\\oplus y\\oplus c_i",
+              "label": "Yig'indi biti: birlar soni toq (S31)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "c_{i+1}=xy+xc_i+yc_i",
+              "label": "Ko'chirish: kamida ikkitasi 1 (S31)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-12-E1",
+            "M04-ML-12-E2",
+            "M04-ML-12-E3",
+            "M04-ML-12-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'liq jamlovchi uch bitni qo'shadi: $s = x\\oplus y\\oplus c_i$ (birlar soni toq — uch kalitli chiroq!), $c_{i+1} = xy + xc_i + yc_i$ (kamida ikkitasi 1 — majoritar!). Amalda u ikki yarim jamlovchi va bitta OR dan yig'iladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-13"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-13",
+      "segment_id": "M04-SEG-13",
+      "order": 13,
+      "title": "Uch bitli sonlarni qo'shish",
+      "video_only": false,
+      "objective": "Ketma-ket ko'chirishli jamlovchi bilan n bitli sonlarni qo'shish va kerakli jamlovchilar sonini topish.",
+      "learning_outcomes": [
+        "M04-LO5"
+      ],
+      "concepts": [
+        "ripple_carry"
+      ],
+      "slide_range": [
+        "M04-S34",
+        "M04-S35"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Nihoyat, 3.3.10-rasmda to‘liq va yarim jamlovchilardan foydalanib, ikkita uch bitli butun son $(x_2x_1x_0)_2$ va $(y_2y_1y_0)_2$ ni qo‘shish orqali $(s_3s_2s_1s_0)_2$ yig‘indini hosil qilish jarayoni ko‘rsatilgan. E’tibor bering, eng katta razryadli bit $s_3$ ko‘chirish biti $c_2$ orqali aniqlanadi."
+            },
+            {
+              "ref": "M04-L-FIG-3.3.10",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.3.10: To‘liq va yarim jamlovchilar yordamida ikkita uch bitli butun sonni qo‘shish.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S34",
+              "title": "Uch bitli sonlarni qo'shish",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M04-S34.png"
+            },
+            {
+              "id": "M04-S35",
+              "title": "5-misol: $(110)_2+(011)_2$",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M04-S35.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(x_2x_1x_0)_2+(y_2y_1y_0)_2=(s_3s_2s_1s_0)_2,\\qquad s_3=c_2",
+              "label": "Uch bitli qo'shish",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M04-L-EX-3.3-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\nUch bitli sonlarni qo’shish zanjiri (3.3.10-rasm):\n\n1.  $x_0 + y_0 \\rightarrow$ Yarim jamlovchi orqali qo’shiladi, $s_0$ chiqadi va $c_0$ keyingi bosqichga o’tadi.\n\n2.  $x_1 + y_1 + c_0 \\rightarrow$ To’liq jamlovchi orqali qo’shiladi, $s_1$ chiqadi va $c_1$ keyingisiga o’tadi.\n\n3.  $x_2 + y_2 + c_1 \\rightarrow$ To’liq jamlovchi orqali qo’shiladi, $s_2$ va eng oxirgi ko’chirish biti $c_2$ hosil bo’ladi; u natijaning eng katta razryadi: $s_3=c_2$.\n\n∎",
+          "slides": [
+            "M04-S35"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-09"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-13-E1",
+            "M04-ML-13-E2",
+            "M04-ML-13-E3",
+            "M04-ML-13-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "n bitli qo'shish: eng kichik razryadda yarim jamlovchi, qolganlarida to'liq jamlovchilar ($1$ ta yarim + $n - 1$ ta to'liq). Ko'chirish razryaddan razryadga o'tadi; eng katta bit $s_n = c_{n-1}$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-14"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-14",
+      "segment_id": "M04-SEG-14",
+      "order": 14,
+      "title": "V-3. Jamlovchilar (faqat video)",
+      "video_only": true,
+      "objective": "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M04-S36",
+        "M04-S37"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S36",
+              "title": "V-3. Jamlovchilar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M04-S37",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3 topshirig'i yarim va to'liq jamlovchilar hamda ikkilik qo'shishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-15"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M04-ML-15",
+      "segment_id": "M04-SEG-15",
+      "order": 15,
+      "title": "Amaliy keys: aqlli issiqxona",
+      "video_only": false,
+      "objective": "Amaliy shartdan (aqlli issiqxona) mantiqiy formula va sxema tuzish.",
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "concepts": [
+        "greenhouse_case"
+      ],
+      "slide_range": [
+        "M04-S38",
+        "M04-S40"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebrasi va mantiqiy elementlar faqat nazariya emas, balki raqamli texnologiyalarning asosi hisoblanadi. Quyida ushbu mantiqiy darvozalarning zamonaviy **“Aqlli issiqxona”** boshqaruv tizimidagi amaliy tatbiqi keltirilgan."
+            },
+            {
+              "ref": "M04-L-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Issiqxonada haroratni nazorat qilish eng muhim vazifa hisoblanadi. Agar bitta harorat datchigi buzilib, noto’g’ri ma’lumot bersa, o’simliklar nobud bo’lishi mumkin."
+            },
+            {
+              "ref": "M04-L-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "**Yechim:** Tizimga 3 ta datchik ($x, y, z$) o’rnatiladi. Sovutish tizimi faqat datchiklarning kamida ikkitasi “harorat yuqori” ($1$) degan signalni bergandagina ishga tushadi. Bu mantiq 2-misoldagi majoritar funksiya bilan ifodalanadi (3.3.5-rasm): $$F(x,y,z) = xy + xz + yz$$ Ushbu usul (Triple Modular Redundancy) yordamida hatto bitta datchik noto’g’ri (masalan, $0$) ko’rsatsa ham, qolgan ikkitasi to’g’ri ishlayotgani uchun umumiy tizim xatosiz ishlashda davom etadi."
+            },
+            {
+              "ref": "M04-L-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Mantiqiy elementlar yordamida issiqxonaning turli quyi tizimlari boshqariladi:"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S38",
+              "title": "5-QISM. Amaliy keys va yakun",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M04-S38.png"
+            },
+            {
+              "id": "M04-S39",
+              "title": "Amaliy keys: „aqlli issiqxona”",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M04-S39.png"
+            },
+            {
+              "id": "M04-S40",
+              "title": "Keysni rivojlantiring",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": "presentations/slides/M04-S40.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=xy+xz+yz,\\qquad F=x+y,\\qquad F=xy,\\qquad F=\\overline{x}",
+              "label": "Sovutish, signalizatsiya, sug'orish, tungi yoritish",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-10"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-15-E1",
+            "M04-ML-15-E2",
+            "M04-ML-15-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Amaliy loyiha: shart → formula → sxema. Ishonchlilik uchun majoritar „ikkidan uchi” ($xy + xz + yz$), xavfsizlik uchun OR, tejash uchun AND, teskari signal uchun NOT."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M04-ML-16",
+      "segment_id": "M04-SEG-16",
+      "order": 16,
+      "title": "Universal elementlar: NAND va NOR",
+      "video_only": false,
+      "objective": "NAND va NOR elementlarining universalligini tushunish va asosiy amallarni faqat NAND orqali yozish.",
+      "learning_outcomes": [
+        "M04-LO6"
+      ],
+      "concepts": [
+        "universal_gates"
+      ],
+      "slide_range": [
+        "M04-S41",
+        "M04-S41"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S41",
+              "title": "Universal elementlar: bitta element bilan hammasi",
+              "video_only": false,
+              "student_pdf_frame": 34,
+              "image": "presentations/slides/M04-S41.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\overline{x}=x\\mid x,\\qquad xy=(x\\mid y)\\mid(x\\mid y),\\qquad x+y=(x\\mid x)\\mid(y\\mid y)",
+              "label": "Faqat NAND (S41)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M04-IC-11"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-16-E1",
+            "M04-ML-16-E2",
+            "M04-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "NAND va NOR — universal elementlar: faqat bittasidan NOT, AND, OR va istalgan sxemani yig'ish mumkin. Masalan, yarim jamlovchi — 5 ta NAND."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M04-ML-17"
+        }
+      ],
+      "notes_for_reviewers": "Universal elementlar (S41) ma'ruzaning 3.3-bo'limida yo'q; ular 3.2-bo'limda (3-modul) funksional to'liqlik sifatida o'rganilgan. Bu yerda faqat slayd asosida takrorlanadi."
+    },
+    {
+      "id": "M04-ML-17",
+      "segment_id": "M04-SEG-17",
+      "order": 17,
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false,
+      "objective": "Mavzuni xulosalash va o'zini tekshirish savollarini yechish.",
+      "learning_outcomes": [
+        "M04-LO2",
+        "M04-LO4",
+        "M04-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M04-S42",
+        "M04-S45"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M04-L-3.3.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Mantiqiy elementlar (AND, OR, NOT) raqamli dunyoning asosiy qurilish bloklaridir. Ushbu oddiy elementlar kombinatsiyasi orqali murakkab sanoat kontrollerlari (PLC), kompyuter protsessorlari (ALU) va avtonom boshqaruv tizimlari yaratiladi. **Mantiqiy sxemalar — barcha aqlli texnologiyalarning poydevoridir.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M04-S42",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 35,
+              "image": "presentations/slides/M04-S42.png"
+            },
+            {
+              "id": "M04-S43",
+              "title": "O'zingizni tekshiring",
+              "video_only": false,
+              "student_pdf_frame": 36,
+              "image": "presentations/slides/M04-S43.png"
+            },
+            {
+              "id": "M04-S44",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M04-S45",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 37,
+              "image": "presentations/slides/M04-S45.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M04-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M04-ML-17-E1",
+            "M04-ML-17-E2",
+            "M04-ML-17-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "NOT, OR, AND — kombinatsion sxemalarning g'ishtlari. Formula → sxema (tashqi amaldan), sxema → formula (chapdan o'ngga). Masala → jadval → DNSh → soddalashtirish → sxema. Jamlovchilar: $s = x\\oplus y\\oplus c_i$, $c_{i+1} = xy + xc_i + yc_i$. Keyingi mavzu: Karno xaritalari bilan minimallashtirish."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa va „O'zingizni tekshiring” (S42–S43) slaydda. S44 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

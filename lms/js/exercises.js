@@ -247,6 +247,7 @@
     const builder = B[ex.type];
     const head = h('div', { class: 'ex-head' }, h('span', { class: 'badge lvl-' + ex.level }, LEVELS[ex.level] || ex.level), h('span', { class: 'ex-id' }, ex.id));
     const prompt = h('div', { class: 'md prompt' }, ex.prompt);
+    const fig = ex.circuit && root.Components ? h('div', { class: 'diagram' }, root.Components.circuitDiagram(ex.circuit, null)) : null;
     if (!builder) { el.append(h('div', { class: 'card ex' }, head, prompt, h('div', { class: 'msg warn' }, `"${ex.type}" turi uchun vidjet yo'q.`))); return; }
     const w = builder(ex, ctx);
     const fb = h('div', { class: 'feedback' });
@@ -260,7 +261,7 @@
       if (ctx.renderMath) ctx.renderMath(fb);
       if (!r.manual && ctx.onResult) ctx.onResult(ex.id, r.ok);
     };
-    const card = h('div', { class: 'card ex', id: ex.id }, head, prompt, w.el, h('div', { class: 'actions' }, btn), fb);
+    const card = h('div', { class: 'card ex', id: ex.id }, head, prompt, fig, w.el, h('div', { class: 'actions' }, btn), fb);
     el.append(card);
     if (ctx.renderMath) ctx.renderMath(card);
   }

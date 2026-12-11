@@ -1296,55 +1296,55 @@
     {
       "slide": "M02-S07",
       "box": "MISOL 1",
-      "lecture": "M02-L-EX-1.1-01",
+      "lecture": "M02-L-EX-1.3-01",
       "exists": true
     },
     {
       "slide": "M02-S10",
       "box": "MISOL 2",
-      "lecture": "M02-L-EX-1.1-02",
+      "lecture": "M02-L-EX-1.3-02",
       "exists": true
     },
     {
       "slide": "M02-S11",
       "box": "MISOL 3",
-      "lecture": "M02-L-EX-1.1-03",
+      "lecture": "M02-L-EX-1.3-03",
       "exists": true
     },
     {
       "slide": "M02-S12",
       "box": "MISOL 4",
-      "lecture": "M02-L-EX-1.1-04",
+      "lecture": "M02-L-EX-1.3-04",
       "exists": true
     },
     {
       "slide": "M02-S18",
       "box": "MISOL 5",
-      "lecture": "M02-L-EX-1.1-05",
+      "lecture": "M02-L-EX-1.3-05",
       "exists": true
     },
     {
       "slide": "M02-S22",
       "box": "MISOL 6",
-      "lecture": "M02-L-EX-1.1-06",
+      "lecture": "M02-L-EX-1.3-06",
       "exists": true
     },
     {
       "slide": "M02-S23",
       "box": "MISOL 7",
-      "lecture": "M02-L-EX-1.1-07",
+      "lecture": "M02-L-EX-1.3-07",
       "exists": true
     },
     {
       "slide": "M02-S24",
       "box": "MISOL 8",
-      "lecture": "M02-L-EX-1.1-08",
+      "lecture": "M02-L-EX-1.3-08",
       "exists": true
     },
     {
       "slide": "M02-S29",
       "box": "MISOL 9",
-      "lecture": "M02-L-EX-1.1-09",
+      "lecture": "M02-L-EX-1.3-09",
       "exists": true
     }
   ]

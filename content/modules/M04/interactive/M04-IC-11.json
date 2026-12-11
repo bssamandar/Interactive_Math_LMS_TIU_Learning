@@ -1,0 +1,46 @@
+{
+  "id": "M04-IC-11",
+  "type": "circuit-sim",
+  "title": "Faqat NAND: x + y",
+  "purpose": "Uchta NAND elementi YOKI elementini almashtiradi: x + y = (x | x) | (y | y).",
+  "config": {
+    "inputs": [
+      "x",
+      "y"
+    ],
+    "gates": [
+      {
+        "id": "n1",
+        "type": "NAND",
+        "in": [
+          "x",
+          "x"
+        ],
+        "label": "x'"
+      },
+      {
+        "id": "n2",
+        "type": "NAND",
+        "in": [
+          "y",
+          "y"
+        ],
+        "label": "y'"
+      },
+      {
+        "id": "n3",
+        "type": "NAND",
+        "in": [
+          "n1",
+          "n2"
+        ],
+        "label": "x + y"
+      }
+    ],
+    "output": "n3",
+    "expected_formula": "x ∨ y"
+  },
+  "source_refs": [
+    "M04-S41"
+  ]
+}

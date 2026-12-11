@@ -5,8 +5,8 @@ M02-SEG-01:
   objective: "Ikki xil yozilgan shart bir xil ishlashini qanday isbotlash mumkinligini tushunish va mavzu rejasini bilish."
   theory:
     paragraphs:
-      - "M02-L-1.1.1::Matematik isbotda qo‘llaniladigan muhim bosqichlardan"
-      - "M02-L-1.1.1::Biz muhokamani murakkab mulohazalarni"
+      - "M02-L-1.3.1::Matematik isbotda qo‘llaniladigan muhim bosqichlardan"
+      - "M02-L-1.3.1::Biz muhokamani murakkab mulohazalarni"
   slides_note: "Dasturdagi if not (a or b) misoli (S03) faqat slaydda; ma'ruzada yo'q."
   components: []
   exercises:
@@ -41,11 +41,11 @@ M02-SEG-02:
   theory:
     blocks: [M02-L-DEF-01]
     paragraphs:
-      - "M02-L-1.1.1::Tavtologiyalar va ziddiyatlar matematik"
+      - "M02-L-1.3.1::Tavtologiyalar va ziddiyatlar matematik"
   formulas:
     - {latex: "p \\vee \\neg p \\equiv \\mathbf{T}", label: "Eng sodda tavtologiya", check: {a: "p ∨ ¬p", b: "T"}}
     - {latex: "p \\wedge \\neg p \\equiv \\mathbf{F}", label: "Eng sodda ziddiyat", check: {a: "p ∧ ¬p", b: "F"}}
-  worked_example: M02-L-EX-1.1-01
+  worked_example: M02-L-EX-1.3-01
   components: [M02-IC-01]
   exercises:
     - id: E1
@@ -101,15 +101,15 @@ M02-SEG-03:
   objective: "Mantiqiy ekvivalentlikni chinlik jadvali bilan tekshirish va De Morgan qonunlarini bilish."
   theory:
     paragraphs:
-      - "M02-L-1.1.2::Barcha mumkin bo‘lgan holatlarda bir xil"
+      - "M02-L-1.3.2::Barcha mumkin bo‘lgan holatlarda bir xil"
     blocks: [M02-L-DEF-02]
     paragraphs_after:
-      - "M02-L-1.1.2::Eslatma: $\\equiv$ belgisi"
-      - "M02-L-1.1.2::Ikki murakkab mulohazaning ekvivalent yoki"
+      - "M02-L-1.3.2::Eslatma: $\\equiv$ belgisi"
+      - "M02-L-1.3.2::Ikki murakkab mulohazaning ekvivalent yoki"
   formulas:
     - {latex: "\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q", label: "De Morgan (1)", check: {a: "¬(p ∧ q)", b: "¬p ∨ ¬q"}}
     - {latex: "\\neg(p \\vee q) \\equiv \\neg p \\wedge \\neg q", label: "De Morgan (2)", check: {a: "¬(p ∨ q)", b: "¬p ∧ ¬q"}}
-  worked_example: M02-L-EX-1.1-02
+  worked_example: M02-L-EX-1.3-02
   components: [M02-IC-02]
   exercises:
     - id: E1
@@ -165,16 +165,16 @@ M02-SEG-04:
   objective: "Implikatsiyani ¬ va ∨ orqali yozish va uch o'zgaruvchili ekvivalentlikni 8 satrli jadval bilan tekshirish."
   theory:
     paragraphs:
-      - "M02-L-1.1.2::Keyingi misol juda muhim ekvivalentlikni"
-    blocks: [M02-L-TAB-1.1.4]
+      - "M02-L-1.3.2::Keyingi misol juda muhim ekvivalentlikni"
+    blocks: [M02-L-TAB-1.3.4]
     paragraphs_after:
-      - "M02-L-1.1.2::Endi biz uchta turli mulohaza o‘zgaruvchi"
-    blocks_after: [M02-L-EX-1.1-04, M02-L-TAB-1.1.5]
+      - "M02-L-1.3.2::Endi biz uchta turli mulohaza o‘zgaruvchi"
+    blocks_after: [M02-L-EX-1.3-04, M02-L-TAB-1.3.5]
   formulas:
     - {latex: "p \\rightarrow q \\equiv \\neg p \\vee q", label: "Shartli–dizyunksiya ekvivalentligi", check: {a: "p → q", b: "¬p ∨ q"}}
     - {latex: "p \\vee (q \\wedge r) \\equiv (p \\vee q) \\wedge (p \\vee r)", label: "Distributivlik", check: {a: "p ∨ (q ∧ r)", b: "(p ∨ q) ∧ (p ∨ r)"}}
     - {latex: "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}", label: "Satrlar soni"}
-  worked_example: M02-L-EX-1.1-03
+  worked_example: M02-L-EX-1.3-03
   components: [M02-IC-03, M02-IC-04]
   exercises:
     - id: E1
@@ -230,12 +230,12 @@ M02-SEG-04:
 M02-SEG-05:
   objective: "Asosiy ekvivalentlik qonunlarini tanib olish va ulardan foydalanish."
   theory:
-    blocks: [M02-L-TAB-1.1.6]
+    blocks: [M02-L-TAB-1.3.6]
     paragraphs:
-      - "M02-L-1.1.2::1.1.6-jadvalda ba’zi muhim ekvivalentliklar"
-    blocks_after: [M02-L-TAB-1.1.7, M02-L-TAB-1.1.8]
+      - "M02-L-1.3.2::1.3.6-jadvalda ba’zi muhim ekvivalentliklar"
+    blocks_after: [M02-L-TAB-1.3.7, M02-L-TAB-1.3.8]
     paragraphs_after:
-      - "M02-L-1.1.2::Bundan tashqari, De Morgan qonunlari quyidagicha"
+      - "M02-L-1.3.2::Bundan tashqari, De Morgan qonunlari quyidagicha"
   formulas:
     - {latex: "p \\vee (p \\wedge q) \\equiv p", label: "Yutilish (absorbsiya)", check: {a: "p ∨ (p ∧ q)", b: "p"}}
     - {latex: "(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r", label: "Chapda ∧, o'ngda ∨", check: {a: "(p → r) ∧ (q → r)", b: "(p ∨ q) → r"}}
@@ -255,7 +255,7 @@ M02-SEG-05:
         - {text: "$p \\wedge p \\equiv p$", answer: "idempotentlik"}
       feedback:
         correct: "To'g'ri. Bu qonunlar zanjirli isbotlarda eng ko'p ishlatiladi."
-        incorrect: "1.1.6-jadvalni qayta ko'ring: har bir qatorda qonun nomi yozilgan."
+        incorrect: "1.3.6-jadvalni qayta ko'ring: har bir qatorda qonun nomi yozilgan."
     - id: E2
       level: apply
       type: multi
@@ -269,7 +269,7 @@ M02-SEG-05:
       check: {kind: equivalent_options, target: "(p ∨ q) → r"}
       feedback:
         correct: "To'g'ri. Uchinchisi — kontrapozitiv va De Morgan."
-        incorrect: "1.1.7-jadval: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$. Kontrapozitivni ham tekshiring."
+        incorrect: "1.3.7-jadval: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$. Kontrapozitivni ham tekshiring."
     - id: E3
       level: error_analysis
       type: assignment
@@ -292,14 +292,14 @@ M02-SEG-05:
       feedback:
         correct: "To'g'ri: „kamida bittasi rost” ning inkori — „hammasi yolg'on”."
         incorrect: "Umumlashgan De Morgan: $\\neg\\bigvee p_j \\equiv \\bigwedge \\neg p_j$."
-  summary: "1.1.6–1.1.8-jadvallar — mantiqning „algebra”si. Qonunlar juft-juft keladi (∨ ↔ ∧, T ↔ F — duallik). Diqqat: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ — chapda ∧, o'ngda ∨."
+  summary: "1.3.6–1.3.8-jadvallar — mantiqning „algebra”si. Qonunlar juft-juft keladi (∨ ↔ ∧, T ↔ F — duallik). Diqqat: $(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r$ — chapda ∧, o'ngda ∨."
 
 M02-SEG-06:
   objective: "De Morgan qonunlari yordamida oddiy gaplarning inkorini to'g'ri yozish."
   theory:
     paragraphs:
-      - "M02-L-1.1.3::De Morgan [^1] qonunlari deb"
-  worked_example: M02-L-EX-1.1-05
+      - "M02-L-1.3.3::De Morgan [^1] qonunlari deb"
+  worked_example: M02-L-EX-1.3-05
   slides_note: "S17 (De Morgan tarixi) ma'ruzada izoh (footnote) sifatida berilgan; portret rasmi (morgan.png) yuklanmagan."
   components: [M02-IC-02]
   exercises:
@@ -364,9 +364,9 @@ M02-SEG-08:
   objective: "Ma'lum ekvivalentliklar zanjiri bilan yangi ekvivalentlik va tavtologiyani isbotlash."
   theory:
     paragraphs:
-      - "M02-L-1.1.4::1.1.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek"
-    blocks: [M02-L-EX-1.1-06, M02-L-EX-1.1-07]
-  worked_example: M02-L-EX-1.1-08
+      - "M02-L-1.3.4::1.3.6-jadvalda keltirilgan mantiqiy ekvivalentliklar, shuningdek"
+    blocks: [M02-L-EX-1.3-06, M02-L-EX-1.3-07]
+  worked_example: M02-L-EX-1.3-08
   components: [M02-IC-05]
   exercises:
     - id: E1
@@ -440,11 +440,11 @@ M02-SEG-10:
   objective: "Murakkab mulohazaning bajariluvchan yoki bajarilmaydigan ekanini aniqlash va yechim topish."
   theory:
     paragraphs:
-      - "M02-L-1.1.5::Murakkab mulohaza bajariluvchan (satisfiable)"
-      - "M02-L-1.1.5::Agar biz murakkab mulohazani rost qiladigan"
+      - "M02-L-1.3.5::Murakkab mulohaza bajariluvchan (satisfiable)"
+      - "M02-L-1.3.5::Agar biz murakkab mulohazani rost qiladigan"
   formulas:
     - {latex: "A \\text{ bajarilmaydigan} \\iff \\neg A \\text{ tavtologiya}", label: "Bajariluvchanlik va tavtologiya"}
-  worked_example: M02-L-EX-1.1-09
+  worked_example: M02-L-EX-1.3-09
   components: [M02-IC-06]
   exercises:
     - id: E1
@@ -501,13 +501,13 @@ M02-SEG-11:
   objective: "n-ferz masalasini p(i,j) o'zgaruvchilar va Q₁–Q₅ shartlari bilan bajariluvchanlik masalasi sifatida yozish."
   theory:
     paragraphs:
-      - "M02-L-1.1.6::Robototexnika, dasturiy"
-    blocks: [M02-L-EX-1.1-10]
+      - "M02-L-1.3.6::Robototexnika, dasturiy"
+    blocks: [M02-L-EX-1.3-10]
     paragraphs_after:
-      - "M02-L-1.1.6::$n$-ferzlar masalasini bajariluvchanlik masalasi"
-      - "M02-L-1.1.6::E’tibor bering, $(i,j)$ va"
-      - "M02-L-1.1.6::Hech qaysi ikki ferz bir xil qatorda"
-      - "M02-L-1.1.6::Bularning barchasini birlashtirib"
+      - "M02-L-1.3.6::$n$-ferzlar masalasini bajariluvchanlik masalasi"
+      - "M02-L-1.3.6::E’tibor bering, $(i,j)$ va"
+      - "M02-L-1.3.6::Hech qaysi ikki ferz bir xil qatorda"
+      - "M02-L-1.3.6::Bularning barchasini birlashtirib"
   formulas:
     - {latex: "Q_1 = \\bigwedge_{i=1}^{n} \\bigvee_{j=1}^{n} p(i,j)", label: "Har qatorda kamida bitta ferz"}
     - {latex: "(i,j),(i',j') \\text{ bir diagonalda} \\iff i+j=i'+j' \\ \\text{yoki}\\ i-j=i'-j'", label: "Diagonal sharti"}
@@ -561,9 +561,9 @@ M02-SEG-12:
   objective: "Sudoku boshqotirmasini p(i,j,n) o'zgaruvchilar bilan bajariluvchanlik masalasi sifatida kodlash."
   theory:
     paragraphs:
-      - "M02-L-1.1.6::Sudoku boshqotirmasini kodlash uchun"
-      - "M02-L-1.1.6::Ma’lum bir Sudoku boshqotirmasi berilganda, avvalo"
-  worked_example: M02-L-EX-1.1-11
+      - "M02-L-1.3.6::Sudoku boshqotirmasini kodlash uchun"
+      - "M02-L-1.3.6::Ma’lum bir Sudoku boshqotirmasi berilganda, avvalo"
+  worked_example: M02-L-EX-1.3-11
   slides_note: "Ma'ruzadagi Sudoku rasmi (sudoku.png) yuklanmagan; slayddagi namuna boshqotirma boshqa (M02-GAP-03)."
   components: []
   exercises:
@@ -604,8 +604,8 @@ M02-SEG-13:
   objective: "Nega ko'p o'zgaruvchili formulalar uchun chinlik jadvali amaliy emasligini tushunish va spetsifikatsiyani bajariluvchanlikka tekshirish."
   theory:
     paragraphs:
-      - "M02-L-1.1.7::Rostlik jadvali murakkab mulohaza"
-      - "M02-L-1.1.7::Ko‘plab amaliy masalalar modellashtirilganda"
+      - "M02-L-1.3.7::Rostlik jadvali murakkab mulohaza"
+      - "M02-L-1.3.7::Ko‘plab amaliy masalalar modellashtirilganda"
   slides_note: "„Aqlli uy” keysi (S36) faqat slaydda."
   components: [M02-IC-08, M02-IC-06]
   exercises:

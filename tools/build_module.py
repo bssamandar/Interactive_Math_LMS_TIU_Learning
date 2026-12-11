@@ -235,8 +235,9 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     qa["errors"].append(f"component {cid}: preset {fml!r}: {err}")
         if c["type"] == "circuit-sim":
             cfg = c["config"]
-            check(f"component {cid}: circuit computes expected formula",
-                  _circuit_equivalent(cfg), cfg.get("expected_formula", ""))
+            for o in (cfg.get("outputs") or [{"id": cfg["output"], "expected_formula": cfg.get("expected_formula", "")}]):
+                check(f"component {cid}: circuit output {o['id']} computes expected formula",
+                      _circuit_equivalent(cfg, o["id"], o.get("expected_formula", "")), o.get("expected_formula", ""))
     comp_ids = {c["id"] for c in components}
 
     # ---- lessons, exercises -------------------------------------------------
@@ -596,24 +597,10 @@ def _impact(role):
             "video_full": "transkripsiya, taymkodlar, kesish bajarilmadi"}.get(role, "")
 
 
-def _circuit_equivalent(cfg) -> bool:
-    vals = {}
-
-    def expr(node):
-        if node in cfg["inputs"]:
-            return node
-        g = next(x for x in cfg["gates"] if x["id"] == node)
-        ins = [expr(i) for i in g["in"]]
-        if g["type"] == "NOT":
-            return f"¬({ins[0]})"
-        if g["type"] in ("NAND", "NOR"):      # k-input NAND/NOR = complement of the k-input AND/OR
-            op = "∧" if g["type"] == "NAND" else "∨"
-            return "¬(" + f" {op} ".join(f"({x})" for x in ins) + ")"
-        op = {"AND": "∧", "OR": "∨", "XOR": "⊕"}[g["type"]]
-        return "(" + f" {op} ".join(f"({x})" for x in ins) + ")"
-
+def _circuit_equivalent(cfg, out_id=None, formula=None) -> bool:
+    from lmslib.exercises import circuit_expr
     try:
-        return L.equivalent(expr(cfg["output"]), cfg["expected_formula"])
+        return L.equivalent(circuit_expr(cfg, out_id or cfg["output"]), formula or cfg["expected_formula"])
     except Exception:
         return False
 

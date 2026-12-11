@@ -1,0 +1,82 @@
+# Authoring source of truth for module M04 (same standard as M01–M03).
+id: M04
+slug: mantiqiy-elementlar
+week: 4
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Mantiqiy elementlar: raqamli sxemalar va jamlovchilar"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["3.3"]
+dialect: boolean            # Boolean-algebra notation: x' + · ⊕ | ↓ 0 1
+
+sources:
+  lecture_tex: "4-mavzu_Mantiqiy_elementlar_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "4-mavzu_Taqdimot_mantiqiy_elementlar.tex"
+  slides_text: null
+  slides_pdf: "4-mavzu_Taqdimot_mantiqiy_elementlar.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–3 that module 4 builds on.
+prior_concepts: [switching_circuits, proposition, negation, conjunction, disjunction, xor, biconditional, bits, logic_circuits, logical_equivalence, de_morgan,
+                 complement, boolean_sum, boolean_product, bool_precedence, boolean_function, boolean_expression, boolean_identities,
+                 identity_proof, table_to_formula, literal, minterm, dnf, functional_completeness, nand_nor, majority_circuit, karnaugh_preview]
+
+learning_outcomes:
+  - id: M04-LO1
+    text: "NOT, OR va AND elementlarining (shu jumladan n kirishli) chiqishini hisoblaydi va kombinatsion sxema tushunchasini tushuntiradi."
+  - id: M04-LO2
+    text: "Bul ifodasi bo'yicha sxema tuzadi va berilgan sxemaning chiqish formulasini yozadi, kerak bo'lsa uni soddalashtiradi."
+  - id: M04-LO3
+    text: "So'z bilan berilgan masaladan (ovoz berish, ko'p kalitli chiroq) qiymatlar jadvali, DNSh va sxemaga o'tadi."
+  - id: M04-LO4
+    text: "Yarim va to'liq jamlovchining chiqishlarini hisoblaydi va ularning formulalarini asoslaydi."
+  - id: M04-LO5
+    text: "Ketma-ket ko'chirishli jamlovchi yordamida n bitli sonlarni qo'shadi va kerakli jamlovchilar sonini topadi."
+  - id: M04-LO6
+    text: "Amaliy shartdan (aqlli issiqxona) mantiqiy formula va sxema tuzadi; NAND/NOR universal elementlarini qo'llaydi."
+
+concepts:
+  combinational_circuit: "Kombinatsion sxema (mantiqiy tarmoq)"
+  inverter: "Inkorlovchi element (NOT)"
+  or_gate: "YOKI elementi (OR)"
+  and_gate: "VA elementi (AND)"
+  n_input_gates: "n kirishli AND va OR elementlari"
+  branching: "Tarmoqlanish: bir kirish bir nechta elementga"
+  circuit_reading: "Sxemani o'qish: chiqish formulasini yozish"
+  circuit_simplification: "Sxemani Bul qonunlari bilan soddalashtirish"
+  formula_to_circuit: "Formuladan sxemaga: tashqi amaldan boshlab"
+  majority_vote: "Ko'pchilik ovoz berish (majoritar) sxemasi"
+  two_switch_lamp: "Ikki kalitli chiroq (XNOR)"
+  three_switch_lamp: "Uch kalitli chiroq (x ⊕ y ⊕ z)"
+  binary_addition: "Ikkilik qo'shish: yig'indi va ko'chirish bitlari"
+  half_adder: "Yarim jamlovchi"
+  multiple_output: "Ko'p chiqishli sxema"
+  full_adder: "To'liq jamlovchi"
+  ripple_carry: "n bitli (ketma-ket ko'chirishli) jamlovchi"
+  greenhouse_case: "Amaliy keys: aqlli issiqxona"
+  universal_gates: "Universal elementlar: NAND va NOR"
+
+segments:
+  - {id: M04-SEG-01, title: "Kirish: zinapoyadagi ikki kalit va mavzu rejasi", frames: [1, 4], teaches: [], lecture: [M04-L-3.3.1], objectives: []}
+  - {id: M04-SEG-02, title: "Kombinatsion sxemalar va uchta asosiy element", frames: [5, 8], teaches: [combinational_circuit, inverter, or_gate, and_gate], lecture: [M04-L-3.3.1, M04-L-FIG-3.3.1], objectives: [M04-LO1]}
+  - {id: M04-SEG-03, title: "n kirishli AND va OR elementlari", frames: [9, 10], teaches: [n_input_gates], lecture: [M04-L-3.3.1, M04-L-FIG-3.3.2], objectives: [M04-LO1]}
+  - {id: M04-SEG-04, title: "Sxemani chizish va o'qish", frames: [11, 13], teaches: [branching, circuit_reading, circuit_simplification], lecture: [M04-L-3.3.2, M04-L-FIG-3.3.3], objectives: [M04-LO2]}
+  - {id: M04-SEG-05, title: "Formuladan sxemaga: 1-misol", frames: [14, 15], teaches: [formula_to_circuit], lecture: [M04-L-EX-3.3-01, M04-L-FIG-3.3.4], objectives: [M04-LO2]}
+  - {id: M04-SEG-06, title: "V-1. Sxemani o'qish va soddalashtirish (faqat video)", frames: [16, 17], teaches: [], video_only: true, lecture: [], objectives: [M04-LO1, M04-LO2]}
+  - {id: M04-SEG-07, title: "Ko'pchilik ovoz berish sxemasi", frames: [18, 20], teaches: [majority_vote], lecture: [M04-L-3.3.3, M04-L-EX-3.3-02, M04-L-FIG-3.3.5], objectives: [M04-LO3]}
+  - {id: M04-SEG-08, title: "Ikki kalitli chiroq", frames: [21, 22], teaches: [two_switch_lamp], lecture: [M04-L-EX-3.3-03, M04-L-TAB-3.3.1, M04-L-FIG-3.3.6], objectives: [M04-LO3]}
+  - {id: M04-SEG-09, title: "Uch kalitli chiroq", frames: [23, 24], teaches: [three_switch_lamp], lecture: [M04-L-EX-3.3-03, M04-L-TAB-3.3.2, M04-L-FIG-3.3.7], objectives: [M04-LO3]}
+  - {id: M04-SEG-10, title: "V-2. Ko'p kalitli chiroq (faqat video)", frames: [25, 26], teaches: [], video_only: true, lecture: [], objectives: [M04-LO3]}
+  - {id: M04-SEG-11, title: "Ikkilik qo'shish va yarim jamlovchi", frames: [27, 30], teaches: [binary_addition, half_adder, multiple_output], lecture: [M04-L-3.3.4, M04-L-TAB-3.3.3, M04-L-FIG-3.3.8, M04-L-3.3.5, M04-L-DEF-3.3.1, M04-L-EX-3.3-04], objectives: [M04-LO4]}
+  - {id: M04-SEG-12, title: "To'liq jamlovchi", frames: [31, 33], teaches: [full_adder], lecture: [M04-L-3.3.4, M04-L-TAB-3.3.4, M04-L-FIG-3.3.9, M04-L-DEF-3.3.2], objectives: [M04-LO4]}
+  - {id: M04-SEG-13, title: "Uch bitli sonlarni qo'shish", frames: [34, 35], teaches: [ripple_carry], lecture: [M04-L-3.3.4, M04-L-FIG-3.3.10, M04-L-EX-3.3-05], objectives: [M04-LO5]}
+  - {id: M04-SEG-14, title: "V-3. Jamlovchilar (faqat video)", frames: [36, 37], teaches: [], video_only: true, lecture: [], objectives: [M04-LO4, M04-LO5]}
+  - {id: M04-SEG-15, title: "Amaliy keys: aqlli issiqxona", frames: [38, 40], teaches: [greenhouse_case], lecture: [M04-L-3.3.6], objectives: [M04-LO6]}
+  - {id: M04-SEG-16, title: "Universal elementlar: NAND va NOR", frames: [41, 41], teaches: [universal_gates], lecture: [], objectives: [M04-LO6]}
+  - {id: M04-SEG-17, title: "Xulosa va o'zingizni tekshiring", frames: [42, 45], teaches: [], lecture: [M04-L-3.3], objectives: [M04-LO2, M04-LO4, M04-LO5]}
+slide_example_map: {"1": "3.3", "2": "3.3", "3": "3.3", "4": "3.3", "5": "3.3"}

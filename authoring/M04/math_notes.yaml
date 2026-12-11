@@ -1,0 +1,12 @@
+# Findings about the ORIGINAL M04 sources (they are not edited; the owner decides).
+# Engine re-checks (no wrong result found): S13 (xy + x̄y = y), 1-misol (a)–(c) and the V-1 solution,
+# majority DNSh (S19, 2-misol), two/three-switch tables 3.3.1–3.3.2 and x ⊕ y ⊕ z (S23, S26),
+# half adder s = x ȳ + x̄ y = (x + y)(xy)‾ (3.3.3-jadval, S29), full adder DNSh and s = x ⊕ y ⊕ cᵢ,
+# cᵢ₊₁ = xy + xcᵢ + ycᵢ (3.3.4-jadval, S31), 4-misol, 5-misol (110 + 011 = 1001), V-3 (101 + 011 = 1000),
+# S40 (3 ta element), S41 NAND identities, S43 answers (3 ta element; to'rt kalit: (x ⊕ y ⊕ z ⊕ w)‾; 1 va 3; 5 ta NAND).
+- id: M04-LING-01
+  category: linguistic
+  severity: low
+  location: {lecture: [M04-L-3.3.5, M04-L-3.3.6, M04-L-DEF-3.3.1, M04-L-DEF-3.3.2, M04-L-EX-3.3-04, M04-L-EX-3.3-05]}
+  finding: "3.3.5–3.3.6 bandlarida o‘/g‘ harflari va tutuq belgisi uchun ’ (U+2019) ishlatilgan, ma'ruzaning qolgan qismida esa ‘ (U+2018): „qo’shish” va „qo‘shish”, „Yig’indi” va „yig‘indi”. 3.3.5 da „ikkilik ($binary$)” — inglizcha so'z formula rejimida kursiv harflar ko'paytmasidek chiqadi."
+  suggested_fix: "Butun ma'ruzada bitta belgini (‘) ishlatish; „(\\textit{binary})” deb yozish."
