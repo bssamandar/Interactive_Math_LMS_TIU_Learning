@@ -1,0 +1,15 @@
+{
+  "id": "M02-IC-08",
+  "type": "growth-explorer",
+  "title": "Kombinator portlash: 2ⁿ satr",
+  "purpose": "O'zgaruvchilar sonini o'zgartiring: chinlik jadvali satrlari va ularni tekshirish vaqti qanday o'sishini kuzating.",
+  "config": {
+    "initial": 20,
+    "max": 100,
+    "rows_per_second": 1000000000
+  },
+  "source_refs": [
+    "M02-S35",
+    "M02-L-1.1.7"
+  ]
+}

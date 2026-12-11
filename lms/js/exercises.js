@@ -37,7 +37,9 @@
     const multi = ex.type === 'multi';
     const name = 'q-' + ex.id;
     const inputs = ex.options.map((o, i) => h('input', { type: multi ? 'checkbox' : 'radio', name, value: i }));
-    const el = h('div', { class: 'opts' }, ex.options.map((o, i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, o.text))));
+    // display order is shuffled deterministically per exercise; values keep the original index
+    const order = ex.shuffle === false ? ex.options.map((_, i) => i) : shuffle(ex.options.map((_, i) => i), seedOf(ex.id));
+    const el = h('div', { class: 'opts' }, order.map((i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, ex.options[i].text))));
     return {
       el,
       check() {
@@ -195,7 +197,7 @@
     let order = shuffle(ex.steps.map((_, i) => i), seedOf(ex.id));
     const list = h('ol', { class: 'order' });
     const draw = () => {
-      list.replaceChildren(...order.map((si, pos) => h('li', {},
+      list.replaceChildren(...order.map((si, pos) => h('li', { 'data-si': si },
         h('span', { class: 'md' }, ex.steps[si].text || ('$' + (ex.steps[si].latex || ex.steps[si].expr) + '$')),
         h('span', { class: 'mv' },
           h('button', { type: 'button', disabled: pos === 0 ? 'disabled' : null, onclick: () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; draw(); } }, '↑'),

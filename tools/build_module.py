@@ -95,8 +95,19 @@ def block(md: str, bid: str) -> str:
     j = rest.find("\n---")
     k = rest.find('<a id="', 1)
     end = min(x for x in (j, k, len(rest)) if x >= 0)
-    if "-TAB-" in bid or "-FIG-" in bid:                   # captions: keep the caption line only
+    if "-FIG-" in bid:                                     # figures: caption line only (drawing is an SVG)
         return lines[0]
+    if "-TAB-" in bid:                                     # tables: caption + the table rows, verbatim
+        out, started = [lines[0]], False
+        for ln in lines[1:]:
+            if ln.startswith("|"):
+                started = True
+                out.append(ln)
+            elif started or ln.strip():
+                break
+            else:
+                out.append(ln)
+        return "\n".join(out).strip()
     return rest[:end].strip()
 
 
@@ -243,16 +254,20 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
         parts = []
         theory_items = []
         th = src.get("theory") or {}
-        for ref in th.get("paragraphs", []) or []:
-            try:
-                theory_items.append({"ref": ref.split("::")[0], "origin": "lecture_verbatim", "markdown": paragraph(md, ref)})
-            except KeyError as e:
-                qa["errors"].append(f"{lid}: {e}")
-        for bid in th.get("blocks", []) or []:
-            try:
-                theory_items.append({"ref": bid, "origin": "lecture_verbatim", "markdown": block(md, bid)})
-            except KeyError:
-                qa["errors"].append(f"{lid}: lecture block {bid} not found")
+        # theory keys are applied in authoring order: paragraphs / blocks, optionally repeated
+        # as paragraphs_after / blocks_after to interleave lecture text and blocks.
+        for key, refs in th.items():
+            for ref in refs or []:
+                try:
+                    if key.startswith("paragraphs"):
+                        theory_items.append({"ref": ref.split("::")[0], "origin": "lecture_verbatim", "markdown": paragraph(md, ref)})
+                    elif key.startswith("blocks"):
+                        theory_items.append({"ref": ref, "origin": "lecture_verbatim", "markdown": block(md, ref)})
+                    else:
+                        qa["errors"].append(f"{lid}: unknown theory key {key}")
+                        break
+                except KeyError as e:
+                    qa["errors"].append(f"{lid}: {e}")
         if not video_only:
             if not theory_items:
                 qa["warnings"].append(f"{lid}: no lecture text for this segment (slide-only content)")
