@@ -1,0 +1,29 @@
+{
+  "id": "M05-IC-05",
+  "type": "karnaugh-map",
+  "title": "BCD: raqam ≥ 5 va ahamiyatsiz kataklar",
+  "purpose": "1010–1111 kodlari raqam emas — ular d bilan belgilangan. Katakni bosib 1 → d → 0 holatlarini almashtiring va d lar blokni qanday kattalashtirishini ko'ring (8-misol).",
+  "config": {
+    "dialect": "boolean",
+    "variables": [
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "initial": "w'xy'z + w'xyz' + w'xyz + wx'y'z' + wx'y'z",
+    "dont_care": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "allow_dont_care": true
+  },
+  "source_refs": [
+    "M05-L-EX-3.4-08",
+    "M05-L-FIG-3.4.11"
+  ]
+}

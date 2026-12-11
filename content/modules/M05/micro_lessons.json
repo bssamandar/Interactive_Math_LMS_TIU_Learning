@@ -1,0 +1,1814 @@
+{
+  "module": "M05",
+  "lessons": [
+    {
+      "id": "M05-ML-01",
+      "segment_id": "M05-SEG-01",
+      "order": 1,
+      "title": "Kirish: DNSh dan eng qisqa ifodaga",
+      "video_only": false,
+      "objective": "Mavzuning maqsadini bilish: DNSh dan eng kam literalli ko'paytmalar yig'indisiga o'tish.",
+      "learning_outcomes": [],
+      "concepts": [],
+      "slide_range": [
+        "M05-S01",
+        "M05-S03"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Kombinatsion sxemaning samaradorligi undagi mantiqiy elementlar (gates) soni va ularning joylashishiga bog‘liq. Kombinatsion sxemani loyihalash jarayoni kirish qiymatlarining har bir kombinatsiyasi uchun chiqish qiymatini ko‘rsatadigan jadvalni tuzishdan boshlanadi."
+            },
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Har doim sxemani amalga oshirish uchun kerakli mantiqiy elementlar to‘plamini topish maqsadida ko‘paytmalar yig‘indisi (*sum-of-products*, DNSh) ko‘rinishidan foydalanish mumkin. Biroq ko‘paytmalar yig‘indisi ko‘rinishi zarur bo‘lganidan ko‘proq hadlarni o‘z ichiga olishi mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M05-S01.png"
+            },
+            {
+              "id": "M05-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M05-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M05-S03.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-01-E1",
+            "M05-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "DNSh har qanday funksiyani beradi, lekin hadlar soni keragidan ko'p bo'lishi mumkin. Bu mavzuda ikki usul: Karnaugh xaritalari (qo'lda) va Quine–McCluskey (mexanik)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "Reja (S03) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M05-ML-02",
+      "segment_id": "M05-SEG-02",
+      "order": 2,
+      "title": "Bir xil ish — turli narx",
+      "video_only": false,
+      "objective": "Bitta o'zgaruvchida farq qiladigan ikki hadni birlashtirish va uning sxemadagi foydasini ko'rish.",
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "concepts": [
+        "combining_terms"
+      ],
+      "slide_range": [
+        "M05-S04",
+        "M05-S05"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar ikki had faqat bitta o‘zgaruvchi bilan farq qilsa, ya’ni bir hadda o‘sha o‘zgaruvchining o‘zi, ikkinchisida esa uning komplementi qatnashsa, ularni birlashtirish mumkin. Masalan, 3.4.1-rasmdagi sxemani ko‘rib chiqamiz."
+            },
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Chiqish faqat quyidagi hollarda $1$ ga teng: $x=y=z=1$ yoki $x=z=1$ va $y=0$. Ushbu sxemaning ko‘paytmalar yig‘indisi ko‘rinishi $$xyz + x\\overline{y}z$$ bo‘ladi. Bu kengaytmadagi ikkita ko‘paytma faqat bitta o‘zgaruvchi — $y$ bilan farq qiladi. Shuning uchun ularni quyidagicha birlashtirish mumkin: $$\\begin{aligned}\nxyz + x\\overline{y}z\n&= (y + \\overline{y})(xz) \\\\\n&= 1 \\cdot (xz) \\\\\n&= xz.\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Demak, $xz$ — sxemani ifodalovchi, lekin kamroq amallardan iborat Bul ifodasi. 3.4.1-rasmda ushbu sxemaning ikki xil realizatsiyasi ko‘rsatilgan. Ikkinchi sxema faqat bitta mantiqiy elementdan foydalanadi, birinchisi esa uchta element va bitta inverterdan foydalanadi."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.1: Bir xil chiqishga ega ikki sxema: (a) DNSh bo‘yicha qurilgan, (b) minimallashtirilgan.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S04",
+              "title": "1-QISM. Nega minimallashtirish kerak?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M05-S04.png"
+            },
+            {
+              "id": "M05-S05",
+              "title": "Bir xil ish — turli narx",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M05-S05.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "xyz+x\\overline{y}z=(y+\\overline{y})xz=xz",
+              "label": "Birlashtirish (S05)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-02-E1",
+            "M05-ML-02-E2",
+            "M05-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ikki had aynan bitta o'zgaruvchida farq qilsa: $Ay + A\\overline{y} = A$. Bu sxemadan bitta elementni va bir nechta kirishni olib tashlaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-03"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-03",
+      "segment_id": "M05-SEG-03",
+      "order": 3,
+      "title": "Minimallashtirish nima va qanchalik qiyin?",
+      "video_only": false,
+      "objective": "Minimallashtirish ta'rifini, uning foydasini va murakkabligini bilish.",
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "concepts": [
+        "minimization",
+        "minimization_complexity"
+      ],
+      "slide_range": [
+        "M05-S06",
+        "M05-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Har ikkala usulning maqsadi — berilgan Bul funksiyasini ifodalovchi ko‘paytmalar yig‘indilari orasida literallar soni eng kam bo‘lganini topishdir. Bunday ko‘paytmalar yig‘indisini topish jarayoni **Bul funksiyasini minimallashtirish** deb ataladi."
+            },
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Chipdagi mantiqiy elementlar sonini kamaytirish sxemaning ishonchliligini oshirishi va chipni ishlab chiqarish xarajatlarini kamaytirishi mumkin. Bundan tashqari, minimallashtirish bir chipga ko‘proq sxemalarni joylashtirish imkonini beradi. Shuningdek, minimallashtirish sxemadagi elementlar kirishlari sonini kamaytiradi, bu esa chiqish signalini hisoblash uchun ketadigan vaqtni qisqartiradi. Mantiqiy elementlarga kirishlar soni ishlab chiqarish texnologiyasiga qarab cheklangan bo‘lishi ham mumkin."
+            },
+            {
+              "ref": "M05-L-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Afsuski, ko‘p o‘zgaruvchili Bul funksiyalarini minimallashtirish hisoblash nuqtai nazaridan juda murakkab masaladir. Bu masala **NP-to‘liq** (NP-complete) ekanligi ko‘rsatilgan. Shu sababli Bul sxemalarini minimallashtirish uchun **polinomial vaqtli** algoritm mavjud bo‘lishi ehtimoli juda kichik. Masalan, Quine–McCluskey usuli **eksponensial murakkablikka** ega."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S06",
+              "title": "Minimallashtirish nima?",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M05-S06.png"
+            },
+            {
+              "id": "M05-S07",
+              "title": "Ikki usul va murakkablik",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M05-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-03-E1",
+            "M05-ML-03-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Minimallashtirish — teng kuchli ko'paytmalar yig'indilari orasidan literallar soni eng kamini topish. Masala NP-to'liq: aniq usullar ~25 o'zgaruvchigacha, kattaroq sxemalar uchun evristikalar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-04",
+      "segment_id": "M05-SEG-04",
+      "order": 4,
+      "title": "Ikki o'zgaruvchili K-xarita",
+      "video_only": false,
+      "objective": "Ikki o'zgaruvchili K-xaritani tuzish va qo'shni kataklarni aniqlash.",
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "concepts": [
+        "kmap",
+        "adjacency"
+      ],
+      "slide_range": [
+        "M05-S08",
+        "M05-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Sxemani ifodalovchi Bul ifodasidagi hadlar sonini kamaytirish uchun birlashtirilishi mumkin bo‘lgan hadlarni topish kerak. Buning uchun grafik usul mavjud bo‘lib, u **Karnaugh xaritasi** yoki **K-xarita** deb ataladi. Bu usul o‘zgaruvchilar soni nisbatan kam bo‘lgan Bul funksiyalarida birlashtirilishi mumkin bo‘lgan hadlarni topishga yordam beradi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$x$ va $y$ o‘zgaruvchilariga bog‘liq Bul funksiyaning ko‘paytmalar yig‘indisi ko‘rinishida to‘rtta mumkin bo‘lgan minterm mavjud. Shu sababli ikki o‘zgaruvchili Bul funksiya uchun K-xarita to‘rtta katakdan iborat bo‘ladi. Agar minterm ifodada mavjud bo‘lsa, unga mos katakka $1$ yoziladi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar ikkita minterm faqat bitta literal bilan farq qilsa, ularning kataklari **qo‘shni** (adjacent) deyiladi. Masalan, $\\overline{x}y$ mintermiga mos katak $xy$ va $\\overline{x}\\,\\overline{y}$ mintermlariga mos kataklar bilan qo‘shni. To‘rtta katak va ularga mos hadlar 3.4.2-rasmda ko‘rsatilgan."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.2: Ikki o‘zgaruvchili K-xarita.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S08",
+              "title": "2-QISM. Ikki o'zgaruvchili K-xaritalar",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M05-S08.png"
+            },
+            {
+              "id": "M05-S09",
+              "title": "K-xarita: mintermlar uchun „jadval”",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M05-S09.png"
+            },
+            {
+              "id": "M05-S10",
+              "title": "1-misol: K-xaritalarni tuzish",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M05-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nQuyidagi Bul ifodalari uchun K-xaritalarni tuzing: (a) $xy + \\overline{x}y$; (b) $x\\overline{y} + \\overline{x}y$; (c) $\\overline{x}y + \\overline{x}\\,\\overline{y} + x\\overline{y}$.\n\n*Yechilishi:* Agar katak ifodalagan minterm kengaytmada mavjud bo‘lsa, shu katakka $1$ yoziladi. Uchta K-xarita 3.4.3-rasmda ko‘rsatilgan. ∎",
+          "slides": [
+            "M05-S10"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-04-E1",
+            "M05-ML-04-E2",
+            "M05-ML-04-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "2 o'zgaruvchili K-xarita — 4 katak, har biri bitta minterm. Ikki katak qo'shni, agar mintermlari bitta literalda farq qilsa (diagonal kataklar qo'shni emas)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-05",
+      "segment_id": "M05-SEG-05",
+      "order": 5,
+      "title": "Birlashtirish qoidasi: 2-misol",
+      "video_only": false,
+      "objective": "Qo'shni $1$ larni bloklarga birlashtirib, minimal ifodani topish.",
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "concepts": [
+        "kmap_grouping"
+      ],
+      "slide_range": [
+        "M05-S11",
+        "M05-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "K-xaritadan birlashtirilishi mumkin bo‘lgan mintermlarni aniqlash mumkin. Agar K-xaritada qo‘shni ikki katakda $1$ bo‘lsa, ularga mos mintermlarni faqat bitta literaldan iborat ko‘paytmaga birlashtirish mumkin. Masalan, $x\\overline{y}$ va $\\overline{x}\\,\\overline{y}$ ga mos kataklar qo‘shni bo‘lib, ularni $\\overline{y}$ ga birlashtirish mumkin, chunki $$x\\overline{y}+\\overline{x}\\,\\overline{y}=(x+\\overline{x})\\overline{y}=\\overline{y}.$$ Bundan tashqari, agar barcha kataklarda $1$ bo‘lsa, to‘rtta mintermni bitta hadga — hech qanday o‘zgaruvchi qatnashmaydigan $1$ Bul ifodasiga birlashtirish mumkin."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "K-xaritada birlashtirilishi mumkin bo‘lgan mintermlarga mos kataklar bloklarga ajratilib aylana bilan belgilanadi, so‘ngra ularga mos ko‘paytmalar yig‘indisi aniqlanadi. Maqsad — imkon qadar eng katta bloklarni aniqlash va barcha $1$ larni eng kam sonli bloklar yordamida qamrab olishdir."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.4: 1-misoldagi kengaytmalarni K-xarita yordamida guruhlash.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S11",
+              "title": "Birlashtirish qoidasi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M05-S11.png"
+            },
+            {
+              "id": "M05-S12",
+              "title": "2-misol: soddalashtirish",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M05-S12.png"
+            },
+            {
+              "id": "M05-S13",
+              "title": "Maurice Karnaugh (1924–2022)",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M05-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\overline{x}y+\\overline{x}\\,\\overline{y}+x\\overline{y}=\\overline{x}+\\overline{y}",
+              "label": "2-misol (c)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n1-misoldagi ko‘paytmalar yig‘indilarini soddalashtiring.\n\n*Yechilishi:* Mintermlarni K-xarita yordamida guruhlash 3.4.4-rasmda ko‘rsatilgan. Minimal kengaytmalar: (a) $y$;  (b) $x\\overline{y}+\\overline{x}y$;  (c) $\\overline{x}+\\overline{y}$. ∎",
+          "slides": [
+            "M05-S12"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-05-E1",
+            "M05-ML-05-E2",
+            "M05-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Qo'shni $1$ lar bloklarga birlashadi: blok qancha katta bo'lsa, had shuncha qisqa. Bloklar imkon qadar katta va kam bo'lsin, har bir $1$ kamida bitta blokda; bloklar ustma-ust tushishi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-06",
+      "segment_id": "M05-SEG-06",
+      "order": 6,
+      "title": "V-1. Ikki o'zgaruvchili K-xarita (faqat video)",
+      "video_only": true,
+      "objective": "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M05-LO1",
+        "M05-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S14",
+        "M05-S15"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S14",
+              "title": "V-1. Ikki o'zgaruvchili K-xarita",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M05-S15",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1 topshirig'i ikki o'zgaruvchili K-xaritalar va birlashtirishga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M05-ML-07",
+      "segment_id": "M05-SEG-07",
+      "order": 7,
+      "title": "Uch o'zgaruvchili K-xarita va bloklar",
+      "video_only": false,
+      "objective": "Uch o'zgaruvchili K-xaritani tuzish, o'ralishni (chap va o'ng ustunlar qo'shni) hisobga olish va blok o'lchamidan literallar sonini topish.",
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "concepts": [
+        "kmap3",
+        "block_literals"
+      ],
+      "slide_range": [
+        "M05-S16",
+        "M05-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Uch o‘zgaruvchili K-xarita sakkizta katakka bo‘lingan to‘rtburchakdan iborat. Bu kataklar uch o‘zgaruvchining barcha mumkin bo‘lgan sakkizta mintermini ifodalaydi. Ikki katak ifodalayotgan mintermlar faqat bitta literal bilan farq qilsa, bu kataklar **qo‘shni** deyiladi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Uch o‘zgaruvchili K-xaritani tuzish usullaridan biri 3.4.5(a)-rasmda ko‘rsatilgan. Ustunlar $yz,\\ y\\overline z,\\ \\overline y\\,\\overline z,\\ \\overline yz$ tartibida joylashtirilgan: qo‘shni ustunlar faqat bitta literal bilan farq qiladi, eng chap va eng o‘ng ustunlar ham ($yz$ va $\\overline yz$). Shuning uchun bu K-xaritani 3.4.5(b)-rasmdagidek silindr sirtiga o‘ralgan deb tasavvur qilish mumkin: silindrda ikki katak umumiy chegaraga ega bo‘ladi faqat va faqat ular qo‘shni bo‘lsa."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Uch o‘zgaruvchili kengaytmani soddalashtirish uchun K-xaritada birlashtirilishi mumkin bo‘lgan minterm bloklarini aniqlaymiz. Qo‘shni ikki katakdan iborat bloklar ikki literalli ko‘paytmaga birlashtiriladi. $2\\times2$ va $1\\times4$ bloklar bitta literalli ko‘paytmaga mos keladi. Barcha sakkiz katakdan iborat blok hech qanday o‘zgaruvchi qatnashmaydigan ifodani, ya’ni $1$ funksiyasini ifodalaydi. 3.4.6-rasmda $1\\times2$, $2\\times1$, $2\\times2$, $1\\times4$ va $2\\times4$ bloklar hamda ular ifodalaydigan ko‘paytmalar ko‘rsatilgan."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.5: Uch o‘zgaruvchili K-xarita: (a) tekis ko‘rinish, (b) silindr modeli.*"
+            },
+            {
+              "ref": "M05-L-FIG-3.4.6",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.6: Uch o‘zgaruvchili K-xaritadagi bloklar.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S16",
+              "title": "3-QISM. Uch o'zgaruvchili K-xaritalar",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M05-S16.png"
+            },
+            {
+              "id": "M05-S17",
+              "title": "Uch o'zgaruvchi: 8 katak",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M05-S17.png"
+            },
+            {
+              "id": "M05-S18",
+              "title": "Bloklar va ular beradigan hadlar",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M05-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "2^k\\ \\text{katakli blok}\\ \\to\\ n-k\\ \\text{literal}",
+              "label": "Blok o'lchami va literallar (S18)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-07-E1",
+            "M05-ML-07-E2",
+            "M05-ML-07-E3",
+            "M05-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "3 o'zgaruvchili K-xarita — $2\\times 4$; ustunlar $yz,\\ y\\overline{z},\\ \\overline{y}\\,\\overline{z},\\ \\overline{y}z$ (Gray tartibi), chap va o'ng chetlar ham qo'shni. Blok: 2 katak → 2 literal, 4 katak → 1 literal, 8 katak → 1 (doimiy)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-08",
+      "segment_id": "M05-SEG-08",
+      "order": 8,
+      "title": "Implikant, asosiy va zaruriy implikant",
+      "video_only": false,
+      "objective": "Implikant, asosiy implikant va zaruriy asosiy implikantni farqlash.",
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "concepts": [
+        "implicant",
+        "prime_implicant",
+        "essential_prime"
+      ],
+      "slide_range": [
+        "M05-S19",
+        "M05-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Faqat $1$ lardan iborat blokka mos literallar ko‘paytmasi minimallashtirilayotgan funksiyaning **implikanti** deb ataladi. Agar bu blok $1$ lardan iborat kattaroq blokning ichiga kirmasa, implikant **asosiy implikant** (*prime implicant*) deyiladi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Maqsad — xaritada imkon qadar eng katta bloklarni aniqlash va barcha $1$ larni eng kam sonli bloklar bilan qamrab olishdir. Avvalo eng katta bloklar tanlanadi. Agar xaritadagi biror $1$ faqat bitta asosiy implikant bloki bilan qamrab olinsa, bu blok albatta tanlanishi kerak. Bunday asosiy implikant **zaruriy asosiy implikant** (*essential prime implicant*) deyiladi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Xaritadagi barcha $1$ larni asosiy implikantlarga mos bloklar bilan qamrab olib, ko‘paytmalar yig‘indisini asosiy implikantlar yig‘indisi sifatida ifodalash mumkin. Barcha $1$ larni eng kam sonli bloklar bilan qamrab olishning bir nechta usuli bo‘lishi mumkinligini ham ta’kidlaymiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S19",
+              "title": "Implikant, asosiy va zaruriy implikant",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M05-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-08-E1",
+            "M05-ML-08-E2",
+            "M05-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Implikant — faqat $1$ lardan iborat blok. Asosiy implikant — kattaroq $1$ lar blokiga kirmaydi. Zaruriy — biror $1$ ni yolg'iz qamrab oladi va albatta javobga kiradi. Minimal qoplama bir nechta bo'lishi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-09",
+      "segment_id": "M05-SEG-09",
+      "order": 9,
+      "title": "3-misol: uch o'zgaruvchili minimallashtirish",
+      "video_only": false,
+      "objective": "Uch o'zgaruvchili funksiyani K-xaritada minimallashtirish: avval zaruriy implikantlar, keyin qolgan $1$ lar.",
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S20",
+        "M05-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S20",
+              "title": "3-misol: shartlar",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M05-S20.png"
+            },
+            {
+              "id": "M05-S21",
+              "title": "3-misol: yechim",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M05-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{(d)}\\ xy\\overline z+x\\overline y\\,\\overline z+\\overline x\\,\\overline yz+\\overline x\\,\\overline y\\,\\overline z=x\\overline z+\\overline x\\,\\overline y",
+              "label": "3-misol (d)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\nQuyidagi ko‘paytmalar yig‘indilarini K-xaritalar yordamida minimallashtiring:\n\n1.  $xy\\overline z + x\\overline y\\,\\overline z + \\overline x yz + \\overline x\\, \\overline y\\,\\overline z$;\n\n2.  $x \\overline y z + x\\overline y\\, \\overline z +\\overline x  yz +  \\overline x\\, \\overline yz + \\overline x\\,\\overline y\\, \\overline z$;\n\n3.  $xyz + x y \\overline z+x\\overline y z + x\\overline y\\,\\overline z + \\overline x yz + \\overline x\\, \\overline y z + \\overline x\\,\\overline y\\, \\overline z$;\n\n4.  $xy\\overline z + x\\overline y\\,\\overline z + \\overline x\\,\\overline y z +\\overline x\\,\\overline y\\,\\overline z$.\n\n*Yechilishi:* K-xaritalar 3.4.7-rasmda ko‘rsatilgan. Kataklarni guruhlash natijasida quyidagi minimal ifodalar hosil bo‘ladi: $$\\text{(a) } x\\overline z + \\overline y\\, \\overline z + \\overline x y z; \\quad\n\\text{(b) } \\overline y + \\overline x z; \\quad\n\\text{(c) } x + \\overline y + z; \\quad\n\\text{(d) } x\\overline z + \\overline x\\, \\overline y .$$ (d) bandda $x\\overline z$ va $\\overline x\\, \\overline y$ zaruriy asosiy implikantlardir. $\\overline y\\, \\overline z$ ham asosiy implikant, lekin zaruriy emas: u qamrab olgan kataklar qolgan ikki asosiy implikant tomonidan ham qamrab olingan (rasmda punktir bilan ko‘rsatilgan). ∎",
+          "slides": [
+            "M05-S20"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-09-E1",
+            "M05-ML-09-E2",
+            "M05-ML-09-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Algoritm: $1$ larni qo'ying → eng katta bloklarni (asosiy implikantlarni) toping → zaruriylarini oling → qolgan $1$ larni eng kam literalli implikantlar bilan qoplang."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-10",
+      "segment_id": "M05-SEG-10",
+      "order": 10,
+      "title": "V-2. Uch o'zgaruvchili K-xarita (faqat video)",
+      "video_only": true,
+      "objective": "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S22",
+        "M05-S23"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S22",
+              "title": "V-2. Uch o'zgaruvchili K-xarita",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M05-S23",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2 topshirig'i uch o'zgaruvchili K-xaritada asosiy va zaruriy implikantlarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M05-ML-11",
+      "segment_id": "M05-SEG-11",
+      "order": 11,
+      "title": "To'rt o'zgaruvchili K-xarita",
+      "video_only": false,
+      "objective": "To'rt o'zgaruvchili K-xaritani tuzish va undagi qo'shnilikni (tor sirt) tushunish.",
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "concepts": [
+        "kmap4"
+      ],
+      "slide_range": [
+        "M05-S24",
+        "M05-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "To‘rt o‘zgaruvchili K-xarita 16 ta katakka bo‘lingan kvadratdan iborat. Bu kataklar to‘rt o‘zgaruvchining 16 ta mumkin bo‘lgan mintermini ifodalaydi. To‘rt o‘zgaruvchili K-xaritani tuzish usullaridan biri 3.4.8-rasmda ko‘rsatilgan."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki katak qo‘shni deyiladi faqat va faqat ular ifodalaydigan mintermlar aynan bitta literal bilan farq qilsa. Demak, har bir katak boshqa to‘rtta katak bilan qo‘shni. To‘rt o‘zgaruvchili K-xaritani tor (bublik) sirtiga o‘ralgan deb tasavvur qilish mumkin: bunda qo‘shni kataklar umumiy chegaraga ega bo‘ladi (yuqori va pastki qatorlar, chap va o‘ng ustunlar ham qo‘shni). To‘rt o‘zgaruvchili kengaytmani soddalashtirish $1$ lardan iborat 2, 4, 8 yoki 16 ta katakli bloklarni topish orqali amalga oshiriladi. Har bir minterm katagi yo kamroq literalli ko‘paytma hosil qilishda ishlatilishi, yo kengaytmaga o‘zicha kiritilishi kerak. 3.4.9-rasmda uch, ikki va bitta literalli ko‘paytmalarni ifodalovchi bloklarga misollar keltirilgan."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.8",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.8: To‘rt o‘zgaruvchili K-xarita.*"
+            },
+            {
+              "ref": "M05-L-FIG-3.4.9",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.9: To‘rt o‘zgaruvchili K-xaritadagi bloklar: (a) uch literalli, (b) ikki literalli, (c) bitta literalli ko‘paytmalar.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S24",
+              "title": "4-QISM. To'rt va undan ko'p o'zgaruvchi",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M05-S24.png"
+            },
+            {
+              "id": "M05-S25",
+              "title": "To'rt o'zgaruvchi: 16 katak",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M05-S25.png"
+            },
+            {
+              "id": "M05-S26",
+              "title": "To'rt o'zgaruvchili bloklar",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M05-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-11-E1",
+            "M05-ML-11-E2",
+            "M05-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "4 o'zgaruvchili K-xarita — $4\\times 4$, qator va ustunlar Gray tartibida ($11, 10, 00, 01$). Har bir katak 4 ta qo'shniga ega; yuqori–pastki qatorlar va chap–o'ng ustunlar ham qo'shni (tor). Bloklar: 2, 4, 8, 16 katak."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-12",
+      "segment_id": "M05-SEG-12",
+      "order": 12,
+      "title": "4-misol: to'rt o'zgaruvchili minimallashtirish",
+      "video_only": false,
+      "objective": "To'rt o'zgaruvchili funksiyalarni K-xarita bilan minimallashtirish.",
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S27",
+        "M05-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S27",
+              "title": "4-misol: shartlar",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M05-S27.png"
+            },
+            {
+              "id": "M05-S28",
+              "title": "4-misol: yechim",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M05-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{(c)}\\ \\overline z+\\overline wx+w\\overline xy",
+              "label": "4-misol (c) javobi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\nQuyidagi ko‘paytmalar yig‘indilarini K-xaritalar yordamida soddalashtiring:\n\n1.  $wxyz + wxy\\overline z + wx\\overline y\\,\\overline z + w\\overline x yz + w\\overline x\\,\\overline y z + w\\overline x\\,\\overline y\\,\\overline z + \\overline w x \\overline yz + \\overline w\\, \\overline xy z + \\overline w\\, \\overline x y\\overline z$;\n\n2.  $wx\\overline y\\,\\overline z + w\\overline x yz + w\\overline x y\\overline z +  w \\overline x\\, \\overline y\\,\\overline z + \\overline w x\\overline y\\, \\overline z +\\overline w\\, \\overline xy\\overline z+ \\overline w\\, \\overline x\\,\\overline y\\,\\overline z$;\n\n3.  $wx y\\overline z + wx\\overline y\\,\\overline z + w\\overline x  y  z + w\\overline x y\\overline z + w\\overline x\\,\\overline y\\, \\overline z + \\overline w xyz + \\overline w x y \\overline z + \\overline w x\\overline y\\,\\overline z +\\overline w x\\overline yz+\\overline w\\, \\overline x y\\overline z+\\overline w\\, \\overline x\\, \\overline y\\,\\overline z$.\n\n*Yechilishi:* K-xaritalar 3.4.10-rasmda ko‘rsatilgan. Rasmdagi bloklardan foydalanib quyidagilarni olamiz: $$\\begin{gathered}\n\\text{(a) } wyz + wx\\overline z + w\\overline x\\,\\overline y + \\overline w\\,\\overline xy + \\overline w x\\overline y z;\\\\\n\\text{(b) } \\overline y\\, \\overline z + w\\overline x y + \\overline x\\, \\overline z; \\qquad\n\\text{(c) } \\overline z + \\overline wx + w\\overline x y.\n\\end{gathered}$$ O‘quvchi har bir bandda boshqa blok tanlovlari ham mavjud yoki yo‘qligini mustaqil tekshirishi mumkin; bunday tanlovlar shu funksiyalarni ifodalovchi boshqa ko‘paytmalar yig‘indilariga olib kelishi mumkin. ∎",
+          "slides": [
+            "M05-S27"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-12-E1",
+            "M05-ML-12-E2",
+            "M05-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'rt o'zgaruvchida ham avval eng katta bloklar, keyin zaruriylar. O'ralishni unutmang: chetki qator/ustunlar va to'rt burchak ham blok bo'ladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-13"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-13",
+      "segment_id": "M05-SEG-13",
+      "order": 13,
+      "title": "n o'zgaruvchi: Gray kodi",
+      "video_only": false,
+      "objective": "n o'zgaruvchili K-xarita o'lchamini va Gray kodi bilan qator/ustunlarni belgilashni bilish.",
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "concepts": [
+        "gray_code"
+      ],
+      "slide_range": [
+        "M05-S29",
+        "M05-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Shu kabi usulda to‘rtdan ortiq o‘zgaruvchili Bul funksiyalari uchun ham K-xaritalar tuzish mumkin. Bunda $2^{\\lfloor n/2 \\rfloor}$ ta qator va $2^{\\lceil n/2 \\rceil}$ ta ustundan iborat to‘rtburchak ishlatiladi. (Bunday K-xaritalar $2^n$ ta katakdan iborat, chunki $\\lfloor n/2 \\rfloor + \\lceil n/2 \\rceil = n$.)"
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Qatorlar va ustunlar shunday joylashtirilishi kerakki, faqat bitta literal bilan farq qiladigan mintermlarni ifodalovchi kataklar qo‘shni bo‘lsin. Bunga erishishga yordam berish uchun (lekin to‘liq emas) K-xaritadagi qatorlar va ustunlar **Gray kodlari** yordamida tartiblanadi: qo‘shni kodlar faqat bitta bitda farq qiladi. Bunda bitlar satri va ko‘paytma orasida moslik o‘rnatiladi: $1$ o‘zgaruvchining o‘ziga, $0$ esa uning inkoriga mos keladi. Masalan, 10 o‘zgaruvchili K-xaritada qatorni belgilash uchun ishlatilgan Gray kodi $01110$ bo‘lsa, u $\\overline{x}_1 x_2 x_3 x_4 \\overline{x}_5$ ko‘paytmaga mos keladi."
+            },
+            {
+              "ref": "M05-L-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$n$ o‘zgaruvchili Bul funksiyasini K-xarita yordamida minimallashtirish uchun avvalo mos o‘lchamdagi K-xarita chiziladi. So‘ngra funksiya kengaytmasidagi mintermlarga mos barcha kataklarga $1$ qo‘yiladi. Shundan keyin funksiyaning barcha asosiy implikantlari aniqlanadi. Buning uchun ichida faqat $1$ lar joylashgan $2^k$ ta katakli bloklar qidiriladi ($1 \\leq k \\leq n$). Bunday bloklar $n-k$ ta literalning ko‘paytmasiga mos keladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S29",
+              "title": "$n$ o'zgaruvchi: Gray kodi",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M05-S29.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\nBesh o‘zgaruvchili Bul funksiyalari uchun $2^2 = 4$ ta qator va $2^3 = 8$ ta ustunli K-xaritalardan foydalanamiz. To‘rtta qator Gray kodi $11,10,00,01$ yordamida belgilanadi va ular $x_1x_2,\\ x_1\\overline{x}_2,\\ \\overline{x}_1\\overline{x}_2,\\ \\overline{x}_1x_2$ ko‘paytmalarga mos keladi. Sakkizta ustun Gray kodi $111,110,100,101,001,000,010,011$ yordamida belgilanadi va ular $$\\begin{gathered}\nx_3x_4x_5,\\ x_3x_4\\overline{x}_5,\\ x_3\\overline{x}_4\\overline{x}_5,\\ x_3\\overline{x}_4x_5,\\\\ \\overline{x}_3\\overline{x}_4x_5,\\ \\overline{x}_3\\overline{x}_4\\overline{x}_5,\\ \\overline{x}_3x_4\\overline{x}_5,\\ \\overline{x}_3x_4x_5\n\\end{gathered}$$ ko‘paytmalarga mos keladi. Gray kodlari qo‘shni kataklar ifodalaydigan mintermlar faqat bitta o‘zgaruvchi bilan farq qilishini ta’minlaydi. Biroq bitta literal bilan farq qiladigan barcha kataklar qo‘shni bo‘lishi uchun qo‘shimcha qo‘shnichilik qoidalari kiritiladi: yuqori va pastki qatorlar qo‘shni, shuningdek birinchi va sakkizinchi, birinchi va to‘rtinchi, ikkinchi va yettinchi, uchinchi va oltinchi hamda beshinchi va sakkizinchi ustunlar ham qo‘shni (buni o‘quvchi mustaqil tekshirishi mumkin). ∎",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-13-E1",
+            "M05-ML-13-E2",
+            "M05-ML-13-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "n o'zgaruvchili K-xarita: $2^{\\lfloor n/2\\rfloor}$ qator × $2^{\\lceil n/2\\rceil}$ ustun. Qator/ustunlar Gray kodida; 5–6 o'zgaruvchida qo'shimcha qo'shnilik qoidalari kerak, undan ko'pida K-xarita noqulay."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-14"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-14",
+      "segment_id": "M05-SEG-14",
+      "order": 14,
+      "title": "Ahamiyatsiz shartlar: BCD misoli",
+      "video_only": false,
+      "objective": "Ahamiyatsiz shartlardan (d) foydalanib bloklarni kattalashtirish.",
+      "learning_outcomes": [
+        "M05-LO5"
+      ],
+      "concepts": [
+        "dont_care",
+        "bcd"
+      ],
+      "slide_range": [
+        "M05-S30",
+        "M05-S32"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zi mantiqiy sxemalarda biz faqat kirish qiymatlarining ayrim kombinatsiyalari uchun chiqish qiymati bilan qiziqamiz, chunki boshqa kombinatsiyalar mumkin emas yoki hech qachon yuz bermaydi. Bu esa kerakli chiqishga ega sodda sxemani qurishda erkinlik beradi, chunki hech qachon yuz bermaydigan kombinatsiyalar uchun chiqish qiymatlarini ixtiyoriy tanlash mumkin. Funksiyaning bunday kombinatsiyalardagi qiymatlari **ahamiyatsiz shartlar** (*don’t care conditions*) deb ataladi. K-xaritada ular odatda $d$ belgisi bilan belgilanadi. Minimallashtirish jarayonida biz bu kombinatsiyalar uchun qiymatni $1$ deb tanlashimiz mumkin, agar bu eng katta bloklarni hosil qilishga yordam bersa. Bu holat 8-misolda ko‘rsatilgan."
+            },
+            {
+              "ref": "M05-L-TAB-3.4.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.1: O‘nlik raqam uchun $F(w,x,y,z)$ qiymatlari*\n\n| Raqam | $w$ | $x$ | $y$ | $z$ | $F$ |\n|:-----:|:---:|:---:|:---:|:---:|:---:|\n|   0   |  0  |  0  |  0  |  0  |  0  |\n|   1   |  0  |  0  |  0  |  1  |  0  |\n|   2   |  0  |  0  |  1  |  0  |  0  |\n|   3   |  0  |  0  |  1  |  1  |  0  |\n|   4   |  0  |  1  |  0  |  0  |  0  |\n|   5   |  0  |  1  |  0  |  1  |  1  |\n|   6   |  0  |  1  |  1  |  0  |  1  |\n|   7   |  0  |  1  |  1  |  1  |  1  |\n|   8   |  1  |  0  |  0  |  0  |  1  |\n|   9   |  1  |  0  |  0  |  1  |  1  |"
+            },
+            {
+              "ref": "M05-L-FIG-3.4.11",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.11: <span class=\"math inline\"><em>F</em></span> ning K-xaritasi: (a) ahamiyatsiz kataklar, (b)–(d) bloklarning turli tanlovlari.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S30",
+              "title": "5-QISM. Ahamiyatsiz shartlar",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M05-S30.png"
+            },
+            {
+              "id": "M05-S31",
+              "title": "Ahamiyatsiz shartlar (don't care)",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M05-S31.png"
+            },
+            {
+              "id": "M05-S32",
+              "title": "8-misol: raqam $\\ge 5$ ni aniqlovchi sxema",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M05-S32.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F(w,x,y,z)=w+xy+xz",
+              "label": "BCD: raqam ≥ 5 (d-kataklar bilan)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\nO‘nlik sonlarni bitlar yordamida kodlashning bir usuli — o‘nlik yozuvdagi har bir raqam uchun uning ikkilik ko‘rinishidagi to‘rtta bitdan foydalanish. Masalan, $$873 = 1000\\;0111\\;0011 .$$ Bunday kodlash **ikkilik-kodlangan o‘nlik yozuv** (*binary coded decimal*, BCD) deb ataladi. To‘rt bitning 16 ta kombinatsiyasi bor, o‘nlik raqamlar esa faqat 10 ta, shuning uchun 6 ta kombinatsiya raqamlarni kodlash uchun ishlatilmaydi. Shunday sxema quringki, o‘nlik raqam $5$ yoki undan katta bo‘lsa chiqishda $1$, $5$ dan kichik bo‘lsa $0$ hosil qilsin. Bu sxemani faqat OR, AND va NOT elementlari yordamida qanday qurish mumkin?\n\n*Yechilishi:* $F(w,x,y,z)$ sxemaning chiqishi bo‘lsin, bu yerda $wxyz$ — o‘nlik raqamning ikkilik yozuvi. $F$ ning qiymatlari 3.4.1-jadvalda keltirilgan. $F$ ning K-xaritasi va undagi ahamiyatsiz kataklar 3.4.11(a)-rasmda ko‘rsatilgan ($1010$–$1111$ kodlari ishlatilmaydi).\n\nBloklarni hosil qilishda $d$ bilan belgilangan kataklarni blokka qo‘shishimiz ham, qo‘shmasligimiz ham mumkin. Bu bloklarni tanlash uchun ko‘plab imkoniyatlar beradi. Masalan, $d$ kataklarning birortasini ham ishlatmasdan (3.4.11(b)-rasm) $$w\\overline{x}\\,\\overline{y} + \\overline{w}xy + \\overline{w}xz$$ ifodasi hosil bo‘ladi. $d$ kataklarning ayrimlarini qo‘shsak (3.4.11(c)-rasm), $$w\\overline{x} + \\overline{w}xy + x\\overline{y}z$$ hosil bo‘ladi. Nihoyat, barcha $d$ kataklarni ishlatib, 3.4.11(d)-rasmdagi bloklardan foydalansak, eng sodda ko‘paytmalar yig‘indisi hosil bo‘ladi: $$F(w,x,y,z) = w + xy + xz.$$ Bu ifodani bitta uch kirishli OR va ikkita AND elementi bilan amalga oshirish mumkin. ∎",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-14-E1",
+            "M05-ML-14-E2",
+            "M05-ML-14-E3",
+            "M05-ML-14-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ahamiyatsiz kombinatsiyalar ($d$) uchun chiqish ixtiyoriy: blokni kattalashtirsa $1$ deb olamiz. BCD misolida $d$ siz 9 literal, $d$ bilan $F = w + xy + xz$ (5 literal)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-15"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-15",
+      "segment_id": "M05-SEG-15",
+      "order": 15,
+      "title": "Quine–McCluskey: birlashtirish bosqichi",
+      "video_only": false,
+      "objective": "Quine–McCluskey usulining birinchi bosqichi: mintermlarni bitlar satri bilan yozib, ketma-ket birlashtirish va asosiy implikantlarni topish.",
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "concepts": [
+        "quine_mccluskey"
+      ],
+      "slide_range": [
+        "M05-S33",
+        "M05-S35"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "K-xaritalardan ko‘paytmalar yig‘indisi ko‘rinishidagi minimal ifodalarni hosil qilish uchun foydalanish mumkinligini ko‘rdik. Biroq o‘zgaruvchilar soni to‘rttadan ko‘p bo‘lganda K-xaritalardan foydalanish noqulay. Bundan tashqari, K-xaritalar guruhlanadigan hadlarni aniqlash uchun vizual tekshirishga tayanadi. Shu sababli ko‘paytmalar yig‘indisini soddalashtirish uchun mexanik tarzda bajariladigan protsedura zarur. **Quine–McCluskey usuli** ana shunday protseduralardan biri. U har qanday sondagi o‘zgaruvchili Bul funksiyalariga qo‘llanilishi mumkin. Bu usul 1950-yillarda W. V. Quine va E. J. McCluskey tomonidan ishlab chiqilgan."
+            },
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Yechilishi:* Kengaytmadagi mintermlarni bitlar satrlari bilan tasvirlaymiz: birinchi bit $x$ ga, ikkinchisi $y$ ga, uchinchisi $z$ ga mos keladi; o‘zgaruvchining o‘zi qatnashsa $1$, inkori qatnashsa $0$ yoziladi. So‘ngra hadlarni bitlar satridagi $1$ lar soniga qarab guruhlaymiz (3.4.2-jadval)."
+            },
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Birlashtirilishi mumkin bo‘lgan mintermlar faqat bitta literalda farq qilishi kerak. Shuning uchun ikki hadni birlashtirish uchun ularning bitlar satrlaridagi $1$ lar soni aynan bittaga farq qilishi kerak. Ikki minterm birlashtirilganda hosil bo‘lgan ko‘paytmada ikki literal bo‘ladi; qatnashmaydigan o‘zgaruvchi o‘rniga bitlar satrida tire ($-$) qo‘yiladi. Masalan, $x\\overline{y}z$ ($101$) va $\\overline{x}\\,\\overline{y}z$ ($001$) mintermlari birlashtirilganda $-01$ satr hosil bo‘ladi, u $\\overline{y}z$ ni bildiradi. Birlashtirilishi mumkin bo‘lgan barcha minterm juftlari va ulardan hosil bo‘lgan hadlar 3.4.3-jadvalning ,,1-qadam” ustunida ko‘rsatilgan."
+            },
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi qadamda ikki literalli ko‘paytmalar juftlari tekshiriladi va mumkin bo‘lsa bitta literalga birlashtiriladi. Ikki ko‘paytmani birlashtirish uchun ular bir xil ikki o‘zgaruvchining literallarini o‘z ichiga olishi va faqat bittasida farq qilishi kerak. Bitlar satrlari tilida: tirelar bir xil joyda turishi va qolgan ikki pozitsiyadan faqat bittasida farq bo‘lishi kerak. Masalan, $yz$ ($-11$) va $\\overline{y}z$ ($-01$) birlashtirilib $z$ ($--1$) hosil bo‘ladi. Shu tarzda hosil bo‘ladigan barcha kombinatsiyalar 3.4.3-jadvalning ,,2-qadam” ustunida keltirilgan. Jadvalda qaysi hadlar kamroq literalli ko‘paytma hosil qilishda ishlatilgani ham ko‘rsatilgan; bu hadlar minimal kengaytmada kerak bo‘lmaydi."
+            },
+            {
+              "ref": "M05-L-TAB-3.4.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.2: 9-misol: mintermlar va ularning bitlar satrlari*\n\n|     |                **Minterm**                 | **Bitlar satri** | **1 lar soni** |\n|:---:|:------------------------------------------:|:----------------:|:--------------:|\n|  1  |                   $xyz$                    |       111        |       3        |\n|  2  |              $x\\overline{y}z$              |       101        |       2        |\n|  3  |              $\\overline{x}yz$              |       011        |       2        |\n|  4  |       $\\overline{x}\\,\\overline{y}z$        |       001        |       1        |\n|  5  | $\\overline{x}\\,\\overline{y}\\,\\overline{z}$ |       000        |       0        |"
+            },
+            {
+              "ref": "M05-L-TAB-3.4.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.3: 9-misol: hadlarni birlashtirish*\n\n|     |                                            |          | **1-qadam**                        |          | **2-qadam**   |          |\n|:---:|:------------------------------------------:|:--------:|:-----------------------------------|:--------:|:--------------|:--------:|\n|     |                  **Had**                   | **Satr** | **Had**                            | **Satr** | **Had**       | **Satr** |\n|  1  |                   $xyz$                    |   111    | (1,2) $xz$                         |  $1-1$   | (1,2,3,4) $z$ |  $--1$   |\n|  2  |              $x\\overline{y}z$              |   101    | (1,3) $yz$                         |  $-11$   |               |          |\n|  3  |              $\\overline{x}yz$              |   011    | (2,4) $\\overline{y}z$              |  $-01$   |               |          |\n|  4  |       $\\overline{x}\\,\\overline{y}z$        |   001    | (3,4) $\\overline{x}z$              |  $0-1$   |               |          |\n|  5  | $\\overline{x}\\,\\overline{y}\\,\\overline{z}$ |   000    | (4,5) $\\overline{x}\\,\\overline{y}$ |  $00-$   |               |          |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S33",
+              "title": "6-QISM. Quine–McCluskey usuli",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M05-S33.png"
+            },
+            {
+              "id": "M05-S34",
+              "title": "Nega boshqa usul kerak?",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M05-S34.png"
+            },
+            {
+              "id": "M05-S35",
+              "title": "9-misol: 1-bosqich — birlashtirish",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M05-S35.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-15-E1",
+            "M05-ML-15-E2",
+            "M05-ML-15-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Quine–McCluskey: mintermlar — bitlar satri; $1$ lar soni bo'yicha guruhlanadi; bitta pozitsiyada farq qiladiganlar „$-$” bilan birlashadi; tirelari bir joyda bo'lganlar yana birlashadi. Ishlatilmay qolganlar — asosiy implikantlar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-16",
+      "segment_id": "M05-SEG-16",
+      "order": 16,
+      "title": "Qoplash jadvali va algoritm",
+      "video_only": false,
+      "objective": "Qoplash jadvali yordamida zaruriy implikantlarni va minimal ifodani tanlash.",
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "concepts": [
+        "qm_cover"
+      ],
+      "slide_range": [
+        "M05-S36",
+        "M05-S37"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Kamroq literalli ko‘paytma hosil qilishda ishlatilmagan hadlar — $z$ va $\\overline{x}\\,\\overline{y}$ (asosiy implikantlar). Keyingi qadam — funksiyani ifodalash uchun zarur bo‘lgan minimal ko‘paytmalar to‘plamini aniqlash. Buning uchun 3.4.4-jadval tuziladi: har bir qator nomzod ko‘paytmaga, har bir ustun boshlang‘ich mintermga mos keladi; nomzod ko‘paytma shu mintermni hosil qilishda ishlatilgan bo‘lsa, katakka X qo‘yiladi — bu holda ko‘paytma mintermni **qoplaydi** deyiladi. Har bir boshlang‘ich mintermni qoplaydigan kamida bitta ko‘paytma tanlanishi kerak. Ustunda faqat bitta X bo‘lsa, shu qatorga mos ko‘paytma albatta tanlanadi. 3.4.4-jadvaldan $z$ ham, $\\overline{x}\\,\\overline{y}$ ham zarurligi ko‘rinadi. Shuning uchun yakuniy minimal ifoda $$z + \\overline{x}\\,\\overline{y}. ∎$$"
+            },
+            {
+              "ref": "M05-L-TAB-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.4: 9-misol: qoplash jadvali*\n\n|                              | $xyz$ | $x\\overline{y}z$ | $\\overline{x}yz$ | $\\overline{x}\\,\\overline{y}z$ | $\\overline{x}\\,\\overline{y}\\,\\overline{z}$ |\n|:----------------------------:|:-----:|:----------------:|:----------------:|:-----------------------------:|:------------------------------------------:|\n|             $z$              |   X   |        X         |        X         |               X               |                                            |\n| $\\overline{x}\\,\\overline{y}$ |       |                  |                  |               X               |                     X                      |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S36",
+              "title": "9-misol: 2-bosqich — qoplash jadvali",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M05-S36.png"
+            },
+            {
+              "id": "M05-S37",
+              "title": "Quine–McCluskey algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M05-S37.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-16-E1",
+            "M05-ML-16-E2",
+            "M05-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Qoplash jadvali: qatorlar — asosiy implikantlar, ustunlar — mintermlar. Avval zaruriylar (yagona X), keyin jadvalni qisqartirish va kerak bo'lsa orqaga qaytish (backtracking)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-17"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-17",
+      "segment_id": "M05-SEG-17",
+      "order": 17,
+      "title": "10-misol: to'rt o'zgaruvchi",
+      "video_only": false,
+      "objective": "To'rt o'zgaruvchili funksiyani Quine–McCluskey bilan to'liq minimallashtirish.",
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S38",
+        "M05-S39"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.4",
+              "origin": "lecture_verbatim",
+              "markdown": "9-misolda ko‘rsatilganidek, Quine–McCluskey usuli ko‘paytmalar yig‘indisini soddalashtirish uchun quyidagi ketma-ket bosqichlardan foydalanadi."
+            },
+            {
+              "ref": "M05-L-TAB-3.4.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.5: 10-misol: mintermlar va bitlar satrlari*\n\n|     |                 **Minterm**                 | **Bitlar satri** | **1 lar soni** |\n|:---:|:-------------------------------------------:|:----------------:|:--------------:|\n|  1  |              $wxy\\overline{z}$              |       1110       |       3        |\n|  2  |              $w\\overline{x}yz$              |       1011       |       3        |\n|  3  |              $\\overline{w}xyz$              |       0111       |       3        |\n|  4  |        $w\\overline{x}y\\overline{z}$         |       1010       |       2        |\n|  5  |        $\\overline{w}x\\overline{y}z$         |       0101       |       2        |\n|  6  |       $\\overline{w}\\,\\overline{x}yz$        |       0011       |       2        |\n|  7  | $\\overline{w}\\,\\overline{x}\\,\\overline{y}z$ |       0001       |       1        |"
+            },
+            {
+              "ref": "M05-L-TAB-3.4.6",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.6: 10-misol: hadlarni birlashtirish*\n\n|     |                                          |          | **1-qadam**                       |          | **2-qadam**               |          |\n|:---:|:----------------------------------------:|:--------:|:----------------------------------|:--------:|:--------------------------|:--------:|\n|     |                 **Had**                  | **Satr** | **Had**                           | **Satr** | **Had**                   | **Satr** |\n|  1  |             $wxy\\overline z$             |   1110   | (1,4) $wy\\overline z$             |  $1-10$  | (3,5,6,7) $\\overline w z$ |  $0--1$  |\n|  2  |             $w\\overline xyz$             |   1011   | (2,4) $w\\overline xy$             |  $101-$  |                           |          |\n|  3  |             $\\overline wxyz$             |   0111   | (2,6) $\\overline xyz$             |  $-011$  |                           |          |\n|  4  |        $w\\overline xy\\overline z$        |   1010   | (3,5) $\\overline wxz$             |  $01-1$  |                           |          |\n|  5  |        $\\overline wx\\overline yz$        |   0101   | (3,6) $\\overline wyz$             |  $0-11$  |                           |          |\n|  6  |       $\\overline w\\,\\overline xyz$       |   0011   | (5,7) $\\overline w\\,\\overline yz$ |  $0-01$  |                           |          |\n|  7  | $\\overline w\\,\\overline x\\,\\overline yz$ |   0001   | (6,7) $\\overline w\\,\\overline xz$ |  $00-1$  |                           |          |"
+            },
+            {
+              "ref": "M05-L-TAB-3.4.7",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.4.7: 10-misol: qoplash jadvali*\n\n|                 | $wxy\\overline z$ | $w\\overline xyz$ | $\\overline wxyz$ | $w\\overline xy\\overline z$ | $\\overline wx\\overline yz$ | $\\overline w\\,\\overline xyz$ | $\\overline w\\,\\overline x\\,\\overline yz$ |\n|:---------------:|:----------------:|:----------------:|:----------------:|:--------------------------:|:--------------------------:|:----------------------------:|:----------------------------------------:|\n| $\\overline wz$  |                  |                  |        X         |                            |             X              |              X               |                    X                     |\n| $wy\\overline z$ |        X         |                  |                  |             X              |                            |                              |                                          |\n| $w\\overline xy$ |                  |        X         |                  |             X              |                            |                              |                                          |\n| $\\overline xyz$ |                  |        X         |                  |                            |                            |              X               |                                          |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S38",
+              "title": "10-misol: to'rt o'zgaruvchi",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": "presentations/slides/M05-S38.png"
+            },
+            {
+              "id": "M05-S39",
+              "title": "10-misol: qoplash",
+              "video_only": false,
+              "student_pdf_frame": 34,
+              "image": "presentations/slides/M05-S39.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M05-L-EX-3.4-10",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 10**\n\nQuine–McCluskey usuli yordamida quyidagi ko‘paytmalar yig‘indisini soddalashtiring: $$\\begin{gathered}\nwxy\\overline{z} + w\\overline{x}yz + w\\overline{x}y\\overline{z} + \\overline{w}xyz\\\\ + \\overline{w}x\\overline{y}z + \\overline{w}\\,\\overline{x}yz + \\overline{w}\\,\\overline{x}\\,\\overline{y}z .\n\\end{gathered}$$\n\n*Yechilishi:* Avvalo mintermlarni bitlar satrlari bilan ifodalaymiz va ularni $1$ lar soniga qarab guruhlaymiz (3.4.5-jadval). Mintermlarni birlashtirish orqali hosil qilinishi mumkin bo‘lgan barcha Bul ko‘paytmalar 3.4.6-jadvalda keltirilgan. Kamroq o‘zgaruvchili ko‘paytma hosil qilishda ishlatilmagan ko‘paytmalar $$\\overline{w}z,\\quad wy\\overline{z},\\quad w\\overline{x}y,\\quad \\overline{x}yz .$$ 3.4.7-jadvalda ular qaysi mintermlarni qoplashi ko‘rsatilgan. $\\overline{w}z$ va $wy\\overline{z}$ ni albatta olishimiz kerak, chunki ular mos ravishda $\\overline{w}xyz$ va $wxy\\overline{z}$ mintermlarini qoplaydigan yagona ko‘paytmalardir. Bu ikki ko‘paytma kiritilgandan so‘ng faqat $w\\overline{x}yz$ qoplanmay qoladi; uni qolgan ikki ko‘paytmaning istalgani qoplaydi. Shuning uchun yakuniy javob sifatida quyidagi ifodalarning istalganini olish mumkin: $$\\overline{w}z + wy\\overline{z} + w\\overline{x}y \\qquad \\text{yoki} \\qquad \\overline{w}z + wy\\overline{z} + \\overline{x}yz. ∎$$",
+          "slides": [
+            "M05-S38"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-17-E1",
+            "M05-ML-17-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "10-misol: 7 ta minterm → 4 ta asosiy implikant → 2 tasi zaruriy → qolgan bitta mintermni ikki xil yo'l bilan qoplash mumkin: minimal javob yagona bo'lmasligi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-18"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-18",
+      "segment_id": "M05-SEG-18",
+      "order": 18,
+      "title": "V-3. To'rt o'zgaruvchili K-xarita va d-kataklar (faqat video)",
+      "video_only": true,
+      "objective": "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M05-LO4",
+        "M05-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S40",
+        "M05-S41"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S40",
+              "title": "V-3. To'rt o'zgaruvchili K-xarita va $d$-kataklar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M05-S41",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3 topshirig'i to'rt o'zgaruvchili K-xarita va d-kataklarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-19"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M05-ML-19",
+      "segment_id": "M05-SEG-19",
+      "order": 19,
+      "title": "Amaliy keys: aqlli hovli",
+      "video_only": false,
+      "objective": "Amaliy shartdan K-xaritaga o'tib, formula allaqachon minimal ekanini asoslash.",
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "concepts": [
+        "smart_yard"
+      ],
+      "slide_range": [
+        "M05-S42",
+        "M05-S44"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M05-L-3.4.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Hovli chirog‘i ($F$) uchta datchikka bog‘liq: harakat datchigi ($x$), tun datchigi ($y$) va pult tugmasi ($z$). Chiroq quyidagi uch holatdan birortasida yonadi: harakat bor va tun kirgan ($xy$); tun kirgan va pult bosilgan ($yz$); harakat bor va pult bosilgan ($xz$). Demak, $$F(x,y,z) = xy + yz + xz .$$ DNSh ko‘rinishida $F = xyz + xy\\overline z + x\\overline yz + \\overline xyz$ — to‘rtta minterm. K-xaritada (3.4.12-rasm) $1$ lar uchta ikki katakli blokni hosil qiladi: $xy$, $yz$ va $xz$ ($xz$ bloki yuqori qatorning eng chap va eng o‘ng kataklarini o‘ralish orqali birlashtiradi). Har bir blok zaruriy asosiy implikant, chunki $xy\\overline z$, $\\overline xyz$ va $x\\overline yz$ kataklarining har biri faqat bittadan blok bilan qamrab olinadi. Shuning uchun dastlabki formula allaqachon minimal: uni yanada soddalashtirib bo‘lmaydi. Minimallashtirishning foydasi shundaki, biz DNSh dagi to‘rtta uch kirishli AND o‘rniga uchta ikki kirishli AND va bitta OR bilan ishlaymiz (bu — 4-mavzudagi ko‘pchilik ovozi sxemasi)."
+            },
+            {
+              "ref": "M05-L-FIG-3.4.12",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.4.12: ,,Aqlli hovli” funksiyasi <span class=\"math inline\"><em>F</em> = <em>x</em><em>y</em> + <em>y</em><em>z</em> + <em>x</em><em>z</em></span> ning K-xaritasi va sxemasi.*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S42",
+              "title": "7-QISM. Amaliy keys va yakun",
+              "video_only": false,
+              "student_pdf_frame": 35,
+              "image": "presentations/slides/M05-S42.png"
+            },
+            {
+              "id": "M05-S43",
+              "title": "Amaliy keys: „aqlli hovli” yoritish tizimi",
+              "video_only": false,
+              "student_pdf_frame": 36,
+              "image": "presentations/slides/M05-S43.png"
+            },
+            {
+              "id": "M05-S44",
+              "title": "Keys: sxema",
+              "video_only": false,
+              "student_pdf_frame": 37,
+              "image": "presentations/slides/M05-S44.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=xy+yz+xz",
+              "label": "Aqlli hovli (= ko'pchilik ovozi)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-19-E1",
+            "M05-ML-19-E2",
+            "M05-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Aqlli hovli: $F = xy + yz + xz$ — uchala blok zaruriy, formula minimal. DNSh dagi 4 ta uch kirishli AND o'rniga 3 ta ikki kirishli AND va OR."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M05-ML-20"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M05-ML-20",
+      "segment_id": "M05-SEG-20",
+      "order": 20,
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false,
+      "objective": "Mavzuni xulosalash va o'zini tekshirish savollarini yechish.",
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3",
+        "M05-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M05-S45",
+        "M05-S48"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M05-S45",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 38,
+              "image": "presentations/slides/M05-S45.png"
+            },
+            {
+              "id": "M05-S46",
+              "title": "O'zingizni tekshiring",
+              "video_only": false,
+              "student_pdf_frame": 39,
+              "image": "presentations/slides/M05-S46.png"
+            },
+            {
+              "id": "M05-S47",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M05-S48",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 40,
+              "image": "presentations/slides/M05-S48.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M05-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M05-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M05-ML-20-E1",
+            "M05-ML-20-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Minimallashtirish — eng kam literalli ko'paytmalar yig'indisi. K-xarita: qo'shni kataklar, o'ralish, $2^k$ katak → $n - k$ literal; asosiy va zaruriy implikantlar; $d$-kataklar. Quine–McCluskey — mexanik usul. Keyingi mavzu: predikatlar va kvantorlar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa va „O'zingizni tekshiring” (S45–S46) slaydda. S47 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

@@ -51,6 +51,15 @@ def _replace_cmd(s: str, cmd: str, fn) -> str:
 def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     body = tex[tex.find("\\begin{document}") + len("\\begin{document}"): tex.rfind("\\end{document}")]
     body = strip_comments(body)
+    # bibliography: \cite{k} -> [n] in \bibitem order, and the list as a numbered "Adabiyotlar" block
+    keys = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", body)
+    if keys:
+        num = {k: i + 1 for i, k in enumerate(keys)}
+        body = re.sub(r"\\cite\{([^}]*)\}", lambda m: "[" + ", ".join(str(num.get(k.strip(), k.strip())) for k in m.group(1).split(",")) + "]", body)
+        def _bib(m):
+            items = re.split(r"\\bibitem(?:\[[^\]]*\])?\{[^}]*\}", m.group(1))[1:]
+            return "\n\n\\subsubsection*{Adabiyotlar}\n\\begin{enumerate}\n" + "".join("\\item " + it.strip() + "\n" for it in items) + "\\end{enumerate}\n"
+        body = re.sub(r"\\begin\{thebibliography\}\{[^}]*\}(.*?)\\end\{thebibliography\}", _bib, body, flags=re.S)
     index: Dict[str, List[Dict]] = {"sections": [], "definitions": [], "examples": [], "tables": [],
                                     "figures": [], "margin_links": [], "exercises": [], "images_missing": []}
 
@@ -248,6 +257,7 @@ def _post(md: str, index) -> str:
     md = re.sub(r"@@H1 (.*?)@@", lambda m: "\n# " + re.sub(r"\s*CHANCHOR(\S+)", lambda a: f' <a id="{a.group(1)}"></a>', m.group(1).strip()) + "\n", md)
     # pandoc renders \subsubsection as "###"; our numbered H3 carry anchors, so demote the bare ones to H4
     md = re.sub(r"^### (?!.*<a id=)(.*)$", r"#### \1", md, flags=re.M)
+    md = re.sub(r"\\\[(\d+(?:, \d+)*)\\\]", r"[\1]", md)          # citation numbers escaped by pandoc
     md = re.sub(r"@@H2 (.*?)@@", lambda m: h(2, m), md)
     md = re.sub(r"@@H3 (.*?)@@", lambda m: h(3, m), md)
     md = re.sub(r"@@DEF (.*?)::(.*?)@@", lambda m: f'\n<a id="{m.group(1)}"></a>\n> **Ta\'rif {m.group(2)}.**', md)
