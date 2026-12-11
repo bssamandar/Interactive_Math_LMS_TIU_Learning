@@ -1,6 +1,6 @@
 <!-- Generated from 1-mavzu_Mulohazalar_mantiqi_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
 
-# 1-BOB. Asoslar: Mantiq va isbotlar
+# 1-BOB. Asoslar: Mantiq va isbotlar <a id="M01-L-CH1"></a>
 
 **1.1 Mulohazalar mantiqi**  
 **1.2 Mulohazalar mantiqining tatbiqlari**  

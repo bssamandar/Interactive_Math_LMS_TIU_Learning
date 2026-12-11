@@ -1,0 +1,407 @@
+{
+  "id": "M02",
+  "slug": "mantiqiy-ekvivalentlik",
+  "week": 2,
+  "title": "Mantiqiy ekvivalentlik va qonunlar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "1.3"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M02-LO1",
+      "text": "Murakkab mulohazani tavtologiya, ziddiyat yoki kontingensiya sifatida tasniflaydi."
+    },
+    {
+      "id": "M02-LO2",
+      "text": "Ikki murakkab mulohazaning mantiqiy ekvivalentligini chinlik jadvali bilan tekshiradi va ekvivalent emasligini kontrmisol bilan ko'rsatadi."
+    },
+    {
+      "id": "M02-LO3",
+      "text": "De Morgan qonunlari yordamida murakkab mulohazalar va oddiy gaplarning inkorini tuzadi."
+    },
+    {
+      "id": "M02-LO4",
+      "text": "Asosiy ekvivalentlik qonunlari zanjiri bilan ifodalarni soddalashtiradi va tavtologiyani isbotlaydi."
+    },
+    {
+      "id": "M02-LO5",
+      "text": "Murakkab mulohazaning bajariluvchanligini aniqlaydi va yechimini topadi."
+    },
+    {
+      "id": "M02-LO6",
+      "text": "n-ferz va Sudoku kabi masalalarni bajariluvchanlik (SAT) masalasi sifatida modellashtiradi."
+    }
+  ],
+  "concepts": {
+    "tautology": "Tavtologiya",
+    "contradiction": "Ziddiyat",
+    "contingency": "Kontingensiya",
+    "logical_equivalence": "Mantiqiy ekvivalentlik ≡",
+    "de_morgan": "De Morgan qonunlari",
+    "conditional_disjunction": "Shartli–dizyunksiya ekvivalentligi p → q ≡ ¬p ∨ q",
+    "distributive_law": "Distributivlik qonunlari",
+    "rows_2n": "n o'zgaruvchi — 2ⁿ satr",
+    "equivalence_laws": "Asosiy mantiqiy ekvivalentliklar (1.1.6–1.1.8-jadvallar)",
+    "generalized_de_morgan": "Umumlashgan De Morgan qonunlari",
+    "negating_with_de_morgan": "De Morgan bilan gapning inkorini yozish",
+    "substitution_chain": "Almashtirish tamoyili va ekvivalentliklar zanjiri",
+    "tautology_by_chain": "Tavtologiyani zanjir bilan isbotlash",
+    "satisfiability": "Bajariluvchanlik",
+    "sat_applications": "Bajariluvchanlik tatbiqlari",
+    "n_queens": "n-ferz masalasi modeli",
+    "sudoku_model": "Sudoku SAT modeli",
+    "sat_complexity": "Kombinator portlash: 2ⁿ"
+  },
+  "lessons": [
+    {
+      "id": "M02-ML-01",
+      "title": "Kirish: nega ekvivalentlik kerak?",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-02",
+      "title": "Tavtologiya, ziddiyat, kontingensiya",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-03",
+      "title": "Mantiqiy ekvivalentlik va De Morgan qonunlari",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-04",
+      "title": "Shartli–dizyunksiya ekvivalentligi va distributivlik",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-05",
+      "title": "Muhim mantiqiy ekvivalentliklar",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-06",
+      "title": "De Morgan qonunlari bilan inkor yozish",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-07",
+      "title": "V-1. Tavtologiya, ziddiyat va De Morgan (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M02-ML-08",
+      "title": "Yangi ekvivalentliklar: qonunlar zanjiri",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-09",
+      "title": "V-2. Ekvivalentliklar zanjiri (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M02-ML-10",
+      "title": "Bajariluvchanlik",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-11",
+      "title": "Bajariluvchanlik tatbiqlari: n-ferz masalasi",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-12",
+      "title": "Sudoku — SAT modeli",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-13",
+      "title": "Nega rostlik jadvali yetarli emas? Amaliy keys",
+      "video_only": false
+    },
+    {
+      "id": "M02-ML-14",
+      "title": "V-3. Bajariluvchanlik va n-ferz (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M02-ML-15",
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "p \\vee \\neg p \\equiv \\mathbf{T}",
+        "label": "Eng sodda tavtologiya",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "p \\wedge \\neg p \\equiv \\mathbf{F}",
+        "label": "Eng sodda ziddiyat",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q",
+        "label": "De Morgan (1)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg(p \\vee q) \\equiv \\neg p \\wedge \\neg q",
+        "label": "De Morgan (2)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "p \\rightarrow q \\equiv \\neg p \\vee q",
+        "label": "Shartli–dizyunksiya ekvivalentligi",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "p \\vee (q \\wedge r) \\equiv (p \\vee q) \\wedge (p \\vee r)",
+        "label": "Distributivlik",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "n \\text{ ta o'zgaruvchi} \\Rightarrow 2^n \\text{ satr}",
+        "label": "Satrlar soni",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "p \\vee (p \\wedge q) \\equiv p",
+        "label": "Yutilish (absorbsiya)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "(p \\rightarrow r) \\wedge (q \\rightarrow r) \\equiv (p \\vee q) \\rightarrow r",
+        "label": "Chapda ∧, o'ngda ∨",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg(p \\leftrightarrow q) \\equiv p \\leftrightarrow \\neg q",
+        "label": "Bishartli inkori",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\text{ bajarilmaydigan} \\iff \\neg A \\text{ tavtologiya}",
+        "label": "Bajariluvchanlik va tavtologiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "Q_1 = \\bigwedge_{i=1}^{n} \\bigvee_{j=1}^{n} p(i,j)",
+        "label": "Har qatorda kamida bitta ferz",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "(i,j),(i',j') \\text{ bir diagonalda} \\iff i+j=i'+j' \\ \\text{yoki}\\ i-j=i'-j'",
+        "label": "Diagonal sharti",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M02-ML-02-E4",
+      "M02-ML-04-E3",
+      "M02-ML-05-E4",
+      "M02-ML-06-E4",
+      "M02-ML-08-E3",
+      "M02-ML-08-E4",
+      "M02-ML-10-E4",
+      "M02-ML-11-E3",
+      "M02-ML-11-E4",
+      "M02-ML-13-E2",
+      "M02-ML-13-E3",
+      "M02-ML-15-E1",
+      "M02-ML-15-E2"
+    ],
+    "independent_work": [
+      "M02-ML-15-E2"
+    ],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M02-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "2-mavzu_Mantiqiy_ekvivalentlik_tahrirlangan.tex",
+      "present": true,
+      "bytes": 64992,
+      "sha256": "08bc2fd8585f50fbbf8a6275906530d309ff79ef33a6cf7d7afc0a18b35ea08f",
+      "stored": "restricted/sources/M02/2-mavzu_Mantiqiy_ekvivalentlik_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "2-mavzu_Taqdimot_mantiqiy_ekvivalentlik.tex",
+      "present": true,
+      "bytes": 54904,
+      "sha256": "44fa7436a12cd83749be93eb299c6ed7bec1eea76a5e485ca6533da7bc0626c4",
+      "stored": "restricted/sources/M02/2-mavzu_Taqdimot_mantiqiy_ekvivalentlik.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "2-mavzu_Taqdimot_mantiqiy_ekvivalentlik.pdf",
+      "present": true,
+      "bytes": 598459,
+      "sha256": "5c3117c0ae72a9f00262663f359f40e72d966e41c05469b0f082787916fa955b",
+      "stored": "restricted/sources/M02/2-mavzu_Taqdimot_mantiqiy_ekvivalentlik.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 15,
+    "lessons": 15,
+    "exercises": 42,
+    "exercise_levels": {
+      "identify": 8,
+      "apply": 14,
+      "solve": 5,
+      "error_analysis": 7,
+      "transfer": 8
+    },
+    "components": 8,
+    "glossary_terms": 24,
+    "slide_frames": 43
+  }
+}

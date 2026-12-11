@@ -1,0 +1,1892 @@
+{
+  "module": "M03",
+  "lessons": [
+    {
+      "id": "M03-ML-01",
+      "segment_id": "M03-SEG-01",
+      "order": 1,
+      "title": "Kirish: kalit, chiroq va Bul algebrasi",
+      "video_only": false,
+      "objective": "Kalitli sxemalar va Bul algebrasi orasidagi bog'lanishni tushunish va mavzu rejasini bilish.",
+      "learning_outcomes": [],
+      "concepts": [
+        "switching_circuits"
+      ],
+      "slide_range": [
+        "M03-S01",
+        "M03-S05"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-CH3",
+              "origin": "lecture_verbatim",
+              "markdown": "Kompyuterlar va boshqa elektron qurilmalardagi sxemalarda kirishlar mavjud bo‘lib, ularning har biri 0 yoki 1 qiymatni qabul qiladi, va chiqishlar ham 0 va 1 qiymatlardan iborat bo‘ladi. Sxemalarni ikki xil holatga ega bo‘lgan istalgan asosiy elementlar yordamida qurish mumkin. Bunday elementlarga yoqilgan yoki o‘chirilgan bo‘lishi mumkin bo‘lgan kalitlar, shuningdek yoqilgan yoki o‘chirilgan bo‘lishi mumkin bo‘lgan optik qurilmalar kiradi. 1938-yilda Klod Shennon [^1] 1854-yilda Jorj Bul o‘zining *The Laws of Thought* kitobida bayon qilgan mantiqning asosiy qoidalari yordamida sxemalarni loyihalash mumkinligini ko‘rsatdi. Bu qoidalar Bul algebrasining asosini tashkil qiladi. Ushbu bobda Bul algebrasining asosiy xossalarini ishlab chiqamiz. Sxemaning ishlashi Bul funksiyasi yordamida aniqlanadi: u kirishlar qiymatlarining har bir to‘plami uchun chiqish qiymatini belgilaydi. Sxemani qurishdagi birinchi qadam — uning Bul funksiyasini Bul algebrasining asosiy amallari yordamida tuzilgan ifoda ko‘rinishida ifodalashdir. Bunday ifodalarni hosil qilish uchun algoritm keltiramiz. Olingan ifoda odatda funksiyani ifodalash uchun zarur bo‘lganidan ko‘ra ko‘proq amallarni o‘z ichiga oladi. Bobning keyingi qismida Bul funksiyasini ifodalovchi yig‘indilar va ko‘paytmalar soni minimal bo‘lgan ifodani topish usullarini tasvirlaymiz. Biz ishlab chiqadigan protseduralar — Karnaugh xaritalari va Quine–McCluskey usuli — samarali sxemalarni loyihalashda muhimdir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M03-S01.png"
+            },
+            {
+              "id": "M03-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M03-S03",
+              "title": "Kalit va chiroq: Bul algebrasi qayerdan keladi?",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M03-S03.png"
+            },
+            {
+              "id": "M03-S04",
+              "title": "Tarixiy ma'lumot: Klod Shennon",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M03-S04.png"
+            },
+            {
+              "id": "M03-S05",
+              "title": "Ma'ruza rejasi",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M03-S05.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-01-E1",
+            "M03-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Kalit ikki holatda (1/0) bo'ladi. Ketma-ket ulanish — ko'paytma $xy$, parallel ulanish — yig'indi $x + y$. Shennon (1938) Bul mantiqini sxemalarni loyihalashga qo'llagan; bu mavzuda Bul funksiyalari va ularni ifodalashni o'rganamiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "Ketma-ket/parallel kalitlar sxemasi (S03) faqat slaydda. Shennon haqidagi ma'lumot ma'ruzada izoh (footnote) sifatida berilgan; portret fayli (claude_shannon.png) yuklanmagan (M03-GAP-01)."
+    },
+    {
+      "id": "M03-ML-02",
+      "segment_id": "M03-SEG-02",
+      "order": 2,
+      "title": "Uchta asosiy amal va ustuvorlik",
+      "video_only": false,
+      "objective": "Komplement, Bul yig'indisi va Bul ko'paytmasini bilish hamda ifoda qiymatini ustuvorlik qoidasi bo'yicha hisoblash.",
+      "learning_outcomes": [
+        "M03-LO1"
+      ],
+      "concepts": [
+        "complement",
+        "boolean_sum",
+        "boolean_product",
+        "bool_precedence"
+      ],
+      "slide_range": [
+        "M03-S06",
+        "M03-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebrasi $\\{0,1\\}$ to‘plami bilan ishlash uchun amallar va qoidalarni beradi. Elektron va optik kalitlarni shu to‘plam hamda Bul algebrasi qoidalari yordamida o‘rganish mumkin. Bul algebrasida eng ko‘p ishlatiladigan uchta amal: to‘ldirish (komplementlash), Bul yig‘indisi va Bul ko‘paytmasidir. Elementning **komplementi** (ustiga chiziq qo‘yish bilan belgilanadi) quyidagicha aniqlanadi: $$\\overline{0}=1 \\quad \\text{va} \\quad \\overline{1}=0.$$ Bul yig‘indisi “$+$” belgisi bilan (yoki *OR* bilan) belgilanadi va quyidagi qiymatlarga ega: $$1+1=1,\\qquad 1+0=1,\\qquad 0+1=1,\\qquad 0+0=0.$$ Bul ko‘paytmasi “$\\cdot$” belgisi bilan (yoki *AND* bilan) belgilanadi va quyidagi qiymatlarga ega: $$1\\cdot 1=1,\\qquad 1\\cdot 0=0,\\qquad 0\\cdot 1=0,\\qquad 0\\cdot 0=0.$$"
+            },
+            {
+              "ref": "M03-L-3.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar chalkashlik bo‘lmasa, “$\\cdot$” belgisi algebraik ko‘paytmalarda bo‘lgani kabi tushirib qoldirilishi mumkin. Agar qavslar ishlatilmasa, Bul operatorlari uchun ustuvorlik qoidalari quyidagicha: avval barcha komplementlar hisoblanadi, so‘ngra barcha Bul ko‘paytmalar, undan keyin esa barcha Bul yig‘indilar hisoblanadi. Bu 1-misolda ko‘rsatilgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S06",
+              "title": "1-QISM. Bul funksiyalari",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M03-S06.png"
+            },
+            {
+              "id": "M03-S07",
+              "title": "Bul algebrasining uchta asosiy amali",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M03-S07.png"
+            },
+            {
+              "id": "M03-S08",
+              "title": "Misol 1: ifodaning qiymati",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M03-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\overline{0}=1,\\qquad \\overline{1}=0",
+              "label": "Komplement",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "1+1=1",
+              "label": "Bul yig'indisi: $1+1=1$ (2 emas)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "x+y\\overline{z}=x+\\bigl(y\\cdot\\overline{z}\\bigr)",
+              "label": "Ustuvorlik: komplement > ko'paytma > yig'indi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nQuyidagi ifodaning qiymatini toping: $$1\\cdot 0+\\overline{(0+1)}.$$\n\n*Yechilishi:* Komplementlash, Bul yig‘indisi va Bul ko‘paytmasi ta’riflaridan foydalanib, quyidagiga ega bo‘lamiz: $$1\\cdot 0+\\overline{(0+1)}=0+\\overline{1}=0+0=0.$$ ∎",
+          "slides": [
+            "M03-S08"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-02-E1",
+            "M03-ML-02-E2",
+            "M03-ML-02-E3",
+            "M03-ML-02-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Uchta asosiy amal: $\\overline{x}$, $x + y$ (OR), $x\\cdot y$ (AND). $1 + 1 = 1$. Qavs bo'lmasa: avval komplement, keyin ko'paytma, keyin yig'indi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-03"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M03-ML-03",
+      "segment_id": "M03-SEG-03",
+      "order": 3,
+      "title": "Bul algebrasi va mulohazalar mantiqi",
+      "video_only": false,
+      "objective": "Bul algebrasidagi tengliklarni mantiqiy ekvivalentliklarga va aksincha tarjima qilish.",
+      "learning_outcomes": [
+        "M03-LO1"
+      ],
+      "concepts": [
+        "bool_logic_translation"
+      ],
+      "slide_range": [
+        "M03-S09",
+        "M03-S09"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Elementning komplementi, Bul yig‘indisi va Bul ko‘paytmasi mos ravishda $\\neg$, $\\vee$ va $\\wedge$ mantiqiy operatorlariga mos keladi; bunda 0 $F$ (yolg‘on) ga, 1 esa $T$ (rost) ga mos keladi. Bul algebrasidagi tengliklar murakkab mulohazalarning ekvivalentliklariga bevosita tarjima qilinishi mumkin. Aksincha, murakkab mulohazalarning ekvivalentliklari Bul algebrasidagi tengliklarga tarjima qilinishi mumkin. Keyinroq ushbu bo‘limda bu tarjimalar nega mantiqiy ekvivalentliklar va Bul algebrasidagi ayniyatlarni hosil qilishini ko‘ramiz. 2-misol Bul algebrasidan mulohazalar mantiqiga tarjimani ko‘rsatadi."
+            },
+            {
+              "ref": "M03-L-EX-3.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\nQuyidagi mantiqiy ekvivalentlikni Bul algebrasidagi ayniyatga tarjima qiling: $$(T \\wedge T)\\vee \\neg F \\equiv T.$$\n\n*Yechilishi:* Har bir $T$ ni 1 ga, har bir $F$ ni 0 ga, har bir dizyunksiyani Bul yig‘indisiga, har bir konyunksiyani Bul ko‘paytmasiga va har bir inkorni komplementga tarjima qilamiz. Natijada: $$(1\\cdot 1)+\\overline{0}=1.$$ ∎"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S09",
+              "title": "Bul algebrasi $\\longleftrightarrow$ mulohazalar mantiqi",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M03-S09.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "1\\leftrightarrow T,\\quad 0\\leftrightarrow F,\\quad +\\leftrightarrow\\vee,\\quad \\cdot\\leftrightarrow\\wedge,\\quad \\overline{\\phantom{x}}\\leftrightarrow\\neg,\\quad =\\ \\leftrightarrow\\ \\equiv",
+              "label": "Tarjima qoidasi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n1-misolda olingan tenglikni, ya’ni $$1\\cdot 0+\\overline{(0+1)}=0,$$ mantiqiy ekvivalentlikka tarjima qiling.\n\n*Yechilishi:* Har bir 1 ni $T$ ga, har bir 0 ni $F$ ga, har bir Bul yig‘indisini dizyunksiyaga, har bir Bul ko‘paytmasini konyunksiyaga va har bir komplementni inkorga tarjima qilganimizda mantiqiy ekvivalentlik hosil bo‘ladi. Natijada: $$(T \\wedge F)\\vee \\neg(T \\vee F)\\equiv F.$$ ∎",
+          "slides": [
+            "M03-S09"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-03-E1",
+            "M03-ML-03-E2",
+            "M03-ML-03-E3",
+            "M03-ML-03-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$1 \\leftrightarrow T$, $0 \\leftrightarrow F$, $+ \\leftrightarrow \\vee$, $\\cdot \\leftrightarrow \\wedge$, komplement $\\leftrightarrow \\neg$. Bul tengligi ↔ mantiqiy ekvivalentlik."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M03-ML-04",
+      "segment_id": "M03-SEG-04",
+      "order": 4,
+      "title": "Bul funksiyasi, qiymatlar jadvali va 3-kub",
+      "video_only": false,
+      "objective": "Bul funksiyasi va Bul ifodasi ta'riflarini bilish, funksiya qiymatlari jadvalini tuzish va uni 3-kubda tasvirlash.",
+      "learning_outcomes": [
+        "M03-LO2"
+      ],
+      "concepts": [
+        "boolean_function",
+        "boolean_expression",
+        "n_cube"
+      ],
+      "slide_range": [
+        "M03-S10",
+        "M03-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$B=\\{0,1\\}$ bo‘lsin. Unda $$B^n=\\{(x_1,x_2,\\dots,x_n)\\mid x_i\\in B,\\; 1\\le i\\le n\\}$$ $n$-liklarning barcha mumkin bo‘lgan to‘plamidir. $x$ o‘zgaruvchi **Bul o‘zgaruvchisi** deb ataladi, agar uning qiymatlari faqat $B$ dan olinadigan bo‘lsa, ya’ni u faqat 0 va 1 qiymatlarni qabul qilsa. $B^n$ dan $B$ ga akslantirish **$n$-darajali Bul funksiyasi** deb ataladi."
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul funksiyalar o‘zgaruvchilar va Bul amallaridan tuzilgan ifodalar yordamida tasvirlanishi mumkin. $x_1, x_2, \\dots, x_n$ o‘zgaruvchilardagi **Bul ifodalari** rekursiv ravishda quyidagicha aniqlanadi:"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- $0, 1, x_1, x_2, \\dots, x_n$ — Bul ifodalardir;"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- agar $E_1$ va $E_2$ Bul ifodalar bo‘lsa, u holda $\\overline{E_1}$, $(E_1E_2)$ va $(E_1 + E_2)$ ham Bul ifodalardir."
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Har bir Bul ifoda Bul funksiyani ifodalaydi. Ushbu funksiyaning qiymatlari ifodadagi o‘zgaruvchilarga 0 va 1 qiymatlarini qo‘yish orqali aniqlanadi. 3.2-bo‘limda har bir Bul funksiya Bul ifoda yordamida ifodalanishi mumkinligi ko‘rsatiladi."
+            },
+            {
+              "ref": "M03-L-EX-3.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\n$F(x,y,z) = xy + \\overline{z}$ orqali berilgan Bul funksiyaning qiymatlarini toping.\n\n*Yechilishi:* Ushbu funksiyaning qiymatlari 3.1.2-jadvalda keltirilgan. ∎"
+            },
+            {
+              "ref": "M03-L-TAB-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.1.2: $F(x,y,z)=xy+\\overline{z}$ funksiyaning qiymatlari*\n\n| $x$ | $y$ | $z$ | $xy$ | $\\overline{z}$ | $F(x,y,z)=xy+\\overline{z}$ |\n|:---:|:---:|:---:|:----:|:--------------:|:--------------------------:|\n|  1  |  1  |  1  |  1   |       0        |             1              |\n|  1  |  1  |  0  |  1   |       1        |             1              |\n|  1  |  0  |  1  |  0   |       0        |             0              |\n|  1  |  0  |  0  |  0   |       1        |             1              |\n|  0  |  1  |  1  |  0   |       0        |             0              |\n|  0  |  1  |  0  |  0   |       1        |             1              |\n|  0  |  0  |  1  |  0   |       0        |             0              |\n|  0  |  0  |  0  |  0   |       1        |             1              |"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, Bul funksiyani grafik ko‘rinishda ham tasvirlash mumkin: buning uchun funksiya qiymati 1 ga teng bo‘lgan bitlar $n$-liklariga mos keluvchi $n$-kub uchlari ajratib ko‘rsatiladi."
+            },
+            {
+              "ref": "M03-L-EX-3.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n5-misoldagi $B^3$ dan $B$ ga aniqlangan $F(x, y, z) = xy + \\overline{z}$ funksiyasini $F(x, y, z) = 1$ shartini qanoatlantiruvchi beshta uchlik: $(1, 1, 1)$, $(1, 1, 0)$, $(1, 0, 0)$, $(0, 1, 0)$ va $(0, 0, 0)$ ni ajratib ko’rsatish orqali tasvirlash mumkin (3.1.1-rasm). Ushbu uchlar qalin qora doiralar bilan, $F=0$ bo’lgan uchlar esa oq doiralar bilan tasvirlangan. ∎"
+            },
+            {
+              "ref": "M03-L-FIG-3.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 3.1.1: <span class=\"math inline\">$F(x,y,z)=xy+\\overline{z}$</span> funksiyaning 3-kubdagi tasviri (uch yonidagi yozuv — <span class=\"math inline\"><em>x</em><em>y</em><em>z</em></span>).*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S10",
+              "title": "Bul o'zgaruvchisi va Bul funksiyasi",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M03-S10.png"
+            },
+            {
+              "id": "M03-S11",
+              "title": "Misol 5–6: $F(x,y,z)=xy+\\ov z$ — jadval va 3-kub",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M03-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F\\colon B^n\\to B,\\qquad B=\\{0,1\\}",
+              "label": "n-darajali Bul funksiyasi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n$F(x,y)=xy$ funksiya tartiblangan juftliklar to‘plamidan $\\{0,1\\}$ ga akslantirish bo‘lib, 2-darajali Bul funksiyasi hisoblanadi. Uning qiymatlari: $$F(1,1)=1,\\qquad F(1,0)=0,\\qquad F(0,1)=0,\\qquad F(0,0)=0.$$ Bu qiymatlar 3.1.1-jadvalda keltiriladi. ∎",
+          "slides": [
+            "M03-S10"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-04-E1",
+            "M03-ML-04-E2",
+            "M03-ML-04-E3",
+            "M03-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n$-darajali Bul funksiyasi $B^n \\to B$ akslantirish. Har bir Bul ifodasi funksiyani ifodalaydi; qiymatlar jadvali $2^n$ satrdan iborat. Funksiyani $n$-kubda $F = 1$ bo'lgan uchlarni belgilab tasvirlash mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-05"
+        }
+      ],
+      "notes_for_reviewers": "Slaydda Bul funksiyasi ta'rifi „TA'RIF 3.1” deb raqamlangan; ma'ruzada esa 3.1-ta'rif — abstrakt Bul algebrasi (M03-NOT-01). Ma'ruzada F = 1 uchlar „qalin qora doiralar”, S11 da „qizil uchlar”."
+    },
+    {
+      "id": "M03-ML-05",
+      "segment_id": "M03-SEG-05",
+      "order": 5,
+      "title": "Funksiyalar ustida amallar va 2^(2^n) funksiya",
+      "video_only": false,
+      "objective": "Bul funksiyalarining tengligi va amallarini bilish, 2 o'zgaruvchili 16 funksiyani tanish hamda n-darajali funksiyalar sonini topish.",
+      "learning_outcomes": [
+        "M03-LO2"
+      ],
+      "concepts": [
+        "function_operations",
+        "function_count"
+      ],
+      "slide_range": [
+        "M03-S12",
+        "M03-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$n$ ta o‘zgaruvchili $F$ va $G$ Bul funksiyalar $F(b_1,b_2,\\dots,b_n)=G(b_1,b_2,\\dots,b_n)$ barcha $b_1,b_2,\\dots,b_n \\in B$ uchun bajarilganda va faqat shundagina teng deyiladi. Bir xil funksiyani ifodalovchi ikki xil Bul ifodalar **ekvivalent** deyiladi. Masalan, $xy$, $xy+0$ va $xy\\cdot 1$ Bul ifodalari ekvivalentdir."
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$F$ Bul funksiyaning **komplementi** $\\overline{F}$ orqali belgilanadi va $$\\overline{F}(x_1,\\dots,x_n)=\\overline{F(x_1,\\dots,x_n)}.$$"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Darajasi $n$ bo‘lgan $F$ va $G$ Bul funksiyalar bo‘lsin. $F+G$ Bul yig‘indisi va $FG$ Bul ko‘paytmasi quyidagicha aniqlanadi: $$\\begin{aligned}\n(F+G)(x_1,\\dots,x_n) &= F(x_1,\\dots,x_n)+G(x_1,\\dots,x_n), \\\\\n(FG)(x_1,\\dots,x_n) &= F(x_1,\\dots,x_n)G(x_1,\\dots,x_n).\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Darajasi ikki bo‘lgan Bul funksiya to‘rtta elementdan iborat to‘plamdan, ya’ni $B=\\{0,1\\}$ juftliklaridan, yana $B$ to‘plamiga akslantirishdir. Demak, darajasi ikki bo‘lgan jami 16 ta turli Bul funksiyalar mavjud. 3.1.3-jadvalda darajasi ikki bo‘lgan $F_1,F_2,\\dots,F_{16}$ deb belgilangan 16 ta Bul funksiyaning qiymatlari keltirilgan."
+            },
+            {
+              "ref": "M03-L-TAB-3.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.1.3: Darajasi ikki bo‘lgan 16 ta Bul funksiyalar*\n\n| $x$ | $y$ | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | $F_6$ | $F_7$ | $F_8$ | $F_9$ | $F_{10}$ | $F_{11}$ | $F_{12}$ | $F_{13}$ | $F_{14}$ | $F_{15}$ | $F_{16}$ |\n|:---:|:---:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:--------:|:--------:|\n|  1  |  1  |   1   |   1   |   1   |   1   |   1   |   1   |   1   |   1   |   0   |    0     |    0     |    0     |    0     |    0     |    0     |    0     |\n|  1  |  0  |   1   |   1   |   1   |   1   |   0   |   0   |   0   |   0   |   1   |    1     |    1     |    1     |    0     |    0     |    0     |    0     |\n|  0  |  1  |   1   |   1   |   0   |   0   |   1   |   1   |   0   |   0   |   1   |    1     |    0     |    0     |    1     |    1     |    0     |    0     |\n|  0  |  0  |   1   |   0   |   1   |   0   |   1   |   0   |   1   |   0   |   1   |    0     |    1     |    0     |    1     |    0     |    1     |    0     |"
+            },
+            {
+              "ref": "M03-L-3.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "3.1.4-jadvalda darajasi 1 dan 6 gacha bo‘lgan turli Bul funksiyalar soni ko‘rsatilgan. Bunday funksiyalar soni juda tez o‘sadi."
+            },
+            {
+              "ref": "M03-L-TAB-3.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.1.4: Darajasi $n$ bo‘lgan Bul funksiyalar soni*\n\n| **Daraja** |          **Soni**          |\n|:----------:|:--------------------------:|\n|     1      |             4              |\n|     2      |             16             |\n|     3      |            256             |\n|     4      |           65 536           |\n|     5      |       4 294 967 296        |\n|     6      | 18 446 744 073 709 551 616 |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S12",
+              "title": "Funksiyalar ustida amallar va 2-darajali 16 funksiya",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M03-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\bigl|\\{F\\colon B^n\\to B\\}\\bigr| = 2^{2^n}",
+              "label": "n-darajali Bul funksiyalari soni",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\nDarajasi $n$ bo‘lgan nechta turli Bul funksiyalar mavjud?\n\n*Yechilishi:* Sanashning ko‘paytirish qoidasiga ko‘ra, $0$ va $1$ lardan tuzilgan $2^n$ ta turli $n$-lik mavjud. Bul funksiya ushbu $2^n$ ta $n$-likning har biriga $0$ yoki $1$ qiymatini mos qo‘yishdan iborat bo‘lganligi sababli, ko‘paytirish qoidasidan darajasi $n$ bo‘lgan $2^{2^n}$ ta turli Bul funksiyalar mavjudligi kelib chiqadi. ∎",
+          "slides": [
+            "M03-S12"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-05-E2",
+            "M03-ML-05-E3",
+            "M03-ML-05-E4",
+            "M03-ML-05-E5"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Funksiyalar teng — barcha nuqtalarda qiymatlari teng. $\\overline{F}$, $F + G$, $FG$ nuqtama-nuqta aniqlanadi. 2 o'zgaruvchili funksiyalar 16 ta (ular orasida $xy$, $x + y$, $\\oplus$, NAND, NOR); $n$-darajali — $2^{2^n}$ ta."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M03-ML-06",
+      "segment_id": "M03-SEG-06",
+      "order": 6,
+      "title": "V-1. Bul amallari va Bul funksiyalari (faqat video)",
+      "video_only": true,
+      "objective": "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M03-LO1",
+        "M03-LO2",
+        "M03-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M03-S13",
+        "M03-S14"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S13",
+              "title": "V-1. Bul amallari va Bul funksiyalari",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M03-S14",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1 topshirig'i Bul ifodasi qiymati, mantiqqa tarjima, funksiyaning 3-kubdagi tasviri, funksiyalar soni va dualni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+    },
+    {
+      "id": "M03-ML-07",
+      "segment_id": "M03-SEG-07",
+      "order": 7,
+      "title": "Bul algebrasining ayniyatlari",
+      "video_only": false,
+      "objective": "Bul algebrasining asosiy ayniyatlarini bilish va ayniyatni qiymatlar jadvali bilan tekshirish.",
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "concepts": [
+        "boolean_identities"
+      ],
+      "slide_range": [
+        "M03-S15",
+        "M03-S16"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebrasida ko‘plab ayniyatlar mavjud. Ularning eng muhimlari 3.1.5-jadvalda keltirilgan. Bu ayniyatlar sxemalar tuzilishini soddalashtirishda ayniqsa foydalidir. 3.1.5-jadvaldagi har bir ayniyatni qiymatlar jadvali yordamida isbotlash mumkin. Biz ushbu usulda taqsimot qonunlaridan birini 8-misolda isbotlaymiz. Qolgan xossalarning isbotlari o‘quvchi uchun mashq sifatida qoldiriladi."
+            },
+            {
+              "ref": "M03-L-TAB-3.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.1.5: Bul ayniyatlari*\n\n|                   **ayniyat**                   | **Nomi**                   |\n|:-----------------------------------------------:|:---------------------------|\n|          $\\overline{\\overline{x}} = x$          | Ikki martalik inkor qonuni |\n|                   $x + x = x$                   | Idempotent qonunlar        |\n|                 $x \\cdot x = x$                 |                            |\n|                   $x + 0 = x$                   | Ayniyat qonunlari          |\n|                 $x \\cdot 1 = x$                 |                            |\n|                   $x + 1 = 1$                   | Dominatsiya qonunlari      |\n|                 $x \\cdot 0 = 0$                 |                            |\n|                 $x + y = y + x$                 | Kommutativ qonunlar        |\n|                    $xy = yx$                    |                            |\n|           $x + (y + z) = (x + y) + z$           | Assotsiativ qonunlar       |\n|                 $x(yz) = (xy)z$                 |                            |\n|            $x + yz = (x + y)(x + z)$            | Taqsimot qonunlari         |\n|              $x(y + z) = xy + xz$               |                            |\n|  $\\overline{xy} = \\overline{x} + \\overline{y}$  | De Morgan qonunlari        |\n| $\\overline{x + y} = \\overline{x}\\,\\overline{y}$ |                            |\n|                  $x + xy = x$                   | Absorbsiya qonunlari       |\n|                 $x(x + y) = x$                  |                            |\n|             $x + \\overline{x} = 1$              | Birlik xossasi             |\n|               $x\\overline{x} = 0$               | Nol xossasi                |"
+            },
+            {
+              "ref": "M03-L-TAB-3.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.1.6: Taqsimot qonunlaridan birini tekshirish*\n\n| $x$ | $y$ | $z$ | $y+z$ | $xy$ | $xz$ | $x(y+z)$ | $xy + xz$ |\n|:---:|:---:|:---:|:-----:|:----:|:----:|:--------:|:---------:|\n|  1  |  1  |  1  |   1   |  1   |  1   |    1     |     1     |\n|  1  |  1  |  0  |   1   |  1   |  0   |    1     |     1     |\n|  1  |  0  |  1  |   1   |  0   |  1   |    1     |     1     |\n|  1  |  0  |  0  |   0   |  0   |  0   |    0     |     0     |\n|  0  |  1  |  1  |   1   |  0   |  0   |    0     |     0     |\n|  0  |  1  |  0  |   1   |  0   |  0   |    0     |     0     |\n|  0  |  0  |  1  |   1   |  0   |  0   |    0     |     0     |\n|  0  |  0  |  0  |   0   |  0   |  0   |    0     |     0     |"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S15",
+              "title": "Bul algebrasining ayniyatlari",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M03-S15.png"
+            },
+            {
+              "id": "M03-S16",
+              "title": "Misol 8: taqsimot qonunini jadval bilan tekshirish",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M03-S16.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x+x=x,\\qquad x\\cdot x=x",
+              "label": "Idempotentlik",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "x+1=1,\\qquad x\\cdot 0=0",
+              "label": "Dominatsiya",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "x+yz=(x+y)(x+z)",
+              "label": "Taqsimot (oddiy algebrada noto'g'ri!)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "\\overline{xy}=\\overline{x}+\\overline{y},\\qquad \\overline{x+y}=\\overline{x}\\,\\overline{y}",
+              "label": "De Morgan",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "x+xy=x,\\qquad x(x+y)=x",
+              "label": "Yutilish",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\nTaqsimot qonuni $x(y + z) = xy + xz$ to‘g‘ri ekanligini ko‘rsating.\n\n*Yechilishi:* Tekshiruv 3.1.6-jadvalda ko‘rsatilgan. Jadvalning oxirgi ikki ustuni bir xil qiymatlarga ega, demak, ayniyat to‘g‘ri. ∎",
+          "slides": [
+            "M03-S16"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-07-E1",
+            "M03-ML-07-E2",
+            "M03-ML-07-E3",
+            "M03-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "3.1.5-jadval: ikki karra komplement, idempotentlik, ayniyat, dominatsiya, kommutativlik, assotsiativlik, taqsimot, De Morgan, yutilish, birlik va nol xossalari. Har bir ayniyatni qiymatlar jadvali bilan tekshirish mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-08"
+        }
+      ],
+      "notes_for_reviewers": "Ayniyat nomlari ma'ruza jadvali va slaydda farq qiladi: „Ikki martalik inkor” / „Ikki karra komplement”, „Absorbsiya” / „Yutilish”, „Taqsimot” / „Distributiv” (M03-LING-01)."
+    },
+    {
+      "id": "M03-ML-08",
+      "segment_id": "M03-SEG-08",
+      "order": 8,
+      "title": "Bitta qonun — uchta tuzilma; ayniyatni isbotlash",
+      "video_only": false,
+      "objective": "Bul ayniyatlarini mantiq va to'plamlar tiliga o'girish hamda ayniyatni boshqa ayniyatlar zanjiri bilan isbotlash.",
+      "learning_outcomes": [
+        "M03-LO1",
+        "M03-LO3"
+      ],
+      "concepts": [
+        "three_structures",
+        "identity_proof"
+      ],
+      "slide_range": [
+        "M03-S17",
+        "M03-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "O‘quvchi 3.1.5-jadvaldagi Bul ayniyatlarini 1.3.6-jadvalda keltirilgan mantiqiy ekvivalentliklar va 2.2-bo‘limdagi to‘plam ayniyatlari bilan solishtirishi lozim. Ularning barchasi yanada mavhumroq tuzilmadagi ayni ayniyatlar to‘plamining maxsus hollari hisoblanadi. Har bir ayniyatlar to‘plamini mos tarjimalarni amalga oshirish orqali hosil qilish mumkin. Masalan, biz ayniyatlarning har birini quyidagicha o‘zgartirishimiz mumkin."
+            },
+            {
+              "ref": "M03-L-EX-3.1-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n3.1.5-jadvaldagi taqsimot qonuni $x + yz = (x + y)(x + z)$ ni mantiqiy ekvivalentlikka tarjima qiling.\n\n*Yechilishi:* Bul ayniyatini mantiqiy ekvivalentlikka tarjima qilish uchun har bir Bul o‘zgaruvchini mulohazaviy o‘zgaruvchiga almashtiramiz. Bu yerda Bul o‘zgaruvchilari $x$, $y$, va $z$ o‘rniga mos ravishda $p$, $q$, va $r$ mulohazaviy o‘zgaruvchilarini qo‘llaymiz. So‘ng, har bir Bul yig‘indini diz’yunksiyaga, har bir Bul ko‘paytmani esa kon’yunksiyaga almashtiramiz. (E’tibor bering, bu ayniyatda 0 va 1 qatnashmaydi hamda komplementlash ham mavjud emas.) Natijada Bul ayniyati quyidagi mantiqiy ekvivalentlikka aylanadi: $$p \\lor (q \\land r) \\equiv (p \\lor q) \\land (p \\lor r).$$\n\nBu mantiqiy ekvivalentlik 1.3.6-jadvalda keltirilgan mulohazalar mantiqining taqsimot qonunlaridan biridir. ∎"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S17",
+              "title": "Misol 9: bitta qonun — uchta tuzilma",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M03-S17.png"
+            },
+            {
+              "id": "M03-S18",
+              "title": "Misol 10: yutilish qonunini ayniyatlar bilan isbotlash",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M03-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x(x+y)=x",
+              "label": "Yutilish qonuni (10-misol)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-10",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 10**\n\n3.1.5-jadvalda keltirilgan Bul algebrasi ayniyatlaridan foydalanib, yutilish qonuni $$x(x + y) = x$$ ni isbotlang. (Bu yutilish qonuni deb ataladi, chunki $x + y$ ni $x$ ga yutish $x$ ni o‘zgartirmaydi.)\n\n*Yechilishi:* Quyida bu ayniyatni hosil qilish bosqichlari va har bir bosqichda qo‘llanilgan qonun ko‘rsatilgan: $$\\begin{aligned}\nx(x + y) \n&= (x + 0)(x + y) && \\text{(ayniyat qonuni)} \\\\\n&= x + 0 \\cdot y && \\text{(taqsimot qonuni)} \\\\\n&= x + y \\cdot 0 && \\text{(kommutativlik)} \\\\\n&= x + 0 && \\text{(dominatsiya qonuni)} \\\\\n&= x && \\text{(ayniyat qonuni).}\n\\end{aligned}$$ ∎",
+          "slides": [
+            "M03-S18"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-08-E1",
+            "M03-ML-08-E2",
+            "M03-ML-08-E3",
+            "M03-ML-08-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bul ifodalari, mulohazalar va to'plamlar — bitta mavhum tuzilmaning (Bul algebrasining) xususiy hollari. Ayniyatni isbotlash — har bir qadamni ma'lum ayniyat bilan asoslangan zanjir."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-09"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruza va S17 „1.3.6-jadval” ga havola qiladi; 2-modul ma'ruzasida bu jadval 1.1.6 raqamida (M03-NOT-03)."
+    },
+    {
+      "id": "M03-ML-09",
+      "segment_id": "M03-SEG-09",
+      "order": 9,
+      "title": "Duallik",
+      "video_only": false,
+      "objective": "Bul ifodasining dualini topish va duallik prinsipi bilan yangi ayniyatlar hosil qilish.",
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "concepts": [
+        "dual",
+        "duality_principle"
+      ],
+      "slide_range": [
+        "M03-S19",
+        "M03-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonuni hamda birlik va nol xossalaridan tashqari). Har bir juftlikdagi ikki ayniyatlik orasidagi bog‘lanishni tushuntirish uchun biz *dual* tushunchasidan foydalanamiz. Bul ifodasining duali Bul yig‘indilarini Bul ko‘paytmalari bilan va 0 hamda 1 ni o‘zaro almashtirish orqali hosil qilinadi."
+            },
+            {
+              "ref": "M03-L-3.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul funksiyasi $F$ ning Bul ifodasi orqali berilgan duali — bu shu ifodaning duali orqali berilgan funksiya hisoblanadi. Bu dual funksiya $F^d$ bilan belgilanadi va $F$ ni ifodalash uchun ishlatilgan aniq Bul ifodasiga bog‘liq emas. Bul ifodalar orqali berilgan funksiyalar orasidagi ayniyatlik, agar ayniyatlikning ikkala tomonining ham duali olinsa, saqlanib qoladi. (Buning sababi uchun 30-mashqqa qarang.) Ushbu natija *duallik prinsipi* deb ataladi va yangi ayniyatlarni hosil qilishda foydalidir."
+            },
+            {
+              "ref": "M03-L-EX-3.1-12",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 12**\n\n$x(x + y) = x$ yutilish qonunidan foydalanib, dual olish orqali yangi ayniyatlik tuzing.\n\n*Yechilishi:* Ushbu ayniyatlikning ikkala tomonining dualini olish orqali $$x + xy = x$$ ayniyatligini hosil qilamiz. Bu ham yutilish qonuni deb ataladi va 3.1.5-jadvalda keltirilgan. ∎"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S19",
+              "title": "Duallik",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M03-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "+\\ \\leftrightarrow\\ \\cdot,\\qquad 0\\ \\leftrightarrow\\ 1",
+              "label": "Dual: almashtirish qoidasi (o'zgaruvchilar va komplementlar o'zgarmaydi)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "x(x+y)=x\\ \\xrightarrow{\\text{dual}}\\ x+xy=x",
+              "label": "Duallik prinsipi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.1-11",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 11**\n\n$x(y + 0)$ va $\\bar{x} \\cdot 1 + (\\bar{y} + z)$ ifodalarining dualini toping.\n\n*Yechilishi:* Ushbu ifodalarda $\\cdot$ va $+$ belgilarini hamda 0 va 1 ni o‘zaro almashtirish ularning dualini beradi. Mos ravishda dual ifodalar $$x + (y \\cdot 1)\n\\quad \\text{va} \\quad\n(\\bar{x} + 0)(\\bar{y}z).$$ ∎",
+          "slides": [
+            "M03-S19"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-09-E1",
+            "M03-ML-09-E2",
+            "M03-ML-09-E3",
+            "M03-ML-09-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Dual: $+ \\leftrightarrow \\cdot$, $0 \\leftrightarrow 1$, o'zgaruvchilar va komplementlar joyida qoladi. Duallik prinsipi: ayniyatning ikkala tomonining duali ham ayniyat."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-10"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruza duallik prinsipi sababini „30-mashq” ga yuboradi; bu ma'ruzada mos mashq 33-raqamda. „Birlik va nol xossalaridan tashqari” iborasi aniq emas (M03-NOT-02, M03-MATH-01)."
+    },
+    {
+      "id": "M03-ML-10",
+      "segment_id": "M03-SEG-10",
+      "order": 10,
+      "title": "Bul algebrasining abstrakt ta'rifi",
+      "video_only": false,
+      "objective": "Bul algebrasining abstrakt ta'rifini (10 ta aksioma) va uning uchta modelini bilish.",
+      "learning_outcomes": [
+        "M03-LO3"
+      ],
+      "concepts": [
+        "abstract_boolean_algebra"
+      ],
+      "slide_range": [
+        "M03-S20",
+        "M03-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo‘limda biz Bul funksiyalari va ifodalariga e’tibor qaratdik. Biroq, olingan natijalar mulohazalar haqidagi yoki to‘plamlar haqidagi natijalarga ham o‘tkazilishi mumkin. Shu sababli Bul algebrasini abstrakt tarzda ta’riflash foydalidir. Agar ma’lum bir tuzilma Bul algebrasi ekanligi ko‘rsatilsa, u holda Bul algebralari haqidagi barcha umumiy natijalar ushbu tuzilmaga ham tatbiq etiladi."
+            },
+            {
+              "ref": "M03-L-3.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul algebralari turli usullarda ta’riflanishi mumkin. Eng keng tarqalgan usul — amallar qanoatlantirishi kerak bo‘lgan xossalarni ko‘rsatishdir; bu 3.1-ta’rifda bajariladi."
+            },
+            {
+              "ref": "M03-L-DEF-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.1.**\n>\n> Bul algebrasi bu — $\\vee$ (dizyunksiya) va $\\wedge$ (konyunksiya) binar amallari, $0$ va $1$ elementlari hamda $\\overline{\\phantom{x}}$ (komplement) unar amali aniqlangan $B$ to‘plamidir. Bul algebrasida har qanday $x, y, z \\in B$ elementlar uchun quyidagi xossalar o‘rinli:\n>\n> **Birlik qonunlari:** $$\\begin{aligned}\n> x \\lor 0 &= x, \\\\\n> x \\land 1 &= x.\n> \\end{aligned}$$\n>\n> **Komplement qonunlari:** $$\\begin{aligned}\n> x \\lor \\overline{x} &= 1, \\\\\n> x \\land \\overline{x} &= 0.\n> \\end{aligned}$$\n>\n> **Assotsiativ qonunlar:** $$\\begin{aligned}\n> (x \\lor y) \\lor z &= x \\lor (y \\lor z), \\\\\n> (x \\land y) \\land z &= x \\land (y \\land z).\n> \\end{aligned}$$\n>\n> **Kommutativ qonunlar:** $$\\begin{aligned}\n> x \\lor y &= y \\lor x, \\\\\n> x \\land y &= y \\land x.\n> \\end{aligned}$$\n>\n> **Distributiv qonunlar:** $$\\begin{aligned}\n> x \\lor (y \\land z) &= (x \\lor y) \\land (x \\lor z), \\\\\n> x \\land (y \\lor z) &= (x \\land y) \\lor (x \\land z).\n> \\end{aligned}$$\n>"
+            },
+            {
+              "ref": "M03-L-3.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "3.1-ta’rifda berilgan qonunlardan foydalanib, har bir Bul algebrasi uchun to‘g‘ri bo‘lgan ko‘plab boshqa qonunlarni, masalan, idempotent va dominantlik qonunlarini isbotlash mumkin. (35–42-mashqlarga qarang.)"
+            },
+            {
+              "ref": "M03-L-3.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Oldingi muhokamadan ko‘rinadiki, $B=\\{0,1\\}$ to‘plami $\\lor$ va $\\land$ amallari hamda komplement amali bilan birgalikda Bul algebrasining barcha xossalarini qanoatlantiradi. $n$ ta o‘zgaruvchili mulohazalar to‘plami $\\lor$ va $\\land$ amallari hamda $\\neg$, $F$, va $T$ bilan Bul algebrasi hosil qiladi (1.3.6-jadvalga qarang). Xuddi shuningdek, universal $U$ to‘plamining barcha qism to‘plamlari to‘plami birlashma va kesishma amallari, bo‘sh to‘plam va $U$ ning o‘zi hamda to‘ldiruvchi amali bilan Bul algebrasini hosil qiladi (2.2-bo‘limga qarang). Demak, Bul ifodalari, mulohazalar va to‘plamlar haqidagi natijalarni isbotlash uchun abstrakt Bul algebralari haqidagi natijalarni isbotlash kifoya."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S20",
+              "title": "Bul algebrasining abstrakt ta'rifi",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M03-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-10-E1",
+            "M03-ML-10-E2",
+            "M03-ML-10-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bul algebrasi — $\\vee$, $\\wedge$, komplement, $0$, $1$ bilan berilgan va 10 ta aksiomani qanoatlantiradigan to'plam. Modellar: $\\{0,1\\}$, mulohazalar, qism to'plamlar. Abstrakt natija uchalasi uchun ham o'rinli."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-11"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruzadagi panjara (lattice) orqali ta'rif (3.1.5 oxiri) mikrodarsga kiritilmadi — u ma'ruza matnida to'liq qoladi. Ma'ruza „35–42-mashqlar” ga havola qiladi; bu ma'ruzada mos mashqlar 26–32 (M03-NOT-02). Ta'rif 3.1 da x∨0 = x „Birlik qonunlari” deb atalgan, 3.1.5-jadvalda esa „Ayniyat qonunlari” (M03-LING-01)."
+    },
+    {
+      "id": "M03-ML-11",
+      "segment_id": "M03-SEG-11",
+      "order": 11,
+      "title": "Jadvaldan formulaga",
+      "video_only": false,
+      "objective": "Bul funksiyasining qiymatlar jadvali bo'yicha uni ifodalovchi formulani tuzish.",
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "concepts": [
+        "table_to_formula"
+      ],
+      "slide_range": [
+        "M03-S21",
+        "M03-S23"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo‘limda Bul algebrasining ikkita muhim masalasi ko‘rib chiqiladi. Birinchi masala shunday: Bul funksiyasining qiymatlari berilgan bo‘lsa, uni ifodalovchi Bul ifodani qanday topish mumkin? Bu masala har qanday Bul funksiyasi o‘zgaruvchilar va ularning komplementlaridan tuzilgan Bul ko‘paytmalarining yig‘indisi ko‘rinishida ifodalanishini ko‘rsatish orqali hal qilinadi. Bu masalaning yechimi shuni ko‘rsatadiki, har bir Bul funksiyasi uchta Bul operatori — $+$, $\\cdot$, va $\\overline{\\phantom{x}}$ yordamida ifodalanishi mumkin. Ikkinchi masala: barcha Bul funksiyalarini ifodalash uchun undan ham kichikroq operatorlar to‘plami mavjudmi? Bu savolga javoban barcha Bul funksiyalarini faqat bitta operator yordamida ham ifodalash mumkinligi ko‘rsatiladi. Ikkala masala ham sxemalar loyihalashda amaliy ahamiyatga ega."
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul funksiyasini ifodalovchi Bul ifodani topishning muhim usullaridan birini misollar yordamida ko‘rsatamiz."
+            },
+            {
+              "ref": "M03-L-TAB-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.2.1: $F(x,y,z)$ va $G(x,y,z)$ funksiyalarining qiymatlari.*\n\n| $x$ | $y$ | $z$ | $F$ | $G$ |\n|:---:|:---:|:---:|:---:|:---:|\n|  1  |  1  |  1  |  0  |  0  |\n|  1  |  1  |  0  |  0  |  1  |\n|  1  |  0  |  1  |  1  |  0  |\n|  1  |  0  |  0  |  0  |  0  |\n|  0  |  1  |  1  |  0  |  0  |\n|  0  |  1  |  0  |  0  |  1  |\n|  0  |  0  |  1  |  0  |  0  |\n|  0  |  0  |  0  |  0  |  0  |"
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "13-misol berilgan qiymatlar asosida Bul funksiyasini ifodalovchi Bul ifodani tuzish jarayonini ko‘rsatadi. O‘zgaruvchilarning qiymatlari kombinatsiyasidan qaysi biri uchun funksiya $1$ ga teng bo‘lsa, shu kombinatsiya o‘zgaruvchilar yoki ularning komplementlarining Bul ko‘paytmasiga olib keladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S21",
+              "title": "2-QISM. Bul funksiyalarini ifodalash",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M03-S21.png"
+            },
+            {
+              "id": "M03-S22",
+              "title": "Ikki savol",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M03-S22.png"
+            },
+            {
+              "id": "M03-S23",
+              "title": "Misol 13: jadvaldan formulaga",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M03-S23.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x_i=1\\ \\Rightarrow\\ x_i,\\qquad x_i=0\\ \\Rightarrow\\ \\overline{x_i}",
+              "label": "Ko'paytmadagi literal qoidasi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.2-13",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 13**\n\n3.2.1-jadvalda berilgan $F(x,y,z)$ va $G(x,y,z)$ funksiyalarini ifodalovchi Bul ifodalarni toping.\n\n*Yechilishi:* $F$ ni ifodalash uchun $x=z=1$ va $y=0$ bo‘lganda qiymati $1$, boshqa hollarda $0$ bo‘ladigan ifoda kerak. Bunday ifoda $x$, $\\overline{y}$ va $z$ ning Bul ko‘paytmasini olish orqali tuziladi. Bu ko‘paytma $x\\overline{y}z$ bo‘lib, aynan $x=1$, $y=0$, $z=1$ bo‘lgandagina $1$ qiymatga ega bo‘ladi.\n\n$G$ ni ifodalash uchun $x=y=1$ va $z=0$ bo‘lganda yoki $x=z=0$ va $y=1$ bo‘lganda $1$ qiymatga ega bo‘ladigan ifoda kerak. Bunday qiymatlarga ega ifodani ikkita turli Bul ko‘paytmasining yig‘indisi sifatida tuzish mumkin. Birinchi ko‘paytma $xy\\overline{z}$ bo‘lib, u $x=y=1$, $z=0$ bo‘lganda $1$ ga teng. Ikkinchi ko‘paytma $\\overline{x}y\\overline{z}$ bo‘lib, u $x=z=0$, $y=1$ bo‘lganda $1$ ga teng. Ushbu ikki ko‘paytmaning Bul yig‘indisi $$xy\\overline{z}+\\overline{x}y\\overline{z}$$ $G$ funksiyasini ifodalaydi, chunki u aynan $x=y=1$, $z=0$ yoki $x=z=0$, $y=1$ bo‘lganda $1$ qiymatni oladi. ∎",
+          "slides": [
+            "M03-S23"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-11-E1",
+            "M03-ML-11-E2",
+            "M03-ML-11-E3",
+            "M03-ML-11-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Jadvaldagi har bir $F = 1$ satr — o'zgaruvchilar yoki ularning komplementlari ko'paytmasi (1 → $x$, 0 → $\\overline{x}$). Bir nechta satr bo'lsa — bu ko'paytmalar yig'indisi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M03-ML-12",
+      "segment_id": "M03-SEG-12",
+      "order": 12,
+      "title": "Literal, minterm va DNSh",
+      "video_only": false,
+      "objective": "Literal va minterm ta'riflarini bilish hamda funksiyaning ko'paytmalar yig'indisini (DNSh) tuzish.",
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "concepts": [
+        "literal",
+        "minterm",
+        "dnf"
+      ],
+      "slide_range": [
+        "M03-S24",
+        "M03-S24"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-DEF-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.2.**\n>\n> **Literal** — bu Bul o‘zgaruvchisi yoki uning komplementidir. $x_1, x_2, \\dots, x_n$ Bul o‘zgaruvchilari uchun **minterm** — bu $$y_1 y_2 \\cdots y_n$$ ko‘rinishdagi Bul ko‘paytmasi bo‘lib, bunda har bir $y_i = x_i$ yoki $y_i = \\overline{x_i}$. Demak, minterm — bu har bir o‘zgaruvchi uchun bittadan literalni o‘z ichiga olgan $n$ ta literalning ko‘paytmasidir.\n>"
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Minterm o‘z o‘zgaruvchilari qiymatlarining aynan bitta kombinatsiyasida $1$ qiymatni oladi. Aniqroq aytganda, $y_1 y_2 \\cdots y_n$ minterm $1$ ga teng bo‘ladi, faqat va faqat har bir $y_i = 1$ bo‘lsa; bu esa $x_i = 1$ bo‘lganda $y_i = x_i$, va $x_i = 0$ bo‘lganda $y_i = \\overline{x_i}$ tanlanganda yuz beradi."
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Turli mintermlarning Bul yig‘indisini olish orqali berilgan qiymatlar to‘plamiga ega Bul ifodani qurish mumkin. Xususan, mintermlarning Bul yig‘indisi faqat yig‘indidagi mintermlardan bittasi $1$ bo‘lgandagina $1$ qiymatni oladi. O‘zgaruvchilarning boshqa barcha qiymatlar kombinatsiyalarida u $0$ ga teng bo‘ladi."
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Shunday qilib, berilgan Bul funksiyasi uchun, funksiya $1$ qiymatni oladigan barcha kombinatsiyalarga mos mintermlarning Bul yig‘indisini tuzish mumkin. Bu yig‘indi funksiya $1$ bo‘lganda $1$, va $0$ bo‘lganda $0$ qiymatni oladi. Ushbu yig‘indi **ko‘paytmalar yig‘indisi ko‘rinishi** (*sum-of-products expansion*) yoki Bul funksiyasining **dizyunktiv normal shakli** deb ataladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S24",
+              "title": "Literal, minterm va DNSh",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M03-S24.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=\\sum_{F(b_1,\\dots,b_n)=1} y_1y_2\\cdots y_n",
+              "label": "DNSh: F = 1 satrlar mintermlarining yig'indisi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.2-14",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 14**\n\n$x_1 = x_3 = 0$ va $x_2 = x_4 = x_5 = 1$ bo‘lganda $1$ ga, boshqa hollarda $0$ ga teng bo‘ladigan mintermni toping.\n\n*Yechilishi:* To‘g‘ri qiymatlar to‘plamiga ega minterm $$\\overline{x_1} x_2 \\overline{x_3} x_4 x_5$$ bo‘ladi. ∎",
+          "slides": [
+            "M03-S24"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-12-E1",
+            "M03-ML-12-E2",
+            "M03-ML-12-E3",
+            "M03-ML-12-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Literal — $x$ yoki $\\overline{x}$. Minterm — har bir o'zgaruvchidan bittadan literal ko'paytmasi; u aynan bitta satrda 1. Har qanday funksiya — $F = 1$ satrlar mintermlarining yig'indisi (DNSh)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruzada „1.3-qism paragrafdagi 46-mashq” ga havola bor — bu darslik mashqi, kursda yo'q (M03-GAP-02)."
+    },
+    {
+      "id": "M03-ML-13",
+      "segment_id": "M03-SEG-13",
+      "order": 13,
+      "title": "DNSh ni ikki usulda topish; KNSh",
+      "video_only": false,
+      "objective": "DNSh ni ayniyatlar va jadval usullari bilan topish; makstermlar ko'paytmasi (KNSh) tushunchasini bilish.",
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "concepts": [
+        "cnf_maxterm"
+      ],
+      "slide_range": [
+        "M03-S25",
+        "M03-S25"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-TAB-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 3.2.2: $F(x,y,z)=(x+y)\\overline{z}$ funksiyasining qiymatlari.*\n\n| $x$ | $y$ | $z$ | $x+y$ | $\\overline{z}$ | $(x+y)\\overline{z}$ |\n|:---:|:---:|:---:|:-----:|:--------------:|:-------------------:|\n|  1  |  1  |  1  |   1   |       0        |          0          |\n|  1  |  1  |  0  |   1   |       1        |          1          |\n|  1  |  0  |  1  |   1   |       0        |          0          |\n|  1  |  0  |  0  |   1   |       1        |          1          |\n|  0  |  1  |  1  |   1   |       0        |          0          |\n|  0  |  1  |  0  |   1   |       1        |          1          |\n|  0  |  0  |  1  |   0   |       0        |          0          |\n|  0  |  0  |  0  |   0   |       1        |          0          |"
+            },
+            {
+              "ref": "M03-L-3.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bul funksiyasini Bul yig‘indilarining ko‘paytmasi sifatida ham ifodalash mumkin. Hosil bo‘lgan kengaytma **kon’yunktiv normal shakl** yoki **yig‘indilar ko‘paytmasi** (product-of-sums expansion) deb ataladi. Bunday kengaytmalarni ko‘paytmalar yig‘indisi ko‘rinishidan dual olish orqali hosil qilish mumkin. Bunday kengaytmalarni to‘g‘ridan-to‘g‘ri topish usuli 10-mashqda ko‘rib chiqiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S25",
+              "title": "Misol 15: $F=(x+y)\\ov z$ ning DNSh i — ikki usul",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M03-S25.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x_i=1\\ \\Rightarrow\\ \\overline{x_i},\\qquad x_i=0\\ \\Rightarrow\\ x_i",
+              "label": "Maksterm (F = 0 satr uchun yig'indi)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M03-L-EX-3.2-15",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 15**\n\n$F(x,y,z)=(x+y)\\overline{z}$ funksiyasi uchun ko‘paytmalar yig‘indisi (sum-of-products) ko‘rinishini toping.\n\n*Yechilishi:* $F(x,y,z)$ ning ko‘paytmalar yig‘indisi ko‘rinishini ikki xil usul bilan topamiz.\n\nBirinchidan, Bul ayniyatlaridan foydalanib ko‘paytmani yoyamiz va soddalashtiramiz: $$\\begin{aligned}\nF(x,y,z) &= (x+y)\\overline{z} \\\\\n&= x\\overline{z}+y\\overline{z} \\quad && \\text{Distributiv qonun} \\\\\n&= x\\cdot 1\\cdot \\overline{z}+y\\cdot 1\\cdot \\overline{z} \\quad && \\text{ayniyatlik qonuni} \\\\\n&= x(y+\\overline{y})\\overline{z}+(x+\\overline{x})y\\overline{z} \\quad && \\text{Birlik xossasi} \\\\\n&= xy\\overline{z}+x\\overline{y}\\overline{z}+xy\\overline{z}+\\overline{x}y\\overline{z} \\quad && \\text{Distributiv qonun} \\\\\n&= xy\\overline{z}+x\\overline{y}\\overline{z}+\\overline{x}y\\overline{z}. \\quad && \\text{Idempotent qonun}\n\\end{aligned}$$\n\nIkkinchidan, barcha mumkin bo‘lgan $x,y,z$ qiymatlarida $F$ ning qiymatini aniqlash orqali ham ko‘paytmalar yig‘indisi ko‘rinishini tuzish mumkin. Bu qiymatlar 3.2.2-jadvalda berilgan. $F$ funksiyasining ko‘paytmalar yig‘indisi — bu funksiya $1$ qiymatni oladigan jadval satrlariga mos keluvchi uchta mintermning Bul yig‘indisidir. Natijada $$F(x,y,z)=xy\\overline{z}+x\\overline{y}\\overline{z}+\\overline{x}y\\overline{z}.$$ ∎",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-13-E1",
+            "M03-ML-13-E2",
+            "M03-ML-13-E3",
+            "M03-ML-13-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "DNSh ni ikki usulda topish mumkin: ayniyatlar bilan yoyish yoki jadvaldagi $F = 1$ satrlardan. KNSh — $F = 0$ satrlar makstermlarining ko'paytmasi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "S25 dagi KNSh eslatmasi (makstermni F = 0 satrdan tuzish qoidasi) ma'ruzada faqat 9–10-mashqlarda; 3.2-mashqlar 7-mashq shartida „1 ga teng” deyilgan — „0 ga teng” bo'lishi kerak (M03-MATH-02)."
+    },
+    {
+      "id": "M03-ML-14",
+      "segment_id": "M03-SEG-14",
+      "order": 14,
+      "title": "Funksional to'liqlik",
+      "video_only": false,
+      "objective": "Funksional to'liqlik tushunchasini bilish va amallarni boshqa amallar orqali ifodalash.",
+      "learning_outcomes": [
+        "M03-LO5"
+      ],
+      "concepts": [
+        "functional_completeness"
+      ],
+      "slide_range": [
+        "M03-S26",
+        "M03-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Har bir Bul funksiyasi mintermlar Bul yig‘indisi ko‘rinishida ifodalanishi mumkin. Har bir minterm — bu Bul o‘zgaruvchilari yoki ularning komplementlarining Bul ko‘paytmasidir. Bu shuni ko‘rsatadiki, har bir Bul funksiyasi $\\cdot$, $+$ va $\\overline{\\phantom{x}}$ operatorlari yordamida ifodalanishi mumkin. Shuning uchun $\\{\\cdot, +, \\overline{\\phantom{x}}\\}$ to‘plami **funksional to‘liq** deyiladi."
+            },
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Funksional to‘liq operatorlar to‘plamining bundan kichikroq variantini topish mumkinmi? Agar ushbu uch operatorning birini qolgan ikkitasi orqali ifodalash mumkin bo‘lsa, buni amalga oshirish mumkin. Bu De Morgan qonunlaridan biri yordamida bajariladi. Barcha Bul yig‘indilarini quyidagi ayniyat yordamida yo‘qotish mumkin: $$x + y = \\overline{\\overline{x}\\,\\overline{y}},$$ bu ayniyat 3.1.5-jadvalda keltirilgan ikkinchi De Morgan qonunining ikkala tomonini komplementlash va so‘ng ikki martalik komplement qonunini qo‘llash orqali olinadi. Demak, $\\{\\cdot, \\overline{\\phantom{x}}\\}$ to‘plami funksional to‘liq."
+            },
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Shuningdek, barcha Bul ko‘paytmalarini quyidagi ayniyat yordamida yo‘qotish mumkin: $$xy = \\overline{\\overline{x} + \\overline{y}},$$ bu ayniyat 3.1.5-jadvaldagi birinchi De Morgan qonunining ikkala tomonini komplementlash va so‘ng ikki martalik komplement qonunini qo‘llash orqali olinadi. Shuning uchun $\\{+, \\overline{\\phantom{x}}\\}$ to‘plami ham funksional to‘liq. Ammo $\\{+, \\cdot\\}$ to‘plami funksional to‘liq emas, chunki $\\overline{x}$ funksiyasini bu operatorlar yordamida ifodalab bo‘lmaydi (19-mashqqa qarang)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S26",
+              "title": "Funksional to'liqlik",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M03-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x+y=\\overline{\\overline{x}\\,\\overline{y}}",
+              "label": "+ ni · va komplement orqali",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "xy=\\overline{\\overline{x}+\\overline{y}}",
+              "label": "· ni + va komplement orqali",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-14-E1",
+            "M03-ML-14-E2",
+            "M03-ML-14-E3",
+            "M03-ML-14-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Amallar to'plami funksional to'liq — har qanday funksiyani faqat shu amallar bilan ifodalash mumkin. $\\{\\cdot, +, \\overline{\\phantom{x}}\\}$, $\\{\\cdot, \\overline{\\phantom{x}}\\}$, $\\{+, \\overline{\\phantom{x}}\\}$ — to'liq; $\\{+, \\cdot\\}$ — yo'q."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "Nega {+, ·} to'liq emasligi haqidagi dalil („barcha o'zgaruvchilar 1 da ifoda 1”) faqat S26 da; ma'ruzada 19-mashqqa qoldirilgan."
+    },
+    {
+      "id": "M03-ML-15",
+      "segment_id": "M03-SEG-15",
+      "order": 15,
+      "title": "NAND va NOR: bitta amal hammasiga yetadi",
+      "video_only": false,
+      "objective": "NAND va NOR amallarini hisoblash va funksiyalarni faqat bitta shunday amal orqali ifodalash.",
+      "learning_outcomes": [
+        "M03-LO5"
+      ],
+      "concepts": [
+        "nand_nor"
+      ],
+      "slide_range": [
+        "M03-S27",
+        "M03-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki operatordan iborat funksional to‘liq to‘plamlar mavjudligini ko‘rdik. Endi faqat bitta operatordan iborat funksional to‘liq to‘plam mavjudmi? Ha, mavjud. Ikki operatorni aniqlaymiz: $|$ (yoki **NAND**) operatori, u quyidagicha aniqlanadi: $$1|1=0,\\quad 1|0=1,\\quad 0|1=1,\\quad 0|0=1,$$ va $\\downarrow$ (yoki **NOR**) operatori: $$1\\downarrow1=0,\\quad 1\\downarrow0=0,\\quad 0\\downarrow1=0,\\quad 0\\downarrow0=1.$$"
+            },
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$\\{| \\}$ va $\\{\\downarrow\\}$ to‘plamlarining har ikkalasi ham funksional to‘liq. $\\{| \\}$ ning funksional to‘liq ekanini ko‘rsatish uchun $\\cdot$ va $\\overline{\\phantom{x}}$ operatorlarini faqat $|$ orqali ifodalash mumkinligini ko‘rsatish kifoya. Bu quyidagicha amalga oshiriladi: $$\\overline{x} = x | x,$$ $$xy = (x|y)|(x|y).$$"
+            },
+            {
+              "ref": "M03-L-3.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "O‘quvchi ushbu ayniyatlarni tekshirishi kerak (14-mashqqa qarang). $\\{\\downarrow\\}$ to‘plamining funksional to‘liq ekanini isbotlash o‘quvchiga topshiriladi (15 va 16-mashqlarga qarang)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S27",
+              "title": "NAND va NOR: bitta amal hammasiga yetadi",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M03-S27.png"
+            },
+            {
+              "id": "M03-S28",
+              "title": "Nima uchun amalda NAND?",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M03-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x\\mid y=\\overline{xy},\\qquad x\\downarrow y=\\overline{x+y}",
+              "label": "NAND va NOR",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "\\overline{x}=x\\mid x",
+              "label": "Sheffer: komplement",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "xy=(x\\mid y)\\mid(x\\mid y)",
+              "label": "Sheffer: ko'paytma",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "x+y=(x\\downarrow y)\\downarrow(x\\downarrow y)",
+              "label": "Pirs: yig'indi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-15-E2",
+            "M03-ML-15-E3",
+            "M03-ML-15-E4",
+            "M03-ML-15-E5"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$x \\mid y = \\overline{xy}$ (NAND), $x \\downarrow y = \\overline{x + y}$ (NOR). $\\{\\mid\\}$ va $\\{\\downarrow\\}$ har biri yolg'iz o'zi funksional to'liq: $\\overline{x} = x \\mid x$, $xy = (x \\mid y) \\mid (x \\mid y)$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-16"
+        }
+      ],
+      "notes_for_reviewers": "Amaliy izoh (CMOS da NAND 4 tranzistor, AND 6 tranzistor; NAND flesh-xotira) faqat S28 da."
+    },
+    {
+      "id": "M03-ML-16",
+      "segment_id": "M03-SEG-16",
+      "order": 16,
+      "title": "V-2. Ayniyatlar va funksional to'liqlik (faqat video)",
+      "video_only": true,
+      "objective": "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M03-LO3",
+        "M03-LO4",
+        "M03-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M03-S29",
+        "M03-S30"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S29",
+              "title": "V-2. Bul ayniyatlari va funksional to'liqlik",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M03-S30",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2 topshirig'i ayniyatlar bilan soddalashtirish, NAND/NOR hisoblash va DNSh ni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-17"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, har bir soddalashtirish qadami yoniga qonun nomini yozing, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M03-ML-17",
+      "segment_id": "M03-SEG-17",
+      "order": 17,
+      "title": "Keys: bank ombori — majoritar sxema va Karno xaritasi",
+      "video_only": false,
+      "objective": "Amaliy shartdan qiymatlar jadvali, DNSh, soddalashtirilgan ifoda va faqat NAND sxemasini qurish; Karno xaritasi g'oyasi bilan tanishish.",
+      "learning_outcomes": [
+        "M03-LO6"
+      ],
+      "concepts": [
+        "majority_circuit",
+        "karnaugh_preview"
+      ],
+      "slide_range": [
+        "M03-S31",
+        "M03-S33"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S31",
+              "title": "Keys: bank ombori xavfsizligi",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M03-S31.png"
+            },
+            {
+              "id": "M03-S32",
+              "title": "Majoritar sxema: AND–OR va faqat NAND",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M03-S32.png"
+            },
+            {
+              "id": "M03-S33",
+              "title": "Oldinga qarash: Karno xaritasi",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M03-S33.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "F=AB+AC+BC",
+              "label": "Majoritar („ikkidan uchi”) funksiya",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "F=\\overline{\\overline{AB}\\cdot\\overline{AC}\\cdot\\overline{BC}}",
+              "label": "Faqat NAND ko'rinishi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M03-IC-08",
+            "M03-IC-09"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-17-E2",
+            "M03-ML-17-E3",
+            "M03-ML-17-E4",
+            "M03-ML-17-E5"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Amaliy zanjir: shart → jadval → DNSh → soddalashtirish ($AB + AC + BC$) → faqat NAND sxema (De Morgan). Karno xaritasi qo'shni „1” larni guruhlab soddalashtirishni ko'rsatadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-18"
+        }
+      ],
+      "notes_for_reviewers": "Bank ombori keysi, majoritar sxema va Karno xaritasi (S31–S33) faqat slaydlarda; ma'ruzada majoritar funksiya faqat 3.1-mashqlar 12 da. Karno xaritalari „3.4-bo'limda” deyilgan, lekin bu ma'ruzada 3.3–3.4 bo'limlar yo'q (M03-GAP-02)."
+    },
+    {
+      "id": "M03-ML-18",
+      "segment_id": "M03-SEG-18",
+      "order": 18,
+      "title": "V-3. Mintermlar va DNSh (faqat video)",
+      "video_only": true,
+      "objective": "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish.",
+      "learning_outcomes": [
+        "M03-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M03-S34",
+        "M03-S35"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S34",
+              "title": "V-3. Mintermlar va DNSh",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M03-S35",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3 topshirig'i mintermlar, DNSh va makstermni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M03-ML-19"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+    },
+    {
+      "id": "M03-ML-19",
+      "segment_id": "M03-SEG-19",
+      "order": 19,
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni xulosalash, nazorat savollariga javob berish va mustaqil ishni rejalashtirish.",
+      "learning_outcomes": [
+        "M03-LO4",
+        "M03-LO5",
+        "M03-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M03-S36",
+        "M03-S40"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M03-S36",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M03-S36.png"
+            },
+            {
+              "id": "M03-S37",
+              "title": "Nazorat savollari",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M03-S37.png"
+            },
+            {
+              "id": "M03-S38",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M03-S38.png"
+            },
+            {
+              "id": "M03-S39",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M03-S40",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M03-S40.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M03-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M03-ML-19-E1",
+            "M03-ML-19-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bul algebrasi: $\\{0,1\\}$, komplement, $+$, $\\cdot$; $n$-darajali funksiyalar soni $2^{2^n}$; ayniyatlar va duallik; har qanday funksiya — DNSh; $\\{\\mid\\}$ va $\\{\\downarrow\\}$ funksional to'liq. Raqamli qurilma: jadval → DNSh → soddalashtirish → NAND sxema."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa, nazorat savollari va mustaqil ish (S36–S38) faqat slaydda. S39 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

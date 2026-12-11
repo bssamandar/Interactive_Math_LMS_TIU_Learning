@@ -1,0 +1,90 @@
+# Authoring source of truth for module M03 (same standard as M01/M02).
+id: M03
+slug: bul-algebrasi
+week: 3
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Bul algebrasi: Bul funksiyalari va ularni ifodalash"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["3.1", "3.2"]
+dialect: boolean            # formulas are written in Boolean-algebra notation: x' + · ⊕ | ↓ 0 1
+
+sources:
+  lecture_tex: "3-mavzu_Bul_algebrasi_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "3-mavzu_Taqdimot_Bul_algebrasi.tex"
+  slides_text: null
+  slides_pdf: "3-mavzu_Taqdimot_Bul_algebrasi.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–2 that module 3 builds on.
+prior_concepts: [proposition, truth_value, negation, conjunction, disjunction, xor, compound_truth_table, precedence,
+                 bits, bitwise_ops, logic_circuits, tautology, logical_equivalence, de_morgan, distributive_law, rows_2n, equivalence_laws, substitution_chain]
+
+learning_outcomes:
+  - id: M03-LO1
+    text: "Bul ifodasining qiymatini ustuvorlik qoidalari bo'yicha hisoblaydi va Bul tengliklarini mantiqiy ekvivalentliklarga (va aksincha) tarjima qiladi."
+  - id: M03-LO2
+    text: "Bul funksiyasini qiymatlar jadvali va 3-kub orqali tasvirlaydi; n-darajali Bul funksiyalari sonini topadi."
+  - id: M03-LO3
+    text: "Bul algebrasi ayniyatlari va duallik prinsipi yordamida ifodalarni soddalashtiradi va ayniyatlarni isbotlaydi."
+  - id: M03-LO4
+    text: "Qiymatlar jadvali bo'yicha mintermlar yig'indisini (DNSh) va makstermlar ko'paytmasini (KNSh) tuzadi."
+  - id: M03-LO5
+    text: "Amallar to'plamining funksional to'liqligini asoslaydi va funksiyani faqat NAND yoki NOR orqali ifodalaydi."
+  - id: M03-LO6
+    text: "Amaliy shartdan (majoritar qoida) jadval, DNSh, soddalashtirilgan ifoda va faqat NAND sxemasigacha bo'lgan zanjirni bajaradi."
+
+concepts:
+  switching_circuits: "Kalitli sxemalar va Bul algebrasi"
+  complement: "Komplement x'"
+  boolean_sum: "Bul yig'indisi +"
+  boolean_product: "Bul ko'paytmasi ·"
+  bool_precedence: "Ustuvorlik: komplement > ko'paytma > yig'indi"
+  bool_logic_translation: "Bul algebrasi ↔ mulohazalar mantiqi tarjimasi"
+  boolean_function: "Bul o'zgaruvchisi va n-darajali Bul funksiyasi"
+  boolean_expression: "Bul ifodasi (rekursiv ta'rif)"
+  n_cube: "Bul funksiyasining n-kubdagi tasviri"
+  function_operations: "Bul funksiyalarining tengligi, komplementi, yig'indisi va ko'paytmasi"
+  function_count: "n-darajali Bul funksiyalari soni 2^(2^n)"
+  boolean_identities: "Bul algebrasining ayniyatlari (3.1.5-jadval)"
+  three_structures: "Bul ifodalari, mulohazalar va to'plamlar — bitta tuzilma"
+  identity_proof: "Ayniyatni boshqa ayniyatlar yordamida isbotlash"
+  dual: "Bul ifodasining duali"
+  duality_principle: "Duallik prinsipi"
+  abstract_boolean_algebra: "Bul algebrasining abstrakt ta'rifi (3.1-ta'rif)"
+  table_to_formula: "Qiymatlar jadvalidan Bul ifodasiga"
+  literal: "Literal"
+  minterm: "Minterm"
+  dnf: "Ko'paytmalar yig'indisi (DNSh)"
+  cnf_maxterm: "Maksterm va yig'indilar ko'paytmasi (KNSh)"
+  functional_completeness: "Funksional to'liqlik"
+  nand_nor: "NAND (|) va NOR (↓) amallari"
+  majority_circuit: "Majoritar funksiya va faqat NAND sxemasi"
+  karnaugh_preview: "Karno xaritasi (dastlabki tanishuv)"
+
+segments:
+  - {id: M03-SEG-01, title: "Kirish: kalit, chiroq va Bul algebrasi", frames: [1, 5], teaches: [switching_circuits], lecture: [M03-L-CH3], objectives: []}
+  - {id: M03-SEG-02, title: "Uchta asosiy amal va ustuvorlik", frames: [6, 8], teaches: [complement, boolean_sum, boolean_product, bool_precedence], lecture: [M03-L-3.1.1, M03-L-EX-3.1-01], objectives: [M03-LO1]}
+  - {id: M03-SEG-03, title: "Bul algebrasi va mulohazalar mantiqi", frames: [9, 9], teaches: [bool_logic_translation], lecture: [M03-L-3.1.1, M03-L-EX-3.1-02, M03-L-EX-3.1-03], objectives: [M03-LO1]}
+  - {id: M03-SEG-04, title: "Bul funksiyasi, qiymatlar jadvali va 3-kub", frames: [10, 11], teaches: [boolean_function, boolean_expression, n_cube], lecture: [M03-L-3.1.2, M03-L-EX-3.1-04, M03-L-TAB-3.1.1, M03-L-EX-3.1-05, M03-L-TAB-3.1.2, M03-L-EX-3.1-06, M03-L-FIG-3.1.1], objectives: [M03-LO2]}
+  - {id: M03-SEG-05, title: "Funksiyalar ustida amallar va 2^(2^n) funksiya", frames: [12, 12], teaches: [function_operations, function_count], lecture: [M03-L-3.1.2, M03-L-TAB-3.1.3, M03-L-EX-3.1-07, M03-L-TAB-3.1.4], objectives: [M03-LO2]}
+  - {id: M03-SEG-06, title: "V-1. Bul amallari va Bul funksiyalari (faqat video)", frames: [13, 14], teaches: [], video_only: true, lecture: [], objectives: [M03-LO1, M03-LO2, M03-LO3]}
+  - {id: M03-SEG-07, title: "Bul algebrasining ayniyatlari", frames: [15, 16], teaches: [boolean_identities], lecture: [M03-L-3.1.3, M03-L-TAB-3.1.5, M03-L-EX-3.1-08, M03-L-TAB-3.1.6], objectives: [M03-LO3]}
+  - {id: M03-SEG-08, title: "Bitta qonun — uchta tuzilma; ayniyatni isbotlash", frames: [17, 18], teaches: [three_structures, identity_proof], lecture: [M03-L-EX-3.1-09, M03-L-EX-3.1-10], objectives: [M03-LO1, M03-LO3]}
+  - {id: M03-SEG-09, title: "Duallik", frames: [19, 19], teaches: [dual, duality_principle], lecture: [M03-L-3.1.4, M03-L-EX-3.1-11, M03-L-EX-3.1-12], objectives: [M03-LO3]}
+  - {id: M03-SEG-10, title: "Bul algebrasining abstrakt ta'rifi", frames: [20, 20], teaches: [abstract_boolean_algebra], lecture: [M03-L-3.1.5, M03-L-DEF-01], objectives: [M03-LO3]}
+  - {id: M03-SEG-11, title: "Jadvaldan formulaga", frames: [21, 23], teaches: [table_to_formula], lecture: [M03-L-3.2, M03-L-3.2.1, M03-L-EX-3.2-13, M03-L-TAB-3.2.1], objectives: [M03-LO4]}
+  - {id: M03-SEG-12, title: "Literal, minterm va DNSh", frames: [24, 24], teaches: [literal, minterm, dnf], lecture: [M03-L-DEF-02, M03-L-EX-3.2-14, M03-L-3.2.1], objectives: [M03-LO4]}
+  - {id: M03-SEG-13, title: "DNSh ni ikki usulda topish; KNSh", frames: [25, 25], teaches: [cnf_maxterm], lecture: [M03-L-EX-3.2-15, M03-L-TAB-3.2.2, M03-L-3.2.1], objectives: [M03-LO4]}
+  - {id: M03-SEG-14, title: "Funksional to'liqlik", frames: [26, 26], teaches: [functional_completeness], lecture: [M03-L-3.2.2], objectives: [M03-LO5]}
+  - {id: M03-SEG-15, title: "NAND va NOR: bitta amal hammasiga yetadi", frames: [27, 28], teaches: [nand_nor], lecture: [M03-L-3.2.2], objectives: [M03-LO5]}
+  - {id: M03-SEG-16, title: "V-2. Ayniyatlar va funksional to'liqlik (faqat video)", frames: [29, 30], teaches: [], video_only: true, lecture: [], objectives: [M03-LO3, M03-LO4, M03-LO5]}
+  - {id: M03-SEG-17, title: "Keys: bank ombori — majoritar sxema va Karno xaritasi", frames: [31, 33], teaches: [majority_circuit, karnaugh_preview], lecture: [], objectives: [M03-LO6]}
+  - {id: M03-SEG-18, title: "V-3. Mintermlar va DNSh (faqat video)", frames: [34, 35], teaches: [], video_only: true, lecture: [], objectives: [M03-LO4]}
+  - {id: M03-SEG-19, title: "Xulosa, nazorat savollari va mustaqil ish", frames: [36, 40], teaches: [], lecture: [], objectives: [M03-LO4, M03-LO5, M03-LO6]}
+slide_example_map: {"1": "3.1", "2": "3.2"}

@@ -37,7 +37,9 @@
     const multi = ex.type === 'multi';
     const name = 'q-' + ex.id;
     const inputs = ex.options.map((o, i) => h('input', { type: multi ? 'checkbox' : 'radio', name, value: i }));
-    const el = h('div', { class: 'opts' }, ex.options.map((o, i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, o.text))));
+    // display order is shuffled deterministically per exercise; values keep the original index
+    const order = ex.shuffle === false ? ex.options.map((_, i) => i) : shuffle(ex.options.map((_, i) => i), seedOf(ex.id));
+    const el = h('div', { class: 'opts' }, order.map((i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, ex.options[i].text))));
     return {
       el,
       check() {
@@ -95,7 +97,10 @@
         if (bad.length) return { ok: false, msg: `Bu masalada ${bad.map((o) => L.SYM[o] || o).join(', ')} amalidan foydalanish mumkin emas.` };
         if ((ex.key.match || 'equivalent') === 'structure') return { ok: L.sameStructure(node, ex.key.answer, ctx.dialect) };
         const col = L.column(node, ex.key.variables, ctx.dialect).map(L.tv);
-        return { ok: col.every((v, i) => v === ex.key.column[i]) };
+        if (!col.every((v, i) => v === ex.key.column[i])) return { ok: false };
+        if (ex.key.form) { const p = L.normalFormProblem(node, ex.key.variables, ex.key.form, ctx.dialect); if (p) return { ok: false, msg: 'Qiymatlar to\'g\'ri, lekin ' + p + '.' }; }
+        if (ex.key.max_literals != null && L.literalCount(node) > ex.key.max_literals) return { ok: false, msg: `Ifoda ekvivalent, lekin hali soddalashtirish mumkin (ko'pi bilan ${ex.key.max_literals} ta harf qatnashishi kerak).` };
+        return { ok: true };
       },
     };
   };
@@ -137,7 +142,7 @@
       if (v in fixed) { env[v] = fixed[v] === 'T'; row.append(h('span', { class: 'var fixed' }, `${v} = ${fixed[v]}`)); return; }
       env[v] = null;
       const b = h('button', { type: 'button', class: 'var' }, `${v} = ?`);
-      b.onclick = () => { env[v] = env[v] === null ? true : !env[v]; b.textContent = `${v} = ${L.tv(env[v])}`; };
+      b.onclick = () => { env[v] = env[v] === null ? true : !env[v]; b.textContent = `${v} = ${ctx.dialect === 'boolean' ? (env[v] ? 1 : 0) : L.tv(env[v])}`; };
       row.append(b);
     });
     return {
@@ -195,7 +200,7 @@
     let order = shuffle(ex.steps.map((_, i) => i), seedOf(ex.id));
     const list = h('ol', { class: 'order' });
     const draw = () => {
-      list.replaceChildren(...order.map((si, pos) => h('li', {},
+      list.replaceChildren(...order.map((si, pos) => h('li', { 'data-si': si },
         h('span', { class: 'md' }, ex.steps[si].text || ('$' + (ex.steps[si].latex || ex.steps[si].expr) + '$')),
         h('span', { class: 'mv' },
           h('button', { type: 'button', disabled: pos === 0 ? 'disabled' : null, onclick: () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; draw(); } }, '↑'),

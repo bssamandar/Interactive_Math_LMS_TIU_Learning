@@ -51,4 +51,6 @@ V-slaydlar (`\ifvideo`) faqat videoda ko'rsatiladi va yakuniy test ularga asosla
 
 ## 7. Notatsiya
 
-Mantiq: `¬ ∧ ∨ ⊕ → ↔`, ustuvorlik ¬ > ∧ > ∨,⊕ > → > ↔; → va ↔ o'ngga assotsiativ; chinlik jadvali T dan boshlanadi (darslik tartibi). Bul algebrasi: `x'`, ko'paytma yonma-yon yozish, `+`, 0/1, satrlar ikkilik tartibda (000 dan).
+Mantiq: `¬ ∧ ∨ ⊕ → ↔`, ustuvorlik ¬ > ∧ > ∨,⊕ > → > ↔; → va ↔ o'ngga assotsiativ; chinlik jadvali T dan boshlanadi (darslik tartibi). Bul algebrasi (`dialect: boolean`, 3-moduldan): `x'` komplement, ko'paytma yonma-yon yozish yoki `·`, `+`, `⊕`, `|` (NAND), `↓` (NOR), 0/1; jadval satrlari ma'ruzadagi kabi 1 dan boshlanadi (111 … 000).
+
+Bul mashqlari uchun qo'shimcha tekshiruvlar: `formula_input` da `form: minterm | maxterm | minterm_sum | maxterm_product` (DNSh/KNSh ko'rinishi), `max_literals` (eng sodda ko'rinish), `dual_of` (dual); `numeric` da `check.kind: value | bool_function_count | minterm_count | symmetric_count`; `mcq/multi` da `dual_options`, `true_rows_options`, `translation_options`, `value_options`; `classify` da `form_items`.

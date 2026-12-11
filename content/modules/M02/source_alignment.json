@@ -1,0 +1,1098 @@
+{
+  "module": "M02",
+  "segments": [
+    {
+      "segment_id": "M02-SEG-01",
+      "lesson_id": "M02-ML-01",
+      "title": "Kirish: nega ekvivalentlik kerak?",
+      "slides": [
+        "M02-S01",
+        "M02-S02",
+        "M02-S03",
+        "M02-S04"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.1"
+      ],
+      "concepts": [],
+      "learning_outcomes": [],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-01-E1",
+        "M02-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-02",
+      "lesson_id": "M02-ML-02",
+      "title": "Tavtologiya, ziddiyat, kontingensiya",
+      "slides": [
+        "M02-S05",
+        "M02-S06",
+        "M02-S07"
+      ],
+      "lecture_refs": [
+        "M02-L-DEF-01",
+        "M02-L-EX-1.1-01",
+        "M02-L-TAB-1.1.1"
+      ],
+      "concepts": [
+        "tautology",
+        "contradiction",
+        "contingency"
+      ],
+      "learning_outcomes": [
+        "M02-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S07",
+          "box": "MISOL 1",
+          "lecture": "M02-L-EX-1.1-01",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-02-E1",
+        "M02-ML-02-E2",
+        "M02-ML-02-E3",
+        "M02-ML-02-E4"
+      ],
+      "components": [
+        "M02-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-03",
+      "lesson_id": "M02-ML-03",
+      "title": "Mantiqiy ekvivalentlik va De Morgan qonunlari",
+      "slides": [
+        "M02-S08",
+        "M02-S09",
+        "M02-S10"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.2",
+        "M02-L-DEF-02",
+        "M02-L-TAB-1.1.2",
+        "M02-L-EX-1.1-02",
+        "M02-L-TAB-1.1.3"
+      ],
+      "concepts": [
+        "logical_equivalence",
+        "de_morgan"
+      ],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S10",
+          "box": "MISOL 2",
+          "lecture": "M02-L-EX-1.1-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-03-E1",
+        "M02-ML-03-E2",
+        "M02-ML-03-E3",
+        "M02-ML-03-E4"
+      ],
+      "components": [
+        "M02-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-04",
+      "lesson_id": "M02-ML-04",
+      "title": "Shartli–dizyunksiya ekvivalentligi va distributivlik",
+      "slides": [
+        "M02-S11",
+        "M02-S12"
+      ],
+      "lecture_refs": [
+        "M02-L-EX-1.1-03",
+        "M02-L-TAB-1.1.4",
+        "M02-L-EX-1.1-04",
+        "M02-L-TAB-1.1.5"
+      ],
+      "concepts": [
+        "conditional_disjunction",
+        "distributive_law",
+        "rows_2n"
+      ],
+      "learning_outcomes": [
+        "M02-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S11",
+          "box": "MISOL 3",
+          "lecture": "M02-L-EX-1.1-03",
+          "exists": true
+        },
+        {
+          "slide": "M02-S12",
+          "box": "MISOL 4",
+          "lecture": "M02-L-EX-1.1-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-04-E1",
+        "M02-ML-04-E2",
+        "M02-ML-04-E3",
+        "M02-ML-04-E4"
+      ],
+      "components": [
+        "M02-IC-03",
+        "M02-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-05",
+      "lesson_id": "M02-ML-05",
+      "title": "Muhim mantiqiy ekvivalentliklar",
+      "slides": [
+        "M02-S13",
+        "M02-S14",
+        "M02-S15"
+      ],
+      "lecture_refs": [
+        "M02-L-TAB-1.1.6",
+        "M02-L-TAB-1.1.7",
+        "M02-L-TAB-1.1.8"
+      ],
+      "concepts": [
+        "equivalence_laws",
+        "generalized_de_morgan"
+      ],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-05-E1",
+        "M02-ML-05-E2",
+        "M02-ML-05-E3",
+        "M02-ML-05-E4"
+      ],
+      "components": [
+        "M02-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-06",
+      "lesson_id": "M02-ML-06",
+      "title": "De Morgan qonunlari bilan inkor yozish",
+      "slides": [
+        "M02-S16",
+        "M02-S17",
+        "M02-S18"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.3",
+        "M02-L-EX-1.1-05"
+      ],
+      "concepts": [
+        "negating_with_de_morgan"
+      ],
+      "learning_outcomes": [
+        "M02-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S18",
+          "box": "MISOL 5",
+          "lecture": "M02-L-EX-1.1-05",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-06-E1",
+        "M02-ML-06-E2",
+        "M02-ML-06-E3",
+        "M02-ML-06-E4"
+      ],
+      "components": [
+        "M02-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-07",
+      "lesson_id": "M02-ML-07",
+      "title": "V-1. Tavtologiya, ziddiyat va De Morgan (faqat video)",
+      "slides": [
+        "M02-S19",
+        "M02-S20"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M02-LO1",
+        "M02-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M02-SEG-08",
+      "lesson_id": "M02-ML-08",
+      "title": "Yangi ekvivalentliklar: qonunlar zanjiri",
+      "slides": [
+        "M02-S21",
+        "M02-S22",
+        "M02-S23",
+        "M02-S24"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.4",
+        "M02-L-EX-1.1-06",
+        "M02-L-EX-1.1-07",
+        "M02-L-EX-1.1-08"
+      ],
+      "concepts": [
+        "substitution_chain",
+        "tautology_by_chain"
+      ],
+      "learning_outcomes": [
+        "M02-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S22",
+          "box": "MISOL 6",
+          "lecture": "M02-L-EX-1.1-06",
+          "exists": true
+        },
+        {
+          "slide": "M02-S23",
+          "box": "MISOL 7",
+          "lecture": "M02-L-EX-1.1-07",
+          "exists": true
+        },
+        {
+          "slide": "M02-S24",
+          "box": "MISOL 8",
+          "lecture": "M02-L-EX-1.1-08",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-08-E1",
+        "M02-ML-08-E2",
+        "M02-ML-08-E3",
+        "M02-ML-08-E4"
+      ],
+      "components": [
+        "M02-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-09",
+      "lesson_id": "M02-ML-09",
+      "title": "V-2. Ekvivalentliklar zanjiri (faqat video)",
+      "slides": [
+        "M02-S25",
+        "M02-S26"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M02-SEG-10",
+      "lesson_id": "M02-ML-10",
+      "title": "Bajariluvchanlik",
+      "slides": [
+        "M02-S27",
+        "M02-S28",
+        "M02-S29"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.5",
+        "M02-L-EX-1.1-09"
+      ],
+      "concepts": [
+        "satisfiability"
+      ],
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M02-S29",
+          "box": "MISOL 9",
+          "lecture": "M02-L-EX-1.1-09",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M02-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-10-E1",
+        "M02-ML-10-E2",
+        "M02-ML-10-E3",
+        "M02-ML-10-E4"
+      ],
+      "components": [
+        "M02-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-11",
+      "lesson_id": "M02-ML-11",
+      "title": "Bajariluvchanlik tatbiqlari: n-ferz masalasi",
+      "slides": [
+        "M02-S30",
+        "M02-S31",
+        "M02-S32"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.6",
+        "M02-L-EX-1.1-10",
+        "M02-L-FIG-1.1.1"
+      ],
+      "concepts": [
+        "sat_applications",
+        "n_queens"
+      ],
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-11-E1",
+        "M02-ML-11-E2",
+        "M02-ML-11-E3",
+        "M02-ML-11-E4"
+      ],
+      "components": [
+        "M02-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-12",
+      "lesson_id": "M02-ML-12",
+      "title": "Sudoku — SAT modeli",
+      "slides": [
+        "M02-S33",
+        "M02-S34"
+      ],
+      "lecture_refs": [
+        "M02-L-EX-1.1-11",
+        "M02-L-FIG-1.1.2"
+      ],
+      "concepts": [
+        "sudoku_model"
+      ],
+      "learning_outcomes": [
+        "M02-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-12-E1",
+        "M02-ML-12-E2",
+        "M02-ML-12-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-13",
+      "lesson_id": "M02-ML-13",
+      "title": "Nega rostlik jadvali yetarli emas? Amaliy keys",
+      "slides": [
+        "M02-S35",
+        "M02-S36"
+      ],
+      "lecture_refs": [
+        "M02-L-1.1.7"
+      ],
+      "concepts": [
+        "sat_complexity"
+      ],
+      "learning_outcomes": [
+        "M02-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-13-E1",
+        "M02-ML-13-E2",
+        "M02-ML-13-E3"
+      ],
+      "components": [
+        "M02-IC-08",
+        "M02-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M02-SEG-14",
+      "lesson_id": "M02-ML-14",
+      "title": "V-3. Bajariluvchanlik va n-ferz (faqat video)",
+      "slides": [
+        "M02-S37",
+        "M02-S38"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M02-LO5",
+        "M02-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M02-SEG-15",
+      "lesson_id": "M02-ML-15",
+      "title": "Xulosa, nazorat savollari va mustaqil ish",
+      "slides": [
+        "M02-S39",
+        "M02-S40",
+        "M02-S41",
+        "M02-S42",
+        "M02-S43"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M02-LO2",
+        "M02-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M02-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M02-ML-15-E1",
+        "M02-ML-15-E2"
+      ],
+      "components": [],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M02-L-1.1",
+        "label": "1.1-§",
+        "title": "Mulohazalar teng kuchliligi",
+        "level": 2
+      },
+      {
+        "id": "M02-L-1.1.1",
+        "label": "1.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.2",
+        "label": "1.1.2",
+        "title": "Mantiqiy teng kuchlilik",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.3",
+        "label": "1.1.3",
+        "title": "De Morgan qonunlaridan foydalanish",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.4",
+        "label": "1.1.4",
+        "title": "Yangi mantiqiy tengkuchliliklar tuzish",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.5",
+        "label": "1.1.5",
+        "title": "Bajariluvchanlik",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.6",
+        "label": "1.1.6",
+        "title": "Bajariluvchanlikning tatbiqlari",
+        "level": 3
+      },
+      {
+        "id": "M02-L-1.1.7",
+        "label": "1.1.7",
+        "title": "Bajariluvchanlik masalalarini yechish",
+        "level": 3
+      },
+      {
+        "id": "M02-L-MSQ-1.1",
+        "label": "1.1 mashqlar",
+        "title": "Mashqlar",
+        "level": 2
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M02-L-DEF-01",
+        "number": "1",
+        "section": "1.1",
+        "subsection": "1.1.1",
+        "text": "Rostlik qiymati qanday bo‘lishidan qat’i nazar, tarkibidagi mulohaza o‘zgaruvchilarning har qanday qiymatida doimo rost bo‘ladigan murakkab mulohaza tavtologiya deb ataladi. Har doim yolg‘on bo‘ladigan murakkab mulohaza ziddiyat (contradiction) deb ataladi. Tavtologiya ham, ziddiyat ham bo‘lmagan murakkab mulohaza esa kontingensiya deb ataladi."
+      },
+      {
+        "id": "M02-L-DEF-02",
+        "number": "2",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "Murakkab mulohazalar $p$ va $q$ mantiqiy ekvivalent deyiladi, agar $p \\leftrightarrow q$ tavtologiya bo‘lsa. $p \\equiv q$ yozuvi $p$ va $q$ mantiqiy ekvivalent ekanligini bildiradi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M02-L-EX-1.1-01",
+        "number": "1",
+        "section": "1.1",
+        "subsection": "1.1.1",
+        "text": "Biz faqat bitta mulohaza o‘zgaruvchi yordamida tavtologiya va ziddiyat misollarini qurishimiz mumkin. T2.1-jadvalda ko‘rsatilgan $p \\lor \\neg p$ va $p \\land \\neg p$ ning rostlik jadvallarini ko‘rib chiqamiz. $p \\lor \\neg p$ har doim rost bo‘lgani uchun u tavtologiyadir. $p \\land \\neg p$ esa har doim yolg‘on bo‘lgani uchun ziddiyatdir."
+      },
+      {
+        "id": "M02-L-EX-1.1-02",
+        "number": "2",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "$\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mantiqiy ekvivalent ekanligini ko‘rsating. Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvallari T2.3-jadvalda keltirilgan. $\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ mulohazalarining rostlik qiymatlari $p$ va $q$ ning barcha mumkin bo‘lgan qiymatlar kombinatsiyalarida bir xil bo‘lganligi sababli, $\\neg(p \\lor q) \\leftrightarrow (\\neg p \\land \\neg q)$ tavtologiya bo‘ladi va bu murakkab mulohazalar mantiqiy ekvivalent hisoblanadi."
+      },
+      {
+        "id": "M02-L-EX-1.1-03",
+        "number": "3",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "$p \\to q$ va $\\neg p \\lor q$ mantiqiy ekvivalent ekanligini ko‘rsating. (Bu shartli–dizyunksiya ekvivalentligi deb ataladi.) Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvali T2.4-jadvalda tuzilgan. $\\neg p \\lor q$ va $p \\to q$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lgani sababli, ular mantiqiy ekvivalentdir."
+      },
+      {
+        "id": "M02-L-EX-1.1-04",
+        "number": "4",
+        "section": "1.1",
+        "subsection": "1.1.2",
+        "text": "$p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ mantiqiy ekvivalent ekanligini ko‘rsating. Bu dizyunksiyaning kon’yunksiyaga nisbatan distributiv qonunidir. Yechim: Ushbu murakkab mulohazalar uchun rostlik jadvali T2.5-jadvalda tuzilgan. $p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning rostlik qiymatlari barcha holatlarda bir xil bo‘lganligi sababli, ular mantiqiy ekvivalentdir."
+      },
+      {
+        "id": "M02-L-EX-1.1-05",
+        "number": "5",
+        "section": "1.1",
+        "subsection": "1.1.3",
+        "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini ifodalang: ``Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” hamda ``Sarvar konsertga boradi yoki Jaloliddin konsertga boradi.” Yechim: $p$ ni ``Sardorning uyali telefoni bor” va $q$ ni ``Sardorning noutbuk kompyuteri bor” deb olaylik. U holda ``Sardorning uyali telefoni bor va uning noutbuk kompyuteri bor” mulohazasi $p \\land q$ ko‘rinishida ifodalanadi. De Morgan qonunlarining birinchisiga ko‘ra, \\[ (p q) p q. \\] Shunday qilib, dastlabki mulohazaning inkori quyidagicha ifodalanadi: ``Sardorning uyali telefoni yo‘q yoki uning noutbuk kompyuteri yo‘q.” Endi $r$ ni ``Sarvar konsertga boradi” va $s$ ni ``Jaloliddin konsertga boradi” deb olaylik. ``Sarvar konsertga boradi yoki Jaloliddin konsertga boradi” mulohazasi $r \\lor s$ ko‘rinishida ifodalanadi. De Morgan qonunlarining ikkinchisiga ko‘ra, \\[ (r s) r s. \\] Demak, dastlabki mulohazaning inkori quyidagicha ifodalanadi: ``Sarvar konsertga bormaydi va Jaloliddin konsertga bormaydi.”"
+      },
+      {
+        "id": "M02-L-EX-1.1-06",
+        "number": "6",
+        "section": "1.1",
+        "subsection": "1.1.4",
+        "text": "$\\neg(p \\to q)$ va $p \\land \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating. Yechim: Bu murakkab mulohazalarning ekvivalentligini rostlik jadvali yordamida ko‘rsatish mumkin (4-misoldagi kabi). Darhaqiqat, buni qilish qiyin emas. Biroq, biz allaqachon ma’lum bo‘lgan mantiqiy ayniyatlardan foydalanib yangi mantiqiy ayniyatlarni qanday hosil qilish mumkinligini ko‘rsatmoqchimiz. Bu, ayniqsa, ko‘p o‘zgaruvchili murakkab mulohazalarning ekvivalentligini aniqlashda amaliy ahamiyatga ega. Shuning uchun, biz ushbu ekvivalentlikni T2.6-jadvaldagi ekvivalentliklardan birma-bir foydalanib, $\\neg(p \\to q)$ dan boshlab $p \\land \\neg q$ ga kelguncha isbotlaymiz. Quyidagi ekvivalentliklar mavjud: (p q) | ( p q) | | (3-misol) | ( p) q | | (De Morgan qonuni) | p q | | (ikki martalik inkor qonuni)."
+      },
+      {
+        "id": "M02-L-EX-1.1-07",
+        "number": "7",
+        "section": "1.1",
+        "subsection": "1.1.4",
+        "text": "$\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ va $\\neg p \\land \\neg q$ mantiqan ekvivalent ekanligini bir qator mantiqiy ekvivalentliklar yordamida ko‘rsating. Yechim: Biz T2.6-jadvaldagi ekvivalentliklardan birma-bir foydalanamiz, $\\neg\\bigl(p \\lor (\\neg p \\land q)\\bigr)$ dan boshlab va $\\neg p \\land \\neg q$ ga kelguncha. (Eslatma: bu ekvivalentlikni rostlik jadvali yordamida ham osonlik bilan ko‘rsatish mumkin.) Quyidagi ekvivalentliklar mavjud: | (p ( p q)) | p ( p q) | | (De Morgan qonuni) | p (( p) q) | | (De Morgan qonuni) | p (p q) | | (ikki martalik inkor qonuni) | ( p p) ( p q) | | (distributiv qonun) | F ( p q) | | (inkor qonuni, chunki p p F) | ( p q) F | | (kommutativlik) | p q | | (ayniyat qonuni, p F p)."
+      },
+      {
+        "id": "M02-L-EX-1.1-08",
+        "number": "8",
+        "section": "1.1",
+        "subsection": "1.1.4",
+        "text": "$(p \\land q) \\to (p \\lor q)$ tavtologiya ekanligini ko‘rsating. Yechim: Ushbu mulohaza tavtologiya ekanligini ko‘rsatish uchun, biz mantiqiy ekvivalentliklardan foydalanib, uning $\\mathrm{T}$ ga mantiqan ekvivalent ekanligini isbotlaymiz. (Eslatma: buni rostlik jadvali yordamida ham ko‘rsatish mumkin.) | (p q) (p q) | (p q) (p q) | | (shartli–dizyunksiya ekvivalentligi) | ( p q) (p q) | | (De Morgan qonuni) | ( p p) ( q q) | | (assots. va kommut.) | T T | | (inkor qonuni, p p T) | T | | (ustunlik qonuni)."
+      },
+      {
+        "id": "M02-L-EX-1.1-09",
+        "number": "9",
+        "section": "1.1",
+        "subsection": "1.1.5",
+        "text": "Quyidagi murakkab mulohazalarning bajariluvchan yoki bajarilmaydigan ekanligini aniqlang: \\[ (p q) (q r) (r p), \\] \\[ (p q r) ( p q r), \\] va \\[ (p q) (q r) (r p) (p q r) ( p q r). \\] Yechilishi: Ushbu masalani yechish uchun rostlik jadvalidan foydalanish o'rniga, biz rostlik qiymatlari ustida mulohaza yuritamiz. E'tibor bering, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ifodasi uchala $p, q$ va $r$ o'zgaruvchilari bir xil rostlik qiymatiga ega bo'lganda rost bo'ladi (1.1-bo'limning 42-mashqiga qarang). Demak, u bajariluvchan (satisfiable), chunki $p, q$ va $r$ uchun uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud. Xuddi shunday, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi $p, q$ va $r$ larning kamida bittasi rost va kamida bittasi yolg'on bo'lganda rost bo'lishiga e'tibor bering (1.1-bo'limning 43-mashqiga qarang). Demak, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ bajariluvchan, chunki uni rost qiladigan kamida bitta rostlik qiymatlari taqsimoti mavjud. Nihoyat, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasi rost bo'lishi uchun, $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p)$ ham, $(p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ham rost bo'lishi shart. Birinchisi rost bo'lishi uchun, uchala o'zgaruvchi bir xil rostlik qiymatiga ega bo'lishi kerak, ikkinchisi rost bo'lishi uchun esa, uchala o'zgaruvchining kamida bittasi rost va kamida bittasi yolg'on bo'lishi lozim. Biroq, bu shartlar ziddiyatlidir. Ushbu kuzatishlardan xulosa qilishimiz mumkinki, $p, q$ va $r$ ga berilgan hech qanday rostlik qiymatlari taqsimoti $(p \\vee \\neg q) \\wedge (q \\vee \\neg r) \\wedge (r \\vee \\neg p) \\wedge (p \\vee q \\vee r) \\wedge (\\neg p \\vee \\neg q \\vee \\neg r)$ ifodasini rost qila olmaydi. Demak, u bajarilmaydigan (unsatisfiable) ifodadir."
+      },
+      {
+        "id": "M02-L-EX-1.1-10",
+        "number": "10",
+        "section": "1.1",
+        "subsection": "1.1.6",
+        "text": "$n$-Ferz masalasi. $n$-ferzlar masalasi $n \\times n$ o‘lchamli shaxmat taxtasiga $n$ ta ferzni shunday joylashtirishni talab qiladi-ki, biror ferz boshqasiga hujum qila olmasin. Bu shuni anglatadiki, hech qaysi ikki ferz bir xil qatorda, bir xil ustunda yoki bir xil diagonalda joylashmasligi kerak. Sakkiz ferz masalasining bir yechimi R_ferz-rasmda ko‘rsatilgan. (Sakkiz ferz masalasi 1848-yilda Max Bezzel tomonidan taklif etilgan va 1850-yilda Franz Nauck tomonidan to‘liq yechilgan. Biz 11.4-bo‘limda yana $n$-ferzlar masalasiga qaytamiz.)"
+      },
+      {
+        "id": "M02-L-EX-1.1-11",
+        "number": "11",
+        "section": "1.1",
+        "subsection": "1.1.6",
+        "text": "Sudoku. Sudoku boshqotirmalari 9 $\\times$ 9 o‘lchamli jadval asosida tuziladi; bu jadval 3 $\\times$ 3 o‘lchamli to‘qqizta kichik kvadratga (bloklarga) bo‘lingan (R_sudoku-rasmga qarang). Har bir boshqotirmada 81 ta katakning ba’zilariga (ular berilganlar deb ataladi) 1, 2, $\\dots$, 9 sonlaridan biri yoziladi, qolgan kataklar esa bo‘sh qoladi. Masala shunday yechiladi-ki, har bir bo‘sh katakka son yoziladi va natijada har bir qator, har bir ustun hamda 3 $\\times$ 3 o‘lchamli to‘qqizta blokning har birida 1 dan 9 gacha bo‘lgan barcha sonlar aynan bir martadan qatnashadi. E’tibor bering, faqat 9 $\\times$ 9 jadval bilan cheklanib qolmasdan, Sudoku boshqotirmalari istalgan musbat butun $n$ uchun $n^2 \\times n^2$ o‘lchamli jadval asosida ham tuzilishi mumkin; bunda jadval $n^2$ ta $n \\times n$ o‘lchamli kichik bloklardan iborat bo‘ladi. Sudoku mashhurligi 1980-yillarga borib taqaladi, u ilk bor Yaponiyada ommalashgan. Sudoku butun dunyoga tarqalishi uchun qariyb 20 yil kerak bo‘ldi, ammo 2005-yilga kelib u global miqyosda ommaviy boshqotirma tusini oldi. “Sudoku” nomi yaponcha suuji wa dokushin ni kagiru iborasining qisqartmasi bo‘lib, “raqamlar yakka qolishi kerak” degan ma’noni anglatadi. Zamonaviy Sudoku o‘yini ehtimol 1970-yillarning oxirida amerikalik boshqotirma yaratuvchisi tomonidan ishlab chiqilgan. Biroq Sudoku g‘oyasining ildizlari undan ham oldinroqqa borib taqaladi; 1890-yillarda fransuz gazetalarida chop etilgan boshqotirmalar zamonaviy Sudoku’ga o‘xshash bo‘lgan, ammo aynan bir xil emas edi."
+      }
+    ],
+    "tables": [
+      {
+        "id": "M02-L-TAB-1.1.1",
+        "number": "1.1.1",
+        "caption": "Tavtologiya va Ziddiyatga Misollar"
+      },
+      {
+        "id": "M02-L-TAB-1.1.2",
+        "number": "1.1.2",
+        "caption": "De Morgan qonunlari"
+      },
+      {
+        "id": "M02-L-TAB-1.1.3",
+        "number": "1.1.3",
+        "caption": "$\\neg(p \\lor q)$ va $\\neg p \\land \\neg q$ uchun rostlik jadvallari"
+      },
+      {
+        "id": "M02-L-TAB-1.1.4",
+        "number": "1.1.4",
+        "caption": "$\\neg p \\lor q$ va $p \\to q$ uchun rostlik jadvallari"
+      },
+      {
+        "id": "M02-L-TAB-1.1.5",
+        "number": "1.1.5",
+        "caption": "$p \\lor (q \\land r)$ va $(p \\lor q) \\land (p \\lor r)$ ning mantiqiy ekvivalentligini ko‘rsatish"
+      },
+      {
+        "id": "M02-L-TAB-1.1.6",
+        "number": "1.1.6",
+        "caption": "Mantiqiy ekvivalentliklar"
+      },
+      {
+        "id": "M02-L-TAB-1.1.7",
+        "number": "1.1.7",
+        "caption": "Shartli mulohazalarga oid mantiqiy ekvivalentliklar"
+      },
+      {
+        "id": "M02-L-TAB-1.1.8",
+        "number": "1.1.8",
+        "caption": "Ikki tomonlama shartli mulohazalarga oid mantiqiy ekvivalentliklar"
+      }
+    ],
+    "figures": [
+      {
+        "id": "M02-L-FIG-1.1.1",
+        "number": "1.1.1",
+        "caption": "Sakkiz ferz masalasining bir yechimi ($p(i,j)$: $i$-qator, $j$-ustun).",
+        "illustration": "illustrations/M02-L-FIG-1.1.1.svg"
+      },
+      {
+        "id": "M02-L-FIG-1.1.2",
+        "number": "1.1.2",
+        "caption": "9 $\\times$ 9 o‘lchamli Sudoku boshqotirmasi.",
+        "illustration": "illustrations/M02-L-FIG-1.1.2.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [
+      {
+        "id": "M02-L-MSQ-1.1-01",
+        "number": 1,
+        "section": "1.1",
+        "text": "Rostlik jadvallari yordamida quyidagi ekvivalentliklarni tekshiring."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-02",
+        "number": 2,
+        "section": "1.1",
+        "text": "$\\neg(\\neg p)$ va $p$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-03",
+        "number": 3,
+        "section": "1.1",
+        "text": "Rostlik jadvallari yordamida kommutativ qonunlarni tekshiring:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-04",
+        "number": 4,
+        "section": "1.1",
+        "text": "Rostlik jadvallari yordamida assotsiativ qonunlarni tekshiring:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-05",
+        "number": 5,
+        "section": "1.1",
+        "text": "Rostlik jadvali yordamida distributiv qonunni tekshiring: $$p \\land (q \\lor r) \\equiv (p \\land q) \\lor (p \\land r).$$"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-06",
+        "number": 6,
+        "section": "1.1",
+        "text": "Rostlik jadvali yordamida birinchi De Morgan qonunini tekshiring: $$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q.$$"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-07",
+        "number": 7,
+        "section": "1.1",
+        "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini toping:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-08",
+        "number": 8,
+        "section": "1.1",
+        "text": "De Morgan qonunlaridan foydalanib, quyidagi mulohazalarning inkorini toping:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-09",
+        "number": 9,
+        "section": "1.1",
+        "text": "Quyidagi murakkab mulohazalar uchun shartli–dizyunksiya ekvivalentligidan foydalanib (3-misol), implikatsiyasiz ekvivalent mulohaza toping:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-10",
+        "number": 10,
+        "section": "1.1",
+        "text": "Quyidagi murakkab mulohazalar uchun shartli–dizyunksiya ekvivalentligidan foydalanib (3-misol), implikatsiyasiz ekvivalent mulohaza toping:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-11",
+        "number": 11,
+        "section": "1.1",
+        "text": "Quyidagi har bir shartli mulohaza tavtologiya ekanligini rostlik jadvali yordamida ko‘rsating:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-12",
+        "number": 12,
+        "section": "1.1",
+        "text": "Quyidagi har bir shartli mulohaza tavtologiya ekanligini rostlik jadvali yordamida ko‘rsating:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-13",
+        "number": 13,
+        "section": "1.1",
+        "text": "11-mashqdagi har bir shartli mulohaza tavtologiya ekanligini shartli mulohaza yolg‘on bo‘lishi uchun uning gipotezasi rost va xulosasi yolg‘on bo‘lishi kerakligi faktidan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-14",
+        "number": 14,
+        "section": "1.1",
+        "text": "12-mashqdagi har bir shartli mulohaza tavtologiya ekanligini yuqoridagi fakt yordamida ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-15",
+        "number": 15,
+        "section": "1.1",
+        "text": "11-mashqdagi har bir shartli mulohaza tavtologiya ekanligini 8-misoldagidek mantiqiy ekvivalentliklar zanjiridan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-16",
+        "number": 16,
+        "section": "1.1",
+        "text": "12-mashqdagi har bir shartli mulohaza tavtologiya ekanligini 8-misoldagidek mantiqiy ekvivalentliklar zanjiridan foydalanib ko‘rsating. (Rostlik jadvalidan foydalanmang.)"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-17",
+        "number": 17,
+        "section": "1.1",
+        "text": "Rostlik jadvallari yordamida yutilish (absorption) qonunlarini tekshiring:"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-18",
+        "number": 18,
+        "section": "1.1",
+        "text": "$\\neg(p \\land (p \\to q)) \\to \\neg q$ tavtologiya ekanligini aniqlang."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-19",
+        "number": 19,
+        "section": "1.1",
+        "text": "$\\neg(p \\land (p \\to q)) \\to p$ tavtologiya ekanligini aniqlang."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-20",
+        "number": 20,
+        "section": "1.1",
+        "text": "*20–35-mashqlarda mulohazalarning mantiqan ekvivalent (yoki ekvivalent emas) ekanligini yoki tavtologiya ekanligini ko‘rsating. Buning uchun rostlik jadvallari yoki ekvivalentliklar zanjiridan foydalaning.*"
+      },
+      {
+        "id": "M02-L-MSQ-1.1-21",
+        "number": 21,
+        "section": "1.1",
+        "text": "$p \\leftrightarrow q$ va $(p \\land q) \\lor (\\neg p \\land \\neg q)$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-22",
+        "number": 22,
+        "section": "1.1",
+        "text": "$\\neg(p \\leftrightarrow q)$ va $p \\leftrightarrow \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-23",
+        "number": 23,
+        "section": "1.1",
+        "text": "$p \\leftrightarrow q$ va $\\neg p \\leftrightarrow \\neg q$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-24",
+        "number": 24,
+        "section": "1.1",
+        "text": "$(p \\leftrightarrow q)$ va $p \\to q$ mantiqan ekvivalent emasligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-25",
+        "number": 25,
+        "section": "1.1",
+        "text": "$(p \\to q)$ va $\\neg p \\lor q$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-26",
+        "number": 26,
+        "section": "1.1",
+        "text": "$(p \\to q) \\land (q \\to r)$ va $p \\to r$ mantiqan ekvivalent emasligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-27",
+        "number": 27,
+        "section": "1.1",
+        "text": "$(p \\to r) \\land (q \\to r)$ va $(p \\lor q) \\to r$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-28",
+        "number": 28,
+        "section": "1.1",
+        "text": "$(p \\to q) \\lor (p \\to r)$ va $p \\to (q \\lor r)$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-29",
+        "number": 29,
+        "section": "1.1",
+        "text": "$(p \\to r) \\lor (q \\to r)$ va $(p \\land q) \\to r$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-30",
+        "number": 30,
+        "section": "1.1",
+        "text": "$\\neg p \\to (q \\to r)$ va $q \\to (p \\lor r)$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-31",
+        "number": 31,
+        "section": "1.1",
+        "text": "$p \\leftrightarrow q$ va $(p \\to q) \\land (q \\to p)$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-32",
+        "number": 32,
+        "section": "1.1",
+        "text": "$\\neg(p \\oplus q)$ va $p \\leftrightarrow q$ mantiqan ekvivalent ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-33",
+        "number": 33,
+        "section": "1.1",
+        "text": "$[(p \\to q) \\land (q \\to r)] \\to (p \\to r)$ tavtologiya ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-34",
+        "number": 34,
+        "section": "1.1",
+        "text": "$(p \\lor q) \\land (\\neg p \\lor r) \\to (q \\lor r)$ tavtologiya ekanligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-35",
+        "number": 35,
+        "section": "1.1",
+        "text": "$(p \\to q) \\to r$ va $p \\to (q \\to r)$ mantiqan ekvivalent emasligini ko‘rsating."
+      },
+      {
+        "id": "M02-L-MSQ-1.1-36",
+        "number": 36,
+        "section": "1.1",
+        "text": "$(p \\land q) \\to r$ va $(p \\to r) \\land (q \\to r)$ mantiqan ekvivalent emasligini ko‘rsating."
+      }
+    ],
+    "images_missing": [
+      "morgan.png",
+      "Augusta.png",
+      "sudoku.png",
+      "sheffer.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M02-S07",
+      "box": "MISOL 1",
+      "lecture": "M02-L-EX-1.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M02-S10",
+      "box": "MISOL 2",
+      "lecture": "M02-L-EX-1.1-02",
+      "exists": true
+    },
+    {
+      "slide": "M02-S11",
+      "box": "MISOL 3",
+      "lecture": "M02-L-EX-1.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M02-S12",
+      "box": "MISOL 4",
+      "lecture": "M02-L-EX-1.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M02-S18",
+      "box": "MISOL 5",
+      "lecture": "M02-L-EX-1.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M02-S22",
+      "box": "MISOL 6",
+      "lecture": "M02-L-EX-1.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M02-S23",
+      "box": "MISOL 7",
+      "lecture": "M02-L-EX-1.1-07",
+      "exists": true
+    },
+    {
+      "slide": "M02-S24",
+      "box": "MISOL 8",
+      "lecture": "M02-L-EX-1.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M02-S29",
+      "box": "MISOL 9",
+      "lecture": "M02-L-EX-1.1-09",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M02-SEG-01",
+      "note": "Dasturdagi if not (a or b) misoli (S03) faqat slaydda; ma'ruzada yo'q."
+    },
+    {
+      "segment": "M02-SEG-06",
+      "note": "S17 (De Morgan tarixi) ma'ruzada izoh (footnote) sifatida berilgan; portret rasmi (morgan.png) yuklanmagan."
+    },
+    {
+      "segment": "M02-SEG-12",
+      "note": "Ma'ruzadagi Sudoku rasmi (sudoku.png) yuklanmagan; slayddagi namuna boshqotirma boshqa (M02-GAP-03)."
+    },
+    {
+      "segment": "M02-SEG-13",
+      "note": "„Aqlli uy” keysi (S36) faqat slaydda."
+    },
+    {
+      "segment": "M02-SEG-15",
+      "note": "Xulosa, nazorat savollari va mustaqil ish (S39–S41) faqat slaydda; ma'ruzada bunday bo'lim yo'q. Mustaqil ishdagi „20–35-mashqlar” ma'ruza faylida 21–36 raqamlangan (M02-NOT-02)."
+    }
+  ]
+}
