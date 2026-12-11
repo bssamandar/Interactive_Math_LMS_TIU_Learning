@@ -1,0 +1,99 @@
+{
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "modules": [
+    {
+      "id": "M01",
+      "week": 1,
+      "title": "Mulohazalar mantig'i va rostlik jadvallari",
+      "status": "ready",
+      "lessons": 18,
+      "exercises": 50,
+      "qa": null
+    },
+    {
+      "id": "M02",
+      "week": 2,
+      "title": "2-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M03",
+      "week": 3,
+      "title": "3-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M04",
+      "week": 4,
+      "title": "4-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M05",
+      "week": 5,
+      "title": "5-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M06",
+      "week": 6,
+      "title": "6-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M07",
+      "week": 7,
+      "title": "7-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M08",
+      "week": 8,
+      "title": "8-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M09",
+      "week": 9,
+      "title": "9-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M10",
+      "week": 10,
+      "title": "10-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M11",
+      "week": 11,
+      "title": "11-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M12",
+      "week": 12,
+      "title": "12-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M13",
+      "week": 13,
+      "title": "13-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M14",
+      "week": 14,
+      "title": "14-mavzu",
+      "status": "pending_sources"
+    },
+    {
+      "id": "M15",
+      "week": 15,
+      "title": "15-mavzu",
+      "status": "pending_sources"
+    }
+  ]
+}

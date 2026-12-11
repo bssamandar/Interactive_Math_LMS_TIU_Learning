@@ -1,0 +1,86 @@
+# Authoring source of truth for module M01. `python tools/build_module.py M01` turns this
+# (together with the original .tex sources) into content/modules/M01/*.json.
+id: M01
+slug: mulohazalar-mantiqi
+week: 1
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Mulohazalar mantig'i va rostlik jadvallari"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: "S.S. Babayev, J.R. Davronov"
+language: uz-Latn
+textbook_sections: ["1.1", "1.2"]
+
+sources:
+  lecture_tex: "1-mavzu_Mulohazalar_mantiqi_tahrirlangan.tex"
+  lecture_pdf: "1-mavzu_Mulohazalar_mantiqi_tahrirlangan.pdf"
+  slides_tex: "1-mavzu_Taqdimot_mulohazalar_mantiqi.tex"
+  slides_text: "1-mavzu_Taqdimot_mulohazalar_mantiqi.pdf.txt"   # text export of the video build PDF
+  slides_pdf: null          # the rendered slides PDF was not supplied for module 1
+  syllabus: null            # not supplied yet
+  textbook_original: null   # not supplied yet (lecture is a translation of the textbook, §1.1–1.2)
+  video_full: null          # owner will upload cut segments
+
+learning_outcomes:
+  - id: M01-LO1
+    text: "Gapning mulohaza ekanligini aniqlaydi va uni mulohazaviy o'zgaruvchilar orqali belgilaydi."
+  - id: M01-LO2
+    text: "¬, ∧, ∨, ⊕, →, ↔ operatorlarining chinlik jadvallarini qo'llaydi."
+  - id: M01-LO3
+    text: "Istalgan murakkab mulohaza uchun ustuvorlik qoidalariga rioya qilib chinlik jadvalini tuzadi."
+  - id: M01-LO4
+    text: "p → q, uning teskarisi, kontrapozitivi va inversiyasini farqlaydi."
+  - id: M01-LO5
+    text: "Bit amallarini bitlar satrlari ustida bajaradi."
+  - id: M01-LO6
+    text: "Tabiiy tildagi gaplarni va tizim talablarini mulohazalar tiliga o'giradi, spetsifikatsiyalar ziddiyatsizligini tekshiradi."
+  - id: M01-LO7
+    text: "Mantiqiy jumboqlar va kombinatorik sxemalarni mulohazalar mantiqi bilan tahlil qiladi."
+
+concepts:
+  proposition: "Mulohaza"
+  truth_value: "Mantiqiy qiymat (T/F)"
+  atomic_compound: "Atomar va murakkab mulohazalar"
+  negation: "Inkor ¬"
+  conjunction: "Konyunksiya ∧"
+  disjunction: "Dizyunksiya ∨ (inklyuziv yoki)"
+  xor: "Eksklyuziv yoki ⊕"
+  implication: "Shartli mulohaza →"
+  implication_phrasing: "p → q ni ifodalash usullari"
+  if_then_programming: "Dasturlashdagi if–then"
+  converse_contrapositive_inverse: "Teskari, kontrapozitiv, inversiya"
+  biconditional: "Bishartli mulohaza ↔"
+  compound_truth_table: "Murakkab mulohazaning chinlik jadvali"
+  precedence: "Operatorlar ustuvorligi"
+  bits: "Bit va Bul o'zgaruvchisi"
+  bitwise_ops: "Bit amallari va bitlar satri"
+  translation: "Tabiiy tilni mantiq tiliga tarjima"
+  system_spec: "Tizim spetsifikatsiyasi"
+  consistency: "Spetsifikatsiyalar ziddiyatsizligi"
+  boolean_search: "Bul qidiruvi"
+  logic_puzzles: "Mantiqiy jumboqlar"
+  knights_knaves: "Ritsarlar va firibgarlar"
+  logic_circuits: "Mantiqiy sxemalar"
+
+# Segments follow the slide deck (video build numbering, S01..S53). The owner cuts the
+# videos; start/end timecodes stay null until a cut file or a timecode list is supplied.
+segments:
+  - {id: M01-SEG-01, title: "Mavzuga kirish: diskret matematika nima va nima uchun kerak", frames: [1, 5], teaches: [], lecture: [M01-L-1.1.1], objectives: []}
+  - {id: M01-SEG-02, title: "Mulohaza nima?", frames: [6, 9], teaches: [proposition, truth_value, atomic_compound], lecture: [M01-L-1.1.2, M01-L-EX-1.1-01, M01-L-EX-1.1-02], objectives: [M01-LO1]}
+  - {id: M01-SEG-03, title: "Inkor (NOT)", frames: [10, 11], teaches: [negation], lecture: [M01-L-DEF-01, M01-L-EX-1.1-03, M01-L-EX-1.1-04, M01-L-TAB-1.1.1], objectives: [M01-LO2]}
+  - {id: M01-SEG-04, title: "Konyunksiya (AND) va dizyunksiya (OR)", frames: [12, 15], teaches: [conjunction, disjunction], lecture: [M01-L-DEF-02, M01-L-DEF-03, M01-L-EX-1.1-05, M01-L-EX-1.1-06, M01-L-EX-1.1-07, M01-L-TAB-1.1.2, M01-L-TAB-1.1.3], objectives: [M01-LO2]}
+  - {id: M01-SEG-05, title: "Eksklyuziv yoki (XOR)", frames: [16, 18], teaches: [xor], lecture: [M01-L-DEF-04, M01-L-EX-1.1-08, M01-L-EX-1.1-09, M01-L-TAB-1.1.4], objectives: [M01-LO2]}
+  - {id: M01-SEG-06, title: "Shartli mulohaza (implikatsiya)", frames: [19, 23], teaches: [implication, implication_phrasing, if_then_programming], lecture: [M01-L-1.1.3, M01-L-DEF-05, M01-L-EX-1.1-10, M01-L-EX-1.1-11, M01-L-TAB-1.1.5], objectives: [M01-LO2, M01-LO6]}
+  - {id: M01-SEG-07, title: "Teskari, kontrapozitiv va inversiya", frames: [24, 25], teaches: [converse_contrapositive_inverse], lecture: [M01-L-EX-1.1-12], objectives: [M01-LO4]}
+  - {id: M01-SEG-08, title: "Bishartli mulohaza (ekvivalentlik)", frames: [26, 27], teaches: [biconditional], lecture: [M01-L-DEF-06, M01-L-EX-1.1-13, M01-L-TAB-1.1.6], objectives: [M01-LO2]}
+  - {id: M01-SEG-09, title: "Murakkab mulohazaning chinlik jadvali va ustuvorlik", frames: [28, 29], teaches: [compound_truth_table, precedence], lecture: [M01-L-1.1.4, M01-L-1.1.5, M01-L-EX-1.1-14, M01-L-TAB-1.1.7, M01-L-TAB-1.1.8], objectives: [M01-LO3]}
+  - {id: M01-SEG-10, title: "Mantiq va bit amallari", frames: [30, 31], teaches: [bits, bitwise_ops], lecture: [M01-L-1.1.6, M01-L-DEF-07, M01-L-EX-1.1-15, M01-L-TAB-1.1.9], objectives: [M01-LO5]}
+  - {id: M01-SEG-11, title: "V-1. Operatorlar, chinlik jadvali va bitlar (faqat video)", frames: [32, 33], teaches: [], video_only: true, lecture: [], objectives: [M01-LO3, M01-LO5]}
+  - {id: M01-SEG-12, title: "Tabiiy tilni mantiq tiliga tarjima qilish", frames: [34, 36], teaches: [translation], lecture: [M01-L-1.2.1, M01-L-1.2.2, M01-L-EX-1.2-01, M01-L-EX-1.2-02], objectives: [M01-LO6]}
+  - {id: M01-SEG-13, title: "Tizim spetsifikatsiyalari va ziddiyatsizlik", frames: [37, 38], teaches: [system_spec, consistency], lecture: [M01-L-1.2.3, M01-L-EX-1.2-03, M01-L-EX-1.2-04, M01-L-EX-1.2-05], objectives: [M01-LO6]}
+  - {id: M01-SEG-14, title: "Bul qidiruvlari", frames: [39, 39], teaches: [boolean_search], lecture: [M01-L-1.2.4, M01-L-EX-1.2-06], objectives: [M01-LO6]}
+  - {id: M01-SEG-15, title: "Mantiqiy jumboqlar", frames: [40, 43], teaches: [logic_puzzles, knights_knaves], lecture: [M01-L-1.2.5, M01-L-EX-1.2-07, M01-L-EX-1.2-08, M01-L-EX-1.2-09], objectives: [M01-LO7]}
+  - {id: M01-SEG-16, title: "Mantiqiy sxemalar", frames: [44, 45], teaches: [logic_circuits], lecture: [M01-L-1.2.6, M01-L-EX-1.2-10, M01-L-FIG-1.2.1, M01-L-FIG-1.2.2], objectives: [M01-LO7]}
+  - {id: M01-SEG-17, title: "V-2. Tatbiqlar: tarjima, spetsifikatsiya, jumboq (faqat video)", frames: [46, 47], teaches: [], video_only: true, lecture: [], objectives: [M01-LO4, M01-LO6, M01-LO7]}
+  - {id: M01-SEG-18, title: "Amaliy keys, xulosa va mustaqil ish", frames: [48, 53], teaches: [], lecture: [], objectives: [M01-LO6]}
+slide_example_map: {"1": "1.1", "2": "1.2"}

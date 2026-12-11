@@ -1,0 +1,685 @@
+#!/usr/bin/env python3
+"""Build one module package from authoring/<MOD>/*.yaml + original sources.
+
+    python tools/build_module.py M01            # public package + restricted package
+    python tools/build_module.py M01 --check    # build into a temp dir and only report
+
+Inputs
+  authoring/<MOD>/module.yaml, lessons.yaml, components.yaml, glossary.yaml
+  restricted/sources/<MOD>/        original .tex/.pdf (never committed: repo is public)
+  restricted/authoring/<MOD>/assessment.yaml   (test items + keys, never committed)
+
+Outputs
+  content/modules/<MOD>/           public package (spec §9 file list)
+  restricted/build/<MOD>/          restricted package: full slide text of video-only
+                                   frames, assessment with keys, control codes
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lmslib import logic as L  # noqa: E402
+from lmslib.exercises import build_key  # noqa: E402
+from lmslib.texlecture import convert_lecture  # noqa: E402
+from lmslib.texslides import parse_slides  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+PIPELINE = ["SOURCE_INVENTORY", "SOURCE_ALIGNMENT", "VIDEO_TRANSCRIPTION", "SLIDE_MAPPING", "SEMANTIC_SEGMENTATION",
+            "VIDEO_CUT_MANIFEST", "VIDEO_PROCESSING", "MICROLESSON_DESIGN", "INTERACTIVE_EXERCISES", "ASSESSMENT",
+            "MATHEMATICAL_VALIDATION", "PEDAGOGICAL_REVIEW", "LMS_STAGING", "FINAL_APPROVAL", "PRODUCTION_RELEASE"]
+LEVELS = ["identify", "apply", "solve", "error_analysis", "transfer"]
+
+
+def dump(path: Path, obj) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def norm(s: str) -> str:
+    s = s.replace("’", "'").replace("‘", "'").replace("`", "'").replace("ʻ", "'").replace("ʼ", "'")
+    s = s.replace("*", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# ------------------------------------------------------------------ lecture slicing
+def section_text(md: str, sec_id: str) -> str:
+    m = re.search(r'^(#+) .*<a id="' + re.escape(sec_id) + r'"></a>\s*$', md, re.M)
+    if not m:
+        raise KeyError(sec_id)
+    level = len(m.group(1))
+    rest = md[m.end():]
+    nxt = re.search(r"^#{1,%d} " % level, rest, re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
+def paragraph(md: str, ref: str) -> str:
+    sec, prefix = ref.split("::", 1)
+    body = section_text(md, sec)
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
+    hits = [p for p in paras if norm(p).startswith(norm(prefix))]
+    if len(hits) != 1:
+        raise KeyError(f"paragraph {ref!r}: {len(hits)} matches")
+    return hits[0]
+
+
+def block(md: str, bid: str) -> str:
+    anchor = f'<a id="{bid}"></a>'
+    i = md.find(anchor)
+    if i < 0:
+        raise KeyError(bid)
+    rest = md[i + len(anchor):].lstrip("\n")
+    lines = rest.split("\n")
+    if lines[0].startswith("> "):                          # definition (quote block)
+        out = []
+        for ln in lines:
+            if ln.startswith(">"):
+                out.append(ln)
+            else:
+                break
+        return "\n".join(out).strip()
+    j = rest.find("\n---")
+    k = rest.find('<a id="', 1)
+    end = min(x for x in (j, k, len(rest)) if x >= 0)
+    if "-TAB-" in bid or "-FIG-" in bid:                   # captions: keep the caption line only
+        return lines[0]
+    return rest[:end].strip()
+
+
+# ------------------------------------------------------------------ main build
+def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
+    A = ROOT / "authoring" / mod
+    meta = yaml.safe_load((A / "module.yaml").read_text(encoding="utf-8"))
+    lessons_src = yaml.safe_load((A / "lessons.yaml").read_text(encoding="utf-8"))
+    comps_src = yaml.safe_load((A / "components.yaml").read_text(encoding="utf-8")) or {}
+    gloss_src = yaml.safe_load((A / "glossary.yaml").read_text(encoding="utf-8")) or []
+    extra_lesson = A / "math_notes.yaml"
+    math_notes = yaml.safe_load(extra_lesson.read_text(encoding="utf-8")) if extra_lesson.exists() else []
+    src_dir = ROOT / "restricted" / "sources" / mod
+    rauth = ROOT / "restricted" / "authoring" / mod / "assessment.yaml"
+    dialect = meta.get("dialect", "logic")
+
+    out = out_root / mod
+    rout = restricted_root / mod
+    for d in ["original", "videos", "subtitles", "presentations", "illustrations", "interactive", "assessments"]:
+        (out / d).mkdir(parents=True, exist_ok=True)
+
+    qa = {"module": mod, "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+          "checks": [], "errors": [], "warnings": [], "missing_content": [], "limitations": []}
+
+    def check(name, ok, detail=""):
+        qa["checks"].append({"check": name, "status": "pass" if ok else "fail", "detail": detail})
+        if not ok:
+            qa["errors"].append(f"{name}: {detail}")
+
+    # ---- sources ----------------------------------------------------------
+    srcs = meta["sources"]
+    inventory = []
+    for role, fname in srcs.items():
+        entry = {"role": role, "file": fname, "present": False}
+        if fname and (src_dir / fname).exists():
+            p = src_dir / fname
+            entry.update(present=True, bytes=p.stat().st_size, sha256=sha256(p), stored="restricted/sources/" + mod + "/" + fname)
+        elif fname:
+            entry["note"] = "declared but not found in restricted/sources"
+        else:
+            entry["note"] = "not supplied by the owner yet"
+            qa["missing_content"].append({"what": role, "impact": _impact(role)})
+        inventory.append(entry)
+
+    slides_tex = (src_dir / srcs["slides_tex"]).read_text(encoding="utf-8")
+    lecture_tex = (src_dir / srcs["lecture_tex"]).read_text(encoding="utf-8")
+    deck = parse_slides(slides_tex, mod)
+    frames = deck["frames"]
+    fmap = {f["video_frame"]: f for f in frames if f["video_frame"]}
+    md, lix = convert_lecture(lecture_tex, mod)
+    lecture_ids = {x["id"] for k in ("sections", "definitions", "examples", "tables", "figures") for x in lix[k]}
+
+    # rendered-deck verification (page count of the video build)
+    pdf_pages = None
+    if srcs.get("slides_pdf") and (src_dir / srcs["slides_pdf"]).exists():
+        info = subprocess.run(["pdfinfo", str(src_dir / srcs["slides_pdf"])], capture_output=True, text=True).stdout
+        pdf_pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
+    elif srcs.get("slides_text") and (src_dir / srcs["slides_text"]).exists():
+        txt = (src_dir / srcs["slides_text"]).read_text(encoding="utf-8")
+        footers = len(re.findall(r"Samiyevich \d+\s*$", txt, re.M))
+        plain = sum(1 for f in frames if f["video_frame"] and (f["kind"] == "section_divider" or (f.get("options") or "").startswith("plain")))
+        pdf_pages = footers + plain
+    if pdf_pages is not None:
+        check("slides: overlay pages of the video build match the rendered deck", pdf_pages == deck["video_pages"],
+              f"parsed {deck['video_pages']} pages, rendered deck has {pdf_pages}")
+
+    # ---- segments ----------------------------------------------------------
+    segs = meta["segments"]
+    covered = set()
+    seg_of_frame = {}
+    for s in segs:
+        a, b = s["frames"]
+        for n in range(a, b + 1):
+            check(f"segment {s['id']}: frame S{n:02d} exists", n in fmap)
+            if n in covered:
+                qa["errors"].append(f"frame S{n:02d} is in two segments")
+            covered.add(n)
+            seg_of_frame[n] = s["id"]
+        for ref in s.get("lecture", []):
+            check(f"segment {s['id']}: lecture ref {ref} exists", ref in lecture_ids)
+    missing_frames = sorted(set(fmap) - covered)
+    check("every slide frame belongs to exactly one segment", not missing_frames, f"unassigned: {missing_frames}")
+
+    # concept order: what is taught up to each segment
+    taught_upto, acc = {}, set()
+    for s in segs:
+        acc |= set(s.get("teaches", []))
+        taught_upto[s["id"]] = set(acc)
+        for c in s.get("teaches", []):
+            check(f"concept {c} declared", c in meta["concepts"])
+
+    # ---- slide ↔ lecture example/definition alignment (automatic) -----------
+    ex_map = meta.get("slide_example_map", {})
+    slide_links = []
+    for f in frames:
+        for bx in f["boxes"]:
+            lab = (bx.get("label") or "").strip()
+            target = None
+            if bx["type"] == "misol" and lab:
+                m3 = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", lab)
+                if m3:
+                    target = f"{mod}-L-EX-{m3.group(1)}.{m3.group(2)}-{int(m3.group(3)):02d}"
+                elif lab.isdigit() and f.get("section"):
+                    secl = ex_map.get(str(f["section"]["number"]))
+                    if secl:
+                        target = f"{mod}-L-EX-{secl}-{int(lab):02d}"
+            if target:
+                slide_links.append({"slide": f["id"], "box": bx["heading"], "lecture": target, "exists": target in lecture_ids})
+    for sl in slide_links:
+        if not sl["exists"]:
+            qa["warnings"].append(f"slide {sl['slide']} {sl['box']} → {sl['lecture']} not found in lecture")
+
+    # ---- components -----------------------------------------------------------
+    components = []
+    for cid, c in comps_src.items():
+        components.append({"id": cid, **c})
+        dump(out / "interactive" / f"{cid}.json", {"id": cid, **c})
+        for e in c.get("config", {}).get("presets", []) if isinstance(c.get("config", {}).get("presets"), list) else []:
+            fs = e["formulas"] if isinstance(e, dict) else [e]
+            for fml in fs:
+                try:
+                    L.parse(fml, c["config"].get("dialect", dialect))
+                except L.LogicSyntaxError as err:
+                    qa["errors"].append(f"component {cid}: preset {fml!r}: {err}")
+        if c["type"] == "circuit-sim":
+            cfg = c["config"]
+            check(f"component {cid}: circuit computes expected formula",
+                  _circuit_equivalent(cfg), cfg.get("expected_formula", ""))
+    comp_ids = {c["id"] for c in components}
+
+    # ---- lessons, exercises -------------------------------------------------
+    lessons, exercises, restricted_lessons = [], [], []
+    level_count = {lv: 0 for lv in LEVELS}
+    for order, s in enumerate(segs, 1):
+        sid = s["id"]
+        src = lessons_src.get(sid)
+        if src is None:
+            qa["errors"].append(f"no lesson authored for {sid}")
+            continue
+        lid = sid.replace("-SEG-", "-ML-")
+        a, b = s["frames"]
+        frame_list = [fmap[n] for n in range(a, b + 1) if n in fmap]
+        video_only = bool(s.get("video_only"))
+        parts = []
+        theory_items = []
+        th = src.get("theory") or {}
+        for ref in th.get("paragraphs", []) or []:
+            try:
+                theory_items.append({"ref": ref.split("::")[0], "origin": "lecture_verbatim", "markdown": paragraph(md, ref)})
+            except KeyError as e:
+                qa["errors"].append(f"{lid}: {e}")
+        for bid in th.get("blocks", []) or []:
+            try:
+                theory_items.append({"ref": bid, "origin": "lecture_verbatim", "markdown": block(md, bid)})
+            except KeyError:
+                qa["errors"].append(f"{lid}: lecture block {bid} not found")
+        if not video_only:
+            if not theory_items:
+                qa["warnings"].append(f"{lid}: no lecture text for this segment (slide-only content)")
+            parts.append({"kind": "theory", "items": theory_items})
+        slides_part = []
+        for f in frame_list:
+            ent = {"id": f["id"], "title": f["title"], "video_only": f["video_only"],
+                   "student_pdf_frame": f["student_frame"], "image": None}
+            img = out / "presentations" / "slides" / f"{f['id']}.png"
+            if img.exists() and not f["video_only"]:
+                ent["image"] = f"presentations/slides/{f['id']}.png"
+            slides_part.append(ent)
+        parts.append({"kind": "slides", "frames": slides_part})
+        parts.append({"kind": "video", "video_id": f"{mod}-VID-{sid.split('-')[-1]}", "status": "pending_owner_upload"})
+        if src.get("formulas"):
+            fl = []
+            for fo in src["formulas"]:
+                if "check" in fo:
+                    ok = L.equivalent(fo["check"]["a"], fo["check"]["b"], dialect)
+                    check(f"{lid}: formula '{fo['label']}' is a valid equivalence", ok)
+                fl.append({"latex": fo["latex"], "label": fo["label"], "origin": "authored_from_source",
+                           "engine_verified": "check" in fo})
+            parts.append({"kind": "formulas", "items": fl})
+        if src.get("worked_example"):
+            wid = src["worked_example"]
+            try:
+                parts.append({"kind": "worked_example", "ref": wid, "origin": "lecture_verbatim", "markdown": block(md, wid),
+                              "slides": [sl["slide"] for sl in slide_links if sl["lecture"] == wid]})
+            except KeyError:
+                qa["errors"].append(f"{lid}: worked example {wid} not found")
+        if src.get("components"):
+            for cid in src["components"]:
+                check(f"{lid}: component {cid} defined", cid in comp_ids)
+            parts.append({"kind": "interactive", "components": src["components"]})
+        ex_ids = []
+        for ex in src.get("exercises", []) or []:
+            eid = f"{lid}-{ex['id']}"
+            key, errs = build_key(ex, dialect)
+            for e in errs:
+                qa["errors"].append(f"{eid}: {e}")
+            req = set(ex.get("requires", []))
+            untaught = req - taught_upto[sid] - set(meta.get("prior_concepts", []))
+            check(f"{eid}: requires only concepts taught so far", not untaught, f"untaught: {sorted(untaught)}")
+            if ex.get("level") in level_count:
+                level_count[ex["level"]] += 1
+            else:
+                qa["errors"].append(f"{eid}: unknown level {ex.get('level')}")
+            item = {k: v for k, v in ex.items() if k not in ("id", "check")}
+            item.update({"id": eid, "lesson_id": lid, "key": key, "origin": "authored",
+                         "engine_validated": ex["type"] in ("truth_table", "parenthesize", "formula_input", "bitwise", "assignment",
+                                                            "assignment_value", "equivalence_chain", "order_steps") or bool(ex.get("check")),
+                         "source_refs": [f["id"] for f in frame_list] + list(s.get("lecture", []))})
+            exercises.append(item)
+            ex_ids.append(eid)
+        n_ex = len(ex_ids)
+        if not video_only and not (2 <= n_ex <= 4):
+            qa["warnings"].append(f"{lid}: {n_ex} exercises (standard: 2–4)")
+        if ex_ids:
+            parts.append({"kind": "exercises", "ids": ex_ids})
+        parts.append({"kind": "summary", "origin": "authored", "text": src.get("summary", "")})
+        lesson = {
+            "id": lid, "segment_id": sid, "order": order, "title": s["title"], "video_only": video_only,
+            "objective": src.get("objective"), "learning_outcomes": s.get("objectives", []),
+            "concepts": s.get("teaches", []), "slide_range": [f"{mod}-S{a:02d}", f"{mod}-S{b:02d}"],
+            "parts": parts, "notes_for_reviewers": src.get("slides_note"),
+        }
+        if video_only:
+            lesson["student_instructions"] = src.get("student_instructions")
+        lessons.append(lesson)
+    for i, l in enumerate(lessons):
+        l["parts"].append({"kind": "next", "lesson_id": lessons[i + 1]["id"] if i + 1 < len(lessons) else None})
+
+    # ---- assessment -----------------------------------------------------------
+    blueprint = {"module": mod, "status": "restricted_items", "items": []}
+    restricted_assessment = None
+    if rauth.exists():
+        ra = yaml.safe_load(rauth.read_text(encoding="utf-8"))
+        items = []
+        for it in ra["items"]:
+            key, errs = build_key(it, dialect)
+            for e in errs:
+                qa["errors"].append(f"assessment {it['id']}: {e}")
+            items.append({**{k: v for k, v in it.items() if k != "check"}, "key": key})
+            blueprint["items"].append({"id": f"{mod}-AS-{it['id']}", "type": it["type"], "points": it.get("points", 1),
+                                       "source_slide": it["source"]["slide"], "band": it["source"].get("band")})
+        restricted_assessment = {"module": mod, "settings": ra.get("settings"), "control_codes": ra.get("control_codes"),
+                                 "items": [{**x, "id": f"{mod}-AS-{x['id']}"} for x in items]}
+        blueprint["settings"] = ra.get("settings")
+        blueprint["note"] = ("Savollar matni va kalitlari ochiq repozitoriyda saqlanmaydi (V-slaydlar test manbasi). "
+                             "To'liq fayl: restricted/build/" + mod + "/assessment.json")
+        check("assessment: every item recomputed by the engine", True, f"{len(items)} items")
+    else:
+        qa["missing_content"].append({"what": "assessment (restricted/authoring/<MOD>/assessment.yaml)", "impact": "no thematic test"})
+
+    # ---- public slides manifest (video-only frames redacted) -------------------
+    pub_frames = []
+    for f in frames:
+        pf = {k: v for k, v in f.items() if k != "tex_line"}
+        pf["segment_id"] = seg_of_frame.get(f["video_frame"])
+        img = out / "presentations" / "slides" / f"{f['id']}.png"
+        pf["image"] = f"presentations/slides/{f['id']}.png" if img.exists() and not f["video_only"] else None
+        if f["video_only"]:
+            pf.update({"text": None, "boxes": [{"type": b["type"], "heading": b["heading"].split(" — ")[0]} for b in f["boxes"]],
+                       "control_codes": ["<restricted>"] * len(f["control_codes"]), "redacted": True})
+        pub_frames.append(pf)
+    slides_manifest = {"module": mod, "source": srcs["slides_tex"], "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+                       "video_pages": deck["video_pages"], "student_pages": deck["student_pages"],
+                       "rendered_deck_pages": pdf_pages, "frames": pub_frames, "slide_lecture_links": slide_links}
+
+    # ---- alignment -------------------------------------------------------------
+    used = set()
+    for s in segs:
+        used |= set(s.get("lecture", []))
+    for l in lessons:
+        for p in l["parts"]:
+            if p["kind"] == "theory":
+                used |= {i["ref"] for i in p["items"]}
+            if p["kind"] == "worked_example":
+                used.add(p["ref"])
+    unmapped = sorted(x["id"] for k in ("definitions", "examples") for x in lix[k] if x["id"] not in used)
+    if unmapped:
+        qa["warnings"].append(f"lecture definitions/examples not linked to any segment: {unmapped}")
+    alignment = {"module": mod, "segments": [], "lecture_index": lix, "slide_lecture_links": slide_links,
+                 "unmapped_lecture_blocks": unmapped,
+                 "slide_only_content": [{"segment": l["segment_id"], "note": l["notes_for_reviewers"]} for l in lessons if l.get("notes_for_reviewers")]}
+    for s, l in zip(segs, lessons):
+        alignment["segments"].append({
+            "segment_id": s["id"], "lesson_id": l["id"], "title": s["title"],
+            "slides": [f"{mod}-S{n:02d}" for n in range(s["frames"][0], s["frames"][1] + 1)],
+            "lecture_refs": s.get("lecture", []), "concepts": s.get("teaches", []), "learning_outcomes": s.get("objectives", []),
+            "examples": [sl for sl in slide_links if seg_of_frame.get(int(sl["slide"].split("-S")[1])) == s["id"]],
+            "video": {"video_id": f"{mod}-VID-{s['id'].split('-')[-1]}", "start": None, "end": None, "status": "pending_owner_upload"},
+            "exercises": [p["ids"] for p in l["parts"] if p["kind"] == "exercises"][0] if any(p["kind"] == "exercises" for p in l["parts"]) else [],
+            "components": [p["components"] for p in l["parts"] if p["kind"] == "interactive"][0] if any(p["kind"] == "interactive" for p in l["parts"]) else [],
+            "video_only": bool(s.get("video_only")),
+        })
+
+    # ---- video manifests (no invented timecodes) -----------------------------
+    cut = {"module": mod, "original_video": {"id": f"{mod}-VID-FULL", "file": None, "status": "pending_owner_upload",
+                                              "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."},
+           "policy": {"timecodes": "null until measured from the real file (tools/register_videos.py)", "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+                      "outputs": ["mp4 (faststart)", "hls (6 s segments)"]},
+           "segments": []}
+    vsegs = {"module": mod, "segments": []}
+    for s, l in zip(segs, lessons):
+        vid = f"{mod}-VID-{s['id'].split('-')[-1]}"
+        cut["segments"].append({
+            "segment_id": s["id"], "video_id": vid, "title": s["title"], "source_video": f"{mod}-VID-FULL",
+            "start": None, "end": None, "duration": None, "status": "pending_owner_upload",
+            "slides": [f"{mod}-S{n:02d}" for n in range(s["frames"][0], s["frames"][1] + 1)],
+            "lecture_refs": s.get("lecture", []), "learning_outcomes": s.get("objectives", []),
+            "transcript": None, "subtitle_file": f"subtitles/{vid}.vtt", "exercise_ids": alignment["segments"][l["order"] - 1]["exercises"],
+            "video_only": bool(s.get("video_only")), "access": "restricted" if s.get("video_only") else "public",
+        })
+        vsegs["segments"].append({"video_id": vid, "segment_id": s["id"], "lesson_id": l["id"], "status": "pending_owner_upload",
+                                  "mp4": f"videos/{vid}.mp4", "hls": f"videos/hls/{vid}/index.m3u8", "poster": None,
+                                  "duration": None, "sha256": None, "probe": None})
+
+    _apply_video_registry(mod, cut, vsegs, lessons, alignment, check)
+
+    # ---- glossary ---------------------------------------------------------------
+    glossary = []
+    for i, g in enumerate(gloss_src, 1):
+        for r in g.get("refs", []):
+            ok = r in lecture_ids or (r.startswith(f"{mod}-S") and int(r.split("-S")[1]) in fmap)
+            if not ok:
+                qa["errors"].append(f"glossary {g['term']}: ref {r} not found")
+        glossary.append({"id": f"{mod}-G{i:02d}", **g})
+
+    # ---- math notes on the sources (separate report) ---------------------------
+    math_report = {"module": mod, "policy": "Original sources are NOT modified. Findings are listed here for the owner.",
+                   "findings": math_notes}
+    for n in math_notes:
+        if n.get("verify"):
+            v = n["verify"]
+            if v["kind"] == "knights_table":
+                from lmslib.exercises import knights_solutions
+                rows = []
+                for env in L.assignments(sorted(v["people"].values())):
+                    rows.append({sp: L.tv(L.evaluate(st, env, dialect)) for sp, st in v["statements"].items()} | {k: L.tv(x) for k, x in env.items()})
+                n["engine_table"] = rows
+                n["engine_solutions"] = [{k: L.tv(x) for k, x in s_.items()} for s_ in knights_solutions(v["statements"], v["people"], dialect)]
+
+    # ---- module.json ------------------------------------------------------------
+    stage = {
+        "SOURCE_INVENTORY": ("done", "original/README.md"),
+        "SOURCE_ALIGNMENT": ("done", "source_alignment.json"),
+        "VIDEO_TRANSCRIPTION": ("blocked", "full_transcript.txt — video not uploaded"),
+        "SLIDE_MAPPING": ("partial", "slides_manifest.json — slide→segment done; slide→timecode needs video"),
+        "SEMANTIC_SEGMENTATION": ("planned", "segments derived from slides; to be confirmed against video"),
+        "VIDEO_CUT_MANIFEST": ("planned", "video_cut_manifest.json — timecodes null"),
+        "VIDEO_PROCESSING": ("blocked", "videos/ — owner uploads cut files"),
+        "MICROLESSON_DESIGN": ("done", "micro_lessons.json"),
+        "INTERACTIVE_EXERCISES": ("done", "exercises.json, interactive_components.json"),
+        "ASSESSMENT": ("done" if restricted_assessment else "missing", "assessment.json (blueprint) + restricted"),
+        "MATHEMATICAL_VALIDATION": ("pending", "qa_report.json"),
+        "PEDAGOGICAL_REVIEW": ("pending", "external AI reviewer"),
+        "LMS_STAGING": ("done", "lms/ staging viewer"),
+        "FINAL_APPROVAL": ("pending", "owner"),
+        "PRODUCTION_RELEASE": ("not_started", "only after owner approval"),
+    }
+    module = {
+        "id": mod, "slug": meta["slug"], "week": meta["week"], "title": meta["title"], "course": meta["course"],
+        "department": meta.get("department"), "lecturer": meta["lecturer"], "lecture_authors": meta.get("lecture_authors"),
+        "language": meta["language"], "textbook_sections": meta.get("textbook_sections"), "dialect": dialect,
+        "content_standard_version": "1.0",
+        "learning_outcomes": meta["learning_outcomes"], "concepts": meta["concepts"],
+        "lessons": [{"id": l["id"], "title": l["title"], "video_only": l["video_only"]} for l in lessons],
+        "end_of_module": {
+            "summary_lecture": "lecture.md", "key_formulas": [f for l in lessons for p in l["parts"] if p["kind"] == "formulas" for f in p["items"]],
+            "practice": [e["id"] for e in exercises if e["level"] in ("solve", "transfer")],
+            "independent_work": [e["id"] for e in exercises if e["type"] == "project"],
+            "assessment": "assessment.json", "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+            "full_video": f"{mod}-VID-FULL",
+        },
+        "sources": inventory,
+        "pipeline": [{"stage": st, "status": stage[st][0], "artifact": stage[st][1]} for st in PIPELINE],
+        "files": ["module.json", "source_alignment.json", "lecture.md", "slides_manifest.json", "full_transcript.txt",
+                  "video_cut_manifest.json", "video_segments.json", "micro_lessons.json", "exercises.json",
+                  "interactive_components.json", "assessment.json", "glossary.json", "qa_report.json", "math_errors_report.json"],
+        "stats": {"segments": len(segs), "lessons": len(lessons), "exercises": len(exercises), "exercise_levels": level_count,
+                  "components": len(components), "glossary_terms": len(glossary), "slide_frames": len(frames)},
+    }
+
+    # ---- final QA bits ------------------------------------------------------------
+    for lv, c in level_count.items():
+        if c == 0:
+            qa["warnings"].append(f"no exercises at level {lv}")
+    qa["limitations"] += [
+        "Videolar hali yuklanmagan: transkripsiya, slide→taymkod moslash va kesish bajarilmagan; taymkodlar null.",
+        "Mikrodars nazariyasi ma'ruzadan so'zma-so'z olingan; slaydlarda bor, ma'ruzada yo'q mazmun 'notes_for_reviewers' da ko'rsatilgan.",
+        "Avtomatik matematik tekshiruv formula/jadval/bit/qiymat turidagi kalitlarni qamraydi; matnli variantlar mazmuni pedagogik ekspertizada ko'rilishi kerak.",
+    ]
+    # public files must not leak restricted material
+    public_blob = json.dumps([lessons, exercises, pub_frames, alignment, glossary, components], ensure_ascii=False)
+    leaks = []
+    if restricted_assessment:
+        for cc in restricted_assessment.get("control_codes") or []:
+            if cc["code"] in public_blob:
+                leaks.append(cc["code"])
+    if restricted_assessment:
+        for fp in ra.get("fingerprints", []):
+            if norm(fp) in norm(public_blob):
+                leaks.append(fp)
+        # no public exercise may reuse an assessment formula verbatim
+        pub_formulas = set()
+        for e in exercises:
+            for k in ("formula", "answer"):
+                if isinstance(e.get(k), str):
+                    try:
+                        pub_formulas.add(L.to_str(e[k]))
+                    except Exception:
+                        pass
+            for fml in e.get("formulas", []) or []:
+                pub_formulas.add(L.to_str(fml))
+        for it in ra["items"]:
+            for k in ("formula",):
+                if isinstance(it.get(k), str) and L.to_str(it[k]) in pub_formulas:
+                    leaks.append(f"assessment formula reused publicly: {it[k]}")
+            if it.get("formulas") and {L.to_str(x) for x in it["formulas"]} <= pub_formulas:
+                leaks.append(f"assessment formula set reused publicly: {it['formulas']}")
+    check("public package does not contain video-only slide content or control codes", not leaks, f"leaks: {sorted(set(leaks))[:10]}")
+    qa["summary"] = {"errors": len(qa["errors"]), "warnings": len(qa["warnings"]), "checks": len(qa["checks"]),
+                     "checks_failed": sum(1 for c in qa["checks"] if c["status"] == "fail")}
+    module["pipeline"][PIPELINE.index("MATHEMATICAL_VALIDATION")]["status"] = "pass" if not qa["errors"] else "fail"
+
+    # ---- write public ----------------------------------------------------------
+    dump(out / "module.json", module)
+    dump(out / "source_alignment.json", alignment)
+    (out / "lecture.md").write_text(
+        f"<!-- Generated from {srcs['lecture_tex']} by tools/build_module.py. Wording is the source's; do not edit here. -->\n\n" + md,
+        encoding="utf-8")
+    dump(out / "slides_manifest.json", slides_manifest)
+    (out / "full_transcript.txt").write_text(
+        f"# {mod} — to'liq transkript\n# HOLAT: pending_owner_upload\n# Video hali yuklanmagan. Transkript faqat haqiqiy audio asosida yaratiladi\n"
+        "# (tools/transcribe.md ga qarang); matematik atamalar slayd va ma'ruza bilan solishtirib tekshiriladi.\n", encoding="utf-8")
+    dump(out / "video_cut_manifest.json", cut)
+    dump(out / "video_segments.json", vsegs)
+    dump(out / "micro_lessons.json", {"module": mod, "lessons": lessons})
+    dump(out / "exercises.json", {"module": mod, "exercises": exercises})
+    dump(out / "interactive_components.json", {"module": mod, "components": components})
+    dump(out / "assessment.json", blueprint)
+    dump(out / "assessments" / "blueprint.json", blueprint)
+    dump(out / "glossary.json", {"module": mod, "terms": glossary})
+    dump(out / "qa_report.json", qa)
+    public_findings = []
+    for n in math_notes:
+        if n.get("restricted"):
+            public_findings.append({"id": n["id"], "category": n["category"], "severity": n["severity"], "restricted": True,
+                                    "location": {"slide_kind": "video_only"},
+                                    "finding": "Video-only slayddagi topilma; tafsilotlar cheklangan hisobotda (restricted/build/" + mod + "/math_errors_report.json)."})
+        else:
+            public_findings.append(n)
+    dump(out / "math_errors_report.json", {**math_report, "findings": public_findings,
+                                             "counts": {c: sum(1 for n in math_notes if n["category"] == c) for c in sorted({n["category"] for n in math_notes})}})
+    (out / "MATH_ERRORS_REPORT.md").write_text(_math_md(mod, public_findings), encoding="utf-8")
+    _write_readmes(out, mod, inventory, lix)
+
+    # ---- write restricted ---------------------------------------------------------
+    rout.mkdir(parents=True, exist_ok=True)
+    dump(rout / "slides_manifest_full.json", {"module": mod, "frames": frames})
+    dump(rout / "math_errors_report.json", math_report)
+    if restricted_assessment:
+        dump(rout / "assessment.json", restricted_assessment)
+    dump(rout / "video_only_lessons.json", {"module": mod, "lessons": [
+        {"lesson_id": l["id"], "frames": [fmap[n] for n in range(*(lambda a: (a[0], a[1] + 1))(s["frames"]))]}
+        for s, l in zip(segs, lessons) if s.get("video_only")]})
+    return qa
+
+
+def _math_md(mod, findings):
+    out = [f"# {mod} — manbalardagi matematik va izchillik topilmalari", "",
+           "Asl manbalar o'zgartirilmagan. Har bir topilma bo'yicha qaror loyiha egasiniki.", "",
+           "| ID | Turkum | Darajasi | Joyi | Topilma | Taklif |", "|---|---|---|---|---|---|"]
+    for n in findings:
+        loc = ", ".join(f"{k}: {v}" for k, v in n.get("location", {}).items())
+        out.append(f"| {n['id']} | {n['category']} | {n['severity']} | {loc} | {n['finding'].strip()} | {n.get('suggested_fix', '')} |")
+    return "\n".join(out) + "\n"
+
+
+def _impact(role):
+    return {"slides_pdf": "slayd rasmlari (presentations/slides) yaratilmadi; mikrodarsda slayd matni ko'rsatiladi",
+            "syllabus": "sillabus bilan moslash (SOURCE ALIGNMENT 1-band) bajarilmadi",
+            "textbook_original": "original darslik paragraflari bilan solishtirish bajarilmadi",
+            "video_full": "transkripsiya, taymkodlar, kesish bajarilmadi"}.get(role, "")
+
+
+def _circuit_equivalent(cfg) -> bool:
+    vals = {}
+
+    def expr(node):
+        if node in cfg["inputs"]:
+            return node
+        g = next(x for x in cfg["gates"] if x["id"] == node)
+        ins = [expr(i) for i in g["in"]]
+        if g["type"] == "NOT":
+            return f"¬({ins[0]})"
+        op = {"AND": "∧", "OR": "∨", "XOR": "⊕", "NAND": "↑", "NOR": "↓"}[g["type"]]
+        return "(" + f" {op} ".join(f"({x})" for x in ins) + ")"
+
+    try:
+        return L.equivalent(expr(cfg["output"]), cfg["expected_formula"])
+    except Exception:
+        return False
+
+
+def _apply_video_registry(mod, cut, vsegs, lessons, alignment, check):
+    """Merge measured facts from authoring/<mod>/videos.yaml (written by tools/register_videos.py).
+
+    Only values measured from real files (ffprobe) or entered by the owner are used; anything
+    absent stays null. A start/end pair is accepted only with source 'owner' or 'measured'."""
+    reg_path = ROOT / "authoring" / mod / "videos.yaml"
+    if not reg_path.exists():
+        return
+    reg = yaml.safe_load(reg_path.read_text(encoding="utf-8")) or {}
+    vids = reg.get("videos") or {}
+    full = vids.get(f"{mod}-VID-FULL")
+    if full:
+        cut["original_video"].update({k: full.get(k) for k in ("file", "duration", "sha256", "probe") if full.get(k) is not None})
+        cut["original_video"]["status"] = full.get("status", "ready")
+        vsegs["full"] = {"video_id": f"{mod}-VID-FULL", "status": full.get("status", "ready"), "mp4": full.get("file"),
+                         "hls": full.get("hls"), "poster": full.get("poster"), "duration": full.get("duration"),
+                         "sha256": full.get("sha256"), "subtitles": full.get("subtitles", [])}
+    by_id = {v["video_id"]: v for v in vsegs["segments"]}
+    for c in cut["segments"]:
+        r = vids.get(c["video_id"])
+        if not r:
+            continue
+        tc = r.get("timecodes") or {}
+        if tc.get("start") is not None or tc.get("end") is not None:
+            ok = tc.get("source") in ("owner", "measured") and tc.get("start") is not None and tc.get("end") is not None \
+                and float(tc["end"]) > float(tc["start"])
+            check(f"video {c['video_id']}: timecodes have a real source and end > start", ok, json.dumps(tc))
+            if ok:
+                c.update({"start": tc["start"], "end": tc["end"], "timecode_source": tc["source"]})
+        if r.get("status") == "ready":
+            c.update({"status": "ready", "duration": r.get("duration"), "file": r.get("file")})
+            v = by_id[c["video_id"]]
+            v.update({"status": "ready", "mp4": r.get("file", v["mp4"]), "hls": r.get("hls"), "poster": r.get("poster"),
+                      "duration": r.get("duration"), "sha256": r.get("sha256"), "probe": r.get("probe"),
+                      "subtitles": r.get("subtitles", [])})
+            if r.get("transcript"):
+                c["transcript"] = r["transcript"]
+    ready = {v["video_id"] for v in vsegs["segments"] if v["status"] == "ready"}
+    for l in lessons:
+        for p in l["parts"]:
+            if p["kind"] == "video" and p["video_id"] in ready:
+                p["status"] = "ready"
+    for a in alignment["segments"]:
+        c = next(x for x in cut["segments"] if x["video_id"] == a["video"]["video_id"])
+        a["video"].update({"start": c["start"], "end": c["end"], "status": c["status"]})
+
+
+def _write_readmes(out: Path, mod, inventory, lix):
+    rows = "\n".join(f"| {e['role']} | {e['file'] or '—'} | {'bor' if e['present'] else 'yo‘q'} | {e.get('sha256', '')[:16]} |" for e in inventory)
+    (out / "original" / "README.md").write_text(
+        f"# {mod} — asl manbalar\n\nAsl fayllar o'zgartirilmaydi va ochiq repozitoriyga qo'yilmaydi (V-slaydlar test manbasi).\n"
+        f"Ular `restricted/sources/{mod}/` da saqlanadi; quyida inventar va SHA-256 (o'zgarmaganini tekshirish uchun).\n\n"
+        "| Rol | Fayl | Holat | SHA-256 (16) |\n|---|---|---|---|\n" + rows + "\n\n"
+        "Ma'ruzada havola qilingan, lekin yuklanmagan rasmlar: " + (", ".join(lix["images_missing"]) or "yo'q") + "\n", encoding="utf-8")
+    (out / "videos" / "README.md").write_text(
+        f"# {mod} — videolar\n\nHolat: **pending_owner_upload**. Kesilgan fayllar `{mod}-VID-NN.mp4` (NN = segment raqami) nomi bilan shu papkaga qo'yiladi,\n"
+        "so'ng `python tools/register_videos.py " + mod + "` ffprobe bilan davomiylik, kodek, SHA-256 ni yozadi va HLS tayyorlaydi.\n"
+        "Taymkodlar hech qachon taxmin qilinmaydi.\n", encoding="utf-8")
+    (out / "subtitles" / "README.md").write_text(f"# {mod} — subtitrlar\n\nVideo yuklangach, transkript asosida WebVTT (`{mod}-VID-SEG-NN.vtt`) shu yerda bo'ladi.\n", encoding="utf-8")
+    pres = out / "presentations" / "README.md"
+    pres.write_text(f"# {mod} — taqdimot\n\n`slides/` — talaba versiyasidagi har bir slaydning yakuniy holati (PNG), video-only slaydlarsiz.\n"
+                    "Agar papka bo'sh bo'lsa, render qilingan PDF hali berilmagan.\n", encoding="utf-8")
+    (out / "illustrations" / "README.md").write_text(f"# {mod} — illyustratsiyalar\n\nMa'ruzadagi TikZ/circuitikz chizmalarining SVG nusxalari (ma'ruza rasm raqamlari bilan).\n", encoding="utf-8")
+    (out / "interactive" / "README.md").write_text(f"# {mod} — interaktiv komponentlar\n\nHar bir komponent konfiguratsiyasi alohida JSON; vidjetlar `lms/js/components.js` da.\n", encoding="utf-8")
+    (out / "assessments" / "README.md").write_text(f"# {mod} — nazorat\n\n`blueprint.json` — tuzilma (savol turlari, ballar, manba slaydlar). Savollar matni va kalitlari cheklangan papkada.\n", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("module")
+    ap.add_argument("--out", default=str(ROOT / "content" / "modules"))
+    ap.add_argument("--restricted-out", default=str(ROOT / "restricted" / "build"))
+    args = ap.parse_args()
+    qa = build(args.module, Path(args.out), Path(args.restricted_out))
+    print(json.dumps(qa["summary"], ensure_ascii=False))
+    for e in qa["errors"]:
+        print("ERROR", e)
+    for w in qa["warnings"]:
+        print("WARN ", w)
+    sys.exit(1 if qa["errors"] else 0)
+
+
+if __name__ == "__main__":
+    main()

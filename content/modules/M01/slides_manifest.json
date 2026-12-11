@@ -1,0 +1,1864 @@
+{
+  "module": "M01",
+  "source": "1-mavzu_Taqdimot_mulohazalar_mantiqi.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 139,
+  "student_pages": 123,
+  "rendered_deck_pages": 139,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n1-Mavzu: Mulohazalar mantig'i\n[1mm] va rostlik jadvallari\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M01-S01",
+      "segment_id": "M01-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M01-S02",
+      "segment_id": "M01-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Diskret matematika nima?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Diskret matematika — alohida, uzluksiz bo'lmagan (diskret) obyektlarni o'rganadigan matematika sohasi."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Kompyuter ichida hamma narsa 0 va 1 dan iborat. Ularni boshqaradigan qoidalar — bugungi mavzu: mantiq."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Diskret matematika — alohida, uzluksiz bo'lmagan (diskret) obyektlarni o'rganadigan matematika sohasi.\nNima uchun muhim? Kompyuterlar ma'lumotlarni saqlash va qayta ishlashda qadam-baqadam (diskret) usullardan foydalanadi.\nQanday masalalarni yechadi?\n• xavfsiz parollar soni, lotereya yutish ehtimolligi;\n• tarmoqdagi kompyuterlar ulanishi, eng qisqa yo'l;\n• spam xabarlarni aniqlash, ma'lumotlarni shifrlash.\n[rasm]\nKompyuter ichida hamma narsa 0 va 1 dan iborat. Ularni boshqaradigan qoidalar — bugungi mavzu: mantiq.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M01-S03",
+      "segment_id": "M01-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun diskret matematikani o'rganish kerak?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Mantiqiy fikrlash, matematik isbotlarni tushunish va yozish qobiliyatini rivojlantiradi.\nAlgoritmlar, ma'lumotlar tuzilmasi, ma'lumotlar bazasi, kompyuter xavfsizligi — hammasi shu fanga tayanadi. Uni o'qimagan talaba bu fanlarni o'zlashtirishda juda qiynaladi.\nQoidalarni yodlash emas, balki yangi va qiyin masalaga qanday yondashishni o'rgatadi.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M01-S04",
+      "segment_id": "M01-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Ma'ruza rejasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• [1.1] Mulohazalar mantiqi\nmulohaza; $\\neg,\\ \\wedge,\\ \\vee,\\ \\oplus,\\ \\rightarrow,\\ \\leftrightarrow$; chinlik jadvallari; amallar ustuvorligi; bit amallari\n• [1.2] Mulohazalar mantiqining tatbiqlari\ntabiiy tilni tarjima qilish, tizim spetsifikatsiyasi, Bul qidiruvi, mantiqiy jumboqlar, mantiqiy sxemalar\n• gapni mulohazalar tiliga o'girasiz;\n• istalgan ifodaning chinlik jadvalini tuzasiz;\n• $p\\rightarrow q$, teskari va kontrapozitivni farqlaysiz;\n• jumboq va sxemalarni mantiq bilan yechasiz.",
+      "video_frame": 5,
+      "student_frame": 4,
+      "id": "M01-S05",
+      "segment_id": "M01-SEG-01",
+      "image": null
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Mulohazalar mantiqi",
+      "video_frame": 6,
+      "student_frame": 5,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nMulohazalar mantiqi",
+      "id": "M01-S06",
+      "segment_id": "M01-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mulohaza nima?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.1",
+          "label": "1.1",
+          "appears_at_step": 1,
+          "text": "Mulohaza — rost yoki yolg'on bo'lishi mumkin bo'lgan, lekin bir vaqtning o'zida ham rost, ham yolg'on bo'la olmaydigan darak gap (ya'ni biror haqiqatni e'lon qiluvchi gap)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "1. | Vashington — Amerika Qo'shma Shtatlarining poytaxti. | T\\ (rost)\n2. | Toronto — Kanadaning poytaxti. | F\\ (yolg'on)\n3. | $1+1=2$. | T\n4. | $2+2=3$. | F"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Mulohaza bo'lishi uchun gap rostmi yoki yolg'onmi degan savolga aniq javob bo'lishi kifoya. Yolg'on gap ham — mulohaza!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Mulohaza — rost yoki yolg'on bo'lishi mumkin bo'lgan, lekin bir vaqtning o'zida ham rost, ham yolg'on bo'la olmaydigan darak gap (ya'ni biror haqiqatni e'lon qiluvchi gap).\n1. | Vashington — Amerika Qo'shma Shtatlarining poytaxti. | T\\ (rost)\n2. | Toronto — Kanadaning poytaxti. | F\\ (yolg'on)\n3. | $1+1=2$. | T\n4. | $2+2=3$. | F\nMulohaza bo'lishi uchun gap rostmi yoki yolg'onmi degan savolga aniq javob bo'lishi kifoya. Yolg'on gap ham — mulohaza!",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M01-S07",
+      "segment_id": "M01-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mulohaza bo'lmagan gaplar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "1. | Soat necha bo'ldi? | so'roq gap\n2. | Buni diqqat bilan o'qing. | buyruq gap\n3. | $x+1=2$. | na rost, na yolg'on\n4. | $x+y=z$. | na rost, na yolg'on"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "3 va 4-gaplar o'zgaruvchilarga aniq qiymat berilganda mulohazaga aylanadi: $x=1$ bo'lsa, $x+1=2$ — rost mulohaza. Bunday gaplarni mulohazaga aylantirishning boshqa usullari (predikat va kvantorlar) keyingi mavzularda o'rganiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "1. | Soat necha bo'ldi? | so'roq gap\n2. | Buni diqqat bilan o'qing. | buyruq gap\n3. | $x+1=2$. | na rost, na yolg'on\n4. | $x+y=z$. | na rost, na yolg'on\n3 va 4-gaplar o'zgaruvchilarga aniq qiymat berilganda mulohazaga aylanadi: $x=1$ bo'lsa, $x+1=2$ — rost mulohaza. Bunday gaplarni mulohazaga aylantirishning boshqa usullari (predikat va kvantorlar) keyingi mavzularda o'rganiladi.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M01-S08",
+      "segment_id": "M01-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Belgilashlar va tarixiy eslatma: Aristotel",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Mulohazalar bilan shug'ullanuvchi soha mulohazalar hisobi yoki mulohazalar mantiqi deyiladi. Uni bundan 2300 yil oldin yunon faylasufi Aristotel tizimli ravishda ishlab chiqqan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Mulohazaviy o'zgaruvchilar: $p,\\ q,\\ r,\\ s,\\ \\dots$\n• Mantiqiy qiymat: rost $\\Rightarrow$ T, \\ yolg'on $\\Rightarrow$ F.\n• Sodda mulohazalar orqali ifodalab bo'lmaydigan mulohazalar — atomar mulohazalar.\n• Mavjud mulohazalardan mantiqiy operatorlar yordamida hosil qilinganlari — murakkab mulohazalar.\nMulohazalar bilan shug'ullanuvchi soha mulohazalar hisobi yoki mulohazalar mantiqi deyiladi. Uni bundan 2300 yil oldin yunon faylasufi Aristotel tizimli ravishda ishlab chiqqan.\n[portret: Aristotel]\n[1mm]\nARISTOTEL\nmil. avv. 384–322",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M01-S09",
+      "segment_id": "M01-SEG-02",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Inkor (NOT)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.2",
+          "label": "1.2",
+          "appears_at_step": 1,
+          "text": "$p$ mulohaza bo'lsin. $p$ ning inkori $\\neg p$ (yoki $\\bar p$) bilan belgilanadi va\n„$p$ bo'lishi noto'g'ri”\ntasdig'idir. $\\neg p$ — „$p$ emas” deb o'qiladi; uning qiymati $p$ ning qiymatiga qarama-qarshi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Inkor belgisi standartlashtirilmagan: $\\neg p$, $\\bar p$ ko'p uchraydi; shuningdek $\\sim p$, $-p$, $p'$, $Np$, $!p$ ham ishlatiladi."
+        }
+      ],
+      "tables": [
+        "1.1.1"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ mulohaza bo'lsin. $p$ ning inkori $\\neg p$ (yoki $\\bar p$) bilan belgilanadi va\n„$p$ bo'lishi noto'g'ri”\ntasdig'idir. $\\neg p$ — „$p$ emas” deb o'qiladi; uning qiymati $p$ ning qiymatiga qarama-qarshi.\nInkor belgisi standartlashtirilmagan: $\\neg p$, $\\bar p$ ko'p uchraydi; shuningdek $\\sim p$, $-p$, $p'$, $Np$, $!p$ ham ishlatiladi.\n$p$ | $\\neg p$\nT | F\nF | T\n1.1.1-jadval. Inkorning chinlik jadvali\n[rasm]",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M01-S10",
+      "segment_id": "M01-SEG-03",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Inkor: misollar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$p$: „Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlaydi.”\n$\\neg p$: „Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlashi noto'g'ri”, ya'ni\n„Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlamaydi.”"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$p$: „Sarvarning smartfoni kamida 32 GB xotiraga ega.”\n$\\neg p$: „Sarvarning smartfoni kamida 32 GB xotiraga ega emas”, ya'ni\n„Sarvarning smartfoni 32 GB dan kam xotiraga ega.”"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — TIPIK XATO",
+          "label": "— TIPIK XATO",
+          "appears_at_step": 4,
+          "text": "„kamida 32 GB” ning inkori „ko'pi bilan 32 GB” emas: aynan 32 GB bo'lsa ikkalasi ham rost bo'lib qoladi. To'g'ri inkor: „32 GB dan kam”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$: „Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlaydi.”\n$\\neg p$: „Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlashi noto'g'ri”, ya'ni\n„Sardorning shaxsiy kompyuteri Linux operatsion tizimida ishlamaydi.”\n$p$: „Sarvarning smartfoni kamida 32 GB xotiraga ega.”\n$\\neg p$: „Sarvarning smartfoni kamida 32 GB xotiraga ega emas”, ya'ni\n„Sarvarning smartfoni 32 GB dan kam xotiraga ega.”\n„kamida 32 GB” ning inkori „ko'pi bilan 32 GB” emas: aynan 32 GB bo'lsa ikkalasi ham rost bo'lib qoladi. To'g'ri inkor: „32 GB dan kam”.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M01-S11",
+      "segment_id": "M01-SEG-03",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Konyunksiya (AND)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.3",
+          "label": "1.3",
+          "appears_at_step": 1,
+          "text": "$p$ va $q$ ning konyunksiyasi $p\\wedge q$ — „$p$ va $q$” mulohazasi. $p\\wedge q$ faqat $p$ va $q$ ikkalasi ham rost bo'lganda rost, qolgan barcha hollarda yolg'on."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ba'zan „va” o'rniga „lekin” ishlatiladi: „Quyosh charaqlamoqda, lekin yomg'ir yog'yapti” $=$ „Quyosh charaqlamoqda va yomg'ir yog'yapti”."
+        }
+      ],
+      "tables": [
+        "1.1.2"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ va $q$ ning konyunksiyasi $p\\wedge q$ — „$p$ va $q$” mulohazasi. $p\\wedge q$ faqat $p$ va $q$ ikkalasi ham rost bo'lganda rost, qolgan barcha hollarda yolg'on.\nBa'zan „va” o'rniga „lekin” ishlatiladi: „Quyosh charaqlamoqda, lekin yomg'ir yog'yapti” $=$ „Quyosh charaqlamoqda va yomg'ir yog'yapti”.\n$p$ | $q$ | $p\\wedge q$\nT | T | misolc!15T\nT | F | F\nF | T | F\nF | F | F\n1.1.2-jadval\nIkki satr $p$, $q$ uchun 4 ta kombinatsiya:\nTT, TF, FT, FF.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M01-S12",
+      "segment_id": "M01-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Konyunksiya: misol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "$p$: „Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega”\n$q$: „Jaloliddinning kompyuter protsessori 1 GHz dan tezroq ishlaydi”\n[1mm]\n$p\\wedge q$: „Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega va uning protsessori 1 GHz dan tezroq ishlaydi”."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Konyunksiya rost bo'lishi uchun ikkala shart ham bajarilishi kerak: 20 GB bo'sh joy va 0.8 GHz protsessor bo'lsa — $p\\wedge q$ F."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$: „Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega”\n$q$: „Jaloliddinning kompyuter protsessori 1 GHz dan tezroq ishlaydi”\n[1mm]\n$p\\wedge q$: „Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega va uning protsessori 1 GHz dan tezroq ishlaydi”.\nKonyunksiya rost bo'lishi uchun ikkala shart ham bajarilishi kerak: 20 GB bo'sh joy va 0.8 GHz protsessor bo'lsa — $p\\wedge q$ F.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M01-S13",
+      "segment_id": "M01-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Dizyunksiya (OR)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.4",
+          "label": "1.4",
+          "appears_at_step": 1,
+          "text": "$p$ va $q$ ning dizyunksiyasi $p\\vee q$ — „$p$ yoki $q$” mulohazasi. $p\\vee q$ faqat $p$ va $q$ ikkalasi ham yolg'on bo'lganda yolg'on, qolgan hollarda rost."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bu inklyuziv yoki: kamida bittasi rost bo'lsa yetarli — ikkalasi ham rost bo'lishi mumkin."
+        }
+      ],
+      "tables": [
+        "1.1.3"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ va $q$ ning dizyunksiyasi $p\\vee q$ — „$p$ yoki $q$” mulohazasi. $p\\vee q$ faqat $p$ va $q$ ikkalasi ham yolg'on bo'lganda yolg'on, qolgan hollarda rost.\nBu inklyuziv yoki: kamida bittasi rost bo'lsa yetarli — ikkalasi ham rost bo'lishi mumkin.\n$p$ | $q$ | $p\\vee q$\nT | T | T\nT | F | T\nF | T | T\nF | F | videoc!15F\n1.1.3-jadval",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M01-S14",
+      "segment_id": "M01-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Dizyunksiya: misollar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 6",
+          "label": "6",
+          "appears_at_step": 1,
+          "text": "„Hisob yoki informatika kursini o'qigan talabalar ushbu guruhga kirishlari mumkin.”\n$p$: „Talaba Hisob kursini o'qigan”, $q$: „Talaba informatika kursini o'qigan”.\n[1mm]\nYechish.\\ Ikkala kursni o'qigan talaba ham kira oladi, bittasini o'qigan ham. Demak, bu inklyuziv yoki: \\ $\\hl{p\\vee q}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 7",
+          "label": "7",
+          "appears_at_step": 1,
+          "text": "5-misoldagi $p$ va $q$ uchun $p\\vee q$:\n„Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega yoki uning protsessori 1 GHz dan tezroq ishlaydi.”\nBu gap faqat bo'sh joy 16 GB yoki undan kam va protsessor 1 GHz yoki undan sekin bo'lganda yolg'on."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "„Hisob yoki informatika kursini o'qigan talabalar ushbu guruhga kirishlari mumkin.”\n$p$: „Talaba Hisob kursini o'qigan”, $q$: „Talaba informatika kursini o'qigan”.\n[1mm]\nYechish.\\ Ikkala kursni o'qigan talaba ham kira oladi, bittasini o'qigan ham. Demak, bu inklyuziv yoki: \\ $\\hl{p\\vee q}$.\n5-misoldagi $p$ va $q$ uchun $p\\vee q$:\n„Jaloliddinning shaxsiy kompyuteri 16 GB dan ortiq bo'sh disk maydoniga ega yoki uning protsessori 1 GHz dan tezroq ishlaydi.”\nBu gap faqat bo'sh joy 16 GB yoki undan kam va protsessor 1 GHz yoki undan sekin bo'lganda yolg'on.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M01-S15",
+      "segment_id": "M01-SEG-04",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Eksklyuziv yoki (XOR)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.5",
+          "label": "1.5",
+          "appears_at_step": 1,
+          "text": "$p$ va $q$ ning eksklyuziv yoki amali $p\\oplus q$ (yoki $p$ XOR $q$) — $p$ va $q$ dan aynan bittasi rost bo'lganda rost, qolgan hollarda yolg'on bo'ladigan mulohaza."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "Farq faqat birinchi satrda: ikkalasi rost bo'lsa $p\\vee q$ T, lekin $p\\oplus q$ F."
+        }
+      ],
+      "tables": [
+        "1.1.4"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$ va $q$ ning eksklyuziv yoki amali $p\\oplus q$ (yoki $p$ XOR $q$) — $p$ va $q$ dan aynan bittasi rost bo'lganda rost, qolgan hollarda yolg'on bo'ladigan mulohaza.\nFarq faqat birinchi satrda: ikkalasi rost bo'lsa $p\\vee q$ T, lekin $p\\oplus q$ F.\n$p$ | $q$ | $p\\vee q$ | $p\\oplus q$\nT | T | keysc!20T | keysc!20F\nT | F | T | T\nF | T | T | T\nF | F | F | F\n1.1.4-jadval: $\\vee$ va $\\oplus$ taqqoslanishi\n[rasm]",
+      "video_frame": 16,
+      "student_frame": 15,
+      "id": "M01-S16",
+      "segment_id": "M01-SEG-05",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Eksklyuziv yoki: misollar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 8",
+          "label": "8",
+          "appears_at_step": 1,
+          "text": "$p$: „Talaba kechki ovqatga salat yeyishi mumkin”, \\ $q$: „Talaba kechki ovqatga sho'rva ichishi mumkin”. \\ $p\\oplus q$ nima?\n[1mm]\n$p\\oplus q$: „Talaba kechki ovqatga sho'rva yoki salat yeyishi mumkin, lekin ikkalasini birga emas”. Kundalik tilda oxirgi qism ko'pincha aytilmaydi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 9",
+          "label": "9",
+          "appears_at_step": 1,
+          "text": "„Men barcha jamg'armamni Yevropaga sayohat qilishga yoki elektr avtomobil sotib olishga sarflayman.”\nYechish.\\ Har bir variant barcha jamg'armani talab qiladi — ikkalasi birga bo'lmaydi. Demak, bu eksklyuziv yoki: \\ $\\hl{p\\oplus q}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$: „Talaba kechki ovqatga salat yeyishi mumkin”, \\ $q$: „Talaba kechki ovqatga sho'rva ichishi mumkin”. \\ $p\\oplus q$ nima?\n[1mm]\n$p\\oplus q$: „Talaba kechki ovqatga sho'rva yoki salat yeyishi mumkin, lekin ikkalasini birga emas”. Kundalik tilda oxirgi qism ko'pincha aytilmaydi.\n„Men barcha jamg'armamni Yevropaga sayohat qilishga yoki elektr avtomobil sotib olishga sarflayman.”\nYechish.\\ Har bir variant barcha jamg'armani talab qiladi — ikkalasi birga bo'lmaydi. Demak, bu eksklyuziv yoki: \\ $\\hl{p\\oplus q}$.",
+      "video_frame": 17,
+      "student_frame": 16,
+      "id": "M01-S17",
+      "segment_id": "M01-SEG-05",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Tarixiy ma'lumot: Jorj Bul",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "1854-yilda Jorj Bul „Tafakkur qonunlari” (The Laws of Thought) kitobida mavjud mulohazalardan mantiqiy operatorlar yordamida yangi mulohazalar hosil qilish usullarini yoritgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Jorj Bul]\n[1mm]\nJORJ BUL\n1815–1864\n1854-yilda Jorj Bul „Tafakkur qonunlari” (The Laws of Thought) kitobida mavjud mulohazalardan mantiqiy operatorlar yordamida yangi mulohazalar hosil qilish usullarini yoritgan.\n• Etikdo'zning o'g'li; o'zini o'zi o'qitgan;\n• 1849-yildan Irlandiyadagi Queen's kolleji professori;\n• uning sharafiga Bul algebrasi va Bul o'zgaruvchisi deb ataladi — har bir kompyuter shu algebra asosida ishlaydi.",
+      "video_frame": 18,
+      "student_frame": 17,
+      "id": "M01-S18",
+      "segment_id": "M01-SEG-05",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Shartli mulohaza (implikatsiya)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.6",
+          "label": "1.6",
+          "appears_at_step": 1,
+          "text": "Shartli mulohaza $p\\rightarrow q$ — „agar $p$, u holda $q$” tasdig'i. U faqat $p$ rost va $q$ yolg'on bo'lganda yolg'on, qolgan barcha hollarda rost.\n[1mm]\n$p$ — gipoteza (antetsedent, shart), \\ $q$ — xulosa (konsekvent, natija)."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KO'P CHALG'ITADIGAN JOY",
+          "label": "— KO'P CHALG'ITADIGAN JOY",
+          "appears_at_step": 2,
+          "text": "$p$ yolg'on bo'lsa, $q$ qanday bo'lishidan qat'i nazar $p\\rightarrow q$ rost (3- va 4-satrlar)."
+        }
+      ],
+      "tables": [
+        "1.1.5"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "Shartli mulohaza $p\\rightarrow q$ — „agar $p$, u holda $q$” tasdig'i. U faqat $p$ rost va $q$ yolg'on bo'lganda yolg'on, qolgan barcha hollarda rost.\n[1mm]\n$p$ — gipoteza (antetsedent, shart), \\ $q$ — xulosa (konsekvent, natija).\n$p$ yolg'on bo'lsa, $q$ qanday bo'lishidan qat'i nazar $p\\rightarrow q$ rost (3- va 4-satrlar).\n$p$ | $q$ | $p\\rightarrow q$\nT | T | T\nT | F | videoc!15F\nF | T | keysc!20T\nF | F | keysc!20T\n1.1.5-jadval",
+      "video_frame": 19,
+      "student_frame": 18,
+      "id": "M01-S19",
+      "segment_id": "M01-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Shartli mulohaza — va'da (shartnoma) sifatida",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Va'da faqat bitta holatda buziladi: shart bajarildi, natija esa yo'q. Xuddi shunday: „Imtihondan 100\\% olsangiz, A baho qo'yaman” — 100\\% olib A olmasangizgina aldangan bo'lasiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Siyosatchining va'dasi: \\ „Agar men saylansam ($p$), soliqlarni kamaytiraman ($q$).”\n$p$: saylandi | $q$: soliq kamaydi | Nima bo'ldi? | Va'da buzildimi?\nT | T | saylandi va va'dani bajardi | yo'q \\ $\\Rightarrow$ T\nT | F | saylandi, lekin soliq kamaymadi | HA \\ $\\Rightarrow$ F\nF | T | saylanmadi, soliq baribir kamaydi | yo'q \\ $\\Rightarrow$ T\nF | F | saylanmadi, soliq kamaymadi | yo'q \\ $\\Rightarrow$ T\nVa'da faqat bitta holatda buziladi: shart bajarildi, natija esa yo'q. Xuddi shunday: „Imtihondan 100\\% olsangiz, A baho qo'yaman” — 100\\% olib A olmasangizgina aldangan bo'lasiz.",
+      "video_frame": 20,
+      "student_frame": 19,
+      "id": "M01-S20",
+      "segment_id": "M01-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "$p\\rightarrow q$ ni turli iboralar bilan aytish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — „FAQAT AGAR”",
+          "label": "— „FAQAT AGAR”",
+          "appears_at_step": 1,
+          "text": "„Siz kursdan faqat agar yakuniy ballingiz kamida 90\\% bo'lsa, A olasiz”: $\\ \\text{A oldingiz}\\rightarrow\\text{ball}\\ge90\\%$. Ball $<90\\%$ bo'lsa — A yo'q; ball $\\ge90\\%$ bo'lsa — A olishingiz ham, olmasligingiz ham mumkin."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• „agar $p$, u holda $q$”\n• „agar $p$ bo'lsa, $q$”\n• „$p$ bo'lganda $q$”\n• „$p$ dan $q$ kelib chiqadi”\n• „$p$ bo'lishi $q$ uchun yetarli”\n• „$q$ uchun yetarli shart $p$”\n• „agar $\\neg p$ bo'lmasa, $q$”\n• „$p$ implikatsiyalaydi $q$ ni”\n• „faqat agar $q$ bo'lsa, $p$”\n• „$p$ har safar bajarilganda $q$”\n• „$p$ bo'lishi uchun $q$ zarur”\n• „$p$ bo'lishi uchun zaruriy shart $q$”\n• „agar $p$ bo'lsa, $q$ ta'minlanadi”\n„Siz kursdan faqat agar yakuniy ballingiz kamida 90\\% bo'lsa, A olasiz”: $\\ \\text{A oldingiz}\\rightarrow\\text{ball}\\ge90\\%$. Ball $<90\\%$ bo'lsa — A yo'q; ball $\\ge90\\%$ bo'lsa — A olishingiz ham, olmasligingiz ham mumkin.",
+      "video_frame": 21,
+      "student_frame": 20,
+      "id": "M01-S21",
+      "segment_id": "M01-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Shartli mulohaza: misol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$p$: „Sardor diskret matematikani o'rganadi”, \\ $q$: „Sardor yaxshi ish topadi”. $p\\rightarrow q$ ni oddiy gap bilan ifodalang."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Mantiqda $p$ va $q$ orasida sabab-oqibat bo'lishi shart emas: „Agar Sarvar smartfonga ega bo'lsa, u holda $2+3=5$” — rost, chunki xulosa rost."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$: „Sardor diskret matematikani o'rganadi”, \\ $q$: „Sardor yaxshi ish topadi”. $p\\rightarrow q$ ni oddiy gap bilan ifodalang.\nYechish.\\ \\ „Agar Sardor diskret matematikani o'rgansa, u yaxshi ish topadi.”\nBoshqa tabiiy variantlar:\n• „Sardor yaxshi ish topadi, qachonki u diskret matematikani o'rgansa.”\n• „Sardor yaxshi ish topishi uchun uning diskret matematikani o'rganishi yetarli.”\n• „Sardor yaxshi ish topadi, agar u diskret matematikani o'rganishni to'xtatmasa.”\nMantiqda $p$ va $q$ orasida sabab-oqibat bo'lishi shart emas: „Agar Sarvar smartfonga ega bo'lsa, u holda $2+3=5$” — rost, chunki xulosa rost.",
+      "video_frame": 22,
+      "student_frame": 21,
+      "id": "M01-S22",
+      "segment_id": "M01-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Dasturlashdagi if–then",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 11",
+          "label": "11",
+          "appears_at_step": 1,
+          "text": "$x=0$ bo'lsin. \\ if $2+2=4$ then $x := x+1$ \\ dan keyin $x$ = ?\n[1mm]\nYechish.\\ $2+2=4$ rost $\\Rightarrow$ o'zlashtirish bajariladi: \\ $x=0+1=\\hl{1}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "if $p$ then $S$: \\ $p$ — mulohaza, $S$ — buyruqlar segmenti (mulohaza emas!).\n• $p$ rost $\\Rightarrow$ $S$ bajariladi;\n• $p$ yolg'on $\\Rightarrow$ $S$ o'tkazib yuboriladi.\n$x=0$ bo'lsin. \\ if $2+2=4$ then $x := x+1$ \\ dan keyin $x$ = ?\n[1mm]\nYechish.\\ $2+2=4$ rost $\\Rightarrow$ o'zlashtirish bajariladi: \\ $x=0+1=\\hl{1}$.\n[rasm]",
+      "video_frame": 23,
+      "student_frame": 22,
+      "id": "M01-S23",
+      "segment_id": "M01-SEG-06",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Teskari, kontrapozitiv va inversiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Faqat kontrapozitiv asl mulohazaga ekvivalent. Teskari va inversiya o'zaro ekvivalent, lekin asl mulohazaga emas."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — ENG KO'P TARQALGAN MANTIQIY XATO",
+          "label": "— ENG KO'P TARQALGAN MANTIQIY XATO",
+          "appears_at_step": 4,
+          "text": "Teskari yoki inversiyani asl shartli mulohazaga ekvivalent deb hisoblash: „Yomg'ir yog'sa, yo'l ho'l” — to'g'ri; „Yo'l ho'l bo'lsa, yomg'ir yoqqan” — shart emas!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p\\rightarrow q$ dan uchta yangi shartli mulohaza:\n• $q\\rightarrow p$ — teskari (converse);\n• $\\neg q\\rightarrow\\neg p$ — kontrapozitiv (contrapositive);\n• $\\neg p\\rightarrow\\neg q$ — inversiya (inverse).\nFaqat kontrapozitiv asl mulohazaga ekvivalent. Teskari va inversiya o'zaro ekvivalent, lekin asl mulohazaga emas.\n$p$ | $q$ | $p\\!\\rightarrow\\! q$ | $\\neg q\\!\\rightarrow\\!\\neg p$ | $q\\!\\rightarrow\\! p$ | $\\neg p\\!\\rightarrow\\!\\neg q$\nT | T | T | T | T | T\nT | F | misolc!15F | misolc!15F | videoc!15T | videoc!15T\nF | T | misolc!15T | misolc!15T | videoc!15F | videoc!15F\nF | F | T | T | T | T\nBirinchi ikki ustun bir xil (yashil), oxirgi ikkitasi boshqacha (qizil).\nTeskari yoki inversiyani asl shartli mulohazaga ekvivalent deb hisoblash: „Yomg'ir yog'sa, yo'l ho'l” — to'g'ri; „Yo'l ho'l bo'lsa, yomg'ir yoqqan” — shart emas!",
+      "video_frame": 24,
+      "student_frame": 23,
+      "id": "M01-S24",
+      "segment_id": "M01-SEG-07",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Teskari, kontrapozitiv, inversiya: misol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 12",
+          "label": "12",
+          "appears_at_step": 1,
+          "text": "„Yomg'ir yog'ayotgan har safar uy jamoasi g'alaba qozonadi.”\n[1mm]\n„$q$ qachonki $p$” $=$ $p\\rightarrow q$: \\ „Agar yomg'ir yog'ayotgan bo'lsa, u holda uy jamoasi g'alaba qozonadi.”"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "„Yomg'ir yog'ayotgan har safar uy jamoasi g'alaba qozonadi.”\n[1mm]\n„$q$ qachonki $p$” $=$ $p\\rightarrow q$: \\ „Agar yomg'ir yog'ayotgan bo'lsa, u holda uy jamoasi g'alaba qozonadi.”\nKontrapozitiv $\\neg q\\rightarrow\\neg p$: | „Agar uy jamoasi g'alaba qozonmagan bo'lsa, u holda yomg'ir yog'mayotgan bo'ladi.” \\ (asliga ekvivalent)\nTeskari $q\\rightarrow p$: | „Agar uy jamoasi g'alaba qozongan bo'lsa, u holda yomg'ir yog'ayotgan bo'ladi.”\nInversiya $\\neg p\\rightarrow\\neg q$: | „Agar yomg'ir yog'mayotgan bo'lsa, u holda uy jamoasi g'alaba qozonmaydi.”",
+      "video_frame": 25,
+      "student_frame": 24,
+      "id": "M01-S25",
+      "segment_id": "M01-SEG-07",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bishartli mulohaza (ekvivalentlik)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.7",
+          "label": "1.7",
+          "appears_at_step": 1,
+          "text": "Bishartli mulohaza $p\\leftrightarrow q$ — „$p$ faqat va faqat o'shanda, qachonki $q$”. U $p$ va $q$ bir xil qiymatga ega bo'lganda rost, aks holda yolg'on. Boshqa nomi — bi-implikatsiya."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$p\\leftrightarrow q$ \\ va \\ $(p\\rightarrow q)\\wedge(q\\rightarrow p)$ bir xil qiymatga ega — belgi ham $\\rightarrow$ va $\\leftarrow$ dan yasalgan."
+        }
+      ],
+      "tables": [
+        "1.1.6"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bishartli mulohaza $p\\leftrightarrow q$ — „$p$ faqat va faqat o'shanda, qachonki $q$”. U $p$ va $q$ bir xil qiymatga ega bo'lganda rost, aks holda yolg'on. Boshqa nomi — bi-implikatsiya.\nBoshqa iboralar:\n• „$p$ bo'lishi $q$ uchun zarur va yetarli shart”;\n• „agar $p$ bo'lsa $q$, va aksincha”; „$p$ iff $q$”.\n$p\\leftrightarrow q$ \\ va \\ $(p\\rightarrow q)\\wedge(q\\rightarrow p)$ bir xil qiymatga ega — belgi ham $\\rightarrow$ va $\\leftarrow$ dan yasalgan.\n$p$ | $q$ | $p\\leftrightarrow q$\nT | T | misolc!15T\nT | F | F\nF | T | F\nF | F | misolc!15T\n1.1.6-jadval",
+      "video_frame": 26,
+      "student_frame": 25,
+      "id": "M01-S26",
+      "segment_id": "M01-SEG-08",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bishartli mulohaza: misol va yashirin qo'llanish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 13",
+          "label": "13",
+          "appears_at_step": 1,
+          "text": "$p$: „Siz samolyotga chiqa olasiz”, \\ $q$: „Siz chipta sotib olasiz”. \\ $p\\leftrightarrow q$ ni ifodalang.\n[1mm]\nYechish.\\ „Siz samolyotga faqat va faqat chipta sotib olsangizgina chiqa olasiz.”\nChipta olib chiqa olmasangiz (kechikdingiz) yoki chiptasiz chiqsangiz (bepul reys) — tasdiq F."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — KUNDALIK TILDA",
+          "label": "— KUNDALIK TILDA",
+          "appears_at_step": 3,
+          "text": "„Agar ovqatingizni oxirigacha yesangiz, desert olasiz” — aslida nazarda tutilgani: „faqat va faqat ovqatni yesangiz, desert olasiz”. Kundalik tilda teskari yo'nalish ko'pincha aytilmaydi, lekin nazarda tutiladi. Mantiqda $\\rightarrow$ va $\\leftrightarrow$ ni doim aniq farqlaymiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p$: „Siz samolyotga chiqa olasiz”, \\ $q$: „Siz chipta sotib olasiz”. \\ $p\\leftrightarrow q$ ni ifodalang.\n[1mm]\nYechish.\\ „Siz samolyotga faqat va faqat chipta sotib olsangizgina chiqa olasiz.”\nChipta olib chiqa olmasangiz (kechikdingiz) yoki chiptasiz chiqsangiz (bepul reys) — tasdiq F.\n„Agar ovqatingizni oxirigacha yesangiz, desert olasiz” — aslida nazarda tutilgani: „faqat va faqat ovqatni yesangiz, desert olasiz”. Kundalik tilda teskari yo'nalish ko'pincha aytilmaydi, lekin nazarda tutiladi. Mantiqda $\\rightarrow$ va $\\leftrightarrow$ ni doim aniq farqlaymiz.",
+      "video_frame": 27,
+      "student_frame": 26,
+      "id": "M01-S27",
+      "segment_id": "M01-SEG-08",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Murakkab mulohazaning chinlik jadvali",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 14",
+          "label": "14",
+          "appears_at_step": 1,
+          "text": "$(p\\vee\\neg q)\\rightarrow(p\\wedge q)$ uchun chinlik jadvalini tuzing. 2 ta o'zgaruvchi $\\Rightarrow 2^2=4$ satr; har bir kichik ifodaga — alohida ustun."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 6,
+          "text": "$n$ ta o'zgaruvchi bo'lsa — $2^n$ satr: \\ $3$ ta o'zgaruvchi $\\Rightarrow 8$ satr, \\ $4$ ta $\\Rightarrow 16$ satr. Jadvalni ichkaridan tashqariga qarab quramiz."
+        }
+      ],
+      "tables": [
+        "1.1.7"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$(p\\vee\\neg q)\\rightarrow(p\\wedge q)$ uchun chinlik jadvalini tuzing. 2 ta o'zgaruvchi $\\Rightarrow 2^2=4$ satr; har bir kichik ifodaga — alohida ustun.\n$p$ | $q$ | $\\neg q$ | $p\\vee\\neg q$ | $p\\wedge q$ | $(p\\vee\\neg q)\\rightarrow(p\\wedge q)$\nT | T | F | T | T | T\nT | F | T | T | F | videoc!15F\nF | T | F | F | F | T\nF | F | T | T | F | videoc!15F\n1.1.7-jadval\n$n$ ta o'zgaruvchi bo'lsa — $2^n$ satr: \\ $3$ ta o'zgaruvchi $\\Rightarrow 8$ satr, \\ $4$ ta $\\Rightarrow 16$ satr. Jadvalni ichkaridan tashqariga qarab quramiz.",
+      "video_frame": 28,
+      "student_frame": 27,
+      "id": "M01-S28",
+      "segment_id": "M01-SEG-09",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiqiy operatorlarning ustuvorlik tartibi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 6,
+          "text": "Unar operator ($\\neg$) binar operatorlardan oldin bajariladi. $\\wedge$ va $\\vee$, $\\rightarrow$ va $\\leftrightarrow$ aralashganda baribir qavs qo'yish tavsiya etiladi."
+        }
+      ],
+      "tables": [
+        "1.1.8"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "Operator | Ustuvorlik\n$\\neg$ | 1\n$\\wedge$ | 2\n$\\vee$ | 3\n$\\rightarrow$ | 4\n$\\leftrightarrow$ | 5\n1.1.8-jadval\n$\\neg\\ >\\ \\wedge\\ >\\ \\vee\\ >\\ \\rightarrow\\ >\\ \\leftrightarrow$\nQavslar tartibni aniq belgilaydi; ustuvorlik qoidalari qavslar sonini kamaytiradi.\nYozuv | | Ma'nosi\n$\\neg p\\wedge q$ | $=$ | $(\\neg p)\\wedge q$, \\ $\\neg(p\\wedge q)$ emas\n$p\\vee q\\wedge r$ | $=$ | $p\\vee(q\\wedge r)$\n$p\\rightarrow q\\vee r$ | $=$ | $p\\rightarrow(q\\vee r)$\n$p\\vee q\\rightarrow r$ | $=$ | $(p\\vee q)\\rightarrow r$\nUnar operator ($\\neg$) binar operatorlardan oldin bajariladi. $\\wedge$ va $\\vee$, $\\rightarrow$ va $\\leftrightarrow$ aralashganda baribir qavs qo'yish tavsiya etiladi.",
+      "video_frame": 29,
+      "student_frame": 28,
+      "id": "M01-S29",
+      "segment_id": "M01-SEG-09",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiq va bit amallari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "„Bit” atamasini 1946-yilda Jon Tyuki kiritgan. U software so'zining ham muallifi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Kompyuterlar axborotni bitlar bilan ifodalaydi. Bit — 0 yoki 1 qiymatli belgi; nomi binary digit (ikkilik raqam) dan.\nMantiqiy qiymat | Bit\nT | 1\nF | 0\nQiymati yo rost, yo yolg'on bo'lgan o'zgaruvchi — Bul o'zgaruvchisi; uni bitta bit bilan ifodalash mumkin.\n[portret: Jon Tyuki]\n[1mm]\nJON TYUKI\n1915–2000\n„Bit” atamasini 1946-yilda Jon Tyuki kiritgan. U software so'zining ham muallifi.",
+      "video_frame": 30,
+      "student_frame": 29,
+      "id": "M01-S30",
+      "segment_id": "M01-SEG-10",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bit amallari va bitlar satri",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1.8",
+          "label": "1.8",
+          "appears_at_step": 1,
+          "text": "Bitlar satri — nol yoki undan ortiq bitlar ketma-ketligi; uzunligi — bitlar soni."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Dasturlash tillarida: x | y, \\ x \\ | y, \\ x \\^ y. Rasmlarni shifrlash, tarmoq niqoblari (subnet mask) va paritet tekshiruvi shu amallarga tayanadi."
+        }
+      ],
+      "tables": [
+        "1.1.9"
+      ],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x$ | $y$ | $x\\vee y$ | $x\\wedge y$ | $x\\oplus y$\n| | OR | AND | XOR\n0 | 0 | 0 | 0 | 0\n0 | 1 | 1 | 0 | 1\n1 | 0 | 1 | 0 | 1\n1 | 1 | 1 | 1 | 0\n1.1.9-jadval\nBitlar satri — nol yoki undan ortiq bitlar ketma-ketligi; uzunligi — bitlar soni.\nMisol 15. \\ 101010011 — uzunligi 9.\nBitlar satrlari ustida amallar har bir pozitsiyada alohida bajariladi:\n| 01 1011 0110\n| 11 0001 1101\nOR: | 11 1011 1111\nAND: | 01 0001 0100\nXOR: | 10 1010 1011\nDasturlash tillarida: x | y, \\ x \\ | y, \\ x \\^ y. Rasmlarni shifrlash, tarmoq niqoblari (subnet mask) va paritet tekshiruvi shu amallarga tayanadi.",
+      "video_frame": 31,
+      "student_frame": 30,
+      "id": "M01-S31",
+      "segment_id": "M01-SEG-10",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Operatorlar, chinlik jadvali va bitlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 32,
+      "student_frame": null,
+      "id": "M01-S32",
+      "segment_id": "M01-SEG-11",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Mulohazalar mantiqi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 33,
+      "student_frame": null,
+      "id": "M01-S33",
+      "segment_id": "M01-SEG-11",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Mulohazalar mantiqining tatbiqlari",
+      "video_frame": 34,
+      "student_frame": 31,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nMulohazalar mantiqining tatbiqlari",
+      "id": "M01-S34",
+      "segment_id": "M01-SEG-12",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Tabiiy tilni mantiq tiliga tarjima qilish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.1",
+          "label": "1.2.1",
+          "appears_at_step": 1,
+          "text": "„Siz kampusdan Internetga faqat kompyuter ilmlari yo'nalishi talabasi bo'lsangiz yoki birinchi kurs talabasi bo'lmasangizgina kira olasiz.”"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — „FAQAT” SO'ZI HAL QILUVCHI",
+          "label": "— „FAQAT” SO'ZI HAL QILUVCHI",
+          "appears_at_step": 4,
+          "text": "„Faqat va faqat \\ bo'lsa” deyilsa — bishartli: $a\\leftrightarrow(c\\vee\\neg f)$. „Faqat \\ bo'lsagina” esa bir tomonli: $a\\rightarrow(c\\vee\\neg f)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Tabiiy tildagi gaplar ko'pincha noaniq yoki ko'p ma'noli. Ularni mulohazaviy o'zgaruvchilar va bog'lovchilar orqali yozsak, noaniqlik yo'qoladi va ifodani tahlil qilish mumkin bo'ladi.\n„Siz kampusdan Internetga faqat kompyuter ilmlari yo'nalishi talabasi bo'lsangiz yoki birinchi kurs talabasi bo'lmasangizgina kira olasiz.”\nYechish.\\ $a$: „Internetga kira olasiz”, \\ $c$: „kompyuter ilmlari talabasisiz”, \\ $f$: „birinchi kurs talabasisiz”.\n„Faqat \\ bo'lsa” (only if) — shartli mulohaza:\n\\[\na(c f) .\n\\]\n„Faqat va faqat \\ bo'lsa” deyilsa — bishartli: $a\\leftrightarrow(c\\vee\\neg f)$. „Faqat \\ bo'lsagina” esa bir tomonli: $a\\rightarrow(c\\vee\\neg f)$.",
+      "video_frame": 35,
+      "student_frame": 32,
+      "id": "M01-S35",
+      "segment_id": "M01-SEG-12",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Tarjima: ikkinchi misol",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.2",
+          "label": "1.2.2",
+          "appears_at_step": 1,
+          "text": "„Siz „Amerika tepaliklari” attraksionida ucha olmaysiz, agar bo'yingiz 4 futdan (1.2 m) past bo'lsa, 16 yoshdan katta bo'lishingiz bundan mustasno.”"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Algoritm:\n1) gapni sodda qismlarga ajrating;\n2) har biriga harf bering;\n3) bog'lovchini toping: „va” $\\to\\wedge$, „yoki” $\\to\\vee$, „emas” $\\to\\neg$, „agar u holda” $\\to\\ \\rightarrow$, „ dan mustasno” $\\to\\ \\wedge\\neg$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "„Siz „Amerika tepaliklari” attraksionida ucha olmaysiz, agar bo'yingiz 4 futdan (1.2 m) past bo'lsa, 16 yoshdan katta bo'lishingiz bundan mustasno.”\nYechish.\n• $q$: „attraksionda ucha olasiz”;\n• $r$: „bo'yingiz 4 futdan past”;\n• $s$: „16 yoshdan kattasiz”.\n„Bo'y past va 16 dan katta emas” $\\Rightarrow$ „ucha olmaysiz”:\n\\[\n(r s) q.\n\\]\nAlgoritm:\n1) gapni sodda qismlarga ajrating;\n2) har biriga harf bering;\n3) bog'lovchini toping: „va” $\\to\\wedge$, „yoki” $\\to\\vee$, „emas” $\\to\\neg$, „agar u holda” $\\to\\ \\rightarrow$, „ dan mustasno” $\\to\\ \\wedge\\neg$.",
+      "video_frame": 36,
+      "student_frame": 33,
+      "id": "M01-S36",
+      "segment_id": "M01-SEG-12",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Tizim spetsifikatsiyalari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.3",
+          "label": "1.2.3",
+          "appears_at_step": 1,
+          "text": "„Fayl tizimi to'la bo'lganda, avtomatlashtirilgan javob yuborilmaydi.”\n[1mm]\nYechish.\\ $p$: „Avtomatlashtirilgan javob yuborilishi mumkin”, \\ $q$: „Fayl tizimi to'la”. \\ Spetsifikatsiya: \\ $\\hl{q\\rightarrow\\neg p}$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ZIDDIYATSIZLIK",
+          "label": "— ZIDDIYATSIZLIK",
+          "appears_at_step": 3,
+          "text": "Spetsifikatsiyalar ziddiyatsiz (consistent) — agar barchasini bir vaqtda rost qiladigan qiymatlar to'plami mavjud bo'lsa. Aks holda ular ziddiyatli: hech bir tizim ularni qanoatlantira olmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Muhandislar talablarni tabiiy tilda oladi va ularni aniq, bir ma'noli spetsifikatsiyaga aylantiradi — tizim shu asosda quriladi.\n„Fayl tizimi to'la bo'lganda, avtomatlashtirilgan javob yuborilmaydi.”\n[1mm]\nYechish.\\ $p$: „Avtomatlashtirilgan javob yuborilishi mumkin”, \\ $q$: „Fayl tizimi to'la”. \\ Spetsifikatsiya: \\ $\\hl{q\\rightarrow\\neg p}$.\nSpetsifikatsiyalar ziddiyatsiz (consistent) — agar barchasini bir vaqtda rost qiladigan qiymatlar to'plami mavjud bo'lsa. Aks holda ular ziddiyatli: hech bir tizim ularni qanoatlantira olmaydi.",
+      "video_frame": 37,
+      "student_frame": 34,
+      "id": "M01-S37",
+      "segment_id": "M01-SEG-13",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Spetsifikatsiyalar ziddiyatsizmi?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.4",
+          "label": "1.2.4",
+          "appears_at_step": 1,
+          "text": "• „Diagnostik xabar buferda saqlanadi yoki u qayta uzatiladi.”\n• „Diagnostik xabar buferda saqlanmaydi.”\n• „Agar xabar buferda saqlansa, u holda u qayta uzatiladi.”"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.5",
+          "label": "1.2.5",
+          "appears_at_step": 4,
+          "text": "Agar „Diagnostik xabar qayta uzatilmaydi” ($\\neg q$) qo'shilsa?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• „Diagnostik xabar buferda saqlanadi yoki u qayta uzatiladi.”\n• „Diagnostik xabar buferda saqlanmaydi.”\n• „Agar xabar buferda saqlansa, u holda u qayta uzatiladi.”\n$p$: „buferda saqlanadi”, \\ $q$: „qayta uzatiladi”:\n\\[\np q, p, p q .\n\\]\n$\\neg p$ rost $\\Rightarrow p=\\Fv$; \\ $p\\vee q$ rost $\\Rightarrow q=\\Tv$; \\ $\\Fv\\rightarrow\\Tv=\\Tv$. \\ Ziddiyatsiz.\nAgar „Diagnostik xabar qayta uzatilmaydi” ($\\neg q$) qo'shilsa?\nYagona mos holat $p=\\Fv$, $q=\\Tv$ edi; endi $\\neg q$ F. \\ $\\Rightarrow$ \\ to'rtta spetsifikatsiya ziddiyatli.\n$p$ | $q$ | $p\\vee q$ | $\\neg p$ | $p\\rightarrow q$\nT | T | T | F | T\nT | F | T | F | F\nF | T | T | T | T\nF | F | F | T | T",
+      "video_frame": 38,
+      "student_frame": 35,
+      "id": "M01-S38",
+      "segment_id": "M01-SEG-13",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Bul qidiruvlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.6",
+          "label": "1.2.6",
+          "appears_at_step": 1,
+          "text": "Nyu-Meksikadagi universitetlar | \"NEW MEXICO\" AND UNIVERSITIES\nNyu-Meksika yoki Arizona | (NEW MEXICO OR ARIZONA) AND UNIVERSITIES\nMeksika (Nyu-Meksika emas) | (MEXICO AND UNIVERSITIES) NOT NEW"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Katta axborot to'plamlarida (veb-sahifalar indekslari) qidiruv mantiqiy bog'lovchilar bilan ishlaydi — Bul qidiruvlari:\n• AND — ikkala so'z ham bo'lsin;\n• OR — kamida bittasi bo'lsin;\n• NOT (Google'da „-”) — so'zni chiqarib tashlash.\nNyu-Meksikadagi universitetlar | \"NEW MEXICO\" AND UNIVERSITIES\nNyu-Meksika yoki Arizona | (NEW MEXICO OR ARIZONA) AND UNIVERSITIES\nMeksika (Nyu-Meksika emas) | (MEXICO AND UNIVERSITIES) NOT NEW\n[rasm]\nBo'yalgan soha — qidiruv natijasi.",
+      "video_frame": 39,
+      "student_frame": 36,
+      "id": "M01-S39",
+      "segment_id": "M01-SEG-14",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiqiy jumboqlar: xazina qaysi sandiqda?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.7",
+          "label": "1.2.7",
+          "appears_at_step": 1,
+          "text": "Qirol sizga uchta sandiqdan biriga yashirilgan xazinani yutib olish imkonini berdi; qolgan ikkitasi bo'sh. 1 va 2-sandiqlarda „Bu sandiq bo'sh”, 3-sandiqda „Xazina 2-sandiqda” degan yozuv bor. Hech qachon yolg'on gapirmaydigan Qirolicha aytdi: yozuvlardan faqat bittasi rost. Qaysi sandiqni tanlaysiz?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Qirol sizga uchta sandiqdan biriga yashirilgan xazinani yutib olish imkonini berdi; qolgan ikkitasi bo'sh. 1 va 2-sandiqlarda „Bu sandiq bo'sh”, 3-sandiqda „Xazina 2-sandiqda” degan yozuv bor. Hech qachon yolg'on gapirmaydigan Qirolicha aytdi: yozuvlardan faqat bittasi rost. Qaysi sandiqni tanlaysiz?\n[rasm]\n$p_i$: „xazina $i$-sandiqda”.\nYozuvlar: \\ $\\neg p_1$, \\ $\\neg p_2$, \\ $p_2$.\nHolatlar bo'yicha tekshiramiz (xazina aynan bitta sandiqda):\nXazina | 1: $\\neg p_1$ | 2: $\\neg p_2$ | 3: $p_2$ | Rost yozuvlar soni\n1-sandiqda | F | T | F | misolc!151 \\\n2-sandiqda | T | F | T | 2\n3-sandiqda | T | T | F | 2",
+      "video_frame": 40,
+      "student_frame": 37,
+      "id": "M01-S40",
+      "segment_id": "M01-SEG-15",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Xazina jumbog'i: mulohazalar mantiqi bilan yechim",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Xazina 1-sandiqda. Yagona rost yozuv — 2-sandiqdagisi („Bu sandiq bo'sh”). Bu yerda keyingi mavzuda o'rganiladigan mantiqiy ekvivalentlik qonunlaridan foydalandik."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "„Uchta yozuvdan aynan bittasi rost” — uchta holatning dizyunksiyasi:\n\\[\n( p_1( p_2) p_2)\\ \\ (( p_1) p_2 p_2)\\ \\ (( p_1)( p_2) p_2).\n\\]\n• <2-> 1-qavsda $p_2\\wedge\\neg p_2$ bor — har doim F;\n• <3-> qolgani: $(p_1\\wedge\\neg p_2)\\vee(p_1\\wedge p_2)\\ \\equiv\\ p_1\\wedge(\\neg p_2\\vee p_2)\\ \\equiv\\ p_1\\wedge\\mathbf T\\ \\equiv\\ \\hl{p_1}$.\nXazina 1-sandiqda. Yagona rost yozuv — 2-sandiqdagisi („Bu sandiq bo'sh”). Bu yerda keyingi mavzuda o'rganiladigan mantiqiy ekvivalentlik qonunlaridan foydalandik.",
+      "video_frame": 41,
+      "student_frame": 38,
+      "id": "M01-S41",
+      "segment_id": "M01-SEG-15",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Ritsarlar va firibgarlar (R. Smullyan)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.8",
+          "label": "1.2.8",
+          "appears_at_step": 1,
+          "text": "Orolda ikki xil odam yashaydi: har doim rost gapiradigan ritsarlar va har doim yolg'on gapiradigan firibgarlar. $A$: „$B$ — ritsar”. \\ $B$: „Biz ikkalamiz qarama-qarshi turdagi odamlarmiz”. \\ $A$ va $B$ kimlar?"
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$A$ ham, $B$ ham — firibgar."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Orolda ikki xil odam yashaydi: har doim rost gapiradigan ritsarlar va har doim yolg'on gapiradigan firibgarlar. $A$: „$B$ — ritsar”. \\ $B$: „Biz ikkalamiz qarama-qarshi turdagi odamlarmiz”. \\ $A$ va $B$ kimlar?\n$p$: „$A$ ritsar”, \\ $q$: „$B$ ritsar”.\n$B$ ning gapi: \\ $(p\\wedge\\neg q)\\vee(\\neg p\\wedge q)$.\n1-holat: $A$ ritsar $\\Rightarrow$ $B$ ritsar $\\Rightarrow$ $B$ ning gapi rost bo'lishi kerak, lekin ikkalasi bir xil turda — ziddiyat.\n2-holat: $A$ firibgar $\\Rightarrow$ „$B$ ritsar” yolg'on $\\Rightarrow$ $B$ firibgar $\\Rightarrow$ $B$ ning gapi yolg'on bo'lishi kerak: ikkalasi bir xil turda — haqiqatan yolg'on. Ziddiyat yo'q.\n$A$ | $B$ | $A$ gapi mos? | $B$ gapi mos?\nR | R | ha | yo'q\nR | F | yo'q | –\nF | R | yo'q | –\nF | F | ha | ha\n$A$ ham, $B$ ham — firibgar.",
+      "video_frame": 42,
+      "student_frame": 39,
+      "id": "M01-S42",
+      "segment_id": "M01-SEG-15",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Loy peshonali bolalar jumbog'i",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.9",
+          "label": "1.2.9",
+          "appears_at_step": 1,
+          "text": "Ota ikki farzandiga (o'g'li va qiziga) ust-boshini iflos qilmasdan o'ynashni tayinladi, lekin ikkalasining ham peshonasiga loy tegdi. Ota: „Hech bo'lmaganda biringizning peshonangizda loy bor”, dedi va so'radi: „Peshonangizda loy bor-yo'qligini bilasizmi?” Savol ikki marta beriladi. Bolalar bir vaqtda javob beradi, o'z peshonasini ko'rmaydi, boshqasinikini ko'radi; ikkalasi rostgo'y va mantiqiy fikrlaydi."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "1-savolga: ikkalasi „Yo'q”.\n2-savolga: ikkalasi „Ha”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ota ikki farzandiga (o'g'li va qiziga) ust-boshini iflos qilmasdan o'ynashni tayinladi, lekin ikkalasining ham peshonasiga loy tegdi. Ota: „Hech bo'lmaganda biringizning peshonangizda loy bor”, dedi va so'radi: „Peshonangizda loy bor-yo'qligini bilasizmi?” Savol ikki marta beriladi. Bolalar bir vaqtda javob beradi, o'z peshonasini ko'rmaydi, boshqasinikini ko'radi; ikkalasi rostgo'y va mantiqiy fikrlaydi.\n$s$: „o'g'il peshonasida loy”, \\ $d$: „qiz peshonasida loy”. Ota aytdi: \\ $s\\vee d$ rost.\n1-savol: ikkalasi ham „Yo'q” — har biri boshqasining loyini ko'radi, o'zinikini bilmaydi.\nQizning mulohazasi: agar $d$ yolg'on bo'lsa, o'g'il $s\\vee d$ dan darhol $s$ ni bilardi va „Ha” derdi. U „Yo'q” dedi $\\Rightarrow$ $d$ rost. O'g'il ham xuddi shunday fikrlaydi.\n[rasm]\n1-savolga: ikkalasi „Yo'q”.\n2-savolga: ikkalasi „Ha”.",
+      "video_frame": 43,
+      "student_frame": 40,
+      "id": "M01-S43",
+      "segment_id": "M01-SEG-15",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mantiqiy sxemalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bu uchta element yordamida istalgan kombinatorik sxemani qurish mumkin — chiqish faqat joriy kirishlarga bog'liq."
+        }
+      ],
+      "tables": [],
+      "figures": [
+        "1.2.1"
+      ],
+      "control_codes": [],
+      "text": "Mulohazalar mantiqi kompyuter apparatini loyihalashda qo'llanadi (Klod Shennon, 1938). Mantiqiy sxema kirish bitlari $p_1,\\dots,p_n$ ni qabul qilib, chiqish bitlarini hosil qiladi. Asosiy mantiqiy elementlar (ventillar):\n[sxema]\n1.2.1-rasm. Asosiy mantiqiy elementlar\nBu uchta element yordamida istalgan kombinatorik sxemani qurish mumkin — chiqish faqat joriy kirishlarga bog'liq.",
+      "video_frame": 44,
+      "student_frame": 41,
+      "id": "M01-S44",
+      "segment_id": "M01-SEG-16",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Kombinatorik sxema: chiqishni aniqlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1.2.10",
+          "label": "1.2.10",
+          "appears_at_step": 1,
+          "text": "Quyidagi sxemaning chiqishini aniqlang."
+        }
+      ],
+      "tables": [],
+      "figures": [
+        "1.2.2"
+      ],
+      "control_codes": [],
+      "text": "Quyidagi sxemaning chiqishini aniqlang.\n[sxema]\n1.2.2-rasm. Kombinatorik sxema\n• <2-> Invertorlar: $\\neg q$, $\\neg r$;\n• <3-> VA: $p\\wedge\\neg q$;\n• <4-> YOKI: $\\hl{(p\\wedge\\neg q)\\vee\\neg r}$.\n$p=1,\\ q=0,\\ r=1$: \\ $\\neg q=1$, $p\\wedge\\neg q=1$, $\\neg r=0$; \\ chiqish $1\\vee0=\\mathbf 1$.\n[0.5mm]\n$p=0,\\ q=1,\\ r=1$: \\ chiqish $0\\vee0=\\mathbf 0$.",
+      "video_frame": 45,
+      "student_frame": 42,
+      "id": "M01-S45",
+      "segment_id": "M01-SEG-16",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Tatbiqlar: tarjima, spetsifikatsiya, jumboq",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 46,
+      "student_frame": null,
+      "id": "M01-S46",
+      "segment_id": "M01-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 47,
+      "student_frame": null,
+      "id": "M01-S47",
+      "segment_id": "M01-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys va aqliy hujum \\#1",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — aqlli uy tizimi",
+          "label": "— aqlli uy tizimi",
+          "appears_at_step": 1,
+          "text": "Talab: „Agar uyda hech kim bo'lmasa va eshik ochiq bo'lsa, signalizatsiya yoqiladi. Signalizatsiya yoqilsa, egasiga SMS yuboriladi.” \\ $h$: „uyda kimdir bor”, $e$: „eshik ochiq”, $s$: „signalizatsiya”, $m$: „SMS”. \\ Spetsifikatsiya: $(\\neg h\\wedge e)\\rightarrow s$, \\ $s\\rightarrow m$. Dasturchi aynan shu formulalarni if shartlariga aylantiradi."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• Uyda odam bor, eshik ochiq. Signalizatsiya yoqilishi shartmi?\n• „SMS kelmadi” — bundan nima xulosa chiqadi? (kontrapozitivni eslang)\n• Talabga „Eshik ochiq bo'lsa, signalizatsiya hech qachon yoqilmaydi” qo'shilsa, nima bo'ladi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Talab: „Agar uyda hech kim bo'lmasa va eshik ochiq bo'lsa, signalizatsiya yoqiladi. Signalizatsiya yoqilsa, egasiga SMS yuboriladi.” \\ $h$: „uyda kimdir bor”, $e$: „eshik ochiq”, $s$: „signalizatsiya”, $m$: „SMS”. \\ Spetsifikatsiya: $(\\neg h\\wedge e)\\rightarrow s$, \\ $s\\rightarrow m$. Dasturchi aynan shu formulalarni if shartlariga aylantiradi.\n• Uyda odam bor, eshik ochiq. Signalizatsiya yoqilishi shartmi?\n• „SMS kelmadi” — bundan nima xulosa chiqadi? (kontrapozitivni eslang)\n• Talabga „Eshik ochiq bo'lsa, signalizatsiya hech qachon yoqilmaydi” qo'shilsa, nima bo'ladi?\n1: yo'q — gipoteza yolg'on, implikatsiya baribir rost. \\ 2: $\\neg m\\Rightarrow\\neg s\\Rightarrow\\neg(\\neg h\\wedge e)$: yo uyda kimdir bor, yo eshik yopiq. \\ 3: $e\\rightarrow\\neg s$ ziddiyat emas, lekin uyda hech kim yo'q va eshik ochiq holat endi mumkin emas bo'lib qoladi.",
+      "video_frame": 48,
+      "student_frame": 43,
+      "id": "M01-S48",
+      "segment_id": "M01-SEG-18",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Qisqa xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Mulohaza — rost/yolg'on qiymatli darak gap.\n• Asosiy operatorlar: $\\neg,\\ \\wedge,\\ \\vee,\\ \\oplus,\\ \\rightarrow,\\ \\leftrightarrow$ va ularning chinlik jadvallari.\n• Murakkab ifoda uchun jadval: kichik ifodalarni bosqichma-bosqich hisoblaymiz ($2^n$ satr).\n• Ustuvorlik: $\\neg$ eng yuqori, $\\leftrightarrow$ eng past.\n• $p\\rightarrow q\\equiv\\neg q\\rightarrow\\neg p$; teskari va inversiya ekvivalent emas.\n• Tatbiqlar: tabiiy tilni aniqlashtirish, spetsifikatsiya ziddiyatsizligi, Bul qidiruvi, jumboqlar, mantiqiy sxemalar.\n$p$ | $q$ | $\\wedge$ | $\\vee$ | $\\oplus$ | $\\rightarrow$ | $\\leftrightarrow$\nT | T | T | T | F | T | T\nT | F | F | T | T | F | F\nF | T | F | T | T | T | F\nF | F | F | F | F | T | T\nBitta jadvalda — barcha binar operatorlar",
+      "video_frame": 49,
+      "student_frame": 44,
+      "id": "M01-S49",
+      "segment_id": "M01-SEG-18",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Nazorat savollari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $p\\rightarrow q$ qachon yolg'on bo'ladi?\n• $p\\vee q$ va $p\\oplus q$ orasidagi asosiy farq nimada?\n• Nima uchun $p\\rightarrow q$ va $\\neg q\\rightarrow\\neg p$ ekvivalent, lekin $q\\rightarrow p$ ekvivalent emas?\n• 4 ta o'zgaruvchili ifodaning chinlik jadvalida nechta satr bo'ladi?\n• $\\neg p\\vee q\\wedge r$ ifodasini qavslar bilan yozing.\n• Spetsifikatsiyalar qachon ziddiyatli deyiladi?",
+      "video_frame": 50,
+      "student_frame": 45,
+      "id": "M01-S50",
+      "segment_id": "M01-SEG-18",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Majburiy\n• Ma'ruzadagi 1–15 (1.1) va 1–10 (1.2) misollarni daftarga qayta yeching;\n• Workbook: 1-mavzu, A–C bloklari va uy vazifasi.\nO'zingiz ishlatadigan biror ilova (bank, taksi, onlayn do'kon) qoidalaridan 4–5 tasini tanlang, ularni mulohazalar mantiqiga o'giring va ziddiyatsizligini chinlik jadvali bilan tekshiring.",
+      "video_frame": 51,
+      "student_frame": 46,
+      "id": "M01-S51",
+      "segment_id": "M01-SEG-18",
+      "image": null
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 52,
+      "student_frame": null,
+      "id": "M01-S52",
+      "segment_id": "M01-SEG-18",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Mulohazalar mantiqining tatbiqlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 53,
+      "student_frame": 47,
+      "id": "M01-S53",
+      "segment_id": "M01-SEG-18",
+      "image": null
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M01-S07",
+      "box": "MISOL 1",
+      "lecture": "M01-L-EX-1.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M01-S08",
+      "box": "MISOL 2",
+      "lecture": "M01-L-EX-1.1-02",
+      "exists": true
+    },
+    {
+      "slide": "M01-S11",
+      "box": "MISOL 3",
+      "lecture": "M01-L-EX-1.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M01-S11",
+      "box": "MISOL 4",
+      "lecture": "M01-L-EX-1.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M01-S13",
+      "box": "MISOL 5",
+      "lecture": "M01-L-EX-1.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M01-S15",
+      "box": "MISOL 6",
+      "lecture": "M01-L-EX-1.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M01-S15",
+      "box": "MISOL 7",
+      "lecture": "M01-L-EX-1.1-07",
+      "exists": true
+    },
+    {
+      "slide": "M01-S17",
+      "box": "MISOL 8",
+      "lecture": "M01-L-EX-1.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M01-S17",
+      "box": "MISOL 9",
+      "lecture": "M01-L-EX-1.1-09",
+      "exists": true
+    },
+    {
+      "slide": "M01-S22",
+      "box": "MISOL 10",
+      "lecture": "M01-L-EX-1.1-10",
+      "exists": true
+    },
+    {
+      "slide": "M01-S23",
+      "box": "MISOL 11",
+      "lecture": "M01-L-EX-1.1-11",
+      "exists": true
+    },
+    {
+      "slide": "M01-S25",
+      "box": "MISOL 12",
+      "lecture": "M01-L-EX-1.1-12",
+      "exists": true
+    },
+    {
+      "slide": "M01-S27",
+      "box": "MISOL 13",
+      "lecture": "M01-L-EX-1.1-13",
+      "exists": true
+    },
+    {
+      "slide": "M01-S28",
+      "box": "MISOL 14",
+      "lecture": "M01-L-EX-1.1-14",
+      "exists": true
+    },
+    {
+      "slide": "M01-S35",
+      "box": "MISOL 1.2.1",
+      "lecture": "M01-L-EX-1.2-01",
+      "exists": true
+    },
+    {
+      "slide": "M01-S36",
+      "box": "MISOL 1.2.2",
+      "lecture": "M01-L-EX-1.2-02",
+      "exists": true
+    },
+    {
+      "slide": "M01-S37",
+      "box": "MISOL 1.2.3",
+      "lecture": "M01-L-EX-1.2-03",
+      "exists": true
+    },
+    {
+      "slide": "M01-S38",
+      "box": "MISOL 1.2.4",
+      "lecture": "M01-L-EX-1.2-04",
+      "exists": true
+    },
+    {
+      "slide": "M01-S38",
+      "box": "MISOL 1.2.5",
+      "lecture": "M01-L-EX-1.2-05",
+      "exists": true
+    },
+    {
+      "slide": "M01-S39",
+      "box": "MISOL 1.2.6",
+      "lecture": "M01-L-EX-1.2-06",
+      "exists": true
+    },
+    {
+      "slide": "M01-S40",
+      "box": "MISOL 1.2.7",
+      "lecture": "M01-L-EX-1.2-07",
+      "exists": true
+    },
+    {
+      "slide": "M01-S42",
+      "box": "MISOL 1.2.8",
+      "lecture": "M01-L-EX-1.2-08",
+      "exists": true
+    },
+    {
+      "slide": "M01-S43",
+      "box": "MISOL 1.2.9",
+      "lecture": "M01-L-EX-1.2-09",
+      "exists": true
+    },
+    {
+      "slide": "M01-S45",
+      "box": "MISOL 1.2.10",
+      "lecture": "M01-L-EX-1.2-10",
+      "exists": true
+    }
+  ]
+}

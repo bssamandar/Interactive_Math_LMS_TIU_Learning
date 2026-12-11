@@ -1,0 +1,26 @@
+{
+  "id": "M01-IC-03",
+  "type": "formula-compare",
+  "title": "Teskari, kontrapozitiv, inversiya — ustunlarni solishtirish",
+  "purpose": "p → q va undan hosil bo'lgan uchta shartli mulohazaning ustunlarini yonma-yon solishtirish; ekvivalent ustunlar yashil bilan belgilanadi.",
+  "config": {
+    "base": "p → q",
+    "formulas": [
+      {
+        "label": "kontrapozitiv",
+        "formula": "¬q → ¬p"
+      },
+      {
+        "label": "teskari",
+        "formula": "q → p"
+      },
+      {
+        "label": "inversiya",
+        "formula": "¬p → ¬q"
+      }
+    ]
+  },
+  "source_refs": [
+    "M01-S24"
+  ]
+}
