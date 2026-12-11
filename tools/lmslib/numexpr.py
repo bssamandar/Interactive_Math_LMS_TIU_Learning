@@ -4,7 +4,7 @@ Mirrored by lms/js/numexpr.js (parity-tested in tests/test_numexpr_parity.py), s
 the browser and the build-time checker always compute the same values.
 
 Language
-  numbers     12, 0                     variables  n, k, a1        (one letter + optional digits)
+  numbers     12, 0, 1.11 (exact)   variables  n, k, a1        (one letter + optional digits)
   arithmetic  + - * · / ^ ² ³ !         juxtaposition 2k, k(k+1), 2ab = 2·a·b
   functions   sum(i, a, b, body), prod(i, a, b, body), abs, floor, ceil, min, max, gcd, mod(a, m)
   predicates  prime(x), square(x), odd(x), even(x), sumsq(x, k)  (x is a sum of k squares)
@@ -31,7 +31,7 @@ BIG = {"sum", "prod"}
 BOOL_FUNCS = {"prime", "square", "odd", "even", "sumsq"}
 WORDS = {"and": "∧", "or": "∨", "not": "¬"}
 
-_TOK = re.compile(r"\s*(?:(\d+)|([A-Za-z][A-Za-z]*\d*)|(<=|>=|!=|->|[-+*/^!()=<>,|·×≠≤≥¬∧∨→²³~&]))")
+_TOK = re.compile(r"\s*(?:(\d+(?:\.\d+)?)|([A-Za-z][A-Za-z]*\d*)|(<=|>=|!=|->|[-+*/^!()=<>,|·×≠≤≥¬∧∨→²³~&]))")
 
 
 def _tokenize(text: str) -> List[Tuple[str, str]]:
@@ -173,7 +173,7 @@ class _Parser:
     def primary(self):
         tok = self.take()
         if tok[0] == "NUM":
-            return ("num", Fraction(int(tok[1])))
+            return ("num", Fraction(tok[1]))   # decimals are exact: 1.11 = 111/100
         if tok[0] == "VAR":
             return ("var", tok[1])
         if tok[0] == "FUNC":
@@ -425,7 +425,7 @@ def identical(a, b, variables: Sequence[str] = None) -> bool:
         if x != y:
             return False
         agree += 1
-    return agree >= 5
+    return agree >= min(5, len(pts))   # closed expressions (no variables) have a single sample point
 
 
 def to_json_value(v):

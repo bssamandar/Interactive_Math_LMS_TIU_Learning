@@ -1,0 +1,2769 @@
+{
+  "module": "M09",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "function_motivation"
+      ],
+      "prompt": "S04 bo'yicha qaysi mosliklar funksiya bo'ladi (har bir kirishga aynan bitta chiqish)? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "fayl ↦ uning hajmi (baytlarda)",
+          "correct": true
+        },
+        {
+          "text": "parol ↦ uning SHA-256 xeshi",
+          "correct": true
+        },
+        {
+          "text": "Python dict: kalit ↦ qiymat",
+          "correct": true
+        },
+        {
+          "text": "talaba ↦ u o'qigan barcha kitoblar ro'yxatidan „biror kitob” (har safar boshqasi)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: dastlabki uchtasida har bir kirishga aynan bitta qiymat mos keladi.",
+        "incorrect": "Funksiyada bitta kirishga ikki xil javob bo'lmaydi: „biror kitob” har safar boshqacha bo'lishi mumkin."
+      },
+      "id": "M09-ML-01-E1",
+      "lesson_id": "M09-ML-01",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03",
+        "M09-S04",
+        "M09-L-9.1",
+        "M09-L-9.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "function_motivation"
+      ],
+      "prompt": "S04: C tilidagi `int floor(float x)` e'lonida aniqlanish sohasi va qiymatlar sohasi qaysi?",
+      "options": [
+        {
+          "text": "aniqlanish sohasi — float (haqiqiy sonlar), qiymatlar sohasi — int (butun sonlar)",
+          "correct": true
+        },
+        {
+          "text": "aniqlanish sohasi — int, qiymatlar sohasi — float"
+        },
+        {
+          "text": "ikkalasi ham int"
+        },
+        {
+          "text": "ikkalasi ham float"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: argument turi — aniqlanish sohasi, qaytariladigan tur — qiymatlar sohasi.",
+        "incorrect": "Qavs ichidagi tur — kirish (aniqlanish sohasi), oldidagi tur — chiqish."
+      },
+      "id": "M09-ML-01-E2",
+      "lesson_id": "M09-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03",
+        "M09-S04",
+        "M09-L-9.1",
+        "M09-L-9.1.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "function_motivation"
+      ],
+      "prompt": "Qaysi moslik funksiya EMAS?",
+      "options": [
+        {
+          "text": "shahar ↦ shu shahardagi metro bekati (ko'p bekatli shaharlarda)",
+          "correct": true
+        },
+        {
+          "text": "talaba ↦ uning tug'ilgan sanasi"
+        },
+        {
+          "text": "butun son n ↦ n²"
+        },
+        {
+          "text": "satr ↦ uning uzunligi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bir shaharga bir nechta bekat mos keladi — „aynan bitta” sharti buziladi.",
+        "incorrect": "Har bir kirishga aynan bitta chiqish bormi — shuni tekshiring."
+      },
+      "id": "M09-ML-01-E3",
+      "lesson_id": "M09-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03",
+        "M09-S04",
+        "M09-L-9.1",
+        "M09-L-9.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "function_def"
+      ],
+      "prompt": "$A = \\{a, b, c\\}$, $B = \\{1, 2, 3\\}$; $f(a) = 1$, $f(b) = 3$, $c$ ga hech narsa mos qo'yilmagan. $f$ — $A$ dan $B$ ga funksiya.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $c$ dan strelka chiqmagan — funksiya emas.",
+        "incorrect": "Ta'rif: $A$ ning HAR BIR elementiga qiymat mos qo'yilishi kerak."
+      },
+      "id": "M09-ML-02-E1",
+      "lesson_id": "M09-ML-02",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S05",
+        "M09-S06",
+        "M09-L-DEF-9.1-01",
+        "M09-L-DEF-9.1-02",
+        "M09-L-EX-9.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "function_def",
+        "function_as_relation"
+      ],
+      "prompt": "$A = \\{1, 2, 3\\}$, $B = \\{x, y\\}$. Qaysi munosabat $R \\subseteq A \\times B$ funksiyani beradi?",
+      "options": [
+        {
+          "text": "$\\{(1, x), (2, x), (3, y)\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{(1, x), (1, y), (2, x), (3, y)\\}$"
+        },
+        {
+          "text": "$\\{(1, x), (3, y)\\}$"
+        },
+        {
+          "text": "$\\{(x, 1), (y, 2), (x, 3)\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir $a \\in A$ uchun aynan bitta juftlik bor.",
+        "incorrect": "Har bir $a$ aynan bitta juftlikda birinchi bo'lib kelishi kerak; tartib $(a, b)$, $a \\in A$."
+      },
+      "id": "M09-ML-02-E2",
+      "lesson_id": "M09-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S05",
+        "M09-S06",
+        "M09-L-DEF-9.1-01",
+        "M09-L-DEF-9.1-02",
+        "M09-L-EX-9.1-02"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "function_def"
+      ],
+      "prompt": "Nima uchun $f(n) = 1/(n - 2)$ moslik $\\mathbf Z$ dan $\\mathbf R$ ga funksiya emas?",
+      "options": [
+        {
+          "text": "$n = 2$ da qiymat aniqlanmagan",
+          "correct": true
+        },
+        {
+          "text": "bir $n$ ga ikkita qiymat mos keladi"
+        },
+        {
+          "text": "qiymatlar butun son emas"
+        },
+        {
+          "text": "u funksiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: nolga bo'lish — $2 \\in \\mathbf Z$ ning qiymati yo'q.",
+        "incorrect": "Aniqlanish sohasining har bir elementida qiymat bormi? $n = 2$ ni sinab ko'ring."
+      },
+      "id": "M09-ML-02-E3",
+      "lesson_id": "M09-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S05",
+        "M09-S06",
+        "M09-L-DEF-9.1-01",
+        "M09-L-DEF-9.1-02",
+        "M09-L-EX-9.1-02"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "domain_codomain",
+        "range"
+      ],
+      "prompt": "$f : A \\to B$, $f(a) = b$. $b$ ni nima deb ataymiz?",
+      "options": [
+        {
+          "text": "$a$ ning tasviri",
+          "correct": true
+        },
+        {
+          "text": "$a$ ning asli"
+        },
+        {
+          "text": "aniqlanish sohasi"
+        },
+        {
+          "text": "qiymatlar sohasi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $b$ — $a$ ning tasviri, $a$ — $b$ ning asli.",
+        "incorrect": "Strelka $a$ dan $b$ ga: $b$ — tasvir (natija)."
+      },
+      "id": "M09-ML-03-E1",
+      "lesson_id": "M09-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S07",
+        "M09-L-EX-9.1-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "range"
+      ],
+      "prompt": "$A = \\{p, q, r, s\\}$, $B = \\{1, 2, 3, 4, 5\\}$; $f(p) = 2$, $f(q) = 5$, $f(r) = 2$, $f(s) = 1$. O'zgarish sohasi $f(A)$ ni yozing.",
+      "answer": "{1, 2, 5}",
+      "feedback": {
+        "correct": "To'g'ri: haqiqatda olingan qiymatlar — $\\{1, 2, 5\\}$.",
+        "incorrect": "O'zgarish sohasi — strelka kelgan qiymatlar to'plami (takrorsiz), butun $B$ emas."
+      },
+      "id": "M09-ML-03-E2",
+      "lesson_id": "M09-ML-03",
+      "key": {
+        "answer": "{1, 2, 5}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S07",
+        "M09-L-EX-9.1-01"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "domain_codomain",
+        "range"
+      ],
+      "prompt": "Talaba yozdi: „1-misoldagi baholash funksiyasining o'zgarish sohasi $\\{a, b, c, d, f\\}$”. Xato qayerda?",
+      "options": [
+        {
+          "text": "Bu qiymatlar sohasi; o'zgarish sohasi $\\{a, b, c, f\\}$ — $d$ hech kimga qo'yilmagan",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q"
+        },
+        {
+          "text": "O'zgarish sohasi — talabalar to'plami"
+        },
+        {
+          "text": "O'zgarish sohasi $\\{a\\}$, chunki ikki talaba $a$ olgan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: o'zgarish sohasi ⊆ qiymatlar sohasi, lekin teng bo'lishi shart emas.",
+        "incorrect": "Qaysi baholar haqiqatda qo'yilganini sanang."
+      },
+      "id": "M09-ML-03-E3",
+      "lesson_id": "M09-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S07",
+        "M09-L-EX-9.1-01"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "domain_codomain"
+      ],
+      "prompt": "$f$ bit satriga uning oxirgi ikki bitini mos qo'yadi (3-misol). O'zgarish sohasi qaysi?",
+      "options": [
+        {
+          "text": "$\\{00, 01, 10, 11\\}$",
+          "correct": true
+        },
+        {
+          "text": "uzunligi $\\ge 2$ bo'lgan barcha satrlar"
+        },
+        {
+          "text": "$\\{0, 1\\}$"
+        },
+        {
+          "text": "$\\{0, 1, 2, 3\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: oxirgi ikki bit — to'rtta mumkin bo'lgan juftlik.",
+        "incorrect": "Aniqlanish sohasi — satrlar; chiqish — ikki bitli satr."
+      },
+      "id": "M09-ML-04-E1",
+      "lesson_id": "M09-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S08",
+        "M09-L-EX-9.1-03",
+        "M09-L-EX-9.1-04",
+        "M09-L-EX-9.1-05",
+        "M09-L-DEF-9.1-03",
+        "M09-L-EX-9.1-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "real_valued_ops"
+      ],
+      "prompt": "$f_1(x) = x + 2$, $f_2(x) = x - 2$. $(f_1 f_2)(x)$ = ?",
+      "options": [
+        {
+          "text": "$x^2 - 4$",
+          "expr": "x^2 - 4",
+          "correct": true
+        },
+        {
+          "text": "$2x$",
+          "expr": "2x"
+        },
+        {
+          "text": "$x^2 + 4$",
+          "expr": "x^2 + 4"
+        },
+        {
+          "text": "$x^2 - 4x - 4$",
+          "expr": "x^2 - 4x - 4"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(x + 2)(x - 2) = x^2 - 4$.",
+        "incorrect": "Ko'paytma funksiya: qiymatlar ko'paytiriladi."
+      },
+      "id": "M09-ML-04-E2",
+      "lesson_id": "M09-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S08",
+        "M09-L-EX-9.1-03",
+        "M09-L-EX-9.1-04",
+        "M09-L-EX-9.1-05",
+        "M09-L-DEF-9.1-03",
+        "M09-L-EX-9.1-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "real_valued_ops"
+      ],
+      "prompt": "$f_1(x) = 3x - 1$, $f_2(x) = x^2$. $(f_1 + f_2)(4)$ = ?",
+      "answer": 27,
+      "feedback": {
+        "correct": "To'g'ri: $11 + 16 = 27$.",
+        "incorrect": "Avval $f_1(4)$ va $f_2(4)$ ni hisoblang, keyin qo'shing."
+      },
+      "id": "M09-ML-04-E3",
+      "lesson_id": "M09-ML-04",
+      "key": {
+        "answer": 27
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S08",
+        "M09-L-EX-9.1-03",
+        "M09-L-EX-9.1-04",
+        "M09-L-EX-9.1-05",
+        "M09-L-DEF-9.1-03",
+        "M09-L-EX-9.1-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "image_of_subset"
+      ],
+      "prompt": "$A = \\{a, b, c, d\\}$; $f(a) = 4$, $f(b) = 5$, $f(c) = 1$, $f(d) = 3$ (8-misol). $S = \\{a, c, d\\}$ uchun $f(S)$ ni yozing.",
+      "answer": "{1, 3, 4}",
+      "feedback": {
+        "correct": "To'g'ri: $\\{f(a), f(c), f(d)\\} = \\{4, 1, 3\\}$.",
+        "incorrect": "$S$ ning har bir elementi tasvirini oling va to'plam qilib yozing."
+      },
+      "id": "M09-ML-05-E1",
+      "lesson_id": "M09-ML-05",
+      "key": {
+        "answer": "{1, 3, 4}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S09",
+        "M09-L-DEF-9.1-04",
+        "M09-L-EX-9.1-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "image_of_subset"
+      ],
+      "prompt": "$f(a) = 3$, $f(b) = 2$, $f(c) = 1$, $f(d) = 3$ (13-misol). $f(\\{a, d\\})$ ni yozing.",
+      "answer": "{3}",
+      "feedback": {
+        "correct": "To'g'ri: ikkalasi ham 3 ga o'tadi — to'plamda bitta element.",
+        "incorrect": "To'plamda takror yozilmaydi: $\\{3, 3\\} = \\{3\\}$."
+      },
+      "id": "M09-ML-05-E2",
+      "lesson_id": "M09-ML-05",
+      "key": {
+        "answer": "{3}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S09",
+        "M09-L-DEF-9.1-04",
+        "M09-L-EX-9.1-07"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "image_of_subset"
+      ],
+      "prompt": "Talaba: „$f(S)$ — $f$ ning $S$ nuqtadagi qiymati, ya'ni bitta son”. To'g'rimi?",
+      "options": [
+        {
+          "text": "Yo'q: $f(S) = \\{f(s) \\mid s \\in S\\}$ — to'plam",
+          "correct": true
+        },
+        {
+          "text": "Ha, $S$ bir elementli bo'lsa ham, ko'p bo'lsa ham"
+        },
+        {
+          "text": "Ha, agar $f$ inyektiv bo'lsa"
+        },
+        {
+          "text": "$f(S)$ aniqlanmagan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu yozuv to'plamni bildiradi (4-ta'rif eslatmasi).",
+        "incorrect": "4-ta'rifni qayta o'qing: $f(S)$ — tasvirlar to'plami."
+      },
+      "id": "M09-ML-05-E3",
+      "lesson_id": "M09-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S09",
+        "M09-L-DEF-9.1-04",
+        "M09-L-EX-9.1-07"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "injective"
+      ],
+      "prompt": "$\\{1, 2, 3\\}$ dan $\\{x, y\\}$ ga nechta inyektiv funksiya bor?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: 3 ta element 2 ta qiymatga — ikkitasi albatta bir xil qiymatga tushadi.",
+        "incorrect": "Inyektivda turli elementlar turli qiymatga o'tadi: buning uchun $|B| \\ge |A|$ kerak."
+      },
+      "id": "M09-ML-06-E1",
+      "lesson_id": "M09-ML-06",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S10",
+        "M09-S11",
+        "M09-L-9.1.2",
+        "M09-L-DEF-9.1-05",
+        "M09-L-EX-9.1-08",
+        "M09-L-EX-9.1-09",
+        "M09-L-EX-9.1-10",
+        "M09-L-EX-9.1-11",
+        "M09-L-DEF-9.1-06",
+        "M09-L-EX-9.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "injective"
+      ],
+      "prompt": "$\\{a, b, c, d\\}$ dan o'ziga funksiyalar (10-mashq). Qaysilari inyektiv?",
+      "categories": [
+        "inyektiv",
+        "inyektiv emas"
+      ],
+      "items": [
+        {
+          "text": "$f(a) = b, f(b) = a, f(c) = c, f(d) = d$",
+          "fn": "f1",
+          "prop": "injective",
+          "answer": "inyektiv"
+        },
+        {
+          "text": "$f(a) = b, f(b) = b, f(c) = d, f(d) = c$",
+          "fn": "f2",
+          "prop": "injective",
+          "answer": "inyektiv emas"
+        },
+        {
+          "text": "$f(a) = d, f(b) = b, f(c) = c, f(d) = d$",
+          "fn": "f3",
+          "prop": "injective",
+          "answer": "inyektiv emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikkinchisida $f(a) = f(b) = b$, uchinchisida $f(a) = f(d) = d$.",
+        "incorrect": "Bir xil qiymatga ikki strelka kelgan juftlikni qidiring."
+      },
+      "id": "M09-ML-06-E2",
+      "lesson_id": "M09-ML-06",
+      "key": {
+        "answers": [
+          "inyektiv",
+          "inyektiv emas",
+          "inyektiv emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S10",
+        "M09-S11",
+        "M09-L-9.1.2",
+        "M09-L-DEF-9.1-05",
+        "M09-L-EX-9.1-08",
+        "M09-L-EX-9.1-09",
+        "M09-L-EX-9.1-10",
+        "M09-L-EX-9.1-11",
+        "M09-L-DEF-9.1-06",
+        "M09-L-EX-9.1-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "injective",
+        "monotone"
+      ],
+      "prompt": "$f : \\mathbf Z \\to \\mathbf Z$, $f(n) = 5n - 2$. Inyektivligini qanday isbotlaymiz?",
+      "options": [
+        {
+          "text": "$5m - 2 = 5n - 2 \\Rightarrow 5m = 5n \\Rightarrow m = n$",
+          "correct": true
+        },
+        {
+          "text": "$f(1) = 3$, $f(2) = 8$ — turli, demak inyektiv"
+        },
+        {
+          "text": "Har bir $y$ uchun $n = (y + 2)/5$ butun"
+        },
+        {
+          "text": "$f(0) = -2 < 0$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ixtiyoriy $m, n$ uchun $f(m) = f(n)$ dan $m = n$ chiqadi.",
+        "incorrect": "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa syuryektivlik haqida (va u noto'g'ri)."
+      },
+      "id": "M09-ML-06-E3",
+      "lesson_id": "M09-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S10",
+        "M09-S11",
+        "M09-L-9.1.2",
+        "M09-L-DEF-9.1-05",
+        "M09-L-EX-9.1-08",
+        "M09-L-EX-9.1-09",
+        "M09-L-EX-9.1-10",
+        "M09-L-EX-9.1-11",
+        "M09-L-DEF-9.1-06",
+        "M09-L-EX-9.1-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "surjective"
+      ],
+      "prompt": "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U syuryektiv.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: 4 ga strelka kelmaydi. Qiymatlar sohasi $\\{1, 2, 3\\}$ bo'lsa, xuddi shu moslik ustiga bo'lardi (S12).",
+        "incorrect": "Qiymatlar sohasining har bir elementiga strelka kelishi kerak — 4 ni tekshiring."
+      },
+      "id": "M09-ML-07-E1",
+      "lesson_id": "M09-ML-07",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S12",
+        "M09-L-DEF-9.1-07",
+        "M09-L-EX-9.1-13",
+        "M09-L-EX-9.1-14",
+        "M09-L-EX-9.1-15",
+        "M09-L-EX-9.1-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "surjective"
+      ],
+      "prompt": "$f : \\mathbf Z \\to \\mathbf Z$, $f(n) = 2n$. Ustigami?",
+      "options": [
+        {
+          "text": "Yo'q: masalan, 1 ga hech qanday $n$ o'tmaydi",
+          "correct": true
+        },
+        {
+          "text": "Ha: har bir $y$ uchun $n = y/2$"
+        },
+        {
+          "text": "Ha, chunki inyektiv"
+        },
+        {
+          "text": "Bu funksiya emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $2n = 1$ ning butun yechimi yo'q; o'zgarish sohasi — juft sonlar.",
+        "incorrect": "$y/2$ butun bo'lishi kerak — toq $y$ da emas."
+      },
+      "id": "M09-ML-07-E2",
+      "lesson_id": "M09-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S12",
+        "M09-L-DEF-9.1-07",
+        "M09-L-EX-9.1-13",
+        "M09-L-EX-9.1-14",
+        "M09-L-EX-9.1-15",
+        "M09-L-EX-9.1-16"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "surjective"
+      ],
+      "prompt": "11/16-misol: ishchilarga ishlar taqsimlanadi. „Har bir ish kimgadir berilgan” sharti funksiyaning qaysi xossasi?",
+      "options": [
+        {
+          "text": "Syuryektivlik (ishlar to'plami — qiymatlar sohasi)",
+          "correct": true
+        },
+        {
+          "text": "Inyektivlik"
+        },
+        {
+          "text": "Funksiya bo'lish sharti"
+        },
+        {
+          "text": "Teskarilanuvchanlik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir ishga kamida bitta ishchi — ustiga.",
+        "incorrect": "„Har bir qiymatga kamida bitta strelka” — qaysi ta'rif?"
+      },
+      "id": "M09-ML-07-E3",
+      "lesson_id": "M09-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S12",
+        "M09-L-DEF-9.1-07",
+        "M09-L-EX-9.1-13",
+        "M09-L-EX-9.1-14",
+        "M09-L-EX-9.1-15",
+        "M09-L-EX-9.1-16"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "bijection"
+      ],
+      "prompt": "$f(a) = 2, f(b) = 4, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\} \\to \\{1, 2, 3, 4\\}$. Qaysi xossalarga ega?",
+      "options": [
+        {
+          "text": "inyektiv, syuryektiv — biyeksiya",
+          "props": [
+            "injective",
+            "surjective",
+            "bijective"
+          ],
+          "correct": true
+        },
+        {
+          "text": "faqat inyektiv",
+          "props": [
+            "injective"
+          ]
+        },
+        {
+          "text": "faqat syuryektiv",
+          "props": [
+            "surjective"
+          ]
+        },
+        {
+          "text": "hech biri",
+          "props": []
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir qiymatga aynan bitta strelka.",
+        "incorrect": "Har bir $b$ ga nechta strelka kelishini sanang."
+      },
+      "id": "M09-ML-08-E1",
+      "lesson_id": "M09-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S13",
+        "M09-L-DEF-9.1-08",
+        "M09-L-EX-9.1-17",
+        "M09-L-EX-9.1-18",
+        "M09-L-FIG-9.1.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "bijection",
+        "finite_inj_surj"
+      ],
+      "prompt": "$A$ — 7 elementli to'plam, $f : A \\to A$ inyektiv. Unda $f$ ...",
+      "options": [
+        {
+          "text": "albatta syuryektiv, demak biyeksiya",
+          "correct": true
+        },
+        {
+          "text": "syuryektiv bo'lmasligi mumkin"
+        },
+        {
+          "text": "hech qachon syuryektiv emas"
+        },
+        {
+          "text": "ayniyat funksiyasi bo'lishi shart"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 7 ta turli qiymat 7 elementli to'plamni to'liq qoplaydi.",
+        "incorrect": "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv."
+      },
+      "id": "M09-ML-08-E2",
+      "lesson_id": "M09-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S13",
+        "M09-L-DEF-9.1-08",
+        "M09-L-EX-9.1-17",
+        "M09-L-EX-9.1-18",
+        "M09-L-FIG-9.1.5"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "bijection",
+        "finite_inj_surj"
+      ],
+      "prompt": "$f : \\mathbf N \\to \\mathbf N$, $f(n) = n + 1$. Qaysi tasdiq to'g'ri?",
+      "options": [
+        {
+          "text": "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ syuryektiv” buziladi",
+          "correct": true
+        },
+        {
+          "text": "Biyeksiya"
+        },
+        {
+          "text": "Ustiga, lekin inyektiv emas"
+        },
+        {
+          "text": "Funksiya emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S13): $n + 1 = 0$ ning natural yechimi yo'q.",
+        "incorrect": "0 ning asli bormi? Ikki turli $n$ bir qiymatga o'tadimi?"
+      },
+      "id": "M09-ML-08-E3",
+      "lesson_id": "M09-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S13",
+        "M09-L-DEF-9.1-08",
+        "M09-L-EX-9.1-17",
+        "M09-L-EX-9.1-18",
+        "M09-L-FIG-9.1.5"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "inj_surj_proofs"
+      ],
+      "prompt": "Har bir isbot qadamini maqsadiga mos joylang.",
+      "categories": [
+        "inyektivni isbotlash",
+        "inyektivni rad etish",
+        "syuryektivni isbotlash",
+        "syuryektivni rad etish"
+      ],
+      "items": [
+        {
+          "text": "ixtiyoriy $x, y$ uchun $f(x) = f(y)$ dan $x = y$ ni chiqarish",
+          "answer": "inyektivni isbotlash"
+        },
+        {
+          "text": "$x \\neq y$, lekin $f(x) = f(y)$ bo'lgan juftlik topish",
+          "answer": "inyektivni rad etish"
+        },
+        {
+          "text": "ixtiyoriy $y \\in B$ uchun $f(x) = y$ ni yechib, $x \\in A$ ekanini tekshirish",
+          "answer": "syuryektivni isbotlash"
+        },
+        {
+          "text": "hech qanday $x$ ga mos kelmaydigan bitta $y$ topish",
+          "answer": "syuryektivni rad etish"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „ha” uchun umumiy dalil, „yo'q” uchun bitta kontrmisol.",
+        "incorrect": "Isbot — ixtiyoriy elementlar uchun; rad etish — bitta misol."
+      },
+      "id": "M09-ML-09-E1",
+      "lesson_id": "M09-ML-09",
+      "key": {
+        "answers": [
+          "inyektivni isbotlash",
+          "inyektivni rad etish",
+          "syuryektivni isbotlash",
+          "syuryektivni rad etish"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S14"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "order_steps",
+      "requires": [
+        "inj_surj_proofs",
+        "surjective"
+      ],
+      "prompt": "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning syuryektivligini isbotlash qadamlarini tartiblang.",
+      "steps": [
+        {
+          "text": "Ixtiyoriy $y \\in \\mathbf R$ ni olamiz."
+        },
+        {
+          "text": "$4x - 7 = y$ tenglamani yechamiz: $x = (y + 7)/4$."
+        },
+        {
+          "text": "$x = (y + 7)/4 \\in \\mathbf R$ ekanini qayd etamiz."
+        },
+        {
+          "text": "Tekshiramiz: $f((y + 7)/4) = (y + 7) - 7 = y$ — demak $f$ ustiga."
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri tartib: ixtiyoriy $y$ → yechish → $x$ sohada → tekshirish.",
+        "incorrect": "Avval ixtiyoriy $y$ olinadi, oxirida tekshiriladi."
+      },
+      "id": "M09-ML-09-E2",
+      "lesson_id": "M09-ML-09",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S14"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "inj_surj_proofs",
+        "injective"
+      ],
+      "prompt": "Talabalar to'plamidan: talaba ↦ uning yakuniy bahosi (A–F). Odatda bu funksiya ...",
+      "options": [
+        {
+          "text": "inyektiv emas — baholar 5 ta, talabalar ko'p",
+          "correct": true
+        },
+        {
+          "text": "har doim inyektiv"
+        },
+        {
+          "text": "funksiya emas"
+        },
+        {
+          "text": "biyeksiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: talabalar soni 5 dan ko'p bo'lsa, ikki talaba bir xil baho oladi (S14).",
+        "incorrect": "Talabalar baholardan ko'p bo'lsa, nima bo'ladi?"
+      },
+      "id": "M09-ML-09-E3",
+      "lesson_id": "M09-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S14"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "inverse"
+      ],
+      "prompt": "$f(p) = 3$, $f(q) = 1$, $f(r) = 2$ — $\\{p, q, r\\} \\to \\{1, 2, 3\\}$. $f^{-1}(1)$ = ?",
+      "options": [
+        {
+          "text": "$q$",
+          "correct": true
+        },
+        {
+          "text": "$p$"
+        },
+        {
+          "text": "$1/f(1)$"
+        },
+        {
+          "text": "mavjud emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $f(q) = 1$, demak $f^{-1}(1) = q$ — strelkani teskari yo'nalishda o'qiymiz.",
+        "incorrect": "$f^{-1}(b) = a \\iff f(a) = b$: qaysi element 1 ga o'tadi?"
+      },
+      "id": "M09-ML-11-E1",
+      "lesson_id": "M09-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S17",
+        "M09-S18",
+        "M09-L-9.1.3",
+        "M09-L-DEF-9.1-09",
+        "M09-L-EX-9.1-19",
+        "M09-L-EX-9.1-20",
+        "M09-L-EX-9.1-21",
+        "M09-L-EX-9.1-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "inverse"
+      ],
+      "prompt": "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 5x + 2$. $f^{-1}(y)$ = ?",
+      "options": [
+        {
+          "text": "$(y - 2)/5$",
+          "expr": "(y - 2)/5",
+          "correct": true
+        },
+        {
+          "text": "$1/(5y + 2)$",
+          "expr": "1/(5y + 2)"
+        },
+        {
+          "text": "$5y - 2$",
+          "expr": "5y - 2"
+        },
+        {
+          "text": "$(y + 2)/5$",
+          "expr": "(y + 2)/5"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $y = 5x + 2 \\Rightarrow x = (y - 2)/5$; tekshirish: $f((y - 2)/5) = y$.",
+        "incorrect": "$y = 5x + 2$ ni $x$ ga nisbatan yeching. $1/f$ — teskari funksiya emas!"
+      },
+      "id": "M09-ML-11-E2",
+      "lesson_id": "M09-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S17",
+        "M09-S18",
+        "M09-L-9.1.3",
+        "M09-L-DEF-9.1-09",
+        "M09-L-EX-9.1-19",
+        "M09-L-EX-9.1-20",
+        "M09-L-EX-9.1-21",
+        "M09-L-EX-9.1-22"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "inverse",
+        "restriction"
+      ],
+      "prompt": "Talaba: „$f(x) = x^2$ ($\\mathbf R \\to \\mathbf R$) ning teskarisi $\\sqrt{y}$”. Nima noto'g'ri?",
+      "options": [
+        {
+          "text": "$\\mathbf R$ da $f$ biyeksiya emas ($f(-3) = f(3)$); faqat $[0, \\infty) \\to [0, \\infty)$ da teskarisi $\\sqrt y$",
+          "correct": true
+        },
+        {
+          "text": "Hech narsa — teskarisi $\\sqrt y$"
+        },
+        {
+          "text": "Teskarisi $1/x^2$"
+        },
+        {
+          "text": "Teskarisi $-\\sqrt y$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (21–22-misollar): sohani toraytirib teskarilanuvchi funksiya hosil qilinadi.",
+        "incorrect": "Teskari funksiya faqat biyeksiya uchun mavjud: $x^2$ $\\mathbf R$ da inyektivmi?"
+      },
+      "id": "M09-ML-11-E3",
+      "lesson_id": "M09-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S17",
+        "M09-S18",
+        "M09-L-9.1.3",
+        "M09-L-DEF-9.1-09",
+        "M09-L-EX-9.1-19",
+        "M09-L-EX-9.1-20",
+        "M09-L-EX-9.1-21",
+        "M09-L-EX-9.1-22"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "composition"
+      ],
+      "prompt": "$(f \\circ g)(x)$ ni hisoblashda qaysi funksiya birinchi qo'llanadi?",
+      "options": [
+        {
+          "text": "$g$ — avval $g(x)$, keyin unga $f$",
+          "correct": true
+        },
+        {
+          "text": "$f$"
+        },
+        {
+          "text": "ikkalasi bir vaqtda"
+        },
+        {
+          "text": "kattaroq qiymat beradigani"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $f(g(x))$ — ichkisi birinchi.",
+        "incorrect": "Yozuv $f(g(x))$: qavs ichidagi birinchi hisoblanadi."
+      },
+      "id": "M09-ML-12-E1",
+      "lesson_id": "M09-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S19",
+        "M09-L-DEF-9.1-10",
+        "M09-L-EX-9.1-23",
+        "M09-L-EX-9.1-24",
+        "M09-L-EX-9.1-25",
+        "M09-L-FIG-9.1.7"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "composition"
+      ],
+      "prompt": "$f(x) = x + 5$, $g(x) = 4x$ ($\\mathbf Z \\to \\mathbf Z$). $(f \\circ g)(x)$ = ?",
+      "options": [
+        {
+          "text": "$4x + 5$",
+          "expr": "4x + 5",
+          "correct": true
+        },
+        {
+          "text": "$4x + 20$",
+          "expr": "4x + 20"
+        },
+        {
+          "text": "$4x^2 + 20x$",
+          "expr": "4x^2 + 20x"
+        },
+        {
+          "text": "$5x + 4$",
+          "expr": "5x + 4"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $f(g(x)) = f(4x) = 4x + 5$. ($g \\circ f$ esa $4x + 20$ — boshqacha!)",
+        "incorrect": "Avval $g(x) = 4x$, keyin $f$ ni qo'llang."
+      },
+      "id": "M09-ML-12-E2",
+      "lesson_id": "M09-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S19",
+        "M09-L-DEF-9.1-10",
+        "M09-L-EX-9.1-23",
+        "M09-L-EX-9.1-24",
+        "M09-L-EX-9.1-25",
+        "M09-L-FIG-9.1.7"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "composition"
+      ],
+      "prompt": "Python'da `len(str(x))` qaysi kompozitsiya?",
+      "options": [
+        {
+          "text": "$\\mathrm{len} \\circ \\mathrm{str}$ — avval str, keyin len",
+          "correct": true
+        },
+        {
+          "text": "$\\mathrm{str} \\circ \\mathrm{len}$"
+        },
+        {
+          "text": "kompozitsiya emas"
+        },
+        {
+          "text": "$\\mathrm{len} \\cdot \\mathrm{str}$ (ko'paytma)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S19): tashqi funksiya chapda yoziladi.",
+        "incorrect": "Ichki chaqiruv birinchi bajariladi: str."
+      },
+      "id": "M09-ML-12-E3",
+      "lesson_id": "M09-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S19",
+        "M09-L-DEF-9.1-10",
+        "M09-L-EX-9.1-23",
+        "M09-L-EX-9.1-24",
+        "M09-L-EX-9.1-25",
+        "M09-L-FIG-9.1.7"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "function_graph"
+      ],
+      "prompt": "$f(n) = 3n - 1$ ($\\mathbf Z \\to \\mathbf Z$) grafigiga qaysi juftlik tegishli?",
+      "options": [
+        {
+          "text": "$(2, 5)$",
+          "correct": true
+        },
+        {
+          "text": "$(5, 2)$"
+        },
+        {
+          "text": "$(2, 6)$"
+        },
+        {
+          "text": "$(0, 1)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: grafik — $\\{(n, f(n))\\}$, $f(2) = 5$.",
+        "incorrect": "Grafik juftliklari $(n, f(n))$ ko'rinishida."
+      },
+      "id": "M09-ML-13-E1",
+      "lesson_id": "M09-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S20",
+        "M09-L-9.1.4",
+        "M09-L-DEF-9.1-11",
+        "M09-L-EX-9.1-26",
+        "M09-L-EX-9.1-27",
+        "M09-L-9.1.5",
+        "M09-L-DEF-9.1-12",
+        "M09-L-EX-9.1-28"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "floor_ceil"
+      ],
+      "prompt": "$\\lfloor -4.2 \\rfloor$ = ?",
+      "answer": -5,
+      "feedback": {
+        "correct": "To'g'ri: $-4.2$ dan oshmaydigan eng katta butun son $-5$.",
+        "incorrect": "Manfiy sonda „kasrni tashlash” noto'g'ri: $-4 > -4.2$."
+      },
+      "id": "M09-ML-13-E2",
+      "lesson_id": "M09-ML-13",
+      "key": {
+        "answer": -5
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S20",
+        "M09-L-9.1.4",
+        "M09-L-DEF-9.1-11",
+        "M09-L-EX-9.1-26",
+        "M09-L-EX-9.1-27",
+        "M09-L-9.1.5",
+        "M09-L-DEF-9.1-12",
+        "M09-L-EX-9.1-28"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "floor_ceil"
+      ],
+      "prompt": "$\\lceil -4.2 \\rceil + \\lfloor 4.2 \\rfloor$ = ?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $-4 + 4 = 0$ (xossa: $\\lceil -x \\rceil = -\\lfloor x \\rfloor$).",
+        "incorrect": "$\\lceil -4.2 \\rceil = -4$, $\\lfloor 4.2 \\rfloor = 4$."
+      },
+      "id": "M09-ML-13-E3",
+      "lesson_id": "M09-ML-13",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S20",
+        "M09-L-9.1.4",
+        "M09-L-DEF-9.1-11",
+        "M09-L-EX-9.1-26",
+        "M09-L-EX-9.1-27",
+        "M09-L-9.1.5",
+        "M09-L-DEF-9.1-12",
+        "M09-L-EX-9.1-28"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "floor_properties"
+      ],
+      "prompt": "$\\lfloor x \\rfloor = 7$ bo'lsa, $x$ qaysi oraliqda?",
+      "options": [
+        {
+          "text": "$7 \\le x < 8$",
+          "correct": true
+        },
+        {
+          "text": "$6 < x \\le 7$"
+        },
+        {
+          "text": "$6 \\le x < 7$"
+        },
+        {
+          "text": "$7 < x \\le 8$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: (1a) xossa.",
+        "incorrect": "$\\lfloor x \\rfloor = n \\iff n \\le x < n + 1$."
+      },
+      "id": "M09-ML-14-E1",
+      "lesson_id": "M09-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S21",
+        "M09-L-EX-9.1-31",
+        "M09-L-EX-9.1-32"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "floor_properties"
+      ],
+      "prompt": "(4a) xossa: $\\lfloor 2.6 + 9 \\rfloor$ = ?",
+      "answer": 11,
+      "feedback": {
+        "correct": "To'g'ri: $\\lfloor 2.6 \\rfloor + 9 = 2 + 9 = 11$.",
+        "incorrect": "Butun sonni floor dan tashqariga chiqarish mumkin: $\\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n$."
+      },
+      "id": "M09-ML-14-E2",
+      "lesson_id": "M09-ML-14",
+      "key": {
+        "answer": 11
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S21",
+        "M09-L-EX-9.1-31",
+        "M09-L-EX-9.1-32"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "floor_properties"
+      ],
+      "prompt": "„Barcha haqiqiy $x, y$ uchun $\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor$” tasdig'iga qaysi juftlik kontrmisol?",
+      "options": [
+        {
+          "text": "$x = y = 0.6$: $\\lfloor 1.2 \\rfloor = 1$, lekin $0 + 0 = 0$",
+          "correct": true
+        },
+        {
+          "text": "$x = y = 0.3$"
+        },
+        {
+          "text": "$x = 2$, $y = 3$"
+        },
+        {
+          "text": "$x = 1.5$, $y = 2$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kasr qismlar yig'indisi 1 dan oshsa, tenglik buziladi (vidjetda tekshirib ko'ring).",
+        "incorrect": "Kasr qismlar yig'indisi $\\ge 1$ bo'lgan juftlikni qidiring; butun sonlar uchun tenglik o'rinli."
+      },
+      "id": "M09-ML-14-E3",
+      "lesson_id": "M09-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S21",
+        "M09-L-EX-9.1-31",
+        "M09-L-EX-9.1-32"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "floor_ceil_apps"
+      ],
+      "prompt": "Har bir savolga qaysi funksiya mos?",
+      "categories": [
+        "⌈ ⌉ (ceiling)",
+        "⌊ ⌋ (floor)"
+      ],
+      "items": [
+        {
+          "text": "Hamma yo'lovchini olib ketish uchun nechta avtobus kerak?",
+          "answer": "⌈ ⌉ (ceiling)"
+        },
+        {
+          "text": "Bir qopdan nechta to'liq 5 kg li paket chiqadi?",
+          "answer": "⌊ ⌋ (floor)"
+        },
+        {
+          "text": "Faylni saqlash uchun nechta disk bloki kerak?",
+          "answer": "⌈ ⌉ (ceiling)"
+        },
+        {
+          "text": "Kanal 1 daqiqada nechta to'liq yacheyka uzatadi?",
+          "answer": "⌊ ⌋ (floor)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „hammasini joylash” → ceiling, „nechta to'liq” → floor.",
+        "incorrect": "Ortib qolgan qism ham joy talab qiladimi (ceiling) yoki tashlab yuboriladimi (floor)?"
+      },
+      "id": "M09-ML-15-E1",
+      "lesson_id": "M09-ML-15",
+      "key": {
+        "answers": [
+          "⌈ ⌉ (ceiling)",
+          "⌊ ⌋ (floor)",
+          "⌈ ⌉ (ceiling)",
+          "⌊ ⌋ (floor)"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S22",
+        "M09-L-EX-9.1-29",
+        "M09-L-EX-9.1-30"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "floor_ceil_apps"
+      ],
+      "prompt": "300 bitli ma'lumotni saqlash uchun nechta bayt kerak?",
+      "answer": 38,
+      "feedback": {
+        "correct": "To'g'ri: $\\lceil 300/8 \\rceil = \\lceil 37.5 \\rceil = 38$.",
+        "incorrect": "Ortib qolgan 4 bitga ham bayt kerak — ceiling."
+      },
+      "id": "M09-ML-15-E2",
+      "lesson_id": "M09-ML-15",
+      "key": {
+        "answer": 38
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S22",
+        "M09-L-EX-9.1-29",
+        "M09-L-EX-9.1-30"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "floor_ceil_apps"
+      ],
+      "prompt": "Lift 630 kg ko'taradi. Har biri 80 kg bo'lgan qutilardan bir safarda nechtasini olish mumkin?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: $\\lfloor 630/80 \\rfloor = \\lfloor 7.875 \\rfloor = 7$.",
+        "incorrect": "Sakkizinchi quti sig'maydi — „nechta to'liq” → floor."
+      },
+      "id": "M09-ML-15-E3",
+      "lesson_id": "M09-ML-15",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S22",
+        "M09-L-EX-9.1-29",
+        "M09-L-EX-9.1-30"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "factorial"
+      ],
+      "prompt": "$7!/5!$ = ?",
+      "answer": 42,
+      "feedback": {
+        "correct": "To'g'ri: $7 \\cdot 6 = 42$.",
+        "incorrect": "$7! = 7 \\cdot 6 \\cdot 5!$ — qisqartiring."
+      },
+      "id": "M09-ML-16-E1",
+      "lesson_id": "M09-ML-16",
+      "key": {
+        "answer": 42
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S23",
+        "M09-L-EX-9.1-33",
+        "M09-L-9.1.6",
+        "M09-L-DEF-9.1-13",
+        "M09-L-EX-9.1-34"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "factorial"
+      ],
+      "prompt": "$0!$ nimaga teng?",
+      "options": [
+        {
+          "text": "1",
+          "correct": true
+        },
+        {
+          "text": "0"
+        },
+        {
+          "text": "aniqlanmagan"
+        },
+        {
+          "text": "∞"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kelishuv bo'yicha $0! = 1$ (bo'sh ko'paytma).",
+        "incorrect": "$f : \\mathbf N \\to \\mathbf Z^+$: 0 ning qiymati musbat butun son — 1."
+      },
+      "id": "M09-ML-16-E2",
+      "lesson_id": "M09-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S23",
+        "M09-L-EX-9.1-33",
+        "M09-L-9.1.6",
+        "M09-L-DEF-9.1-13",
+        "M09-L-EX-9.1-34"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "partial_function"
+      ],
+      "prompt": "$f(n) = \\sqrt n$, $\\mathbf Z \\to \\mathbf R$. Bu ...",
+      "options": [
+        {
+          "text": "qisman funksiya: faqat $n \\ge 0$ da aniqlangan",
+          "correct": true
+        },
+        {
+          "text": "to'liq funksiya"
+        },
+        {
+          "text": "funksiya ham, qisman funksiya ham emas"
+        },
+        {
+          "text": "biyeksiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (34-misol): aniqlanish sohasi — manfiy bo'lmagan butun sonlar.",
+        "incorrect": "Manfiy $n$ uchun haqiqiy ildiz bormi?"
+      },
+      "id": "M09-ML-16-E3",
+      "lesson_id": "M09-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S23",
+        "M09-L-EX-9.1-33",
+        "M09-L-9.1.6",
+        "M09-L-DEF-9.1-13",
+        "M09-L-EX-9.1-34"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "arithmetic_prog",
+        "geometric_prog"
+      ],
+      "prompt": "Ketma-ketlik turini aniqlang.",
+      "categories": [
+        "arifmetik",
+        "geometrik",
+        "hech biri"
+      ],
+      "items": [
+        {
+          "text": "$7, 4, 1, -2, \\dots$",
+          "answer": "arifmetik"
+        },
+        {
+          "text": "$3, 6, 12, 24, \\dots$",
+          "answer": "geometrik"
+        },
+        {
+          "text": "$1, 4, 9, 16, \\dots$",
+          "answer": "hech biri"
+        },
+        {
+          "text": "$1, -1, 1, -1, \\dots$",
+          "answer": "geometrik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: farq o'zgarmas — arifmetik; nisbat o'zgarmas — geometrik ($r = -1$ ham).",
+        "incorrect": "Qo'shni hadlar ayirmasi yoki nisbati o'zgarmasmi?"
+      },
+      "id": "M09-ML-18-E1",
+      "lesson_id": "M09-ML-18",
+      "key": {
+        "answers": [
+          "arifmetik",
+          "geometrik",
+          "hech biri",
+          "geometrik"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S26",
+        "M09-S27",
+        "M09-L-9.2",
+        "M09-L-9.2.1",
+        "M09-L-9.2.2",
+        "M09-L-DEF-9.2-01",
+        "M09-L-EX-9.2-01",
+        "M09-L-DEF-9.2-02",
+        "M09-L-EX-9.2-02",
+        "M09-L-DEF-9.2-03",
+        "M09-L-EX-9.2-03",
+        "M09-L-EX-9.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "sequence",
+        "geometric_prog"
+      ],
+      "prompt": "$c_n = 2 \\cdot 5^n$ (2-misol). $c_4$ = ?",
+      "answer": 1250,
+      "feedback": {
+        "correct": "To'g'ri: $2 \\cdot 625 = 1250$.",
+        "incorrect": "$5^4 = 625$."
+      },
+      "id": "M09-ML-18-E2",
+      "lesson_id": "M09-ML-18",
+      "key": {
+        "answer": 1250
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S26",
+        "M09-S27",
+        "M09-L-9.2",
+        "M09-L-9.2.1",
+        "M09-L-9.2.2",
+        "M09-L-DEF-9.2-01",
+        "M09-L-EX-9.2-01",
+        "M09-L-DEF-9.2-02",
+        "M09-L-EX-9.2-02",
+        "M09-L-DEF-9.2-03",
+        "M09-L-EX-9.2-03",
+        "M09-L-EX-9.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "arithmetic_prog"
+      ],
+      "prompt": "$t_n = 7 - 3n$ (3-misol, $n = 0, 1, \\dots$). $t_{10}$ = ?",
+      "answer": -23,
+      "feedback": {
+        "correct": "To'g'ri: $7 - 30 = -23$.",
+        "incorrect": "Formulaga $n = 10$ ni qo'ying."
+      },
+      "id": "M09-ML-18-E3",
+      "lesson_id": "M09-ML-18",
+      "key": {
+        "answer": -23
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S26",
+        "M09-S27",
+        "M09-L-9.2",
+        "M09-L-9.2.1",
+        "M09-L-9.2.2",
+        "M09-L-DEF-9.2-01",
+        "M09-L-EX-9.2-01",
+        "M09-L-DEF-9.2-02",
+        "M09-L-EX-9.2-02",
+        "M09-L-DEF-9.2-03",
+        "M09-L-EX-9.2-03",
+        "M09-L-EX-9.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "recurrence"
+      ],
+      "prompt": "$a_n = 2a_{n-1} + 1$, $a_0 = 4$. $a_3$ = ?",
+      "answer": 39,
+      "feedback": {
+        "correct": "To'g'ri: $a_1 = 9$, $a_2 = 19$, $a_3 = 39$.",
+        "incorrect": "Qadam-baqadam: $a_1 = 2 \\cdot 4 + 1$, keyin $a_2$, $a_3$."
+      },
+      "id": "M09-ML-19-E1",
+      "lesson_id": "M09-ML-19",
+      "key": {
+        "answer": 39
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S28",
+        "M09-L-9.2.3",
+        "M09-L-DEF-9.2-04",
+        "M09-L-EX-9.2-05",
+        "M09-L-EX-9.2-06",
+        "M09-L-EX-9.2-09",
+        "M09-L-EX-9.2-10"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "recurrence",
+        "closed_formula",
+        "iteration"
+      ],
+      "prompt": "$a_n = a_{n-1} + 5$, $a_0 = 1$ uchun iteratsiya qaysi yopiq formulani beradi?",
+      "options": [
+        {
+          "text": "$a_n = 1 + 5n$",
+          "closed": "1 + 5n",
+          "correct": true
+        },
+        {
+          "text": "$a_n = 1 + 5(n - 1)$",
+          "closed": "1 + 5(n - 1)"
+        },
+        {
+          "text": "$a_n = 5n$",
+          "closed": "5n"
+        },
+        {
+          "text": "$a_n = 1 \\cdot 5^n$",
+          "closed": "5^n"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a_n = a_{n-1} + 5 = a_{n-2} + 5 \\cdot 2 = \\dots = a_0 + 5n$.",
+        "incorrect": "Boshlang'ich had $a_0$: $n$ ta qadamda $5n$ qo'shiladi. $n = 0$ da tekshiring."
+      },
+      "id": "M09-ML-19-E2",
+      "lesson_id": "M09-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S28",
+        "M09-L-9.2.3",
+        "M09-L-DEF-9.2-04",
+        "M09-L-EX-9.2-05",
+        "M09-L-EX-9.2-06",
+        "M09-L-EX-9.2-09",
+        "M09-L-EX-9.2-10"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "recurrence",
+        "closed_formula"
+      ],
+      "prompt": "9-misol turidagi: $a_n = 2a_{n-1} - a_{n-2}$. Qaysi ketma-ketlik bu munosabatning yechimi EMAS?",
+      "options": [
+        {
+          "text": "$a_n = 3^n$",
+          "correct": true
+        },
+        {
+          "text": "$a_n = 7n + 2$"
+        },
+        {
+          "text": "$a_n = 4$"
+        },
+        {
+          "text": "$a_n = -n$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $2 \\cdot 3^{n-1} - 3^{n-2} = 5 \\cdot 3^{n-2} \\ne 9 \\cdot 3^{n-2}$. Chiziqli $a_n = dn + c$ lar hammasi yechim.",
+        "incorrect": "$n = 2$ da tekshiring: $a_2 = 2a_1 - a_0$ bajariladimi?"
+      },
+      "id": "M09-ML-19-E3",
+      "lesson_id": "M09-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S28",
+        "M09-L-9.2.3",
+        "M09-L-DEF-9.2-04",
+        "M09-L-EX-9.2-05",
+        "M09-L-EX-9.2-06",
+        "M09-L-EX-9.2-09",
+        "M09-L-EX-9.2-10"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "fibonacci"
+      ],
+      "prompt": "Fibonachchi ketma-ketligining boshlang'ich shartlari qaysi?",
+      "options": [
+        {
+          "text": "$f_0 = 0$, $f_1 = 1$",
+          "correct": true
+        },
+        {
+          "text": "$f_0 = 1$, $f_1 = 1$"
+        },
+        {
+          "text": "$f_1 = 1$, $f_2 = 2$"
+        },
+        {
+          "text": "faqat $f_0 = 0$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (5-ta'rif); munosabat $f_n = f_{n-1} + f_{n-2}$ ikki boshlang'ich hadni talab qiladi.",
+        "incorrect": "Ikki oldingi had ishlatilgani uchun ikkita boshlang'ich shart kerak."
+      },
+      "id": "M09-ML-20-E1",
+      "lesson_id": "M09-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S29",
+        "M09-L-DEF-9.2-05",
+        "M09-L-EX-9.2-07",
+        "M09-L-EX-9.2-08"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "fibonacci"
+      ],
+      "prompt": "$f_{10}$ = ? ($f_0 = 0$, $f_1 = 1$)",
+      "answer": 55,
+      "feedback": {
+        "correct": "To'g'ri: $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55$.",
+        "incorrect": "$f_0$ dan boshlab sanang: $f_{10}$ — o'n birinchi had."
+      },
+      "id": "M09-ML-20-E2",
+      "lesson_id": "M09-ML-20",
+      "key": {
+        "answer": 55
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S29",
+        "M09-L-DEF-9.2-05",
+        "M09-L-EX-9.2-07",
+        "M09-L-EX-9.2-08"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "fibonacci",
+        "recurrence"
+      ],
+      "prompt": "Xuddi shu qoida $g_n = g_{n-1} + g_{n-2}$, lekin $g_0 = 2$, $g_1 = 1$. $g_6$ = ?",
+      "answer": 18,
+      "feedback": {
+        "correct": "To'g'ri: $2, 1, 3, 4, 7, 11, 18$ — boshlang'ich shartlar boshqa ketma-ketlik beradi (Lyuka sonlari).",
+        "incorrect": "Qoida bir xil, boshlang'ich hadlar boshqa: $g_2 = 3$, $g_3 = 4$, …"
+      },
+      "id": "M09-ML-20-E3",
+      "lesson_id": "M09-ML-20",
+      "key": {
+        "answer": 18
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S29",
+        "M09-L-DEF-9.2-05",
+        "M09-L-EX-9.2-07",
+        "M09-L-EX-9.2-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "compound_interest"
+      ],
+      "prompt": "Yillik 8% murakkab foiz: $P_n$ ning rekurrent munosabati qaysi?",
+      "options": [
+        {
+          "text": "$P_n = 1.08\\,P_{n-1}$",
+          "correct": true
+        },
+        {
+          "text": "$P_n = P_{n-1} + 0.08$"
+        },
+        {
+          "text": "$P_n = 0.08\\,P_{n-1}$"
+        },
+        {
+          "text": "$P_n = P_{n-1} + 8$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $P_n = P_{n-1} + 0.08 P_{n-1}$.",
+        "incorrect": "Foiz oldingi yil summasiga qo'shiladi: $P_{n-1} + 0.08 P_{n-1}$."
+      },
+      "id": "M09-ML-21-E1",
+      "lesson_id": "M09-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S30",
+        "M09-L-EX-9.2-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "compound_interest"
+      ],
+      "prompt": "5 000 000 so'm yillik 8% murakkab foiz bilan qo'yildi. 2 yildan keyin necha so'm bo'ladi?",
+      "answer": 5832000,
+      "feedback": {
+        "correct": "To'g'ri: $5\\,000\\,000 \\cdot 1.08^2 = 5\\,832\\,000$.",
+        "incorrect": "$P_2 = 1.08 \\cdot 1.08 \\cdot P_0$."
+      },
+      "id": "M09-ML-21-E2",
+      "lesson_id": "M09-ML-21",
+      "key": {
+        "answer": 5832000
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S30",
+        "M09-L-EX-9.2-11"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "compound_interest",
+        "iteration"
+      ],
+      "prompt": "$P_n = 1.08\\,P_{n-1}$, $P_0$ berilgan. Iteratsiya natijasi?",
+      "options": [
+        {
+          "text": "$P_n = (1.08)^n P_0$",
+          "closed": "1.08^n * 7",
+          "correct": true
+        },
+        {
+          "text": "$P_n = 1.08\\,n\\,P_0$",
+          "closed": "1.08 n * 7"
+        },
+        {
+          "text": "$P_n = P_0 + 0.08 n$",
+          "closed": "7 + 0.08n"
+        },
+        {
+          "text": "$P_n = (1.08)^{n-1} P_0$",
+          "closed": "1.08^(n - 1) * 7"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har yili 1.08 ga ko'payadi — geometrik progressiya.",
+        "incorrect": "$P_1 = 1.08 P_0$, $P_2 = 1.08^2 P_0$, …"
+      },
+      "id": "M09-ML-21-E3",
+      "lesson_id": "M09-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S30",
+        "M09-L-EX-9.2-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "sequence_guessing"
+      ],
+      "prompt": "$4, 9, 14, 19, 24, \\dots$ ($n = 1, 2, \\dots$) uchun formula?",
+      "options": [
+        {
+          "text": "$a_n = 5n - 1$",
+          "correct": true
+        },
+        {
+          "text": "$a_n = 4n + 5$"
+        },
+        {
+          "text": "$a_n = 5n + 4$"
+        },
+        {
+          "text": "$a_n = 4 \\cdot 5^{n-1}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ayirma 5 — arifmetik; $a_1 = 4$ dan $5n - 1$.",
+        "incorrect": "Qo'shni hadlar ayirmasi o'zgarmas (5); $n = 1$ ni qo'yib tekshiring."
+      },
+      "id": "M09-ML-22-E1",
+      "lesson_id": "M09-ML-22",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S31",
+        "M09-L-9.2.4",
+        "M09-L-EX-9.2-12",
+        "M09-L-EX-9.2-13",
+        "M09-L-EX-9.2-14",
+        "M09-L-EX-9.2-15",
+        "M09-L-EX-9.2-16"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "sequence_guessing"
+      ],
+      "prompt": "$2, 8, 26, 80, 242, \\dots$ ($n = 1, 2, \\dots$) — nisbat 3 ga yaqin. Formula?",
+      "options": [
+        {
+          "text": "$a_n = 3^n - 1$",
+          "correct": true
+        },
+        {
+          "text": "$a_n = 3^n + 1$"
+        },
+        {
+          "text": "$a_n = 2 \\cdot 3^{n-1}$"
+        },
+        {
+          "text": "$a_n = 3n - 1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $3 - 1, 9 - 1, 27 - 1, \\dots$ (16-misoldagi usul).",
+        "incorrect": "Hadlarni 3 ning darajalari bilan solishtiring: $3, 9, 27, 81, 243$."
+      },
+      "id": "M09-ML-22-E2",
+      "lesson_id": "M09-ML-22",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S31",
+        "M09-L-9.2.4",
+        "M09-L-EX-9.2-12",
+        "M09-L-EX-9.2-13",
+        "M09-L-EX-9.2-14",
+        "M09-L-EX-9.2-15",
+        "M09-L-EX-9.2-16"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "sequence_guessing",
+        "recurrence"
+      ],
+      "prompt": "$2, 5, 7, 12, 19, 31, \\dots$ — har bir had oldingi ikkitasidan hosil bo'ladi. Keyingi had?",
+      "answer": 50,
+      "feedback": {
+        "correct": "To'g'ri: $a_n = a_{n-1} + a_{n-2}$: $19 + 31 = 50$.",
+        "incorrect": "$7 = 2 + 5$, $12 = 5 + 7$, … — qonuniyatni davom ettiring."
+      },
+      "id": "M09-ML-22-E3",
+      "lesson_id": "M09-ML-22",
+      "key": {
+        "answer": 50
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S31",
+        "M09-L-9.2.4",
+        "M09-L-EX-9.2-12",
+        "M09-L-EX-9.2-13",
+        "M09-L-EX-9.2-14",
+        "M09-L-EX-9.2-15",
+        "M09-L-EX-9.2-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "summation"
+      ],
+      "prompt": "$\\sum_{j=2}^{6} (2j - 1)$ = ?",
+      "answer": 35,
+      "feedback": {
+        "correct": "To'g'ri: $3 + 5 + 7 + 9 + 11 = 35$.",
+        "incorrect": "Quyi chegara 2: hadlar $j = 2, \\dots, 6$."
+      },
+      "id": "M09-ML-23-E1",
+      "lesson_id": "M09-ML-23",
+      "key": {
+        "answer": 35
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S32",
+        "M09-L-9.2.5",
+        "M09-L-EX-9.2-17",
+        "M09-L-EX-9.2-18",
+        "M09-L-EX-9.2-19",
+        "M09-L-EX-9.2-20",
+        "M09-L-EX-9.2-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "summation"
+      ],
+      "prompt": "$\\sum_{s \\in \\{1, 3, 7\\}} s^2$ = ?",
+      "answer": 59,
+      "feedback": {
+        "correct": "To'g'ri: $1 + 9 + 49 = 59$.",
+        "incorrect": "To'plamning har bir elementi uchun $s^2$ ni qo'shing."
+      },
+      "id": "M09-ML-23-E2",
+      "lesson_id": "M09-ML-23",
+      "key": {
+        "answer": 59
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S32",
+        "M09-L-9.2.5",
+        "M09-L-EX-9.2-17",
+        "M09-L-EX-9.2-18",
+        "M09-L-EX-9.2-19",
+        "M09-L-EX-9.2-20",
+        "M09-L-EX-9.2-22"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "index_shift"
+      ],
+      "prompt": "$\\sum_{j=3}^{10} j^2$ ni $k = j - 3$ almashtirish bilan yozing.",
+      "options": [
+        {
+          "text": "$\\sum_{k=0}^{7} (k + 3)^2$",
+          "expr": "sum(k, 0, 7, (k + 3)^2)",
+          "correct": true
+        },
+        {
+          "text": "$\\sum_{k=0}^{10} (k + 3)^2$",
+          "expr": "sum(k, 0, 10, (k + 3)^2)"
+        },
+        {
+          "text": "$\\sum_{k=3}^{10} (k - 3)^2$",
+          "expr": "sum(k, 3, 10, (k - 3)^2)"
+        },
+        {
+          "text": "$\\sum_{k=0}^{7} k^2$",
+          "expr": "sum(k, 0, 7, k^2)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $j = 3 \\to k = 0$, $j = 10 \\to k = 7$, $j = k + 3$.",
+        "incorrect": "Chegaralar ham, had ham almashadi: $j = k + 3$."
+      },
+      "id": "M09-ML-23-E3",
+      "lesson_id": "M09-ML-23",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S32",
+        "M09-L-9.2.5",
+        "M09-L-EX-9.2-17",
+        "M09-L-EX-9.2-18",
+        "M09-L-EX-9.2-19",
+        "M09-L-EX-9.2-20",
+        "M09-L-EX-9.2-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "geometric_sum"
+      ],
+      "prompt": "1-teorema: $\\sum_{j=0}^{4} 5 \\cdot 3^j$ = ?",
+      "answer": 605,
+      "feedback": {
+        "correct": "To'g'ri: $\\dfrac{5 \\cdot 3^5 - 5}{3 - 1} = \\dfrac{1210}{2} = 605$.",
+        "incorrect": "$a = 5$, $r = 3$, $n = 4$: $(a r^{n+1} - a)/(r - 1)$."
+      },
+      "id": "M09-ML-24-E1",
+      "lesson_id": "M09-ML-24",
+      "key": {
+        "answer": 605
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S33"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "sum_formulas"
+      ],
+      "prompt": "$\\sum_{k=1}^{20} k^2$ = ?",
+      "answer": 2870,
+      "feedback": {
+        "correct": "To'g'ri: $20 \\cdot 21 \\cdot 41 / 6 = 2870$.",
+        "incorrect": "$n(n + 1)(2n + 1)/6$ ga $n = 20$."
+      },
+      "id": "M09-ML-24-E2",
+      "lesson_id": "M09-ML-24",
+      "key": {
+        "answer": 2870
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S33"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "geometric_sum"
+      ],
+      "prompt": "Talaba $\\sum_{j=0}^{n} 7 \\cdot 1^j$ uchun $\\dfrac{7 \\cdot 1^{n+1} - 7}{1 - 1}$ yozdi. Nima noto'g'ri?",
+      "options": [
+        {
+          "text": "$r = 1$ da formula ishlamaydi (nolga bo'lish); yig'indi $(n + 1) \\cdot 7$",
+          "correct": true
+        },
+        {
+          "text": "Hech narsa — javob 0"
+        },
+        {
+          "text": "$a = 1$, $r = 7$ bo'lishi kerak"
+        },
+        {
+          "text": "Yig'indi $7n$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 1-teoremaning ikkinchi holi — $(n + 1)a$.",
+        "incorrect": "1-teorema $r \\ne 1$ va $r = 1$ ni alohida beradi."
+      },
+      "id": "M09-ML-24-E3",
+      "lesson_id": "M09-ML-24",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M09-S33"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "sum_splitting",
+        "sum_formulas"
+      ],
+      "prompt": "$\\sum_{k=11}^{30} k$ = ?",
+      "answer": 410,
+      "feedback": {
+        "correct": "To'g'ri: $\\dfrac{30 \\cdot 31}{2} - \\dfrac{10 \\cdot 11}{2} = 465 - 55 = 410$.",
+        "incorrect": "$\\sum_{1}^{30} - \\sum_{1}^{10}$: 11 ning o'zi yig'indida qoladi."
+      },
+      "id": "M09-ML-25-E1",
+      "lesson_id": "M09-ML-25",
+      "key": {
+        "answer": 410
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S34",
+        "M09-L-EX-9.2-21",
+        "M09-L-EX-9.2-23"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "sum_splitting"
+      ],
+      "prompt": "$\\sum_{k=20}^{40} k^2$ ni hisoblashda qaysi ayirma to'g'ri?",
+      "options": [
+        {
+          "text": "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{19} k^2$",
+          "expr": "sum(k, 1, 40, k^2) - sum(k, 1, 19, k^2)",
+          "correct": true
+        },
+        {
+          "text": "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{20} k^2$",
+          "expr": "sum(k, 1, 40, k^2) - sum(k, 1, 20, k^2)"
+        },
+        {
+          "text": "$\\sum_{k=1}^{40} k^2 - \\sum_{k=1}^{21} k^2$",
+          "expr": "sum(k, 1, 40, k^2) - sum(k, 1, 21, k^2)"
+        },
+        {
+          "text": "$\\sum_{k=1}^{20} k^2$",
+          "expr": "sum(k, 1, 20, k^2)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 20 yig'indiga kiradi, shuning uchun 19 gacha ayiriladi.",
+        "incorrect": "Quyi chegara $m$ bo'lsa, $m - 1$ gacha bo'lgan qism ayiriladi."
+      },
+      "id": "M09-ML-25-E2",
+      "lesson_id": "M09-ML-25",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S34",
+        "M09-L-EX-9.2-21",
+        "M09-L-EX-9.2-23"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "double_sum"
+      ],
+      "prompt": "$\\sum_{i=1}^{3} \\sum_{j=1}^{4} (i + j)$ = ?",
+      "answer": 54,
+      "feedback": {
+        "correct": "To'g'ri: ichki yig'indi $4i + 10$; $\\sum_{i=1}^{3} (4i + 10) = 24 + 30 = 54$.",
+        "incorrect": "Avval ichki yig'indini $i$ ga bog'liq ifoda sifatida hisoblang."
+      },
+      "id": "M09-ML-25-E3",
+      "lesson_id": "M09-ML-25",
+      "key": {
+        "answer": 54
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S34",
+        "M09-L-EX-9.2-21",
+        "M09-L-EX-9.2-23"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "injective"
+      ],
+      "prompt": "S38: $\\{1, 2, 3\\}$ dan $\\{a, b\\}$ ga jami nechta funksiya bor?",
+      "answer": 8,
+      "feedback": {
+        "correct": "To'g'ri: har bir element uchun 2 ta tanlov — $2^3 = 8$; ulardan hech biri inyektiv emas.",
+        "incorrect": "Har bir argumentga qiymatni mustaqil tanlaymiz: $2 \\cdot 2 \\cdot 2$."
+      },
+      "id": "M09-ML-27-E1",
+      "lesson_id": "M09-ML-27",
+      "key": {
+        "answer": 8
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S37",
+        "M09-S38",
+        "M09-S39",
+        "M09-S40",
+        "M09-L-9.1.7",
+        "M09-L-9.2.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "floor_ceil"
+      ],
+      "prompt": "S38: $\\lceil 2.01 \\rceil + \\lfloor -2.01 \\rfloor$ = ?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $3 + (-3) = 0$.",
+        "incorrect": "$\\lceil 2.01 \\rceil = 3$, $\\lfloor -2.01 \\rfloor = -3$."
+      },
+      "id": "M09-ML-27-E2",
+      "lesson_id": "M09-ML-27",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S37",
+        "M09-S38",
+        "M09-S39",
+        "M09-S40",
+        "M09-L-9.1.7",
+        "M09-L-9.2.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "sum_formulas"
+      ],
+      "prompt": "S38: $\\sum_{k=1}^{10} k^3$ = ?",
+      "answer": 3025,
+      "feedback": {
+        "correct": "To'g'ri: $(10 \\cdot 11/2)^2 = 55^2 = 3025$.",
+        "incorrect": "$\\sum k^3 = (n(n + 1)/2)^2$."
+      },
+      "id": "M09-ML-27-E3",
+      "lesson_id": "M09-ML-27",
+      "key": {
+        "answer": 3025
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M09-S37",
+        "M09-S38",
+        "M09-S39",
+        "M09-S40",
+        "M09-L-9.1.7",
+        "M09-L-9.2.6"
+      ]
+    }
+  ]
+}

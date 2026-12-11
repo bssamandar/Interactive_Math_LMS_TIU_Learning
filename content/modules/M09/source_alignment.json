@@ -1,0 +1,1698 @@
+{
+  "module": "M09",
+  "segments": [
+    {
+      "segment_id": "M09-SEG-01",
+      "lesson_id": "M09-ML-01",
+      "title": "Kirish: funksiyalar hamma joyda",
+      "slides": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03",
+        "M09-S04"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1",
+        "M09-L-9.1.1"
+      ],
+      "concepts": [
+        "function_motivation"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-01-E1",
+        "M09-ML-01-E2",
+        "M09-ML-01-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-02",
+      "lesson_id": "M09-ML-02",
+      "title": "Funksiya ta'rifi",
+      "slides": [
+        "M09-S05",
+        "M09-S06"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-01",
+        "M09-L-DEF-9.1-02",
+        "M09-L-EX-9.1-02"
+      ],
+      "concepts": [
+        "function_def",
+        "function_as_relation"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-02-E1",
+        "M09-ML-02-E2",
+        "M09-ML-02-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-03",
+      "lesson_id": "M09-ML-03",
+      "title": "Aniqlanish, qiymatlar va o'zgarish sohalari",
+      "slides": [
+        "M09-S07"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-01"
+      ],
+      "concepts": [
+        "domain_codomain",
+        "range"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-03-E1",
+        "M09-ML-03-E2",
+        "M09-ML-03-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-04",
+      "lesson_id": "M09-ML-04",
+      "title": "Sohalarni aniqlash; funksiyalar yig'indisi va ko'paytmasi",
+      "slides": [
+        "M09-S08"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-03",
+        "M09-L-EX-9.1-04",
+        "M09-L-EX-9.1-05",
+        "M09-L-DEF-9.1-03",
+        "M09-L-EX-9.1-06"
+      ],
+      "concepts": [
+        "real_valued_ops"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-04-E1",
+        "M09-ML-04-E2",
+        "M09-ML-04-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-05",
+      "lesson_id": "M09-ML-05",
+      "title": "Qism to'plamning tasviri",
+      "slides": [
+        "M09-S09"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-04",
+        "M09-L-EX-9.1-07"
+      ],
+      "concepts": [
+        "image_of_subset"
+      ],
+      "learning_outcomes": [
+        "M09-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-05-E1",
+        "M09-ML-05-E2",
+        "M09-ML-05-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-06",
+      "lesson_id": "M09-ML-06",
+      "title": "Birga-bir funksiya (inyeksiya)",
+      "slides": [
+        "M09-S10",
+        "M09-S11"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.2",
+        "M09-L-DEF-9.1-05",
+        "M09-L-EX-9.1-08",
+        "M09-L-EX-9.1-09",
+        "M09-L-EX-9.1-10",
+        "M09-L-EX-9.1-11",
+        "M09-L-DEF-9.1-06",
+        "M09-L-EX-9.1-12"
+      ],
+      "concepts": [
+        "injective",
+        "monotone"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-06-E1",
+        "M09-ML-06-E2",
+        "M09-ML-06-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-07",
+      "lesson_id": "M09-ML-07",
+      "title": "Ustiga funksiya (syuryeksiya)",
+      "slides": [
+        "M09-S12"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-07",
+        "M09-L-EX-9.1-13",
+        "M09-L-EX-9.1-14",
+        "M09-L-EX-9.1-15",
+        "M09-L-EX-9.1-16"
+      ],
+      "concepts": [
+        "surjective"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-07-E1",
+        "M09-ML-07-E2",
+        "M09-ML-07-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-08",
+      "lesson_id": "M09-ML-08",
+      "title": "Biyeksiya va to'rt holat",
+      "slides": [
+        "M09-S13"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-08",
+        "M09-L-EX-9.1-17",
+        "M09-L-EX-9.1-18",
+        "M09-L-FIG-9.1.5"
+      ],
+      "concepts": [
+        "bijection",
+        "identity_function",
+        "finite_inj_surj"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-08-E1",
+        "M09-ML-08-E2",
+        "M09-ML-08-E3"
+      ],
+      "components": [
+        "M09-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-09",
+      "lesson_id": "M09-ML-09",
+      "title": "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi",
+      "slides": [
+        "M09-S14"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "inj_surj_proofs"
+      ],
+      "learning_outcomes": [
+        "M09-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-09-E1",
+        "M09-ML-09-E2",
+        "M09-ML-09-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-10",
+      "lesson_id": "M09-ML-10",
+      "title": "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)",
+      "slides": [
+        "M09-S15",
+        "M09-S16"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M09-LO1",
+        "M09-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M09-SEG-11",
+      "lesson_id": "M09-ML-11",
+      "title": "Teskari funksiya",
+      "slides": [
+        "M09-S17",
+        "M09-S18"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.3",
+        "M09-L-DEF-9.1-09",
+        "M09-L-EX-9.1-19",
+        "M09-L-EX-9.1-20",
+        "M09-L-EX-9.1-21",
+        "M09-L-EX-9.1-22"
+      ],
+      "concepts": [
+        "inverse",
+        "restriction"
+      ],
+      "learning_outcomes": [
+        "M09-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-11-E1",
+        "M09-ML-11-E2",
+        "M09-ML-11-E3"
+      ],
+      "components": [
+        "M09-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-12",
+      "lesson_id": "M09-ML-12",
+      "title": "Funksiyalar kompozitsiyasi",
+      "slides": [
+        "M09-S19"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.1-10",
+        "M09-L-EX-9.1-23",
+        "M09-L-EX-9.1-24",
+        "M09-L-EX-9.1-25",
+        "M09-L-FIG-9.1.7"
+      ],
+      "concepts": [
+        "composition"
+      ],
+      "learning_outcomes": [
+        "M09-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-12-E1",
+        "M09-ML-12-E2",
+        "M09-ML-12-E3"
+      ],
+      "components": [
+        "M09-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-13",
+      "lesson_id": "M09-ML-13",
+      "title": "Funksiya grafigi. Quyi va yuqori butun qism",
+      "slides": [
+        "M09-S20"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.4",
+        "M09-L-DEF-9.1-11",
+        "M09-L-EX-9.1-26",
+        "M09-L-EX-9.1-27",
+        "M09-L-9.1.5",
+        "M09-L-DEF-9.1-12",
+        "M09-L-EX-9.1-28"
+      ],
+      "concepts": [
+        "function_graph",
+        "floor_ceil"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-13-E1",
+        "M09-ML-13-E2",
+        "M09-ML-13-E3"
+      ],
+      "components": [
+        "M09-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-14",
+      "lesson_id": "M09-ML-14",
+      "title": "Floor va ceiling xossalari",
+      "slides": [
+        "M09-S21"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-31",
+        "M09-L-EX-9.1-32"
+      ],
+      "concepts": [
+        "floor_properties"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-14-E1",
+        "M09-ML-14-E2",
+        "M09-ML-14-E3"
+      ],
+      "components": [
+        "M09-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-15",
+      "lesson_id": "M09-ML-15",
+      "title": "Keys: baytlar, paketlar va tarmoq",
+      "slides": [
+        "M09-S22"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-29",
+        "M09-L-EX-9.1-30"
+      ],
+      "concepts": [
+        "floor_ceil_apps"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-15-E1",
+        "M09-ML-15-E2",
+        "M09-ML-15-E3"
+      ],
+      "components": [
+        "M09-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-16",
+      "lesson_id": "M09-ML-16",
+      "title": "Faktorial, Stirling formulasi va qisman funksiyalar",
+      "slides": [
+        "M09-S23"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.1-33",
+        "M09-L-9.1.6",
+        "M09-L-DEF-9.1-13",
+        "M09-L-EX-9.1-34"
+      ],
+      "concepts": [
+        "factorial",
+        "partial_function"
+      ],
+      "learning_outcomes": [
+        "M09-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-16-E1",
+        "M09-ML-16-E2",
+        "M09-ML-16-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-17",
+      "lesson_id": "M09-ML-17",
+      "title": "V-2. Teskari funksiya, kompozitsiya, butun qism (faqat video)",
+      "slides": [
+        "M09-S24",
+        "M09-S25"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M09-LO3",
+        "M09-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M09-SEG-18",
+      "lesson_id": "M09-ML-18",
+      "title": "Ketma-ketlik — butun sonlarda aniqlangan funksiya",
+      "slides": [
+        "M09-S26",
+        "M09-S27"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2",
+        "M09-L-9.2.1",
+        "M09-L-9.2.2",
+        "M09-L-DEF-9.2-01",
+        "M09-L-EX-9.2-01",
+        "M09-L-DEF-9.2-02",
+        "M09-L-EX-9.2-02",
+        "M09-L-DEF-9.2-03",
+        "M09-L-EX-9.2-03",
+        "M09-L-EX-9.2-04"
+      ],
+      "concepts": [
+        "sequence",
+        "geometric_prog",
+        "arithmetic_prog",
+        "strings"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-18-E1",
+        "M09-ML-18-E2",
+        "M09-ML-18-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-19",
+      "lesson_id": "M09-ML-19",
+      "title": "Rekurrent munosabatlar va iteratsiya",
+      "slides": [
+        "M09-S28"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.3",
+        "M09-L-DEF-9.2-04",
+        "M09-L-EX-9.2-05",
+        "M09-L-EX-9.2-06",
+        "M09-L-EX-9.2-09",
+        "M09-L-EX-9.2-10"
+      ],
+      "concepts": [
+        "recurrence",
+        "closed_formula",
+        "iteration"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-19-E1",
+        "M09-ML-19-E2",
+        "M09-ML-19-E3"
+      ],
+      "components": [
+        "M09-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-20",
+      "lesson_id": "M09-ML-20",
+      "title": "Fibonachchi sonlari",
+      "slides": [
+        "M09-S29"
+      ],
+      "lecture_refs": [
+        "M09-L-DEF-9.2-05",
+        "M09-L-EX-9.2-07",
+        "M09-L-EX-9.2-08"
+      ],
+      "concepts": [
+        "fibonacci"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-20-E1",
+        "M09-ML-20-E2",
+        "M09-ML-20-E3"
+      ],
+      "components": [
+        "M09-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-21",
+      "lesson_id": "M09-ML-21",
+      "title": "Keys: murakkab foiz",
+      "slides": [
+        "M09-S30"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.2-11"
+      ],
+      "concepts": [
+        "compound_interest"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-21-E1",
+        "M09-ML-21-E2",
+        "M09-ML-21-E3"
+      ],
+      "components": [
+        "M09-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-22",
+      "lesson_id": "M09-ML-22",
+      "title": "Ketma-ketlikni taxmin qilish va OEIS",
+      "slides": [
+        "M09-S31"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.4",
+        "M09-L-EX-9.2-12",
+        "M09-L-EX-9.2-13",
+        "M09-L-EX-9.2-14",
+        "M09-L-EX-9.2-15",
+        "M09-L-EX-9.2-16"
+      ],
+      "concepts": [
+        "sequence_guessing"
+      ],
+      "learning_outcomes": [
+        "M09-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-22-E1",
+        "M09-ML-22-E2",
+        "M09-ML-22-E3"
+      ],
+      "components": [
+        "M09-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-23",
+      "lesson_id": "M09-ML-23",
+      "title": "Yig'indi belgisi Σ",
+      "slides": [
+        "M09-S32"
+      ],
+      "lecture_refs": [
+        "M09-L-9.2.5",
+        "M09-L-EX-9.2-17",
+        "M09-L-EX-9.2-18",
+        "M09-L-EX-9.2-19",
+        "M09-L-EX-9.2-20",
+        "M09-L-EX-9.2-22"
+      ],
+      "concepts": [
+        "summation",
+        "index_shift"
+      ],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-23",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-23-E1",
+        "M09-ML-23-E2",
+        "M09-ML-23-E3"
+      ],
+      "components": [
+        "M09-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-24",
+      "lesson_id": "M09-ML-24",
+      "title": "Geometrik progressiya yig'indisi va muhim formulalar",
+      "slides": [
+        "M09-S33"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "geometric_sum",
+        "sum_formulas"
+      ],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-24",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-24-E1",
+        "M09-ML-24-E2",
+        "M09-ML-24-E3"
+      ],
+      "components": [
+        "M09-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-25",
+      "lesson_id": "M09-ML-25",
+      "title": "Formulalardan foydalanish va ikki karrali yig'indi",
+      "slides": [
+        "M09-S34"
+      ],
+      "lecture_refs": [
+        "M09-L-EX-9.2-21",
+        "M09-L-EX-9.2-23"
+      ],
+      "concepts": [
+        "double_sum",
+        "sum_splitting"
+      ],
+      "learning_outcomes": [
+        "M09-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-25",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-25-E1",
+        "M09-ML-25-E2",
+        "M09-ML-25-E3"
+      ],
+      "components": [
+        "M09-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M09-SEG-26",
+      "lesson_id": "M09-ML-26",
+      "title": "V-3. Ketma-ketliklar va yig'indilar (faqat video)",
+      "slides": [
+        "M09-S35",
+        "M09-S36"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M09-LO5",
+        "M09-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-26",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M09-SEG-27",
+      "lesson_id": "M09-ML-27",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "slides": [
+        "M09-S37",
+        "M09-S38",
+        "M09-S39",
+        "M09-S40"
+      ],
+      "lecture_refs": [
+        "M09-L-9.1.7",
+        "M09-L-9.2.6"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M09-LO1",
+        "M09-LO2",
+        "M09-LO3",
+        "M09-LO4",
+        "M09-LO5",
+        "M09-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M09-VID-27",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M09-ML-27-E1",
+        "M09-ML-27-E2",
+        "M09-ML-27-E3"
+      ],
+      "components": [
+        "M09-IC-01",
+        "M09-IC-05"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M09-L-9.1",
+        "label": "9.1-§",
+        "title": "Funksiyalar",
+        "level": 2
+      },
+      {
+        "id": "M09-L-9.1.1",
+        "label": "9.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.2",
+        "label": "9.1.2",
+        "title": "Birga-bir va ustiga funksiyalar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.3",
+        "label": "9.1.3",
+        "title": "Teskari funksiyalar va funksiyalar kompozitsiyasi",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.4",
+        "label": "9.1.4",
+        "title": "Funksiyalar grafiklari",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.5",
+        "label": "9.1.5",
+        "title": "Ba'zi muhim funksiyalar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.6",
+        "label": "9.1.6",
+        "title": "Qisman funksiyalar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.1.7",
+        "label": "9.1.7",
+        "title": "Mashqlar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2",
+        "label": "9.2-§",
+        "title": "Ketma-ketliklar va yig'indilar",
+        "level": 2
+      },
+      {
+        "id": "M09-L-9.2.1",
+        "label": "9.2.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2.2",
+        "label": "9.2.2",
+        "title": "Ketma-ketliklar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2.3",
+        "label": "9.2.3",
+        "title": "Rekurrent munosabatlar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2.4",
+        "label": "9.2.4",
+        "title": "Maxsus butun sonlar ketma-ketliklari",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2.5",
+        "label": "9.2.5",
+        "title": "Yig'indilar",
+        "level": 3
+      },
+      {
+        "id": "M09-L-9.2.6",
+        "label": "9.2.6",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M09-L-DEF-9.1-01",
+        "number": "1",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$A$ va $B$ bo'sh bo'lmagan to'plamlar bo'lsin. $A$ to'plamdan $B$ to'plamga $f$ funksiya bu $A$ ning har bir elementiga $B$ ning aynan bitta elementini mos qo'yishdir. Biz agar $b$, $f$ funksiya tomonidan $A$ ning $a$ elementiga mos qo'yilgan yagona element bo'lsa, $f(a) = b$ deb yozamiz. Agar $f$ funksiya $A$ dan $B$ ga bo'lsa, biz $f : A \\rightarrow B$ deb yozamiz."
+      },
+      {
+        "id": "M09-L-DEF-9.1-02",
+        "number": "2",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "Agar $f$ funksiya $A$ dan $B$ ga bo'lsa, biz $A$ ni $f$ ning aniqlanish sohasi (domain) va $B$ ni $f$ ning qiymatlar sohasi (codomain) deb ataymiz. Agar $f(a) = b$ bo'lsa, biz $b$ ni $a$ ning tasviri (image) va $a$ ni $b$ ning asli (preimage) deb ataymiz. $f$ ning o'zgarish sohasi (range) yoki tasviri, $A$ ning elementlari barcha tasvirlarining to'plamidir. Shuningdek, agar $f$ funksiya $A$ dan $B$ ga bo'lsa, $f$ funksiya $A$ ni $B$ ga akslantiradi (maps) deymiz."
+      },
+      {
+        "id": "M09-L-DEF-9.1-03",
+        "number": "3",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$f_1$ va $f_2$ lar $A$ dan $\\mathbb{R}$ ga funksiyalar bo'lsin. U holda $f_1 + f_2$ va $f_1 f_2$ lar ham barcha $x \\in A$ uchun quyidagicha aniqlangan $A$ dan $\\mathbb{R}$ ga funksiyalardir: (f_1 + f_2)(x) | = f_1(x) + f_2(x), (f_1 f_2)(x) | = f_1(x)f_2(x)."
+      },
+      {
+        "id": "M09-L-DEF-9.1-04",
+        "number": "4",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$f$ funksiya $A$ dan $B$ ga bo'lsin va $S$, $A$ ning qism to'plami bo'lsin. $S$ ning $f$ funksiya ostidagi tasviri (image) $B$ ning $S$ dagi elementlarning tasvirlaridan iborat bo'lgan qism to'plamidir. Biz $S$ ning tasvirini $f(S)$ orqali belgilaymiz, shunday qilib $$ f(S) = \\{t \\mid \\exists s \\in S (t = f(s))\\}. $$ Shuningdek, biz ushbu to'plamni belgilash uchun $\\{f(s) \\mid s \\in S\\}$ qisqartmasidan foydalanamiz."
+      },
+      {
+        "id": "M09-L-DEF-9.1-05",
+        "number": "5",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$f$ funksiya birga-bir yoki inyeksiya (injection) deb ataladi, faqat va faqat $f$ ning aniqlanish sohasidagi barcha $a$ va $b$ lar uchun $f(a) = f(b)$ bo'lishidan $a = b$ kelib chiqsa. Agar funksiya birga-bir bo'lsa, u inyektiv (injective) deb ham ataladi."
+      },
+      {
+        "id": "M09-L-DEF-9.1-06",
+        "number": "6",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Aniqlanish sohasi va qiymatlar sohasi haqiqiy sonlar to'plamining qism to'plamlari bo'lgan $f$ funksiya, agar uning aniqlanish sohasidagi barcha $x < y$ shartni qanoatlantiruvchi $x$ va $y$ lar uchun $f(x) \\leq f(y)$ bo'lsa, o'suvchi (increasing) deb ataladi, va agar $f(x) < f(y)$ bo'lsa, qat'iy o'suvchi (strictly increasing) deb ataladi. Shunga o'xshab, $f$ funksiya, agar $f$ ning aniqlanish sohasidagi barcha $x < y$ lar uchun $f(x) \\geq f(y)$ bo'lsa, kamayuvchi (decreasing) deb ataladi, va agar $f(x) > f(y)$ bo'lsa, qat'iy kamayuvchi (strictly decreasing) deb ataladi. (Ushbu ta'rifdagi qat'iy so'zi qat'iy tengsizlikni bildiradi.)"
+      },
+      {
+        "id": "M09-L-DEF-9.1-07",
+        "number": "7",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$A$ dan $B$ ga aniqlangan $f$ funksiya ustiga, yoki syuryeksiya (surjection) deb ataladi, faqat va faqat har bir $b \\in B$ element uchun $f(a) = b$ bo'ladigan $a \\in A$ element mavjud bo'lsa. Agar $f$ funksiya ustiga bo'lsa, u syuryektiv (surjective) deb ataladi."
+      },
+      {
+        "id": "M09-L-DEF-9.1-08",
+        "number": "8",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Agar $f$ funksiya ham birga-bir, ham ustiga bo'lsa, u o'zaro bir qiymatli moslik (one-to-one correspondence) yoki biyeksiya (bijection) deb ataladi. Biz bunday funksiyani biyektiv (bijective) deb ham ataymiz."
+      },
+      {
+        "id": "M09-L-DEF-9.1-09",
+        "number": "9",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$f$, $A$ to'plamdan $B$ to'plamga o'zaro bir qiymatli moslik bo'lsin. $f$ ning teskari funksiyasi (inverse function) bu $B$ ga tegishli bo'lgan $b$ elementiga $f(a) = b$ bo'ladigan yagona $a \\in A$ elementni mos qo'yuvchi funksiyadir. $f$ ning teskari funksiyasi $f^{-1}$ orqali belgilanadi. Shunday qilib, $f(a) = b$ bo'lganda $f^{-1}(b) = a$ bo'ladi."
+      },
+      {
+        "id": "M09-L-DEF-9.1-10",
+        "number": "10",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$g$ funksiya $A$ to'plamdan $B$ to'plamga va $f$ funksiya $B$ to'plamdan $C$ to'plamga aniqlangan bo'lsin. $f$ va $g$ funksiyalarning kompozitsiyasi (composition), $f \\circ g$ kabi belgilanadi, barcha $a \\in A$ uchun quyidagicha aniqlangan $A$ dan $C$ ga funksiyadir: $$ (f \\circ g)(a) = f(g(a)). $$"
+      },
+      {
+        "id": "M09-L-DEF-9.1-11",
+        "number": "11",
+        "section": "9.1",
+        "subsection": "9.1.4",
+        "text": "$f$ funksiya $A$ to'plamdan $B$ to'plamga aniqlangan bo'lsin. $f$ funksiyaning grafigi bu $\\{(a, b) \\mid a \\in A \\text{ va } f(a) = b\\}$ tartiblangan juftliklar to'plamidir."
+      },
+      {
+        "id": "M09-L-DEF-9.1-12",
+        "number": "12",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Quyi butun qism funksiyasi (floor function) haqiqiy $x$ soniga $x$ dan kichik yoki unga teng bo'lgan eng katta butun sonni mos qo'yadi. $x$ da quyi butun qism funksiyasining qiymati $\\lfloor x \\rfloor$ bilan belgilanadi. Yuqori butun qism funksiyasi (ceiling function) haqiqiy $x$ soniga $x$ dan katta yoki unga teng bo'lgan eng kichik butun sonni mos qo'yadi. $x$ da yuqori butun qism funksiyasining qiymati $\\lceil x \\rceil$ bilan belgilanadi."
+      },
+      {
+        "id": "M09-L-DEF-9.1-13",
+        "number": "13",
+        "section": "9.1",
+        "subsection": "9.1.6",
+        "text": "$A$ to'plamdan $B$ to'plamga qisman funksiya $f$ — bu $A$ ning qism to'plamidagi (u $f$ ning aniqlanish sohasi deb ataladi) har bir $a$ elementga $B$ dagi yagona $b$ elementni mos qo'yishdir. $A$ va $B$ to'plamlar mos ravishda $f$ ning sohasi va mos qiymatlar sohasi deb ataladi. $f$ ning aniqlanish sohasiga kirmaydigan $A$ dagi elementlar uchun $f$ aniqlanmagan deymiz. Qachonki $f$ ning aniqlanish sohasi $A$ ga teng bo'lsa, $f$ ni to'liq funksiya deb ataymiz."
+      },
+      {
+        "id": "M09-L-DEF-9.2-01",
+        "number": "1",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "Ketma-ketlik — bu butun sonlar to'plamining qism to'plamidan (odatda $\\{0, 1, 2, \\dots\\}$ to'plam yoki $\\{1, 2, 3, \\dots\\}$ to'plam) $S$ to'plamga bo'lgan funksiyadir. Biz $n$ butun sonning aksini belgilash uchun $a_n$ belgisidan foydalanamiz. Biz $a_n$ ni ketma-ketlikning hadi deb ataymiz."
+      },
+      {
+        "id": "M09-L-DEF-9.2-02",
+        "number": "2",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "Geometrik progressiya — bu quyidagi ko'rinishdagi ketma-ketlikdir $$a, ar, ar^2, \\dots, ar^n, \\dots$$ bu yerda boshlang'ich had $a$ va umumiy maxraj $r$ haqiqiy sonlardir."
+      },
+      {
+        "id": "M09-L-DEF-9.2-03",
+        "number": "3",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "Arifmetik progressiya — bu quyidagi ko'rinishdagi ketma-ketlikdir $$a, a + d, a + 2d, \\dots, a + nd, \\dots$$ bu yerda boshlang'ich had $a$ va umumiy ayirma $d$ haqiqiy sonlardir."
+      },
+      {
+        "id": "M09-L-DEF-9.2-04",
+        "number": "4",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "$\\{a_n\\}$ ketma-ketlik uchun rekurrent munosabat — bu barcha $n \\ge n_0$ butun sonlar uchun $a_n$ ni ketma-ketlikning avvalgi bir yoki bir nechta hadlari, ya'ni $a_0, a_1, \\dots, a_{n-1}$ orqali ifodalovchi tenglamadir, bu yerda $n_0$ manfiy bo'lmagan butun son. Agar ketma-ketlikning hadlari rekurrent munosabatni qanoatlantirsa, bu ketma-ketlik rekurrent munosabatning yechimi deb ataladi. (Rekurrent munosabat ketma-ketlikni rekursiv aniqlaydi deb ham yuritiladi. Biz bu muqobil terminologiyani keyingi mavzularda tushuntiramiz.)"
+      },
+      {
+        "id": "M09-L-DEF-9.2-05",
+        "number": "5",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "Fibonachchi ketma-ketligi, $f_0, f_1, f_2, \\dots$, quyidagi boshlang'ich shartlar $f_0 = 0, f_1 = 1$ va $$f_n = f_{n-1} + f_{n-2}$$ rekurrent munosabat bilan $n = 2, 3, 4, \\dots$ uchun aniqlanadi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M09-L-EX-9.1-01",
+        "number": "1",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "Ushbu bo'limning kirish qismining birinchi xatboshisida tasvirlangan talabalarga baholarni mos qo'yuvchi funksiyaning aniqlanish sohasi, qiymatlar sohasi va o'zgarish sohasi qanday? Yechim: $G$ diskret matematika darsimizda talabaga baho qo'yuvchi funksiya bo'lsin. Masalan, $G(\\text{Adams}) = a$ ekanligiga e'tibor bering. $G$ ning aniqlanish sohasi bu $\\{\\text{Adams}, \\text{Chou}, \\text{Goodfriend}, \\text{Rodriguez}, \\text{Stevens}\\}$ to'plam, va qiymatlar sohasi esa $\\{a, b, c, d, f\\}$ to'plam. $G$ ning o'zgarish sohasi $\\{a, b, c, f\\}$ to'plamdir, chunki $d$ dan tashqari har bir baho qaysidir talabaga qo'yilgan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-02",
+        "number": "2",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$R$ tartiblangan juftliklardan iborat munosabat bo'lsin: $(\\text{Abdul}, 22), (\\text{Brenda}, 24), (\\text{Carla}, 21), (\\text{Desire}, 22), (\\text{Eddie}, 24)$ va $(\\text{Felicia}, 22)$. Bu yerda har bir juftlik magistrant va bu talabaning yoshidan iborat. Ushbu munosabat orqali aniqlangan funksiyani ko'rsating."
+      },
+      {
+        "id": "M09-L-EX-9.1-03",
+        "number": "3",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$f$ uzunligi 2 yoki undan katta bo'lgan bitli satrning so'nggi ikki bitini ushbu satrga mos qo'yuvchi funksiya bo'lsin. Masalan, $f(11010) = 10$. U holda $f$ ning aniqlanish sohasi uzunligi 2 yoki undan katta bo'lgan barcha bitli satrlar to'plamidir va qiymatlar sohasi ham, o'zgarish sohasi ham $\\{00, 01, 10, 11\\}$ to'plamdir. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-04",
+        "number": "4",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$f: \\mathbf{Z} \\rightarrow \\mathbf{Z}$ funksiya butun sonni o'zining kvadratiga akslantirsin. U holda, $f(x) = x^2$ bo'ladi, bu yerda $f$ ning aniqlanish sohasi barcha butun sonlar to'plami, $f$ ning qiymatlar sohasi barcha butun sonlar to'plami va $f$ ning o'zgarish sohasi to'la kvadrat bo'lgan barcha butun sonlar to'plami, ya'ni $\\{0, 1, 4, 9, \\dots \\}$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-05",
+        "number": "5",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "Funksiyalarning aniqlanish va qiymatlar sohalari ko'pincha dasturlash tillarida ko'rsatiladi. Masalan, Java tilidagi ifoda int floor(float real)... va C++ dagi funksiya ifodasi int function (float x)... har ikkisi ham bizga floor funksiyasining aniqlanish sohasi haqiqiy sonlar to'plami (suzuvchi nuqtali sonlar bilan ifodalanadi) va uning qiymatlar sohasi butun sonlar to'plami ekanligini bildiradi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-06",
+        "number": "6",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$f_1$ va $f_2$ lar $\\mathbb{R}$ dan $\\mathbb{R}$ ga shunday funksiyalar bo'lsinki, $f_1(x) = x^2$ va $f_2(x) = x - x^2$. $f_1 + f_2$ va $f_1 f_2$ funksiyalari nimalarga teng? Yechim: Funksiyalarning yig'indisi va ko'paytmasi ta'rifidan kelib chiqadiki, $$ (f_1 + f_2)(x) = f_1(x) + f_2(x) = x^2 + (x - x^2) = x $$ va $$ (f_1 f_2)(x) = x^2(x - x^2) = x^3 - x^4. $$ $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-07",
+        "number": "7",
+        "section": "9.1",
+        "subsection": "9.1.1",
+        "text": "$A = \\{a, b, c, d, e\\}$ va $B = \\{1, 2, 3, 4\\}$ bo'lsin, hamda $f(a) = 2, f(b) = 1, f(c) = 4, f(d) = 1$ va $f(e) = 1$ bo'lsin. $S = \\{b, c, d\\}$ qism to'plamining tasviri $f(S) = \\{1, 4\\}$ to'plamdir. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-08",
+        "number": "8",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$\\{a, b, c, d\\}$ to'plamdan $\\{1, 2, 3, 4, 5\\}$ to'plamga $f(a) = 4, f(b) = 5, f(c) = 1$ va $f(d) = 3$ orqali aniqlangan $f$ funksiya birga-bir ekanligini aniqlang. Yechim: $f$ funksiya birga-bir, chunki $f$ o'zining aniqlanish sohasidagi to'rtta elementda turli xil qiymatlarni qabul qiladi. Bu R9_3-rasmda tasvirlangan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-09",
+        "number": "9",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya birga-bir ekanligini aniqlang. Yechim: $f(x) = x^2$ funksiya birga-bir emas, chunki, masalan, $f(1) = f(-1) = 1$, lekin $1 \\neq -1$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-10",
+        "number": "10",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Haqiqiy sonlar to'plamidan o'ziga aniqlangan $f(x) = x + 1$ funksiya birga-bir ekanligini aniqlang. Yechim: $x$ va $y$ haqiqiy sonlar uchun $f(x) = f(y)$ deb faraz qilaylik, u holda $x + 1 = y + 1$ bo'ladi. Bu $x = y$ ekanligini anglatadi. Shunday qilib, $f(x) = x + 1$ funksiya $\\mathbb{R}$ dan $\\mathbb{R}$ ga birga-bir funksiyadir. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-11",
+        "number": "11",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Faraz qilaylik, xodimlar guruhidagi har bir ishchiga mumkin bo'lgan ishlar to'plamidan bitta ish biriktiriladi, va har bir ish bitta ishchi tomonidan bajarilishi kerak. Ushbu vaziyatda har bir ishchiga ishni mos qo'yuvchi $f$ funksiya birga-birdir. Buni ko'rish uchun, agar $x$ va $y$ ikkita turli ishchilar bo'lsa, u holda $f(x) \\neq f(y)$ ekanligiga e'tibor bering, chunki $x$ va $y$ ikkita ishchiga turli xil ishlar biriktirilishi kerak. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-12",
+        "number": "12",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$\\mathbb{R}^+$ dan $\\mathbb{R}^+$ ga aniqlangan $f(x) = x^2$ funksiya qat'iy o'suvchidir. Buni ko'rish uchun, $x$ va $y$ lar $x < y$ bo'lgan musbat haqiqiy sonlar deb faraz qilaylik. Ushbu tengsizlikning ikkala tomonini $x$ ga ko'paytirish $x^2 < xy$ ni beradi. Xuddi shunday, ikkala tomonni $y$ ga ko'paytirish $xy < y^2$ ni beradi. Shunday qilib, $f(x) = x^2 < xy < y^2 = f(y)$. Biroq, $\\mathbb{R}$ dan manfiy bo'lmagan haqiqiy sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya qat'iy o'suvchi emas, chunki $-1 < 0$, lekin $f(-1) = (-1)^2 = 1$ va u $f(0) = 0^2 = 0$ dan kichik emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-13",
+        "number": "13",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$f(a) = 3, f(b) = 2, f(c) = 1$ va $f(d) = 3$ orqali aniqlangan $\\{a, b, c, d\\}$ dan $\\{1, 2, 3\\}$ ga $f$ funksiya bo'lsin. $f$ funksiya ustigami? Yechim: Qiymatlar sohasining uchala elementi ham aniqlanish sohasi elementlarining tasvirlari bo'lganligi sababli, biz $f$ ning ustiga ekanligini ko'ramiz. Bu R9_4-rasmda tasvirlangan. E'tibor bering, agar qiymatlar sohasi $\\{1, 2, 3, 4\\}$ bo'lganda edi, unda $f$ ustiga bo'lmas edi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-14",
+        "number": "14",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya ustigami? Yechim: $f$ funksiya ustiga emas, chunki, masalan, $x^2 = -1$ bo'ladigan $x$ butun soni mavjud emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-15",
+        "number": "15",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(x) = x + 1$ funksiya ustigami? Yechim: Bu funksiya ustiga, chunki har bir $y$ butun soni uchun $f(x) = y$ bo'ladigan $x$ butun soni mavjud. Buni ko'rish uchun, $f(x) = y$ bo'lishi faqat va faqat $x + 1 = y$ bo'lganda, bu esa o'z navbatida faqat va faqat $x = y - 1$ bo'lganda o'rinli ekanligiga e'tibor bering. (E'tibor bering, $y - 1$ ham butun sondir, va shuning uchun u $f$ ning aniqlanish sohasida yotadi.) $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-16",
+        "number": "16",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "Ishchilarga ishlarni taqsimlaydigan 11-misoldagi $f$ funksiyani ko'rib chiqing. Agar har bir ish uchun ushbu ish biriktirilgan ishchi mavjud bo'lsa, $f$ funksiya ustiga bo'ladi. Agar hech qanday ishchi biriktirilmagan kamida bitta ish bo'lsa, u holda $f$ funksiya ustiga bo'lmaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-17",
+        "number": "17",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$f(a) = 4, f(b) = 2, f(c) = 1$ va $f(d) = 3$ orqali aniqlangan $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga $f$ funksiya bo'lsin. $f$ funksiya biyeksiya bo'ladimi? Yechim: $f$ funksiya birga-bir va ustiga. U birga-bir, chunki aniqlanish sohasidagi hech qaysi ikkita qiymatga bir xil funksiya qiymati mos qo'yilmagan. U ustiga, chunki qiymatlar sohasining to'rtala elementi ham aniqlanish sohasi elementlarining tasvirlaridir. Shuning uchun, $f$ funksiya biyeksiyadir. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-18",
+        "number": "18",
+        "section": "9.1",
+        "subsection": "9.1.2",
+        "text": "$A$ to'plam berilgan bo'lsin. $A$ dagi ayniyat funksiyasi (identity function) bu $\\iota_A : A \\rightarrow A$ funksiya bo'lib, bu yerda $$ \\iota_A(x) = x $$ barcha $x \\in A$ uchun. Boshqacha qilib aytganda, $\\iota_A$ ayniyat funksiyasi har bir elementni o'ziga mos qo'yuvchi funksiyadir. $\\iota_A$ funksiya birga-bir va ustiga, shuning uchun u biyeksiyadir. (E'tibor bering, $\\iota$ yunoncha iota harfidir.) $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-19",
+        "number": "19",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$\\{a, b, c\\}$ dan $\\{1, 2, 3\\}$ ga $f$ funksiya $f(a) = 2, f(b) = 3$ va $f(c) = 1$ kabi aniqlangan bo'lsin. $f$ teskarilanuvchimi, va agar shunday bo'lsa, uning teskarisi nimaga teng? Yechim: $f$ funksiya teskarilanuvchi, chunki u o'zaro bir qiymatli moslikdir. $f^{-1}$ teskari funksiyasi $f$ orqali berilgan moslikni teskarisiga aylantiradi, shunday qilib $f^{-1}(1) = c, f^{-1}(2) = a$ va $f^{-1}(3) = b$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-20",
+        "number": "20",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$f : \\mathbb{Z} \\rightarrow \\mathbb{Z}$ funksiya $f(x) = x + 1$ kabi aniqlangan bo'lsin. $f$ teskarilanuvchimi, va agar shunday bo'lsa, uning teskarisi nimaga teng? Yechim: $f$ funksiya teskariga ega, chunki 10 va 15-misollardan ko'rinib turibdiki, u o'zaro bir qiymatli moslikdir. Moslikni teskarisiga aylantirish uchun $y$ ni $x$ ning tasviri deb faraz qilaylik, shunda $y = x + 1$ bo'ladi. U holda $x = y - 1$ bo'ladi. Bu $\\mathbb{Z}$ ning $f$ orqali $y$ ga yuboriladigan yagona elementi $y - 1$ ekanligini anglatadi. Natijada, $f^{-1}(y) = y - 1$ bo'ladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-21",
+        "number": "21",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$f$ $\\mathbb{R}$ dan $\\mathbb{R}$ ga $f(x) = x^2$ funksiya bo'lsin. $f$ teskarilanuvchimi? Yechim: $f(-2) = f(2) = 4$ bo'lganligi sababli, $f$ birga-bir emas. Agar teskari funksiya aniqlanganda edi, u 4 ga ikkita elementni mos qo'yishi kerak bo'lar edi. Shuning uchun, $f$ teskarilanuvchi emas. (Shuningdek, $f$ ustiga bo'lmagani uchun ham teskarilanuvchi emasligini ko'rsatishimiz mumkin.) $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-22",
+        "number": "22",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "Agar 21-misoldagi $f(x) = x^2$ funksiyaning aniqlanish sohasini barcha manfiy bo'lmagan haqiqiy sonlar to'plamiga qisqartirsak va qiymatlar sohasi ham barcha manfiy bo'lmagan haqiqiy sonlar to'plami bo'lsa, u holda $f$ teskarilanuvchi bo'lishini ko'rsating. Yechim: Manfiy bo'lmagan haqiqiy sonlar to'plamidan manfiy bo'lmagan haqiqiy sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya birga-birdir. Buni ko'rish uchun, $f(x) = f(y)$ bo'lsin, u holda $x^2 = y^2$, ya'ni $x^2 - y^2 = (x+y)(x-y) = 0$ bo'ladi. Bu $x+y=0$ yoki $x-y=0$, ya'ni $x=-y$ yoki $x=y$ ekanligini anglatadi. $x$ va $y$ manfiy bo'lmaganligi sababli, biz $x=y$ bo'lishi kerakligini topamiz. Demak, bu funksiya birga-birdir. Bundan tashqari, qiymatlar sohasi barcha manfiy bo'lmagan haqiqiy sonlar to'plami bo'lganda $f(x) = x^2$ ustigadir, chunki har bir manfiy bo'lmagan haqiqiy son kvadrat ildizga ega. Ya'ni, agar $y$ manfiy bo'lmagan haqiqiy son bo'lsa, shunday manfiy bo'lmagan haqiqiy son $x$ mavjudki, $x = \\sqrt{y}$ bo'ladi, bu esa $x^2 = y$ ekanligini anglatadi. Manfiy bo'lmagan haqiqiy sonlar to'plamidan manfiy bo'lmagan haqiqiy sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya birga-bir va ustiga bo'lgani uchun, u teskarilanuvchidir. Uning teskarisi $f^{-1}(y) = \\sqrt{y}$ qoidasi bilan beriladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-23",
+        "number": "23",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$g$ funksiya $\\{a, b, c\\}$ to'plamdan o'ziga $g(a) = b, g(b) = c$ va $g(c) = a$ kabi aniqlangan bo'lsin. $f$ funksiya $\\{a, b, c\\}$ to'plamdan $\\{1, 2, 3\\}$ to'plamga $f(a) = 3, f(b) = 2$ va $f(c) = 1$ kabi aniqlangan bo'lsin. $f$ va $g$ larning kompozitsiyasi nimaga teng, va $g$ va $f$ larning kompozitsiyasi nimaga teng? Yechim: $f \\circ g$ kompozitsiyasi $(f \\circ g)(a) = f(g(a)) = f(b) = 2$, $(f \\circ g)(b) = f(g(b)) = f(c) = 1$ va $(f \\circ g)(c) = f(g(c)) = f(a) = 3$ kabi aniqlanadi. E'tibor bering, $g \\circ f$ aniqlanmagan, chunki $f$ ning o'zgarish sohasi $g$ ning aniqlanish sohasining qism to'plami emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-24",
+        "number": "24",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$f$ va $g$ butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(x) = 2x + 3$ va $g(x) = 3x + 2$ funksiyalar bo'lsin. $f$ va $g$ ning kompozitsiyasi nimaga teng? $g$ va $f$ ning kompozitsiyasi nimaga teng? Yechim: $f \\circ g$ va $g \\circ f$ kompozitsiyalarning ikkalasi ham aniqlangan. Bundan tashqari, $$ (f \\circ g)(x) = f(g(x)) = f(3x + 2) = 2(3x + 2) + 3 = 6x + 7 $$ va $$ (g \\circ f)(x) = g(f(x)) = g(2x + 3) = 3(2x + 3) + 2 = 6x + 11. $$ $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-25",
+        "number": "25",
+        "section": "9.1",
+        "subsection": "9.1.3",
+        "text": "$f$ va $g$ funksiyalar $f : \\mathbf{R} \\rightarrow \\mathbf{R}^+ \\cup \\{0\\}$ uchun $f(x) = x^2$ va $g : \\mathbf{R}^+ \\cup \\{0\\} \\rightarrow \\mathbf{R}$ uchun $g(x) = \\sqrt{x}$ kabi aniqlangan bo'lsin (bu yerda $\\sqrt{x}$ bu $x$ ning manfiy bo'lmagan kvadrat ildizi). $(f \\circ g)(x)$ funksiya nimaga teng? Yechim: $(f \\circ g)(x) = f(g(x))$ ning aniqlanish sohasi $g$ ning aniqlanish sohasi bo'lib, u manfiy bo'lmagan haqiqiy sonlar to'plami bo'lgan $\\mathbf{R}^+ \\cup \\{0\\}$ dir. Agar $x$ manfiy bo'lmagan haqiqiy son bo'lsa, u holda biz quyidagiga ega bo'lamiz: $(f \\circ g)(x) = f(g(x)) = f(\\sqrt{x}) = \\left(\\sqrt{x}\\right)^2 = x$. $f \\circ g$ ning o'zgarish sohasi $g$ ning o'zgarish sohasini $f$ funksiyaga nisbatan tasviridir. Bu manfiy bo'lmagan haqiqiy sonlar to'plami bo'lgan $\\mathbf{R}^+ \\cup \\{0\\}$ to'plamdir. Xulosa qilib aytganda, $f \\circ g : \\mathbf{R}^+ \\cup \\{0\\} \\rightarrow \\mathbf{R}^+ \\cup \\{0\\}$ va barcha $x$ lar uchun $f(g(x)) = x$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-26",
+        "number": "26",
+        "section": "9.1",
+        "subsection": "9.1.4",
+        "text": "Butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(n) = 2n + 1$ funksiya grafigini tasvirlang. Yechim: $f$ ning grafigi $(n, 2n + 1)$ ko'rinishidagi tartiblangan juftliklar to'plamidir, bu yerda $n$ butun sondir. Ushbu grafik R9_8-rasmda tasvirlangan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-27",
+        "number": "27",
+        "section": "9.1",
+        "subsection": "9.1.4",
+        "text": "Butun sonlar to'plamidan butun sonlar to'plamiga aniqlangan $f(x) = x^2$ funksiya grafigini tasvirlang. Yechim: $f$ ning grafigi $(x, f(x)) = (x, x^2)$ ko'rinishidagi tartiblangan juftliklar to'plamidir, bu yerda $x$ butun sondir. Ushbu grafik R9_9-rasmda tasvirlangan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-28",
+        "number": "28",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Quyi va yuqori butun qism funksiyalarining ba'zi qiymatlari quyidagilar: 12 = 0, 12 = 1, -12 = -1, -12 = 0, 3.1 = 3, 3.1 = 4, 7 = 7, 7 = 7. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-29",
+        "number": "29",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Kompyuter diskida saqlanadigan yoki ma'lumotlar tarmog'i orqali uzatiladigan ma'lumotlar odatda baytlar satri sifatida ifodalanadi. Har bir bayt 8 bitdan iborat. 100 bit ma'lumotni kodlash uchun qancha bayt kerak bo'ladi? Yechim: Kerakli baytlar sonini aniqlash uchun biz 100 ni 8 ga, ya'ni bir baytdagi bitlar soniga bo'lgandagi bo'linmadan kam bo'lmagan eng kichik butun sonni topamiz. Natijada, $\\lceil 100/8 \\rceil = \\lceil 12.5 \\rceil = 13$ ta bayt talab qilinadi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-30",
+        "number": "30",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Asinxron uzatish rejimida (ATM) (magistral tarmoqlar tomonidan qo'llaniladigan aloqa protokoli) ma'lumotlar 53 baytli yacheykalarga (hujayralarga) tashkil qilinadi. Ma'lumotlarni soniyasiga 500 kilobit tezlikda uzatadigan ulanish orqali 1 daqiqada nechta ATM yacheykasini uzatish mumkin? Yechim: 1 daqiqa ichida ushbu ulanish $500\\,000 \\cdot 60 = 30\\,000\\,000$ bitni uzata oladi. Har bir ATM yacheykasi 53 bayt uzunlikka ega, bu $53 \\cdot 8 = 424$ bit degani. 1 daqiqada uzatilishi mumkin bo'lgan yacheykalar sonini aniqlash uchun biz $30\\,000\\,000$ ni $424$ ga bo'lgandagi bo'linmadan oshmaydigan eng katta butun sonni aniqlaymiz. Natijada, soniyasiga 500 kilobitli ulanish orqali 1 daqiqada $\\lfloor 30\\,000\\,000 / 424 \\rfloor = 70\\,754$ ta ATM yacheykasini uzatish mumkin. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-31",
+        "number": "31",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Agar $x$ haqiqiy son bo'lsa, $\\lfloor 2x \\rfloor = \\lfloor x \\rfloor + \\lfloor x + \\frac{1}{2} \\rfloor$ ekanligini isbotlang. Yechim: Ushbu tasdiqni isbotlash uchun biz $x = n + \\epsilon$ deb olamiz, bu yerda $n$ butun son va $0 \\le \\epsilon < 1$. $\\epsilon$ ning $\\frac{1}{2}$ dan kichikligi yoki unga teng va kattaligiga qarab ikkita holatni ko'rib chiqishimiz kerak. (Nima uchun aynan shu ikkita holatni tanlaganimiz isbot davomida aniq bo'ladi.) Dastlab, $0 \\le \\epsilon < \\frac{1}{2}$ bo'lgan holatni ko'rib chiqamiz. Bu holatda, $2x = 2n + 2\\epsilon$ va $\\lfloor 2x \\rfloor = 2n$ bo'ladi, chunki $0 \\le 2\\epsilon < 1$. Shunga o'xshab, $x + \\frac{1}{2} = n + (\\frac{1}{2} + \\epsilon)$, demak, $\\lfloor x + \\frac{1}{2} \\rfloor = n$, chunki $0 < \\frac{1}{2} + \\epsilon < 1$. Natijada, $\\lfloor 2x \\rfloor = 2n$ va $\\lfloor x \\rfloor + \\lfloor x + \\frac{1}{2} \\rfloor = n + n = 2n$ bo'ladi. Endi, $\\frac{1}{2} \\le \\epsilon < 1$ bo'lgan holatni ko'rib chiqamiz. Bu holatda, $2x = 2n + 2\\epsilon = (2n + 1) + (2\\epsilon - 1)$ bo'ladi. $0 \\le 2\\epsilon - 1 < 1$ bo'lganligi sababli, bundan $\\lfloor 2x \\rfloor = 2n + 1$ kelib chiqadi. $\\lfloor x + \\frac{1}{2} \\rfloor = \\lfloor n + (\\frac{1}{2} + \\epsilon) \\rfloor = \\lfloor n + 1 + (\\epsilon - \\frac{1}{2}) \\rfloor$ va $0 \\le \\epsilon - \\frac{1}{2} < 1$ bo'lgani uchun, $\\lfloor x + \\frac{1}{2} \\rfloor = n + 1$ kelib chiqadi. Natijada, $\\lfloor 2x \\rfloor = 2n + 1$ va $\\lfloor x \\rfloor + \\lfloor x + \\frac{1}{2} \\rfloor = n + (n + 1) = 2n + 1$ bo'ladi. Bu isbotni yakunlaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-32",
+        "number": "32",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Barcha haqiqiy $x$ va $y$ sonlar uchun $\\lceil x + y \\rceil = \\lceil x \\rceil + \\lceil y \\rceil$ ekanligini isbotlang yoki inkor eting. Yechim: Garchi bu tasdiq mantiqiy tuyulsa-da, u noto'g'ri. Bunga $x = \\frac{1}{2}$ va $y = \\frac{1}{2}$ qiymatlar qarshi misol bo'la oladi. Bu qiymatlar bilan biz $\\lceil x + y \\rceil = \\lceil \\frac{1}{2} + \\frac{1}{2} \\rceil = \\lceil 1 \\rceil = 1$ ni topamiz, lekin $\\lceil x \\rceil + \\lceil y \\rceil = \\lceil \\frac{1}{2} \\rceil + \\lceil \\frac{1}{2} \\rceil = 1 + 1 = 2$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.1-33",
+        "number": "33",
+        "section": "9.1",
+        "subsection": "9.1.5",
+        "text": "Bizda $f(1) = 1! = 1$, $f(2) = 2! = 1 \\cdot 2 = 2$, $f(6) = 6! = 1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 = 720$ va $f(20) = 1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 \\cdot 7 \\cdot 8 \\cdot 9 \\cdot 10 \\cdot 11 \\cdot 12 \\cdot 13 \\cdot 14 \\cdot 15 \\cdot 16 \\cdot 17 \\cdot 18 \\cdot 19 \\cdot 20 = 2\\,432\\,902\\,008\\,176\\,640\\,000$."
+      },
+      {
+        "id": "M09-L-EX-9.1-34",
+        "number": "34",
+        "section": "9.1",
+        "subsection": "9.1.6",
+        "text": "$f(n) = \\sqrt{n}$ bo'lgan $f : \\mathbf{Z} \\rightarrow \\mathbf{R}$ funksiya $\\mathbf{Z}$ dan $\\mathbf{R}$ ga qisman funksiya bo'lib, uning aniqlanish sohasi manfiy bo'lmagan butun sonlar to'plamidir. E'tibor bering, manfiy butun sonlar uchun $f$ aniqlanmagan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M09-L-EX-9.2-01",
+        "number": "1",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "$\\{a_n\\}$ ketma-ketlikni qaraymiz, bu yerda $$a_n = \\frac{1}{n}.$$ Ushbu ketma-ketlikning $a_1$ dan boshlanadigan hadlari ro'yxati, ya'ni, $$a_1, a_2, a_3, a_4, \\dots,$$ quyidagicha boshlanadi $$1, \\frac{1}{2}, \\frac{1}{3}, \\frac{1}{4}, \\dots \\qquad \\textcolor{ocre}{\\blacktriangleleft}$$"
+      },
+      {
+        "id": "M09-L-EX-9.2-02",
+        "number": "2",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "$b_n = (-1)^n$ ga ega $\\{b_n\\}$, $c_n = 2 \\cdot 5^n$ ga ega $\\{c_n\\}$, hamda $d_n = 6 \\cdot (1/3)^n$ ga ega $\\{d_n\\}$ ketma-ketliklar geometrik progressiyalardir, ularning boshlang'ich hadlari va umumiy maxrajlari mos ravishda $1$ va $-1$, $2$ va $5$, hamda $6$ va $1/3$ ga teng, agar biz $n = 0$ dan boshlasak. $b_0, b_1, b_2, b_3, b_4, \\dots$ hadlar ro'yxati quyidagicha boshlanadi $$1, -1, 1, -1, 1, \\dots ;$$ $c_0, c_1, c_2, c_3, c_4, \\dots$ hadlar ro'yxati quyidagicha boshlanadi $$2, 10, 50, 250, 1250, \\dots ;$$ va $d_0, d_1, d_2, d_3, d_4, \\dots$ hadlar ro'yxati quyidagicha boshlanadi $$6, 2, \\frac{2}{3}, \\frac{2}{9}, \\frac{2}{27}, \\dots \\qquad \\textcolor{ocre}{\\blacktriangleleft}$$"
+      },
+      {
+        "id": "M09-L-EX-9.2-03",
+        "number": "3",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "$s_n = -1 + 4n$ ga ega $\\{s_n\\}$ va $t_n = 7 - 3n$ ga ega $\\{t_n\\}$ ketma-ketliklar arifmetik progressiyalardir, ularning boshlang'ich hadlari va umumiy ayirmalari mos ravishda $-1$ va $4$, hamda $7$ va $-3$ ga teng, agar biz $n = 0$ dan boshlasak. $s_0, s_1, s_2, s_3, \\dots$ hadlar ro'yxati quyidagicha boshlanadi $$-1, 3, 7, 11, \\dots,$$ va $t_0, t_1, t_2, t_3, \\dots$ hadlar ro'yxati quyidagicha boshlanadi $$7, 4, 1, -2, \\dots \\qquad \\textcolor{ocre}{\\blacktriangleleft}$$"
+      },
+      {
+        "id": "M09-L-EX-9.2-04",
+        "number": "4",
+        "section": "9.2",
+        "subsection": "9.2.2",
+        "text": "$abcd$ satri uzunligi to'rtga teng bo'lgan satrdir."
+      },
+      {
+        "id": "M09-L-EX-9.2-05",
+        "number": "5",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "$\\{a_n\\}$ ketma-ketlik $n = 1, 2, 3, \\dots$ uchun $a_n = a_{n-1} + 3$ rekurrent munosabatni qanoatlantirsin va $a_0 = 2$ deb faraz qilaylik. $a_1$, $a_2$ va $a_3$ nimaga teng? Yechim: Rekurrent munosabatdan ko'rinib turibdiki, $a_1 = a_0 + 3 = 2 + 3 = 5$. Bundan kelib chiqadiki, $a_2 = 5 + 3 = 8$ va $a_3 = 8 + 3 = 11$."
+      },
+      {
+        "id": "M09-L-EX-9.2-06",
+        "number": "6",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "$\\{a_n\\}$ ketma-ketlik $n = 2, 3, 4, \\dots$ uchun $a_n = a_{n-1} - a_{n-2}$ rekurrent munosabatni qanoatlantirsin va $a_0 = 3$ hamda $a_1 = 5$ deb faraz qilaylik. $a_2$ va $a_3$ nimaga teng? Yechim: Rekurrent munosabatdan ko'ramizki, $a_2 = a_1 - a_0 = 5 - 3 = 2$ va $a_3 = a_2 - a_1 = 2 - 5 = -3$. Xuddi shunday usulda $a_4, a_5,$ va har bir keyingi hadni topishimiz mumkin."
+      },
+      {
+        "id": "M09-L-EX-9.2-07",
+        "number": "7",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "$f_2, f_3, f_4, f_5$ va $f_6$ Fibonachchi sonlarini toping. Yechim: Fibonachchi ketma-ketligi uchun rekurrent munosabat shuni ko'rsatadiki, biz ketma-ket keluvchi hadlarni o'zidan oldingi ikkita hadni qo'shish orqali topamiz. Boshlang'ich shartlar $f_0 = 0$ va $f_1 = 1$ ekanligini ko'rsatganligi sababli, ta'rifdagi rekurrent munosabatdan foydalanib quyidagilarni topamiz: f_2 | = f_1 + f_0 = 1 + 0 = 1, f_3 | = f_2 + f_1 = 1 + 1 = 2, f_4 | = f_3 + f_2 = 2 + 1 = 3, f_5 | = f_4 + f_3 = 3 + 2 = 5, f_6 | = f_5 + f_4 = 5 + 3 = 8."
+      },
+      {
+        "id": "M09-L-EX-9.2-08",
+        "number": "8",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "Faraz qilaylik, $\\{a_n\\}$ butun sonlar ketma-ketligi $a_n = n!$ sifatida aniqlangan bo'lsin, bu faktorial funksiyaning $n$ butun sondagi qiymati bo'lib, $n = 1, 2, 3, \\dots$ ga teng. $n! = n((n - 1)(n - 2) \\dots 2 \\cdot 1) = n(n - 1)! = na_{n-1}$ bo'lganligi sababli, faktoriallar ketma-ketligi $a_1 = 1$ boshlang'ich shart bilan birgalikda $a_n = na_{n-1}$ rekurrent munosabatni qanoatlantirishini ko'ramiz."
+      },
+      {
+        "id": "M09-L-EX-9.2-09",
+        "number": "9",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "Har qanday manfiy bo'lmagan $n$ butun son uchun $a_n = 3n$ ga teng bo'lgan $\\{a_n\\}$ ketma-ketlik $n = 2, 3, 4, \\dots$ uchun $a_n = 2a_{n-1} - a_{n-2}$ rekurrent munosabatning yechimi ekanligini aniqlang. Xuddi shu savolga $a_n = 2^n$ va $a_n = 5$ bo'lgan holatlar uchun ham javob bering. Yechim: Faraz qilaylik, har qanday manfiy bo'lmagan $n$ butun son uchun $a_n = 3n$ bo'lsin. Unda, $n \\ge 2$ uchun quyidagini ko'ramiz: $2a_{n-1} - a_{n-2} = 2(3(n - 1)) - 3(n - 2) = 3n = a_n$. Shuning uchun, $a_n = 3n$ bo'lgan $\\{a_n\\}$ ketma-ketlik rekurrent munosabatning yechimidir. Faraz qilaylik, har qanday manfiy bo'lmagan $n$ butun son uchun $a_n = 2^n$ bo'lsin. E'tibor bering, $a_0 = 1, a_1 = 2$ va $a_2 = 4$. $2a_1 - a_0 = 2 \\cdot 2 - 1 = 3 \\ne a_2$ bo'lganligi sababli, biz ko'ramizki, $a_n = 2^n$ bo'lgan $\\{a_n\\}$ ketma-ketlik rekurrent munosabatning yechimi emas. Faraz qilaylik, har qanday manfiy bo'lmagan $n$ butun son uchun $a_n = 5$ bo'lsin. Unda $n \\ge 2$ uchun ko'ramizki, $a_n = 2a_{n-1} - a_{n-2} = 2 \\cdot 5 - 5 = 5 = a_n$. Shuning uchun, $a_n = 5$ bo'lgan $\\{a_n\\}$ ketma-ketlik rekurrent munosabatning yechimi hisoblanadi."
+      },
+      {
+        "id": "M09-L-EX-9.2-10",
+        "number": "10",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "5-misoldagi rekurrent munosabat va boshlang'ich shartni yeching. Yechim: Biz ketma-ketlik uchun yopiq formulani keltirib chiqarish maqsadida 5-misoldagi rekurrent munosabatni $a_0 = 2$ boshlang'ich shartdan boshlab, to $a_n$ ga yetguncha yuqoriga qarab ketma-ket qo'llashimiz mumkin. Ko'ramizki, a_1 | = 2 + 3 a_2 | = (2 + 3) + 3 = 2 + 3 2 a_3 | = (2 + 3 2) + 3 = 2 + 3 3 | \\;\\; a_n | = a_n-1 + 3 = (2 + 3 (n - 1)) + 3 = 2 + 3n."
+      },
+      {
+        "id": "M09-L-EX-9.2-11",
+        "number": "11",
+        "section": "9.2",
+        "subsection": "9.2.3",
+        "text": "Murakkab foiz Faraz qilaylik, bir kishi bankdagi jamg'arma hisob raqamiga yillik 11\\% daromad keltiruvchi va foizlar har yili hisoblanadigan shartda \\$10,000 qo'ydi. 30 yildan so'ng hisob raqamida qancha mablag' bo'ladi? \\vspace{0.2cm} \\textbf{\\color{ocre}\\textit{Yechim:}} Bu masalani yechish uchun $P_n$ bilan $n$ yildan so'ng hisob raqamidagi mablag' miqdorini belgilaylik. $n$ yildan keyingi hisob raqamidagi mablag' $n - 1$ yildagi mablag' hamda $n$-yildagi foizning yig'indisiga teng bo'lganligi sababli, $\\P_n\\$ ketma-ketlik quyidagi rekurrent munosabatni qanoatlantirishini ko'ramiz $$P_n = P_{n-1} + 0.11P_{n-1} = (1.11)P_{n-1}.$$ Boshlang'ich shart $P_0 = 10\\,000$. $P_n$ uchun formulani topish maqsadida iterativ yondashuvdan foydalanishimiz mumkin. E'tibor bering, \\begin{align*} P_1 &= (1.11)P_0 \\\\ P_2 &= (1.11)P_1 = (1.11)^2P_0 \\\\ P_3 &= (1.11)P_2 = (1.11)^3P_0 \\\\ &\\;\\;\\vdots \\\\ P_n &= (1.11)P_{n-1} = (1.11)^nP_0. \\end{align*} $P_0 = 10\\,000$ boshlang'ich shartni o'rniga qo'yganimizda, $P_n = 10\\,000(1.11)^n$ formulasi hosil bo'ladi. $P_n = 10\\,000(1.11)^n$ formulaga $n = 30$ ni qo'yish shuni ko'rsatadiki, 30 yildan so'ng hisob raqamida quyidagi miqdorda mablag' mavjud bo'ladi: $$P_{30} = 10\\,000\\cdot(1.11)^{30} \\approx \\$228\\,922.97 $$"
+      },
+      {
+        "id": "M09-L-EX-9.2-12",
+        "number": "12",
+        "section": "9.2",
+        "subsection": "9.2.4",
+        "text": "Quyidagi birinchi beshta hadi berilgan ketma-ketliklar uchun formulalar toping: (a) $1, 1/2, 1/4, 1/8, 1/16$ (b) $1, 3, 5, 7, 9$ (c) $1, -1, 1, -1, 1$. Yechim: (a) Biz maxrajlar 2 ning darajalari ekanligini payqaymiz. $n = 0, 1, 2, \\dots$ uchun $a_n = 1/2^n$ bo'lgan ketma-ketlik mos keladi. Bu taklif qilinayotgan ketma-ketlik $a = 1$ va $r = 1/2$ bo'lgan geometrik progressiyadir. (b) Biz har bir had o'zidan oldingisiga 2 ni qo'shish orqali olinganini ko'ramiz. $n = 0, 1, 2, \\dots$ uchun $a_n = 2n + 1$ bo'lgan ketma-ketlik mos keladi. Bu taklif qilinayotgan ketma-ketlik $a = 1$ va $d = 2$ bo'lgan arifmetik progressiyadir. (c) Hadlar 1 va $-1$ orasida almashinib turibdi. $n = 0, 1, 2, \\dots$ uchun $a_n = (-1)^n$ bo'lgan ketma-ketlik mos keladi. Bu taklif qilinayotgan ketma-ketlik $a = 1$ va $r = -1$ bo'lgan geometrik progressiyadir."
+      },
+      {
+        "id": "M09-L-EX-9.2-13",
+        "number": "13",
+        "section": "9.2",
+        "subsection": "9.2.4",
+        "text": "Agar birinchi 10 ta had $1, 2, 2, 3, 3, 3, 4, 4, 4, 4$ bo'lsa, ketma-ketlik hadlarini qanday hosil qilishimiz mumkin? Yechim: Ushbu ketma-ketlikda 1 butun soni bir marta, 2 butun soni ikki marta, 3 butun soni uch marta va 4 butun soni to'rt marta uchraydi. Ushbu ketma-ketlikni hosil qilish uchun oqilona qoida shuki, $n$ butun soni aynan $n$ marta takrorlanadi, shuning uchun ketma-ketlikning keyingi beshta hadi hammasi 5, keyingi oltita hadi esa hammasi 6 bo'ladi va hokazo. Shu tarzda hosil qilingan ketma-ketlik mos keladigan taxmindir."
+      },
+      {
+        "id": "M09-L-EX-9.2-14",
+        "number": "14",
+        "section": "9.2",
+        "subsection": "9.2.4",
+        "text": "Agar birinchi 10 ta had $5, 11, 17, 23, 29, 35, 41, 47, 53, 59$ bo'lsa, ketma-ketlik hadlarini qanday hosil qilishimiz mumkin? Yechim: E'tibor bering, ushbu ketma-ketlikning birinchi 10 ta hadining har biri birinchisidan keyin o'zidan oldingisiga 6 ni qo'shish orqali olingan. (Buni ketma-ket hadlar orasidagi ayirma 6 ekanligini payqash orqali ko'rishimiz mumkin.) Binobarin, $n$-hadni 5 dan boshlab, unga 6 ni jami $n - 1$ marta qo'shish orqali hosil qilish mumkin; ya'ni, $n$-had uchun oqilona taxmin $5 + 6(n - 1) = 6n - 1$ dir. (Bu $a = 5$ va $d = 6$ bo'lgan arifmetik progressiyadir.)"
+      },
+      {
+        "id": "M09-L-EX-9.2-15",
+        "number": "15",
+        "section": "9.2",
+        "subsection": "9.2.4",
+        "text": "Agar birinchi 10 ta had $1, 3, 4, 7, 11, 18, 29, 47, 76, 123$ bo'lsa, ketma-ketlik hadlarini qanday hosil qilishimiz mumkin? Yechim: E'tibor bering, ushbu ketma-ketlikning uchinchi hadidan boshlab har bir hadi o'zidan oldingi ikkita hadning yig'indisiga teng. Ya'ni, $4 = 3 + 1$, $7 = 4 + 3$, $11 = 7 + 4$ va hokazo. Binobarin, agar $L_n$ ushbu ketma-ketlikning $n$-hadi bo'lsa, biz ketma-ketlik $L_n = L_{n-1} + L_{n-2}$ rekurrent munosabati hamda $L_1 = 1$ va $L_2 = 3$ boshlang'ich shartlari (Fibonachchi ketma-ketligi bilan bir xil rekurrent munosabat, ammo boshqa boshlang'ich shartlar) bilan aniqlanadi deb taxmin qilamiz. Bu ketma-ketlik 19-asrda ushbu ketma-ketlikni va Fibonachchi ketma-ketligini o'rgangan fransuz matematigi Fransua Eduar Lyuka (François Édouard Lucas) sharafiga Lyuka ketma-ketligi (Lucas sequence) deb ataladi."
+      },
+      {
+        "id": "M09-L-EX-9.2-16",
+        "number": "16",
+        "section": "9.2",
+        "subsection": "9.2.4",
+        "text": "Agar $\\{a_n\\}$ ketma-ketlikning dastlabki 10 ta hadi $1, 7, 25, 79, 241, 727, 2185, 6559, 19681, 59047$ bo'lsa, $a_n$ uchun oddiy formula faraz qiling. Yechim: Ushbu muammoga yondashish uchun biz dastlab ketma-ket keluvchi hadlar ayirmasini ko'rib chiqamiz, biroq unda qonuniyat ko'rinmaydi. Har bir had o'zidan oldingisining karralisimi yoki yo'qligini ko'rish uchun hadlar nisbatini hisoblaganimizda, bu nisbat o'zgarmas bo'lmasa-da, 3 ga juda yaqin ekanligini ko'ramiz. Shuning uchun, ushbu ketma-ketlik hadlari $3^n$ qatnashgan formula orqali hosil qilingan deb taxmin qilish o'rinli. Ushbu hadlarni $\\{3^n\\}$ ketma-ketlikning mos hadlari bilan solishtirganda, $n$-had tegishli 3 ning darajasidan 2 ga kam ekanligini payqaymiz. Biz $1 \\le n \\le 10$ uchun $a_n = 3^n - 2$ ekanligini ko'ramiz va ushbu formula barcha $n$ lar uchun o'rinli deb faraz qilamiz."
+      },
+      {
+        "id": "M09-L-EX-9.2-17",
+        "number": "17",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "$j=1, 2, 3, \\dots$ uchun $a_j = 1/j$ bo'lgan $\\{a_j\\}$ ketma-ketlikning dastlabki 100 ta hadi yig'indisini ifodalash uchun yig'indi belgilashidan foydalaning. Yechim: Yig'indi indeksi uchun quyi chegara 1, yuqori chegara esa 100 ga teng. Biz bu yig'indini quyidagicha yozamiz: $$\\sum_{j=1}^{100} \\frac{1}{j}.$$"
+      },
+      {
+        "id": "M09-L-EX-9.2-18",
+        "number": "18",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "$\\sum_{j=1}^{5} j^2$ yig'indining qiymati nimaga teng? Yechim: Bizda quyidagilar mavjud: $$\\sum_{j=1}^{5} j^2 = 1^2 + 2^2 + 3^2 + 4^2 + 5^2$$ $$= 1 + 4 + 9 + 16 + 25$$ $$= 55.$$"
+      },
+      {
+        "id": "M09-L-EX-9.2-19",
+        "number": "19",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "$\\sum_{k=4}^{8} (-1)^k$ yig'indining qiymati nimaga teng? Yechim: Bizda quyidagilar mavjud: $$\\sum_{k=4}^{8} (-1)^k = (-1)^4 + (-1)^5 + (-1)^6 + (-1)^7 + (-1)^8$$ $$= 1 + (-1) + 1 + (-1) + 1$$ $$= 1. $$"
+      },
+      {
+        "id": "M09-L-EX-9.2-20",
+        "number": "20",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "Faraz qilaylik, bizda quyidagi yig'indi bor: $$\\sum_{j=1}^{5} j^2$$ lekin biz yig'indi indeksini 1 dan 5 gacha emas, balki 0 dan 4 gacha bo'lishini xohlaymiz. Buni amalga oshirish uchun $k = j - 1$ deb olamiz. U holda yangi yig'indi indeksi 0 dan ($j=1$ bo'lganda $k = 1 - 1 = 0$ bo'lganligi sababli) 4 gacha ($j=5$ bo'lganda $k = 5 - 1 = 4$ bo'lganligi sababli) o'zgaradi va $j^2$ hadi $(k + 1)^2$ ga aylanadi. Shunday qilib, $$\\sum_{j=1}^{5} j^2 = \\sum_{k=0}^{4} (k + 1)^2.$$ Har ikkala yig'indi ham $1 + 4 + 9 + 16 + 25 = 55$ ga teng ekanligini osongina tekshirish mumkin."
+      },
+      {
+        "id": "M09-L-EX-9.2-21",
+        "number": "21",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "Ikki karrali yig'indilar ko'plab sohalarda (masalan, kompyuter dasturlaridagi ichma-ich sikllarni tahlil qilishda) uchraydi. Ikki karrali yig'indiga misol: $$\\sum_{i=1}^{4} \\sum_{j=1}^{3} ij.$$ Ikki karrali yig'indini hisoblash uchun, avval ichki yig'indini yoyib chiqamiz va keyin tashqi yig'indini hisoblashni davom ettiramiz: _i=1^4 _j=1^3 ij | = _i=1^4 (i + 2i + 3i) | = _i=1^4 6i | = 6 + 12 + 18 + 24 = 60."
+      },
+      {
+        "id": "M09-L-EX-9.2-22",
+        "number": "22",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "$\\sum_{s \\in \\{0,2,4\\}} s$ yig'indining qiymati nimaga teng? Yechim: $\\sum_{s \\in \\{0,2,4\\}} s$ yozuvi $\\{0, 2, 4\\}$ to'plamining barcha a'zolari uchun $s$ qiymatlarining yig'indisini anglatganligi sababli, quyidagiga ega bo'lamiz: $$\\sum_{s \\in \\{0,2,4\\}} s = 0 + 2 + 4 = 6. $$"
+      },
+      {
+        "id": "M09-L-EX-9.2-23",
+        "number": "23",
+        "section": "9.2",
+        "subsection": "9.2.5",
+        "text": "$\\sum_{k=50}^{100} k^2$ yig'indini toping. Yechim: Dastlab shuni e'tiborga olingki, $\\sum_{k=1}^{100} k^2 = \\sum_{k=1}^{49} k^2 + \\sum_{k=50}^{100} k^2$ bo'lganligi sababli, bizda quyidagilar mavjud: $$\\sum_{k=50}^{100} k^2 = \\sum_{k=1}^{100} k^2 - \\sum_{k=1}^{49} k^2. $$ 9.3-jadvaldagi $\\sum_{k=1}^{n} k^2 = n(n+1)(2n+1)/6$ formuladan foydalanib, quyidagini olamiz: _k=50^100 k^2 | = 100 101 2016 - 49 50 996 | = 338\\,350 - 40\\,425 = 297\\,925."
+      }
+    ],
+    "tables": [],
+    "figures": [
+      {
+        "id": "M09-L-FIG-9.1.1",
+        "number": "9.1.1",
+        "caption": "Diskret matematika darsida baholarni taqsimlash.",
+        "illustration": "illustrations/M09-L-FIG-9.1.1.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.2",
+        "number": "9.1.2",
+        "caption": "$f$ funksiya $A$ ni $B$ ga akslantiradi.",
+        "illustration": "illustrations/M09-L-FIG-9.1.2.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.3",
+        "number": "9.1.3",
+        "caption": "Birga-bir funksiya.",
+        "illustration": "illustrations/M09-L-FIG-9.1.3.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.4",
+        "number": "9.1.4",
+        "caption": "Ustiga (onto) funksiya.",
+        "illustration": "illustrations/M09-L-FIG-9.1.4.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.5",
+        "number": "9.1.5",
+        "caption": "Turli xil mosliklarga misollar.",
+        "illustration": "illustrations/M09-L-FIG-9.1.5.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.6",
+        "number": "9.1.6",
+        "caption": "$f^{-1}$ funksiya $f$ funksiyaning teskarisidir.",
+        "illustration": "illustrations/M09-L-FIG-9.1.6.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.7",
+        "number": "9.1.7",
+        "caption": "$f$ va $g$ funksiyalar kompozitsiyasi.",
+        "illustration": "illustrations/M09-L-FIG-9.1.7.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.8",
+        "number": "9.1.8",
+        "caption": "$\\mathbf{Z}$ dan $\\mathbf{Z}$ ga $f(n) = 2n + 1$ ning grafigi.",
+        "illustration": "illustrations/M09-L-FIG-9.1.8.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.9",
+        "number": "9.1.9",
+        "caption": "$\\mathbf{Z}$ dan $\\mathbf{Z}$ ga $f(x) = x^2$ ning grafigi.",
+        "illustration": "illustrations/M09-L-FIG-9.1.9.svg"
+      },
+      {
+        "id": "M09-L-FIG-9.1.10",
+        "number": "9.1.10",
+        "caption": "(a) Quyi butun qism (floor) va (b) yuqori butun qism (ceiling) funksiyalarining grafiklari.",
+        "illustration": "illustrations/M09-L-FIG-9.1.10.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "1.png",
+      "2.png"
+    ]
+  },
+  "slide_lecture_links": [],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M09-SEG-01",
+      "note": "S04 dagi misollar (talaba ↦ ID, fayl ↦ hajm, parol ↦ SHA-256, dict, int floor(float)) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M09-SEG-09",
+      "note": "S14 dagi „qachon inyektiv?” savollari (guvohnoma raqami, mobil raqam, yakuniy baho) ma'ruzada 16-mashq sifatida berilgan."
+    },
+    {
+      "segment": "M09-SEG-15",
+      "note": "S22 dagi „idish qoidasi” va 250 talaba / 45 o'rinli avtobus misoli faqat slaydda."
+    },
+    {
+      "segment": "M09-SEG-16",
+      "note": "Stirling biografiyasi ma'ruzadan olindi (slaydda S23); portret fayli yo'q (M09-GAP-01)."
+    },
+    {
+      "segment": "M09-SEG-19",
+      "note": "Iteratsiyaning to'liq namunasi (5- va 10-misollar, S28) videoda va ma'ruzada; bu yerda boshqa misollarda mashq qilamiz."
+    },
+    {
+      "segment": "M09-SEG-20",
+      "note": "Fibonachchi haqidagi ma'lumot (S29: Liber Abaci, al-Xorazmiy an'anasi, tabiat va algoritmlardagi misollar) faqat slaydda; portret yo'q."
+    },
+    {
+      "segment": "M09-SEG-21",
+      "note": "S30 dagi „72 qoidasi” va o'sish grafigi faqat slaydda."
+    },
+    {
+      "segment": "M09-SEG-22",
+      "note": "Nil Sloun biografiyasi ma'ruzadan olindi (slaydda S31); portret fayli yo'q (M09-GAP-01)."
+    },
+    {
+      "segment": "M09-SEG-24",
+      "note": "S33 da 1-teoremaning qisqa isboti va 9.3-jadvalning asosiy qatorlari bor; to'liq jadval ma'ruza matnida (formulalar yuqorida dastur bilan tekshirilgan)."
+    },
+    {
+      "segment": "M09-SEG-25",
+      "note": "S34 dagi yig'indi-ayirma namunasi (23-misol) videoda va ma'ruzada; bu yerda boshqa chegaralarda mashq qilamiz."
+    },
+    {
+      "segment": "M09-SEG-27",
+      "note": "S37 (xulosa jadvali) va S38 (o'zingizni tekshiring) — slayd asosida. S39 (testga tayyorgarlik) — faqat videoda. Ma'ruzaning 9.1.7 va 9.2.6 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

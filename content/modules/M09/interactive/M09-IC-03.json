@@ -1,0 +1,60 @@
+{
+  "id": "M09-IC-03",
+  "type": "floor-ceil",
+  "title": "⌊x⌋ va ⌈x⌉ son o'qida; xossalarni sinash",
+  "purpose": "x ni o'zgartiring: ⌊x⌋ (ko'k) — chapdagi, ⌈x⌉ (yashil) — o'ngdagi eng yaqin butun son. Pastda x (va y) qatnashgan tenglikni yozing: dastur uni ko'p qiymatda tekshiradi va kontrmisol topsa, ko'rsatadi.",
+  "config": {
+    "x": "3.1",
+    "identity": "floor(2x) = floor(x) + floor(x + 1/2)",
+    "presets": [
+      {
+        "label": "x = 3.1",
+        "x": "3.1"
+      },
+      {
+        "label": "x = −1/2",
+        "x": "-1/2"
+      },
+      {
+        "label": "x = 7",
+        "x": "7"
+      },
+      {
+        "label": "x = −3.7",
+        "x": "-3.7"
+      },
+      {
+        "label": "⌊2x⌋ = ⌊x⌋ + ⌊x + ½⌋ (31-misol)",
+        "identity": "floor(2x) = floor(x) + floor(x + 1/2)",
+        "expect_holds": true
+      },
+      {
+        "label": "⌊−x⌋ = −⌈x⌉",
+        "identity": "floor(-x) = -ceil(x)",
+        "expect_holds": true
+      },
+      {
+        "label": "x − 1 < ⌊x⌋ ≤ x",
+        "identity": "x - 1 < floor(x) and floor(x) <= x",
+        "expect_holds": true
+      },
+      {
+        "label": "⌊x + y⌋ = ⌊x⌋ + ⌊y⌋ ?",
+        "identity": "floor(x + y) = floor(x) + floor(y)",
+        "expect_holds": false
+      },
+      {
+        "label": "⌊x·y⌋ = ⌊x⌋·⌊y⌋ ?",
+        "identity": "floor(x y) = floor(x) floor(y)",
+        "expect_holds": false
+      }
+    ]
+  },
+  "source_refs": [
+    "M09-S20",
+    "M09-S21",
+    "M09-L-DEF-9.1-12",
+    "M09-L-EX-9.1-28",
+    "M09-L-EX-9.1-31"
+  ]
+}

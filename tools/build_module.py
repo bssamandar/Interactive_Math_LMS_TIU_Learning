@@ -32,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lmslib import logic as L  # noqa: E402
 from lmslib import predlogic as PL
 from lmslib import numexpr as NX  # noqa: E402
-from lmslib import sets as ST  # noqa: E402
+from lmslib import sets as ST
+from lmslib import funcs as FN  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -306,6 +307,64 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                 if "expect_identical" in p_:
                     check(f"component {cid}: {p_['expr']} = {p_['compare']} is an identity: {p_['expect_identical']}",
                           ST.identical(p_["expr"], p_["compare"]) == p_["expect_identical"])
+        if c["type"] == "function-mapper":
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                A_, B_ = [str(x) for x in p_.get("A", [])], [str(x) for x in p_.get("B", [])]
+                if not A_ or not B_:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: A and B must be non-empty")
+                    continue
+                m = {str(k): str(v) for k, v in (p_.get("map") or {}).items()}
+                bad = [k for k in m if k not in A_] + [v for v in m.values() if v not in B_]
+                if bad:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: map uses {bad} outside A/B")
+                if p_.get("C"):
+                    fm = {str(k): str(v) for k, v in (p_.get("f") or {}).items()}
+                    bad = [k for k in fm if k not in B_] + [v for v in fm.values() if v not in [str(x) for x in p_["C"]]]
+                    if bad:
+                        qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: f uses {bad} outside B/C")
+                if p_.get("S") and set(map(str, p_["S"])) - set(A_):
+                    qa["errors"].append(f"component {cid}: S is not a subset of A")
+                if "expect" in p_:
+                    got = FN.props(A_, B_, m)
+                    check(f"component {cid}: {p_.get('label')} has properties {p_['expect']}",
+                          all(got[k] == v for k, v in p_["expect"].items()))
+        if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                try:
+                    if c["type"] == "floor-ceil":
+                        if p_.get("x") is not None:
+                            NX.evaluate(str(p_["x"]))
+                        if p_.get("identity"):
+                            node = NX.parse(p_["identity"])
+                            extra = set(NX.free_vars(node)) - {"x", "y"}
+                            if extra:
+                                qa["errors"].append(f"component {cid}: identity uses {sorted(extra)}")
+                            if "expect_holds" in p_:
+                                from fractions import Fraction as _Fr
+                                xs = [_Fr(k, 12) for k in range(-36, 37)]
+                                ys = xs[::3] if "y" in NX.free_vars(node) else [None]
+                                holds = all(NX.evaluate(node, {"x": x} if y is None else {"x": x, "y": y}) for x in xs for y in ys)
+                                check(f"component {cid}: {p_['identity']} holds on the grid = {p_['expect_holds']}", holds == p_["expect_holds"])
+                    elif c["type"] == "sequence-lab":
+                        st, cnt = int(p_.get("start", cfg.get("start", 0))), int(p_.get("count", cfg.get("count", 10)))
+                        seq = FN.sequence(p_["rule"], p_["init"], st, cnt)
+                        if "expect_terms" in p_:
+                            check(f"component {cid}: first terms of {p_['rule']}", [NX.value(str(t)) for t in seq[:len(p_["expect_terms"])]] == p_["expect_terms"])
+                        if p_.get("closed") and "expect_closed" in p_:
+                            check(f"component {cid}: closed form {p_['closed']} matches {p_['rule']} = {p_['expect_closed']}",
+                                  FN.closed_matches(p_["rule"], p_["init"], p_["closed"], st, cnt) == p_["expect_closed"])
+                    else:
+                        v = cfg.get("var", "k")
+                        tot = NX.value(f"sum({v}, {p_['from']}, {p_['to']}, {p_['body']})")
+                        if "expect" in p_:
+                            check(f"component {cid}: Σ {p_['body']} ({p_['from']}..{p_['to']}) = {p_['expect']}", tot == p_["expect"])
+                        if p_.get("closed") and "expect_closed" in p_:
+                            cv = NX.value(p_["closed"], {"n": p_["to"], "m": p_["from"]})
+                            check(f"component {cid}: closed form {p_['closed']} = sum: {p_['expect_closed']}", (cv == tot) == p_["expect_closed"])
+                except (NX.NumError, FN.FuncError, KeyError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] == "inclusion-exclusion":
             cfg = c["config"]
             for p_ in [cfg] + list(cfg.get("presets") or []):

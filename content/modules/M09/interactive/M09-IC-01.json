@@ -1,0 +1,183 @@
+{
+  "id": "M09-IC-01",
+  "type": "function-mapper",
+  "title": "Strelkali diagramma: funksiya, o'zgarish sohasi, inyeksiya, syuryeksiya",
+  "purpose": "A dagi elementni, keyin B dagi elementni bosib strelka qo'ying. Diagramma funksiya ekanini, o'zgarish sohasini, inyektiv / syuryektiv / biyektivligini (sababi bilan) darhol ko'rsatadi.",
+  "config": {
+    "A": [
+      "Adams",
+      "Chou",
+      "Goodfriend",
+      "Rodriguez",
+      "Stevens"
+    ],
+    "B": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "f"
+    ],
+    "map": {
+      "Adams": "a",
+      "Chou": "c",
+      "Goodfriend": "b",
+      "Rodriguez": "a",
+      "Stevens": "f"
+    },
+    "presets": [
+      {
+        "label": "Baholar (1-misol)",
+        "A": [
+          "Adams",
+          "Chou",
+          "Goodfriend",
+          "Rodriguez",
+          "Stevens"
+        ],
+        "B": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "f"
+        ],
+        "map": {
+          "Adams": "a",
+          "Chou": "c",
+          "Goodfriend": "b",
+          "Rodriguez": "a",
+          "Stevens": "f"
+        },
+        "expect": {
+          "function": true,
+          "injective": false,
+          "surjective": false
+        }
+      },
+      {
+        "label": "Funksiya emas: strelka yetishmaydi",
+        "A": [
+          "a",
+          "b",
+          "c"
+        ],
+        "B": [
+          1,
+          2,
+          3
+        ],
+        "map": {
+          "a": 1,
+          "b": 3
+        },
+        "expect": {
+          "function": false
+        }
+      },
+      {
+        "label": "Inyektiv, ustiga emas (8-misol)",
+        "A": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "B": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "map": {
+          "a": 4,
+          "b": 5,
+          "c": 1,
+          "d": 3
+        },
+        "S": [
+          "a",
+          "c"
+        ],
+        "expect": {
+          "injective": true,
+          "surjective": false
+        }
+      },
+      {
+        "label": "Ustiga, inyektiv emas (13-misol)",
+        "A": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "B": [
+          1,
+          2,
+          3
+        ],
+        "map": {
+          "a": 3,
+          "b": 2,
+          "c": 1,
+          "d": 3
+        },
+        "expect": {
+          "injective": false,
+          "surjective": true
+        }
+      },
+      {
+        "label": "Biyeksiya (17-misol)",
+        "A": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "B": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "map": {
+          "a": 4,
+          "b": 2,
+          "c": 1,
+          "d": 3
+        },
+        "expect": {
+          "bijective": true
+        }
+      },
+      {
+        "label": "Bo'sh boshlash: {1,2,3} → {x,y}",
+        "A": [
+          1,
+          2,
+          3
+        ],
+        "B": [
+          "x",
+          "y"
+        ],
+        "map": {}
+      }
+    ]
+  },
+  "source_refs": [
+    "M09-S06",
+    "M09-S07",
+    "M09-S09",
+    "M09-S11",
+    "M09-S12",
+    "M09-S13",
+    "M09-L-EX-9.1-01",
+    "M09-L-EX-9.1-08",
+    "M09-L-EX-9.1-13",
+    "M09-L-EX-9.1-17"
+  ]
+}

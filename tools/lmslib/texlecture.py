@@ -154,7 +154,7 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
         if g.startswith("\\chapter"):
             end = _balanced(body, mt.end() - 1)
             chapter += 1
-            title = body[mt.end():end - 1]
+            title = re.sub(r"\s*\\\\\s*|\s+", " ", body[mt.end():end - 1]).strip()   # a forced line break in the title must not split the heading
             out.append(f"\n\n@@H1 {chapter}-BOB. {title} CHANCHOR{module_id}-L-CH{chapter}@@\n\n")
             pos = end
             continue
