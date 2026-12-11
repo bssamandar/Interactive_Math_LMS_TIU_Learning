@@ -27,6 +27,8 @@ def corpus():
     items = list(HANDWRITTEN)
     for mod in sorted((ROOT / "content" / "modules").glob("M*")):
         dialect = json.loads((mod / "module.json").read_text()).get("dialect", "logic")
+        if dialect == "predicate":      # covered by tests/test_predlogic_parity.py
+            continue
         for ex in json.loads((mod / "exercises.json").read_text())["exercises"]:
             for k in ("formula", "answer"):
                 if isinstance(ex.get(k), str) and ex["type"] in ("formula_input", "parenthesize", "truth_table", "assignment_value"):

@@ -635,12 +635,12 @@ O‘quvchi ushbu ayniyatlarni tekshirishi kerak (14-mashqqa qarang). $\{\downarr
 
     3.  $x=z=0,\ y=1$.
 
-8.  Literallarning Bul yig‘indilaridan tuzilgan shunday Bul ko‘paytmani topingki, u faqat quyidagi hollarda $0$ ga teng bo‘lsin: $$x=y=1,\ z=0;\quad x=z=0,\ y=1;\quad x=y=z=0.$$ *\[Ko‘rsatma: 7-mashqning (a), (b) va (c) bandlarida topilgan Bul yig‘indilarining ko‘paytmasini oling.\]*
+8.  Literallarning Bul yig‘indilaridan tuzilgan shunday Bul ko‘paytmani topingki, u faqat quyidagi hollarda $0$ ga teng bo‘lsin: $$x=y=1,\ z=0;\quad x=z=0,\ y=1;\quad x=y=z=0.$$ *[Ko‘rsatma: 7-mashqning (a), (b) va (c) bandlarida topilgan Bul yig‘indilarining ko‘paytmasini oling.]*
 
 9.  $y_1+y_2+\cdots+y_n$ Bul yig‘indisi, bu yerda $y_i=x_i$ yoki $y_i=\overline{x_i}$ bo‘lsa, faqat bitta o‘zgaruvchilar kombinatsiyasi uchun $0$ ga teng ekanligini ko‘rsating, ya’ni: $$y_i=x_i \Rightarrow x_i=0,\quad y_i=\overline{x_i} \Rightarrow x_i=1.$$ Bu Bul yig‘indisi **maksterm** deb ataladi.
 
 10. Har qanday Bul funksiyasini makstermlarning Bul ko‘paytmasi ko‘rinishida ifodalash mumkinligini isbotlang. Bu ifoda **yig‘indilar ko‘paytmasi** yoki **kon’yunktiv normal forma** deb ataladi.  
-    *\[Ko‘rsatma: funksiya qiymati $0$ bo‘lgan har bir o‘zgaruvchilar kombinatsiyasi uchun bitta maksterm oling.\]*
+    *[Ko‘rsatma: funksiya qiymati $0$ bo‘lgan har bir o‘zgaruvchilar kombinatsiyasi uchun bitta maksterm oling.]*
 
 11. 3-mashqda berilgan har bir Bul funksiyasi uchun yig‘indilar ko‘paytmasi yoyilmasini toping.
 

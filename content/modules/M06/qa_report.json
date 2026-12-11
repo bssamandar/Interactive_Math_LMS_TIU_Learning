@@ -1,0 +1,1225 @@
+{
+  "module": "M06",
+  "generated": "2026-12-11T14:28:55+00:00",
+  "checks": [
+    {
+      "check": "slides: overlay pages of the video build match the rendered deck",
+      "status": "pass",
+      "detail": "parsed 61 pages, rendered deck has 61"
+    },
+    {
+      "check": "segment M06-SEG-01: frame S01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-01: frame S02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-01: frame S03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-01: frame S04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-01: lecture ref M06-L-1.4.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-02: frame S05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-02: frame S06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-02: lecture ref M06-L-1.4.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-02: lecture ref M06-L-EX-1.4-01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-02: lecture ref M06-L-EX-1.4-02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-03: frame S07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-03: lecture ref M06-L-1.4.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-03: lecture ref M06-L-EX-1.4-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-03: lecture ref M06-L-EX-1.4-04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-03: lecture ref M06-L-EX-1.4-05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-04: frame S08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-04: frame S09 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-04: lecture ref M06-L-1.4.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-04: lecture ref M06-L-EX-1.4-06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-04: lecture ref M06-L-EX-1.4-07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: frame S10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: frame S11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: frame S12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-1.4.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-DEF-1.4.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-TAB-1.4.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-EX-1.4-08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-EX-1.4-10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-EX-1.4-11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-05: lecture ref M06-L-EX-1.4-12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-06: frame S13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-06: lecture ref M06-L-1.4.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-06: lecture ref M06-L-DEF-1.4.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-06: lecture ref M06-L-EX-1.4-13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-06: lecture ref M06-L-EX-1.4-14 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-07: frame S14 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-07: lecture ref M06-L-1.4.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-07: lecture ref M06-L-EX-1.4-15 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-07: lecture ref M06-L-EX-1.4-16 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: frame S15 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: lecture ref M06-L-1.4.5 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: lecture ref M06-L-1.4.6 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: lecture ref M06-L-1.4.7 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: lecture ref M06-L-EX-1.4-17 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-08: lecture ref M06-L-EX-1.4-18 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-09: frame S16 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-09: lecture ref M06-L-1.4.8 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-09: lecture ref M06-L-DEF-1.4.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-09: lecture ref M06-L-EX-1.4-19 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-10: frame S17 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-10: frame S18 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: frame S19 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: frame S20 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: frame S21 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: lecture ref M06-L-1.4.9 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: lecture ref M06-L-TAB-1.4.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: lecture ref M06-L-EX-1.4-20 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: lecture ref M06-L-EX-1.4-21 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-11: lecture ref M06-L-EX-1.4-22 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-12: frame S22 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-12: lecture ref M06-L-1.4.10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-12: lecture ref M06-L-EX-1.4-23 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-12: lecture ref M06-L-EX-1.4-24 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: frame S23 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: frame S24 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: lecture ref M06-L-1.4.11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: lecture ref M06-L-1.4.12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: lecture ref M06-L-EX-1.4-25 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: lecture ref M06-L-EX-1.4-26 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-13: lecture ref M06-L-EX-1.4-27 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-14: frame S25 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-14: frame S26 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: frame S27 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: frame S28 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: lecture ref M06-L-1.5.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: lecture ref M06-L-1.5.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: lecture ref M06-L-EX-1.5-01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-15: lecture ref M06-L-EX-1.5-02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: frame S29 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: frame S30 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: lecture ref M06-L-1.5.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: lecture ref M06-L-EX-1.5-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: lecture ref M06-L-EX-1.5-04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: lecture ref M06-L-EX-1.5-05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-16: lecture ref M06-L-TAB-1.5.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-17: frame S31 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-17: lecture ref M06-L-1.5.4 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-17: lecture ref M06-L-EX-1.5-06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-17: lecture ref M06-L-EX-1.5-07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-17: lecture ref M06-L-EX-1.5-08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: frame S32 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: frame S33 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-1.5.5 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-1.5.6 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-EX-1.5-09 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-EX-1.5-10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-EX-1.5-11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-EX-1.5-12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-18: lecture ref M06-L-EX-1.5-13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-19: frame S34 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-20: frame S35 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-20: frame S36 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-21: frame S37 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-21: frame S38 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-21: lecture ref M06-L-1.4.13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-21: lecture ref M06-L-EX-1.4-28 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-22: frame S39 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-22: frame S40 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-23: frame S41 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-23: frame S42 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-23: frame S43 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M06-SEG-23: frame S44 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "every slide frame belongs to exactly one segment",
+      "status": "pass",
+      "detail": "unassigned: []"
+    },
+    {
+      "check": "concept predicate declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept n_ary_predicate declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept pre_postcondition declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept domain declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept universal_quantifier declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept counterexample declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept existential_quantifier declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept uniqueness_quantifier declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept finite_domain declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept restricted_quantifier declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantifier_precedence declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept bound_free declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantified_equivalence declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantifier_de_morgan declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantified_translation declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantified_spec declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept nested_quantifier declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept quantifier_order declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept nested_math_translation declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept nested_translation declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept nested_negation declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept logic_programming declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept lms_rules declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-02: ∀x (P(x) ∨ Q(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-02: ∀x P(x) ∨ ∀x Q(x) is False in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-04: ∀x (T(x) → K(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-04: ∀x (T(x) ∧ K(x)) is False in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-04: ∃x (T(x) ∧ ¬K(x)) is False in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-04: ∃x (T(x) → ¬K(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-06: ¬∃x (S(x) ∧ P(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-06: ∀x (P(x) → A(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-06: ∀x (S(x) → A(x)) is False in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-06: ∀x (S(x) ∨ P(x)) is True in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M06-IC-06: ∃x (A(x) ∧ ¬S(x) ∧ ¬P(x)) is False in the initial world",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-01-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-01-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-02: component M06-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-02-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-02-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-02-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-03-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-03-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-03-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-04-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-04-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-04-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-05: component M06-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-05-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-05-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-05-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-05-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-06: component M06-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-06-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-06-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-06-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-06-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-07: component M06-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-07-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-07-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-07-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-08-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-08-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-08-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-08-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-09: formula '∀ kon'yunksiya ustida (19-misol)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-09: formula '∃ diz'yunksiya ustida' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-09: component M06-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-09-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-09-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-09-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-11: formula 'De Morgan (∀)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-11: formula 'De Morgan (∃)' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-11: component M06-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-11-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-11-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-11-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-11-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-12: component M06-IC-04 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-12-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-12-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-12-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-12-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-13-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-13-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-13-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-15: component M06-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-15-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-15-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-15-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-16: component M06-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-16-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-16-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-16-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-16-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-17-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-17-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-17-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-18-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-18-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-18-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-18-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-19: formula 'S34' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-19: formula 'S34: aviakompaniyalar' is a valid equivalence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-19: component M06-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-19-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-19-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-19-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-21-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-21-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-21-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-22: component M06-IC-06 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-22-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-22-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-22-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-22-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-23: component M06-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M06-ML-23-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-23-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-23-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M06-ML-23-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "assessment: every item recomputed by the engine",
+      "status": "pass",
+      "detail": "19 items"
+    },
+    {
+      "check": "public package does not contain video-only slide content or control codes",
+      "status": "pass",
+      "detail": "leaks: []"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "M06-ML-19: no lecture text for this segment (slide-only content)",
+    "M06-ML-22: no lecture text for this segment (slide-only content)",
+    "M06-ML-23: no lecture text for this segment (slide-only content)"
+  ],
+  "missing_content": [
+    {
+      "what": "lecture_pdf",
+      "impact": ""
+    },
+    {
+      "what": "slides_text",
+      "impact": ""
+    },
+    {
+      "what": "syllabus",
+      "impact": "sillabus bilan moslash (SOURCE ALIGNMENT 1-band) bajarilmadi"
+    },
+    {
+      "what": "textbook_original",
+      "impact": "original darslik paragraflari bilan solishtirish bajarilmadi"
+    },
+    {
+      "what": "video_full",
+      "impact": "transkripsiya, taymkodlar, kesish bajarilmadi"
+    }
+  ],
+  "limitations": [
+    "Videolar hali yuklanmagan: transkripsiya, slide→taymkod moslash va kesish bajarilmagan; taymkodlar null.",
+    "Mikrodars nazariyasi ma'ruzadan so'zma-so'z olingan; slaydlarda bor, ma'ruzada yo'q mazmun 'notes_for_reviewers' da ko'rsatilgan.",
+    "Avtomatik matematik tekshiruv formula/jadval/bit/qiymat turidagi kalitlarni qamraydi; matnli variantlar mazmuni pedagogik ekspertizada ko'rilishi kerak."
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "checks": 236,
+    "checks_failed": 0
+  }
+}

@@ -650,7 +650,7 @@ Navbatda, biz Raymond Smullyan (mantiqiy jumboqlar ustasi va mantiqiy fikrlashni
 <a id="M01-L-EX-1.2-08"></a>
 **MISOL 8**
 
-Smullyan o’z asarida \[Sm78\] ikki turdagi aholi yashaydigan orol haqida ko’plab jumboqlarni keltirgan: har doim rost gapiradigan **ritsarlar** (knights) va har doim yolg’on gapiradigan ularning aksi — **firibgarlar** (knaves). Siz ikki kishi, $A$ va $B$ ni uchratdingiz. Agar $A$: “$B$ — ritsar” desa va $B$: “Biz ikkalamiz qarama-qarshi turdagi odamlarmiz” desa, $A$ va $B$ kimlar?
+Smullyan o’z asarida [Sm78] ikki turdagi aholi yashaydigan orol haqida ko’plab jumboqlarni keltirgan: har doim rost gapiradigan **ritsarlar** (knights) va har doim yolg’on gapiradigan ularning aksi — **firibgarlar** (knaves). Siz ikki kishi, $A$ va $B$ ni uchratdingiz. Agar $A$: “$B$ — ritsar” desa va $B$: “Biz ikkalamiz qarama-qarshi turdagi odamlarmiz” desa, $A$ va $B$ kimlar?
 
 *Yechilishi:* Keling, $p$ va $q$ orqali mos ravishda $A$ ritsar va $B$ ritsar ekanligini belgilaylik. U holda $\neg p$ va $\neg q$ mos ravishda $A$ firibgar va $B$ firibgar ekanligini bildiradi. Biz avval $A$ ritsar bo’lishi ehtimolini ko’rib chiqamiz; bu $p$ rost deganidir. Agar $A$ ritsar bo’lsa, u rost gapirayotgan bo’ladi, demak uning “$B$ — ritsar” degan gapi rost, ya’ni $q$ rost. Agar $B$ ritsar bo’lsa, uning ham gapi rost bo’lishi kerak. $B$: “Biz ikkalamiz qarama-qarshi turdagi odamlarmiz” deydi, bu $(p \wedge \neg q) \vee (\neg p \wedge q)$ ifodaga mos keladi. Agar $A$ va $B$ ikkalasi ham ritsar bo’lsa, bu gap yolg’on bo’ladi (chunki ular bir xil turdagi odamlar). Demak, $A$ ritsar emas, ya’ni $p$ yolg’on.
 
@@ -675,7 +675,7 @@ O’g’il birinchi savolga “Yo’q” deb javob bergandan so’ng, qiz $d$ ro
 
 Mulohazalar mantiqi kompyuter apparat ta’minotini loyihalashda qo’llanilishi mumkin. Bu holat birinchi bo’lib 1938-yilda Klod Shennon tomonidan o’zining MIT magistrlik dissertatsiyasida qayd etilgan. 12-bobda biz ushbu mavzuni chuqur o’rganamiz (Shennonning biografiyasi uchun o’sha bobga qarang). Biz bu yerda ushbu tatbiqqa qisqacha kirish beramiz.
 
-**Mantiqiy sxema** (yoki **raqamli sxema**) kirish signallari $p_1, p_2, \dots, p_n$ ni (har bir bit \[0 (o’chgan) yoki 1 (yongan)\]) qabul qiladi va chiqish signallari $s_1, s_2, \dots, s_n$ ni (har bir bit) hosil qiladi. Ushbu bo’limda biz faqat bitta chiqish signaliga ega bo’lgan mantiqiy sxemalar bilan cheklanamiz; umumiy holda, raqamli sxemalar bir nechta chiqishga ega bo’lishi mumkin.
+**Mantiqiy sxema** (yoki **raqamli sxema**) kirish signallari $p_1, p_2, \dots, p_n$ ni (har bir bit [0 (o’chgan) yoki 1 (yongan)]) qabul qiladi va chiqish signallari $s_1, s_2, \dots, s_n$ ni (har bir bit) hosil qiladi. Ushbu bo’limda biz faqat bitta chiqish signaliga ega bo’lgan mantiqiy sxemalar bilan cheklanamiz; umumiy holda, raqamli sxemalar bir nechta chiqishga ega bo’lishi mumkin.
 
 Murakkab raqamli sxemalar 1.2.1-rasmda ko’rsatilganidek, **mantiqiy elementlar** (gates) deb ataladigan uchta asosiy sxemadan qurilishi mumkin. **Invertor** yoki **EMAS elementi** (NOT gate) kirish biti $p$ ni qabul qiladi va chiqish sifatida $\neg p$ ni hosil qiladi. **YOKI elementi** (OR gate) kirish signallari $p$ va $q$ ni qabul qiladi hamda chiqish sifatida $p \vee q$ signalini beradi. Nihoyat, **VA elementi** (AND gate) ikkita kirish signallari $p$ va $q$ ni qabul qiladi va chiqish sifatida $p \wedge q$ signalini hosil qiladi. Biz 1.2.2-rasmda ko’rsatilganidek, murakkabroq sxemalar qurish uchun ushbu uchta asosiy element kombinatsiyalaridan foydalanamiz.
 

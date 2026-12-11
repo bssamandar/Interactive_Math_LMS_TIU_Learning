@@ -1,0 +1,43 @@
+# Findings about the ORIGINAL M06 sources (they are not edited; the owner decides).
+# Engine re-checks (tools/lmslib/predlogic.py; no wrong mathematical result found):
+# 1.4.3 examples (x + 1 > x, x < 2, x² > 0 counterexample, x² ≥ x on ℝ vs ℤ), finite-domain
+# expansions (1.4.4), 19-misol (∀ over ∧, ∃ over ∨; ∀ over ∨ fails — S16 even/odd world),
+# 1.4.2-jadval (De Morgan for quantifiers), 22-misol, 23–24-misol translations,
+# 1.5 examples (x + y = y + x, x + y = 0, xy = 1, ∀x∃y(x < y)), 1.5.1-jadval orders,
+# S34 nested negation, S39–S40 LMS rules, S42 self-check answers, V-1…V-3 solutions.
+- id: M06-GAP-01
+  category: content_gap
+  severity: low
+  location: {lecture: [M06-L-1.4.2, M06-L-1.5.1], slides: [M06-S09, M06-S24]}
+  finding: "Portret fayllari (1.png — Charles S. Peirce, 2.png — Lewis Carroll) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, S09 va S24 slaydlarida esa portret o'rniga bo'sh ramka chiqadi."
+  suggested_fix: "Litsenziyasi aniq portret fayllarini berish (yoki ramkalarni olib tashlash)."
+- id: M06-GAP-02
+  category: content_gap
+  severity: medium
+  location: {lecture: [M06-L-1.5.1], slides: [M06-S34]}
+  finding: "1.5.1-bandda „ichma-ich kvantorlar qatnashgan mulohazalarning inkorlarini qanday yozishni ham o'rganamiz” deyilgan, lekin 1.5-§ da bunga bag'ishlangan band yo'q. Mavzu faqat S34 slaydida (va V-3 da) bor; mikrodars (M06-SEG-19) slayd asosida tuzildi."
+  suggested_fix: "Ma'ruzaga „Ichma-ich kvantorlarning inkori” bandini qo'shish yoki 1.5.1 dagi va'dani olib tashlash."
+- id: M06-EX-24
+  category: terminology
+  severity: medium
+  location: {lecture: [M06-L-EX-1.4-24]}
+  finding: "24-misolda „biz bu yerda qat'iy emas, balki istisnosiz „yoki” ni ko'zda tutyapmiz” deyilgan. Ma'noga ko'ra bu inklyuziv (inclusive) „yoki” — ∨; „istisnosiz” so'zi aksincha „exclusive” (⊕) ni eslatadi va 1-mavzu atamalariga zid. Formula (C(x) ∨ M(x)) to'g'ri."
+  suggested_fix: "„istisnosiz” → „inklyuziv (qat'iy bo'lmagan)”."
+- id: M06-MSQ-9.4
+  category: ambiguity
+  severity: low
+  location: {lecture: [M06-L-MSQ-1.4]}
+  finding: "1.4-§ mashq 9(4): „Maktabingizdagi hech bir talaba rus tilida gapira olmaydi yoki C++ ni bilmaydi.” O'zbekcha jumla ikki xil o'qiladi: ¬∃x (P(x) ∨ Q(x)) (asl inglizcha „No student … can speak Russian or knows C++”) yoki ∀x (¬P(x) ∨ ¬Q(x)). Bu ikki ifoda teng kuchli emas (engine tekshiruvi)."
+  suggested_fix: "„Maktabingizda rus tilida gapira oladigan yoki C++ ni biladigan birorta ham talaba yo'q.”"
+- id: M06-LING-01
+  category: linguistic
+  severity: low
+  location: {lecture: [M06-L-1.4.1, M06-L-1.5.1]}
+  finding: "Ma'ruzada tutuq belgisi ikki xil: 1.4-§ da asosan ’ (U+2019, ~160 marta), 1.5-§ da asosan ‘ (U+2018, ~190 marta). Ekranda deyarli farq qilmaydi, lekin qidiruv va matn solishtirishda farq qiladi."
+  suggested_fix: "Butun ma'ruzada bitta belgini ishlatish."
+- id: M06-S42
+  category: notation
+  severity: low
+  location: {slides: [M06-S42]}
+  finding: "S42 3-savoli („Sinfda suza olmaydigan talaba bor”) javobida S(x) ishlatilgan, lekin S(x) shu slaydda aniqlanmagan; bundan tashqari, mavzuda S harfi turli slaydlarda turli predikatlar uchun ishlatiladi (S22: „sinfda”, S39: „talaba”)."
+  suggested_fix: "Savolga „S(x): x suza oladi” ni qo'shish."

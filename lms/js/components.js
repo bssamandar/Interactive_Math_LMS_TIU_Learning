@@ -17,11 +17,14 @@
   };
   const tvCell = (b, bits) => h('td', { class: b ? 'tv-t' : 'tv-f' }, bits ? (b ? '1' : '0') : (b ? 'T' : 'F'));
   const OPS_KEYS = ['¬', '∧', '∨', '⊕', '→', '↔', '(', ')'];
+  const PRED_KEYS = ['∀', '∃', '∃!', '¬', '∧', '∨', '→', '↔', '(', ')', ',', '=', '≠', '<', '>', '≤', '≥', '²'];
 
   function formulaInput(value, onInput, dialect = 'logic') {
     const inp = h('input', { class: 'formula', value, spellcheck: 'false', autocomplete: 'off' });
     inp.addEventListener('input', () => onInput(inp.value));
-    const keys = dialect === 'logic'
+    const keys = dialect === 'predicate'
+      ? PRED_KEYS.map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k))
+      : dialect === 'logic'
       ? OPS_KEYS.map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k))
       : ["'", '+', '·', '⊕', '|', '↓', '(', ')', '0', '1'].map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k));
     return { el: h('div', { class: 'formula-box' }, inp, h('div', { class: 'keys' }, keys)), input: inp };
