@@ -1,0 +1,52 @@
+{
+  "id": "M15-IC-02",
+  "type": "precedence-graph",
+  "title": "Ustuvorlik grafi",
+  "purpose": "Dastur operatorlarini (har qatorda bitta o'zlashtirish: S1: x := ifoda) kiriting: dastur har bir operator qaysi operatorlardan keyin bajarilishi shartligini topadi, ustuvorlik grafini qatlamlarga ajratib chizadi va parallel bajarish uchun nechta bosqich yetarli ekanini ko'rsatadi.",
+  "config": {
+    "P": "S1: a := 4; S2: b := 7; S3: c := a + b; S4: d := a - 1; S5: e := c * d; S6: f := b + 1",
+    "presets": [
+      {
+        "label": "6 ta operator",
+        "P": "S1: a := 4; S2: b := 7; S3: c := a + b; S4: d := a - 1; S5: e := c * d; S6: f := b + 1",
+        "s": "S5",
+        "expect": {
+          "steps": 3,
+          "value": "{S1, S2, S3, S4}"
+        }
+      },
+      {
+        "label": "kvadrat tenglama ildizlari",
+        "P": "S1: D := b*b - 4*a*c; S2: s := sqrt(D); S3: x1 := (-b + s)/(2*a); S4: x2 := (-b - s)/(2*a)",
+        "expect": {
+          "steps": 3,
+          "arc_count": 5
+        }
+      },
+      {
+        "label": "7-mashq: faqat o'qilgan qiymatlar",
+        "P": "S1: x := 0; S2: x := x + 1; S3: y := 2; S4: z := y; S5: x := x + 2; S6: y := x + z; S7: z := 4",
+        "mode": "flow",
+        "expect": {
+          "steps": 4
+        }
+      },
+      {
+        "label": "7-mashq: qayta yozish tartibi bilan",
+        "P": "S1: x := 0; S2: x := x + 1; S3: y := 2; S4: z := y; S5: x := x + 2; S6: y := x + z; S7: z := 4",
+        "mode": "full",
+        "s": "S7",
+        "expect": {
+          "steps": 5,
+          "value": "{S1, S2, S3, S4, S5, S6}"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M15-S12",
+    "M15-L-EX-15.1-08",
+    "M15-L-FIG-15.1.7",
+    "M15-L-15.1.9"
+  ]
+}

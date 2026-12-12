@@ -1,0 +1,92 @@
+{
+  "id": "M15-IC-05",
+  "type": "mary-tree",
+  "title": "To'la m-ar daraxt kalkulyatori",
+  "purpose": "„To'la m-ar” rejimida m ni va n (uchlar), i (ichki uchlar) yoki l (barglar) dan bittasini kiriting: qolgan ikkitasi 4-teorema formulalari bilan, qadamma-qadam hisoblanadi; bunday daraxt mavjud bo'lmasa, sababi aytiladi. „Balandlik” rejimida m^h (barglar soni chegarasi) va ⌈log_m l⌉ (eng kichik balandlik) hisoblanadi.",
+  "config": {
+    "mode": "mary",
+    "m": 4,
+    "l": 100,
+    "presets": [
+      {
+        "label": "8-misol: zanjirli xat, m = 4, l = 100",
+        "mode": "mary",
+        "m": 4,
+        "l": 100,
+        "expect": {
+          "n": 133,
+          "i": 33
+        }
+      },
+      {
+        "label": "to'la binar, i = 6",
+        "mode": "mary",
+        "m": 2,
+        "i": 6,
+        "expect": {
+          "n": 13,
+          "l": 7
+        }
+      },
+      {
+        "label": "to'la 3-ar, n = 13",
+        "mode": "mary",
+        "m": 3,
+        "n": 13,
+        "expect": {
+          "i": 4,
+          "l": 9
+        }
+      },
+      {
+        "label": "to'la 5-ar, n = 21",
+        "mode": "mary",
+        "m": 5,
+        "n": 21,
+        "expect": {
+          "i": 4,
+          "l": 17
+        }
+      },
+      {
+        "label": "to'la 3-ar, l = 8 — mavjud emas",
+        "mode": "mary",
+        "m": 3,
+        "l": 8,
+        "expect": {
+          "valid": false
+        }
+      },
+      {
+        "label": "balandlik: m = 3, h = 3, l = 20",
+        "mode": "bound",
+        "m": 3,
+        "h": 3,
+        "l": 20,
+        "expect": {
+          "max_leaves": 27,
+          "min_height": 3
+        }
+      },
+      {
+        "label": "balandlik: m = 10, h = 2, l = 1000",
+        "mode": "bound",
+        "m": 10,
+        "h": 2,
+        "l": 1000,
+        "expect": {
+          "max_leaves": 100,
+          "min_height": 3
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M15-S26",
+    "M15-S27",
+    "M15-S28",
+    "M15-L-EX-15.2-08",
+    "M15-L-15.2.4",
+    "M15-L-15.2.5"
+  ]
+}
