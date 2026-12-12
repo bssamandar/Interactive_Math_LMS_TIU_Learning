@@ -1,0 +1,2148 @@
+{
+  "module": "M12",
+  "lessons": [
+    {
+      "id": "M12-ML-01",
+      "segment_id": "M12-SEG-01",
+      "order": 1,
+      "title": "Kirish: sonlar kompyuterda va kriptografiyada",
+      "video_only": false,
+      "objective": "Bu mavzu nimani o'rganishini va sonlarning turli asoslardagi yozuvi, tezkor darajaga ko'tarish, tub sonlar hamda EKUB qayerda ishlatilishini bilish.",
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO3"
+      ],
+      "concepts": [
+        "representations_intro"
+      ],
+      "slide_range": [
+        "M12-S01",
+        "M12-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-CH12",
+              "origin": "lecture_verbatim",
+              "markdown": "**K**ompyuter sonlarni ikkilik, sakkizlik va o’n oltilik asoslarda saqlaydi va ular ustida amallarni bit darajasida bajaradi. Ushbu mavzuda butun sonlarning $b$ asosdagi yoyilmasi, qo’shish, ko’paytirish, $\\mathbf{div}$ va $\\mathbf{mod}$ algoritmlari hamda kriptografiyaning asosiy vositasi — **modulli darajaga ko’tarish** o’rganiladi."
+            },
+            {
+              "ref": "M12-L-CH12",
+              "origin": "lecture_verbatim",
+              "markdown": "Mavzuning ikkinchi qismi sonlar nazariyasining markaziy tushunchalariga bag’ishlangan: tub sonlar, arifmetikaning asosiy teoremasi, Eratosfen g’alviri, tub sonlar haqidagi mashhur farazlar, eng katta umumiy bo’luvchi (EKUB, $\\gcd$) va eng kichik umumiy karrali (EKUK, $\\operatorname{lcm}$), Yevklid algoritmi va Bezu ayniyati. Bu natijalar keyingi mavzuda taqqoslamalarni yechish va RSA kriptotizimini qurish uchun asos bo’ladi."
+            },
+            {
+              "ref": "M12-L-12.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Butun sonlar birdan katta har qanday butun sonni asos qilib tasvirlanishi mumkin, buni biz ushbu bo’limda ko’rsatamiz. Garchi biz odatda o’nlik (10 asosli) tasvirlashdan foydalansak ham, ikkilik (2 asosli), sakkizlik (8 asosli) va o’n oltilik (16 asosli) tasvirlashlar ko’pincha, ayniqsa kompyuter fanlarida qo’llaniladi. $b$ asos va $n$ butun son berilganda, biz ushbu butun sonning $b$ asosdagi tasvirini qanday qurishni ko’rsatamiz. Shuningdek, ikkilik va sakkizlik hamda ikkilik va o’n oltilik yozuvlar o’rtasida qanday qilib tezda aylantirishni tushuntiramiz."
+            },
+            {
+              "ref": "M12-L-12.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz, shuningdek, $d > 1$ bo’lgan $a$ va $d$ butun sonlar uchun $a \\textbf{ div } d$ va $a \\textbf{ mod } d$ ni topish algoritmini kiritamiz. Va nihoyat, kriptografiya uchun alohida muhim bo’lgan modulli darajaga ko’tarishning samarali algoritmini tavsiflaymiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M12-S01.png"
+            },
+            {
+              "id": "M12-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M12-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M12-S03.png"
+            },
+            {
+              "id": "M12-S04",
+              "title": "Nima uchun bu muhim?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M12-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-01-E1",
+            "M12-ML-01-E2",
+            "M12-ML-01-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Butun sonlarni istalgan $b > 1$ asosda yozish mumkin; kompyuterda 2, 8 va 16 asoslar ishlatiladi. Mavzuda ikkilik arifmetika, tezkor modulli darajaga ko'tarish (kriptografiya asosi), tub sonlar, EKUB/EKUK, Yevklid algoritmi va Bezu ayniyati o'rganiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S03 (reja) va S04 (rang kodi #34B1C9, chmod 755, RSA, kasrni qisqartirish, $3^{644} \\textbf{ mod } 645$ savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M12-ML-02",
+      "segment_id": "M12-SEG-02",
+      "order": 2,
+      "title": "b asosdagi yoyilma",
+      "video_only": false,
+      "objective": "1-teorema bo'yicha $b$ asosdagi yoyilmani bilish va $(a_k \\dots a_1 a_0)_b$ yozuvini o'nlik songa aylantirish (ikkilik, sakkizlik, o'n oltilik raqamlar bilan).",
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "concepts": [
+        "base_expansion",
+        "hex_digits"
+      ],
+      "slide_range": [
+        "M12-S05",
+        "M12-S06"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Kundalik hayotda biz butun sonlarni ifodalash uchun o’nlik yozuvdan foydalanamiz. O’nlik yozuvda $n$ butun son $a_k 10^k + a_{k-1} 10^{k-1} + \\dots + a_1 10 + a_0$ ko’rinishidagi yig’indi sifatida yoziladi, bu yerda $a_j$ butun son bo’lib, $j = 0, 1, \\dots, k$ uchun $0 \\le a_j \\le 9$ bo’ladi. Masalan, 965 soni $9 \\cdot 10^2 + 6 \\cdot 10 + 5$ ni belgilash uchun ishlatiladi. Biroq, ko’pincha 10 dan boshqa asoslardan foydalanish qulaydir. Xususan, kompyuterlar arifmetik amallarni bajarishda odatda ikkilik yozuvdan (asos sifatida 2), harflar yoki raqamlar kabi belgilarni ifodalashda esa sakkizlik (8 asos) yoki o’n oltilik (16 asos) yozuvdan foydalanadi. Aslida, biz butun sonlarni ifodalashda birdan katta bo’lgan har qanday butun sonni asos sifatida ishlatishimiz mumkin. Bu 1-teoremada bayon qilingan."
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA** $b$ birdan katta butun son bo’lsin. U holda, agar $n$ musbat butun son bo’lsa, uni quyidagi ko’rinishda yagona tarzda ifodalash mumkin: $$n = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0,$$ bu yerda $k$ manfiy bo’lmagan butun son, $a_0, a_1, \\dots, a_k$ lar $b$ dan kichik manfiy bo’lmagan butun sonlar va $a_k \\neq 0$."
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu teoremani matematik induksiya (7-mavzu) yordamida isbotlash mumkin. 1-teoremada keltirilgan $n$ ning tasviri **$n$ ning $b$ asosdagi yoyilmasi** deyiladi. $n$ ning $b$ asosdagi yoyilmasi $(a_k a_{k-1} \\dots a_1 a_0)_b$ orqali belgilanadi. Masalan, $(245)_8$ yozuvi $2 \\cdot 8^2 + 4 \\cdot 8 + 5 = 165$ ni ifodalaydi. Odatda, butun sonlarning 10 asosli yoyilmalari uchun 10 quyi indeksi tushirib qoldiriladi, chunki butun sonlarni tasvirlash uchun ko’pincha 10 asos, ya’ni **o’nlik yoyilmalar** ishlatiladi."
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**IKKILIK YOYILMALAR** Asos sifatida 2 ni tanlash butun sonlarning **ikkilik yoyilmalari**ni beradi. Ikkilik yozuvda har bir raqam yo 0, yoki 1 bo’ladi. Boshqacha qilib aytganda, butun sonning ikkilik yoyilmasi shunchaki bitlar satridir. Ikkilik yoyilmalar (va ikkilik yoyilmalarning variantlari bo’lgan tegishli yoyilmalar) kompyuterlar tomonidan butun sonlarni tasvirlash va ular bilan arifmetik amallarni bajarish uchun ishlatiladi."
+            },
+            {
+              "ref": "M12-L-EX-12.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\nIkkilik yoyilmasi $(1\\ 0101\\ 1111)_2$ bo’lgan butun sonning o’nlik yoyilmasi nima?\n\n***Yechim:*** Bizda quyidagi mavjud $$\\begin{aligned}\n(1\\ 0101\\ 1111)_2 &= 1 \\cdot 2^8 + 0 \\cdot 2^7 + 1 \\cdot 2^6 + 0 \\cdot 2^5 + 1 \\cdot 2^4 \\\\\n&\\quad + 1 \\cdot 2^3 + 1 \\cdot 2^2 + 1 \\cdot 2^1 + 1 \\cdot 2^0 = 351. \\tag*{$\\blacktriangleleft$}\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**SAKKIZLIK VA O’N OLTILIK YOYILMALAR** Kompyuter fanlaridagi eng muhim asoslar orasida 2, 8 va 16 asoslari bor. 8 asosli yoyilmalar **sakkizlik** yoyilmalar deb ataladi va 16 asosli yoyilmalar **o’n oltilik** yoyilmalar deb ataladi."
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "O’n oltilik yoyilmalar uchun o’n oltita turli raqam talab qilinadi. Odatda, foydalaniladigan o’n oltilik raqamlar 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E va F bo’lib, bu yerda A dan F gacha bo’lgan harflar 10 dan 15 gacha bo’lgan sonlarga (o’nlik yozuvda) mos keluvchi raqamlarni ifodalaydi."
+            },
+            {
+              "ref": "M12-L-EX-12.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\nO’n oltilik yoyilmasi $(2\\text{AE}0\\text{B})_{16}$ bo’lgan sonning o’nlik yoyilmasi nima?\n\n***Yechim:*** $b=16$ bo’lgan $b$ asosdagi yoyilma ta’rifidan foydalansak, quyidagini olamiz: $$(2\\text{AE}0\\text{B})_{16} = 2 \\cdot 16^4 + 10 \\cdot 16^3 + 14 \\cdot 16^2 + 0 \\cdot 16 + 11 = 175627. \\eqno{\\blacktriangleleft}$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S05",
+              "title": "1-QISM. Butun sonlarni tasvirlash",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M12-S05.png"
+            },
+            {
+              "id": "M12-S06",
+              "title": "$b$ asosdagi yoyilma",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M12-S06.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(a_k a_{k-1} \\dots a_1 a_0)_b = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0,\\quad 0 \\le a_i < b,\\ a_k \\ne 0",
+              "label": "b asosdagi yoyilma (1-teorema)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.1-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\nSakkizlik yoyilmasi $(7016)_8$ bo’lgan sonning o’nlik yoyilmasi nima?\n\n***Yechim:*** $b=8$ bo’lgan $b$ asosdagi yoyilma ta’rifidan foydalansak, quyidagini olamiz: $$(7016)_8 = 7 \\cdot 8^3 + 0 \\cdot 8^2 + 1 \\cdot 8 + 6 = 3598. \\eqno{\\blacktriangleleft}$$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-02-E1",
+            "M12-ML-02-E2",
+            "M12-ML-02-E3",
+            "M12-ML-02-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$b > 1$ bo'lsa, har bir musbat $n$ yagona usulda $n = a_k b^k + \\dots + a_1 b + a_0$ ($0 \\le a_i < b$, $a_k \\ne 0$) ko'rinishida yoziladi: $n = (a_k \\dots a_0)_b$. O'n oltilik raqamlar: $0, \\dots, 9, A = 10, \\dots, F = 15$; ikkilik raqam — bit."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "S06 dagi uch misol (351, 3598, 175627) ma'ruzaning 1–3-misollari bilan bir xil."
+    },
+    {
+      "id": "M12-ML-03",
+      "segment_id": "M12-SEG-03",
+      "order": 3,
+      "title": "O'nlik sondan b asosga o'tish",
+      "video_only": false,
+      "objective": "1-algoritm bo'yicha o'nlik sonni $b$ asosga o'tkazish: ketma-ket $b$ ga bo'lish, qoldiqlarni o'ngdan chapga yozish.",
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "concepts": [
+        "base_conversion"
+      ],
+      "slide_range": [
+        "M12-S07",
+        "M12-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**ASOSLARNI AYLANTIRISH** Endi biz $n$ butun sonning $b$ asosdagi yoyilmasini qurish algoritmini tavsiflaymiz. Birinchidan, bo’linma va qoldiqni olish uchun $n$ ni $b$ ga bo’lamiz, ya’ni $$n = bq_0 + a_0, \\quad 0 \\le a_0 < b.$$"
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$a_0$ qoldiq, $n$ ning $b$ asosdagi yoyilmasidagi eng o’ngdagi raqam hisoblanadi. Keyin, quyidagini olish uchun $q_0$ ni $b$ ga bo’lamiz: $$q_0 = bq_1 + a_1, \\quad 0 \\le a_1 < b.$$"
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’rib turibmizki, $a_1$ - $n$ ning $b$ asosdagi yoyilmasida o’ngdan ikkinchi raqamdir. Ushbu jarayonni davom ettirib, qoldiqlarni asos $b$ ning qo’shimcha raqamlari sifatida olib, bo’linmalarni ketma-ket $b$ ga bo’lamiz. Ushbu jarayon nolga teng bo’linma olganimizda tugaydi. U $n$ ning $b$ asosdagi raqamlarini o’ngdan chapga qarab hosil qiladi."
+            },
+            {
+              "ref": "M12-L-EX-12.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\n$(177130)_{10}$ ning o’n oltilik yoyilmasini toping.\n\n***Yechim:*** Birinchidan, quyidagini olish uchun 177130 ni 16 ga bo’lamiz: $$177130 = 16 \\cdot 11070 + 10.$$\n\nBo’linmalarni ketma-ket 16 ga bo’lish quyidagini beradi: $$\\begin{aligned}\n11070 &= 16 \\cdot 691 + 14, \\\\\n691 &= 16 \\cdot 43 + 3, \\\\\n43 &= 16 \\cdot 2 + 11, \\\\\n2 &= 16 \\cdot 0 + 2.\n\\end{aligned}$$\n\nBiz topgan ketma-ket qoldiqlar, 10, 14, 3, 11, 2, $(177130)_{10}$ ning o’n oltilik (16 asos) yoyilmasida o’ngdan chapga qarab yoziladigan raqamlarni beradi. Bundan kelib chiqadiki, $$(177130)_{10} = (2\\text{B}3\\text{EA})_{16}.$$ (Eslatib o’tamiz, 10, 11 va 14 butun sonlari o’n oltilik raqamlarda mos ravishda A, B va E ga mos keladi.) $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-EX-12.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n$(241)_{10}$ ning ikkilik yoyilmasini toping.\n\n***Yechim:*** Birinchidan, quyidagini olish uchun 241 ni 2 ga bo’lamiz: $$241 = 2 \\cdot 120 + 1.$$\n\nBo’linmalarni ketma-ket 2 ga bo’lish quyidagini beradi: $$\\begin{aligned}\n120 &= 2 \\cdot 60 + 0, \\\\\n60 &= 2 \\cdot 30 + 0, \\\\\n30 &= 2 \\cdot 15 + 0, \\\\\n15 &= 2 \\cdot 7 + 1, \\\\\n7 &= 2 \\cdot 3 + 1, \\\\\n3 &= 2 \\cdot 1 + 1, \\\\\n1 &= 2 \\cdot 0 + 1.\n\\end{aligned}$$\n\nBiz topgan ketma-ket qoldiqlar, 1, 0, 0, 0, 1, 1, 1, 1, $(241)_{10}$ ning ikkilik (2 asos) yoyilmasida o’ngdan chapga qarab yoziladigan raqamlardir. Shunday qilib, $$(241)_{10} = (1111\\ 0001)_2. \\eqno{\\blacktriangleleft}$$"
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "1-Algoritmda $q$, $q = n$ dan boshlab, $b$ ga ketma-ket bo’lish orqali olingan bo’linmani ifodalaydi. $b$ asosli yoyilmadagi raqamlar ushbu bo’lishlarning qoldiqlari bo’lib, $q \\textbf{ mod } b$ orqali beriladi. Algoritm $q = 0$ bo’linmaga erishilganda tugaydi."
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma**:* E’tibor bering, 1-Algoritmni ochko’z (greedy) algoritm deb hisoblash mumkin, chunki $b$ asosidagi raqamlar har bir qadamda iloji boricha katta qilib olinadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S07",
+              "title": "O'nlik sondan $b$ asosga o'tish",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M12-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a_k = q \\textbf{ mod } b,\\qquad q := q \\textbf{ div } b\\quad (q = n \\text{ dan boshlab, } q = 0 \\text{ bo'lguncha})",
+              "label": "1-algoritm qadami",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.1-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n$(12345)_{10}$ ning sakkizlik yoyilmasini toping.\n\n***Yechim:*** Birinchidan, quyidagini olish uchun $12345$ ni $8$ ga bo’lamiz: $$12345 = 8 \\cdot 1543 + 1.$$\n\nBo’linmalarni ketma-ket 8 ga bo’lish quyidagini beradi: $$\\begin{aligned}\n1543 &= 8 \\cdot 192 + 7, \\\\\n192 &= 8 \\cdot 24 + 0, \\\\\n24 &= 8 \\cdot 3 + 0, \\\\\n3 &= 8 \\cdot 0 + 3.\n\\end{aligned}$$\n\nBiz topgan ketma-ket qoldiqlar, 1, 7, 0, 0 va 3, 12345 ning 8 asosdagi yoyilmasida o’ngdan chapga qarab yoziladigan raqamlardir. Shunday qilib, $$(12345)_{10} = (30071)_8. \\eqno{\\blacktriangleleft}$$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-03-E1",
+            "M12-ML-03-E2",
+            "M12-ML-03-E3",
+            "M12-ML-03-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "O'nlikdan $b$ asosga: $n$ ni $b$ ga bo'lamiz, qoldiq $a_0$; bo'linmani yana $b$ ga bo'lamiz, qoldiq $a_1$; … bo'linma 0 bo'lganda to'xtaymiz. Raqamlar o'ngdan chapga hosil bo'ladi (1-algoritm)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-04"
+        }
+      ],
+      "notes_for_reviewers": "S07 dagi jadval 4-misolni ($12345 = (30071)_8$) qadamma-qadam ko'rsatadi."
+    },
+    {
+      "id": "M12-ML-04",
+      "segment_id": "M12-SEG-04",
+      "order": 4,
+      "title": "Ikkilik, sakkizlik va o'n oltilik: guruhlash",
+      "video_only": false,
+      "objective": "Ikkilik va sakkizlik (3 bitli bloklar), ikkilik va o'n oltilik (4 bitli bloklar) yozuvlar orasida tez o'tish.",
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "concepts": [
+        "bit_grouping"
+      ],
+      "slide_range": [
+        "M12-S08",
+        "M12-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Har bir o’n oltilik raqam to’rt bit yordamida ifodalanishi mumkin. Masalan, biz ko’ramizki, $(1110\\ 0101)_2 = (\\text{E}5)_{16}$, chunki $(1110)_2 = (\\text{E})_{16}$ va $(0101)_2 = (5)_{16}$. Uzunligi sakkizga teng bitlar satri bo’lgan **baytlar** ikkita o’n oltilik raqam bilan ifodalanishi mumkin."
+            },
+            {
+              "ref": "M12-L-TAB-12.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 12.1.1: 0 dan 15 gacha bo’lgan butun sonlarning o’n oltilik, sakkizlik va ikkilik tasvirlari.*\n\n| **O’nlik**      |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8   |  9   |  10  |  11  |  12  |  13  |  14  |  15  |\n|:----------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|\n| **O’n oltilik** |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8   |  9   |  A   |  B   |  C   |  D   |  E   |  F   |\n| **Sakkizlik**   |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  10  |  11  |  12  |  13  |  14  |  15  |  16  |  17  |\n| **Ikkilik**     |  0  |  1  | 10  | 11  | 100 | 101 | 110 | 111 | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |"
+            },
+            {
+              "ref": "M12-L-12.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**IKKILIK, SAKKIZLIK VA O’N OLTILIK YOYILMALAR O’RTASIDAGI AYLANTIRISH** Ikkilik va sakkizlik, shuningdek ikkilik va o’n oltilik yoyilmalar o’rtasidagi aylantirish juda oson, chunki har bir sakkizlik raqam uchta ikkilik raqam blokiga mos keladi va har bir o’n oltilik raqam to’rtta ikkilik raqam blokiga mos keladi, ushbu mosliklar boshlang’ich 0 larsiz 1-Jadvalda ko’rsatilgan. (Biz buni shunday ekanligini ko’rsatishni 13–16-mashqlar sifatida qoldiramiz.) Ushbu aylantirish 7-misolda tasvirlangan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S08",
+              "title": "Ikkilik, sakkizlik va o'n oltilik: guruhlash",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M12-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "8 = 2^3:\\ 1 \\text{ sakkizlik raqam} = 3 \\text{ bit};\\qquad 16 = 2^4:\\ 1 \\text{ o'n oltilik raqam} = 4 \\text{ bit}",
+              "label": "Guruhlash (S08)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.1-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\n$(11\\ 1110\\ 1011\\ 1100)_2$ ning sakkizlik va o’n oltilik yoyilmalarini hamda $(765)_8$ va $(\\text{A}8\\text{D})_{16}$ ning ikkilik yoyilmalarini toping.\n\n***Yechim:*** $(11\\ 1110\\ 1011\\ 1100)_2$ ni sakkizlik yozuvga o’tkazish uchun biz ikkilik raqamlarni uchtalik bloklarga ajratamiz, zarur bo’lsa eng chapki blokning boshiga boshlang’ich nollarni qo’shamiz. Ushbu bloklar chapdan o’ngga qarab 011, 111, 010, 111 va 100 bo’lib, ular mos ravishda 3, 7, 2, 7 va 4 ga mos keladi. Natijada, $(11\\ 1110\\ 1011\\ 1100)_2 = (37274)_8$. $(11\\ 1110\\ 1011\\ 1100)_2$ ni o’n oltilik yozuvga o’tkazish uchun biz ikkilik raqamlarni to’rttalik bloklarga ajratamiz, zarur bo’lsa eng chapki blokning boshiga boshlang’ich nollarni qo’shamiz. Ushbu bloklar chapdan o’ngga qarab 0011, 1110, 1011, va 1100 bo’lib, ular mos ravishda o’n oltilik 3, E, B va C raqamlariga mos keladi. Natijada, $(11\\ 1110\\ 1011\\ 1100)_2 = (3\\text{EBC})_{16}$.\n\n$(765)_8$ ni ikkilik yozuvga o’tkazish uchun har bir sakkizlik raqamni uchta ikkilik raqamdan iborat blok bilan almashtiramiz. Bu bloklar 111, 110 va 101. Demak, $(765)_8 = (1\\ 1111\\ 0101)_2$. $(\\text{A}8\\text{D})_{16}$ ni ikkilik yozuvga o’tkazish uchun har bir o’n oltilik raqamni to’rtta ikkilik raqamdan iborat blok bilan almashtiramiz. Bu bloklar 1010, 1000 va 1101. Demak, $(\\text{A}8\\text{D})_{16} = (1010\\ 1000\\ 1101)_2$. $\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-04-E1",
+            "M12-ML-04-E2",
+            "M12-ML-04-E3",
+            "M12-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Har bir sakkizlik raqam — 3 bit, har bir o'n oltilik raqam — 4 bit. Ikkilikdan o'tish: bitlarni o'ngdan 3 (yoki 4) talab guruhlab, har blokni bitta raqamga almashtirish; teskari yo'nalishda — har raqamni 3 (yoki 4) bitga yozish. Bayt (8 bit) = ikki o'n oltilik raqam."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-05"
+        }
+      ],
+      "notes_for_reviewers": "S08 dagi „rang #34B1C9: qizil = 52, yashil = 177, ko'k = 201” misoli slayd asosida."
+    },
+    {
+      "id": "M12-ML-05",
+      "segment_id": "M12-SEG-05",
+      "order": 5,
+      "title": "Ikkilik sonlarni qo'shish",
+      "video_only": false,
+      "objective": "Ikkilik sonlarni 2-algoritm bo'yicha qo'shish: har o'rinda $a_j + b_j + c = 2d + s_j$, dildagi raqam $c := d$; bit amallari soni $O(n)$.",
+      "learning_outcomes": [
+        "M12-LO2"
+      ],
+      "concepts": [
+        "binary_addition"
+      ],
+      "slide_range": [
+        "M12-S09",
+        "M12-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Butun sonlarning ikkilik yoyilmalaridan foydalangan holda ular ustida amallarni bajarish algoritmlari kompyuter arifmetikasida o’ta muhim ahamiyatga ega. Biz ikkilik yozuvda ifodalangan ikkita butun sonni qo’shish va ko’paytirish algoritmlarini tavsiflaymiz. Shuningdek, biz ushbu algoritmlarning hisoblash murakkabligini foydalanilgan bit operatsiyalarining haqiqiy soni nuqtai nazaridan tahlil qilamiz. Ushbu muhokama davomida $a$ va $b$ ning ikkilik yoyilmalari quyidagicha deb faraz qilaylik: $$a = (a_{n-1}a_{n-2} \\dots a_1a_0)_2, \\quad b = (b_{n-1}b_{n-2} \\dots b_1b_0)_2,$$ shunda $a$ va $b$ larning har biri $n$ ta bitga ega bo’ladi (zarur bo’lsa, ushbu yoyilmalarning birining boshiga 0 ga teng bitlarni qo’yish orqali)."
+            },
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz butun sonli arifmetika uchun algoritmlarning murakkabligini ushbu sonlardagi bitlar soni bilan o’lchaymiz."
+            },
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**QO’SHISH ALGORITMI** Ikkilik yozuvdagi ikkita butun sonni qo’shish masalasini ko’rib chiqamiz. Qo’shishni bajarish jarayoni qalam va qog’oz yordamida sonlarni qo’shishning odatiy usuliga asoslanishi mumkin. Ushbu usul ikkita butun sonning yig’indisini hisoblash uchun ikkilik raqamlar juftliklarini yuzaga keladigan dildagi (carry) raqamlar bilan birga qo’shish orqali amalga oshiriladi. Ushbu jarayon endi batafsil bayon qilinadi."
+            },
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "$a$ va $b$ ni qo’shish uchun avvalo ularning eng o’ngdagi bitlarini qo’shing. Bu quyidagini beradi: $$a_0 + b_0 = c_0 \\cdot 2 + s_0,$$ bu yerda $s_0$ – $a + b$ ning ikkilik yoyilmasidagi eng o’ngdagi bit va $c_0$ – yo $0$, yoki $1$ bo’lgan **dildagi raqam**dir (carry). Keyin keyingi juftlik bitlarni va dildagi raqamni qo’shing: $$a_1 + b_1 + c_0 = c_1 \\cdot 2 + s_1,$$ bu yerda $s_1$ – $a + b$ ning ikkilik yoyilmasidagi (o’ngdan) keyingi bit va $c_1$ dildagi raqamdir. $a + b$ ning ikkilik yoyilmasida o’ngdan keyingi bitni aniqlash uchun ikkita ikkilik yoyilmadagi mos bitlarni va dildagi raqamni qo’shib, bu jarayonni davom ettiring. So’nggi bosqichda $c_{n-1} \\cdot 2 + s_{n-1}$ ni olish uchun $a_{n-1}, b_{n-1}$ va $c_{n-2}$ larni qo’shing. Yig’indining bosh biti $s_n = c_{n-1}$ ga teng. Ushbu jarayon yig’indining ikkilik yoyilmasini, ya’ni $a + b = (s_n s_{n-1} s_{n-2} \\dots s_1 s_0)_2$ ni hosil qiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S09",
+              "title": "2-QISM. Ikkilik arifmetika",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M12-S09.png"
+            },
+            {
+              "id": "M12-S10",
+              "title": "Ikkilik sonlarni qo'shish",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M12-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "d := \\lfloor (a_j + b_j + c)/2 \\rfloor,\\qquad s_j := a_j + b_j + c - 2d,\\qquad c := d",
+              "label": "2-algoritm qadami",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-05-E1",
+            "M12-ML-05-E2",
+            "M12-ML-05-E3",
+            "M12-ML-05-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "2-algoritm: $c := 0$; har $j$ uchun $d = \\lfloor (a_j + b_j + c)/2 \\rfloor$, $s_j = a_j + b_j + c - 2d$, $c := d$; oxirida $s_n = c$. Har o'rinda o'zgarmas sondagi amal — jami $O(n)$ bit amali."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-06"
+        }
+      ],
+      "notes_for_reviewers": "S10 dagi yechilgan misol ma'ruzaning 8-misoli bilan bir xil; u video-slayddagi savolga mos kelgani uchun bu yerda alohida misol sifatida berilmaydi — M12-IC-03 da boshqa sonlar bilan mashq qiling. 9-misolning bit qo'shilishlari soni haqidagi jumlasi bo'yicha M12-ERR-01 ga qarang."
+    },
+    {
+      "id": "M12-ML-06",
+      "segment_id": "M12-SEG-06",
+      "order": 6,
+      "title": "Ikkilik sonlarni ko'paytirish",
+      "video_only": false,
+      "objective": "Ikkilik sonlarni 3-algoritm bo'yicha ko'paytirish: $c_j = a b_j 2^j$ qismiy ko'paytmalarni (surish) qo'shish; surishlar va bit qo'shishlar soni $O(n^2)$.",
+      "learning_outcomes": [
+        "M12-LO2"
+      ],
+      "concepts": [
+        "binary_multiplication"
+      ],
+      "slide_range": [
+        "M12-S11",
+        "M12-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**KO’PAYTIRISH ALGORITMI** Endi, ikkita $n$-bitli $a$ va $b$ butun sonlarni ko’paytirishni ko’rib chiqamiz. An’anaviy algoritm (qalam va qog’oz bilan ko’paytirishda qo’llaniladigan) quyidagicha ishlaydi. Taqsimot qonunidan foydalanib, biz quyidagini ko’ramiz: $$\\begin{aligned}\nab &= a(b_0 2^0 + b_1 2^1 + \\dots + b_{n-1} 2^{n-1}) \\\\\n&= a(b_0 2^0) + a(b_1 2^1) + \\dots + a(b_{n-1} 2^{n-1}).\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M12-L-EX-12.1-11",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 11**\n\n3-algoritmdan foydalanib $a$ va $b$ ni ko’paytirish uchun nechta bitlar qo’shilishi va bitlar surilishi ishlatiladi?\n\n***Yechim:*** 3-algoritm $c_0, c_1, c_2, \\dots$ va $c_{n-1}$ qismiy ko’paytmalarini qo’shish orqali $a$ va $b$ ning ko’paytmalarini hisoblaydi. $b_j = 1$ bo’lganda, biz $a$ ning ikkilik yoyilmasini $j$ bitga surish orqali $c_j$ qismiy ko’paytmani hisoblaymiz. $b_j = 0$ bo’lganda, hech qanday surish talab qilinmaydi, chunki $c_j = 0$. Demak, barcha $n$ ta $ab_j2^j, j = 0, 1, \\dots, n-1$ butun sonlarni topish ko’pi bilan $$0 + 1 + 2 + \\dots + n - 1$$ ta surishni talab qiladi. Demak, $0+1+\\dots+(n-1)=n(n-1)/2$ bo’lgani uchun talab qilinadigan surishlar soni $O(n^2)$ ga teng.\n\n$ab_j$ butun sonlarni $j = 0$ dan $j = n - 1$ gacha qo’shish $n$-bitli butun sonni, $(n + 1)$-bitli butun sonni, $\\dots$ va $(2n)$-bitli butun sonni qo’shishni talab qiladi. Biz 9-misoldan bilamizki, ushbu qo’shishlarning har biri $O(n)$ ta bitlar qo’shilishini talab qiladi. Natijada, barcha $n$ ta qo’shish uchun jami $O(n^2)$ ta bitlar qo’shilishi talab qilinadi. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ajablanarlisi shundaki, butun sonlarni ko’paytirish uchun an’anaviy algoritmga qaraganda samaraliroq algoritmlar mavjud. $n$-bitli sonlarni ko’paytirish uchun $O(n^{1.585})$ bit operatsiyalaridan foydalanadigan shunday algoritmlardan biri — Karatsuba algoritmi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S11",
+              "title": "Ikkilik sonlarni ko'paytirish",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M12-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "ab = a(b_0 2^0) + a(b_1 2^1) + \\dots + a(b_{n-1} 2^{n-1})",
+              "label": "Qismiy ko'paytmalar (3-algoritm)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.1-10",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 10**\n\n$a = (110)_2$ va $b = (101)_2$ ning ko’paytmasini toping.\n\n***Yechim:*** Avvalo shuni e’tiborga olingki $$\\begin{aligned}\nab_0 \\cdot 2^0 &= (110)_2 \\cdot 1 \\cdot 2^0 = (110)_2, \\\\\nab_1 \\cdot 2^1 &= (110)_2 \\cdot 0 \\cdot 2^1 = (0000)_2,\n\\end{aligned}$$ va $$ab_2 \\cdot 2^2 = (110)_2 \\cdot 1 \\cdot 2^2 = (11000)_2.$$ Ko’paytmani topish uchun $(110)_2, (0000)_2$ va $(11000)_2$ larni qo’shing. Ushbu qo’shishlarni bajarish (2-algoritmdan foydalanib, zarur bo’lganda boshlang’ich nol bitlarini ham qo’shib) $ab = (1\\ 1110)_2$ ekanligini ko’rsatadi. Ushbu ko’paytirish 2-chizmada ko’rsatilgan. $\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-06-E1",
+            "M12-ML-06-E2",
+            "M12-ML-06-E3",
+            "M12-ML-06-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "3-algoritm: $b_j = 1$ bo'lsa $c_j$ — $a$ ning $j$ o'ringa surilgani, aks holda $c_j = 0$; $ab = c_0 + c_1 + \\dots + c_{n-1}$. Surishlar va qo'shishlar — $O(n^2)$ bit amali (Karatsuba: $O(n^{1,585})$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-07"
+        }
+      ],
+      "notes_for_reviewers": "S11 dagi misol ma'ruzaning 10-misoli bilan bir xil ($(110)_2 \\cdot (101)_2 = (11110)_2 = 30$)."
+    },
+    {
+      "id": "M12-ML-07",
+      "segment_id": "M12-SEG-07",
+      "order": 7,
+      "title": "Tezkor modulli darajaga ko'tarish",
+      "video_only": false,
+      "objective": "5-algoritm (tezkor modulli darajaga ko'tarish) bilan $b^n \\textbf{ mod } m$ ni $n$ ning ikkilik yoyilmasi bo'yicha hisoblash va uning samaradorligini tushuntirish.",
+      "learning_outcomes": [
+        "M12-LO3"
+      ],
+      "concepts": [
+        "modexp"
+      ],
+      "slide_range": [
+        "M12-S12",
+        "M12-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Kriptografiyada $b$, $n$ va $m$ katta butun sonlar bo’lganda, haddan tashqari ko’p xotira sarflamasdan $b^n \\textbf{ mod } m$ ni samarali topish muhimdir. Dastlab $b^n$ ni hisoblash va so’ngra uning $m$ ga bo’lgandagi qoldig’ini topish amaliy emas, chunki $b^n$ juda katta son bo’lishi mumkin va bunday sonlarni saqlash uchun bizga katta miqdordagi kompyuter xotirasi kerak bo’ladi. Buning o’rniga, daraja ko’rsatkichi $n$ ning ikkilik yoyilmasini qo’llaydigan algoritmdan foydalanib, vaqt va xotira muammolaridan qochishimiz mumkin."
+            },
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Tezkor modulli darajaga ko’tarish algoritmini asoslash uchun biz uning asosiy g’oyasini tushuntiramiz. Biz $n$ ning ikkilik yoyilmasi, masalan, $n = (a_{k-1} \\dots a_1a_0)_2$ dan $b^n$ ni hisoblash uchun qanday foydalanishni tushuntiramiz. Avvalo shuni e’tiborga olingki, $$b^n = b^{a_{k-1}2^{k-1} + \\dots + a_12 + a_0} = b^{a_{k-1}2^{k-1}} \\dots b^{a_12} \\cdot b^{a_0}.$$"
+            },
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu shuni ko’rsatadiki, $b^n$ ni hisoblash uchun biz faqat $b, b^2, (b^2)^2 = b^4, (b^4)^2 = b^8, \\dots, b^{2^k}$ qiymatlarini hisoblashimiz kerak. Ushbu qiymatlarga ega bo’lgach, ro’yxatdagi $a_j = 1$ bo’lgan $b^{2^j}$ hadlarini ko’paytiramiz. (Samaradorlik uchun va bo’sh joy talablarini kamaytirish uchun, har bir hadga ko’paytirgandan so’ng, biz natijani $m$ moduli bo’yicha qisqartiramiz.)"
+            },
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu bizga $b^n$ ni beradi. Masalan, $3^{11}$ ni hisoblash uchun dastlab $11 = (1011)_2$ ekanligini qayd etamiz, shuning uchun $3^{11} = 3^8 3^2 3^1$ bo’ladi. Ketma-ket kvadratga ko’tarish orqali biz $3^2 = 9$, $3^4 = 9^2 = 81$ va $3^8 = (81)^2 = 6561$ ekanligini topamiz. Natijada, $3^{11} = 3^8 3^2 3^1 = 6561 \\cdot 9 \\cdot 3 = 177\\,147$."
+            },
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Algoritm ketma-ket $b \\textbf{ mod } m$, $b^2 \\textbf{ mod } m$, $b^4 \\textbf{ mod } m$, …, $b^{2^{k-1}} \\textbf{ mod } m$ larni topadi va $a_j = 1$ bo’lgan $b^{2^j} \\textbf{ mod } m$ hadlarni o’zaro ko’paytirib, har bir ko’paytirishdan so’ng ko’paytmani $m$ ga bo’lgandagi qoldiqni topadi. E’tibor bering, biz faqat $O(\\log_2(n))$ ta ko’paytirishni bajarishimiz kerak. Ushbu algoritm uchun psevdokod 5-algoritmda ko’rsatilgan. E’tibor bering, 5-algoritmda biz **mod** funksiyasi qiymatlarini hisoblash uchun albatta 4-algoritmdan emas, balki mavjud bo’lgan eng samarali algoritmdan foydalanishimiz mumkin."
+            },
+            {
+              "ref": "M12-L-12.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Eslatma Daraja xossalari: $b^{x+y}=b^xb^y$ va $(b^{2^n})^2=b^{2^{n+1}}$ ($n\\ge0$). Har bir ko’paytirishdan keyin $m$ moduli bo’yicha qisqartirishni unutmang — shunda oraliq sonlar hech qachon $m^2$ dan oshmaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S12",
+              "title": "3-QISM. Modulli darajaga ko'tarish",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M12-S12.png"
+            },
+            {
+              "id": "M12-S13",
+              "title": "Tezkor modulli darajaga ko'tarish",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M12-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "n = (a_{k-1} \\dots a_1 a_0)_2 \\ \\Rightarrow\\ b^n = \\prod_{a_j = 1} b^{2^j},\\qquad b^{2^{j+1}} = \\big(b^{2^j}\\big)^2",
+              "label": "Ikkilik daraja (S13)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.1-12",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 12**\n\n$3^{644} \\textbf{ mod } 645$ ni topish uchun 5-algoritmdan foydalaning.\n\n***Yechim:*** 5-algoritm dastlab $x = 1$ va $power = 3 \\textbf{ mod } 645 = 3$ deb o’rnatadi. $3^{644} \\textbf{ mod } 645$ ni hisoblashda, ushbu algoritm ketma-ket kvadratga ko’tarish va 645 moduli bo’yicha qisqartirish orqali $j = 1, 2, \\dots, 9$ uchun $3^{2^j} \\textbf{ mod } 645$ ni aniqlaydi. Agar $a_j = 1$ bo’lsa ($a_j$ bu 644 ning ikkilik yoyilmasidagi $j$-o’rindagi bit, ya’ni $(1010000100)_2$), u $x$ ning joriy qiymatini $3^{2^j} \\textbf{ mod } 645$ ga ko’paytiradi va natijani 645 moduli bo’yicha qisqartiradi. Quyida foydalanilgan qadamlar keltirilgan:",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-07-E1",
+            "M12-ML-07-E2",
+            "M12-ML-07-E3",
+            "M12-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$b^n \\textbf{ mod } m$: $x := 1$, $power := b \\textbf{ mod } m$; $n$ ning har bir biti $a_i$ uchun $a_i = 1$ bo'lsa $x := x \\cdot power \\textbf{ mod } m$, so'ng $power := power^2 \\textbf{ mod } m$. Ko'paytirishlar soni $O(\\log n)$ — RSA va boshqa kriptotizimlar shunga tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-08"
+        }
+      ],
+      "notes_for_reviewers": "S13 jadvali 12-misolni ($3^{644} \\textbf{ mod } 645 = 36$) qadamma-qadam ko'rsatadi. S04 dagi „atigi 20 ta ko'paytirish” — yuqori baho (M12-CONS-01)."
+    },
+    {
+      "id": "M12-ML-08",
+      "segment_id": "M12-SEG-08",
+      "order": 8,
+      "title": "V-1. Tasvirlash va algoritmlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO2",
+        "M12-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M12-S14",
+        "M12-S15"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S14",
+              "title": "V-1. Tasvirlash va algoritmlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M12-S15",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: asoslar orasida o'tish, ikkilik qo'shish, tezkor modulli darajaga ko'tarish, bitlar soni (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M12-ML-09",
+      "segment_id": "M12-SEG-09",
+      "order": 9,
+      "title": "Tub va murakkab sonlar",
+      "video_only": false,
+      "objective": "Tub va murakkab son ta'rifini bilish (1 — na tub, na murakkab), arifmetikaning asosiy teoremasini va kanonik yoyilmani tushunish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "prime_def",
+        "fundamental_theorem"
+      ],
+      "slide_range": [
+        "M12-S16",
+        "M12-S17"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "11-mavzuda biz butun sonlarning bo’linuvchanligi tushunchasini o’rgandik. Bo’linuvchanlikka asoslangan muhim tushunchalardan biri bu tub son tushunchasidir. Tub son – bu 1 dan katta, 1 va o’zidan boshqa hech qanday musbat butun songa bo’linmaydigan butun sondir. Tub sonlarni o’rganish qadimgi zamonlarga borib taqaladi. Ming yillar oldin cheksiz ko’p tub sonlar mavjudligi ma’lum bo’lgan; Yevklid asarlarida topilgan bu faktning isboti o’zining nafisligi va go’zalligi bilan mashhur."
+            },
+            {
+              "ref": "M12-L-12.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "1 dan katta har bir butun son kamida ikkita butun songa bo’linadi, chunki musbat butun son 1 ga va o’ziga bo’linadi. Aynan ikkita turli musbat butun bo’luvchiga ega bo’lgan musbat butun sonlar **tub sonlar** deyiladi."
+            },
+            {
+              "ref": "M12-L-DEF-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> 1 dan katta bo’lgan $p$ butun son, agar $p$ ning faqat musbat bo’luvchilari 1 va $p$ bo’lsa, *tub son* deyiladi. 1 dan katta va tub bo’lmagan musbat butun son *murakkab son* deyiladi.\n>"
+            },
+            {
+              "ref": "M12-L-12.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma**:* 1 butun soni tub emas, chunki u faqat bitta musbat bo’luvchiga ega. Shuningdek e’tibor beringki, $n$ butun son murakkab bo’ladi faqat va faqat shu holdaki, agar $a \\mid n$ va $1 < a < n$ bo’ladigan $a$ butun son mavjud bo’lsa."
+            },
+            {
+              "ref": "M12-L-12.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA** **ARIFMETIKANING ASOSIY TEOREMASI** 1 dan katta har bir butun son yagona tarzda tub son yoki ikkita va undan ortiq tub sonlarning ko’paytmasi sifatida yozilishi mumkin, bu yerda tub ko’paytuvchilar o’lchami kamaymaydigan tartibda yoziladi."
+            },
+            {
+              "ref": "M12-L-EX-12.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\n7 butun soni tub son, chunki uning faqat musbat bo’luvchilari 1 va 7, 9 butun soni esa murakkab son, chunki u 3 ga bo’linadi. $\\blacktriangleleft$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S16",
+              "title": "4-QISM. Tub sonlar",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M12-S16.png"
+            },
+            {
+              "id": "M12-S17",
+              "title": "Tub va murakkab sonlar",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M12-S17.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "n = p_1^{e_1} p_2^{e_2} \\cdots p_s^{e_s},\\quad p_1 < p_2 < \\dots < p_s \\text{ tub},\\ e_i \\ge 1",
+              "label": "Kanonik yoyilma (S17)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n100, 641, 999 va 1024 sonlarining tub ko’paytuvchilarga ajralishi quyidagicha beriladi: $$\\begin{aligned}\n100 &= 2 \\cdot 2 \\cdot 5 \\cdot 5 = 2^2 5^2, \\\\\n641 &= 641, \\\\\n999 &= 3 \\cdot 3 \\cdot 3 \\cdot 37 = 3^3 \\cdot 37, \\\\\n1024 &= 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 2^{10}. \\tag*{$\\blacktriangleleft$}\n\\end{aligned}$$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-09-E1",
+            "M12-ML-09-E2",
+            "M12-ML-09-E3",
+            "M12-ML-09-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p > 1$ faqat 1 va $p$ ga bo'linsa — tub; tub bo'lmagan $n > 1$ — murakkab; 1 — na tub, na murakkab. Arifmetikaning asosiy teoremasi: har bir $n > 1$ yagona usulda tub sonlar ko'paytmasi (kamaymaydigan tartibda)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M12-ML-10",
+      "segment_id": "M12-SEG-10",
+      "order": 10,
+      "title": "Sinov bo'lishi va kanonik yoyilmani topish",
+      "video_only": false,
+      "objective": "2-teorema (murakkab $n$ ning $\\sqrt n$ dan oshmaydigan tub bo'luvchisi bor) asosida sinov bo'lishini bajarish va sonning kanonik yoyilmasini ketma-ket bo'lish bilan topish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "trial_division"
+      ],
+      "slide_range": [
+        "M12-S18",
+        "M12-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Berilgan butun sonning tub ekanligini ko’rsatish ko’pincha muhimdir. Masalan, kriptologiyada xabarlarni maxfiy saqlashning ba’zi usullarida katta tub sonlar qo’llaniladi. Butun sonning tub ekanligini ko’rsatish tartiblaridan biri quyidagi kuzatishga asoslangan."
+            },
+            {
+              "ref": "M12-L-12.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-TEOREMA** Agar $n$ murakkab butun son bo’lsa, u holda $n$ soni $\\sqrt{n}$ dan kichik yoki unga teng bo’lgan tub bo’luvchiga ega."
+            },
+            {
+              "ref": "M12-L-12.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Agar $n$ murakkab bo’lsa, murakkab butun son ta’rifiga ko’ra, uning $1 < a < n$ bo’ladigan $a$ ko’paytuvchisi borligini bilamiz. Demak, musbat butun sonning ko’paytuvchisi ta’rifiga ko’ra, bizda $n = ab$ mavjud, bu yerda $b$ 1 dan katta musbat butun sondir. Biz $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$ ekanligini ko’rsatamiz. Agar $a > \\sqrt{n}$ va $b > \\sqrt{n}$ bo’lsa, u holda $ab > \\sqrt{n} \\cdot \\sqrt{n} = n$ bo’ladi, bu esa ziddiyatdir. Natijada, $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$. $a$ va $b$ larning ikkalasi ham $n$ ning bo’luvchilari bo’lganligi sababli, biz ko’ramizki, $n$ ning $\\sqrt{n}$ dan oshmaydigan musbat bo’luvchisi bor. Bu bo’luvchi yo tub son, yoki arifmetikaning asosiy teoremasiga ko’ra, o’zidan kichikroq tub bo’luvchiga ega. Ikkala holatda ham $n$ soni $\\sqrt{n}$ dan kichik yoki unga teng bo’lgan tub bo’luvchiga ega. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "2-teoremadan kelib chiqadiki, agar butun son uning kvadrat ildizidan kichik yoki unga teng bo’lgan hech qanday tub songa bo’linmasa, u tub son bo’ladi. Bu **sinov bo’lishi** (trial division) deb nomlanuvchi to’g’ridan-to’g’ri (brute-force) algoritmga olib keladi. Sinov bo’lishidan foydalanish uchun biz $n$ ni $\\sqrt{n}$ dan oshmaydigan barcha tub sonlarga bo’lamiz va agar $n$ bu tub sonlarning hech biriga bo’linmasa, u tub son degan xulosaga kelamiz. 3-misolda 101 tub son ekanligini ko’rsatish uchun sinov bo’lishidan foydalanamiz."
+            },
+            {
+              "ref": "M12-L-EX-12.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\n101 tub son ekanligini ko’rsating.\n\n***Yechim:*** $\\sqrt{101}$ dan oshmaydigan yagona tub sonlar bu 2, 3, 5 va 7. 101 soni 2, 3, 5 yoki 7 ga bo’linmaganligi sababli (101 va ushbu butun sonlarning har birining bo’linmasi butun son emas), bundan 101 tub son ekanligi kelib chiqadi. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Har bir butun son tub ko’paytuvchilarga ajralganligi sababli, ushbu tub ko’paytuvchilarga ajratishni topish tartibiga ega bo’lish foydali bo’lar edi. $n$ ning tub ko’paytuvchilarga ajralishini topish masalasini ko’rib chiqing. $n$ ni eng kichik tub son – 2 dan boshlab, ketma-ket tub sonlarga bo’lishdan boshlang. Agar $n$ tub ko’paytuvchiga ega bo’lsa, u holda 2-teoremaga ko’ra $\\sqrt{n}$ dan oshmaydigan $p$ tub ko’paytuvchi topiladi. Shunday qilib, agar $\\sqrt{n}$ dan oshmaydigan hech qanday tub ko’paytuvchi topilmasa, u holda $n$ tub sondir. Aks holda, agar $p$ tub ko’paytuvchi topilsa, $n/p$ ni ko’paytuvchilarga ajratish orqali davom ettiring. E’tibor bering, $n/p$ da $p$ dan kichik tub ko’paytuvchilar yo’q. Yana, agar $n/p$ da $p$ dan katta yoki unga teng bo’lgan va uning kvadrat ildizidan oshmaydigan tub ko’paytuvchi bo’lmasa, u tub sondir. Aks holda, agar uning $q$ tub ko’paytuvchisi bo’lsa, $n/(pq)$ ni ko’paytuvchilarga ajratish orqali davom ettiring. Ushbu jarayon ko’paytuvchilarga ajratish tub songacha qisqarguncha davom ettiriladi. Ushbu jarayon 4-misolda tasvirlangan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S18",
+              "title": "Sinov bo'lishi",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M12-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n7007 ning tub ko’paytuvchilarga ajralishini toping.\n\n***Yechim:*** 7007 ning tub ko’paytuvchilarga ajralishini topish uchun avval 7007 ni 2 dan boshlab ketma-ket tub sonlarga bo’lishni bajaring. 2, 3 va 5 tub sonlarining hech biri 7007 ni bo’lmaydi. Biroq, 7 soni 7007 ni bo’ladi, bunda $7007/7 = 1001$. Keyin, 1001 ni 7 dan boshlab ketma-ket tub sonlarga bo’ling. 7 soni ham 1001 ni bo’lishini darhol ko’rish mumkin, chunki $1001/7 = 143$. 143 ni 7 dan boshlab ketma-ket tub sonlarga bo’lish orqali davom ettiring. 7 soni 143 ni bo’lmasada, 11 soni 143 ni bo’ladi va $143/11 = 13$. 13 tub son bo’lganligi sababli, jarayon yakunlanadi. Bundan kelib chiqadiki, $7007 = 7 \\cdot 1001 = 7 \\cdot 7 \\cdot 143 = 7 \\cdot 7 \\cdot 11 \\cdot 13$. Natijada, 7007 ning tub ko’paytuvchilarga ajralishi $7 \\cdot 7 \\cdot 11 \\cdot 13 = 7^2 \\cdot 11 \\cdot 13$ dir. $\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-10-E1",
+            "M12-ML-10-E2",
+            "M12-ML-10-E3",
+            "M12-ML-10-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Murakkab $n$ ning $\\sqrt n$ dan oshmaydigan tub bo'luvchisi bor (2-teorema). Sinov bo'lishi: $n$ ni $\\sqrt n$ gacha bo'lgan tub sonlarga bo'lamiz; birortasi bo'lmasa — $n$ tub. Kanonik yoyilma: topilgan $p$ ga bo'lib, $n/p$ bilan davom etamiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M12-ML-11",
+      "segment_id": "M12-SEG-11",
+      "order": 11,
+      "title": "Eratosfen g'alviri",
+      "video_only": false,
+      "objective": "Eratosfen g'alviri bilan $n$ dan oshmaydigan barcha tub sonlarni topish va nima uchun $\\sqrt n$ gacha bo'lgan tub sonlarning karralilarini o'chirish yetarli ekanini tushuntirish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "sieve"
+      ],
+      "slide_range": [
+        "M12-S19",
+        "M12-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, 100 dan oshmaydigan murakkab butun sonlar 10 dan oshmaydigan tub ko’paytuvchiga ega bo’lishi kerak. 10 dan kichik yagona tub sonlar 2, 3, 5 va 7 bo’lganligi sababli, 100 dan oshmaydigan tub sonlar bu ushbu to’rtta tub son hamda 1 dan katta va 100 dan oshmaydigan, 2, 3, 5 yoki 7 ning hech biriga bo’linmaydigan musbat butun sonlardir."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**Eratosfen g’alviri** belgilangan musbat butun sondan oshmaydigan barcha tub sonlarni topish uchun ishlatiladi. Masalan, 100 dan oshmaydigan tub sonlarni topish uchun quyidagi jarayondan foydalaniladi. Biz 1 dan 100 gacha bo’lgan barcha butun sonlar ro’yxatidan boshlaymiz. Elash (g’alvirdan o’tkazish) jarayonini boshlash uchun 2 ga bo’linadigan, 2 ning o’zidan boshqa butun sonlar o’chiriladi. 3 soni 2 dan keyin qolgan birinchi butun son bo’lganligi sababli, 3 ga bo’linadigan, 3 ning o’zidan boshqa barcha butun sonlar o’chiriladi. 5 soni 3 dan keyin qolgan keyingi butun son bo’lganligi sababli, 5 ga bo’linadigan, 5 ning o’zidan boshqa butun sonlar o’chiriladi. Qolgan keyingi butun son 7 dir, shuning uchun 7 dan tashqari 7 ga bo’linadigan butun sonlar o’chiriladi. 100 dan oshmaydigan barcha murakkab butun sonlar 2, 3, 5 yoki 7 ga bo’linganligi sababli, 1 dan tashqari barcha qolgan butun sonlar tubdir. 1-jadvalda, panellar har bir bosqichda o’chirilgan butun sonlarni ko’rsatadi, bu yerda 2 dan tashqari 2 ga bo’linadigan har bir butun son birinchi panelda tagiga chizilgan, 3 dan tashqari 3 ga bo’linadigan har bir butun son ikkinchi panelda tagiga chizilgan, 5 dan tashqari 5 ga bo’linadigan har bir butun son uchinchi panelda tagiga chizilgan va 7 dan tashqari 7 ga bo’linadigan har bir butun son to’rtinchi panelda tagiga chizilgan. Tagiga chizilmagan butun sonlar 100 dan oshmaydigan tub sonlardir. Biz 100 dan kichik tub sonlar 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 va 97 ekanligi haqida xulosaga kelamiz."
+            },
+            {
+              "ref": "M12-L-TAB-12.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 12.2.1: Eratosfen g’alviri.*\n\n| ***2 dan tashqari 2 ga bo’linadigan butun sonlar tagiga chiziladi.*** |                  |           |                  |                  |                  |           |                  |           |                         |               ***3 dan tashqari 3 ga bo’linadigan butun sonlar tagiga chiziladi.***               |                         |                  |                         |                  |                  |           |                  |           |                         |\n|:---------------------------------------------------------------------:|:----------------:|:---------:|:----------------:|:----------------:|:----------------:|:---------:|:----------------:|:---------:|:-----------------------:|:-------------------------------------------------------------------------------------------------:|:-----------------------:|:----------------:|:-----------------------:|:----------------:|:----------------:|:---------:|:----------------:|:---------:|:-----------------------:|\n|                                   1                                   |        2         |     3     |     <u>4</u>     |        5         |     <u>6</u>     |     7     |     <u>8</u>     |     9     |        <u>10</u>        |                                                 1                                                 |            2            |        3         |        <u>4</u>         |        5         | <u><u>6</u></u>  |     7     |     <u>8</u>     | <u>9</u>  |        <u>10</u>        |\n|                                  11                                   |    <u>12</u>     |    13     |    <u>14</u>     |        15        |    <u>16</u>     |    17     |    <u>18</u>     |    19     |        <u>20</u>        |                                                11                                                 |    <u><u>12</u></u>     |        13        |        <u>14</u>        |    <u>15</u>     |    <u>16</u>     |    17     | <u><u>18</u></u> |    19     |        <u>20</u>        |\n|                                  21                                   |    <u>22</u>     |    23     |    <u>24</u>     |        25        |    <u>26</u>     |    27     |    <u>28</u>     |    29     |        <u>30</u>        |                                             <u>21</u>                                             |        <u>22</u>        |        23        |    <u><u>24</u></u>     |        25        |    <u>26</u>     | <u>27</u> |    <u>28</u>     |    29     |    <u><u>30</u></u>     |\n|                                  31                                   |    <u>32</u>     |    33     |    <u>34</u>     |        35        |    <u>36</u>     |    37     |    <u>38</u>     |    39     |        <u>40</u>        |                                                31                                                 |        <u>32</u>        |    <u>33</u>     |        <u>34</u>        |        35        | <u><u>36</u></u> |    37     |    <u>38</u>     | <u>39</u> |        <u>40</u>        |\n|                                  41                                   |    <u>42</u>     |    43     |    <u>44</u>     |        45        |    <u>46</u>     |    47     |    <u>48</u>     |    49     |        <u>50</u>        |                                                41                                                 |    <u><u>42</u></u>     |        43        |        <u>44</u>        |    <u>45</u>     |    <u>46</u>     |    47     | <u><u>48</u></u> |    49     |        <u>50</u>        |\n|                                  51                                   |    <u>52</u>     |    53     |    <u>54</u>     |        55        |    <u>56</u>     |    57     |    <u>58</u>     |    59     |        <u>60</u>        |                                             <u>51</u>                                             |        <u>52</u>        |        53        |    <u><u>54</u></u>     |        55        |    <u>56</u>     | <u>57</u> |    <u>58</u>     |    59     |    <u><u>60</u></u>     |\n|                                  61                                   |    <u>62</u>     |    63     |    <u>64</u>     |        65        |    <u>66</u>     |    67     |    <u>68</u>     |    69     |        <u>70</u>        |                                                61                                                 |        <u>62</u>        |    <u>63</u>     |        <u>64</u>        |        65        | <u><u>66</u></u> |    67     |    <u>68</u>     | <u>69</u> |        <u>70</u>        |\n|                                  71                                   |    <u>72</u>     |    73     |    <u>74</u>     |        75        |    <u>76</u>     |    77     |    <u>78</u>     |    79     |        <u>80</u>        |                                                71                                                 |    <u><u>72</u></u>     |        73        |        <u>74</u>        |    <u>75</u>     |    <u>76</u>     |    77     | <u><u>78</u></u> |    79     |        <u>80</u>        |\n|                                  81                                   |    <u>82</u>     |    83     |    <u>84</u>     |        85        |    <u>86</u>     |    87     |    <u>88</u>     |    89     |        <u>90</u>        |                                             <u>81</u>                                             |        <u>82</u>        |        83        |    <u><u>84</u></u>     |        85        |    <u>86</u>     | <u>87</u> |    <u>88</u>     |    89     |    <u><u>90</u></u>     |\n|                                  91                                   |    <u>92</u>     |    93     |    <u>94</u>     |        95        |    <u>96</u>     |    97     |    <u>98</u>     |    99     |       <u>100</u>        |                                                91                                                 |        <u>92</u>        |    <u>93</u>     |        <u>94</u>        |        95        | <u><u>96</u></u> |    97     |    <u>98</u>     | <u>99</u> |       <u>100</u>        |\n| ***5 dan tashqari 5 ga bo’linadigan butun sonlar tagiga chiziladi.*** |                  |           |                  |                  |                  |           |                  |           |                         | ***7 dan tashqari 7 ga bo’linadigan butun sonlar tagiga chiziladi; rangli butun sonlar tubdir.*** |                         |                  |                         |                  |                  |           |                  |           |                         |\n|                                   1                                   |        2         |     3     |     <u>4</u>     |        5         | <u><u>6</u></u>  |     7     |     <u>8</u>     | <u>9</u>  |    <u><u>10</u></u>     |                                                 1                                                 |            2            |        3         |        <u>4</u>         |        5         | <u><u>6</u></u>  |     7     |     <u>8</u>     | <u>9</u>  |    <u><u>10</u></u>     |\n|                                  11                                   | <u><u>12</u></u> |    13     |    <u>14</u>     | <u><u>15</u></u> |    <u>16</u>     |    17     | <u><u>18</u></u> |    19     |    <u><u>20</u></u>     |                                                11                                                 |    <u><u>12</u></u>     |        13        |    <u><u>14</u></u>     | <u><u>15</u></u> |    <u>16</u>     |    17     | <u><u>18</u></u> |    19     |    <u><u>20</u></u>     |\n|                               <u>21</u>                               |    <u>22</u>     |    23     | <u><u>24</u></u> |    <u>25</u>     |    <u>26</u>     | <u>27</u> |    <u>28</u>     |    29     | <u><u><u>30</u></u></u> |                                         <u><u>21</u></u>                                          |        <u>22</u>        |        23        |    <u><u>24</u></u>     |    <u>25</u>     |    <u>26</u>     | <u>27</u> | <u><u>28</u></u> |    29     | <u><u><u>30</u></u></u> |\n|                                  31                                   |    <u>32</u>     | <u>33</u> |    <u>34</u>     |    <u>35</u>     | <u><u>36</u></u> |    37     |    <u>38</u>     | <u>39</u> |    <u><u>40</u></u>     |                                                31                                                 |        <u>32</u>        |    <u>33</u>     |        <u>34</u>        | <u><u>35</u></u> | <u><u>36</u></u> |    37     |    <u>38</u>     | <u>39</u> |    <u><u>40</u></u>     |\n|                                  41                                   | <u><u>42</u></u> |    43     |    <u>44</u>     | <u><u>45</u></u> |    <u>46</u>     |    47     | <u><u>48</u></u> |    49     |    <u><u>50</u></u>     |                                                41                                                 | <u><u><u>42</u></u></u> |        43        |        <u>44</u>        | <u><u>45</u></u> |    <u>46</u>     |    47     | <u><u>48</u></u> | <u>49</u> |    <u><u>50</u></u>     |\n|                               <u>51</u>                               |    <u>52</u>     |    53     | <u><u>54</u></u> |    <u>55</u>     |    <u>56</u>     | <u>57</u> |    <u>58</u>     |    59     | <u><u><u>60</u></u></u> |                                             <u>51</u>                                             |        <u>52</u>        |        53        |    <u><u>54</u></u>     |    <u>55</u>     |    <u>56</u>     | <u>57</u> |    <u>58</u>     |    59     | <u><u><u>60</u></u></u> |\n|                                  61                                   |    <u>62</u>     | <u>63</u> |    <u>64</u>     |    <u>65</u>     | <u><u>66</u></u> |    67     |    <u>68</u>     | <u>69</u> |    <u><u>70</u></u>     |                                                61                                                 |        <u>62</u>        | <u><u>63</u></u> |        <u>64</u>        |    <u>65</u>     | <u><u>66</u></u> |    67     |    <u>68</u>     | <u>69</u> | <u><u><u>70</u></u></u> |\n|                                  71                                   | <u><u>72</u></u> |    73     |    <u>74</u>     | <u><u>75</u></u> |    <u>76</u>     |    77     | <u><u>78</u></u> |    79     |    <u><u>80</u></u>     |                                                71                                                 |    <u><u>72</u></u>     |        73        |        <u>74</u>        | <u><u>75</u></u> |    <u>76</u>     | <u>77</u> | <u><u>78</u></u> |    79     |    <u><u>80</u></u>     |\n|                               <u>81</u>                               |    <u>82</u>     |    83     | <u><u>84</u></u> |    <u>85</u>     |    <u>86</u>     | <u>87</u> |    <u>88</u>     |    89     | <u><u><u>90</u></u></u> |                                             <u>81</u>                                             |        <u>82</u>        |        83        | <u><u><u>84</u></u></u> |    <u>85</u>     |    <u>86</u>     | <u>87</u> |    <u>88</u>     |    89     | <u><u><u>90</u></u></u> |\n|                                  91                                   |    <u>92</u>     | <u>93</u> |    <u>94</u>     |    <u>95</u>     | <u><u>96</u></u> |    97     |    <u>98</u>     | <u>99</u> |    <u><u>100</u></u>    |                                             <u>91</u>                                             |        <u>92</u>        |    <u>93</u>     |        <u>94</u>        |    <u>95</u>     | <u><u>96</u></u> |    97     | <u><u>98</u></u> | <u>99</u> |    <u><u>100</u></u>    |"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**ERATOSFEN (mil. avv. 276 – mil. avv. 194)**"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ma’lumki, Eratosfen Misrdan g’arbdagi Yunoniston mustamlakasi Kirenada tug’ilgan va Afinadagi Platon akademiyasida ta’lim olgan. Shuningdek, bizga ma’lumki, shoh Ptolemey II Eratosfenni o’g’liga ustozlik qilish uchun Iskandariyaga taklif qilgan va keyinchalik Eratosfen qadimgi donolikning markaziy ombori bo’lgan mashhur Iskandariya kutubxonasida bosh kutubxonachi bo’lgan. Eratosfen juda ko’p qirrali olim bo’lib, matematika, geografiya, astronomiya, tarix, falsafa va adabiy tanqidga oid asarlar yozgan. Matematikadagi ishlaridan tashqari, u eng ko’p qadimgi tarix xronologiyasi va yer o’lchamini mashhur o’lchashi bilan tanilgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S19",
+              "title": "Eratosfen g'alviri",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M12-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-11-E1",
+            "M12-ML-11-E2",
+            "M12-ML-11-E3",
+            "M12-ML-11-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Eratosfen g'alviri: $2, \\dots, n$ ni yozamiz; eng kichik o'chirilmagan $p$ — tub, uning $p^2$ dan boshlab karralilarini o'chiramiz; $p^2 > n$ bo'lganda qolgan sonlar — $n$ dan oshmaydigan barcha tub sonlar (100 gacha 25 ta)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-12"
+        }
+      ],
+      "notes_for_reviewers": "S19 dagi g'alvir rasmi va Eratosfen portreti fayllari yo'q (M12-GAP-01); M12-IC-05 g'alvirni qadamma-qadam chizadi. Biografiya ma'ruzadan olindi."
+    },
+    {
+      "id": "M12-ML-12",
+      "segment_id": "M12-SEG-12",
+      "order": 12,
+      "title": "Tub sonlar cheksiz ko'p; Mersenn sonlari",
+      "video_only": false,
+      "objective": "Tub sonlar cheksizligining Yevklid isbotini (teskarisidan faraz qilish, $Q = p_1 \\cdots p_n + 1$) tushunish va Mersenn sonlari $2^p - 1$ bilan tanishish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "infinitude_primes",
+        "mersenne"
+      ],
+      "slide_range": [
+        "M12-S20",
+        "M12-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**TUB SONLARNING CHEKSIZLIGI** Cheksiz ko’p tub sonlar mavjudligi uzoq vaqtdan beri ma’lum. Bu shuni anglatadiki, qachonki $p_1, p_2, \\dots, p_n$ eng kichik $n$ ta tub son bo’lsa ham, ro’yxatda bo’lmagan kattaroq tub son doimo mavjud bo’ladi. Biz bu faktni Yevklid o’zining mashhur *Negizlar* matematik asarida keltirgan isbotdan foydalanib isbotlaymiz. Ushbu oddiy, ammo nafis isbot ko’plab matematiklar tomonidan matematikadagi eng go’zal isbotlardan biri deb hisoblanadi. Bu *KITOBLARDAN isbotlar* (M. Aigner, G. Ziegler) kitobida keltirilgan birinchi isbot bo’lib, u yerda KITOB afsonaviy matematik Pol Erdyosh (Paul Erdős) Xudo tomonidan saqlanadi deb da’vo qilgan mukammal isbotlarning xayoliy to’plamini anglatadi. Aytgancha, tub sonlarning cheksiz ekanligi haqida juda ko’p turli xil isbotlar mavjud va ajablanarlisi shundaki, tez-tez yangilari nashr etilib turadi."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-TEOREMA** Cheksiz ko’p tub sonlar mavjud."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Biz bu teoremani teskarisidan faraz qilib isbotlaymiz. Faraz qilaylik, faqatgina chekli sondagi $p_1, p_2, \\dots, p_n$ tub sonlar mavjud bo’lsin. Faraz qilaylik, $$Q = p_1 p_2 \\dots p_n + 1.$$ Arifmetikaning asosiy teoremasiga ko’ra, $Q$ tub son bo’ladi yoki u ikkita va undan ortiq tub sonlarning ko’paytmasi sifatida yozilishi mumkin. Biroq, $p_j$ tub sonlarning hech biri $Q$ ni bo’lmaydi, chunki agar $p_j \\mid Q$ bo’lsa, u holda $p_j$ soni $Q - p_1 p_2 \\dots p_n = 1$ ni bo’ladi. Demak, $p_1, p_2, \\dots, p_n$ ro’yxatida bo’lmagan tub son mavjud. Bu tub son yo $Q$ ning o’zi (agar u tub bo’lsa), yoki $Q$ ning tub ko’paytuvchisidir. Bu ziddiyatdir, chunki biz barcha tub sonlarni ro’yxatga kiritdik deb faraz qilgan edik. Natijada, cheksiz ko’p tub sonlar mavjud ekanligi kelib chiqadi. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma**:* E’tibor bering, ushbu isbotda biz $Q$ ni tub son deb ta’kidla*maymiz*! Bundan tashqari, ushbu isbotda biz har qanday $n$ ta tub son berilganda, ushbu ro’yxatda bo’lmagan tub son mavjudligining nokonstruktiv isbotini (nonconstructive existence proof) berdik. Bu isbot konstruktiv bo’lishi uchun biz $n$ ta tub sondan iborat asl ro’yxatimizda bo’lmagan tub sonni aniq ko’rsatishimiz kerak edi."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Cheksiz ko’p tub sonlar mavjud bo’lganligi sababli, har qanday musbat butun son berilganda, bu butun sondan kattaroq tub sonlar mavjud bo’ladi. Kattaroq va kattaroq tub sonlarni kashf etish izlanishlari davom etmoqda; deyarli so’nggi 300 yil davomida ma’lum bo’lgan eng katta tub son $2^p - 1$ maxsus ko’rinishdagi butun son bo’lib kelgan, bu yerda $p$ ham tub son. (E’tibor bering, agar $n$ tub son bo’lmasa, $2^n - 1$ tub son bo’la olmaydi; 9-mashqqa qarang.) Bunday tub sonlar o’n yettinchi asrda ularni o’rgangan fransuz rohibi Marin Mersenn nomiga **Mersenn tub sonlari** deb ataladi. Ma’lum bo’lgan eng katta tub son odatda Mersenn tub soni bo’lishining sababi shundaki, $2^p - 1$ ning tub ekanligini aniqlash uchun Lukas–Lemer testi (Lucas–Lehmer test) deb nomlanuvchi o’ta samarali test mavjud. Bundan tashqari, hozirgi vaqtda ushbu yoki boshqa ma’lum maxsus shakllarga ega bo’lmagan sonlarning tub ekanligini aniqlash uchun ularni tezkorlik bilan tekshirishning iloji yo’q."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Kompyuterlar ixtiro qilingandan beri Mersenn tub sonlarini topishdagi muvaffaqiyatlar barqaror ravishda davom etmoqda. 2018-yil boshiga kelib, 50 ta Mersenn tub soni ma’lum bo’lib, ulardan 19 tasi 1990-yildan beri topilgan. Ma’lum bo’lgan eng katta Mersenn tub soni (yana 2018-yil boshidagi holatga ko’ra) $2^{77\\,232\\,917} - 1$ bo’lib, o’nlik yozuvda 23 249 425 ta raqamdan iborat sondir."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**MARIN MERSENN (1588 – 1648)**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S20",
+              "title": "Tub sonlar cheksiz ko'p",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M12-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-12-E1",
+            "M12-ML-12-E2",
+            "M12-ML-12-E3",
+            "M12-ML-12-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Tub sonlar cheksiz ko'p: faqat $p_1, \\dots, p_n$ bor deb faraz qilsak, $Q = p_1 \\cdots p_n + 1$ ning tub bo'luvchisi ro'yxatda bo'lolmaydi. $Q$ ning o'zi tub bo'lishi shart emas. $2^p - 1$ ko'rinishidagi tub sonlar — Mersenn tub sonlari; $n$ tub bo'lmasa, $2^n - 1$ ham tub emas."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruzaning 5-misoli va S20 dagi Mersenn sonlari ro'yxati video-slayddagi savolga mos keladi, shuning uchun bu yerda alohida misol sifatida berilmaydi. Mersenn portreti fayli yo'q (M12-GAP-01)."
+    },
+    {
+      "id": "M12-ML-13",
+      "segment_id": "M12-SEG-13",
+      "order": 13,
+      "title": "Tub sonlarning taqsimlanishi",
+      "video_only": false,
+      "objective": "Tub son haqidagi teoremani ($\\pi(x)$ va $x / \\ln x$ nisbati 1 ga intiladi) va undan kelib chiqadigan „tasodifiy son tub bo'lish ehtimoli $\\approx 1/\\ln n$” bahosini tushunish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "prime_number_theorem"
+      ],
+      "slide_range": [
+        "M12-S21",
+        "M12-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**TUB SONLARNING TAQSIMLANISHI** 3-teorema bizga cheksiz ko’p tub sonlar mavjudligini aytadi. Biroq, musbat $x$ sonidan kichik bo’lgan nechta tub son mavjud? Bu savol ko’p yillar davomida matematiklarni qiziqtirib kelgan; o’n sakkizinchi asrning oxirida matematiklar tub sonlarning taqsimlanishi bo’yicha dalillar to’plash uchun tub sonlarning katta jadvallarini tuzdilar. Ushbu dalillardan foydalanib, o’sha davrning buyuk matematiklari, shu jumladan Gauss va Lejandr, 4-teoremani faraz qildilar, ammo isbotlamadilar."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**4-TEOREMA** **TUB SON HAQIDAGI TEOREMA** $x$ dan oshmaydigan tub sonlar soni bo’lgan $\\pi(x)$ ning $x/\\ln x$ ga nisbati $x$ cheksiz o’sganda 1 ga yaqinlashadi. (Bu yerda $\\ln x$ $x$ ning natural logarifmidir.)"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Tub son haqidagi teorema birinchi marta 1896-yilda fransuz matematigi Jak Adamar (Jacques Hadamard) va belgiyalik matematik Sharl-Jan-Gyustav-Nikolya de la Valle-Pussen (Charles-Jean-Gustave-Nicholas de la Vallée-Poussin) tomonidan kompleks o’zgaruvchilar nazariyasidan foydalangan holda isbotlangan. Kompleks o’zgaruvchilardan foydalanmaydigan isbotlar topilgan bo’lsa-da, tub son haqidagi teoremaning barcha ma’lum isbotlari ancha murakkab. Tub son haqidagi teoremaning ko’plab takomillashtirilgan variantlari isbotlangan, ularning ko’pchiligi $\\pi(x)$ ni $x/\\ln x$ bilan baholashda yo’l qo’yilgan xatolikni tuzatishga va $\\pi(x)$ ni boshqa funksiyalar bilan baholashga qaratilgan. Ushbu o’rganish sohasida ko’plab hal qilinmagan savollar saqlanib qolmoqda."
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "2-jadvalda $x = 10^n$ ($3 \\le n \\le 10$) bo’lganda $\\pi(x)$, $x/\\ln x$ va ularning nisbati ko’rsatilgan. $x$ ning borib-bora kattalashib boruvchi qiymatlari uchun $\\pi(x)$ ni hisoblashga juda katta kuch sarflangan. 2017-yil oxiriga kelib, $n \\le 26$ bo’lgan barcha musbat butun $n$ sonlari uchun $10^n$ dan kichik yoki unga teng bo’lgan tub sonlar soni aniqlangan. Xususan, ma’lumki, $$\\pi(10^{26}) = 1\\,699\\,246\\,750\\,872\\,437\\,141\\,327\\,603,$$ eng yaqin butun songacha $$\\pi(10^{26}) - (10^{26} / \\ln 10^{26}) = 28\\,883\\,358\\,936\\,853\\,188\\,823\\,261,$$"
+            },
+            {
+              "ref": "M12-L-TAB-12.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 12.2.2: $\\pi(x)$ ni $x/\\ln x$ orqali baholash.*\n\n|    $x$    |    $\\pi(x)$ |     $x/\\ln x$ | $\\pi(x)/(x/\\ln x)$ |\n|:---------:|------------:|--------------:|:------------------:|\n|  $10^3$   |         168 |         144,8 |       1,161        |\n|  $10^4$   |        1229 |        1085,7 |       1,132        |\n|  $10^5$   |        9592 |        8685,9 |       1,104        |\n|  $10^6$   |      78 498 |      72 382,4 |       1,084        |\n|  $10^7$   |     664 579 |     620 420,7 |       1,071        |\n|  $10^8$   |   5 761 455 |   5 428 681,0 |       1,061        |\n|  $10^9$   |  50 847 534 |  48 254 942,4 |       1,054        |\n| $10^{10}$ | 455 052 512 | 434 294 481,9 |       1,048        |"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz tasodifiy tanlangan sonning tub bo’lish ehtimolini baholash uchun tub son haqidagi teoremadan foydalanishimiz mumkin. Tub son haqidagi teorema bizga $x$ dan oshmaydigan tub sonlar sonini $x/\\ln x$ orqali taqriban hisoblash mumkinligini aytadi. Natijada, $n$ dan kichik tasodifiy tanlangan musbat butun sonning tub bo’lish ehtimoli taxminan $(n/\\ln n)/n = 1/\\ln n$ ga teng. Ba’zida bizga ma’lum bir raqamlar soniga ega bo’lgan tub sonni topish kerak bo’ladi. Biz tub songa duch kelgunimizcha ma’lum bir raqamlar soniga ega bo’lgan nechta butun sonni tanlashimiz kerakligi haqida taxminiy bahoga ega bo’lishni xohlaymiz. Tub son haqidagi teorema va matematik analizdan foydalanib, $n$ butun sonining tub bo’lish ehtimoli ham taxminan $1/\\ln n$ ga teng ekanligini ko’rsatish mumkin. Masalan, $10^{1000}$ atrofidagi butun sonning tub bo’lish ehtimoli taxminan $1/\\ln 10^{1000}$ ga teng, bu esa taxminan $1/2300$ ni tashkil qiladi. (E’tibor bering, agar biz faqat toq sonlarni tanlasak, tub son topish imkoniyatimizni ikki baravar oshiramiz.)"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**SHARL-JAN DE LA VALLE-PUSSEN (1866 – 1962)**"
+            },
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**JAK ADAMAR (1865 – 1963)**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S21",
+              "title": "Tub sonlarning taqsimlanishi",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M12-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\lim_{x \\to \\infty} \\frac{\\pi(x)}{x / \\ln x} = 1",
+              "label": "Tub son haqidagi teorema (4-teorema)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-13-E1",
+            "M12-ML-13-E2",
+            "M12-ML-13-E3",
+            "M12-ML-13-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\pi(x)$ — $x$ dan oshmaydigan tub sonlar soni. Tub son haqidagi teorema (Adamar, de la Valle-Pussen, 1896): $\\pi(x)/(x/\\ln x) \\to 1$. Natija: $n$ atrofidagi tasodifiy son taxminan $1/\\ln n$ ehtimol bilan tub."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "S21 dagi „300 xonali tub sonni topish uchun ≈ 700 ta sonni tekshirish” bahosi slayd asosida ($\\ln 10^{300} \\approx 691$). Portretlar fayli yo'q (M12-GAP-01)."
+    },
+    {
+      "id": "M12-ML-14",
+      "segment_id": "M12-SEG-14",
+      "order": 14,
+      "title": "Farazlar va ochiq muammolar",
+      "video_only": false,
+      "objective": "Tub sonlar haqidagi mashhur farazlarni (barcha qiymatlari tub ko'phad, Goldbax, $n^2 + 1$, egizak tub sonlar) bilish va bir nechta misol faraz isboti emasligini kontrmisol bilan ko'rsatish.",
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [
+        "conjectures"
+      ],
+      "slide_range": [
+        "M12-S22",
+        "M12-S22"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**TUB SONLAR VA ARIFMETIK PROGRESSIYALAR** Har bir toq butun son $4k + 1$ yoki $4k + 3$ ($k = 1, 2, \\dots$) arifmetik progressiyalardan birida yotadi. Cheksiz ko’p tub sonlar mavjudligini bilganimiz uchun, biz ushbu ikkala arifmetik progressiyada ham cheksiz ko’p tub sonlar bormi deb so’rashimiz mumkin. 5, 13, 17, 29, 37, 41, $\\dots$ tub sonlar $4k + 1$ arifmetik progressiyada yotadi; 3, 7, 11, 19, 23, 31, 43, $\\dots$ tub sonlar esa $4k + 3$ arifmetik progressiyada yotadi. Dalillarga qarash shuni ko’rsatadiki, ikkala progressiyada ham cheksiz ko’p tub sonlar bo’lishi mumkin. Xo’sh, hech bir 1 dan katta butun son $a$ va $b$ larning ikkalasini ham bo’lmaydigan, $ak + b$ ($k = 1, 2, \\dots$) ko’rinishidagi boshqa arifmetik progressiyalar haqida nima deyish mumkin? Ularda cheksiz ko’p tub sonlar mavjudmi? Bu savolga nemis matematigi G. Lejeune Dirichlet (G. Lejeune Dirixle) javob berdi, u bunday arifmetik progressiyalarning har birida cheksiz ko’p tub sonlar mavjudligini isbotladi. Uning isboti va keyinchalik topilgan barcha isbotlar ushbu kurs doirasidan tashqaridadir. Biroq, ushbu kursda o’rganilgan g’oyalardan foydalanib Dirixle teoremasining maxsus holatlarini isbotlash mumkin. Masalan, 54 va 55-mashqlarda $k$ musbat butun son bo’lganda $3k + 2$ va $4k + 3$ arifmetik progressiyalarida cheksiz ko’p tub sonlar mavjudligini isbotlash so’raladi. (Ushbu mashqlarning har biri uchun ko’rsatma isbot uchun kerak bo’ladigan asosiy g’oyani taqdim etadi.)"
+            },
+            {
+              "ref": "M12-L-12.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Sonlar nazariyasi farazlarni shakllantirish oson bo’lgan, ammo ularning ba’zilarini isbotlash qiyin bo’lgan va boshqalari ko’p yillar davomida ochiq muammo bo’lib qolgan fan sifatida tanilgan. Biz sonlar nazariyasidagi ba’zi farazlarni tavsiflaymiz va ularning holatini 6–9 misollarda muhokama qilamiz."
+            },
+            {
+              "ref": "M12-L-EX-12.2-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\n**Goldbax farazi** 1742-yilda Kristian Goldbax Leonard Eylerga yozgan maktubida har bir toq butun son $n, n > 5$, uchta tub sonning yig’indisi degan farazni ilgari surdi. Eyler bu faraz har bir juft butun son $n, n > 2$, ikkita tub sonning yig’indisidir, degan farazga ekvivalent ekanligini javob qildi. Har bir juft butun son $n, n > 2$, ikkita tub sonning yig’indisidir, degan faraz endi **Goldbax farazi** deb ataladi. Biz bu farazni kichik juft sonlar uchun tekshirishimiz mumkin. Masalan, $4 = 2 + 2, 6 = 3 + 3, 8 = 5 + 3, 10 = 7 + 3, 12 = 7 + 5$ va hokazo.\n\nGoldbax farazi kompyuterlar paydo bo’lishidan oldin milliongacha bo’lgan sonlar uchun qo’lda hisoblashlar orqali tasdiqlangan. Kompyuterlar yordamida uni o’ta katta sonlar uchun tekshirish mumkin. 2018-yil boshidagi holatga ko’ra, faraz $4 \\cdot 10^{18}$ gacha bo’lgan barcha musbat juft butun sonlar uchun tekshirilgan.\n\nGoldbax farazining hech qanday isboti topilmagan bo’lsa-da, ko’pchilik matematiklar uning to’g’ri ekanligiga ishonishadi. Analitik sonlar nazariyasining ushbu kurs doirasidan ancha chetga chiqadigan murakkab usullaridan foydalangan holda, Goldbax farazidan kuchsizroq bo’lgan natijalarni o’rnatuvchi bir nechta teoremalar isbotlangan. Bular orasida 2 dan katta bo’lgan har qanday juft butun son ko’pi bilan oltita tub sonning yig’indisiga tengligi (1995-yilda O. Ramare tomonidan isbotlangan) va har bir yetarlicha katta musbat butun son bitta tub son hamda yo tub, yoki ikkita tub sonning ko’paytmasiga teng bo’lgan sonning yig’indisi ekanligi (1966-yilda J. R. Chen tomonidan isbotlangan) haqidagi natijalar bor. Ehtimol, Goldbax farazi unchalik uzoq bo’lmagan kelajakda hal qilinar. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-EX-12.2-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n**Egizak tub sonlar farazi** **Egizak tub sonlar** — bu bir-biridan 2 ga farq qiladigan tub sonlar juftliklari, masalan, 3 va 5, 5 va 7, 11 va 13, 17 va 19 hamda 4967 va 4969. Egizak tub sonlar farazi ta’kidlaydiki, cheksiz ko’p egizak tub sonlar mavjud. Egizak tub sonlarga oid isbotlangan eng kuchli natija shuki, $p$ va $p + 2$ ko’rinishidagi cheksiz ko’p juftliklar mavjud, bu yerda $p$ tub son va $p + 2$ tub son yoki ikkita tub sonning ko’paytmasidir (1966-yilda J. R. Chen tomonidan isbotlangan).\n\nEgizak tub sonlar bo’yicha jahon rekordi 2018-yil boshidagi holatga ko’ra, $388\\,342$ ta o’nlik raqamdan iborat bo’lgan $2\\,996\\,863\\,034\\,895 \\cdot 2^{1\\,290\\,000} \\pm 1$ sonlaridan iborat.\n\n$P(n)$ orasi aynan $n$ ga farq qiluvchi cheksiz ko’p tub sonlar juftliklari mavjudligi haqidagi tasdiq bo’lsin. Egizak tub sonlar farazi $P(2)$ ning to’g’riligi haqidagi tasdiqdir. Egizak tub sonlar farazi ustida ishlayotgan matematiklar *chegaralangan oraliq farazi* deb nomlanuvchi kuchsizroq farazni ishlab chiqdilar, unga ko’ra $P(N)$ to’g’ri bo’ladigan $N$ butun soni mavjud. 2013-yilda Nyu-Xempshir universitetining (University of New Hampshire) 50 yoshli professori, 2001-yildan beri birorta ham maqola nashr etmagan Yitang Chjan (Yitang Zhang) chegaralangan oraliq farazini isbotlaganida matematiklar jamoasi hayratda qoldi. Xususan, u $P(N)$ to’g’ri bo’ladigan $N < 70\\,000\\,000$ butun son mavjudligini ko’rsatdi. Terens Tao (Terrance Tao) kabi matematiklardan iborat jamoa $P(N)$ to’g’ri bo’ladigan $N \\le 246$ butun son mavjudligini ko’rsatish orqali Chjan chegarasini pasaytirdi. Bundan tashqari, ular agar ma’lum bir faraz to’g’ri bo’lsa, $N \\le 6$ ekanligini ko’rsatish mumkinligini va bu Chjan tomonidan kiritilgan usullar yordamida isbotlanishi mumkin bo’lgan eng yaxshi taqribiy baho ekanligini ko’rsatdilar. $\\blacktriangleleft$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S22",
+              "title": "Farazlar va ochiq muammolar",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M12-S22.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\nBarcha musbat butun $n$ sonlari uchun $f(n)$ tub son bo’ladigan $f(n)$ funksiyaga ega bo’lish foydali bo’lar edi. Agar bizda bunday funksiya bo’lganida edi, biz kriptografiya va boshqa ilovalarda foydalanish uchun katta tub sonlarni topishimiz mumkin edi. Bunday funksiyani izlashda biz ba’zi matematiklar bir necha yuz yillar oldin qilganidek, turli xil ko’phadli funksiyalarni tekshirib ko’rishimiz mumkin. Ko’p hisob-kitoblardan so’ng biz duch kelishimiz mumkin $f(n) = n^2 - n + 41$ ko’phad. Ushbu ko’phad shunday qiziqarli xossaga egaki, 40 dan oshmaydigan barcha musbat butun $n$ sonlari uchun $f(n)$ tub son bo’ladi. [Bizda $f(1) = 41, f(2) = 43, f(3) = 47, f(4) = 53$ va hokazo.] Bu bizni barcha musbat butun $n$ sonlari uchun $f(n)$ tub son degan farazga olib kelishi mumkin. Biz bu farazni hal qila olamizmi?\n\n**TERENS TAO (1975-yilda tug’ilgan)**\n\nTao Avstraliyada tug’ilgan. Uning otasi pediatr, onasi esa Gonkongdagi o’rta maktabda matematika o’qituvchisi bo’lgan. Tao vunderkind (yosh daho) edi, ikki yoshida o’z-o’ziga arifmetikani o’rgatgan. 10 yoshida u Xalqaro Matematika Olimpiadasida (XMO) eng yosh ishtirokchiga aylandi; 13 yoshida u XMO oltin medalini qo’lga kiritdi. Tao 17 yoshida bakalavr va magistr darajalarini oldi hamda Prinstonda aspiranturada o’qishni boshlab, uch yil ichida Ph.D. darajasini oldi. 1996-yilda u UCLA fakultet a’zosi bo’ldi va u yerda hanuzgacha ishlashda davom etmoqda.\n\nTao o’ta ko’p qirrali; u turli sohalardagi, jumladan garmonik analiz, xususiy hosilali differensial tenglamalar, sonlar nazariyasi va kombinatorika sohasidagi masalalar ustida ishlashdan zavqlanadi. Uning turli masalalar bo’yicha siljishlarni muhokama qiladigan blogini o’qib, uning ishini kuzatib borishingiz mumkin. Uning eng mashhur natijasi bu tub sonlarning ixtiyoriy uzunlikdagi arifmetik progressiyalari mavjudligini aytuvchi Grin-Tao teoremasidir. Tao matematikaning tatbiqiy sohalariga ham muhim hissa qo’shdi, masalan, eng kam axborot yordamida raqamli tasvirlarni qayta tiklash usulini ishlab chiqdi.\n\nTao matematiklar orasida ajoyib obro’ga ega; u matematikadagi tadqiqotchilar uchun o’ziga xos Mr. Fix-It (hamma narsani tuzatuvchi usta) ga aylangan. O’zi ham yosh daho bo’lgan mashhur matematik Charlz Fefferman shunday degan: “agar siz biror masalada to’xtab qolsangiz, bitta chiqish yo’li bu Terens Taoni qiziqtirishdir.” Tao o’zining tadqiqot ishlari va ko’plab matematik masalalarni juda batafsil tasvirlaydigan mashhur blogni yuritadi. 2006-yilda Tao 40 yoshgacha bo’lgan matematiklar uchun eng nufuzli mukofot bo’lgan Filds medali (Fields Medal) bilan taqdirlandi. U, shuningdek, 2006-yilda MakArtur stipendiyasi (MacArthur Fellowship) bilan taqdirlangan va 2008-yilda u erta karerasidagi olimlarning tadqiqot ishlarini qo’llab-quvvatlash uchun 500,000 dollar pul mukofoti bilan birga keladigan Allan T. Voterman (Allan T. Waterman) mukofotiga sazovor bo’lgan. Taoning rafiqasi Laura Jet Propulsion laboratoriyasida (Jet Propulsion Laboratory) muhandis.\n\n***Yechim:*** Ehtimol, ajablanarli emasdir, bu faraz noto’g’ri bo’lib chiqadi; $f(n)$ murakkab bo’ladigan musbat butun $n$ sonini topish uchun uzoqqa qarashimiz shart emas, chunki $f(41) = 41^2 - 41 + 41 = 41^2$. Barcha $1 \\le n \\le 40$ bo’lgan musbat butun $n$ sonlari uchun $f(n) = n^2 - n + 41$ tub bo’lganligi sababli, biz *barcha* musbat butun $n$ sonlari uchun $f(n)$ tub bo’ladigan xossaga ega boshqa ko’phad topishga urinib ko’rishimiz mumkin. Biroq, bunday ko’phad yo’q. Shuni ko’rsatish mumkinki, butun koeffitsiyentli har bir $f(n)$ ko’phad uchun, $f(y)$ murakkab bo’ladigan musbat butun $y$ soni mavjud. $\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-14-E1",
+            "M12-ML-14-E2",
+            "M12-ML-14-E3",
+            "M12-ML-14-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n^2 - n + 41$ $n \\le 40$ da tub, lekin $f(41) = 41^2$: bir nechta misol — isbot emas. Goldbax farazi (har juft $n > 2$ — ikki tub son yig'indisi), egizak tub sonlar va $n^2 + 1$ ko'rinishidagi tub sonlar haqidagi farazlar — ochiq muammolar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "S22 dagi Goldbax, Chjan va Tao portretlari fayllari yo'q (M12-GAP-01); biografiyalar ma'ruzada. S22 dagi „Tao va Grin (2004)” bilan ma'ruzadagi „2006-yilda” farqi — M12-CONS-02."
+    },
+    {
+      "id": "M12-ML-15",
+      "segment_id": "M12-SEG-15",
+      "order": 15,
+      "title": "V-2. Tub sonlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M12-S23",
+        "M12-S24"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S23",
+              "title": "V-2. Tub sonlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M12-S24",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: sinov bo'lishi, kanonik yoyilma, kichik tub sonlar, Mersenn sonlari, Goldbax yoyilmalari (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M12-ML-16",
+      "segment_id": "M12-SEG-16",
+      "order": 16,
+      "title": "EKUB va EKUK",
+      "video_only": false,
+      "objective": "EKUB va EKUK ta'riflarini, o'zaro tub va juft-jufti bilan o'zaro tub sonlarni bilish; EKUB va EKUK ni kanonik yoyilma (min va max daraja) orqali topish va $ab = \\gcd(a, b) \\cdot \\text{lcm}(a, b)$ dan foydalanish.",
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "concepts": [
+        "gcd_def",
+        "coprime",
+        "gcd_by_factorization",
+        "lcm_def",
+        "gcd_lcm_product"
+      ],
+      "slide_range": [
+        "M12-S25",
+        "M12-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikkita butun sonning ikkalasini ham bo’ladigan eng katta butun son ushbu butun sonlarning **eng katta umumiy bo’luvchisi** deyiladi."
+            },
+            {
+              "ref": "M12-L-DEF-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> $a$ va $b$ butun sonlar bo’lsin, va ularning ikkalasi bir vaqtda nol bo’lmasin. $d \\mid a$ va $d \\mid b$ bo’ladigan eng katta butun $d$ soni $a$ va $b$ ning *eng katta umumiy bo’luvchisi* deyiladi. $a$ va $b$ ning eng katta umumiy bo’luvchisi $\\gcd(a, b)$ orqali belgilanadi.\n>"
+            },
+            {
+              "ref": "M12-L-EX-12.2-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n24 va 36 ning eng katta umumiy bo’luvchisi nimaga teng?\n\n***Yechim:*** 24 va 36 ning musbat umumiy bo’luvchilari 1, 2, 3, 4, 6 va 12 dir. Demak, $\\gcd(24, 36) = 12$. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-DEF-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> Agar $a$ va $b$ butun sonlarining eng katta umumiy bo’luvchisi 1 ga teng bo’lsa, ular *o’zaro tub* deyiladi.\n>"
+            },
+            {
+              "ref": "M12-L-DEF-04",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 4.**\n>\n> Agar qachonki $1 \\le i < j \\le n$ bo’lganda $\\gcd(a_i, a_j) = 1$ bo’lsa, $a_1, a_2, \\dots, a_n$ butun sonlar *juft-jufti bilan o’zaro tub* deyiladi.\n>"
+            },
+            {
+              "ref": "M12-L-EX-12.2-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\n10, 17 va 21 butun sonlari juft-jufti bilan o’zaro tub ekanligini, hamda 10, 19 va 24 butun sonlari juft-jufti bilan o’zaro tub ekanligini aniqlang.\n\n***Yechim:*** $\\gcd(10, 17) = 1$, $\\gcd(10, 21) = 1$ va $\\gcd(17, 21) = 1$ bo’lganligi sababli, biz 10, 17 va 21 juft-jufti bilan o’zaro tub degan xulosaga kelamiz.\n\n$\\gcd(10, 24) = 2 > 1$ bo’lganligi sababli, 10, 19 va 24 juft-jufti bilan o’zaro tub emasligini ko’ramiz. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.2.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikkita musbat butun sonning eng katta umumiy bo’luvchisini topishning yana bir usuli ushbu butun sonlarning tub ko’paytuvchilarga ajralishlaridan foydalanishdir. Faraz qilaylik, musbat butun $a$ va $b$ sonlarining tub ko’paytuvchilarga ajralishlari quyidagicha: $$a = p_1^{a_1} p_2^{a_2} \\dots p_n^{a_n}, \\quad b = p_1^{b_1} p_2^{b_2} \\dots p_n^{b_n},$$ bu yerda har bir daraja ko’rsatkichi manfiy bo’lmagan butun son bo’lib, $a$ yoki $b$ ning tub ko’paytuvchilarga ajralishida uchraydigan barcha tub sonlar, zarur bo’lsa nol daraja ko’rsatkichlari bilan, ikkala ajralishga ham kiritilgan. U holda $\\gcd(a, b)$ quyidagicha beriladi: $$\\gcd(a, b) = p_1^{\\min(a_1, b_1)} p_2^{\\min(a_2, b_2)} \\dots p_n^{\\min(a_n, b_n)},$$ bu yerda $\\min(x, y)$ ikkita $x$ va $y$ sonlarining eng kichigini ifodalaydi. $\\gcd(a, b)$ uchun ushbu formula to’g’ri ekanligini ko’rsatish uchun, o’ng tomondagi butun son $a$ ni ham, $b$ ni ham bo’lishini va undan kattaroq hech qanday butun son bunday qila olmasligini ko’rsatishimiz kerak. Bu butun son haqiqatan ham $a$ va $b$ larning ikkalasini bo’ladi, chunki ajralishdagi har bir tub sonning darajasi ushbu tub sonning $a$ yoki $b$ ning ajralishidagi darajasidan oshmaydi. Bundan tashqari, bundan kattaroq hech qanday butun son $a$ va $b$ ni bo’lolmaydi, chunki ushbu ajralishdagi tub sonlarning daraja ko’rsatkichlarini oshirib bo’lmaydi va boshqa hech qanday tub sonlarni kiritib bo’lmaydi."
+            },
+            {
+              "ref": "M12-L-DEF-05",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 5.**\n>\n> Musbat butun $a$ va $b$ sonlarining *eng kichik umumiy karralisi* deb $a$ va $b$ larning ikkalasiga ham bo’linadigan eng kichik musbat butun songa aytiladi. $a$ va $b$ ning eng kichik umumiy karralisi $\\text{lcm}(a, b)$ orqali belgilanadi.\n>"
+            },
+            {
+              "ref": "M12-L-EX-12.2-15",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 15**\n\n$2^3 3^5 7^2$ va $2^4 3^3$ ning eng kichik umumiy karralisi nimaga teng?\n\n***Yechim:*** Bizda $$\\text{lcm}(2^3 3^5 7^2, 2^4 3^3) = 2^{\\max(3, 4)} 3^{\\max(5, 3)} 7^{\\max(2, 0)} = 2^4 3^5 7^2. \\eqno{\\blacktriangleleft}$$"
+            },
+            {
+              "ref": "M12-L-12.2.6",
+              "origin": "lecture_verbatim",
+              "markdown": "**5-TEOREMA** $a$ va $b$ musbat butun sonlar bo’lsin. U holda $$ab = \\gcd(a, b) \\cdot \\text{lcm}(a, b).$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S25",
+              "title": "5-QISM. EKUB, EKUK va Yevklid algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M12-S25.png"
+            },
+            {
+              "id": "M12-S26",
+              "title": "Eng katta umumiy bo'luvchi va eng kichik umumiy karrali",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M12-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\gcd(a, b) = \\prod p_i^{\\min(a_i, b_i)},\\qquad \\text{lcm}(a, b) = \\prod p_i^{\\max(a_i, b_i)},\\qquad ab = \\gcd(a, b) \\cdot \\text{lcm}(a, b)",
+              "label": "EKUB va EKUK (S26)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-14",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 14**\n\n120 va 500 ning tub ko’paytuvchilarga ajralishlari $120 = 2^3 \\cdot 3 \\cdot 5$ va $500 = 2^2 \\cdot 5^3$ bo’lganligi sababli, eng katta umumiy bo’luvchi $$\\gcd(120, 500) = 2^{\\min(3, 2)} 3^{\\min(1, 0)} 5^{\\min(1, 3)} = 2^2 3^0 5^1 = 20. \\eqno{\\blacktriangleleft}$$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-16-E1",
+            "M12-ML-16-E2",
+            "M12-ML-16-E3",
+            "M12-ML-16-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\gcd(a, b)$ — $a$ va $b$ ni bo'ladigan eng katta butun son; $\\gcd = 1$ bo'lsa — o'zaro tub. $\\text{lcm}(a, b)$ — ikkalasiga bo'linadigan eng kichik musbat son. Kanonik yoyilmada: EKUB — min daraja, EKUK — max daraja; $ab = \\gcd(a, b) \\cdot \\text{lcm}(a, b)$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-17"
+        }
+      ],
+      "notes_for_reviewers": "S26 dagi „katta sonlarni ko'paytuvchilarga ajratish qiyin — shuning uchun Yevklid algoritmi kerak” izohi slayd asosida. Yitang Chjan biografiyasi ma'ruzada shu bo'limga joylashgan (M12-SEG-14 ga tegishli)."
+    },
+    {
+      "id": "M12-ML-17",
+      "segment_id": "M12-SEG-17",
+      "order": 17,
+      "title": "Yevklid algoritmi",
+      "video_only": false,
+      "objective": "1-lemma ($a = bq + r \\Rightarrow \\gcd(a, b) = \\gcd(b, r)$) asosida Yevklid algoritmini bajarish va jadval ko'rinishida yozish; bo'lishlar soni $O(\\log b)$ ekanini bilish.",
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "concepts": [
+        "euclid_algorithm"
+      ],
+      "slide_range": [
+        "M12-S27",
+        "M12-S27"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu butun sonlarning tub ko’paytuvchilarga ajralishlaridan bevosita ikkita butun sonning eng katta umumiy bo’luvchisini hisoblash samarasizdir. Buning sababi, tub ko’paytuvchilarga ajratishni topish ko’p vaqt talab etadi. Biz eng katta umumiy bo’luvchini topishning samaraliroq usulini keltiramiz, u **Yevklid algoritmi** deb ataladi. Bu algoritm qadim zamonlardan beri ma’lum. U o’zining *Negizlar* kitobiga ushbu algoritm tavsifini kiritgan qadimgi yunon matematigi Yevklid sharafiga nomlangan."
+            },
+            {
+              "ref": "M12-L-12.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Yevklid algoritmini tavsiflashdan oldin, biz undan $\\gcd(91, 287)$ ni topishda qanday foydalanishni ko’rsatamiz. Birinchidan, ikkita butun sonning kattasi 287 ni kichigi 91 ga bo’lib quyidagini olamiz $$287 = 91 \\cdot 3 + 14.$$"
+            },
+            {
+              "ref": "M12-L-12.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "91 va 287 ning har qanday bo’luvchisi $287 - 91 \\cdot 3 = 14$ ning ham bo’luvchisi bo’lishi kerak. Shuningdek, 91 va 14 ning har qanday bo’luvchisi $287 = 91 \\cdot 3 + 14$ ning ham bo’luvchisi bo’lishi kerak. Demak, 91 va 287 ning eng katta umumiy bo’luvchisi 91 va 14 ning eng katta umumiy bo’luvchisi bilan bir xil. Bu shuni anglatadiki, $\\gcd(91, 287)$ ni topish masalasi $\\gcd(91, 14)$ ni topish masalasiga keltirildi."
+            },
+            {
+              "ref": "M12-L-12.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-LEMMA** $a = bq + r$ bo’lsin, bu yerda $a, b, q$ va $r$ butun sonlar. U holda $\\gcd(a, b) = \\gcd(b, r)$."
+            },
+            {
+              "ref": "M12-L-12.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Demak, eng katta umumiy bo’luvchi bo’lishlar ketma-ketligidagi oxirgi noldan farqli qoldiq hisoblanadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S27",
+              "title": "Yevklid algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M12-S27.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\gcd(a, b) = \\gcd(b, a \\textbf{ mod } b),\\qquad \\gcd(r_n, 0) = r_n",
+              "label": "Yevklid algoritmi (S27)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-16",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 16**\n\nYevklid algoritmidan foydalanib 414 va 662 ning eng katta umumiy bo’luvchisini toping.\n\n***Yechim:*** Bo’lish algoritmidan ketma-ket foydalanish quyidagini beradi: $$\\begin{aligned}\n662 &= 414 \\cdot 1 + 248 \\\\\n414 &= 248 \\cdot 1 + 166 \\\\\n248 &= 166 \\cdot 1 + 82 \\\\\n166 &= 82 \\cdot 2 + 2 \\\\\n82 &= 2 \\cdot 41.\n\\end{aligned}$$\n\nDemak, $\\gcd(414, 662) = 2$, chunki 2 oxirgi noldan farqli qoldiqdir.  \nBiz ushbu qadamlarni jadval ko’rinishida umumlashtirishimiz mumkin.\n\n| $j$ | $r_j$ | $r_{j+1}$ | $q_{j+1}$ | $r_{j+2}$ |\n|:---:|------:|----------:|----------:|----------:|\n|  0  |   662 |       414 |         1 |       248 |\n|  1  |   414 |       248 |         1 |       166 |\n|  2  |   248 |       166 |         1 |        82 |\n|  3  |   166 |        82 |         2 |         2 |\n|  4  |    82 |         2 |        41 |         0 |\n\n$\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-17-E1",
+            "M12-ML-17-E2",
+            "M12-ML-17-E3",
+            "M12-ML-17-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Yevklid algoritmi: $x := a$, $y := b$; $y \\ne 0$ ekan $r := x \\textbf{ mod } y$, $x := y$, $y := r$; natija $x$ — oxirgi noldan farqli qoldiq. Asosi: $\\gcd(a, b) = \\gcd(b, a \\textbf{ mod } b)$ (1-lemma). Bo'lishlar soni $O(\\log b)$ (Lame)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-18"
+        }
+      ],
+      "notes_for_reviewers": "Yevklid biografiyasi ma'ruzadan olindi (slaydda S27); portret fayli yo'q (M12-GAP-01). Lame teoremasi va Fibonachchi sonlari haqidagi izoh S27 da."
+    },
+    {
+      "id": "M12-ML-18",
+      "segment_id": "M12-SEG-18",
+      "order": 18,
+      "title": "Bezu ayniyati",
+      "video_only": false,
+      "objective": "Bezu teoremasini bilish va $\\gcd(a, b) = sa + tb$ dagi $s$, $t$ ni Yevklid algoritmi bo'yicha orqaga qo'yish yoki kengaytirilgan Yevklid algoritmi ($s_j = s_{j-2} - q_{j-1} s_{j-1}$) bilan topish.",
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "concepts": [
+        "bezout",
+        "extended_euclid"
+      ],
+      "slide_range": [
+        "M12-S28",
+        "M12-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limning qolgan qismida biz foydalanadigan muhim natija shuki, $a$ va $b$ ikkita butun sonning eng katta umumiy bo’luvchisi quyidagi ko’rinishda ifodalanishi mumkin $$sa + tb,$$"
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "bu yerda $s$ va $t$ butun sonlar. Boshqacha qilib aytganda, $\\gcd(a, b)$ butun koeffitsiyentli $a$ va $b$ ning **chiziqli kombinatsiyasi** sifatida ifodalanishi mumkin. Masalan, $\\gcd(6, 14) = 2$ va $2 = (-2) \\cdot 6 + 1 \\cdot 14$. Biz bu faktni 6-teorema sifatida keltiramiz."
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**6-TEOREMA** **BEZU TEOREMASI** Agar $a$ va $b$ musbat butun sonlar bo’lsa, u holda $\\gcd(a, b) = sa + tb$ bo’ladigan $s$ va $t$ butun sonlari mavjud."
+            },
+            {
+              "ref": "M12-L-DEF-06",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 6.**\n>\n> Agar $a$ va $b$ musbat butun sonlar bo’lsa, u holda $\\gcd(a, b) = sa + tb$ bo’ladigan $s$ va $t$ butun sonlari $a$ va $b$ ning *Bezu koeffitsiyentlari* deyiladi (o’n sakkizinchi asr fransuz matematigi Etyen Bezu (Étienne Bézout) nomiga). Shuningdek, $\\gcd(a, b) = sa + tb$ tenglamasi *Bezu ayniyati* deb ataladi.\n>"
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Birinchi usul Yevklid algoritmining bo’lishlari orqali orqaga qarab ishlash bilan davom etadi, shuning uchun bu usul Yevklid algoritmi qadamlari orqali to’g’riga o’tish (forward pass) va orqaga o’tish (backward pass) ni talab qiladi. Biz bu usul qanday ishlashini misol yordamida ko’rsatamiz."
+            },
+            {
+              "ref": "M12-L-EX-12.2-17",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 17**\n\nYevklid algoritmi qadamlari bo’ylab orqaga qarab hisoblash orqali $\\gcd(252, 198) = 18$ ni 252 va 198 ning chiziqli kombinatsiyasi sifatida ifodalang.\n\n***Yechim:*** $\\gcd(252, 198) = 18$ ekanligini ko’rsatish uchun Yevklid algoritmi quyidagi bo’lishlardan foydalanadi: $$\\begin{aligned}\n252 &= 198 \\cdot 1 + 54 \\\\\n198 &= 54 \\cdot 3 + 36 \\\\\n54 &= 36 \\cdot 1 + 18 \\\\\n36 &= 18 \\cdot 2 + 0.\n\\end{aligned}$$\n\nBiz ushbu qadamlarni jadval ko’rinishida umumlashtiramiz:\n\n| $j$ | $r_j$ | $r_{j+1}$ | $q_{j+1}$ | $r_{j+2}$ |\n|:---:|------:|----------:|----------:|----------:|\n|  0  |   252 |       198 |         1 |        54 |\n|  1  |   198 |        54 |         3 |        36 |\n|  2  |    54 |        36 |         1 |        18 |\n|  3  |    36 |        18 |         2 |         0 |\n\nOxirgisidan oldingi bo’lishdan (uchinchi bo’lish) foydalanib, biz $\\gcd(252, 198) = 18$ ni 54 va 36 ning chiziqli kombinatsiyasi sifatida ifodalashimiz mumkin. Biz quyidagini topamiz $$18 = 54 - 1 \\cdot 36.$$\n\nIkkinchi bo’lish bizga quyidagini beradi $$36 = 198 - 3 \\cdot 54.$$\n\n36 uchun ushbu ifodani oldingi tenglamaga qo’yib, biz 18 ni 54 va 198 ning chiziqli kombinatsiyasi sifatida ifodalashimiz mumkin. Bizda quyidagi mavjud $$18 = 54 - 1 \\cdot 36 = 54 - 1 \\cdot (198 - 3 \\cdot 54) = 4 \\cdot 54 - 1 \\cdot 198.$$\n\nBirinchi bo’lish bizga quyidagini beradi $$54 = 252 - 1 \\cdot 198.$$\n\n54 uchun ushbu ifodani oldingi tenglamaga qo’yib, biz 18 ni 252 va 198 ning chiziqli kombinatsiyasi sifatida ifodalashimiz mumkin. Biz shunday xulosaga kelamizki $$18 = 4 \\cdot (252 - 1 \\cdot 198) - 1 \\cdot 198 = 4 \\cdot 252 - 5 \\cdot 198,$$ va shu bilan yechim yakunlanadi. $\\blacktriangleleft$"
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**Kengaytirilgan Yevklid algoritmi** deb ataluvchi ikkinchi usulning afzalligi shundaki, u ikki marta o’tishni talab qiladigan birinchi usuldan farqli o’laroq, $a$ va $b$ ning Bezu koeffitsiyentlarini topish uchun Yevklid algoritmi qadamlari orqali bir marta o’tishdan foydalanadi. Ushbu kengaytirilgan Yevklid algoritmini bajarish uchun biz $s_0 = 1, s_1 = 0, t_0 = 0$ va $t_1 = 1$ deb olamiz va quyidagini o’rnatamiz $$s_j = s_{j-2} - q_{j-1}s_{j-1} \\quad \\text{va} \\quad t_j = t_{j-2} - q_{j-1}t_{j-1}$$ $j = 2, 3, \\dots, n$ uchun, bu yerda $q_j$ lar, matnda ko’rsatilganidek, Yevklid algoritmi $\\gcd(a, b)$ ni topganda ishlatiladigan bo’lishlardagi bo’linmalardir. Biz kuchli induksiya yordamida $\\gcd(a, b) = s_n a + t_n b$ ekanligini isbotlashimiz mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S28",
+              "title": "Bezu ayniyati",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M12-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "s_0 = 1,\\ s_1 = 0,\\ t_0 = 0,\\ t_1 = 1;\\qquad s_j = s_{j-2} - q_{j-1} s_{j-1},\\quad t_j = t_{j-2} - q_{j-1} t_{j-1}",
+              "label": "Kengaytirilgan Yevklid algoritmi (S28)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-18",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 18**\n\nKengaytirilgan Yevklid algoritmidan foydalanib $\\gcd(252, 198) = 18$ ni 252 va 198 ning chiziqli kombinatsiyasi sifatida ifodalang.\n\n***Yechim:*** 17-misol $\\gcd(252, 198) = 18$ ni topish uchun Yevklid algoritmi foydalanadigan qadamlarni ko’rsatadi. Bo’linmalar $q_1 = 1, q_2 = 3, q_3 = 1$ va $q_4 = 2$ dir. Kerakli Bezu koeffitsiyentlari kengaytirilgan Yevklid algoritmi tomonidan hosil qilingan $s_4$ va $t_4$ qiymatlaridir, bu yerda $s_0 = 1, s_1 = 0, t_0 = 0$ va $t_1 = 1$, hamda $$s_j = s_{j-2} - q_{j-1}s_{j-1} \\quad \\text{va} \\quad t_j = t_{j-2} - q_{j-1}t_{j-1}$$ $j = 2, 3, 4$ uchun. Biz quyidagini topamiz $$\\begin{aligned}\ns_2 &= s_0 - s_1q_1 = 1 - 0 \\cdot 1 = 1, \\quad t_2 = t_0 - t_1q_1 = 0 - 1 \\cdot 1 = -1, \\\\\ns_3 &= s_1 - s_2q_2 = 0 - 1 \\cdot 3 = -3, \\quad t_3 = t_1 - t_2q_2 = 1 - (-1)3 = 4, \\\\\ns_4 &= s_2 - s_3q_3 = 1 - (-3) \\cdot 1 = 4, \\quad t_4 = t_2 - t_3q_3 = -1 - 4 \\cdot 1 = -5.\n\\end{aligned}$$\n\n$s_4 = 4$ va $t_4 = -5$ bo’lganligi sababli, biz $18 = \\gcd(252, 198) = 4 \\cdot 252 - 5 \\cdot 198$ ekanligini ko’ramiz.  \nBiz kengaytirilgan Yevklid algoritmi qadamlarini jadvalda umumlashtiramiz:\n\n| $j$ | $r_j$ | $r_{j+1}$ | $q_{j+1}$ | $r_{j+2}$ | $s_j$ | $t_j$ |\n|:---:|------:|----------:|----------:|----------:|------:|------:|\n|  0  |   252 |       198 |         1 |        54 |     1 |     0 |\n|  1  |   198 |        54 |         3 |        36 |     0 |     1 |\n|  2  |    54 |        36 |         1 |        18 |     1 |  $-1$ |\n|  3  |    36 |        18 |         2 |         0 |  $-3$ |     4 |\n|  4  |       |           |           |           |     4 |  $-5$ |\n\n$\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-18-E1",
+            "M12-ML-18-E2",
+            "M12-ML-18-E3",
+            "M12-ML-18-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bezu teoremasi: musbat $a$, $b$ uchun $\\gcd(a, b) = sa + tb$ bo'ladigan butun $s$, $t$ mavjud. Ularni Yevklid bo'lishlari bo'yicha orqaga qo'yish (ikki o'tish) yoki kengaytirilgan Yevklid algoritmi (bir o'tish: $s_j = s_{j-2} - q_{j-1} s_{j-1}$, $t_j = t_{j-2} - q_{j-1} t_{j-1}$) bilan topamiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-19"
+        }
+      ],
+      "notes_for_reviewers": "Bezu biografiyasi ma'ruzadan olindi (slaydda S28); portret fayli yo'q (M12-GAP-01)."
+    },
+    {
+      "id": "M12-ML-19",
+      "segment_id": "M12-SEG-19",
+      "order": 19,
+      "title": "Bezu ayniyatining natijalari",
+      "video_only": false,
+      "objective": "Bezu teoremasidan kelib chiqadigan 2-lemma, 3-lemma, kanonik yoyilmaning yagonaligi va 7-teoremani (modul bilan o'zaro tub songa bo'lish) qo'llash.",
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "concepts": [
+        "bezout_consequences",
+        "congruence_division"
+      ],
+      "slide_range": [
+        "M12-S29",
+        "M12-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz bir nechta foydali natijalarni ishlab chiqish uchun 6-teoremadan foydalanamiz. Bizning maqsadlarimizdan biri arifmetikaning asosiy teoremasining musbat butun son ko’pi bilan bitta tub ko’paytuvchilarga ajralishga ega ekanligini ta’kidlovchi qismini isbotlash bo’ladi. Biz ko’rsatamizki, agar musbat butun son tub ko’paytuvchilarga ajralishga ega bo’lsa va bu yerda tub sonlar kamaymaydigan tartibda yozilgan bo’lsa, u holda bu ajralish yagonadir. Birinchidan, biz bo’linuvchanlik haqida ba’zi natijalarni ishlab chiqishimiz kerak."
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-LEMMA** Agar $a, b$ va $c$ lar $\\gcd(a, b) = 1$ va $a \\mid bc$ bo’ladigan musbat butun sonlar bo’lsa, u holda $a \\mid c$."
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* $\\gcd(a, b) = 1$ bo’lganligi sababli, Bezu teoremasiga ko’ra shunday $s$ va $t$ butun sonlari mavjudki $$sa + tb = 1.$$"
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-LEMMA** Agar $p$ tub son bo’lsa va $p \\mid a_1 a_2 \\dots a_n$ bo’lsa, bu yerda har bir $a_i$ butun son, u holda qandaydir $i$ uchun $p \\mid a_i$."
+            },
+            {
+              "ref": "M12-L-12.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "2-lemma, shuningdek, taqqoslamaning ikkala tomonini bir xil butun songa bo’lish haqidagi natijani isbotlash uchun ham ishlatilishi mumkin. Biz taqqoslamaning ikkala tomonini bir xil butun songa ko’paytirishimiz mumkinligini ko’rsatgan edik (11-mavzudagi 5-teorema). Biroq, taqqoslamaning ikkala tomonini butun songa bo’lish har doim ham to’g’ri taqqoslama beravermaydi, buni 19-misol ko’rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S29",
+              "title": "Bezu ayniyatining natijalari",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M12-S29.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "ac \\equiv bc \\pmod m,\\ \\gcd(c, m) = 1 \\ \\Rightarrow\\ a \\equiv b \\pmod m",
+              "label": "7-teorema",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M12-L-EX-12.2-19",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 19**\n\n$14 \\equiv 8 \\pmod 6$ taqqoslama o’rinli, biroq to’g’ri taqqoslama hosil qilish uchun bu taqqoslamaning ikkala tomonini 2 ga bo’lish mumkin emas, chunki $14/2 = 7$ va $8/2 = 4$, ammo $7 \\not\\equiv 4 \\pmod 6$. $\\blacktriangleleft$",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-19-E1",
+            "M12-ML-19-E2",
+            "M12-ML-19-E3",
+            "M12-ML-19-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "2-lemma: $\\gcd(a, b) = 1$, $a \\mid bc$ ⇒ $a \\mid c$. 3-lemma: tub $p \\mid a_1 \\cdots a_n$ ⇒ qaysidir $p \\mid a_i$; bundan kanonik yoyilmaning yagonaligi kelib chiqadi. 7-teorema: $ac \\equiv bc \\pmod m$ va $\\gcd(c, m) = 1$ ⇒ $a \\equiv b \\pmod m$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "S29 dagi qo'shimcha misol ($21 \\equiv 6 \\pmod 5$, $\\gcd(3, 5) = 1$ ⇒ $7 \\equiv 2 \\pmod 5$) va „11-mavzudagi bo'lish taqiqining aniq chegarasi” izohi slayd asosida."
+    },
+    {
+      "id": "M12-ML-20",
+      "segment_id": "M12-SEG-20",
+      "order": 20,
+      "title": "V-3. EKUB, EKUK va Bezu (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M12-S30",
+        "M12-S31"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S30",
+              "title": "V-3. EKUB, EKUK va Bezu",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M12-S31",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: Yevklid algoritmi va bo'lishlar soni, EKUB va EKUK, Bezu koeffitsiyentlari, kanonik yoyilma orqali EKUB (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M12-ML-21"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M12-ML-21",
+      "segment_id": "M12-SEG-21",
+      "order": 21,
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari.",
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO2",
+        "M12-LO3",
+        "M12-LO4",
+        "M12-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M12-S32",
+        "M12-S35"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M12-S32",
+              "title": "6-QISM. Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M12-S32.png"
+            },
+            {
+              "id": "M12-S33",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M12-S33.png"
+            },
+            {
+              "id": "M12-S34",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M12-S34.png"
+            },
+            {
+              "id": "M12-S35",
+              "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M12-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M12-IC-01",
+            "M12-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M12-ML-21-E1",
+            "M12-ML-21-E2",
+            "M12-ML-21-E3",
+            "M12-ML-21-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n = (a_k \\dots a_0)_b$; o'tkazish — ketma-ket $\\textbf{mod } b$, $\\textbf{div } b$. Qo'shish $O(n)$, ko'paytirish $O(n^2)$ bit amali; $b^n \\textbf{ mod } m$ — kvadratga ko'tarish va har qadamda $\\textbf{mod } m$. Kanonik yoyilma yagona; sinov bo'lishi $\\sqrt n$ gacha. $\\gcd(a, b) = \\gcd(b, a \\textbf{ mod } b)$, $ab = \\gcd \\cdot \\text{lcm}$, Bezu: $\\gcd(a, b) = sa + tb$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "S33 (xulosa, keyingi mavzu va savol) va S34 (mustaqil ish) — slayd asosida. S35 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 12.1.5 va 12.2.9 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

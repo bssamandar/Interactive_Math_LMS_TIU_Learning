@@ -37,6 +37,7 @@ from lmslib import funcs as FN  # noqa: E402
 from lmslib import algos as AL  # noqa: E402
 from lmslib import growth as GR  # noqa: E402
 from lmslib import modarith as MA  # noqa: E402
+from lmslib import ntheory as NT  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -76,6 +77,63 @@ def _mod_widget_values(typ: str, p: dict) -> dict:
     if typ == "check-digit":
         ds = "".join(ch for ch in str(p["digits"]) if ch.isdigit() or ch in "xX")
         return {"check": MA.isbn10_check(ds)} if len(ds) == 9 else {"valid": MA.isbn10_valid(ds)}
+    raise KeyError(typ)
+
+
+NT_WIDGETS = ("base-converter", "bit-grouping", "binary-arith", "modexp-lab", "prime-sieve", "factor-lab", "euclid-lab", "prime-patterns")
+
+
+def _nt_widget_values(typ: str, p: dict) -> dict:
+    """What a module-12 widget shows for its inputs (tools/lmslib/ntheory.py = lms/js/ntheory.js)."""
+    if typ == "base-converter":
+        out = {}
+        if p.get("n") is not None:
+            out["digits"] = NT.to_base(p["n"], p["b"])["digits"]
+        if p.get("s") is not None:
+            out["value"] = NT.from_base(p["s"], p["from"])
+        return out
+    if typ == "bit-grouping":
+        v = NT.from_base(p["s"], p.get("from", 2))
+        return {"bin": NT.to_base(v, 2)["digits"], "oct": NT.to_base(v, 8)["digits"], "hex": NT.to_base(v, 16)["digits"]}
+    if typ == "binary-arith":
+        if p.get("op", "add") == "add":
+            r = NT.bin_add(p["x"], p["y"])
+            return {"value": r["sum"], "carries": r["carries"]}
+        r = NT.bin_mul(p["x"], p["y"])
+        return {"value": r["product"], "shifts": r["shifts"]}
+    if typ == "modexp-lab":
+        r = NT.modexp(p["b"], p["n"], p["m"])
+        return {"value": r["value"], "mults": r["mults"]}
+    if typ == "prime-sieve":
+        if not 2 <= int(p["n"]) <= 200:
+            raise NT.NTError("prime-sieve: n 2 … 200")
+        r = NT.sieve(p["n"])
+        return {"count": len(r["primes"]), "last_p": r["rounds"][-1]["p"] if r["rounds"] else None}
+    if typ == "factor-lab":
+        out = {"text": NT.factor(p["n"])["text"], "prime": NT.trial(p["n"])["prime"]}
+        if p.get("m") is not None:
+            out.update(gcd=NT.gcd(p["n"], p["m"]), lcm=NT.lcm(p["n"], p["m"]))
+        return out
+    if typ == "euclid-lab":
+        e, z = NT.euclid(p["a"], p["b"]), NT.bezout(p["a"], p["b"])
+        return {"value": e["value"], "divisions": e["divisions"], "s": z["s"], "t": z["t"]}
+    if typ == "prime-patterns":
+        mode, n = p.get("mode", "poly"), int(p["n"])
+        if mode == "poly":
+            if not 1 <= n <= 80:
+                raise NT.NTError("prime-patterns poly: n 1 … 80")
+            first = next((k for k in range(1, n + 1) if not NT.poly41(k)["prime"]), None)
+            return {"first_composite": first}
+        if mode == "goldbach":
+            return {"count": NT.goldbach(n)["count"]}
+        if mode == "twins":
+            ps = NT.sieve(n)["primes"]
+            return {"count": sum(1 for a, b in zip(ps, ps[1:]) if b - a == 2)}
+        if mode == "mersenne":
+            if not 2 <= n <= 39:
+                raise NT.NTError("prime-patterns mersenne: p 2 … 39")
+            return {"primes": [q for q in NT.sieve(n)["primes"] if NT.mersenne(q)["prime"]]}
+        raise KeyError(mode)
     raise KeyError(typ)
 
 
@@ -422,6 +480,16 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     for k, v in (p_.get("expect") or {}).items():
                         check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
                 except (MA.ModError, KeyError, TypeError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in NT_WIDGETS:
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {**{k: v for k, v in cfg.items() if k not in ("presets", "label", "expect")}, **p_}
+                try:
+                    got = _nt_widget_values(c["type"], inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                except (NT.NTError, KeyError, TypeError) as err:
                     qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]

@@ -1,0 +1,2524 @@
+{
+  "module": "M12",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "representations_intro"
+      ],
+      "prompt": "S04: Linux dagi „chmod 755” buyrug'idagi 755 soni qaysi asosda yozilgan?",
+      "options": [
+        {
+          "text": "sakkizlik (8 asos)",
+          "correct": true
+        },
+        {
+          "text": "o'nlik (10 asos)"
+        },
+        {
+          "text": "ikkilik (2 asos)"
+        },
+        {
+          "text": "o'n oltilik (16 asos)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir raqam (7, 5, 5) — uchta huquq bitining (r, w, x) sakkizlik yozuvi.",
+        "incorrect": "S04 ga qarang: huquqlar uchtalab bitlarda saqlanadi, uchta bit — bitta sakkizlik raqam."
+      },
+      "id": "M12-ML-01-E1",
+      "lesson_id": "M12-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S01",
+        "M12-S02",
+        "M12-S03",
+        "M12-S04",
+        "M12-L-CH12",
+        "M12-L-12.1",
+        "M12-L-12.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "representations_intro"
+      ],
+      "prompt": "S04: rang kodi #FF8000 da yashil komponent $(80)_{16}$ ga teng. U o'nlik sanoqda nechaga teng?",
+      "answer": 128,
+      "feedback": {
+        "correct": "To'g'ri: $(80)_{16} = 8 \\cdot 16 + 0 = 128$.",
+        "incorrect": "O'n oltilik yozuvda chapdagi raqam 16 ga ko'paytiriladi: $8 \\cdot 16 + 0$."
+      },
+      "id": "M12-ML-01-E2",
+      "lesson_id": "M12-ML-01",
+      "key": {
+        "answer": 128
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S01",
+        "M12-S02",
+        "M12-S03",
+        "M12-S04",
+        "M12-L-CH12",
+        "M12-L-12.1",
+        "M12-L-12.1.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "representations_intro"
+      ],
+      "prompt": "S04: nega $3^{644} \\textbf{ mod } 645$ ni „avval $3^{644}$ ni hisoblab, keyin 645 ga bo'lib” topish amaliy emas?",
+      "options": [
+        {
+          "text": "$3^{644}$ — 308 xonali son: uni saqlash va 643 marta ko'paytirish juda qimmat",
+          "correct": true
+        },
+        {
+          "text": "$3^{644}$ ni 645 ga bo'lib bo'lmaydi"
+        },
+        {
+          "text": "$3^{644}$ manfiy son"
+        },
+        {
+          "text": "qoldiq har doim 0 bo'ladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: tezkor algoritm (S13) oraliq sonlarni har qadamda mod 645 bo'yicha qisqartiradi va atigi o'nlab ko'paytirish bajaradi.",
+        "incorrect": "S04: $3^{644}$ ning o'zi 308 xonali. Muammo — xotira va ko'paytirishlar soni."
+      },
+      "id": "M12-ML-01-E3",
+      "lesson_id": "M12-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S01",
+        "M12-S02",
+        "M12-S03",
+        "M12-S04",
+        "M12-L-CH12",
+        "M12-L-12.1",
+        "M12-L-12.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "base_expansion"
+      ],
+      "prompt": "Quyidagi yozuvlardan qaysi biri to'g'ri sakkizlik yoyilma EMAS?",
+      "options": [
+        {
+          "text": "$(1289)_8$",
+          "correct": true
+        },
+        {
+          "text": "$(7016)_8$"
+        },
+        {
+          "text": "$(245)_8$"
+        },
+        {
+          "text": "$(10)_8$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: sakkizlik raqamlar $0 \\le a_i < 8$; 8 va 9 raqamlari yo'q.",
+        "incorrect": "1-teorema: $b$ asosdagi raqamlar $0, 1, \\dots, b - 1$."
+      },
+      "id": "M12-ML-02-E1",
+      "lesson_id": "M12-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S05",
+        "M12-S06",
+        "M12-L-12.1.2",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "base_expansion"
+      ],
+      "prompt": "3-mashq a): $(1\\ 1111)_2$ ni o'nlik songa aylantiring.",
+      "answer": 31,
+      "feedback": {
+        "correct": "To'g'ri: $16 + 8 + 4 + 2 + 1 = 31$.",
+        "incorrect": "Har bir 1 bitga o'z o'rnidagi 2 ning darajasi mos keladi: $2^4 + 2^3 + 2^2 + 2 + 1$."
+      },
+      "id": "M12-ML-02-E2",
+      "lesson_id": "M12-ML-02",
+      "key": {
+        "answer": 31
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S05",
+        "M12-S06",
+        "M12-L-12.1.2",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "base_expansion",
+        "hex_digits"
+      ],
+      "prompt": "7-mashq a) dagi $(80\\text{E})_{16}$ sonining o'nlik qiymatini toping.",
+      "answer": 2062,
+      "feedback": {
+        "correct": "To'g'ri: $8 \\cdot 16^2 + 0 \\cdot 16 + 14 = 2048 + 14 = 2062$ (E = 14).",
+        "incorrect": "E raqami 14 ga teng; $8 \\cdot 256 + 0 \\cdot 16 + 14$."
+      },
+      "id": "M12-ML-02-E3",
+      "lesson_id": "M12-ML-02",
+      "key": {
+        "answer": 2062
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S05",
+        "M12-S06",
+        "M12-L-12.1.2",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "base_expansion"
+      ],
+      "prompt": "Talaba $(1011)_2 = 1 \\cdot 2^0 + 0 \\cdot 2^1 + 1 \\cdot 2^2 + 1 \\cdot 2^3 = 13$ deb yozdi. Xato qayerda?",
+      "options": [
+        {
+          "text": "Raqamlar teskari tartibda olingan: eng o'ngdagi raqam $a_0$; to'g'risi $8 + 0 + 2 + 1 = 11$",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q, javob 13"
+        },
+        {
+          "text": "2 ning darajalari 1 dan boshlanishi kerak edi"
+        },
+        {
+          "text": "Ikkilik sonni o'nlikka aylantirib bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(a_3 a_2 a_1 a_0)_2$ da chapdagi raqam eng katta daraja $2^3$ ga ko'paytiriladi.",
+        "incorrect": "1-teoremada $a_k$ — chapdagi, $a_0$ — o'ngdagi raqam."
+      },
+      "id": "M12-ML-02-E4",
+      "lesson_id": "M12-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S05",
+        "M12-S06",
+        "M12-L-12.1.2",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "base_input",
+      "requires": [
+        "base_conversion"
+      ],
+      "prompt": "1-mashq a): 231 ni ikkilik asosga o'tkazing.",
+      "base": 2,
+      "answer": "11100111",
+      "feedback": {
+        "correct": "To'g'ri: qoldiqlar 1, 1, 1, 0, 0, 1, 1, 1 — o'ngdan chapga: $(1110\\ 0111)_2$.",
+        "incorrect": "231 ni ketma-ket 2 ga bo'ling va qoldiqlarni pastdan yuqoriga o'qing (M12-IC-01)."
+      },
+      "id": "M12-ML-03-E1",
+      "lesson_id": "M12-ML-03",
+      "key": {
+        "answer": "11100111",
+        "base": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S07",
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "base_input",
+      "requires": [
+        "base_conversion",
+        "hex_digits"
+      ],
+      "prompt": "1-mashq b) dagi 4532 sonini o'n oltilik asosga o'tkazing.",
+      "base": 16,
+      "answer": "11B4",
+      "feedback": {
+        "correct": "To'g'ri: $4532 = 16 \\cdot 283 + 4$, $283 = 16 \\cdot 17 + 11$, $17 = 16 \\cdot 1 + 1$, $1 = 16 \\cdot 0 + 1$ → $(11\\text{B}4)_{16}$.",
+        "incorrect": "Qoldiq 11 — o'n oltilik raqam B. Qoldiqlarni o'ngdan chapga yozing."
+      },
+      "id": "M12-ML-03-E2",
+      "lesson_id": "M12-ML-03",
+      "key": {
+        "answer": "11B4",
+        "base": 16
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S07",
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "base_conversion"
+      ],
+      "prompt": "2-mashq c) dagi 100632 sonining ikkilik yoyilmasida nechta bit (raqam) bor? (1-algoritm necha marta bo'lish bajaradi?)",
+      "answer": 17,
+      "feedback": {
+        "correct": "To'g'ri: $2^{16} = 65536 \\le 100632 < 2^{17}$, demak 17 bit — va 17 ta bo'lish.",
+        "incorrect": "$2^k \\le n < 2^{k+1}$ bo'lsa, $n$ ning ikkilik yozuvi $k + 1$ bitli."
+      },
+      "id": "M12-ML-03-E3",
+      "lesson_id": "M12-ML-03",
+      "key": {
+        "answer": 17
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S07",
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "base_conversion"
+      ],
+      "prompt": "Talaba 6 ni ikkilikka o'tkazdi: $6 = 2 \\cdot 3 + 0$, $3 = 2 \\cdot 1 + 1$, $1 = 2 \\cdot 0 + 1$ va javobni $(011)_2$ deb yozdi. Xato nimada?",
+      "options": [
+        {
+          "text": "Qoldiqlar o'ngdan chapga yozilishi kerak: $(110)_2$",
+          "correct": true
+        },
+        {
+          "text": "Bo'linmalarni yozish kerak edi: $(310)_2$"
+        },
+        {
+          "text": "Jarayon $q = 1$ da to'xtashi kerak edi"
+        },
+        {
+          "text": "Xato yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: birinchi qoldiq — eng kichik raqam $a_0$ (S07: „qoldiqlar pastdan yuqoriga o'qiladi”).",
+        "incorrect": "Birinchi topilgan qoldiq $a_0$ — yozuvning eng o'ngida turadi."
+      },
+      "id": "M12-ML-03-E4",
+      "lesson_id": "M12-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S07",
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "base_input",
+      "requires": [
+        "bit_grouping"
+      ],
+      "prompt": "6-mashq a): $(1111\\ 0111)_2$ ni sakkizlik asosga o'tkazing.",
+      "base": 8,
+      "answer": "367",
+      "feedback": {
+        "correct": "To'g'ri: o'ngdan uchtalab: 011 | 110 | 111 → 3, 6, 7.",
+        "incorrect": "Bitlarni o'ngdan uchtalab ajrating, chapki blokni nol bilan to'ldiring: 011 110 111."
+      },
+      "id": "M12-ML-04-E1",
+      "lesson_id": "M12-ML-04",
+      "key": {
+        "answer": "367",
+        "base": 8
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S08",
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "base_input",
+      "requires": [
+        "bit_grouping"
+      ],
+      "prompt": "11-mashq: $(1011\\ 0111\\ 1011)_2$ ni o'n oltilik asosga o'tkazing.",
+      "base": 16,
+      "answer": "B7B",
+      "feedback": {
+        "correct": "To'g'ri: 1011 | 0111 | 1011 → B, 7, B.",
+        "incorrect": "To'rttalik bloklar: 1011 = 11 = B, 0111 = 7."
+      },
+      "id": "M12-ML-04-E2",
+      "lesson_id": "M12-ML-04",
+      "key": {
+        "answer": "B7B",
+        "base": 16
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S08",
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "base_input",
+      "requires": [
+        "bit_grouping",
+        "hex_digits"
+      ],
+      "prompt": "7-mashq c): $(\\text{ABBA})_{16}$ ni ikkilik asosga o'tkazing.",
+      "base": 2,
+      "answer": "1010101110111010",
+      "feedback": {
+        "correct": "To'g'ri: A → 1010, B → 1011: $(1010\\ 1011\\ 1011\\ 1010)_2$.",
+        "incorrect": "A = 10 = 1010, B = 11 = 1011 (12.1.1-jadval)."
+      },
+      "id": "M12-ML-04-E3",
+      "lesson_id": "M12-ML-04",
+      "key": {
+        "answer": "1010101110111010",
+        "base": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S08",
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "bit_grouping"
+      ],
+      "prompt": "Sakkizlikdan o'n oltilikka o'tishning eng qulay yo'li qaysi (18-mashq)?",
+      "options": [
+        {
+          "text": "Avval har bir sakkizlik raqamni 3 bitga yozish, keyin bitlarni o'ngdan 4 talab guruhlash",
+          "correct": true
+        },
+        {
+          "text": "Har bir sakkizlik raqamga 8 ni qo'shish"
+        },
+        {
+          "text": "Sakkizlik raqamlarni teskari tartibda yozish"
+        },
+        {
+          "text": "Bunday o'tish mumkin emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikkilik yozuv oraliq qadam bo'ladi; masalan $(17)_8 = (001\\ 111)_2 = (\\text{F})_{16}$.",
+        "incorrect": "8 = 2³ va 16 = 2⁴ — ikkalasi ham 2 ning darajasi, shuning uchun ikkilik yozuv orqali o'tiladi."
+      },
+      "id": "M12-ML-04-E4",
+      "lesson_id": "M12-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S08",
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "base_input",
+      "requires": [
+        "binary_addition"
+      ],
+      "prompt": "21-mashq a): $(100\\ 0111)_2 + (111\\ 0111)_2$ ni ikkilik asosda hisoblang.",
+      "base": 2,
+      "answer": "10111110",
+      "feedback": {
+        "correct": "To'g'ri: $(1011\\ 1110)_2$; tekshiruv: $71 + 119 = 190$.",
+        "incorrect": "O'ngdan boshlab har o'rinda bitlar va dildagi raqamni qo'shing; $1 + 1 = (10)_2$ — 0 yoziladi, 1 elda."
+      },
+      "id": "M12-ML-05-E1",
+      "lesson_id": "M12-ML-05",
+      "key": {
+        "answer": "10111110",
+        "base": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S09",
+        "M12-S10",
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-08",
+        "M12-L-EX-12.1-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "binary_addition"
+      ],
+      "prompt": "$(1111)_2 + (1)_2$ ni 2-algoritm bilan qo'shganda nechta o'rinda dildagi raqam $c = 1$ hosil bo'ladi?",
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: har to'rtta o'rinda $1 + 1 = (10)_2$ yoki $1 + 0 + 1 = (10)_2$ — natija $(1\\ 0000)_2$.",
+        "incorrect": "M12-IC-03 da „1111 + 1” presetini oching va oxirgi ustunni sanang."
+      },
+      "id": "M12-ML-05-E2",
+      "lesson_id": "M12-ML-05",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S09",
+        "M12-S10",
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-08",
+        "M12-L-EX-12.1-09"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "binary_addition"
+      ],
+      "prompt": "Talaba $(1101)_2 + (111)_2 = (10010)_2$ deb hisobladi. To'g'ri javob qaysi?",
+      "options": [
+        {
+          "text": "$(10100)_2$",
+          "value": "10100",
+          "correct": true
+        },
+        {
+          "text": "$(10010)_2$",
+          "value": "10010"
+        },
+        {
+          "text": "$(11100)_2$",
+          "value": "11100"
+        },
+        {
+          "text": "$(1\\ 0000)_2$",
+          "value": "10000"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $13 + 7 = 20 = (10100)_2$. Talaba 2-o'rindagi dildagi raqamni unutgan.",
+        "incorrect": "O'nlikda tekshiring: $(1101)_2 = 13$, $(111)_2 = 7$."
+      },
+      "id": "M12-ML-05-E3",
+      "lesson_id": "M12-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S09",
+        "M12-S10",
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-08",
+        "M12-L-EX-12.1-09"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "binary_addition"
+      ],
+      "prompt": "Ikkita $n$ bitli sonni 2-algoritm bilan qo'shish uchun bit amallari soni qanday o'sadi?",
+      "options": [
+        {
+          "text": "$O(n)$ — har o'rinda o'zgarmas sondagi amal",
+          "correct": true
+        },
+        {
+          "text": "$O(n^2)$"
+        },
+        {
+          "text": "$O(\\log n)$"
+        },
+        {
+          "text": "$O(2^n)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n$ ta o'rin, har birida ikki marta bit qo'shish (S10).",
+        "incorrect": "Sikl $j = 0, \\dots, n - 1$ bo'yicha bir marta o'tadi."
+      },
+      "id": "M12-ML-05-E4",
+      "lesson_id": "M12-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S09",
+        "M12-S10",
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-08",
+        "M12-L-EX-12.1-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "base_input",
+      "requires": [
+        "binary_multiplication"
+      ],
+      "prompt": "21-mashq a): $(100\\ 0111)_2 \\cdot (111\\ 0111)_2$ ko'paytmani ikkilik asosda toping.",
+      "base": 2,
+      "answer": "10000100000001",
+      "feedback": {
+        "correct": "To'g'ri: $(10\\ 0001\\ 0000\\ 0001)_2$; tekshiruv: $71 \\cdot 119 = 8449$.",
+        "incorrect": "$b$ ning 1 bitlari uchun $a$ ni mos ravishda surib yozing va qismiy ko'paytmalarni qo'shing (M12-IC-03, ko'paytirish rejimi)."
+      },
+      "id": "M12-ML-06-E1",
+      "lesson_id": "M12-ML-06",
+      "key": {
+        "answer": "10000100000001",
+        "base": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S11",
+        "M12-L-EX-12.1-10",
+        "M12-L-EX-12.1-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "binary_multiplication"
+      ],
+      "prompt": "3-algoritm bilan $(1011)_2 \\cdot (1101)_2$ hisoblanganda $a$ jami necha o'ringa suriladi (barcha $b_j = 1$ uchun $j$ lar yig'indisi)?",
+      "answer": 5,
+      "feedback": {
+        "correct": "To'g'ri: $b = (1101)_2$ da $b_0 = b_2 = b_3 = 1$, surishlar $0 + 2 + 3 = 5$.",
+        "incorrect": "$b$ ning bitlarini o'ngdan $j = 0, 1, 2, 3$ deb raqamlang; $b_j = 1$ bo'lsa, $c_j$ — $a$ ni $j$ o'ringa surish."
+      },
+      "id": "M12-ML-06-E2",
+      "lesson_id": "M12-ML-06",
+      "key": {
+        "answer": 5
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S11",
+        "M12-L-EX-12.1-10",
+        "M12-L-EX-12.1-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "binary_multiplication"
+      ],
+      "prompt": "11-misol bo'yicha ikkita $n$ bitli sonni 3-algoritm bilan ko'paytirish uchun bit amallari soni qanday?",
+      "options": [
+        {
+          "text": "$O(n^2)$; Karatsuba algoritmi esa $O(n^{1,585})$",
+          "correct": true
+        },
+        {
+          "text": "$O(n)$"
+        },
+        {
+          "text": "$O(n^3)$"
+        },
+        {
+          "text": "$O(\\log n)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: surishlar $0 + 1 + \\dots + (n - 1) = n(n - 1)/2$, qo'shishlar $n$ ta har biri $O(n)$.",
+        "incorrect": "Qismiy ko'paytmalar $n$ ta va har birini qo'shish $O(n)$ bit amali."
+      },
+      "id": "M12-ML-06-E3",
+      "lesson_id": "M12-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S11",
+        "M12-L-EX-12.1-10",
+        "M12-L-EX-12.1-11"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "base_input",
+      "requires": [
+        "binary_addition",
+        "base_expansion"
+      ],
+      "prompt": "23-mashq a): $(763)_8 + (147)_8$ yig'indini sakkizlik asosda yozing.",
+      "base": 8,
+      "answer": "1132",
+      "feedback": {
+        "correct": "To'g'ri: $3 + 7 = 10 = (12)_8$ (2 yoziladi, 1 elda), $6 + 4 + 1 = 11 = (13)_8$, $7 + 1 + 1 = 9 = (11)_8$ → $(1132)_8$.",
+        "incorrect": "Qo'shish algoritmi istalgan asosda ishlaydi: o'rin yig'indisi $\\ge 8$ bo'lsa, 8 ni ayiramiz va 1 ni keyingi o'ringa o'tkazamiz."
+      },
+      "id": "M12-ML-06-E4",
+      "lesson_id": "M12-ML-06",
+      "key": {
+        "answer": "1132",
+        "base": 8
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S11",
+        "M12-L-EX-12.1-10",
+        "M12-L-EX-12.1-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "modexp"
+      ],
+      "prompt": "$3^{11}$ ni ikkilik daraja usuli bilan hisoblashda qaysi ko'paytuvchilar olinadi? ($11 = (1011)_2$)",
+      "options": [
+        {
+          "text": "$3^8 \\cdot 3^2 \\cdot 3^1$",
+          "correct": true
+        },
+        {
+          "text": "$3^8 \\cdot 3^3$"
+        },
+        {
+          "text": "$3^4 \\cdot 3^4 \\cdot 3^2 \\cdot 3$"
+        },
+        {
+          "text": "$3^{10} \\cdot 3$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a_3 = a_1 = a_0 = 1$, demak $3^{11} = 3^{2^3} \\cdot 3^{2^1} \\cdot 3^{2^0} = 6561 \\cdot 9 \\cdot 3 = 177\\,147$.",
+        "incorrect": "Faqat $a_j = 1$ bo'lgan o'rinlarning $b^{2^j}$ lari ko'paytiriladi."
+      },
+      "id": "M12-ML-07-E1",
+      "lesson_id": "M12-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S12",
+        "M12-S13",
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "modexp"
+      ],
+      "prompt": "25-mashq: 5-algoritm bilan $7^{644} \\textbf{ mod } 645$ ni toping.",
+      "answer": 436,
+      "feedback": {
+        "correct": "To'g'ri: M12-IC-04 da $b = 7$ kiriting: $a_2, a_7, a_9$ qatorlarida $x$ yangilanadi va natija 436.",
+        "incorrect": "$644 = (1010000100)_2$; power ustunini $7, 49, 7^4 \\textbf{ mod } 645, \\dots$ deb to'ldiring va $a_i = 1$ qatorlarda $x$ ni ko'paytiring."
+      },
+      "id": "M12-ML-07-E2",
+      "lesson_id": "M12-ML-07",
+      "key": {
+        "answer": 436
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S12",
+        "M12-S13",
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "modexp"
+      ],
+      "prompt": "27-mashq: $3^{2003} \\textbf{ mod } 99$ ni toping.",
+      "answer": 27,
+      "feedback": {
+        "correct": "To'g'ri: $3^{2003} \\textbf{ mod } 99 = 27$.",
+        "incorrect": "$2003 = (111\\ 1101\\ 0011)_2$; jadvalni M12-IC-04 bilan tekshiring."
+      },
+      "id": "M12-ML-07-E3",
+      "lesson_id": "M12-ML-07",
+      "key": {
+        "answer": 27
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S12",
+        "M12-S13",
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "modexp"
+      ],
+      "prompt": "5-algoritmda har bir ko'paytirishdan keyin $\\textbf{mod } m$ olish nima beradi?",
+      "options": [
+        {
+          "text": "Oraliq sonlar hech qachon $m^2$ dan oshmaydi — xotira tejaladi, natija esa o'zgarmaydi (11-mavzu, 2-xulosa)",
+          "correct": true
+        },
+        {
+          "text": "Ko'paytirishlar soni $n - 1$ ga tenglashadi"
+        },
+        {
+          "text": "Natija taxminiy bo'lib qoladi"
+        },
+        {
+          "text": "Faqat $m$ tub bo'lganda to'g'ri ishlaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(xy) \\textbf{ mod } m = ((x \\textbf{ mod } m)(y \\textbf{ mod } m)) \\textbf{ mod } m$.",
+        "incorrect": "Ma'ruzadagi eslatmani o'qing: qisqartirish sonlarni kichik saqlaydi."
+      },
+      "id": "M12-ML-07-E4",
+      "lesson_id": "M12-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S12",
+        "M12-S13",
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "prime_def"
+      ],
+      "prompt": "Quyidagi sonlardan qaysilari tub? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "1",
+          "n": 1,
+          "value": true
+        },
+        {
+          "text": "2",
+          "n": 2,
+          "value": true,
+          "correct": true
+        },
+        {
+          "text": "29",
+          "n": 29,
+          "value": true,
+          "correct": true
+        },
+        {
+          "text": "51",
+          "n": 51,
+          "value": true
+        },
+        {
+          "text": "71",
+          "n": 71,
+          "value": true,
+          "correct": true
+        },
+        {
+          "text": "111",
+          "n": 111,
+          "value": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 2, 29, 71 — tub; $51 = 3 \\cdot 17$, $111 = 3 \\cdot 37$; 1 esa tub emas (bitta musbat bo'luvchi).",
+        "incorrect": "1 tub emas. 51 va 111 ning raqamlari yig'indisini tekshiring (3 ga bo'linish)."
+      },
+      "id": "M12-ML-09-E1",
+      "lesson_id": "M12-ML-09",
+      "key": {
+        "correct": [
+          1,
+          2,
+          4
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S16",
+        "M12-S17",
+        "M12-L-12.2",
+        "M12-L-12.2.1",
+        "M12-L-12.2.2",
+        "M12-L-DEF-01",
+        "M12-L-EX-12.2-01",
+        "M12-L-EX-12.2-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "factor_input",
+      "requires": [
+        "fundamental_theorem"
+      ],
+      "prompt": "3-mashq a): 88 ning kanonik yoyilmasini yozing.",
+      "n": 88,
+      "answer": "2^3·11",
+      "feedback": {
+        "correct": "To'g'ri: $88 = 2 \\cdot 44 = 2^2 \\cdot 22 = 2^3 \\cdot 11$.",
+        "incorrect": "88 ni 2 ga bo'linishi to'xtaguncha bo'ling."
+      },
+      "id": "M12-ML-09-E2",
+      "lesson_id": "M12-ML-09",
+      "key": {
+        "n": 88,
+        "factors": [
+          [
+            2,
+            3
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "answer": "2^3·11"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S16",
+        "M12-S17",
+        "M12-L-12.2",
+        "M12-L-12.2.1",
+        "M12-L-12.2.2",
+        "M12-L-DEF-01",
+        "M12-L-EX-12.2-01",
+        "M12-L-EX-12.2-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "factor_input",
+      "requires": [
+        "fundamental_theorem"
+      ],
+      "prompt": "3-mashq b): 126 ning kanonik yoyilmasini yozing.",
+      "n": 126,
+      "answer": "2·3^2·7",
+      "feedback": {
+        "correct": "To'g'ri: $126 = 2 \\cdot 63 = 2 \\cdot 3^2 \\cdot 7$.",
+        "incorrect": "$126 = 2 \\cdot 63$; 63 ni 3 ga bo'ling."
+      },
+      "id": "M12-ML-09-E3",
+      "lesson_id": "M12-ML-09",
+      "key": {
+        "n": 126,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "answer": "2·3^2·7"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S16",
+        "M12-S17",
+        "M12-L-12.2",
+        "M12-L-12.2.1",
+        "M12-L-12.2.2",
+        "M12-L-DEF-01",
+        "M12-L-EX-12.2-01",
+        "M12-L-EX-12.2-02"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "prime_def",
+        "fundamental_theorem"
+      ],
+      "prompt": "Nega 1 ni tub son deb hisoblamaymiz?",
+      "options": [
+        {
+          "text": "Aks holda kanonik yoyilma yagona bo'lmasdi: $6 = 2 \\cdot 3 = 1 \\cdot 2 \\cdot 3 = 1^2 \\cdot 2 \\cdot 3 = \\dots$",
+          "correct": true
+        },
+        {
+          "text": "Chunki 1 toq son"
+        },
+        {
+          "text": "Chunki 1 hech qanday songa bo'linmaydi"
+        },
+        {
+          "text": "Chunki 1 — murakkab son"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 1-ta'rif bo'yicha 1 faqat bitta musbat bo'luvchiga ega; shu kelishuv asosiy teoremani „yagona” qiladi.",
+        "incorrect": "Eslatma: 1 faqat bitta musbat bo'luvchiga ega; asosiy teoremadagi yagonalikni o'ylang."
+      },
+      "id": "M12-ML-09-E4",
+      "lesson_id": "M12-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S16",
+        "M12-S17",
+        "M12-L-12.2",
+        "M12-L-12.2.1",
+        "M12-L-12.2.2",
+        "M12-L-DEF-01",
+        "M12-L-EX-12.2-01",
+        "M12-L-EX-12.2-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "trial_division"
+      ],
+      "prompt": "1-mashq f): 143 ni sinov bo'lishi bilan tekshiring. Qaysi tub bo'luvchi topiladi?",
+      "answer": 11,
+      "feedback": {
+        "correct": "To'g'ri: $\\sqrt{143} < 12$; 2, 3, 5, 7 bo'lmaydi, $143 = 11 \\cdot 13$ — murakkab.",
+        "incorrect": "$\\sqrt{143} \\approx 11{,}96$: 2, 3, 5, 7, 11 ga bo'lib ko'ring."
+      },
+      "id": "M12-ML-10-E1",
+      "lesson_id": "M12-ML-10",
+      "key": {
+        "answer": 11
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S18",
+        "M12-L-12.2.3",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "trial_division"
+      ],
+      "prompt": "2-mashq f): 113 — tub son.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $\\sqrt{113} < 11$ va 2, 3, 5, 7 ning hech biri 113 ni bo'lmaydi.",
+        "incorrect": "Faqat $\\sqrt{113}$ dan oshmaydigan tub sonlarni (2, 3, 5, 7) sinash yetarli."
+      },
+      "id": "M12-ML-10-E2",
+      "lesson_id": "M12-ML-10",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S18",
+        "M12-L-12.2.3",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "factor_input",
+      "requires": [
+        "trial_division",
+        "fundamental_theorem"
+      ],
+      "prompt": "3-mashq f): 909 090 ning kanonik yoyilmasini toping.",
+      "n": 909090,
+      "answer": "2·3^3·5·7·13·37",
+      "feedback": {
+        "correct": "To'g'ri: $909\\,090 = 10 \\cdot 90\\,909 = 2 \\cdot 5 \\cdot 3^3 \\cdot 3367$, $3367 = 7 \\cdot 13 \\cdot 37$.",
+        "incorrect": "Avval 10 = 2·5 ni ajrating, so'ng 90 909 ni 3 ga bo'linishi to'xtaguncha bo'ling (M12-IC-06)."
+      },
+      "id": "M12-ML-10-E3",
+      "lesson_id": "M12-ML-10",
+      "key": {
+        "n": 909090,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "answer": "2·3^3·5·7·13·37"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S18",
+        "M12-L-12.2.3",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "trial_division"
+      ],
+      "prompt": "Talaba: „221 ni 2, 3, 5, 7, 11 ga bo'lib ko'rdim, bo'linmadi — demak 221 tub”. Xato nimada?",
+      "options": [
+        {
+          "text": "$\\sqrt{221} \\approx 14{,}9$ — 13 ni ham sinash kerak edi: $221 = 13 \\cdot 17$",
+          "correct": true
+        },
+        {
+          "text": "Xato yo'q, 221 tub"
+        },
+        {
+          "text": "Faqat 2 va 3 ni sinash yetarli edi"
+        },
+        {
+          "text": "Juft sonlarni ham sinash kerak edi: 4, 6, 8, …"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: sinov $\\sqrt n$ gacha bo'lgan barcha tub sonlar bo'yicha bajariladi.",
+        "incorrect": "2-teorema: $\\sqrt n$ dan oshmaydigan barcha tub sonlar sinalishi kerak; $13^2 = 169 \\le 221$."
+      },
+      "id": "M12-ML-10-E4",
+      "lesson_id": "M12-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S18",
+        "M12-L-12.2.3",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "sieve"
+      ],
+      "prompt": "Eratosfen g'alviri bilan toping: 30 dan oshmaydigan nechta tub son bor?",
+      "answer": 10,
+      "feedback": {
+        "correct": "To'g'ri: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 — 10 ta. 2, 3, 5 ning karralilarini o'chirish yetarli ($7^2 > 30$).",
+        "incorrect": "M12-IC-05 da $n = 30$ ni tanlang va „hammasi” ni bosing."
+      },
+      "id": "M12-ML-11-E1",
+      "lesson_id": "M12-ML-11",
+      "key": {
+        "answer": 10
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S19",
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "sieve"
+      ],
+      "prompt": "S19, 3-qadam: nima uchun $p$ ning karralilarini o'chirishni $p^2$ dan boshlash yetarli?",
+      "options": [
+        {
+          "text": "$kp$ ($k < p$) son $k$ ning tub bo'luvchisi bo'yicha avvalroq o'chirilgan",
+          "correct": true
+        },
+        {
+          "text": "$p^2$ dan kichik sonlar hammasi tub"
+        },
+        {
+          "text": "$p^2$ dan kichik karralilar g'alvirga kirmaydi"
+        },
+        {
+          "text": "Bu faqat $p = 2$ uchun to'g'ri"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: masalan $p = 5$ da $10 = 2 \\cdot 5$, $15 = 3 \\cdot 5$, $20$ allaqachon o'chirilgan; birinchi yangi karrali — 25.",
+        "incorrect": "$p$ dan kichik ko'paytuvchili karralilar qaysi qadamda o'chirilganini o'ylang."
+      },
+      "id": "M12-ML-11-E2",
+      "lesson_id": "M12-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S19",
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "sieve",
+        "trial_division"
+      ],
+      "prompt": "200 gacha g'alvirda karralilari o'chiriladigan eng katta tub $p$ qaysi?",
+      "answer": 13,
+      "feedback": {
+        "correct": "To'g'ri: $13^2 = 169 \\le 200$, lekin $17^2 = 289 > 200$.",
+        "incorrect": "Jarayon $p^2 > n$ bo'lganda to'xtaydi."
+      },
+      "id": "M12-ML-11-E3",
+      "lesson_id": "M12-ML-11",
+      "key": {
+        "answer": 13
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S19",
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "sieve",
+        "trial_division"
+      ],
+      "prompt": "100 gacha bo'lgan murakkab sonlarning har biri 2, 3, 5 yoki 7 ga bo'linadi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: murakkab $n \\le 100$ ning $\\sqrt{100} = 10$ dan oshmaydigan tub bo'luvchisi bor (2-teorema).",
+        "incorrect": "2-teoremani $n \\le 100$ uchun qo'llang: $\\sqrt n \\le 10$."
+      },
+      "id": "M12-ML-11-E4",
+      "lesson_id": "M12-ML-11",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S19",
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "infinitude_primes"
+      ],
+      "prompt": "3-teorema isbotida $Q = p_1 p_2 \\cdots p_n + 1$. Quyidagilardan qaysi biri to'g'ri?",
+      "options": [
+        {
+          "text": "$Q$ ning har bir tub bo'luvchisi $p_1, \\dots, p_n$ dan farq qiladi, lekin $Q$ ning o'zi tub bo'lishi shart emas",
+          "correct": true
+        },
+        {
+          "text": "$Q$ har doim tub son"
+        },
+        {
+          "text": "$Q$ har doim $p_n$ ga bo'linadi"
+        },
+        {
+          "text": "$Q$ har doim juft"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $p_j \\mid Q$ bo'lsa, $p_j \\mid Q - p_1 \\cdots p_n = 1$ — ziddiyat. S20: $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031 = 59 \\cdot 509$.",
+        "incorrect": "Ma'ruzadagi eslatma: isbotda $Q$ tub deb ta'kidlanmaydi."
+      },
+      "id": "M12-ML-12-E1",
+      "lesson_id": "M12-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S20",
+        "M12-L-EX-12.2-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "factor_input",
+      "requires": [
+        "infinitude_primes",
+        "trial_division"
+      ],
+      "prompt": "$2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 17 + 1 = 510\\,511$ sonining kanonik yoyilmasini toping.",
+      "n": 510511,
+      "answer": "19·97·277",
+      "feedback": {
+        "correct": "To'g'ri: $510\\,511 = 19 \\cdot 97 \\cdot 277$ — yangi tub sonlar (19, 97, 277), ro'yxatdagilar emas.",
+        "incorrect": "2 … 17 ning hech biri bo'lmaydi (nega?). 19 dan boshlab sinang (M12-IC-06)."
+      },
+      "id": "M12-ML-12-E2",
+      "lesson_id": "M12-ML-12",
+      "key": {
+        "n": 510511,
+        "factors": [
+          [
+            19,
+            1
+          ],
+          [
+            97,
+            1
+          ],
+          [
+            277,
+            1
+          ]
+        ],
+        "answer": "19·97·277"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S20",
+        "M12-L-EX-12.2-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "factor_input",
+      "requires": [
+        "mersenne"
+      ],
+      "prompt": "Daraja ko'rsatkichi tub bo'lmasa, $2^n - 1$ ham tub emas. $2^{15} - 1 = 32\\,767$ ning kanonik yoyilmasini toping.",
+      "n": 32767,
+      "answer": "7·31·151",
+      "feedback": {
+        "correct": "To'g'ri: $2^{15} - 1 = (2^3 - 1)(\\dots) = (2^5 - 1)(\\dots)$, ya'ni 7 va 31 ga bo'linadi: $7 \\cdot 31 \\cdot 151$.",
+        "incorrect": "$15 = 3 \\cdot 5$, shuning uchun $2^3 - 1 = 7$ va $2^5 - 1 = 31$ bo'luvchilar (19-mashqdagi ayniyat)."
+      },
+      "id": "M12-ML-12-E3",
+      "lesson_id": "M12-ML-12",
+      "key": {
+        "n": 32767,
+        "factors": [
+          [
+            7,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            151,
+            1
+          ]
+        ],
+        "answer": "7·31·151"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S20",
+        "M12-L-EX-12.2-05"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "mersenne"
+      ],
+      "prompt": "Nega ma'lum bo'lgan eng katta tub sonlar odatda Mersenn sonlari bo'ladi?",
+      "options": [
+        {
+          "text": "$2^p - 1$ ning tubligini tekshirish uchun juda samarali Lukas–Lemer testi bor",
+          "correct": true
+        },
+        {
+          "text": "Har bir $2^p - 1$ tub son"
+        },
+        {
+          "text": "Boshqa ko'rinishdagi katta tub sonlar mavjud emas"
+        },
+        {
+          "text": "Mersenn sonlarini ko'paytuvchilarga ajratish oson"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (ma'ruza): maxsus ko'rinishdagi sonlar uchun tez test bor; GIMPS loyihasi shu test bilan ishlaydi.",
+        "incorrect": "Ma'ruzada Lukas–Lemer testi haqida o'qing."
+      },
+      "id": "M12-ML-12-E4",
+      "lesson_id": "M12-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S20",
+        "M12-L-EX-12.2-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "prime_number_theorem"
+      ],
+      "prompt": "12.2.2-jadval: $\\pi(1000)$ = ?",
+      "answer": 168,
+      "feedback": {
+        "correct": "To'g'ri: 1000 dan oshmaydigan 168 ta tub son bor; $1000 / \\ln 1000 \\approx 144{,}8$.",
+        "incorrect": "Jadvalning birinchi qatoriga qarang."
+      },
+      "id": "M12-ML-13-E1",
+      "lesson_id": "M12-ML-13",
+      "key": {
+        "answer": 168
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S21",
+        "M12-L-TAB-12.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "prime_number_theorem",
+        "sieve"
+      ],
+      "prompt": "$\\pi(10\\,000)$ = ? (M12-IC-05 dagi g'alvir 200 gacha; bu yerda tub son haqidagi teorema bahosi $10^4 / \\ln 10^4 \\approx 1086$ — haqiqiy qiymat undan biroz katta.)",
+      "answer": 1229,
+      "feedback": {
+        "correct": "To'g'ri: $\\pi(10^4) = 1229$; nisbat $1229 / 1085{,}7 \\approx 1{,}13$ — jadvaldagidek 1 ga yaqinlashib boradi.",
+        "incorrect": "Javob 1086 dan biroz katta: jadvalda nisbat $10^3$ da 1,161, $10^6$ da 1,084."
+      },
+      "id": "M12-ML-13-E2",
+      "lesson_id": "M12-ML-13",
+      "key": {
+        "answer": 1229
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S21",
+        "M12-L-TAB-12.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "prime_number_theorem"
+      ],
+      "prompt": "Tub son haqidagi teoremaga ko'ra, $10^{6}$ atrofidagi tasodifiy son taxminan qanday ehtimol bilan tub?",
+      "options": [
+        {
+          "text": "$1/\\ln 10^6 \\approx 1/14$",
+          "correct": true
+        },
+        {
+          "text": "$1/2$"
+        },
+        {
+          "text": "$1/10^6$"
+        },
+        {
+          "text": "$1/6$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\ln 10^6 = 6 \\ln 10 \\approx 13{,}8$, ya'ni taxminan har 14 sondan biri tub.",
+        "incorrect": "Ehtimol $\\approx 1/\\ln n$; $\\ln 10 \\approx 2{,}303$."
+      },
+      "id": "M12-ML-13-E3",
+      "lesson_id": "M12-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S21",
+        "M12-L-TAB-12.2.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "prime_number_theorem"
+      ],
+      "prompt": "Tub son haqidagi teorema $x$ katta bo'lganda $\\pi(x) - x/\\ln x$ ayirma 0 ga intilishini aytadi.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri, bu noto'g'ri: teorema NISBATNI 1 ga intiladi deydi; ayirma esa juda katta bo'lishi mumkin (ma'ruzada $\\pi(10^{26}) - 10^{26}/\\ln 10^{26} \\approx 2{,}9 \\cdot 10^{22}$).",
+        "incorrect": "4-teoremani qayta o'qing: $\\pi(x)/(x/\\ln x) \\to 1$ — bu nisbat haqida."
+      },
+      "id": "M12-ML-13-E4",
+      "lesson_id": "M12-ML-13",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S21",
+        "M12-L-TAB-12.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "factor_input",
+      "requires": [
+        "conjectures"
+      ],
+      "prompt": "6-misoldagi $f(n) = n^2 - n + 41$ uchun $f(42)$ ni hisoblang va uni tub ko'paytuvchilarga ajrating.",
+      "n": 1763,
+      "answer": "41·43",
+      "feedback": {
+        "correct": "To'g'ri: $f(42) = 1764 - 42 + 41 = 1763 = 41 \\cdot 43$ — yana murakkab.",
+        "incorrect": "$f(42) = 42^2 - 42 + 41 = 1763$; 41 ga bo'lib ko'ring."
+      },
+      "id": "M12-ML-14-E1",
+      "lesson_id": "M12-ML-14",
+      "key": {
+        "n": 1763,
+        "factors": [
+          [
+            41,
+            1
+          ],
+          [
+            43,
+            1
+          ]
+        ],
+        "answer": "41·43"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S22",
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-08",
+        "M12-L-EX-12.2-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "conjectures"
+      ],
+      "prompt": "48 ni $p \\le q$ bo'lgan ikki tub son yig'indisi $p + q$ sifatida necha usulda yozish mumkin?",
+      "answer": 5,
+      "feedback": {
+        "correct": "To'g'ri: $5 + 43$, $7 + 41$, $11 + 37$, $17 + 31$, $19 + 29$.",
+        "incorrect": "$p = 2, 3, \\dots, 24$ uchun $48 - p$ tubmi — tekshiring (M12-IC-08, Goldbax rejimi)."
+      },
+      "id": "M12-ML-14-E2",
+      "lesson_id": "M12-ML-14",
+      "key": {
+        "answer": 5
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S22",
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-08",
+        "M12-L-EX-12.2-09"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "conjectures"
+      ],
+      "prompt": "13-mashq: $4 \\le p \\le 1000$ oraliqda nechta $p$ uchun $p$, $p + 2$, $p + 4$ uchalasi ham tub?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $p$, $p + 2$, $p + 4$ uchtasi 3 ga turli qoldiq beradi, demak bittasi 3 ga bo'linadi; faqat $3, 5, 7$ uchligi bor.",
+        "incorrect": "$p$, $p + 2$, $p + 4$ ning 3 ga bo'lgandagi qoldiqlarini solishtiring."
+      },
+      "id": "M12-ML-14-E3",
+      "lesson_id": "M12-ML-14",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S22",
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-08",
+        "M12-L-EX-12.2-09"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "conjectures",
+        "infinitude_primes"
+      ],
+      "prompt": "Har bir tasdiqni ma'ruzaga ko'ra „isbotlangan” yoki „ochiq muammo” ga ajrating.",
+      "categories": [
+        "isbotlangan",
+        "ochiq muammo"
+      ],
+      "items": [
+        {
+          "text": "Tub sonlar cheksiz ko'p",
+          "answer": "isbotlangan"
+        },
+        {
+          "text": "Har bir juft $n > 2$ — ikki tub son yig'indisi",
+          "answer": "ochiq muammo"
+        },
+        {
+          "text": "Egizak tub sonlar cheksiz ko'p",
+          "answer": "ochiq muammo"
+        },
+        {
+          "text": "Orasi 246 dan oshmaydigan tub sonlar juftliklari cheksiz ko'p",
+          "answer": "isbotlangan"
+        },
+        {
+          "text": "$n^2 + 1$ ko'rinishidagi tub sonlar cheksiz ko'p",
+          "answer": "ochiq muammo"
+        },
+        {
+          "text": "Tub sonlardan iborat istalgan uzunlikdagi arifmetik progressiya bor",
+          "answer": "isbotlangan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Goldbax, egizak tub sonlar va $n^2 + 1$ — ochiq; cheksizlik (Yevklid), chegaralangan oraliq (Chjan, Tao va boshq.) va Grin–Tao teoremasi — isbotlangan.",
+        "incorrect": "Ma'ruzaning 7–9-misollari va Tao, Chjan biografiyalarini qayta o'qing."
+      },
+      "id": "M12-ML-14-E4",
+      "lesson_id": "M12-ML-14",
+      "key": {
+        "answers": [
+          "isbotlangan",
+          "ochiq muammo",
+          "ochiq muammo",
+          "isbotlangan",
+          "ochiq muammo",
+          "isbotlangan"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S22",
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-08",
+        "M12-L-EX-12.2-09"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "gcd_by_factorization"
+      ],
+      "prompt": "24-mashq a): $\\gcd(2^2 \\cdot 3^3 \\cdot 5^5,\\ 2^5 \\cdot 3^3 \\cdot 5^2)$ = ?",
+      "answer": 2700,
+      "feedback": {
+        "correct": "To'g'ri: $2^{\\min(2,5)} 3^{\\min(3,3)} 5^{\\min(5,2)} = 2^2 \\cdot 3^3 \\cdot 5^2 = 2700$.",
+        "incorrect": "Har bir tub son uchun kichik daraja ko'rsatkichini oling."
+      },
+      "id": "M12-ML-16-E1",
+      "lesson_id": "M12-ML-16",
+      "key": {
+        "answer": 2700
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S25",
+        "M12-S26",
+        "M12-L-12.2.6",
+        "M12-L-DEF-02",
+        "M12-L-DEF-03",
+        "M12-L-DEF-04",
+        "M12-L-DEF-05",
+        "M12-L-EX-12.2-10",
+        "M12-L-EX-12.2-11",
+        "M12-L-EX-12.2-12",
+        "M12-L-EX-12.2-13",
+        "M12-L-EX-12.2-14",
+        "M12-L-EX-12.2-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "lcm_def",
+        "gcd_lcm_product"
+      ],
+      "prompt": "28-mashq: $\\gcd(1000, 625) = 125$. 5-teoremadan foydalanib $\\text{lcm}(1000, 625)$ ni toping.",
+      "answer": 5000,
+      "feedback": {
+        "correct": "To'g'ri: $1000 \\cdot 625 / 125 = 5000$; yoki $2^{\\max(3,0)} 5^{\\max(3,4)} = 2^3 \\cdot 5^4$.",
+        "incorrect": "$\\text{lcm}(a, b) = ab / \\gcd(a, b)$."
+      },
+      "id": "M12-ML-16-E2",
+      "lesson_id": "M12-ML-16",
+      "key": {
+        "answer": 5000
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S25",
+        "M12-S26",
+        "M12-L-12.2.6",
+        "M12-L-DEF-02",
+        "M12-L-DEF-03",
+        "M12-L-DEF-04",
+        "M12-L-DEF-05",
+        "M12-L-EX-12.2-10",
+        "M12-L-EX-12.2-11",
+        "M12-L-EX-12.2-12",
+        "M12-L-EX-12.2-13",
+        "M12-L-EX-12.2-14",
+        "M12-L-EX-12.2-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "coprime"
+      ],
+      "prompt": "14-mashq: 12 dan kichik qaysi musbat sonlar 12 bilan o'zaro tub? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "1",
+          "a": 1,
+          "value": 1,
+          "correct": true
+        },
+        {
+          "text": "3",
+          "a": 3,
+          "value": 1
+        },
+        {
+          "text": "5",
+          "a": 5,
+          "value": 1,
+          "correct": true
+        },
+        {
+          "text": "7",
+          "a": 7,
+          "value": 1,
+          "correct": true
+        },
+        {
+          "text": "9",
+          "a": 9,
+          "value": 1
+        },
+        {
+          "text": "11",
+          "a": 11,
+          "value": 1,
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 1, 5, 7, 11 — 2 ga ham, 3 ga ham bo'linmaydi; $\\gcd(3, 12) = 3$, $\\gcd(9, 12) = 3$.",
+        "incorrect": "$12 = 2^2 \\cdot 3$: 12 bilan o'zaro tub son 2 ga ham, 3 ga ham bo'linmasligi kerak."
+      },
+      "id": "M12-ML-16-E3",
+      "lesson_id": "M12-ML-16",
+      "key": {
+        "correct": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S25",
+        "M12-S26",
+        "M12-L-12.2.6",
+        "M12-L-DEF-02",
+        "M12-L-DEF-03",
+        "M12-L-DEF-04",
+        "M12-L-DEF-05",
+        "M12-L-EX-12.2-10",
+        "M12-L-EX-12.2-11",
+        "M12-L-EX-12.2-12",
+        "M12-L-EX-12.2-13",
+        "M12-L-EX-12.2-14",
+        "M12-L-EX-12.2-15"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "true_false",
+      "requires": [
+        "coprime"
+      ],
+      "prompt": "16-mashq b): 14, 17, 85 sonlari juft-jufti bilan o'zaro tub.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri, bu noto'g'ri: $\\gcd(17, 85) = 17$ ($85 = 5 \\cdot 17$), garchi $\\gcd(14, 17) = \\gcd(14, 85) = 1$ bo'lsa ham.",
+        "incorrect": "4-ta'rif: HAR BIR juftlik uchun EKUB 1 bo'lishi kerak; 17 va 85 ni tekshiring."
+      },
+      "id": "M12-ML-16-E4",
+      "lesson_id": "M12-ML-16",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S25",
+        "M12-S26",
+        "M12-L-12.2.6",
+        "M12-L-DEF-02",
+        "M12-L-DEF-03",
+        "M12-L-DEF-04",
+        "M12-L-DEF-05",
+        "M12-L-EX-12.2-10",
+        "M12-L-EX-12.2-11",
+        "M12-L-EX-12.2-12",
+        "M12-L-EX-12.2-13",
+        "M12-L-EX-12.2-14",
+        "M12-L-EX-12.2-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "euclid_algorithm"
+      ],
+      "prompt": "32-mashq c): Yevklid algoritmi bilan $\\gcd(123, 277)$ ni toping.",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: $277 = 123 \\cdot 2 + 31$, $123 = 31 \\cdot 3 + 30$, $31 = 30 \\cdot 1 + 1$, $30 = 1 \\cdot 30$ — oxirgi noldan farqli qoldiq 1.",
+        "incorrect": "Kattasini kichigiga bo'ling, keyin bo'luvchini qoldiqqa — qoldiq 0 bo'lguncha (M12-IC-07)."
+      },
+      "id": "M12-ML-17-E1",
+      "lesson_id": "M12-ML-17",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S27",
+        "M12-L-12.2.7",
+        "M12-L-EX-12.2-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "euclid_algorithm"
+      ],
+      "prompt": "33-mashq d): $\\gcd(12345, 54321)$ = ?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $54321 = 12345 \\cdot 4 + 4941$, $12345 = 4941 \\cdot 2 + 2463$, $4941 = 2463 \\cdot 2 + 15$, $2463 = 15 \\cdot 164 + 3$, $15 = 3 \\cdot 5$.",
+        "incorrect": "Jadvalni M12-IC-07 da tekshiring; qoldiqlar 4941, 2463, 15, 3, 0."
+      },
+      "id": "M12-ML-17-E2",
+      "lesson_id": "M12-ML-17",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S27",
+        "M12-L-12.2.7",
+        "M12-L-EX-12.2-16"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "euclid_algorithm"
+      ],
+      "prompt": "34-mashq: Yevklid algoritmi yordamida $\\gcd(21, 34)$ ni topish uchun nechta bo'lish talab qilinadi?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: qoldiqlar 13, 8, 5, 3, 2, 1, 0 — 7 ta bo'lish. 21 va 34 — qo'shni Fibonachchi sonlari: eng yomon hol (S27, Lame teoremasi).",
+        "incorrect": "Har bir qatordagi $x = y \\cdot q + r$ ni sanang, oxirgi ($r = 0$) qator ham hisobga kiradi."
+      },
+      "id": "M12-ML-17-E3",
+      "lesson_id": "M12-ML-17",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S27",
+        "M12-L-12.2.7",
+        "M12-L-EX-12.2-16"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "euclid_algorithm"
+      ],
+      "prompt": "1-lemma isbotining asosiy g'oyasi qaysi?",
+      "options": [
+        {
+          "text": "$a$ va $b$ ning umumiy bo'luvchilari to'plami $b$ va $r = a - bq$ ning umumiy bo'luvchilari to'plami bilan bir xil",
+          "correct": true
+        },
+        {
+          "text": "$r < b$ bo'lgani uchun $\\gcd(b, r) < \\gcd(a, b)$"
+        },
+        {
+          "text": "$a$ va $b$ ning kanonik yoyilmalari bir xil"
+        },
+        {
+          "text": "$q$ har doim 1 ga teng"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $d \\mid a$, $d \\mid b$ ⇒ $d \\mid a - bq = r$; va $d \\mid b$, $d \\mid r$ ⇒ $d \\mid bq + r = a$.",
+        "incorrect": "Ma'ruzadagi isbotni o'qing: umumiy bo'luvchilar to'plamlari tengligi ko'rsatiladi."
+      },
+      "id": "M12-ML-17-E4",
+      "lesson_id": "M12-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S27",
+        "M12-L-12.2.7",
+        "M12-L-EX-12.2-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "bezout",
+        "extended_euclid"
+      ],
+      "prompt": "39-mashq a): $\\gcd(10, 11) = 1 = s \\cdot 10 + t \\cdot 11$. Kengaytirilgan Yevklid algoritmi beradigan $s$ ni toping.",
+      "answer": -1,
+      "feedback": {
+        "correct": "To'g'ri: $1 = (-1) \\cdot 10 + 1 \\cdot 11$.",
+        "incorrect": "$11 = 10 \\cdot 1 + 1$ ⇒ $1 = 11 - 10$."
+      },
+      "id": "M12-ML-18-E1",
+      "lesson_id": "M12-ML-18",
+      "key": {
+        "answer": -1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S28",
+        "M12-L-12.2.8",
+        "M12-L-DEF-06",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "bezout",
+        "extended_euclid"
+      ],
+      "prompt": "39-mashq b): $\\gcd(21, 44) = 1 = s \\cdot 21 + t \\cdot 44$. Kengaytirilgan Yevklid algoritmi beradigan $t$ ni toping.",
+      "answer": -10,
+      "feedback": {
+        "correct": "To'g'ri: $1 = 21 \\cdot 21 + (-10) \\cdot 44$ ($441 - 440 = 1$).",
+        "incorrect": "$44 = 21 \\cdot 2 + 2$, $21 = 2 \\cdot 10 + 1$; orqaga: $1 = 21 - 10 \\cdot 2 = 21 - 10(44 - 2 \\cdot 21)$."
+      },
+      "id": "M12-ML-18-E2",
+      "lesson_id": "M12-ML-18",
+      "key": {
+        "answer": -10
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S28",
+        "M12-L-12.2.8",
+        "M12-L-DEF-06",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "bezout"
+      ],
+      "prompt": "Bezu koeffitsiyentlari $s$, $t$ yagona aniqlanadi.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri, bu noto'g'ri: $2 = (-2) \\cdot 6 + 1 \\cdot 14 = 5 \\cdot 6 + (-2) \\cdot 14$ — $s$ ga 14/2 = 7 qo'shib, $t$ dan 6/2 = 3 ayirsak ham tenglik saqlanadi.",
+        "incorrect": "Matndagi $2 = (-2) \\cdot 6 + 1 \\cdot 14$ dan boshqa juftlik topishga urinib ko'ring: $5 \\cdot 6 - 2 \\cdot 14$ = ?"
+      },
+      "id": "M12-ML-18-E3",
+      "lesson_id": "M12-ML-18",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S28",
+        "M12-L-12.2.8",
+        "M12-L-DEF-06",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "extended_euclid"
+      ],
+      "prompt": "18-misol jadvalida $s_3 = -3$, $t_3 = 4$ va $q_3 = 1$. $s_4$ va $t_4$ qanday?",
+      "options": [
+        {
+          "text": "$s_4 = 4$, $t_4 = -5$",
+          "correct": true
+        },
+        {
+          "text": "$s_4 = -4$, $t_4 = 5$"
+        },
+        {
+          "text": "$s_4 = -2$, $t_4 = 3$"
+        },
+        {
+          "text": "$s_4 = 1$, $t_4 = -1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $s_4 = s_2 - q_3 s_3 = 1 - 1 \\cdot (-3) = 4$, $t_4 = t_2 - q_3 t_3 = -1 - 1 \\cdot 4 = -5$.",
+        "incorrect": "$s_j = s_{j-2} - q_{j-1} s_{j-1}$: $s_2 = 1$, $t_2 = -1$ ni jadvaldan oling."
+      },
+      "id": "M12-ML-18-E4",
+      "lesson_id": "M12-ML-18",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S28",
+        "M12-L-12.2.8",
+        "M12-L-DEF-06",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "bezout_consequences"
+      ],
+      "prompt": "2-lemma: $\\gcd(a, b) = 1$ va $a \\mid bc$ bo'lsa, $a \\mid c$. $4 \\mid 9c$ ekani ma'lum. Nima deyish mumkin?",
+      "options": [
+        {
+          "text": "$4 \\mid c$, chunki $\\gcd(4, 9) = 1$",
+          "correct": true
+        },
+        {
+          "text": "$4 \\mid 9$"
+        },
+        {
+          "text": "Hech narsa deyib bo'lmaydi"
+        },
+        {
+          "text": "$c = 4$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Bezu bo'yicha $1 = s \\cdot 4 + t \\cdot 9$, $c = 4sc + t \\cdot 9c$ — ikkala qo'shiluvchi 4 ga bo'linadi.",
+        "incorrect": "2-lemma shartlarini tekshiring: $a = 4$, $b = 9$."
+      },
+      "id": "M12-ML-19-E1",
+      "lesson_id": "M12-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S29",
+        "M12-L-EX-12.2-19"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "bezout_consequences"
+      ],
+      "prompt": "Ixtiyoriy musbat $m$ uchun: $m \\mid ab$ bo'lsa, $m \\mid a$ yoki $m \\mid b$.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri, bu noto'g'ri: $6 \\mid 4 \\cdot 9 = 36$, lekin $6 \\nmid 4$ va $6 \\nmid 9$. 3-lemma faqat TUB $p$ uchun.",
+        "incorrect": "$m = 6$, $a = 4$, $b = 9$ ni sinab ko'ring."
+      },
+      "id": "M12-ML-19-E2",
+      "lesson_id": "M12-ML-19",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S29",
+        "M12-L-EX-12.2-19"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "congruence_division"
+      ],
+      "prompt": "$20 \\equiv 8 \\pmod{12}$ o'rinli. Ikkala tomonni 4 ga bo'lsak, $5 \\equiv 2 \\pmod{12}$ hosil bo'ladi va u ham o'rinli.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $5 - 2 = 3$ ni 12 bo'lmaydi; $\\gcd(4, 12) = 4 \\ne 1$, shuning uchun 7-teorema qo'llanmaydi (19-misoldagidek).",
+        "incorrect": "7-teorema shartini tekshiring: $\\gcd(4, 12)$ = ?"
+      },
+      "id": "M12-ML-19-E3",
+      "lesson_id": "M12-ML-19",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S29",
+        "M12-L-EX-12.2-19"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "congruence_division"
+      ],
+      "prompt": "$35 \\equiv 14 \\pmod 3$. 7-teorema bo'yicha ikkala tomonni 7 ga bo'lsak qanday taqqoslama hosil bo'ladi?",
+      "options": [
+        {
+          "text": "$5 \\equiv 2 \\pmod 3$ — o'rinli, chunki $\\gcd(7, 3) = 1$",
+          "correct": true
+        },
+        {
+          "text": "$5 \\equiv 2 \\pmod{21}$"
+        },
+        {
+          "text": "Bo'lish mumkin emas"
+        },
+        {
+          "text": "$5 \\equiv 14 \\pmod 3$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $35 - 14 = 21 = 3 \\cdot 7$ va $5 - 2 = 3$.",
+        "incorrect": "Modul o'zgarmaydi; faqat $\\gcd(c, m) = 1$ shartini tekshiring."
+      },
+      "id": "M12-ML-19-E4",
+      "lesson_id": "M12-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S29",
+        "M12-L-EX-12.2-19"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "true_false",
+      "requires": [
+        "trial_division"
+      ],
+      "prompt": "S34: 9973 — tub son.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $\\sqrt{9973} < 100$ va 97 gacha bo'lgan 25 ta tub sonning hech biri 9973 ni bo'lmaydi.",
+        "incorrect": "Sinov bo'lishini 97 gacha bajaring (M12-IC-06)."
+      },
+      "id": "M12-ML-21-E1",
+      "lesson_id": "M12-ML-21",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S32",
+        "M12-S33",
+        "M12-S34",
+        "M12-S35",
+        "M12-L-12.1.5",
+        "M12-L-12.2.9"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "factor_input",
+      "requires": [
+        "fundamental_theorem"
+      ],
+      "prompt": "S34 (5-mashq): $10!$ ning kanonik yoyilmasini toping.",
+      "n": 3628800,
+      "answer": "2^8·3^4·5^2·7",
+      "feedback": {
+        "correct": "To'g'ri: 2 ning darajasi $5 + 2 + 1 = 8$, 3 niki $3 + 1 = 4$, 5 niki 2, 7 niki 1.",
+        "incorrect": "$10! = 1 \\cdot 2 \\cdots 10$; har bir ko'paytuvchini tub sonlarga ajratib, daraja ko'rsatkichlarini qo'shing."
+      },
+      "id": "M12-ML-21-E2",
+      "lesson_id": "M12-ML-21",
+      "key": {
+        "n": 3628800,
+        "factors": [
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "answer": "2^8·3^4·5^2·7"
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S32",
+        "M12-S33",
+        "M12-S34",
+        "M12-S35",
+        "M12-L-12.1.5",
+        "M12-L-12.2.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "euclid_algorithm"
+      ],
+      "prompt": "S34: $\\gcd(1001, 100001)$ = ?",
+      "answer": 11,
+      "feedback": {
+        "correct": "To'g'ri: $1001 = 7 \\cdot 11 \\cdot 13$ va $100001 = 11 \\cdot 9091$.",
+        "incorrect": "Yevklid algoritmi: $100001 = 1001 \\cdot 99 + 902$, $1001 = 902 + 99$, …"
+      },
+      "id": "M12-ML-21-E3",
+      "lesson_id": "M12-ML-21",
+      "key": {
+        "answer": 11
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M12-S32",
+        "M12-S33",
+        "M12-S34",
+        "M12-S35",
+        "M12-L-12.1.5",
+        "M12-L-12.2.9"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "bezout"
+      ],
+      "prompt": "S33 savoli: nega $\\gcd(a, m) = 1$ bo'lsa, Bezu ayniyatidagi $s$ soni $a$ ning $m$ modul bo'yicha teskarisi bo'ladi?",
+      "options": [
+        {
+          "text": "$sa + tm = 1$ ⇒ $sa \\equiv 1 \\pmod m$, chunki $tm \\equiv 0 \\pmod m$",
+          "correct": true
+        },
+        {
+          "text": "chunki $s = 1/a$"
+        },
+        {
+          "text": "chunki $s$ har doim tub son"
+        },
+        {
+          "text": "chunki $s \\equiv a \\pmod m$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: keyingi mavzuda chiziqli taqqoslamalar shu g'oya bilan yechiladi.",
+        "incorrect": "$sa + tm = 1$ ni $m$ modul bo'yicha yozing."
+      },
+      "id": "M12-ML-21-E4",
+      "lesson_id": "M12-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M12-S32",
+        "M12-S33",
+        "M12-S34",
+        "M12-S35",
+        "M12-L-12.1.5",
+        "M12-L-12.2.9"
+      ]
+    }
+  ]
+}

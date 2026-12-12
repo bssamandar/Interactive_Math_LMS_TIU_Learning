@@ -1,0 +1,67 @@
+{
+  "id": "M12-IC-02",
+  "type": "bit-grouping",
+  "title": "Guruhlash: ikkilik ↔ sakkizlik ↔ o'n oltilik",
+  "purpose": "Sonni ikkilik, sakkizlik yoki o'n oltilik asosda kiriting. Bitlar o'ngdan uchtalab (8 = 2³) va to'rttalab (16 = 2⁴) bloklarga bo'linadi; har bir blok bitta raqamga mos keladi.",
+  "config": {
+    "s": "11111010111100",
+    "from": 2,
+    "presets": [
+      {
+        "label": "7-misol: (11 1110 1011 1100)₂",
+        "s": "11111010111100",
+        "from": 2,
+        "expect": {
+          "oct": "37274",
+          "hex": "3EBC"
+        }
+      },
+      {
+        "label": "7-misol: (765)₈",
+        "s": "765",
+        "from": 8,
+        "expect": {
+          "bin": "111110101"
+        }
+      },
+      {
+        "label": "7-misol: (A8D)₁₆",
+        "s": "A8D",
+        "from": 16,
+        "expect": {
+          "bin": "101010001101"
+        }
+      },
+      {
+        "label": "S08: 241 = (F1)₁₆",
+        "s": "11110001",
+        "from": 2,
+        "expect": {
+          "hex": "F1",
+          "oct": "361"
+        }
+      },
+      {
+        "label": "Bayt: (1110 0101)₂ = (E5)₁₆",
+        "s": "11100101",
+        "from": 2,
+        "expect": {
+          "hex": "E5"
+        }
+      },
+      {
+        "label": "S04: rang kodi 34B1C9",
+        "s": "34B1C9",
+        "from": 16,
+        "expect": {
+          "bin": "1101001011000111001001"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S08",
+    "M12-L-TAB-12.1.1",
+    "M12-L-EX-12.1-07"
+  ]
+}

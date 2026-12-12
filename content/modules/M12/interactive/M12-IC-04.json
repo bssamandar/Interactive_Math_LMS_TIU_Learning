@@ -1,0 +1,56 @@
+{
+  "id": "M12-IC-04",
+  "type": "modexp-lab",
+  "title": "Tezkor modulli darajaga ko'tarish (5-algoritm)",
+  "purpose": "b, n, m ni kiriting. n ikkilik yoyilmasiga yoyiladi; power ustuni b, b², b⁴, … ning m bo'yicha qoldiqlari (har safar kvadratga ko'tarib, mod m). aᵢ = 1 bo'lgan qatorda x power ga ko'paytiriladi.",
+  "config": {
+    "b": 3,
+    "n": 644,
+    "m": 645,
+    "presets": [
+      {
+        "label": "12-misol: 3^644 mod 645",
+        "b": 3,
+        "n": 644,
+        "m": 645,
+        "expect": {
+          "value": 36,
+          "mults": 13
+        }
+      },
+      {
+        "label": "3^11 = 3^8·3^2·3",
+        "b": 3,
+        "n": 11,
+        "m": 1000000,
+        "expect": {
+          "value": 177147
+        }
+      },
+      {
+        "label": "2^10 mod 1000",
+        "b": 2,
+        "n": 10,
+        "m": 1000,
+        "expect": {
+          "value": 24
+        }
+      },
+      {
+        "label": "7^100 mod 13",
+        "b": 7,
+        "n": 100,
+        "m": 13,
+        "expect": {
+          "value": 9
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S04",
+    "M12-S13",
+    "M12-L-12.1.4",
+    "M12-L-EX-12.1-12"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "M12-IC-08",
+  "type": "prime-patterns",
+  "title": "Tub sonlar haqidagi farazlarni sinash",
+  "purpose": "Rejimni tanlang. n² − n + 41: qaysi n da birinchi murakkab qiymat chiqadi? Goldbax: juft n ni ikki tub son yig'indisiga yoyish usullari. Egizak tub sonlar: N gacha (p, p + 2) juftliklari. Mersenn: tub p lar uchun 2ᵖ − 1 tubmi?",
+  "config": {
+    "mode": "poly",
+    "n": 45,
+    "presets": [
+      {
+        "label": "6-misol: n² − n + 41, n ≤ 45",
+        "mode": "poly",
+        "n": 45,
+        "expect": {
+          "first_composite": 41
+        }
+      },
+      {
+        "label": "6-misol: n ≤ 40",
+        "mode": "poly",
+        "n": 40,
+        "expect": {
+          "first_composite": null
+        }
+      },
+      {
+        "label": "S22: Goldbax, 28",
+        "mode": "goldbach",
+        "n": 28,
+        "expect": {
+          "count": 2
+        }
+      },
+      {
+        "label": "Goldbax, 60",
+        "mode": "goldbach",
+        "n": 60,
+        "expect": {
+          "count": 6
+        }
+      },
+      {
+        "label": "9-misol: egizaklar 100 gacha",
+        "mode": "twins",
+        "n": 100,
+        "expect": {
+          "count": 8
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S20",
+    "M12-S22",
+    "M12-L-12.2.5",
+    "M12-L-EX-12.2-06",
+    "M12-L-EX-12.2-07",
+    "M12-L-EX-12.2-09"
+  ]
+}

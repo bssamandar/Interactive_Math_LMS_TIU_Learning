@@ -96,10 +96,83 @@ def _expand_boxes(body: str) -> str:
     return "".join(out)
 
 
+_INLINE_EX = re.compile(r"(?:\\noindent\s*)?\\textbf\{\\textcolor\{ocre\}\{(\d+)-MISOL\}\}\s*(?:\\quad)?")
+_INLINE_DEF = re.compile(r"\\begin\{tcolorbox\}(?:\[[^\]]*\])?\s*\\textbf\{\\color\{ocre\}\s*(\d+)-TA'RIF\}\s*(?:\\quad)?(.*?)\\end\{tcolorbox\}", re.S)
+
+
+def _inline_boxes(body: str) -> str:
+    """Some lectures (M12) mark examples and definitions inline instead of with examplebox /
+    definitionbox:  \\noindent \\textbf{\\textcolor{ocre}{3-MISOL}} \\quad … $\\blacktriangleleft$  and a
+    tcolorbox that starts with \\textbf{\\color{ocre} 2-TA'RIF}.  Rewrite them to the box environments
+    so they get ids like every other module.  An example ends after the first ◀ (blank line after it),
+    or at the next example / subsection / box if no ◀ comes first."""
+    body = _INLINE_DEF.sub(lambda m: "\\begin{definitionbox}{" + m.group(1) + "}" + m.group(2) + "\\end{definitionbox}", body)
+    out, pos = [], 0
+    starts = list(_INLINE_EX.finditer(body))
+    for i, m in enumerate(starts):
+        nxt = starts[i + 1].start() if i + 1 < len(starts) else len(body)
+        stop = min([x for x in (nxt, *(body.find(t, m.end()) for t in ("\\subsection", "\\section", "\\begin{tcolorbox}", "\\begin{definitionbox}"))) if x >= 0])
+        tri = body.find("blacktriangleleft", m.end())
+        if 0 <= tri < stop:
+            blank = re.compile(r"\n[ \t]*\n").search(body, tri)
+            end = min(blank.start() if blank else len(body), stop)
+        else:
+            end = stop
+        out.append(body[pos:m.start()])
+        out.append("\\begin{examplebox}{" + m.group(1) + "}\n" + body[m.end():end].rstrip() + "\n\\end{examplebox}\n")
+        pos = end
+    out.append(body[pos:])
+    return "".join(out)
+
+
+def _source_tables(body: str) -> str:
+    """Tables pandoc would drop or leave uncaptioned (lecture 12+):
+    \\resizebox{..}{..}{ <tabular> } is unwrapped (pandoc discards the whole box), and a first row
+    \\multicolumn{n}{..}{\\textbf{\\textcolor{ocre}{N-JADVAL}} CAPTION} becomes the table's \\caption."""
+    out, i = [], 0
+    rx = re.compile(r"\\resizebox\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{")
+    while True:
+        m = rx.search(body, i)
+        if not m:
+            out.append(body[i:])
+            break
+        end = _balanced(body, m.end() - 1)
+        inner = body[m.end():end - 1]
+        if "\\begin{tabular" in inner:
+            out.append(body[i:m.start()] + inner)
+        else:
+            out.append(body[i:end])
+        i = end
+    body = "".join(out)
+
+    def _cap(t):
+        mc = re.search(r"\\multicolumn\{\d+\}\{[^{}]*\}\{\s*\\textbf\{\\textcolor\{ocre\}\{\d+-JADVAL\}\}", t)
+        if not mc:
+            return t
+        # the third argument of \multicolumn
+        a1 = t.index("{", mc.start()); a2 = t.index("{", _balanced(t, a1)); a3 = t.index("{", _balanced(t, a2))
+        e3 = _balanced(t, a3)
+        cap = re.sub(r"^\s*\\textbf\{\\textcolor\{ocre\}\{\d+-JADVAL\}\}\s*", "", t[a3 + 1:e3 - 1]).strip()
+        bm = re.fullmatch(r"\\textbf\{(.*)\}", cap, re.S)
+        if bm:
+            cap = bm.group(1).strip()
+        row_end = re.match(r"\s*\\\\\s*(\\hline)?", t[e3:])
+        t = t[:mc.start()] + t[e3 + row_end.end():]
+        head = re.match(r"\\begin\{table\}(\[[^\]]*\])?", t)
+        return t[:head.end()] + "\n\\caption{" + cap + "}\n" + t[head.end():]
+
+    return re.sub(r"\\begin\{table\}.*?\\end\{table\}", lambda m: _cap(m.group(0)), body, flags=re.S)
+
+
 def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     body = tex[tex.find("\\begin{document}") + len("\\begin{document}"): tex.rfind("\\end{document}")]
     body = strip_comments(body)
     body = _expand_boxes(body)
+    body = _inline_boxes(body)
+    body = _source_tables(body)
+    # enumerate start=N (enumitem) is ignored by pandoc; \setcounter{enumi} is honoured
+    body = re.sub(r"\\begin\{enumerate\}\[([^\]]*?)\bstart=(\d+)([^\]]*)\]",
+                  lambda m: "\\begin{enumerate}\n\\setcounter{enumi}{%d}" % (int(m.group(2)) - 1), body)
     # bibliography: \cite{k} -> [n] in \bibitem order, and the list as a numbered "Adabiyotlar" block
     keys = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", body)
     if keys:
