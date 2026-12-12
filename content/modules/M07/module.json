@@ -348,9 +348,11 @@
     },
     {
       "role": "lecture_pdf",
-      "file": null,
-      "present": false,
-      "note": "not supplied by the owner yet"
+      "file": "7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.pdf",
+      "present": true,
+      "bytes": 921641,
+      "sha256": "aeb81c40785d4d3347e015e920bcb517fdce1a7bfc50f187bc93366c22341ecf",
+      "stored": "restricted/sources/M07/7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.pdf"
     },
     {
       "role": "slides_tex",
