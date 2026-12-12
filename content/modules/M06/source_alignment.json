@@ -1,0 +1,1806 @@
+{
+  "module": "M06",
+  "segments": [
+    {
+      "segment_id": "M06-SEG-01",
+      "lesson_id": "M06-ML-01",
+      "title": "Kirish: nega mulohazalar mantiqi yetmaydi?",
+      "slides": [
+        "M06-S01",
+        "M06-S02",
+        "M06-S03",
+        "M06-S04"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.1"
+      ],
+      "concepts": [],
+      "learning_outcomes": [],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-01-E1",
+        "M06-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-02",
+      "lesson_id": "M06-ML-02",
+      "title": "Predikat va mulohazaviy funksiya",
+      "slides": [
+        "M06-S05",
+        "M06-S06"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-01",
+        "M06-L-EX-1.4-02"
+      ],
+      "concepts": [
+        "predicate"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S06",
+          "box": "MISOL 1",
+          "lecture": "M06-L-EX-1.4-01",
+          "exists": true
+        },
+        {
+          "slide": "M06-S06",
+          "box": "MISOL 2",
+          "lecture": "M06-L-EX-1.4-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-02-E1",
+        "M06-ML-02-E2",
+        "M06-ML-02-E3"
+      ],
+      "components": [
+        "M06-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-03",
+      "lesson_id": "M06-ML-03",
+      "title": "Ko'p o'rinli predikatlar",
+      "slides": [
+        "M06-S07"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-03",
+        "M06-L-EX-1.4-04",
+        "M06-L-EX-1.4-05"
+      ],
+      "concepts": [
+        "n_ary_predicate"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S07",
+          "box": "MISOL 3",
+          "lecture": "M06-L-EX-1.4-03",
+          "exists": true
+        },
+        {
+          "slide": "M06-S07",
+          "box": "MISOL 5",
+          "lecture": "M06-L-EX-1.4-05",
+          "exists": true
+        },
+        {
+          "slide": "M06-S07",
+          "box": "MISOL 4",
+          "lecture": "M06-L-EX-1.4-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-03-E1",
+        "M06-ML-03-E2",
+        "M06-ML-03-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-04",
+      "lesson_id": "M06-ML-04",
+      "title": "Predikatlar dasturlarda: predshart va postshart",
+      "slides": [
+        "M06-S08",
+        "M06-S09"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.2",
+        "M06-L-EX-1.4-06",
+        "M06-L-EX-1.4-07"
+      ],
+      "concepts": [
+        "pre_postcondition"
+      ],
+      "learning_outcomes": [
+        "M06-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S08",
+          "box": "MISOL 6",
+          "lecture": "M06-L-EX-1.4-06",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-04-E1",
+        "M06-ML-04-E2",
+        "M06-ML-04-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-05",
+      "lesson_id": "M06-ML-05",
+      "title": "Umumiylik kvantori va soha",
+      "slides": [
+        "M06-S10",
+        "M06-S11",
+        "M06-S12"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.1",
+        "M06-L-TAB-1.4.1",
+        "M06-L-EX-1.4-08",
+        "M06-L-EX-1.4-10",
+        "M06-L-EX-1.4-11",
+        "M06-L-EX-1.4-12"
+      ],
+      "concepts": [
+        "domain",
+        "universal_quantifier",
+        "counterexample"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S11",
+          "box": "MISOL 8",
+          "lecture": "M06-L-EX-1.4-08",
+          "exists": true
+        },
+        {
+          "slide": "M06-S11",
+          "box": "MISOL 9",
+          "lecture": "M06-L-EX-1.4-09",
+          "exists": true
+        },
+        {
+          "slide": "M06-S11",
+          "box": "MISOL 10",
+          "lecture": "M06-L-EX-1.4-10",
+          "exists": true
+        },
+        {
+          "slide": "M06-S12",
+          "box": "MISOL 12",
+          "lecture": "M06-L-EX-1.4-12",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-05-E1",
+        "M06-ML-05-E2",
+        "M06-ML-05-E3",
+        "M06-ML-05-E4"
+      ],
+      "components": [
+        "M06-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-06",
+      "lesson_id": "M06-ML-06",
+      "title": "Mavjudlik va yagonalik kvantorlari",
+      "slides": [
+        "M06-S13"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.3",
+        "M06-L-DEF-1.4.2",
+        "M06-L-EX-1.4-13",
+        "M06-L-EX-1.4-14"
+      ],
+      "concepts": [
+        "existential_quantifier",
+        "uniqueness_quantifier"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-06-E1",
+        "M06-ML-06-E2",
+        "M06-ML-06-E3",
+        "M06-ML-06-E4"
+      ],
+      "components": [
+        "M06-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-07",
+      "lesson_id": "M06-ML-07",
+      "title": "Chekli soha: kvantor = kon'yunksiya / diz'yunksiya",
+      "slides": [
+        "M06-S14"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.4",
+        "M06-L-EX-1.4-15",
+        "M06-L-EX-1.4-16"
+      ],
+      "concepts": [
+        "finite_domain"
+      ],
+      "learning_outcomes": [
+        "M06-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-07-E1",
+        "M06-ML-07-E2",
+        "M06-ML-07-E3"
+      ],
+      "components": [
+        "M06-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-08",
+      "lesson_id": "M06-ML-08",
+      "title": "Cheklangan kvantorlar, ustunlik va bog'lash",
+      "slides": [
+        "M06-S15"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.5",
+        "M06-L-1.4.6",
+        "M06-L-1.4.7",
+        "M06-L-EX-1.4-17",
+        "M06-L-EX-1.4-18"
+      ],
+      "concepts": [
+        "restricted_quantifier",
+        "quantifier_precedence",
+        "bound_free"
+      ],
+      "learning_outcomes": [
+        "M06-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S15",
+          "box": "MISOL 17",
+          "lecture": "M06-L-EX-1.4-17",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-08-E1",
+        "M06-ML-08-E2",
+        "M06-ML-08-E3",
+        "M06-ML-08-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-09",
+      "lesson_id": "M06-ML-09",
+      "title": "Kvantorli ekvivalentlik",
+      "slides": [
+        "M06-S16"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.8",
+        "M06-L-DEF-1.4.3",
+        "M06-L-EX-1.4-19"
+      ],
+      "concepts": [
+        "quantified_equivalence"
+      ],
+      "learning_outcomes": [
+        "M06-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S16",
+          "box": "MISOL 19",
+          "lecture": "M06-L-EX-1.4-19",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-09-E1",
+        "M06-ML-09-E2",
+        "M06-ML-09-E3"
+      ],
+      "components": [
+        "M06-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-10",
+      "lesson_id": "M06-ML-10",
+      "title": "V-1. Predikatlar va kvantorlar qiymati (faqat video)",
+      "slides": [
+        "M06-S17",
+        "M06-S18"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M06-LO1",
+        "M06-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M06-SEG-11",
+      "lesson_id": "M06-ML-11",
+      "title": "Kvantorlar uchun De Morgan qonunlari",
+      "slides": [
+        "M06-S19",
+        "M06-S20",
+        "M06-S21"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.9",
+        "M06-L-TAB-1.4.2",
+        "M06-L-EX-1.4-20",
+        "M06-L-EX-1.4-21",
+        "M06-L-EX-1.4-22"
+      ],
+      "concepts": [
+        "quantifier_de_morgan"
+      ],
+      "learning_outcomes": [
+        "M06-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S21",
+          "box": "MISOL 20",
+          "lecture": "M06-L-EX-1.4-20",
+          "exists": true
+        },
+        {
+          "slide": "M06-S21",
+          "box": "MISOL 21",
+          "lecture": "M06-L-EX-1.4-21",
+          "exists": true
+        },
+        {
+          "slide": "M06-S21",
+          "box": "MISOL 22",
+          "lecture": "M06-L-EX-1.4-22",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-11-E1",
+        "M06-ML-11-E2",
+        "M06-ML-11-E3",
+        "M06-ML-11-E4"
+      ],
+      "components": [
+        "M06-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-12",
+      "lesson_id": "M06-ML-12",
+      "title": "Tabiiy tildan tarjima: ∀ bilan →, ∃ bilan ∧",
+      "slides": [
+        "M06-S22"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.10",
+        "M06-L-EX-1.4-23",
+        "M06-L-EX-1.4-24"
+      ],
+      "concepts": [
+        "quantified_translation"
+      ],
+      "learning_outcomes": [
+        "M06-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S22",
+          "box": "MISOL 23",
+          "lecture": "M06-L-EX-1.4-23",
+          "exists": true
+        },
+        {
+          "slide": "M06-S22",
+          "box": "MISOL 24",
+          "lecture": "M06-L-EX-1.4-24",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-12-E1",
+        "M06-ML-12-E2",
+        "M06-ML-12-E3",
+        "M06-ML-12-E4"
+      ],
+      "components": [
+        "M06-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-13",
+      "lesson_id": "M06-ML-13",
+      "title": "Tizim spetsifikatsiyalari va Lewis Carroll misollari",
+      "slides": [
+        "M06-S23",
+        "M06-S24"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.11",
+        "M06-L-1.4.12",
+        "M06-L-EX-1.4-25",
+        "M06-L-EX-1.4-26",
+        "M06-L-EX-1.4-27"
+      ],
+      "concepts": [
+        "quantified_spec"
+      ],
+      "learning_outcomes": [
+        "M06-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S23",
+          "box": "MISOL 25",
+          "lecture": "M06-L-EX-1.4-25",
+          "exists": true
+        },
+        {
+          "slide": "M06-S24",
+          "box": "MISOL 26",
+          "lecture": "M06-L-EX-1.4-26",
+          "exists": true
+        },
+        {
+          "slide": "M06-S24",
+          "box": "MISOL 27",
+          "lecture": "M06-L-EX-1.4-27",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-13-E1",
+        "M06-ML-13-E2",
+        "M06-ML-13-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-14",
+      "lesson_id": "M06-ML-14",
+      "title": "V-2. Inkor va tarjima (faqat video)",
+      "slides": [
+        "M06-S25",
+        "M06-S26"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M06-LO4",
+        "M06-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M06-SEG-15",
+      "lesson_id": "M06-ML-15",
+      "title": "Ichma-ich kvantorlar",
+      "slides": [
+        "M06-S27",
+        "M06-S28"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.1",
+        "M06-L-1.5.2",
+        "M06-L-EX-1.5-01",
+        "M06-L-EX-1.5-02"
+      ],
+      "concepts": [
+        "nested_quantifier"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S28",
+          "box": "MISOL 1",
+          "lecture": "M06-L-EX-1.5-01",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-15-E1",
+        "M06-ML-15-E2",
+        "M06-ML-15-E3"
+      ],
+      "components": [
+        "M06-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-16",
+      "lesson_id": "M06-ML-16",
+      "title": "Kvantorlar tartibi muhim",
+      "slides": [
+        "M06-S29",
+        "M06-S30"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.3",
+        "M06-L-EX-1.5-03",
+        "M06-L-EX-1.5-04",
+        "M06-L-EX-1.5-05",
+        "M06-L-TAB-1.5.1"
+      ],
+      "concepts": [
+        "quantifier_order"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S29",
+          "box": "MISOL 4",
+          "lecture": "M06-L-EX-1.5-04",
+          "exists": true
+        },
+        {
+          "slide": "M06-S29",
+          "box": "MISOL 5",
+          "lecture": "M06-L-EX-1.5-05",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-16-E1",
+        "M06-ML-16-E2",
+        "M06-ML-16-E3",
+        "M06-ML-16-E4"
+      ],
+      "components": [
+        "M06-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-17",
+      "lesson_id": "M06-ML-17",
+      "title": "Matematik gaplarni ichma-ich kvantorlarga tarjima qilish",
+      "slides": [
+        "M06-S31"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.4",
+        "M06-L-EX-1.5-06",
+        "M06-L-EX-1.5-07",
+        "M06-L-EX-1.5-08"
+      ],
+      "concepts": [
+        "nested_math_translation"
+      ],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S31",
+          "box": "MISOL 6",
+          "lecture": "M06-L-EX-1.5-06",
+          "exists": true
+        },
+        {
+          "slide": "M06-S31",
+          "box": "MISOL 7",
+          "lecture": "M06-L-EX-1.5-07",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-17-E1",
+        "M06-ML-17-E2",
+        "M06-ML-17-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-18",
+      "lesson_id": "M06-ML-18",
+      "title": "Ichma-ich kvantorlar va tabiiy til",
+      "slides": [
+        "M06-S32",
+        "M06-S33"
+      ],
+      "lecture_refs": [
+        "M06-L-1.5.5",
+        "M06-L-1.5.6",
+        "M06-L-EX-1.5-09",
+        "M06-L-EX-1.5-10",
+        "M06-L-EX-1.5-11",
+        "M06-L-EX-1.5-12",
+        "M06-L-EX-1.5-13"
+      ],
+      "concepts": [
+        "nested_translation"
+      ],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M06-S32",
+          "box": "MISOL 9",
+          "lecture": "M06-L-EX-1.5-09",
+          "exists": true
+        },
+        {
+          "slide": "M06-S32",
+          "box": "MISOL 10",
+          "lecture": "M06-L-EX-1.5-10",
+          "exists": true
+        },
+        {
+          "slide": "M06-S33",
+          "box": "MISOL 11",
+          "lecture": "M06-L-EX-1.5-11",
+          "exists": true
+        },
+        {
+          "slide": "M06-S33",
+          "box": "MISOL 12",
+          "lecture": "M06-L-EX-1.5-12",
+          "exists": true
+        },
+        {
+          "slide": "M06-S33",
+          "box": "MISOL 13",
+          "lecture": "M06-L-EX-1.5-13",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M06-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-18-E1",
+        "M06-ML-18-E2",
+        "M06-ML-18-E3",
+        "M06-ML-18-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-19",
+      "lesson_id": "M06-ML-19",
+      "title": "Ichma-ich kvantorlarning inkori",
+      "slides": [
+        "M06-S34"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "nested_negation"
+      ],
+      "learning_outcomes": [
+        "M06-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-19-E1",
+        "M06-ML-19-E2",
+        "M06-ML-19-E3"
+      ],
+      "components": [
+        "M06-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-20",
+      "lesson_id": "M06-ML-20",
+      "title": "V-3. Ichma-ich kvantorlar (faqat video)",
+      "slides": [
+        "M06-S35",
+        "M06-S36"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M06-LO4",
+        "M06-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M06-SEG-21",
+      "lesson_id": "M06-ML-21",
+      "title": "Mantiqiy dasturlash: Prolog",
+      "slides": [
+        "M06-S37",
+        "M06-S38"
+      ],
+      "lecture_refs": [
+        "M06-L-1.4.13",
+        "M06-L-EX-1.4-28"
+      ],
+      "concepts": [
+        "logic_programming"
+      ],
+      "learning_outcomes": [
+        "M06-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-21-E1",
+        "M06-ML-21-E2",
+        "M06-ML-21-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-22",
+      "lesson_id": "M06-ML-22",
+      "title": "Amaliy keys: LMS qoidalarini formallashtirish",
+      "slides": [
+        "M06-S39",
+        "M06-S40"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "lms_rules"
+      ],
+      "learning_outcomes": [
+        "M06-LO5",
+        "M06-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-22-E1",
+        "M06-ML-22-E2",
+        "M06-ML-22-E3",
+        "M06-ML-22-E4"
+      ],
+      "components": [
+        "M06-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M06-SEG-23",
+      "lesson_id": "M06-ML-23",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "slides": [
+        "M06-S41",
+        "M06-S42",
+        "M06-S43",
+        "M06-S44"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M06-LO2",
+        "M06-LO4",
+        "M06-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M06-VID-23",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M06-ML-23-E1",
+        "M06-ML-23-E2",
+        "M06-ML-23-E3",
+        "M06-ML-23-E4"
+      ],
+      "components": [
+        "M06-IC-05"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M06-L-1.4",
+        "label": "1.4-§",
+        "title": "Predikatlar va Kvantorlar",
+        "level": 2
+      },
+      {
+        "id": "M06-L-1.4.1",
+        "label": "1.4.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.2",
+        "label": "1.4.2",
+        "title": "Predikatlar",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.3",
+        "label": "1.4.3",
+        "title": "Kvantorlar (Quantifiers)",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.4",
+        "label": "1.4.4",
+        "title": "Chekli sohalar ustida kvantorlar",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.5",
+        "label": "1.4.5",
+        "title": "Cheklangan sohalar bilan ishlovchi kvantorlar",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.6",
+        "label": "1.4.6",
+        "title": "Kvantorlarning ustunlik tartibi (Precedence)",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.7",
+        "label": "1.4.7",
+        "title": "O'zgaruvchilarni bog'lash (Binding Variables)",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.8",
+        "label": "1.4.8",
+        "title": "Kvantorlar ishtirokidagi mantiqiy ekvivalentlik",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.9",
+        "label": "1.4.9",
+        "title": "Kvantorli ifodalarning inkori",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.10",
+        "label": "1.4.10",
+        "title": "Tabiiy tildan mantiqiy ifodalarga tarjima qilish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.11",
+        "label": "1.4.11",
+        "title": "Tizim spetsifikatsiyalarida kvantorlardan foydalanish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.12",
+        "label": "1.4.12",
+        "title": "Lewis Carroll misollari",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.4.13",
+        "label": "1.4.13",
+        "title": "Mantiqiy dasturlash (Logic Programming)",
+        "level": 3
+      },
+      {
+        "id": "M06-L-MSQ-1.4",
+        "label": "1.4 mashqlar",
+        "title": "Mashqlar",
+        "level": 2
+      },
+      {
+        "id": "M06-L-1.5",
+        "label": "1.5-§",
+        "title": "Ichma-ich kvantorlar",
+        "level": 2
+      },
+      {
+        "id": "M06-L-1.5.1",
+        "label": "1.5.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.5.2",
+        "label": "1.5.2",
+        "title": "Ichma-ich kvantorlar qatnashgan mulohazalarni tushunish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.5.3",
+        "label": "1.5.3",
+        "title": "Kvantorlar tartibi",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.5.4",
+        "label": "1.5.4",
+        "title": "Matematik mulohazalarni ichma-ich kvantorlar qatnashgan mulohazalarga tarjima qilish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.5.5",
+        "label": "1.5.5",
+        "title": "Ichma-ich kvantorlarni tabiiy tilga tarjima qilish",
+        "level": 3
+      },
+      {
+        "id": "M06-L-1.5.6",
+        "label": "1.5.6",
+        "title": "Tabiiy tildagi gaplarni mantiqiy ifodalarga tarjima qilish",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M06-L-DEF-1.4.1",
+        "number": "1.4.1",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$P(x)$ ning umumiylik kvantori quyidagi tasdiqdir: \"Sohadagi $x$ ning barcha qiymatlari uchun $P(x)$.\" $\\forall x P(x)$ belgilanishi $P(x)$ ning umumiylik kvantorini bildiradi. Bu yerda $\\forall$ belgisi umumiylik kvantori deb ataladi. Biz $\\forall x P(x)$ ni \"$x$ ning barcha qiymatlari uchun $P(x)$\" yoki \"har bir $x$ uchun $P(x)$\" deb o'qiymiz. $P(x)$ yolg'on bo'ladigan element $\\forall x P(x)$ tasdig'iga kontrmisol (counterexample) deb ataladi."
+      },
+      {
+        "id": "M06-L-DEF-1.4.2",
+        "number": "1.4.2",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$P(x)$ ning mavjudlik kvantori quyidagi mulohazadir: \"Sohada shunday $x$ elementi mavjudki, $P(x)$ rost.\" Biz mavjudlik kvantorini belgilashda $\\exists x P(x)$ belgisidan foydalanamiz. Bu yerda $\\exists$ belgisi mavjudlik kvantori deb ataladi."
+      },
+      {
+        "id": "M06-L-DEF-1.4.3",
+        "number": "1.4.3",
+        "section": "1.4",
+        "subsection": "1.4.8",
+        "text": "Predikatlar va kvantorlarni o'z ichiga olgan tasdiqlar, agar ularga qanday predikatlar qo'yilishidan va o'zgaruvchilar uchun qaysi mulohaza sohasi ishlatilishidan qat'i nazar, bir xil mantiqiy qiymatga ega bo'lsa, mantiqiy ekvivalent deb ataladi. Biz predikatlar va kvantorlarni o'z ichiga olgan ikki $S$ va $T$ tasdiqlarining mantiqiy ekvivalentligini ko'rsatish uchun $S \\equiv T$ belgisidan foydalanamiz."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M06-L-EX-1.4-01",
+        "number": "1",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "Faraz qilaylik, $P(x)$ tasdig'i \"$x > 3$\" bo'lsin. $P(4)$ va $P(2)$ ning mantiqiy qiymatlari qanday? Yechilishi: Biz $P(4)$ tasdig'ini \"$x > 3$\" tasdig'idagi $x$ ning o'rniga 4 qo'yish orqali olamiz. Demak, $P(4)$ — bu \"$4 > 3$\" tasdig'i bo'lib, u rost (true). Biroq, $P(2)$ — bu \"$2 > 3$\" tasdig'i bo'lib, u yolg'on (false)."
+      },
+      {
+        "id": "M06-L-EX-1.4-02",
+        "number": "2",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "$A(x)$ orqali \"$x$ kompyuteri buzg'unchi hujumi ostida\" degan tasdiqni belgilaylik. Faraz qilaylik, universitet shaharchasidagi (campus) kompyuterlardan faqat CS2 va MATH1 hozirda buzg'unchilar hujumi ostida. $A(\\text{CS1})$, $A(\\text{CS2})$ va $A(\\text{MATH1})$ ning mantiqiy qiymatlari qanday? Yechilishi: Biz $A(\\text{CS1})$ tasdiqini \"$x$ kompyuteri buzg'unchi hujumi ostida\" tasdig'idagi $x$ ning o'rniga CS1 ni qo'yish orqali olamiz. CS1 hozirda hujum ostidagi kompyuterlar ro'yxatida bo'lmagani uchun, $A(\\text{CS1})$ yolg'on (false) degan xulosaga kelamiz. Shunga o'xshash, CS2 va MATH1 hujum ostidagi kompyuterlar ro'yxatida bo'lgani sababli, $A(\\text{CS2})$ va $A(\\text{MATH1})$ rost (true) ekanligini bilamiz."
+      },
+      {
+        "id": "M06-L-EX-1.4-03",
+        "number": "3",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "$Q(x, y)$ orqali \"$x = y + 3$\" tasdig'ini belgilaylik. $Q(1, 2)$ va $Q(3, 0)$ mulohazalarining mantiqiy qiymatlari qanday? Yechilishi: $Q(1, 2)$ ni olish uchun $Q(x, y)$ tasdig'ida $x = 1$ va $y = 2$ deb belgilaymiz. Shunday qilib, $Q(1, 2)$ — bu \"$1 = 2 + 3$\" tasdig'i bo'lib, u yolg'on. $Q(3, 0)$ tasdig'i esa \"$3 = 0 + 3$\" mulohazasi bo'lib, u rost."
+      },
+      {
+        "id": "M06-L-EX-1.4-04",
+        "number": "4",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "$A(c, n)$ orqali \"$c$ kompyuteri $n$ tarmog'iga ulangan\" tasdig'ini belgilaylik, bu yerda $c$ kompyuterni ifodalovchi o'zgaruvchi, $n$ esa tarmoqni ifodalovchi o'zgaruvchidir. Faraz qilaylik, MATH1 kompyuteri CAMPUS2 tarmog'iga ulangan, lekin CAMPUS1 tarmog'iga ulanmagan. $A(\\text{MATH1, CAMPUS1})$ va $A(\\text{MATH1, CAMPUS2})$ ning mantiqiy qiymatlari qanday? Yechilishi: MATH1 kompyuteri CAMPUS1 tarmog'iga ulanmaganligi sababli, $A(\\text{MATH1, CAMPUS1})$ yolg'on (false). Biroq, MATH1 CAMPUS2 tarmog'iga ulanganligi sababli, $A(\\text{MATH1, CAMPUS2})$ rost (true)."
+      },
+      {
+        "id": "M06-L-EX-1.4-05",
+        "number": "5",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "$R(1, 2, 3)$ va $R(0, 0, 1)$ mulohazalarining mantiqiy qiymatlari qanday? Yechilishi: $R(1, 2, 3)$ mulohazasi $R(x, y, z)$ tasdig'ida $x = 1, y = 2$ va $z = 3$ deb belgilash orqali olinadi. Ko'rib turibmizki, $R(1, 2, 3)$ — bu \"$1 + 2 = 3$\" tasdig'i bo'lib, u rost. Shuningdek, $R(0, 0, 1)$ — bu \"$0 + 0 = 1$\" tasdig'i bo'lib, u yolg'on."
+      },
+      {
+        "id": "M06-L-EX-1.4-06",
+        "number": "6",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "Quyidagi tasdiqni ko'rib chiqing: if $x > 0$ then $x := x + 1$ Dasturda ushbu tasdiqqa duch kelinganda, dastur ijrosining o'sha nuqtasidagi $x$ o'zgaruvchisining qiymati $P(x)$ ga, ya'ni \"$x > 0$\" tasdig'iga kiritiladi. Agar $x$ ning ushbu qiymati uchun $P(x)$ rost (true) bo'lsa, $x := x + 1$ o'zlashtirish operatori bajariladi va natijada $x$ ning qiymati 1 ga oshadi. Agar $x$ ning ushbu qiymati uchun $P(x)$ yolg'on (false) bo'lsa, o'zlashtirish operatori bajarilmaydi va $x$ ning qiymati o'zgarmasdan qoladi."
+      },
+      {
+        "id": "M06-L-EX-1.4-07",
+        "number": "7",
+        "section": "1.4",
+        "subsection": "1.4.2",
+        "text": "Ikki o'zgaruvchi $x$ va $y$ ning qiymatlarini o'zaro almashtirish uchun mo'ljallangan quyidagi dasturni ko'rib chiqing: temp := x x := y y := temp Ushbu dasturning to'g'riligini tekshirish uchun biz predshart (precondition) va shartdan keyingi holat (postcondition) sifatida foydalanishimiz mumkin bo'lgan predikatlarni toping. So'ngra, barcha yaroqli kiruvchi ma'lumotlar uchun dastur kutilgan ishni bajarishini tekshirishda ulardan qanday foydalanishni tushuntiring. Yechilishi: Predshart uchun biz dastur ishga tushishidan oldin $x$ va $y$ ma'lum bir qiymatlarga ega ekanligini ifodalashimiz kerak. Shunday qilib, predshart sifatida biz $P(x, y)$ predikatidan foydalanishimiz mumkin, bu yerda $P(x, y)$ — \"$x = a$ va $y = b$\" tasdig'idir ($a$ va $b$ — dastur boshlanishidan oldingi $x$ va $y$ ning qiymatlari). Dastur barcha kiruvchi qiymatlar uchun $x$ va $y$ ning qiymatlarini o'zaro almashtirishini tekshirmoqchi bo'lganimiz sababli, shartdan keyingi holat (postcondition) uchun $Q(x, y)$ dan foydalanamiz, bu yerda $Q(x, y)$ — \"$x = b$ va $y = a$\" tasdig'idir. Dastur har doim kutilgan ishni bajarishini tekshirish uchun $P(x, y)$ predsharti bajariladi deb faraz qilamiz. Ya'ni, \"$x = a$ va $y = b$\" tasdig'i rost. Dasturning birinchi qadami, temp := x, $x$ ning qiymatini temp o'zgaruvchisiga o'zlashtiradi, shuning uchun ushbu qadamdan keyin $x = a, \\text{temp} = a$ va $y = b$ ekanligini bilamiz. Ikkinchi qadamdan keyin, x := y, bizda $x = b, \\text{temp} = a$ va $y = b$. Nihoyat, uchinchi qadamdan keyin $x = b, \\text{temp} = a$ va $y = a$ bo'lishini bilamiz. Natijada, dastur bajarilgandan so'ng, $Q(x, y)$ shartdan keyingi holati bajariladi, ya'ni \"$x = b$ va $y = a$\" tasdig'i rost."
+      },
+      {
+        "id": "M06-L-EX-1.4-08",
+        "number": "8",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$P(x)$ mulohazasi \\[ x+1>x \\] berilgan bo‘lsin. Agar soha barcha haqiqiy sonlardan iborat bo‘lsa, $\\forall x P(x)$ mulohazasining rostlik qiymati qanday? Yechilishi: $P(x)$ barcha haqiqiy sonlar uchun rost, chunki har qanday $x$ uchun \\[ x+1>x \\] bo‘ladi. Shuning uchun \\[ x P(x) \\] mulohazasi rost."
+      },
+      {
+        "id": "M06-L-EX-1.4-09",
+        "number": "9",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$Q(x)$ mulohazasi ``$x < 2$” bo‘lsin. Agar soha barcha haqiqiy sonlardan iborat bo‘lsa, $\\forall xQ(x)$ kvantorining rostlik qiymati qanday? Yechilishi: $Q(x)$ barcha haqiqiy sonlar uchun rost emas, chunki masalan $Q(3)$ yolg‘on. Ya’ni $x = 3$ qiymati $\\forall xQ(x)$ mulohazasiga qarshi misol (counterexample) hisoblanadi. Shuning uchun \\[ x Q(x) \\] yolg‘on."
+      },
+      {
+        "id": "M06-L-EX-1.4-10",
+        "number": "10",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "Faraz qilaylik, $P(x)$ tasdig'i \"$x^2 > 0$\" bo'lsin. Mulohaza sohasi barcha butun sonlardan iborat bo'lgan holda $\\forall x P(x)$ tasdig'i yolg'on ekanligini ko'rsatish uchun biz kontrmisol keltiramiz. Ko'rib turibmizki, $x = 0$ kontrmisol bo'ladi, chunki $x = 0$ bo'lganda $x^2 = 0$, ya'ni $x = 0$ bo'lganda $x^2$ noldan katta emas."
+      },
+      {
+        "id": "M06-L-EX-1.4-11",
+        "number": "11",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "Agar $N(x)$ tasdig'i \"$x$ kompyuteri tarmoqqa ulangan\" bo'lsa va mulohaza sohasi universitet shaharchasidagi barcha kompyuterlardan iborat bo'lsa, $\\forall x N(x)$ tasdig'i nimani anglatadi? Yechilishi: $\\forall x N(x)$ tasdig'i shaharchadagi har bir $x$ kompyuteri uchun ushbu kompyuter tarmoqqa ulanganligini anglatadi. Bu tasdiqni o'zbek tilida \"Shaharchadagi barcha kompyuterlar tarmoqqa ulangan\" deb ifodalash mumkin."
+      },
+      {
+        "id": "M06-L-EX-1.4-12",
+        "number": "12",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "Agar mulohaza sohasi barcha haqiqiy sonlardan iborat bo'lsa, $\\forall x(x^2 \\geq x)$ ning mantiqiy qiymati qanday? Agar soha barcha butun sonlardan iborat bo'lsa-chi? Yechilishi: Soha barcha haqiqiy sonlardan iborat bo'lganda, $\\forall x(x^2 \\geq x)$ umumiylik kvantori yolg'on. Masalan, $(\\frac{1}{2})^2 \\not\\geq \\frac{1}{2}$. E'tibor bering, $x^2 \\geq x$ bo'lishi uchun $x^2 - x = x(x - 1) \\geq 0$ bo'lishi kerak. Shunga ko'ra, $x^2 \\geq x$ faqatgina $x \\leq 0$ yoki $x \\geq 1$ bo'lgandagina o'rinli. Bundan kelib chiqadiki, haqiqiy sonlar sohasida $\\forall x(x^2 \\geq x)$ yolg'on (chunki $0 < x < 1$ oraliqdagi barcha haqiqiy sonlar uchun tengsizlik bajarilmaydi). Biroq, agar soha butun sonlardan iborat bo'lsa, $\\forall x(x^2 \\geq x)$ rost, chunki $0 < x < 1$ oraliqda birorta ham butun son mavjud emas."
+      },
+      {
+        "id": "M06-L-EX-1.4-13",
+        "number": "13",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$P(x)$ tasdig'i \"$x > 3$\" bo'lsin. Haqiqiy sonlar sohasida $\\exists x P(x)$ ning mantiqiy qiymati qanday? Yechilishi: \"$x > 3$\" tasdig'i ba'zan rost bo'lganligi sababli (masalan, $x = 4$ bo'lganda), $\\exists x P(x)$ kvantorlik rost (true)."
+      },
+      {
+        "id": "M06-L-EX-1.4-14",
+        "number": "14",
+        "section": "1.4",
+        "subsection": "1.4.3",
+        "text": "$Q(x)$ tasdig'i \"$x = x + 1$\" bo'lsin. Haqiqiy sonlar sohasida $\\exists x Q(x)$ ning mantiqiy qiymati qanday? Yechilishi: $Q(x)$ barcha haqiqiy sonlar uchun yolg'on bo'lganligi sababli, $\\exists x Q(x)$ kvantorlik yolg'on (false)."
+      },
+      {
+        "id": "M06-L-EX-1.4-15",
+        "number": "15",
+        "section": "1.4",
+        "subsection": "1.4.4",
+        "text": "$P(x)$ tasdig'i \"$x^2 < 10$\" bo'lsin. Agar mulohaza sohasi 4 dan oshmaydigan musbat butun sonlardan iborat bo'lsa, $\\forall x P(x)$ ning mantiqiy qiymati qanday? Yechilishi: $\\forall x P(x)$ tasdig'i quyidagi kon'yunksiya bilan bir xil: \\[ P(1) P(2) P(3) P(4) \\] chunki soha $\\{1, 2, 3, 4\\}$ sonlaridan iborat. $P(4)$ tasdig'i \"$4^2 < 10$\" (ya'ni $16 < 10$) yolg'on bo'lganligi sababli, $\\forall x P(x)$ yolg'on (false) ekanligi kelib chiqadi."
+      },
+      {
+        "id": "M06-L-EX-1.4-16",
+        "number": "16",
+        "section": "1.4",
+        "subsection": "1.4.4",
+        "text": "$P(x)$ tasdig'i \"$x^2 > 10$\" bo'lsin. Agar mulohaza sohasi 4 dan oshmaydigan musbat butun sonlardan iborat bo'lsa, $\\exists x P(x)$ ning mantiqiy qiymati qanday? Yechilishi: Soha $\\{1, 2, 3, 4\\}$ bo'lgani uchun, $\\exists x P(x)$ mulohazasi quyidagi diz'yunksiya bilan bir xil: \\[ P(1) P(2) P(3) P(4) \\] $P(4)$ tasdig'i \"$4^2 > 10$\" (ya'ni $16 > 10$) rost bo'lganligi sababli, $\\exists x P(x)$ rost (true) ekanligi kelib chiqadi."
+      },
+      {
+        "id": "M06-L-EX-1.4-17",
+        "number": "17",
+        "section": "1.4",
+        "subsection": "1.4.5",
+        "text": "Haqiqiy sonlar sohasida quyidagi tasdiqlar nimani anglatadi? (1) $\\forall x < 0\\, (x^2 > 0)$; (2) $\\forall y \\neq 0\\, (y^3 \\neq 0)$; (3) $\\exists z > 0\\, (z^2 = 2)$. Yechilishi: 1. $\\forall x < 0 (x^2 > 0)$ tasdig'i har bir manfiy haqiqiy $x$ soni uchun $x^2 > 0$ ekanligini bildiradi. Bu $\\forall x(x < 0 \\rightarrow x^2 > 0)$ bilan bir xil. 2. $\\forall y \\neq 0 (y^3 \\neq 0)$ tasdig'i har bir noldan farqli $y$ sonining kubi noldan farqli ekanligini bildiradi. Bu $\\forall y(y \\neq 0 \\rightarrow y^3 \\neq 0)$ ga ekvivalent. 3. $\\exists z > 0 (z^2 = 2)$ tasdig'i kvadratining qiymati 2 ga teng bo'lgan kamida bitta musbat haqiqiy $z$ soni mavjudligini bildiradi. Bu $\\exists z(z > 0 \\land z^2 = 2)$ ga ekvivalent."
+      },
+      {
+        "id": "M06-L-EX-1.4-18",
+        "number": "18",
+        "section": "1.4",
+        "subsection": "1.4.7",
+        "text": "$\\exists x(x + y = 1)$ tasdig'ida $x$ o'zgaruvchisi $\\exists x$ mavjudlik kvantori tomonidan bog'langan, ammo $y$ o'zgaruvchisi erkin, chunki u kvantor bilan bog'lanmagan va bu o'zgaruvchiga hech qanday qiymat o'zlashtirilmagan. $\\exists x(P(x) \\land Q(x)) \\lor \\forall x R(x)$ tasdig'ida barcha o'zgaruvchilar bog'langan. Birinchi kvantor $\\exists x$ ning ta'sir sohasi $P(x) \\land Q(x)$ ifodasidir, chunki $\\exists x$ tasdiqning qolgan qismiga emas, faqat $P(x) \\land Q(x)$ ga nisbatan qo'llanilgan. Shunga o'xshash tarzda, ikkinchi kvantor $\\forall x$ ning ta'sir sohasi $R(x)$ ifodasidir. Ya'ni, mavjudlik kvantori $P(x) \\land Q(x)$ dagi $x$ ni, umumiylik kvantori esa $R(x)$ dagi $x$ ni bog'laydi. E'tibor bering, biz bu tasdiqni ikki xil $x$ va $y$ o'zgaruvchilari yordamida $\\exists x(P(x) \\land Q(x)) \\lor \\forall y R(y)$ ko'rinishida ham yozishimiz mumkin edi, chunki ikki kvantorning ta'sir sohalari ustma-ust tushmaydi. O'quvchi shuni bilishi kerakki, odatda ta'sir sohalari ustma-ust tushmaydigan turli kvantorlar tomonidan bog'langan o'zgaruvchilarni ifodalash uchun ko'pincha bir xil harf ishlatiladi."
+      },
+      {
+        "id": "M06-L-EX-1.4-19",
+        "number": "19",
+        "section": "1.4",
+        "subsection": "1.4.8",
+        "text": "$\\forall x(P(x) \\land Q(x))$ va $\\forall x P(x) \\land \\forall x Q(x)$ ifodalarining mantiqiy ekvivalent ekanligini ko'rsating. Ushbu ekvivalentlik umumiylik kvantorini kon'yunksiya ustida taqsimlash mumkinligini ko'rsatadi. Shuningdek, mavjudlik kvantorini diz'yunksiya ($\\lor$) ustida ham taqsimlash mumkin. Biroq, umumiylik kvantorini diz'yunksiya ustida, yoki mavjudlik kvantorini kon'yunksiya ustida taqsimlab bo'lmaydi. Yechilishi: Ushbu tasdiqlar mantiqiy ekvivalent ekanligini ko'rsatish uchun, $P$ va $Q$ predikatlari hamda soha qanday bo'lishidan qat'i nazar, ular har doim bir xil mantiqiy qiymat olishini isbotlashimiz kerak. 1. Agar $\\forall x(P(x) \\land Q(x))$ rost bo'lsa, u holda ixtiyoriy $a$ element uchun $P(a) \\land Q(a)$ rost. Demak, $P(a)$ ham, $Q(a)$ ham rost. Bu sohadagi barcha elementlar uchun o'rinli bo'lgani sababli, $\\forall x P(x)$ va $\\forall x Q(x)$ ham rostdir. Natijada ularning kon'yunksiyasi ham rost bo'ladi. 2. Aksincha, agar $\\forall x P(x) \\land \\forall x Q(x)$ rost bo'lsa, u holda har bir $a$ uchun $P(a)$ va $Q(a)$ rost bo'ladi. Demak, $P(a) \\land Q(a)$ ham har doim rost. Bundan $\\forall x(P(x) \\land Q(x))$ rostligi kelib chiqadi. Xulosa: \\[ x(P(x) Q(x)) x P(x) x Q(x) \\]"
+      },
+      {
+        "id": "M06-L-EX-1.4-20",
+        "number": "20",
+        "section": "1.4",
+        "subsection": "1.4.9",
+        "text": "``Rostgo'y siyosatchi bor” va ``Barcha amerikaliklar chizburger iste'mol qiladi” mulohazalarining inkori nima? Yechilishi: $H(x)$ orqali ``$x$ rostgo'y” mulohazasini belgilaymiz. Predmet sohasi barcha siyosatchilardan iborat bo'lsin. • Dastlabki ifoda: $\\exists x H(x)$ • Inkor: $\\neg \\exists x H(x) \\equiv \\forall x \\neg H(x)$ • So'z bilan ifodalanishi: ``Har bir siyosatchi vijdonsiz (rostgo'y emas).” $C(x)$ orqali ``$x$ chizburger yeydi” mulohazasini belgilaymiz. Predmet sohasi barcha amerikaliklar bo'lsin. • Dastlabki ifoda: $\\forall x C(x)$ • Inkor: $\\neg \\forall x C(x) \\equiv \\exists x \\neg C(x)$ • So'z bilan ifodalanishi: ``Ba'zi amerikaliklar chizburger yeyishmaydi” yoki ``Chizburger yemaydigan amerikalik mavjud.”"
+      },
+      {
+        "id": "M06-L-EX-1.4-21",
+        "number": "21",
+        "section": "1.4",
+        "subsection": "1.4.9",
+        "text": "$\\forall x(x^2 > x)$ va $\\exists x(x^2 = 2)$ mulohazalarining inkori nima? Yechilishi: • $\\forall x(x^2 > x)$ ning inkori $\\neg \\forall x(x^2 > x)$ bo'lib, u $\\exists x \\neg(x^2 > x)$ ga ekvivalentdir. Buni $\\exists x(x^2 \\le x)$ ko'rinishida qayta yozish mumkin. • $\\exists x(x^2 = 2)$ ning inkori $\\neg \\exists x(x^2 = 2)$ bo'lib, u $\\forall x \\neg(x^2 = 2)$ ga ekvivalentdir. Buni $\\forall x(x^2 \\ne 2)$ ko'rinishida yozish mumkin."
+      },
+      {
+        "id": "M06-L-EX-1.4-22",
+        "number": "22",
+        "section": "1.4",
+        "subsection": "1.4.9",
+        "text": "$\\neg \\forall x(P(x) \\to Q(x))$ va $\\exists x(P(x) \\land \\neg Q(x))$ mulohazalari mantiqiy ekvivalent ekanligini ko'rsating. Yechilishi: Universal kvantorlar uchun De Morgan qonuniga ko'ra: \\[ x(P(x) Q(x)) x (P(x) Q(x)) \\] Mantiqiy ekvivalentlik qoidalaridan bilamizki, implikatsiyaning inkori: \\[ (P(x) Q(x)) P(x) Q(x) \\] Shunday qilib, bir ifodani ikkinchisi bilan almashtirish natijasida quyidagiga ega bo'lamiz: \\[ x(P(x) Q(x)) x(P(x) Q(x)) \\]"
+      },
+      {
+        "id": "M06-L-EX-1.4-23",
+        "number": "23",
+        "section": "1.4",
+        "subsection": "1.4.10",
+        "text": "``Ushbu sinfdagi har bir talaba hisobni o'rgangan” mulohazasini predikatlar va kvantorlar yordamida ifodalang. Yechilishi: Birinchidan, foydalanish uchun mos kvantorlarni aniq belgilash maqsadida gapni qayta yozamiz. Shunday qilib, quyidagiga ega bo'lamiz: ``Ushbu sinfdagi har bir talaba uchun, u talaba hisobni o'rgangan.” Keyin, mulohazamiz quyidagi ko'rinishni olishi uchun $x$ o'zgaruvchisini kiritamiz: ``Ushbu sinfdagi har bir $x$ talaba uchun, $x$ hisobni o'rgangan.” Davom etib, biz ``$x$ hisobni o'rgangan” degan mulohaza bo'lgan $C(x)$ ni kiritamiz. Natijada, agar $x$ ning predmet sohasi ushbu sinfdagi talabalardan iborat bo'lsa, mulohazamizni quyidagicha tarjima qilishimiz mumkin: \\[ x C(x) \\] Biroq, boshqa to'g'ri yondashuvlar ham mavjud; turli xil predmet sohalari va boshqa predikatlardan foydalanish mumkin. Biz tanlagan yondashuv keyinchalik olib bormoqchi bo'lgan mantiqiy xulosalarimizga bog'liq. Masalan, bizni faqat ushbu sinfdagilar emas, balki odamlarning kengroq guruhi qiziqtirishi mumkin. Agar biz predmet sohasini barcha insonlardan iborat qilib o'zgartirsak, mulohazamizni quyidagicha ifodalashimiz kerak bo'ladi: ``Har bir inson $x$ uchun, agar $x$ ushbu sinf talabasi bo'lsa, u holda $x$ hisobni o'rgangan.” Agar $S(x)$ predikati $x$ shaxsning ushbu sinfda ekanligini bildiruvchi mulohaza bo'lsa, mulohazamizni $\\forall x (S(x) \\to C(x))$ shaklida ifodalash mumkinligini ko'ramiz. [Ehtiyot bo'ling! Mulohazamizni $\\forall x (S(x) \\land C(x))$ ko'rinishida ifodalab bo'lmaydi, chunki bu ifoda barcha insonlar ushbu sinf talabalari ekanligini va hisobni o'rganganligini anglatadi!] Nihoyat, qachonki biz insonlarning hisobdan tashqari boshqa fanlardagi bilimlari bilan ham qiziqsak, ``$x$ talaba $y$ fanni o'rgangan” mulohazasi uchun ikki o'zgaruvchili $Q(x, y)$ kvantoridan foydalanishni ma'qul ko'rishimiz mumkin. U holda har ikki yondashuvda ham $C(x)$ ni $Q(x, \\text{hisob})$ ga almashtirib, quyidagilarni hosil qilamiz: \\[ x Q(x, hisob) yoki x (S(x) Q(x, hisob)). \\]"
+      },
+      {
+        "id": "M06-L-EX-1.4-24",
+        "number": "24",
+        "section": "1.4",
+        "subsection": "1.4.10",
+        "text": "``Ushbu sinfdagi qaysidir talaba Meksikaga borgan” va ``Ushbu sinfdagi har bir talaba Kanada yoki Meksikaga borgan” mulohazalarini predikatlar va kvantorlar yordamida ifodalang. Yechilishi: ``Ushbu sinfdagi qaysidir talaba Meksikaga borgan” mulohazasi quyidagicha ma'noni anglatadi: ``Ushbu sinfda shunday xususiyatga ega talaba borki, u talaba Meksikaga borgan.” Mulohazamiz quyidagi ko'rinishni olishi uchun biz $x$ o'zgaruvchisini kiritishimiz mumkin: ``Ushbu sinfda shunday $x$ talaba borki, u $x$ Meksikaga borgan xususiyatiga ega.” Biz $M(x)$ ni kiritamiz, bu ``$x$ Meksikaga borgan” degan mulohazadir. Agar $x$ ning predmet sohasi ushbu sinfdagi talabalardan iborat bo'lsa, bu birinchi mulohazani $\\exists x M(x)$ deb tarjima qilishimiz mumkin. Biroq, agar bizni ushbu sinfdagi talabalardan tashqari boshqa odamlar ham qiziqtirsa, biz mulohazaga biroz boshqacha qaraymiz. Mulohazamizni quyidagicha ifodalash mumkin: ``Shunday bir $x$ inson borki, u $x$ ushbu sinf talabasi va $x$ Meksikaga borgan xususiyatlariga ega.” Bu holda, $x$ o'zgaruvchisi uchun predmet sohasi barcha odamlardan iborat bo'ladi. Biz ``$x$ ushbu sinf talabasi” ekanligini ifodalash uchun $S(x)$ ni kiritamiz. Yechimimiz $\\exists x(S(x) \\land M(x))$ ga aylanadi, chunki mulohaza shunday bir $x$ inson borki, u ham ushbu sinf talabasi hamda Meksikaga borganligini ta'kidlamoqda. [Ehtiyot bo'ling! Mulohazamizni $\\exists x(S(x) \\to M(x))$ shaklida ifodalab bo'lmaydi, chunki bu ifoda sinfda bo'lmagan biror kishi mavjud bo'lganda rost bo'lib qoladi, sababi bunday $x$ shaxs uchun $S(x) \\to M(x)$ qiymati Yol $\\to$ Rost yoki Yol $\\to$ Yol ga aylanadi va har ikki holatda ham implikatsiya rost bo'ladi.] Xuddi shunday, ikkinchi mulohazani quyidagicha ifodalash mumkin: ``Ushbu sinfdagi har bir $x$ uchun shunday xususiyat borki, $x$ Meksikaga borgan yoki $x$ Kanadaga borgan.” (E'tibor bering, biz bu yerda qat'iy emas, balki istisnosiz \"yoki\" ni ko'zda tutyapmiz.) Biz $C(x)$ ni ``$x$ Kanadaga borgan” mulohazasi deylik. Oldingi mulohazalarimizga tayanib, ko'ramizki, agar $x$ uchun predmet sohasi ushbu sinfdagi talabalardan iborat bo'lsa, bu ikkinchi mulohaza $\\forall x(C(x) \\lor M(x))$ shaklida ifodalanishi mumkin. Biroq, agar $x$ uchun predmet sohasi barcha odamlardan iborat bo'lsa, mulohazamizni quyidagicha ifodalash mumkin: ``Har bir $x$ inson uchun, agar $x$ ushbu sinf talabasi bo'lsa, u holda $x$ Meksikaga borgan yoki $x$ Kanadaga borgan.” Bu holda, mulohazani $\\forall x(S(x) \\to (C(x) \\lor M(x)))$ ko'rinishida ifodalash mumkin. $M(x)$ va $C(x)$ ni navbati bilan $x$ Meksikaga borganini va $x$ Kanadaga borganini ifodalash uchun ishlatish o'rniga, biz ``$x$ shaxs $y$ mamlakatga borgan” ni ifodalash uchun ikki o'rinli $V(x, y)$ predikatidan foydalanishimiz mumkin edi. Bu holda $V(x, \\text{Meksika})$ va $V(x, \\text{Kanada})$ mos ravishda $M(x)$ va $C(x)$ bilan bir xil ma'noga ega bo'lar edi va javoblarimizda ularni almashtirishimiz mumkin edi. Agar biz turli mamlakatlarga tashrif buyurgan odamlarni o'z ichiga olgan ko'plab mulohazalar bilan ishlayotgan bo'lsak, ushbu ikki o'zgaruvchili yondashuvdan foydalanishni afzal ko'rishimiz mumkin. Aks holda, soddalik uchun biz bir o'zgaruvchili $M(x)$ va $C(x)$ predikatlarida to'xtalamiz."
+      },
+      {
+        "id": "M06-L-EX-1.4-25",
+        "number": "25",
+        "section": "1.4",
+        "subsection": "1.4.11",
+        "text": "``Bir megabaytdan katta bo'lgan har bir elektron pochta xabari siqiladi” va ``Agar foydalanuvchi faol bo'lsa, kamida bitta tarmoq ulanishi mavjud bo'ladi” tizim spetsifikatsiyalarini ifodalash uchun predikatlar va kvantorlardan foydalaning. Yechilishi: $S(m, y)$ orqali ``$m$ elektron pochta xabari $y$ megabaytdan katta” mulohazasini belgilaymiz, bu yerda $m$ o'zgaruvchisining predmet sohasi barcha pochta xabarlaridan iborat, $y$ o'zgaruvchisi esa musbat haqiqiy sondir. Shuningdek, $C(m)$ orqali ``$m$ elektron pochta xabari siqiladi” mulohazasini belgilaylik. U holda ``Bir megabaytdan katta bo'lgan har bir elektron pochta xabari siqiladi” spetsifikatsiyasini quyidagicha ifodalash mumkin: \\[ m(S(m, 1) C(m)) \\] $A(u)$ orqali ``$u$ foydalanuvchi faol” mulohazasini belgilaymiz, bu yerda $u$ o'zgaruvchisining predmet sohasi barcha foydalanuvchilardan iborat. $S(n, x)$ orqali ``$n$ tarmoq ulanishi $x$ holatda” mulohazasini belgilaylik, bu yerda $n$ ning predmet sohasi barcha tarmoq ulanishlaridan va $x$ ning predmet sohasi tarmoq ulanishining barcha mumkin bo'lgan holatlaridan iborat. U holda ``Agar foydalanuvchi faol bo'lsa, kamida bitta tarmoq ulanishi mavjud bo'ladi” spetsifikatsiyasini quyidagicha ifodalash mumkin: \\[ u A(u) n S(n, mavjud) \\]"
+      },
+      {
+        "id": "M06-L-EX-1.4-26",
+        "number": "26",
+        "section": "1.4",
+        "subsection": "1.4.12",
+        "text": "Quyidagi mulohazalarni ko‘rib chiqamiz. Birinchi ikkitasi asoslar, uchinchisi esa xulosa deb ataladi. Bularning barchasi birgalikda argument deb ataladi. ``Barcha sherlar vahshiy.” (All lions are fierce.) ``Ba’zi sherlar qahva ichmaydi.” (Some lions do not drink coffee.) ``Ba’zi vahshiy mavjudotlar qahva ichmaydi.” (Some fierce creatures do not drink coffee.) keyingi mavzuda (xulosa chiqarish qoidalari) xulosa asoslardan mantiqan kelib chiqadimi yoki yo‘qmi shuni tekshirishni o‘rganamiz. Bu misolda u kelib chiqadi. Quyidagi predikatlarni kiritamiz: \\[ P(x): ``x sher” \\] \\[ Q(x): ``x vahshiy (fierce)” \\] \\[ R(x): ``x qahva ichadi” \\] Agar soha barcha mavjudotlardan iborat bo‘lsa, mulohazalarni quyidagicha yozish mumkin: \\[ x (P(x) Q(x)) \\] \\[ x (P(x) R(x)) \\] \\[ x (Q(x) R(x)) \\] Eslatma Ikkinchi mulohazani \\[ x (P(x) R(x)) \\] ko‘rinishda yozish mumkin emas. Sababi agar $x$ sher bo‘lmasa, $P(x) \\rightarrow \\neg R(x)$ har doim rost bo‘ladi. Shu sababli hatto barcha sherlar qahva ichsa ham, agar sher bo‘lmagan kamida bitta mavjudot bo‘lsa, bu mulohaza rost bo‘lib qoladi. Xuddi shunday, uchinchi mulohazani ham \\[ x (Q(x) R(x)) \\] ko‘rinishda yozish mumkin emas."
+      },
+      {
+        "id": "M06-L-EX-1.4-27",
+        "number": "27",
+        "section": "1.4",
+        "subsection": "1.4.12",
+        "text": "Quyidagi mulohazalarni ko‘rib chiqamiz. Birinchi uchtasi asos, to‘rtinchisi esa to‘g‘ri xulosa hisoblanadi. ``Barcha kolibrilar rang-barang.” (All hummingbirds are richly colored.) ``Hech bir katta qush asal bilan oziqlanmaydi.” (No large birds live on honey.) ``Asal bilan oziqlanmaydigan qushlar xira rangli.” (Birds that do not live on honey are dull in color.) ``Kolibrilar kichik.” (Hummingbirds are small.) Quyidagi predikatlarni kiritamiz: \\[ P(x): ``x kolibri qushi” \\] \\[ Q(x): ``x katta qush” \\] \\[ R(x): ``x asal bilan oziqlanadi” \\] \\[ S(x): ``x rang-barang (yorqin rangli)” \\] soha barcha qushlardan iborat deb olamiz. Argumentdagi mulohazalarni quyidagicha yozish mumkin: \\[ x (P(x) S(x)) \\] \\[ x (Q(x) R(x)) \\] \\[ x ( R(x) S(x)) \\] \\[ x (P(x) Q(x)) \\] Eslatma Bu yerda • “kichik” = “katta emas” • “xira rangli” = “yorqin rangli emas” deb qabul qilingan. To‘rtinchi mulohaza birinchi uchta mulohazadan mantiqan kelib chiqishini ko‘rsatish uchun keyingi mavzuda (xulosa chiqarish qoidalari) o‘rganiladigan mantiqiy xulosa chiqarish qoidalaridan foydalaniladi."
+      },
+      {
+        "id": "M06-L-EX-1.4-28",
+        "number": "28",
+        "section": "1.4",
+        "subsection": "1.4.13",
+        "text": "Quyidagi Prolog dasturini ko‘rib chiqamiz. Bu dastur har bir kursning o‘qituvchisi va qaysi talabalar qaysi kursga yozilganligi haqidagi faktlarni beradi. Shunday dastur yordamida qaysi professor qaysi talabalarga dars berishi haqida so‘rovlar berish mumkin. Bu dasturda quyidagi predikatlar ishlatiladi: • $instructor(p,c)$ — professor $p$ kurs $c$ ning o‘qituvchisi • $enrolled(s,c)$ — talaba $s$ kurs $c$ ga yozilgan Masalan, Prolog dasturidagi faktlar quyidagicha bo‘lishi mumkin: instructor(chan,math273) instructor(patel,ee222) instructor(grossman,cs301) enrolled(kevin,math273) enrolled(juana,ee222) enrolled(juana,cs301) enrolled(kiko,math273) enrolled(kiko,cs301) (Kichik harflar ishlatilgan, chunki Prologda katta harf bilan boshlangan nomlar o‘zgaruvchi sifatida qaraladi.) Endi yangi predikat kiritamiz: \\[ teaches(p,s) \\] bu ``professor $p$ talaba $s$ ga dars beradi” degani. Bu predikat quyidagi Prolog qoidasi bilan aniqlanishi mumkin: teaches(P,S) :- instructor(P,C), enrolled(S,C) Bu shuni bildiradiki, agar shunday kurs $c$ mavjud bo‘lib, professor $p$ shu kursni o‘qitsa va talaba $s$ shu kursga yozilgan bo‘lsa, unda $p$ talaba $s$ ga dars beradi. E'tibor bering, Prologda vergul ($,$) predikatlarning kon'yunksiyasini (AND) bildiradi. Shuningdek, nuqtali vergul ($;$) predikatlarning diz'yunksiyasini (OR) bildiradi. Prolog berilgan faktlar va qoidalarga asoslanib so‘rovlarga javob beradi. Masalan, quyidagi so‘rov: ?enrolled(kevin,math273) quyidagi javobni beradi: yes chunki $enrolled(kevin,math273)$ fakti dasturda mavjud. Agar quyidagi so‘rov berilsa: ?enrolled(X,math273) unda javob quyidagicha bo‘ladi: kevin kiko Chunki Prolog $X$ o‘zgaruvchining barcha mumkin bo‘lgan qiymatlarini topadi va ular uchun $enrolled(X,math273)$ fakti rost bo‘ladi. Xuddi shunday, Juana ga qaysi professorlar dars berishini topish uchun quyidagi so‘rov beriladi: ?teaches(X,juana) Bu so‘rov quyidagi natijani qaytaradi: patel grossman"
+      },
+      {
+        "id": "M06-L-EX-1.5-01",
+        "number": "1",
+        "section": "1.5",
+        "subsection": "1.5.2",
+        "text": "Faraz qilaylik $x$ va $y$ o‘zgaruvchilarining sohasi barcha haqiqiy sonlardan iborat. Quyidagi mulohaza \\[ x y (x + y = y + x) \\] barcha haqiqiy sonlar $x$ va $y$ uchun $x + y = y + x$ ekanligini bildiradi. Bu haqiqiy sonlar uchun qo‘shishning kommutativ qonuni hisoblanadi. Xuddi shuningdek, \\[ x y (x + y = 0) \\] mulohazasi shuni bildiradiki, har bir haqiqiy $x$ soni uchun shunday haqiqiy $y$ soni mavjudki, $x + y = 0$ bo‘ladi. Bu har bir haqiqiy sonning qo‘shishga nisbatan teskari elementi mavjudligini bildiradi. Shunga o‘xshash tarzda, \\[ x y z (x + (y + z) = (x + y) + z) \\] mulohazasi haqiqiy sonlar uchun qo‘shishning assotsiativ qonuni ekanligini bildiradi."
+      },
+      {
+        "id": "M06-L-EX-1.5-02",
+        "number": "2",
+        "section": "1.5",
+        "subsection": "1.5.2",
+        "text": "Quyidagi mulohazani so‘z bilan ifodalang: \\[ x y ((x > 0) (y < 0) (xy < 0)), \\] bu yerda $x$ va $y$ o‘zgaruvchilarining sohasi barcha haqiqiy sonlardan iborat. Yechilishi: Bu mulohaza shuni bildiradiki, har bir haqiqiy $x$ va har bir haqiqiy $y$ uchun, agar $x > 0$ va $y < 0$ bo‘lsa, unda $xy < 0$ bo‘ladi. Boshqacha aytganda, agar $x$ musbat son bo‘lsa va $y$ manfiy son bo‘lsa, ularning ko‘paytmasi manfiy bo‘ladi. Bu mulohazani qisqaroq qilib quyidagicha aytish mumkin: Musbat haqiqiy son va manfiy haqiqiy sonning ko‘paytmasi har doim manfiy bo‘ladi."
+      },
+      {
+        "id": "M06-L-EX-1.5-03",
+        "number": "3",
+        "section": "1.5",
+        "subsection": "1.5.3",
+        "text": "$P(x,y)$ quyidagi mulohazani bildiradi deb olaylik: \\[ x + y = y + x \\] Barcha o‘zgaruvchilar sohasi barcha haqiqiy sonlardan iborat bo‘lsin. Quyidagi kvantorlangan mulohazalarning rostlik qiymatlari qanday? \\[ x y P(x,y) va y x P(x,y) \\] Yechilishi: Kvantorlangan mulohaza \\[ x y P(x,y) \\] quyidagi mulohazani bildiradi: Har bir haqiqiy $x$ va har bir haqiqiy $y$ uchun $x + y = y + x$. $P(x,y)$ barcha haqiqiy $x$ va $y$ uchun rost bo‘lgani sababli (bu haqiqiy sonlar uchun qo‘shishning kommutativ qonuni bo‘lib, u haqiqiy sonlar aksiomalaridan biridir), demak \\[ x y P(x,y) \\] rost bo‘ladi. Endi quyidagi mulohazani ko‘rib chiqamiz: \\[ y x P(x,y) \\] Bu mulohaza quyidagicha o‘qiladi: Har bir haqiqiy $y$ va har bir haqiqiy $x$ uchun $x + y = y + x$. Bu mulohaza ham aslida quyidagi mulohaza bilan bir xil ma'noga ega: Har bir haqiqiy $x$ va har bir haqiqiy $y$ uchun $x + y = y + x$. Shuning uchun \\[ x y P(x,y) va y x P(x,y) \\] bir xil ma'noga ega va ikkalasi ham rostdir."
+      },
+      {
+        "id": "M06-L-EX-1.5-04",
+        "number": "4",
+        "section": "1.5",
+        "subsection": "1.5.3",
+        "text": "$Q(x,y)$ quyidagi mulohazani bildiradi deb olaylik: \\[ x + y = 0 \\] Barcha o‘zgaruvchilar sohasi barcha haqiqiy sonlardan iborat bo‘lsin. Quyidagi kvantorlangan mulohazalarning rostlik qiymatlarini aniqlang: \\[ y x Q(x,y) va x y Q(x,y) \\] Yechilishi: Kvantorlangan mulohaza \\[ y x Q(x,y) \\] quyidagi mulohazani bildiradi: Shunday haqiqiy $y$ soni mavjudki, har bir haqiqiy $x$ uchun $Q(x,y)$ bajariladi. $y$ ning qaysi qiymati tanlanishidan qat’i nazar, $x+y=0$ tenglama faqat bitta $x$ qiymati uchun bajariladi. Chunki barcha haqiqiy $x$ lar uchun $x+y=0$ ni qanoatlantiradigan bitta ham haqiqiy $y$ mavjud emas. Shuning uchun \\[ y x Q(x,y) \\] mulohazasi yolg‘ondir. Endi quyidagi kvantorlangan mulohazani ko‘rib chiqamiz: \\[ x y Q(x,y) \\] Bu mulohaza quyidagini bildiradi: Har bir haqiqiy $x$ uchun shunday haqiqiy $y$ mavjudki, $Q(x,y)$ bajariladi. Har qanday haqiqiy $x$ berilganda, $x+y=0$ ni qanoatlantiradigan haqiqiy $y$ mavjud, ya’ni \\[ y = -x \\] Demak, \\[ x y Q(x,y) \\] mulohazasi rostdir."
+      },
+      {
+        "id": "M06-L-EX-1.5-05",
+        "number": "5",
+        "section": "1.5",
+        "subsection": "1.5.3",
+        "text": "$Q(x,y,z)$ quyidagi mulohazani bildiradi deb olaylik: \\[ x + y = z \\] Barcha o‘zgaruvchilar sohasi barcha haqiqiy sonlardan iborat bo‘lsin. Quyidagi mulohazalarning rostlik qiymatini aniqlang: \\[ x y z \\; Q(x,y,z) \\] va \\[ z x y \\; Q(x,y,z) \\] Yechilishi: Faraz qilaylik $x$ va $y$ qiymatlar bilan berilgan bo‘lsin. Unda shunday haqiqiy $z$ soni mavjudki \\[ x + y = z. \\] Shuning uchun quyidagi kvantorlangan mulohaza \\[ x y z Q(x,y,z) \\] ya'ni quyidagi mulohaza Har bir haqiqiy $x$ va har bir haqiqiy $y$ uchun shunday haqiqiy $z$ mavjudki, $x+y=z$. rost bo‘ladi. Bu yerda kvantorlarning tartibi muhim, chunki quyidagi kvantorlangan mulohaza \\[ z x y Q(x,y,z) \\] ya'ni quyidagi mulohazani bildiradi: Shunday haqiqiy $z$ mavjudki, barcha haqiqiy $x$ va barcha haqiqiy $y$ lar uchun \\[ x + y = z. \\] Bu mulohaza yolg‘on, chunki barcha $x$ va $y$ qiymatlari uchun $x+y=z$ tenglamani qanoatlantiradigan bitta ham $z$ qiymati mavjud emas."
+      },
+      {
+        "id": "M06-L-EX-1.5-06",
+        "number": "6",
+        "section": "1.5",
+        "subsection": "1.5.4",
+        "text": "Quyidagi mulohazani mantiqiy ifodaga tarjima qiling: “Ikkita musbat butun sonning yig‘indisi har doim musbat bo‘ladi.” Yechilishi: Bu mulohazani mantiqiy ifodaga tarjima qilish uchun avval uni yashirin kvantorlar va soha aniq ko‘rinadigan shaklga keltiramiz: “Har qanday ikkita butun son uchun, agar bu sonlar musbat bo‘lsa, ularning yig‘indisi ham musbat bo‘ladi.” Endi $x$ va $y$ o‘zgaruvchilarini kiritamiz va quyidagi mulohazani hosil qilamiz: “Barcha musbat butun sonlar $x$ va $y$ uchun $x+y$ musbat.” Shunday qilib, bu mulohazani quyidagicha yozish mumkin: \\[ x y ((x>0) (y>0) (x+y>0)), \\] bu yerda $x$ va $y$ o‘zgaruvchilarining sohasi barcha butun sonlardan iborat. E'tibor bering, bu mulohazani soha sifatida faqat musbat butun sonlarni olib ham yozish mumkin. Unda mulohaza quyidagicha bo‘ladi: “Har qanday ikkita musbat butun son uchun ularning yig‘indisi musbat.” Bu holda mulohaza quyidagicha yoziladi: \\[ x y (x+y>0), \\] bu yerda $x$ va $y$ o‘zgaruvchilarining sohasi barcha musbat butun sonlardan iborat."
+      },
+      {
+        "id": "M06-L-EX-1.5-07",
+        "number": "7",
+        "section": "1.5",
+        "subsection": "1.5.4",
+        "text": "Quyidagi mulohazani mantiqiy ifodaga tarjima qiling: “Nol sonidan tashqari har bir haqiqiy sonning ko‘paytma bo‘yicha teskarisi mavjud.” (Bu yerda haqiqiy son $x$ ning ko‘paytma bo‘yicha teskarisi deganda shunday haqiqiy $y$ son tushuniladiki, $xy=1$ bo‘ladi.) Yechilishi: Avval mulohazani quyidagicha qayta yozamiz: “Noldan farqli har bir haqiqiy $x$ uchun $x$ ning ko‘paytma bo‘yicha teskarisi mavjud.” Buni yana quyidagicha yozish mumkin: “Har bir haqiqiy $x$ uchun, agar $x \\ne 0$ bo‘lsa, unda shunday haqiqiy $y$ mavjudki $xy=1$.” Shunday qilib, bu mulohaza quyidagicha yoziladi: \\[ x ((x 0) y (xy = 1)). \\]"
+      },
+      {
+        "id": "M06-L-EX-1.5-08",
+        "number": "8",
+        "section": "1.5",
+        "subsection": "1.5.4",
+        "text": "(Matematik analiz bilimini talab qiladi.) Haqiqiy o‘zgaruvchili $f(x)$ funksiyaning $a$ nuqtadagi limit ta’rifini kvantorlar yordamida ifodalang. Yechilishi: Ma'lumki, quyidagi mulohazaning ta’rifi \\[ _x a f(x) = L \\] quyidagicha ifodalanadi: Har bir $\\varepsilon > 0$ uchun shunday $\\delta > 0$ mavjudki, agar \\[ 0 < |x-a| < \\] bo‘lsa, unda \\[ |f(x)-L| < \\] bo‘ladi. Limit ta’rifi kvantorlar yordamida quyidagicha yoziladi: \\[ \\; \\; x (0 < |x-a| < |f(x)-L| < ). \\] Bu yerda $\\varepsilon$ va $\\delta$ o‘zgaruvchilarining sohasi barcha musbat haqiqiy sonlardan, $x$ ning sohasi esa barcha haqiqiy sonlardan iborat. Bu ta’rifni quyidagicha ham yozish mumkin: \\[ > 0 \\; > 0 \\; x (0 < |x-a| < |f(x)-L| < ), \\] bu holda $\\varepsilon$ va $\\delta$ ning sohasi barcha haqiqiy sonlardan iborat bo‘ladi, musbatlik sharti esa kvantorning o‘ziga yozilgan. Bu yerda cheklangan kvantorlar ishlatilgan. Eslatma: $\\forall x > 0 \\; P(x)$ degani $x>0$ bo‘lgan barcha $x$ lar uchun $P(x)$ rost degan ma’noni bildiradi."
+      },
+      {
+        "id": "M06-L-EX-1.5-09",
+        "number": "9",
+        "section": "1.5",
+        "subsection": "1.5.5",
+        "text": "Quyidagi mulohazani o‘zbek tiliga tarjima qiling: \\[ x (C(x) y (C(y) F(x,y))) \\] Bu yerda \\[ C(x) : x kompyuterga ega \\] \\[ F(x,y) : x va y do‘st \\] va $x$ hamda $y$ ning sohasi maktabingizdagi barcha talabalardan iborat. Yechilishi: Bu mulohaza shuni bildiradi: maktabingizdagi har bir talaba uchun quyidagilardan biri bajariladi: • u kompyuterga ega, • yoki shunday talaba $y$ mavjudki, $y$ kompyuterga ega va $x$ hamda $y$ do‘st. Boshqacha aytganda, maktabingizdagi har bir talaba kompyuterga ega yoki kompyuterga ega bo‘lgan do‘stga ega."
+      },
+      {
+        "id": "M06-L-EX-1.5-10",
+        "number": "10",
+        "section": "1.5",
+        "subsection": "1.5.5",
+        "text": "Quyidagi mulohazani o‘zbek tiliga tarjima qiling: \\[ x y z ((F(x,y) F(x,z) (y z)) F(y,z)). \\] Bu yerda $F(a,b)$ degani $a$ va $b$ do‘st degani, $x$, $y$ va $z$ ning sohasi esa maktabingizdagi barcha talabalar. Yechilishi: Avval quyidagi ifodani ko‘rib chiqamiz: \\[ (F(x,y) F(x,z) (y z)) F(y,z). \\] Bu shuni bildiradiki: agar $x$ talaba $y$ va $z$ talabalar bilan do‘st bo‘lsa va $y \\neq z$ bo‘lsa, unda $y$ va $z$ bir-biri bilan do‘st emas. Endi butun ifodani ko‘rib chiqamiz. Uch marta kvantor qo‘llanilgan bu mulohaza shuni bildiradiki: Shunday bir talaba mavjudki, uning do‘stlari bir-biri bilan do‘st emas. Boshqacha aytganda, shunday talaba bor-ki, uning ikki xil do‘sti bir-biri bilan do‘st emas."
+      },
+      {
+        "id": "M06-L-EX-1.5-11",
+        "number": "11",
+        "section": "1.5",
+        "subsection": "1.5.6",
+        "text": "Quyidagi mulohazani mantiqiy ifodaga tarjima qiling: “Agar biror kishi ayol bo‘lsa va ota-ona bo‘lsa, unda bu kishi kimningdir onasidir.” Predikatlar, kvantorlar va mantiqiy bog‘lovchilar yordamida yozing. soha — barcha odamlar. Yechilishi: “Agar biror kishi ayol bo‘lsa va ota-ona bo‘lsa, unda bu kishi kimningdir onasidir” degan mulohazani quyidagicha yozish mumkin: “Har bir $x$ uchun, agar $x$ ayol bo‘lsa va ota-ona bo‘lsa, unda shunday $y$ mavjudki, $x$ $y$ ning onasidir.” Quyidagi predikatlarni kiritamiz: \\[ F(x): \\; x ayol \\] \\[ P(x): \\; x ota-ona \\] \\[ M(x,y): \\; x — y ning onasi \\] Unda asl mulohaza quyidagicha yoziladi: \\[ x((F(x) P(x)) yM(x,y)). \\] Bo‘sh kvantorlash qoidasi (null quantification) yordamida $\\exists y$ kvantorini $\\forall x$ dan keyin yozish mumkin, chunki $y$ o‘zgaruvchisi $F(x)\\land P(x)$ da qatnashmaydi. Shunday qilib, mantiqan teng ifoda quyidagicha bo‘ladi: \\[ x y((F(x) P(x)) M(x,y)). \\]"
+      },
+      {
+        "id": "M06-L-EX-1.5-12",
+        "number": "12",
+        "section": "1.5",
+        "subsection": "1.5.6",
+        "text": "Quyidagi mulohazani mantiqiy ifoda yordamida yozing: “Har bir odamning aynan bitta eng yaxshi do‘sti bor.” Predikatlar, kvantorlar va mantiqiy bog‘lovchilar yordamida yozing. soha — barcha odamlar. Yechilishi: “Har bir odamning aynan bitta eng yaxshi do‘sti bor” degan mulohazani quyidagicha yozish mumkin: “Har bir $x$ odam uchun $x$ ning aynan bitta eng yaxshi do‘sti mavjud.” Buni universal kvantor yordamida quyidagicha yozish mumkin: \\[ x($x$ ning aynan bitta eng yaxshi do‘sti bor). \\] Endi $B(x,y)$ predikatini kiritamiz: \\[ B(x,y): \\; y — x ning eng yaxshi do‘sti. \\] $x$ ning aynan bitta eng yaxshi do‘sti bor degani: • shunday $y$ mavjudki $y$ $x$ ning eng yaxshi do‘sti; • va agar $z$ $y$ dan farqli bo‘lsa, unda $z$ $x$ ning eng yaxshi do‘sti emas. Bu quyidagicha yoziladi: \\[ y(B(x,y) z((z y) B(x,z))). \\] Shunday qilib, asl mulohaza quyidagicha yoziladi: \\[ x y(B(x,y) z((z y) B(x,z))). \\] Eslatma. Bu mulohazani quyidagicha ham yozish mumkin: \\[ x !yB(x,y), \\] bu yerda $\\exists !y$ yagona mavjudlik kvantori (uniqueness quantifier) bo‘lib, u 1.4-bo‘limda ta’riflangan."
+      },
+      {
+        "id": "M06-L-EX-1.5-13",
+        "number": "13",
+        "section": "1.5",
+        "subsection": "1.5.6",
+        "text": "Kvantorlar yordamida quyidagi mulohazani ifodalang: ``Dunyodagi barcha aviakompaniyalarning reyslarida uchgan ayol mavjud.” Yechilishi: $P(w,f)$ predikatini “$w$ $f$ reysida uchgan” deb, $Q(f,a)$ predikatini esa “$f$ $a$ aviakompaniyasining reysi” deb olaylik. Unda mulohazani quyidagicha yozish mumkin: \\[ w a f (P(w,f) Q(f,a)). \\] Bu yerda sohalar quyidagicha: • $w$ — dunyodagi barcha ayollar, • $f$ — barcha samolyot reyslari, • $a$ — barcha aviakompaniyalar. Bu mulohazani yana quyidagicha ham yozish mumkin: \\[ w a f R(w,f,a), \\] bu yerda \\[ R(w,f,a) \\] “$w$ $a$ aviakompaniyasining $f$ reysida uchgan” degan ma’noni bildiradi. Garchi bu yozuv qisqaroq bo‘lsa ham, u o‘zgaruvchilar orasidagi bog‘lanishni biroz yashiradi. Shu sababli birinchi ifoda ko‘pincha afzal ko‘riladi."
+      }
+    ],
+    "tables": [
+      {
+        "id": "M06-L-TAB-1.4.1",
+        "number": "1.4.1",
+        "caption": "Kvantorlar"
+      },
+      {
+        "id": "M06-L-TAB-1.4.2",
+        "number": "1.4.2",
+        "caption": "Kvantorlar uchun De Morgan qonunlari"
+      },
+      {
+        "id": "M06-L-TAB-1.5.1",
+        "number": "1.5.1",
+        "caption": "Ikki o‘zgaruvchili kvantorlar"
+      }
+    ],
+    "figures": [],
+    "margin_links": [],
+    "exercises": [
+      {
+        "id": "M06-L-MSQ-1.4-01",
+        "number": 1,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x \\le 4$” deb berilgan. Quyidagi ifodalarning rostlik qiymatini toping."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-02",
+        "number": 2,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x$ so‘zida `a` harfi bor” deb berilgan. Quyidagi ifodalarning rostlik qiymatini toping."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-03",
+        "number": 3,
+        "section": "1.4",
+        "text": "$Q(x,y)$ mulohazasi “$x$ — $y$ ning poytaxti” deb berilgan. Quyidagi ifodalarning rostlik qiymatini toping."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-04",
+        "number": 4,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x > 1$” bo‘lsin. Quyidagi dastur bajarilganda $x$ ning qiymatini aniqlang:"
+      },
+      {
+        "id": "M06-L-MSQ-1.4-05",
+        "number": 5,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x$ har hafta kuni darsda besh soatdan ortiq vaqt sarflaydi” deb berilgan, bu yerda $x$ ning sohasi barcha talabalar to‘plamidir. Quyidagi kvantorlarni o‘zbek tilida ifodalang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-06",
+        "number": 6,
+        "section": "1.4",
+        "text": "$N(x)$ mulohazasi “$x$ Shimoliy Dakotaga borgan” deb berilgan. soha sifatida sizning maktabingizdagi barcha talabalar olinadi. Quyidagi kvantorlarni o‘zbek tilida ifodalang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-07",
+        "number": 7,
+        "section": "1.4",
+        "text": "Quyidagi mulohazalarni o‘zbek tiliga tarjima qiling. Bu yerda $C(x)$ “$x$ komik” va $F(x)$ “$x$ kulgili” degan ma’noni bildiradi. soha barcha odamlardan iborat."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-08",
+        "number": 8,
+        "section": "1.4",
+        "text": "Quyidagi mulohazalarni o‘zbek tiliga tarjima qiling. Bu yerda $R(x)$ “$x$ quyon” va $H(x)$ “$x$ sakraydi” degan ma’noni bildiradi. soha barcha hayvonlardan iborat."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-09",
+        "number": 9,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x$ rus tilida gapira oladi” va $Q(x)$ mulohazasi “$x$ C++ dasturlash tilini biladi” deb berilgan. Har bir mulohazani $P(x)$ va $Q(x)$ yordamida, kvantorlar va mantiqiy bog‘lovchilar orqali yozing. soha sizning maktabingizdagi barcha talabalar to‘plamidir."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-10",
+        "number": 10,
+        "section": "1.4",
+        "text": "$C(x)$ “$x$ mushukka ega”, $D(x)$ “$x$ itga ega”, va $F(x)$ “$x$ ferretga (sansarga) ega” degan mulohazalar bo‘lsin. Quyidagi mulohazalarni $C(x)$, $D(x)$ va $F(x)$ yordamida yozing. soha — sizning sinfingizdagi barcha talabalar."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-11",
+        "number": 11,
+        "section": "1.4",
+        "text": "$P(x)$ mulohazasi “$x = x^2$” bo‘lsin. Agar soha butun sonlardan iborat bo‘lsa, quyidagilarning rostlik qiymatini toping."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-12",
+        "number": 12,
+        "section": "1.4",
+        "text": "$Q(x)$ mulohazasi “$x+1>2x$” bo‘lsin. Agar soha butun sonlardan iborat bo‘lsa, quyidagi mulohazalarning rostlik qiymatini toping."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-13",
+        "number": 13,
+        "section": "1.4",
+        "text": "Agar soha barcha butun sonlardan iborat bo‘lsa, quyidagi mulohazalarning rostlik qiymatini aniqlang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-14",
+        "number": 14,
+        "section": "1.4",
+        "text": "Agar soha barcha haqiqiy sonlardan iborat bo‘lsa, quyidagi mulohazalarning rostlik qiymatini aniqlang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-15",
+        "number": 15,
+        "section": "1.4",
+        "text": "Agar soha barcha butun sonlardan iborat bo‘lsa, quyidagi mulohazalarning rostlik qiymatini aniqlang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-16",
+        "number": 16,
+        "section": "1.4",
+        "text": "Agar soha barcha haqiqiy sonlardan iborat bo‘lsa, quyidagi mulohazalarning rostlik qiymatini aniqlang."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-17",
+        "number": 17,
+        "section": "1.4",
+        "text": "Agar $P(x)$ funksiyasining sohasi $\\{0,1,2,3,4\\}$ bo‘lsa, quyidagilarni dis’yunksiya, kon’yunksiya va inkor shaklida yozing."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-18",
+        "number": 18,
+        "section": "1.4",
+        "text": "Agar $P(x)$ funksiyasining sohasi $\\{-2,-1,0,1,2\\}$ bo‘lsa, quyidagilarni dis’yunksiya, kon’yunksiya va inkor shaklida yozing."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-19",
+        "number": 19,
+        "section": "1.4",
+        "text": "Har bir mulohaza uchun shunday soha keltiringki, u holda mulohaza rost bo‘lsin va boshqa soha keltiringki, u holda mulohaza yolg‘on bo‘lsin."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-20",
+        "number": 20,
+        "section": "1.4",
+        "text": "Quyidagi mulohazalar uchun bir soha keltiring — unda mulohaza rost bo‘lsin, va boshqa soha — unda mulohaza yolg‘on bo‘lsin."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-21",
+        "number": 21,
+        "section": "1.4",
+        "text": "Quyidagi mulohazalarni ikki xil usulda predikatlar, kvantorlar va mantiqiy bog‘lovchilar yordamida yozing."
+      },
+      {
+        "id": "M06-L-MSQ-1.4-22",
+        "number": 22,
+        "section": "1.4",
+        "text": "Quyidagi mulohazalarni predikatlar, kvantorlar va mantiqiy bog‘lovchilar yordamida ikki xil usulda yozing. soha — sinfingizdagi barcha talabalar."
+      }
+    ],
+    "images_missing": [
+      "1.png",
+      "2.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M06-S06",
+      "box": "MISOL 1",
+      "lecture": "M06-L-EX-1.4-01",
+      "exists": true
+    },
+    {
+      "slide": "M06-S06",
+      "box": "MISOL 2",
+      "lecture": "M06-L-EX-1.4-02",
+      "exists": true
+    },
+    {
+      "slide": "M06-S07",
+      "box": "MISOL 3",
+      "lecture": "M06-L-EX-1.4-03",
+      "exists": true
+    },
+    {
+      "slide": "M06-S07",
+      "box": "MISOL 5",
+      "lecture": "M06-L-EX-1.4-05",
+      "exists": true
+    },
+    {
+      "slide": "M06-S07",
+      "box": "MISOL 4",
+      "lecture": "M06-L-EX-1.4-04",
+      "exists": true
+    },
+    {
+      "slide": "M06-S08",
+      "box": "MISOL 6",
+      "lecture": "M06-L-EX-1.4-06",
+      "exists": true
+    },
+    {
+      "slide": "M06-S11",
+      "box": "MISOL 8",
+      "lecture": "M06-L-EX-1.4-08",
+      "exists": true
+    },
+    {
+      "slide": "M06-S11",
+      "box": "MISOL 9",
+      "lecture": "M06-L-EX-1.4-09",
+      "exists": true
+    },
+    {
+      "slide": "M06-S11",
+      "box": "MISOL 10",
+      "lecture": "M06-L-EX-1.4-10",
+      "exists": true
+    },
+    {
+      "slide": "M06-S12",
+      "box": "MISOL 12",
+      "lecture": "M06-L-EX-1.4-12",
+      "exists": true
+    },
+    {
+      "slide": "M06-S15",
+      "box": "MISOL 17",
+      "lecture": "M06-L-EX-1.4-17",
+      "exists": true
+    },
+    {
+      "slide": "M06-S16",
+      "box": "MISOL 19",
+      "lecture": "M06-L-EX-1.4-19",
+      "exists": true
+    },
+    {
+      "slide": "M06-S21",
+      "box": "MISOL 20",
+      "lecture": "M06-L-EX-1.4-20",
+      "exists": true
+    },
+    {
+      "slide": "M06-S21",
+      "box": "MISOL 21",
+      "lecture": "M06-L-EX-1.4-21",
+      "exists": true
+    },
+    {
+      "slide": "M06-S21",
+      "box": "MISOL 22",
+      "lecture": "M06-L-EX-1.4-22",
+      "exists": true
+    },
+    {
+      "slide": "M06-S22",
+      "box": "MISOL 23",
+      "lecture": "M06-L-EX-1.4-23",
+      "exists": true
+    },
+    {
+      "slide": "M06-S22",
+      "box": "MISOL 24",
+      "lecture": "M06-L-EX-1.4-24",
+      "exists": true
+    },
+    {
+      "slide": "M06-S23",
+      "box": "MISOL 25",
+      "lecture": "M06-L-EX-1.4-25",
+      "exists": true
+    },
+    {
+      "slide": "M06-S24",
+      "box": "MISOL 26",
+      "lecture": "M06-L-EX-1.4-26",
+      "exists": true
+    },
+    {
+      "slide": "M06-S24",
+      "box": "MISOL 27",
+      "lecture": "M06-L-EX-1.4-27",
+      "exists": true
+    },
+    {
+      "slide": "M06-S28",
+      "box": "MISOL 1",
+      "lecture": "M06-L-EX-1.5-01",
+      "exists": true
+    },
+    {
+      "slide": "M06-S29",
+      "box": "MISOL 4",
+      "lecture": "M06-L-EX-1.5-04",
+      "exists": true
+    },
+    {
+      "slide": "M06-S29",
+      "box": "MISOL 5",
+      "lecture": "M06-L-EX-1.5-05",
+      "exists": true
+    },
+    {
+      "slide": "M06-S31",
+      "box": "MISOL 6",
+      "lecture": "M06-L-EX-1.5-06",
+      "exists": true
+    },
+    {
+      "slide": "M06-S31",
+      "box": "MISOL 7",
+      "lecture": "M06-L-EX-1.5-07",
+      "exists": true
+    },
+    {
+      "slide": "M06-S32",
+      "box": "MISOL 9",
+      "lecture": "M06-L-EX-1.5-09",
+      "exists": true
+    },
+    {
+      "slide": "M06-S32",
+      "box": "MISOL 10",
+      "lecture": "M06-L-EX-1.5-10",
+      "exists": true
+    },
+    {
+      "slide": "M06-S33",
+      "box": "MISOL 11",
+      "lecture": "M06-L-EX-1.5-11",
+      "exists": true
+    },
+    {
+      "slide": "M06-S33",
+      "box": "MISOL 12",
+      "lecture": "M06-L-EX-1.5-12",
+      "exists": true
+    },
+    {
+      "slide": "M06-S33",
+      "box": "MISOL 13",
+      "lecture": "M06-L-EX-1.5-13",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M06-SEG-01",
+      "note": "Reja (S03) va qo'llanish sohalari (S04) slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M06-SEG-04",
+      "note": "Peirce portreti (S09) fayli manbada yo'q — slaydda ramka chiqadi (math_notes M06-GAP-01)."
+    },
+    {
+      "segment": "M06-SEG-13",
+      "note": "Lewis Carroll portreti (S24) fayli manbada yo'q — slaydda ramka chiqadi (math_notes M06-GAP-01)."
+    },
+    {
+      "segment": "M06-SEG-19",
+      "note": "Ichma-ich kvantorlarning inkori (S34) faqat slaydda: ma'ruzada (1.5.1 da va'da qilingan) alohida band yo'q — math_notes M06-GAP-02."
+    },
+    {
+      "segment": "M06-SEG-22",
+      "note": "Amaliy keys (S39–S40) faqat slaydda: ma'ruzada mos band yo'q."
+    },
+    {
+      "segment": "M06-SEG-23",
+      "note": "Xulosa va „O'zingizni tekshiring” (S41–S42) slaydda. S43 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

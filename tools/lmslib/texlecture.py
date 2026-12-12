@@ -257,7 +257,10 @@ def _post(md: str, index) -> str:
     md = re.sub(r"@@H1 (.*?)@@", lambda m: "\n# " + re.sub(r"\s*CHANCHOR(\S+)", lambda a: f' <a id="{a.group(1)}"></a>', m.group(1).strip()) + "\n", md)
     # pandoc renders \subsubsection as "###"; our numbered H3 carry anchors, so demote the bare ones to H4
     md = re.sub(r"^### (?!.*<a id=)(.*)$", r"#### \1", md, flags=re.M)
-    md = re.sub(r"\\\[(\d+(?:, \d+)*)\\\]", r"[\1]", md)          # citation numbers escaped by pandoc
+    # pandoc writes display math as $$…$$, so every \[ \] outside math is a literal bracket it
+    # escaped; the LMS renderer would otherwise take \[…\] for display math
+    md = "".join(part if part.startswith("$") else part.replace("\\[", "[").replace("\\]", "]")
+                 for part in re.split(r"(\$\$[\s\S]*?\$\$|\$[^$]*\$)", md))
     md = re.sub(r"@@H2 (.*?)@@", lambda m: h(2, m), md)
     md = re.sub(r"@@H3 (.*?)@@", lambda m: h(3, m), md)
     md = re.sub(r"@@DEF (.*?)::(.*?)@@", lambda m: f'\n<a id="{m.group(1)}"></a>\n> **Ta\'rif {m.group(2)}.**', md)

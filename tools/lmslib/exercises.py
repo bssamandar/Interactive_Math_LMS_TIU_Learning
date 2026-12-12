@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Dict, List, Tuple
 
 from . import logic as L
+from . import predlogic as P
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -49,6 +50,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             if not L.same_structure(ex["formula"], ex["answer"], dialect):
                 errs.append(f"parenthesize: answer {ex['answer']!r} is not the precedence reading of {ex['formula']!r}")
             key = {"structure": L.to_str(ex["formula"], full_parens=True, dialect=dialect), "match": "structure"}
+        elif t == "formula_input" and (ex.get("dialect") or dialect) == "predicate":
+            key, errs = _pred_formula_key(ex)
         elif t == "formula_input":
             ans = L.parse(ex["answer"], dialect)
             allowed = set(ex.get("variables", []))
@@ -136,6 +139,18 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     val = int(L.evaluate(circuit_output(ex["circuit"], chk.get("output")), _env(chk["env"]), "logic"))
                 elif chk["kind"] == "binary_sum":
                     val = int(bin(int(chk["x"], 2) + int(chk["y"], 2))[2:])
+                elif chk["kind"] == "pred_counterexample":
+                    # the authored answer must make the body false (and lie in the domain, if given)
+                    ok = not P.value(chk["formula"], [], chk.get("defs"), {chk["var"]: ex["answer"]})
+                    ok = ok and ("domain" not in chk or ex["answer"] in chk["domain"])
+                    val = ex["answer"] if ok else f"not a counterexample of {chk['formula']}"
+                elif chk["kind"] == "pred_count":
+                    import itertools
+                    vs_ = chk["var"] if isinstance(chk["var"], list) else [chk["var"]]
+                    val = sum(1 for t in itertools.product(chk["domain"], repeat=len(vs_))
+                              if P.value(chk["formula"], chk["domain"], chk.get("defs"), dict(zip(vs_, t))))
+                elif chk["kind"] == "pred_value":
+                    val = int(P.value(chk["formula"], chk["domain"], chk.get("defs")))
                 elif chk["kind"] == "symmetric_count":
                     val = _count_functions(int(chk["n"]), chk["relation"])
                 else:
@@ -152,12 +167,39 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"correct": correct}
         elif t == "true_false":
             key = {"answer": bool(ex["answer"])}
+            chk = ex.get("check")
+            if chk and chk["kind"] == "pred_value":
+                got = P.value(chk["formula"], chk["domain"], chk.get("defs"), chk.get("env"))
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine says {got} for {chk['formula']} on {chk['domain']}")
+            elif chk and chk["kind"] == "pred_equivalent":
+                got = P.equivalent(chk["a"], chk["b"])
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine equivalence of {chk['a']} and {chk['b']} is {got}")
         elif t == "classify":
             cats = ex["categories"]
             for it in ex["items"]:
                 if it["answer"] not in cats:
                     errs.append(f"classify: answer {it['answer']!r} not among categories")
             key = {"answers": [it["answer"] for it in ex["items"]]}
+            chk = ex.get("check")
+            if chk and chk["kind"] == "pred_values":
+                # items carry `formula` (+ optional `domain`); categories are [true-label, false-label]
+                for it in ex["items"]:
+                    got = P.value(it["formula"], it.get("domain", chk.get("domain")), chk.get("defs"))
+                    want = cats[0] if got else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it['formula']}")
+            elif chk and chk["kind"] == "pred_equivalence_pairs":
+                for it in ex["items"]:
+                    want = cats[0] if P.equivalent(it["a"], it["b"]) else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it['a']} vs {it['b']}")
+            elif chk and chk["kind"] == "pred_equivalent_items":
+                for it in ex["items"]:
+                    want = cats[0] if P.equivalent(it["formula"], chk["target"]) else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it['formula']} (≡ {chk['target']}?)")
             chk = ex.get("check")
             if chk and chk["kind"] == "formula_kind":
                 # categories map to kinds via chk["map"], e.g. {tavtologiya: tautology, ...}
@@ -241,7 +283,19 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         return []
     errs = []
     k = chk["kind"]
-    if k == "values":
+    if k == "pred_true_options":
+        truth = [i for i, o in enumerate(ex["options"]) if P.value(o["formula"], o.get("domain", chk.get("domain")), o.get("defs", chk.get("defs")))]
+        if truth != correct:
+            errs.append(f"pred_true_options: engine says {truth}, keyed {correct}")
+    elif k == "pred_domain_equiv_options":
+        truth = [i for i, o in enumerate(ex["options"]) if P.equivalent_on(o["formula"], chk["target"], chk["domain"])]
+        if truth != correct:
+            errs.append(f"pred_domain_equiv_options: engine says {truth} (≡ {chk['target']} on {chk['domain']}), keyed {correct}")
+    elif k == "pred_equiv_options":
+        truth = [i for i, o in enumerate(ex["options"]) if P.equivalent(o["formula"], chk["target"])]
+        if truth != correct:
+            errs.append(f"pred_equiv_options: engine says {truth} (≡ {chk['target']}), keyed {correct}")
+    elif k == "values":
         env = _env(chk["env"])
         got = [L.tv(L.evaluate(f, env, dialect)) for f in chk["formulas"]]
         if got != chk["expect"]:
@@ -380,3 +434,31 @@ def queens_solutions(n: int) -> List[tuple]:
     from itertools import permutations
     return [c for c in permutations(range(1, n + 1))
             if all(abs(c[i] - c[j]) != j - i for i in range(n) for j in range(i + 1, n))]
+
+
+def _pred_formula_key(ex: Dict) -> Tuple[Dict, List[str]]:
+    """formula_input in predicate logic: the browser compares fingerprints over the
+    signature of the reference answer (see lmslib/predlogic.py)."""
+    errs: List[str] = []
+    ans = P.parse(ex["answer"])
+    sig = P.signature(ans)
+    if isinstance(ex.get("formula"), str):
+        sig = P.merge_sig(sig, P.signature(ex["formula"]))
+        if not P.equivalent(ans, ex["formula"]):
+            errs.append(f"formula_input: answer {ex['answer']!r} is not equivalent to {ex['formula']!r}")
+    if P.free_vars(ans):
+        errs.append(f"formula_input: answer has free variables {P.free_vars(ans)}")
+    forbid = set(ex.get("forbid_ops", []))
+    if forbid & P.ops(ans):
+        errs.append(f"formula_input: reference answer uses forbidden {sorted(forbid & P.ops(ans))}")
+    if ex.get("form") == "neg_atoms" and not P.neg_atoms(ans):
+        errs.append("formula_input: reference answer has ¬ before a quantifier or bracket")
+    key = {"dialect": "predicate", "answer": P.to_str(ans), "match": "equivalent", "sig": sig,
+           "fingerprint": P.fingerprint(ans, sig), "forbid_ops": sorted(forbid)}
+    if ex.get("form"):
+        key["form"] = ex["form"]
+    if ex.get("same_quantifiers", not sig["preds"]):
+        # pure arithmetic sentences that are true on every tested domain have equal fingerprints
+        # (e.g. ∀x (x² ≥ 0) and T), so the quantifier make-up must match as well
+        key["quantifiers"] = P.quantifiers(ans)
+    return key, errs

@@ -208,6 +208,9 @@ class _Parser:
 
 
 def parse(text: str, dialect: str = "logic") -> Node:
+    if dialect == "predicate":                      # module 6: delegated to predlogic
+        from . import predlogic
+        return predlogic.parse(text)
     if dialect not in ("logic", "boolean"):
         raise ValueError("dialect must be 'logic' or 'boolean'")
     p = _Parser(_tokenize(text, dialect), dialect)
@@ -289,6 +292,9 @@ _PREC = {"iff": 1, "imp": 2, "or": 3, "xor": 3, "nor": 3, "and": 4, "nand": 4, "
 def to_str(f: Union[str, Node], full_parens: bool = False, dialect: str = "logic") -> str:
     """Canonical text. full_parens=True writes every binary sub-formula in parentheses
     (used for the 'qavslar bilan yozing' exercises)."""
+    if dialect == "predicate":
+        from . import predlogic
+        return predlogic.to_str(f)
     n = _as_node(f, dialect)
     if dialect == "boolean":
         return _bool_str(n, full_parens)
@@ -398,6 +404,9 @@ def column(f: Union[str, Node], vars_: Sequence[str], dialect: str = "logic", or
 
 
 def equivalent(f: Union[str, Node], g: Union[str, Node], dialect: str = "logic") -> bool:
+    if dialect == "predicate":
+        from . import predlogic
+        return predlogic.equivalent(f, g)
     a, b = _as_node(f, dialect), _as_node(g, dialect)
     vs = sorted(set(variables(a)) | set(variables(b)), key=_var_key)
     return all(evaluate(a, e) == evaluate(b, e) for e in assignments(vs))

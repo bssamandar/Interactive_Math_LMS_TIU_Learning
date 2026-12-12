@@ -50,8 +50,11 @@
     {
       "id": "M06",
       "week": 6,
-      "title": "6-mavzu",
-      "status": "in_preparation"
+      "title": "Predikatlar va kvantorlar",
+      "status": "ready",
+      "lessons": 23,
+      "exercises": 68,
+      "qa": null
     },
     {
       "id": "M07",

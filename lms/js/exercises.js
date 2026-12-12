@@ -82,9 +82,41 @@
     };
   };
 
+  // predicate logic (module 6): compare truth values over the key's fixed list of finite structures
+  function predCheck(val, key) {
+    const P = root.PredLogic;
+    let node;
+    try { node = P.parse(val); } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
+    const fv = P.freeVars(node);
+    if (fv.length) return { ok: false, msg: `${fv.join(', ')} o'zgaruvchisi kvantor bilan bog'lanmagan.` };
+    let sig;
+    try { sig = P.signature(node); } catch (e) { return { ok: false, msg: e.message }; }
+    const extra = Object.keys(sig.preds).filter((p) => !(p in key.sig.preds));
+    if (extra.length) return { ok: false, msg: `Bu masalada ${extra.join(', ')} predikati yo'q.` };
+    const wrongArity = Object.keys(sig.preds).filter((p) => sig.preds[p] !== key.sig.preds[p]);
+    if (wrongArity.length) return { ok: false, msg: `${wrongArity[0]} predikati ${key.sig.preds[wrongArity[0]]} ta argumentli.` };
+    const QN = { ex1: '∃!', all: '∀', ex: '∃', not: '¬', and: '∧', or: '∨', imp: '→', iff: '↔', xor: '⊕' };
+    const used = new Set(); (function walk(n) { if (n[0] in QN) used.add(n[0]); (n[0] === 'not' ? [n[1]] : ['all', 'ex', 'ex1'].includes(n[0]) ? [n[2]] : ['and', 'or', 'xor', 'imp', 'iff'].includes(n[0]) ? [n[1], n[2]] : []).forEach(walk); })(node);
+    const bad = (key.forbid_ops || []).filter((o) => used.has(o));
+    if (bad.length) return { ok: false, msg: `Bu masalada ${bad.map((o) => QN[o] || o).join(', ')} belgisidan foydalanish mumkin emas.` };
+    let fp;
+    try { fp = P.fingerprint(node, key.sig); } catch (e) { return { ok: false, msg: e.message }; }
+    if (fp !== key.fingerprint) return { ok: false };
+    if (key.quantifiers) {
+      const qs = []; (function walk(n) { if (['all', 'ex', 'ex1'].includes(n[0])) { qs.push(n[0]); walk(n[2]); } else if (n[0] === 'not') walk(n[1]); else if (['and', 'or', 'xor', 'imp', 'iff'].includes(n[0])) { walk(n[1]); walk(n[2]); } })(node);
+      if (qs.sort().join() !== key.quantifiers.join()) return { ok: false, msg: 'Qiymatlari mos, lekin kvantorlar tarkibi kutilganidan farq qiladi: masaladagi har bir kvantorni (∀ / ∃) yozing.' };
+    }
+    if (key.form === 'neg_atoms') {
+      const ok = (function f(n) { return n[0] === 'not' ? ['pred', 'rel', 'const'].includes(n[1][0]) : ['all', 'ex', 'ex1'].includes(n[0]) ? f(n[2]) : ['and', 'or', 'xor', 'imp', 'iff'].includes(n[0]) ? f(n[1]) && f(n[2]) : true; })(node);
+      if (!ok) return { ok: false, msg: 'Ifoda ekvivalent, lekin inkor belgisi hali kvantor yoki qavs oldida turibdi: uni predikat oldigacha olib kiring.' };
+    }
+    return { ok: true };
+  }
+
   B.formula_input = function (ex, ctx) {
     let val = '';
-    const fi = formulaInput('', (v) => { val = v; }, ctx.dialect);
+    const fi = formulaInput('', (v) => { val = v; }, ex.key.dialect || ctx.dialect);
+    if (ex.key.dialect === 'predicate') return { el: fi.el, check() { return norm(val) ? predCheck(val, ex.key) : null; } };
     return {
       el: fi.el,
       check() {
