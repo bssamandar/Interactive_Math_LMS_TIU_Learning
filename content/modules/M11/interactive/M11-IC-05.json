@@ -1,0 +1,68 @@
+{
+  "id": "M11-IC-05",
+  "type": "power-cycle",
+  "title": "Daraja qoldiqlari takrorlanadi",
+  "purpose": "a¹, a², a³, … ni m ga bo'lgandagi qoldiqlar ma'lum qadamdan so'ng takrorlanadi (har qadamda oldingi qoldiq a ga ko'paytiriladi va yana m ga bo'linadi — 2-xulosa). Davrni topib, a^k mod m ni katta k uchun hisoblang.",
+  "config": {
+    "a": 3,
+    "m": 7,
+    "k": 100,
+    "presets": [
+      {
+        "label": "S21: 3¹⁰⁰ mod 7",
+        "a": 3,
+        "m": 7,
+        "k": 100,
+        "expect": {
+          "value": 4,
+          "period": 6,
+          "pre": 0
+        }
+      },
+      {
+        "label": "7-misol: 8⁴ mod 23",
+        "a": 8,
+        "m": 23,
+        "k": 4,
+        "expect": {
+          "value": 2
+        }
+      },
+      {
+        "label": "S33: 2²⁰²⁶ mod 9",
+        "a": 2,
+        "m": 9,
+        "k": 2026,
+        "expect": {
+          "period": 6
+        }
+      },
+      {
+        "label": "10 ning darajalari mod 9",
+        "a": 10,
+        "m": 9,
+        "k": 25,
+        "expect": {
+          "value": 1,
+          "period": 1
+        }
+      },
+      {
+        "label": "6 ning darajalari mod 12",
+        "a": 6,
+        "m": 12,
+        "k": 5,
+        "expect": {
+          "value": 0,
+          "pre": 1
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S21",
+    "M11-S32",
+    "M11-S33",
+    "M11-L-EX-11.2-07"
+  ]
+}

@@ -162,3 +162,13 @@ svg.sched, svg.gplot { max-width: 100%; height: auto; }
 .wt-k { stroke: #94a3b8; stroke-dasharray: 4 3; }
 .wt-f { stroke: #2563eb; } .wt-g { stroke: #dc2626; stroke-dasharray: 6 3; }
 .wt-ft { fill: #2563eb; } .wt-gt { fill: #dc2626; }
+/* module 11: division and modular arithmetic */
+svg.nl{max-width:640px;display:block;margin:4px 0}.nl-axis{stroke:#444;stroke-width:1.2}.nl-tick{stroke:#888}.nl-t{font-size:11px;fill:#555}
+.nl-dot{fill:#bbb}.nl-dot.hit{fill:#16a34a}.nl-dot.mul{fill:#2563eb}.nl-dot.end,.nl-dot.zero{fill:#9ca3af}.nl-t.hit{fill:#16a34a;font-weight:700}
+.nl-arc{fill:none;stroke:#dc2626;stroke-width:2}.nl-at{font-size:12px;fill:#dc2626;font-weight:600}
+.qline.big{font-size:1.1em;font-family:var(--mono,monospace)}table.tt.dm td:first-child{text-align:left}td.bad{color:var(--bad);font-weight:600}
+table.tt.cg td{text-align:left}table.tt.cg tr.sel{background:#eef6ff}table.tt.cg td.cls{font-weight:700}span.hl,td.hl{background:#fde68a;font-weight:700}
+.clk-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}svg.clock .clk-face{fill:#fafaf7;stroke:#999}.clk-n{font-size:13px;fill:#444}
+.clk-n.st{fill:#2563eb;font-weight:700}.clk-n.res{fill:#16a34a;font-weight:700}.clk-hand{stroke-width:3;stroke-linecap:round}.clk-hand.st{stroke:#2563eb}.clk-hand.res{stroke:#16a34a}.clk-c{fill:#444}
+.scroll{overflow-x:auto}table.tt.pc td.cyc{background:#dbeafe}table.tt.zm td.one{background:#dcfce7;font-weight:700}table.tt.zm td.zd{background:#fee2e2;color:var(--bad);font-weight:700}
+table.tt.zm th,table.tt.isbn th{background:#f4f4f0}

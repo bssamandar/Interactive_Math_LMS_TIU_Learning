@@ -1,0 +1,247 @@
+{
+  "module": "M11",
+  "terms": [
+    {
+      "id": "M11-G01",
+      "term": "sonlar nazariyasi",
+      "en": "number theory",
+      "definition": "Matematikaning butun sonlar va ularning xossalarini o'rganadigan qismi.",
+      "refs": [
+        "M11-L-CH11",
+        "M11-S03"
+      ],
+      "first_segment": "M11-SEG-01"
+    },
+    {
+      "id": "M11-G02",
+      "term": "modulli arifmetika",
+      "en": "modular arithmetic",
+      "definition": "Butun sonlarni musbat butun songa (modulga) bo'lgandagi qoldiqlar bilan ishlash; „soat arifmetikasi”.",
+      "refs": [
+        "M11-L-CH11",
+        "M11-S04"
+      ],
+      "first_segment": "M11-SEG-01"
+    },
+    {
+      "id": "M11-G03",
+      "term": "bo'ladi (a | b)",
+      "en": "divides",
+      "definition": "a ≠ 0 va b = ac bo'ladigan butun c mavjud; aks holda a ∤ b.",
+      "refs": [
+        "M11-L-DEF-01",
+        "M11-S06"
+      ],
+      "first_segment": "M11-SEG-02"
+    },
+    {
+      "id": "M11-G04",
+      "term": "bo'luvchi (faktor)",
+      "en": "divisor, factor",
+      "definition": "a | b bo'lsa, a soni b ning bo'luvchisi (faktori).",
+      "refs": [
+        "M11-L-DEF-01",
+        "M11-S06"
+      ],
+      "first_segment": "M11-SEG-02"
+    },
+    {
+      "id": "M11-G05",
+      "term": "karrali",
+      "en": "multiple",
+      "definition": "a | b bo'lsa, b soni a ning karralisi.",
+      "refs": [
+        "M11-L-DEF-01",
+        "M11-S06"
+      ],
+      "first_segment": "M11-SEG-02"
+    },
+    {
+      "id": "M11-G06",
+      "term": "karralilar soni ⌊n/d⌋",
+      "en": "number of multiples",
+      "definition": "n dan oshmaydigan d ga karrali musbat sonlar soni.",
+      "refs": [
+        "M11-L-EX-11.1-02",
+        "M11-S07"
+      ],
+      "first_segment": "M11-SEG-03"
+    },
+    {
+      "id": "M11-G07",
+      "term": "bo'linish algoritmi",
+      "en": "division algorithm",
+      "definition": "Butun a va musbat d uchun a = dq + r, 0 ≤ r < d bo'ladigan yagona q, r mavjud (2-teorema).",
+      "refs": [
+        "M11-L-11.1.3",
+        "M11-S10"
+      ],
+      "first_segment": "M11-SEG-05"
+    },
+    {
+      "id": "M11-G08",
+      "term": "bo'linuvchi, bo'linma, qoldiq",
+      "en": "dividend, quotient, remainder",
+      "definition": "a = dq + r da a — bo'linuvchi, d — bo'luvchi, q — bo'linma, r — qoldiq.",
+      "refs": [
+        "M11-L-DEF-02",
+        "M11-S10"
+      ],
+      "first_segment": "M11-SEG-05"
+    },
+    {
+      "id": "M11-G09",
+      "term": "div",
+      "en": "div",
+      "definition": "Bo'linma: a div d = ⌊a/d⌋ (d > 0).",
+      "refs": [
+        "M11-L-DEF-02",
+        "M11-S10"
+      ],
+      "first_segment": "M11-SEG-05"
+    },
+    {
+      "id": "M11-G10",
+      "term": "mod",
+      "en": "mod",
+      "definition": "Qoldiq: a mod d = a − d⌊a/d⌋, doim 0 ≤ a mod d < d.",
+      "refs": [
+        "M11-L-DEF-02",
+        "M11-S10"
+      ],
+      "first_segment": "M11-SEG-05"
+    },
+    {
+      "id": "M11-G11",
+      "term": "% operatori",
+      "en": "% operator",
+      "definition": "Dasturlash tillaridagi qoldiq operatori; C, C++, Java, JavaScript da manfiy a uchun manfiy natija berishi mumkin.",
+      "refs": [
+        "M11-L-11.1.3",
+        "M11-S12"
+      ],
+      "first_segment": "M11-SEG-07"
+    },
+    {
+      "id": "M11-G12",
+      "term": "taqqoslama",
+      "en": "congruence",
+      "definition": "a ≡ b (mod m): m soni a − b ni bo'ladi.",
+      "refs": [
+        "M11-L-DEF-03",
+        "M11-S17"
+      ],
+      "first_segment": "M11-SEG-10"
+    },
+    {
+      "id": "M11-G13",
+      "term": "modul",
+      "en": "modulus",
+      "definition": "Taqqoslamadagi musbat butun son m.",
+      "refs": [
+        "M11-L-DEF-03",
+        "M11-S17"
+      ],
+      "first_segment": "M11-SEG-10"
+    },
+    {
+      "id": "M11-G14",
+      "term": "taqqoslama sinfi",
+      "en": "congruence class",
+      "definition": "m modul bo'yicha a ga taqqoslanadigan barcha butun sonlar: [a]ₘ = {a + km}; jami m ta sinf.",
+      "refs": [
+        "M11-L-11.2.1",
+        "M11-S19"
+      ],
+      "first_segment": "M11-SEG-12"
+    },
+    {
+      "id": "M11-G15",
+      "term": "Karl Fridrix Gauss",
+      "en": "Carl Friedrich Gauss",
+      "definition": "1777–1855; taqqoslamalar tushunchasini kiritgan, „Disquisitiones Arithmeticae” (1801) muallifi.",
+      "refs": [
+        "M11-L-11.2.1",
+        "M11-S18"
+      ],
+      "first_segment": "M11-SEG-11"
+    },
+    {
+      "id": "M11-G16",
+      "term": "Zₘ",
+      "en": "Z_m",
+      "definition": "{0, 1, …, m − 1} to'plami — m ga bo'lgandagi qoldiqlar.",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S26"
+      ],
+      "first_segment": "M11-SEG-17"
+    },
+    {
+      "id": "M11-G17",
+      "term": "m modul bo'yicha qo'shish va ko'paytirish",
+      "en": "addition and multiplication modulo m",
+      "definition": "a +ₘ b = (a + b) mod m, a ·ₘ b = (ab) mod m.",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S26"
+      ],
+      "first_segment": "M11-SEG-17"
+    },
+    {
+      "id": "M11-G18",
+      "term": "neytral element",
+      "en": "identity element",
+      "definition": "Zₘ da qo'shish uchun 0, ko'paytirish uchun 1.",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S27"
+      ],
+      "first_segment": "M11-SEG-18"
+    },
+    {
+      "id": "M11-G19",
+      "term": "qarama-qarshi element",
+      "en": "additive inverse",
+      "definition": "a +ₘ (m − a) = 0; 0 o'ziga o'zi qarama-qarshi.",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S27"
+      ],
+      "first_segment": "M11-SEG-18"
+    },
+    {
+      "id": "M11-G20",
+      "term": "teskari element (ko'paytirishga nisbatan)",
+      "en": "multiplicative inverse",
+      "definition": "a ·ₘ x = 1 bo'ladigan x; har doim ham mavjud emas (masalan, 2 ning 6 modul bo'yicha teskarisi yo'q).",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S27"
+      ],
+      "first_segment": "M11-SEG-18"
+    },
+    {
+      "id": "M11-G21",
+      "term": "kommutativ halqa",
+      "en": "commutative ring",
+      "definition": "Zₘ +ₘ va ·ₘ bilan (butun sonlar kabi) — ikki amal sanab o'tilgan xossalarni qanoatlantiradi.",
+      "refs": [
+        "M11-L-11.2.2",
+        "M11-S27"
+      ],
+      "first_segment": "M11-SEG-18"
+    },
+    {
+      "id": "M11-G22",
+      "term": "nazorat raqami",
+      "en": "check digit",
+      "definition": "Raqamdagi xatolarni aniqlash uchun qo'shiladigan raqam; ISBN-10 da Σ i·xᵢ ≡ 0 (mod 11).",
+      "refs": [
+        "M11-L-11.1.1",
+        "M11-S28"
+      ],
+      "first_segment": "M11-SEG-19"
+    }
+  ]
+}

@@ -95,8 +95,11 @@
     {
       "id": "M11",
       "week": 11,
-      "title": "11-mavzu",
-      "status": "in_preparation"
+      "title": "Bo'linish va modulli arifmetika",
+      "status": "ready",
+      "lessons": 21,
+      "exercises": 67,
+      "qa": null
     },
     {
       "id": "M12",

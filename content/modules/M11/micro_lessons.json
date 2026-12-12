@@ -1,0 +1,1868 @@
+{
+  "module": "M11",
+  "lessons": [
+    {
+      "id": "M11-ML-01",
+      "segment_id": "M11-SEG-01",
+      "order": 1,
+      "title": "Kirish: qoldiqlar hamma joyda",
+      "video_only": false,
+      "objective": "Sonlar nazariyasi nimani o'rganishini va qoldiqlar (soat, hafta, nazorat raqamlari, xesh-jadvallar) qayerda ishlatilishini bilish.",
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "concepts": [
+        "number_theory_intro"
+      ],
+      "slide_range": [
+        "M11-S01",
+        "M11-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-CH11",
+              "origin": "lecture_verbatim",
+              "markdown": "**M**atematikaning butun sonlar va ularning xossalarini o’rganadigan qismi **sonlar nazariyasi** deb ataladi. Ushbu mavzudan boshlab biz sonlar nazariyasining informatikada keng qo’llaniladigan asosiy tushunchalarini o’rganamiz: bo’linuvchanlik, bo’linish algoritmi, $\\textbf{div}$ va $\\textbf{mod}$ amallari, taqqoslamalar va $m$ modul bo’yicha arifmetika."
+            },
+            {
+              "ref": "M11-L-CH11",
+              "origin": "lecture_verbatim",
+              "markdown": "Modulli (,,soat”) arifmetika butun sonlarni musbat butun songa — modulga bo’lgandagi qoldiqlar bilan ishlaydi. U psevdotasodifiy sonlar generatorlari, xesh-funksiyalar, nazorat raqamlari va kriptografiyaning asosini tashkil etadi. Keyingi mavzularda butun sonlarning turli asoslardagi tasvirlanishi, tub sonlar, eng katta umumiy bo’luvchi va Yevklid algoritmi, taqqoslamalarni yechish hamda ularning tatbiqlari o’rganiladi."
+            },
+            {
+              "ref": "M11-L-11.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ushbu bo’limda ishlab chiqadigan g’oyalar bo’linuvchanlik tushunchasiga asoslanadi. Butun sonni musbat butun songa bo’lish bo’linma va qoldiqni hosil qiladi. Ushbu qoldiqlar bilan ishlash matematikada muhim rol o’ynaydigan va butun kompyuter fanlarida ishlatiladigan modulyar arifmetikaga olib keladi. Keyingi mavzularda modulyar arifmetikaning ba’zi muhim tatbiqlarini, jumladan psevdotasodifiy sonlarni generatsiya qilish, fayllarga kompyuter xotirasidan joy ajratish, nazorat raqamlarini tuzish va xabarlarni shifrlashni muhokama qilamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M11-S01.png"
+            },
+            {
+              "id": "M11-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M11-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M11-S03.png"
+            },
+            {
+              "id": "M11-S04",
+              "title": "Qoldiqlar hamma joyda",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M11-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-01-E1",
+            "M11-ML-01-E2",
+            "M11-ML-01-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sonlar nazariyasi butun sonlarni o'rganadi. Modulli („soat”) arifmetika qoldiqlar bilan ishlaydi: soat, hafta kunlari, nazorat raqamlari, xesh-jadvallar, psevdotasodifiy sonlar va kriptografiya shunga tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S03 (reja) va S04 (soat, hafta, nazorat raqamlari, xesh-jadval misollari) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M11-ML-02",
+      "segment_id": "M11-SEG-02",
+      "order": 2,
+      "title": "Bo'linuvchanlik tushunchasi",
+      "video_only": false,
+      "objective": "Bo'linuvchanlik ta'rifini bilish: $a \\mid b$ ni $b = ac$ orqali tekshirish, bo'luvchi va karrali atamalarini to'g'ri ishlatish, $a \\mid b$ mulohaza ekanini $b/a$ sondan farqlash.",
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "concepts": [
+        "divides_def",
+        "divides_vs_fraction"
+      ],
+      "slide_range": [
+        "M11-S05",
+        "M11-S06"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bir butun son noldan farqli ikkinchi butun songa bo’linganida, bo’linma butun son bo’lishi ham, bo’lmasligi ham mumkin. Masalan, $12/3 = 4$ butun son, holbuki $11/4 = 2.75$ butun son emas. Bu holat 1-ta’rifga olib keladi."
+            },
+            {
+              "ref": "M11-L-DEF-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> Agar $a$ va $b$ butun sonlar bo’lib, $a \\neq 0$ bo’lsa, u holda shunday $c$ butun son topilib, $b = ac$ (yoki teng kuchli ravishda $\\frac{b}{a}$ butun son) bo’lsa, $a$ soni $b$ ni **bo’ladi** deymiz. Agar $a$ soni $b$ ni bo’lsa, $a$ soni $b$ ning **faktori** yoki **bo’luvchisi**, $b$ esa $a$ ning **karralisi** deyiladi. $a \\mid b$ belgilash $a$ soni $b$ ni bo’lishini bildiradi. Agar $a$ soni $b$ ni bo’lmasa, $a \\nmid b$ deb yozamiz.\n>"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** Asosiy mulohazalar to’plami butun sonlar to’plamidan iborat bo’lganda, biz $a \\mid b$ ifodani kvantorlar yordamida $\\exists c(ac = b)$ shaklida ifodalashimiz mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S05",
+              "title": "1-QISM. Bo'linuvchanlik",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M11-S05.png"
+            },
+            {
+              "id": "M11-S06",
+              "title": "Bo'linuvchanlik tushunchasi",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M11-S06.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.1-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\n$3 \\mid 7$ va $3 \\mid 12$ o’rinli ekanligini aniqlang.\n\n***Yechim:*** Biz $3 \\nmid 7$ ekanligini ko’ramiz, chunki $7/3$ butun son emas. Boshqa tomondan, $3 \\mid 12$, chunki $12/3 = 4$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-02-E1",
+            "M11-ML-02-E2",
+            "M11-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$a \\ne 0$ uchun $a \\mid b$ ⇔ $b = ac$ bo'ladigan butun $c$ mavjud; $a$ — bo'luvchi (faktor), $b$ — karrali. $a \\mid b$ — mulohaza, $b/a$ — son. Har qanday $a \\ne 0$ uchun $a \\mid 0$ va $1 \\mid b$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "S06 dagi qo'shimcha misollar ($-5 \\mid 35$, $7 \\mid 0$, $1 \\mid b$) va „$a \\mid b$ — mulohaza, $a/b$ — son” izohi slayd asosida."
+    },
+    {
+      "id": "M11-ML-03",
+      "segment_id": "M11-SEG-03",
+      "order": 3,
+      "title": "n dan oshmaydigan karralilar soni",
+      "video_only": false,
+      "objective": "$n$ dan oshmaydigan $d$ ga karrali musbat sonlar sonini $\\lfloor n/d \\rfloor$ formulasi bilan topish va formulani asoslash.",
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "concepts": [
+        "count_multiples"
+      ],
+      "slide_range": [
+        "M11-S07",
+        "M11-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "11.1.1-rasmda sonlar o’qida musbat butun $d$ soniga bo’linadigan butun sonlar ko’rsatilgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S07",
+              "title": "$n$ dan oshmaydigan karralilar soni",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M11-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\#\\{\\,x : 1 \\le x \\le n,\\ d \\mid x\\,\\} = \\lfloor n/d \\rfloor",
+              "label": "Karralilar soni (2-misol)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.1-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n$n$ va $d$ musbat butun sonlar bo’lsin. $n$ dan oshmaydigan qancha musbat butun son $d$ ga bo’linadi?\n\n***Yechim:*** $d$ ga bo’linadigan musbat butun sonlarning barchasi $dk$ ko’rinishida bo’ladi, bu yerda $k$ musbat butun son. Shuning uchun, $n$ dan oshmaydigan va $d$ ga bo’linadigan musbat butun sonlar soni $0 < dk \\le n$, ya’ni $0 < k \\le n/d$ shartni qanoatlantiruvchi $k$ butun sonlar soniga teng. Demak, $n$ dan oshmaydigan va $d$ ga bo’linadigan $\\lfloor n/d\\rfloor$ ta musbat butun son mavjud. Masalan, 100 dan oshmaydigan 7 ga karrali sonlar $\\lfloor 100/7\\rfloor=14$ ta.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-03-E1",
+            "M11-ML-03-E2",
+            "M11-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$d$ ga karrali musbat sonlar $dk$ ko'rinishida; $0 < dk \\le n \\iff 0 < k \\le n/d$. Demak, ularning soni $\\lfloor n/d \\rfloor$ (masalan, 100 gacha 7 ga karralilar 14 ta)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-04"
+        }
+      ],
+      "notes_for_reviewers": "Ma'ruzadagi 11.1.1-rasm chizmasi hali SVG ko'rinishida yo'q; uning o'rniga M11-IC-01 sonlar o'qini chizadi."
+    },
+    {
+      "id": "M11-ML-04",
+      "segment_id": "M11-SEG-04",
+      "order": 4,
+      "title": "Bo'linuvchanlik xossalari",
+      "video_only": false,
+      "objective": "Bo'linuvchanlikning uch xossasini (1-teorema) va 1-xulosani bilish, ularni qo'llash va sodda isbotlarni ta'rif orqali bajarish; noto'g'ri tasdiqni kontrmisol bilan rad etish.",
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "concepts": [
+        "divisibility_props",
+        "linear_combination"
+      ],
+      "slide_range": [
+        "M11-S08",
+        "M11-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Butun sonlar bo’linuvchanligining ba’zi asosiy xossalari 1-teoremada keltirilgan."
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA**"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$a, b$ va $c$ butun sonlar bo’lsin, bu yerda $a \\neq 0$. U holda"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "1.  agar $a \\mid b$ va $a \\mid c$ bo’lsa, u holda $a \\mid (b + c)$;"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "2.  agar $a \\mid b$ bo’lsa, u holda barcha $c$ butun sonlar uchun $a \\mid bc$;"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "3.  agar $a \\mid b$ va $b \\mid c$ bo’lsa, u holda $a \\mid c$."
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Biz (*i*) ning to’g’ridan-to’g’ri isbotini keltiramiz. Faraz qilaylik, $a \\mid b$ va $a \\mid c$. U holda bo’linuvchanlik ta’rifidan kelib chiqadiki, $b = as$ va $c = at$ bo’ladigan $s$ va $t$ butun sonlar mavjud. Shunday qilib, $$b + c = as + at = a(s + t).$$ Shuning uchun, $a$ soni $b + c$ ni bo’ladi. Bu teoremaning (*i*) qismini isbotlaydi. (*ii*) va (*iii*) qismlarining isbotlari 3 va 4-mashqlar sifatida qoldirilgan."
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "1-teorema quyidagi foydali natijaga ega."
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-XULOSA**"
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar $a, b$ va $c$ butun sonlar bo’lib, $a \\neq 0$ hamda $a \\mid b$ va $a \\mid c$ bo’lsa, u holda barcha $m$ va $n$ butun sonlar uchun $a \\mid mb + nc$ o’rinli bo’ladi."
+            },
+            {
+              "ref": "M11-L-11.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Biz to’g’ridan-to’g’ri isbot keltiramiz. 1-teoremaning (*ii*) qismiga ko’ra barcha $m$ va $n$ butun sonlar uchun $a \\mid mb$ va $a \\mid nc$ bo’lishini ko’ramiz. 1-teoremaning (*i*) qismiga asosan, $a \\mid mb + nc$ ekanligi kelib chiqadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S08",
+              "title": "Bo'linuvchanlik xossalari",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M11-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a \\mid b,\\ a \\mid c \\ \\Longrightarrow\\ a \\mid mb + nc \\quad (m, n \\in \\mathbf Z)",
+              "label": "1-xulosa (S08)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-04-E1",
+            "M11-ML-04-E2",
+            "M11-ML-04-E3",
+            "M11-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "1-teorema: $a \\mid b$, $a \\mid c$ ⇒ $a \\mid b + c$; $a \\mid b$ ⇒ $a \\mid bc$; $a \\mid b$, $b \\mid c$ ⇒ $a \\mid c$. 1-xulosa: $a \\mid mb + nc$. Isbotlar ta'rifdan: $b = as$, $c = at$ deb yozish kifoya. „$a \\mid bc$ ⇒ $a \\mid b$ yoki $a \\mid c$” umuman yolg'on ($6 \\mid 2 \\cdot 3$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-05"
+        }
+      ],
+      "notes_for_reviewers": "S08 dagi $7 \\mid (3 \\cdot 21 - 2 \\cdot 35)$ misoli slayd asosida."
+    },
+    {
+      "id": "M11-ML-05",
+      "segment_id": "M11-SEG-05",
+      "order": 5,
+      "title": "Bo'linish algoritmi",
+      "video_only": false,
+      "objective": "Bo'linish algoritmini (2-teorema) bilish: istalgan butun $a$ va musbat $d$ uchun $a = dq + r$, $0 \\le r < d$; $q = a \\textbf{ div } d = \\lfloor a/d \\rfloor$ va $r = a \\textbf{ mod } d$ ni topish.",
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "concepts": [
+        "division_algorithm",
+        "div_mod"
+      ],
+      "slide_range": [
+        "M11-S09",
+        "M11-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Butun son musbat butun songa bo’linganda, bo’linish algoritmida ko’rsatilganidek, bo’linma va qoldiq hosil bo’ladi."
+            },
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-TEOREMA**"
+            },
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**BO’LINISH ALGORITMI** $a$ butun son va $d$ musbat butun son bo’lsin. U holda shunday yagona $q$ va $r$ butun sonlar mavjudki, bu yerda $0 \\le r < d$ bo’lib, $a = dq + r$ o’rinli bo’ladi."
+            },
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Bo’linish algoritmining isboti to’la tartiblanganlik prinsipi (yoki matematik induksiya, 7-mavzu) yordamida keltiriladi: $q=\\lfloor a/d\\rfloor$ va $r=a-dq$ deb olinsa, $0\\le r<d$ bo’ladi; yagonaligi esa ikki ifodani ayirish orqali ko’rsatiladi."
+            },
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** 2-teorema aslida algoritm emas: u $q$ va $r$ ning *mavjudligini* tasdiqlaydi, ularni topish qadamlarini bermaydi. Shunga qaramay, biz uning an’anaviy nomidan foydalanamiz."
+            },
+            {
+              "ref": "M11-L-DEF-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> Bo’linish algoritmida keltirilgan tenglikda, $d$ *bo’luvchi*, $a$ *bo’linuvchi*, $q$ *bo’linma* va $r$ *qoldiq* deb ataladi. Quyidagi belgilash bo’linma va qoldiqni ifodalash uchun ishlatiladi: $$q = a \\textbf{ div } d, \\quad r = a \\textbf{ mod } d$$\n>"
+            },
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** E’tibor bering, qat’iy belgilangan $d$ uchun $a \\textbf{ div } d$ va $a \\textbf{ mod } d$ ifodalar butun sonlar to’plamida aniqlangan funksiyalardir. Bundan tashqari, $a$ butun son va $d$ musbat butun son bo’lganda, $a \\textbf{ div } d = \\lfloor a/d \\rfloor$ va $a \\textbf{ mod } d = a - d \\lfloor a/d \\rfloor$ bo’ladi. (24-mashqqa qarang.)"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S09",
+              "title": "2-QISM. Bo'linish algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M11-S09.png"
+            },
+            {
+              "id": "M11-S10",
+              "title": "Bo'linish algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M11-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a = dq + r,\\quad 0 \\le r < d,\\qquad q = \\lfloor a/d \\rfloor,\\ \\ r = a - d\\lfloor a/d \\rfloor",
+              "label": "Bo'linish algoritmi (2-teorema, S10)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-05-E1",
+            "M11-ML-05-E2",
+            "M11-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bo'linish algoritmi: $a = dq + r$, $0 \\le r < d$ — $q$ va $r$ yagona. $q = a \\textbf{ div } d = \\lfloor a/d \\rfloor$ (bo'linma), $r = a \\textbf{ mod } d = a - d\\lfloor a/d \\rfloor$ (qoldiq). Teorema mavjudlikni aytadi; nom an'anaviy."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M11-ML-06",
+      "segment_id": "M11-SEG-06",
+      "order": 6,
+      "title": "Musbat va manfiy bo'linuvchi",
+      "video_only": false,
+      "objective": "Manfiy bo'linuvchi uchun bo'linma va qoldiqni to'g'ri topish: bo'linma pastga yaxlitlanadi, qoldiq doim $0 \\le r < d$.",
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "concepts": [
+        "negative_dividend"
+      ],
+      "slide_range": [
+        "M11-S11",
+        "M11-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "3 va 4-misollar bo’linish algoritmini namoyish etadi."
+            },
+            {
+              "ref": "M11-L-EX-11.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\n101 soni 11 ga bo’linganda bo’linma va qoldiq nimaga teng?\n\n***Yechim:*** Bizda quyidagicha tenglik mavjud: $$101 = 11 \\cdot 9 + 2.$$\n\nShuning uchun, 101 sonini 11 ga bo’lgandagi bo’linma $9 = 101 \\textbf{ div } 11$ ga, qoldiq esa $2 = 101 \\textbf{ mod } 11$ ga teng."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S11",
+              "title": "Musbat va manfiy bo'linuvchi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M11-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.1-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n$-11$ soni 3 ga bo’linganda bo’linma va qoldiq nimaga teng?\n\n***Yechim:*** Bizda quyidagicha tenglik mavjud: $$-11 = 3(-4) + 1.$$\n\nShuning uchun, $-11$ sonini 3 ga bo’lgandagi bo’linma $-4 = -11 \\textbf{ div } 3$ ga, qoldiq esa $1 = -11 \\textbf{ mod } 3$ ga teng.\n\nE’tibor bering, qoldiq manfiy bo’lishi mumkin emas. Natijada, $$-11 = 3(-3) - 2,$$ bo’lishiga qaramay, qoldiq $-2$ *emas*, chunki $r = -2$ qiymat $0 \\le r < 3$ shartni qanoatlantirmaydi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-06-E1",
+            "M11-ML-06-E2",
+            "M11-ML-06-E3",
+            "M11-ML-06-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Manfiy $a$ uchun ham $0 \\le r < d$: bo'linma pastga yaxlitlanadi ($\\lfloor -11/3 \\rfloor = -4$), shuning uchun $-11 \\textbf{ div } 3 = -4$, $-11 \\textbf{ mod } 3 = 1$, $-2$ emas."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M11-ML-07",
+      "segment_id": "M11-SEG-07",
+      "order": 7,
+      "title": "Dasturlash tillarida % operatori",
+      "video_only": false,
+      "objective": "Dasturlash tillaridagi % operatori matematik mod dan qachon farq qilishini bilish va manfiy sonlar uchun to'g'ri qoldiqni dasturda olish.",
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "concepts": [
+        "programming_mod"
+      ],
+      "slide_range": [
+        "M11-S12",
+        "M11-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** Dasturlash tilida modulyar arifmetika uchun bitta yoki ehtimol ikkita operator bo’lishi mumkin, ular **mod** (BASIC, Maple, Mathematica, EXCEL va SQL tillarida), % (C, C++, Java va Python tillarida), **rem** (Ada va Lisp tillarida) yoki boshqa nom bilan belgilanadi. Ulardan foydalanishda ehtiyot bo’ling, chunki $a < 0$ uchun ushbu operatorlarning ayrimlari $a \\textbf{ mod } m = a - m\\lfloor a/m \\rfloor$ (24-mashqda ko’rsatilganidek) hisoblash o’rniga $a - m\\lceil a/m \\rceil$ natijani qaytaradi. Shuningdek, $a \\textbf{ mod } m$ dan farqli o’laroq, bu operatorlarning ba’zilari $m < 0$ va hatto $m = 0$ bo’lganda ham aniqlangan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S12",
+              "title": "Dasturlash tillarida \\% operatori",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M11-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-07-E1",
+            "M11-ML-07-E2",
+            "M11-ML-07-E3",
+            "M11-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Matematikada $a \\textbf{ mod } d \\ge 0$. Python ning % shunday; C, C++, Java, JavaScript esa bo'linmani nolga qarab kesadi va manfiy $a$ da manfiy qoldiq beradi ($-17 \\% 5 = -2$). Tuzatish: `((a % d) + d) % d`."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-08"
+        }
+      ],
+      "notes_for_reviewers": "S12 dagi tillar jadvali (Python, C/C++/Java, JavaScript) va `((a % d) + d) % d` tuzatishi slayd asosida."
+    },
+    {
+      "id": "M11-ML-08",
+      "segment_id": "M11-SEG-08",
+      "order": 8,
+      "title": "div va mod ni hisoblash",
+      "video_only": false,
+      "objective": "div va mod ni ayirish orqali hisoblaydigan sodda protsedurani o'qish, uning qadamlar sonini baholash va katta sonlar uchun bo'linma va qoldiqni topish.",
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "concepts": [
+        "divmod_procedure"
+      ],
+      "slide_range": [
+        "M11-S13",
+        "M11-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "E’tibor bering, butun $a$ soni butun $d$ soniga bo’linadi faqat va faqat shu holdaki, qachonki $a$ ni $d$ ga bo’lgandagi qoldiq nolga teng bo’lsa."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S13",
+              "title": "$\\mathbf{div}$ va $\\mathbf{mod}$ ni hisoblash",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M11-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-08-E1",
+            "M11-ML-08-E2",
+            "M11-ML-08-E3",
+            "M11-ML-08-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sodda divmod: $r := a$; $r \\ge d$ bo'lguncha $r := r - d$, $q := q + 1$. U $O(q)$ qadam oladi (ustun bilan bo'lish ancha tez) va faqat $a \\ge 0$ uchun yozilgan. $d \\mid a \\iff a \\textbf{ mod } d = 0$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-09"
+        }
+      ],
+      "notes_for_reviewers": "S13 dagi divmod psevdokodi, uning $O(q)$ bahosi va to'ldiriladigan jadval — slayd asosida (ma'ruzada yo'q)."
+    },
+    {
+      "id": "M11-ML-09",
+      "segment_id": "M11-SEG-09",
+      "order": 9,
+      "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M11-S14",
+        "M11-S15"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S14",
+              "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M11-S15",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: karralilar soni, div va mod (manfiy son bilan ham), qoldiqlar bilan hisoblash (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M11-ML-10",
+      "segment_id": "M11-SEG-10",
+      "order": 10,
+      "title": "Taqqoslama tushunchasi",
+      "video_only": false,
+      "objective": "Taqqoslama ta'rifini bilish: $a \\equiv b \\pmod m \\iff m \\mid (a - b)$; taqqoslama (munosabat) va $\\textbf{mod}$ (funksiya) farqini va 3-teoremani ($a \\equiv b \\iff a \\textbf{ mod } m = b \\textbf{ mod } m$) qo'llash.",
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "concepts": [
+        "congruence_def",
+        "congruence_vs_mod"
+      ],
+      "slide_range": [
+        "M11-S16",
+        "M11-S17"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zi vaziyatlarda biz butun sonni ma’lum bir musbat butun songa bo’lgandagi qoldiqnigina e’tiborga olamiz. Masalan, hozirdan 50 soat o’tgach qanday vaqt bo’lishini (24 soatlik soatda) so’raganimizda, biz faqatgina 50 ga joriy soat qo’shilgan yig’indini 24 ga bo’lgandagi qoldiq bilan qiziqamiz. Ko’pincha faqat qoldiqlar bilan qiziqqanimiz sababli, biz ular uchun maxsus belgilashlarga egamiz. Biz butun $a$ sonini musbat butun $m$ soniga bo’lgandagi qoldiqni ifodalash uchun $a \\textbf{ mod } m$ belgilashini allaqachon kiritganmiz. Endi biz ikki butun sonni musbat butun $m$ songa bo’lganda bir xil qoldiqqa ega ekanligini ko’rsatadigan boshqa, ammo o’zaro bog’liq belgilashni kiritamiz."
+            },
+            {
+              "ref": "M11-L-DEF-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> Agar $a$ va $b$ butun sonlar va $m$ musbat butun son bo’lsa, u holda agar $m$ soni $a - b$ ni bo’lsa, $a$ soni $b$ ga $m$ *modul bo’yicha taqqoslanadi* (yoki kongruent) deymiz. $a$ sonining $b$ ga $m$ modul bo’yicha taqqoslanishini ko’rsatish uchun $a \\equiv b \\pmod m$ belgilashidan foydalanamiz. Biz $a \\equiv b \\pmod m$ ni **taqqoslama** va $m$ ni uning **moduli** (ko’plikda **modullar**) deb ataymiz. Agar $a$ va $b$ lar $m$ modul bo’yicha taqqoslanmasa, $a \\not\\equiv b \\pmod m$ deb yozamiz.\n>"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Garchi $a \\equiv b \\pmod m$ va $a \\textbf{ mod } m = b$ belgilashlarining ikkalasi ham \"mod\" qismini o’z ichiga olsa-da, ular tubdan farq qiluvchi tushunchalarni ifodalaydi. Birinchisi butun sonlar to’plamidagi munosabatni ifodalasa, ikkinchisi funksiyani bildiradi. Shunga qaramay, 3-teoremada tasvirlanganidek, $a \\equiv b \\pmod m$ munosabati va $\\textbf{mod } m$ funksiyasi bir-biri bilan chambarchas bog’liq."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-TEOREMA**"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$a$ va $b$ butun sonlar, $m$ esa musbat butun son bo’lsin. U holda $a \\equiv b \\pmod m$ o’rinli bo’ladi faqat va faqat shu holdaki, qachonki $a \\textbf{ mod } m = b \\textbf{ mod } m$ bo’lsa."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "3-teoremaning isboti 21 va 22-mashqlar sifatida qoldirilgan. Eslatib o’tamiz, $a \\textbf{ mod } m$ va $b \\textbf{ mod } m$ mos ravishda $a$ va $b$ ni $m$ ga bo’lgandagi qoldiqlardir. Natijada, 3-teorema shuni ham aytadiki, $a \\equiv b \\pmod m$ o’rinli bo’ladi faqat va faqat shu holdaki, qachonki $a$ va $b$ sonlari $m$ ga bo’linganida bir xil qoldiqqa ega bo’lsa."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S16",
+              "title": "3-QISM. Taqqoslamalar",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M11-S16.png"
+            },
+            {
+              "id": "M11-S17",
+              "title": "Taqqoslama tushunchasi",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M11-S17.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a \\equiv b \\pmod m \\iff m \\mid (a - b) \\iff a \\textbf{ mod } m = b \\textbf{ mod } m",
+              "label": "Taqqoslama va 3-teorema (S17)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-10-E1",
+            "M11-ML-10-E2",
+            "M11-ML-10-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$a \\equiv b \\pmod m$ ⇔ $m \\mid (a - b)$; $m$ — modul. Bu munosabat; $a \\textbf{ mod } m$ esa funksiya. 3-teorema: $a \\equiv b \\pmod m$ ⇔ $a$ va $b$ ning $m$ ga bo'lgandagi qoldiqlari teng."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M11-ML-11",
+      "segment_id": "M11-SEG-11",
+      "order": 11,
+      "title": "5-misol va Gauss",
+      "video_only": false,
+      "objective": "Ikki sonning taqqoslanishini ta'rif va 3-teorema bilan tekshirish; taqqoslamalar nazariyasini yaratgan K. F. Gauss haqida bilish.",
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "concepts": [
+        "gauss"
+      ],
+      "slide_range": [
+        "M11-S18",
+        "M11-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Buyuk nemis matematigi Karl Fridrix Gauss o’n sakkizinchi asrning oxirida taqqoslamalar tushunchasini ishlab chiqqan. Taqqoslamalar tushunchasi sonlar nazariyasining rivojlanishida muhim rol o’ynagan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S18",
+              "title": "5-misol va Gauss",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M11-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.2-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\n17 soni 5 ga 6 modul bo’yicha taqqoslanishi yoki taqqoslanmasligini va 24 hamda 14 sonlari 6 modul bo’yicha taqqoslanishi yoki taqqoslanmasligini aniqlang.\n\n***Yechim:*** 6 soni $17 - 5 = 12$ ni bo’lganligi sababli, biz $17 \\equiv 5 \\pmod 6$ ekanligini ko’ramiz. Biroq, $24 - 14 = 10$ soni 6 ga bo’linmagani uchun, $24 \\not\\equiv 14 \\pmod 6$ ekanligini ko’ramiz.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-11-E1",
+            "M11-ML-11-E2",
+            "M11-ML-11-E3",
+            "M11-ML-11-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$17 \\equiv 5 \\pmod 6$, chunki $6 \\mid 12$; $24 \\not\\equiv 14 \\pmod 6$, chunki $6 \\nmid 10$. Taqqoslamalar tushunchasini XVIII asr oxirida K. F. Gauss kiritgan („Disquisitiones Arithmeticae”, 1801)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-12"
+        }
+      ],
+      "notes_for_reviewers": "Gauss biografiyasi ma'ruzadan (11.2.1); slayddagi portret fayli yo'q (M11-GAP-01)."
+    },
+    {
+      "id": "M11-ML-12",
+      "segment_id": "M11-SEG-12",
+      "order": 12,
+      "title": "Taqqoslamaning ekvivalent tavsifi va sinflar",
+      "video_only": false,
+      "objective": "4-teoremani ($a \\equiv b \\iff a = b + km$) qo'llash, taqqoslama sinflarini yozish va berilgan oraliqda sinf vakilini topish.",
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "concepts": [
+        "congruence_k",
+        "congruence_classes"
+      ],
+      "slide_range": [
+        "M11-S19",
+        "M11-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "4-teorema taqqoslamalar bilan ishlashning foydali usulini taqdim etadi."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**4-TEOREMA**"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$m$ musbat butun son bo’lsin. $a$ va $b$ butun sonlar $m$ modul bo’yicha taqqoslanadi faqat va faqat shu holdaki, qachonki $a = b + km$ bo’ladigan $k$ butun son mavjud bo’lsa."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Agar $a \\equiv b \\pmod m$ bo’lsa, taqqoslama ta’rifiga ko’ra (3-ta’rif), biz bilamizki $m \\mid (a - b)$. Bu shuni anglatadiki, shunday $k$ butun son mavjudki, $a - b = km$, ya’ni $a = b + km$. Aksincha, agar shunday $k$ butun son mavjud bo’lib, $a = b + km$ bo’lsa, u holda $km = a - b$. Demak, $m$ soni $a - b$ ni bo’ladi, ya’ni $a \\equiv b \\pmod m$."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$m$ moduli bo’yicha $a$ ga taqqoslanadigan barcha butun sonlar to’plami $a$ ning $m$ modul bo’yicha **taqqoslama sinfi** deb ataladi. Munosabatlar mavzusida biz $m$ ta o’zaro kesishmaydigan taqqoslama sinflari mavjudligini va bu ekvivalentlik sinflarining birlashmasi butun sonlar to’plamini tashkil etishini ko’rsatamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S19",
+              "title": "Taqqoslamaning ekvivalent tavsifi",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M11-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "[a]_m = \\{\\,a + km : k \\in \\mathbf Z\\,\\} = \\{\\dots,\\ a - m,\\ a,\\ a + m,\\ \\dots\\}",
+              "label": "Taqqoslama sinfi (S19)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-12-E1",
+            "M11-ML-12-E2",
+            "M11-ML-12-E3",
+            "M11-ML-12-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$a \\equiv b \\pmod m$ ⇔ $a = b + km$. $a$ ning sinfi $[a]_m = \\{a + km\\}$; $m$ modul bo'yicha rosa $m$ ta sinf bor, ular kesishmaydi va $\\mathbf Z$ ni to'liq qoplaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "S19 dagi $m = 4$ uchun to'rtta sinf jadvali slayd asosida (M11-IC-03 da ham bor)."
+    },
+    {
+      "id": "M11-ML-13",
+      "segment_id": "M11-SEG-13",
+      "order": 13,
+      "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+      "video_only": false,
+      "objective": "5-teorema bo'yicha taqqoslamalarni qo'shish va ko'paytirish; taqqoslamani har doim ham bo'lib bo'lmasligini va $a^c \\equiv b^d$ noto'g'ri bo'lishi mumkinligini kontrmisol bilan ko'rsatish.",
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "concepts": [
+        "congruence_arith",
+        "no_division"
+      ],
+      "slide_range": [
+        "M11-S20",
+        "M11-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "5-teorema qo’shish va ko’paytirish amallari taqqoslamalarni saqlab qolishini ko’rsatadi."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**5-TEOREMA**"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$m$ musbat butun son bo’lsin. Agar $a \\equiv b \\pmod m$ va $c \\equiv d \\pmod m$ bo’lsa, u holda $$a + c \\equiv b + d \\pmod m \\quad \\text{va} \\quad ac \\equiv bd \\pmod m.$$"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Biz to’g’ridan-to’g’ri isbotdan foydalanamiz. $a \\equiv b \\pmod m$ va $c \\equiv d \\pmod m$ bo’lganligi sababli, 4-teoremaga ko’ra shunday $s$ va $t$ butun sonlar mavjudki, $b = a + sm$ va $d = c + tm$. Shunday qilib, $$b + d = (a + sm) + (c + tm) = (a + c) + m(s + t)$$ va $$bd = (a + sm)(c + tm) = ac + m(at + cs + stm).$$ Demak, $$a + c \\equiv b + d \\pmod m \\quad \\text{va} \\quad ac \\equiv bd \\pmod m.$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S20",
+              "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M11-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a \\equiv b,\\ c \\equiv d \\pmod m \\ \\Longrightarrow\\ a + c \\equiv b + d,\\ \\ ac \\equiv bd \\pmod m",
+              "label": "5-teorema (S20)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.2-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\n$7 \\equiv 2 \\pmod 5$ va $11 \\equiv 1 \\pmod 5$ bo’lganligi sababli, 5-teoremadan kelib chiqadiki, $$18 = 7 + 11 \\equiv 2 + 1 = 3 \\pmod 5$$ va $$77 = 7 \\cdot 11 \\equiv 2 \\cdot 1 = 2 \\pmod 5.$$",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-13-E1",
+            "M11-ML-13-E2",
+            "M11-ML-13-E3",
+            "M11-ML-13-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "5-teorema: taqqoslamalarni qo'shish va ko'paytirish mumkin ($7 \\equiv 2$, $11 \\equiv 1 \\pmod 5$ ⇒ $18 \\equiv 3$, $77 \\equiv 2$). Bo'lish umuman mumkin emas ($14 \\equiv 8 \\pmod 6$, lekin $7 \\not\\equiv 4$), daraja ko'rsatkichini almashtirish ham."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "S20 dagi $14 \\equiv 8 \\pmod 6$ ⇒ $7 \\not\\equiv 4$ ogohlantirishi slayd asosida; ma'ruzadagi „Diqqat” izohi ham shu haqda."
+    },
+    {
+      "id": "M11-ML-14",
+      "segment_id": "M11-SEG-14",
+      "order": 14,
+      "title": "Katta sonlar bilan hisoblash",
+      "video_only": false,
+      "objective": "2-xulosa bilan katta sonlarning qoldig'ini bosqichma-bosqich hisoblash va daraja qoldiqlarining davriyligidan foydalanib $a^k \\textbf{ mod } m$ ni topish.",
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "concepts": [
+        "mod_reduction",
+        "power_cycles"
+      ],
+      "slide_range": [
+        "M11-S21",
+        "M11-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "2-xulosa ikkita butun sonning yig’indisi va ko’paytmasi uchun $\\textbf{mod } m$ funksiyasi qiymatlarini ushbu funksiyaning har bir butun sondagi qiymatlaridan foydalanib qanday topishni ko’rsatadi. Bu natija katta sonlar bilan hisoblashda (masalan, modulli darajaga ko’tarishda, 12-mavzu) asosiy vosita hisoblanadi."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-XULOSA**"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$m$ musbat butun son hamda $a$ va $b$ butun sonlar bo’lsin. U holda $$(a + b) \\textbf{ mod } m = ((a \\textbf{ mod } m) + (b \\textbf{ mod } m)) \\textbf{ mod } m$$ va $$ab \\textbf{ mod } m = ((a \\textbf{ mod } m)(b \\textbf{ mod } m)) \\textbf{ mod } m.$$"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* $\\textbf{mod } m$ va $m$ modul bo’yicha taqqoslama ta’riflariga ko’ra, biz bilamizki $a \\equiv (a \\textbf{ mod } m) \\pmod m$ va $b \\equiv (b \\textbf{ mod } m) \\pmod m$. Shuning uchun, 5-teorema bizga shuni ko’rsatadiki, $$a + b \\equiv (a \\textbf{ mod } m) + (b \\textbf{ mod } m) \\pmod m$$ va $$ab \\equiv (a \\textbf{ mod } m)(b \\textbf{ mod } m) \\pmod m.$$"
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu xulosadagi tengliklar 3-teoremaga ko’ra ana shu oxirgi ikkita taqqoslamadan kelib chiqadi."
+            },
+            {
+              "ref": "M11-L-11.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Kriptografiyani o’rganishda biz $\\textbf{mod}$ funksiyasidan foydalanib turli hisoblashlarni amalga oshiramiz. 7-misol biz kelgusida duch keladigan, $\\textbf{mod}$ funksiyasini o’z ichiga olgan hisoblash turini namoyish etadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S21",
+              "title": "Katta sonlar bilan hisoblash",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M11-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(a + b) \\textbf{ mod } m = ((a \\textbf{ mod } m) + (b \\textbf{ mod } m)) \\textbf{ mod } m,\\quad ab \\textbf{ mod } m = ((a \\textbf{ mod } m)(b \\textbf{ mod } m)) \\textbf{ mod } m",
+              "label": "2-xulosa (S21)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M11-L-EX-11.2-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\n$(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23$ ning qiymatini toping.\n\n***Yechim:*** $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23$ ni hisoblash uchun dastlab biz $19^3 \\textbf{ mod } 31$ ni hisoblaymiz. $19^3 = 6859$ va $6859 = 221 \\cdot 31 + 8$ bo’lganligi sababli, bizda $19^3 \\textbf{ mod } 31 = 6859 \\textbf{ mod } 31 = 8$ hosil bo’ladi. Shunday qilib, $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23 = 8^4 \\textbf{ mod } 23$.\n\nKeyin, $8^4 = 4096$ ekanligiga e’tibor bering. $4096 = 178 \\cdot 23 + 2$ bo’lganligi sababli, bizda $4096 \\textbf{ mod } 23 = 2$ hosil bo’ladi. Demak, $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23 = 2$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-14-E1",
+            "M11-ML-14-E2",
+            "M11-ML-14-E3",
+            "M11-ML-14-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "2-xulosa: yig'indi va ko'paytmaning qoldig'i qoldiqlar orqali topiladi — katta sonni to'liq hisoblash shart emas. Daraja qoldiqlari takrorlanadi: $3^6 \\equiv 1 \\pmod 7$, shuning uchun $3^{100} \\equiv 3^4 \\equiv 4$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "S21 dagi $3^{100} \\textbf{ mod } 7$ misoli (daraja qoldiqlarining davri 6) slayd asosida."
+    },
+    {
+      "id": "M11-ML-15",
+      "segment_id": "M11-SEG-15",
+      "order": 15,
+      "title": "Keys: kalendar va soat",
+      "video_only": false,
+      "objective": "Soat (12 va 24 soatlik) va hafta kunlari masalalarini $(\\text{boshlang'ich} + \\Delta) \\textbf{ mod } m$ ko'rinishida yechish.",
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "concepts": [
+        "clock_calendar"
+      ],
+      "slide_range": [
+        "M11-S22",
+        "M11-S22"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S22",
+              "title": "Keys: kalendar va soat",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M11-S22.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-15-E1",
+            "M11-ML-15-E2",
+            "M11-ML-15-E3",
+            "M11-ML-15-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Soat va kalendar — modulli arifmetika: natija $(\\text{boshlang'ich} + \\Delta) \\textbf{ mod } m$, bunda $m = 12$, $24$ yoki $7$. Kunlarni 0 dan raqamlang va oldingi vaqt uchun $\\Delta$ ni manfiy oling."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-16"
+        }
+      ],
+      "notes_for_reviewers": "S22 dagi kalendar (chorshanba + 2026 kun) va soat (8:00 + 145 soat) keyslari slayd asosida; ma'ruzaning 11.2.1 kirish qismi (50 soat misoli) va 15, 16, 55-mashqlar shu mavzuda."
+    },
+    {
+      "id": "M11-ML-16",
+      "segment_id": "M11-SEG-16",
+      "order": 16,
+      "title": "V-2. Taqqoslamalar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M11-LO3",
+        "M11-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M11-S23",
+        "M11-S24"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S23",
+              "title": "V-2. Taqqoslamalar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M11-S24",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: taqqoslama sinfidagi sonlar, qoldiqlar bilan hisoblash, daraja qoldig'i, soat masalasi, $\\mathbf Z_m$ dagi tenglama (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-17"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M11-ML-17",
+      "segment_id": "M11-SEG-17",
+      "order": 17,
+      "title": "m modul bo'yicha arifmetika",
+      "video_only": false,
+      "objective": "$\\mathbf Z_m$ to'plamini va undagi $+_m$, $\\cdot_m$ amallarini bilish, ularni hisoblash va jadval tuzish.",
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "concepts": [
+        "zm_ops"
+      ],
+      "slide_range": [
+        "M11-S25",
+        "M11-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz $m$ dan kichik bo’lgan manfiy bo’lmagan butun sonlar to’plami, ya’ni $\\{0, 1, \\dots, m - 1\\}$ to’plami bo’lgan $\\mathbf{Z}_m$ da arifmetik amallarni aniqlashimiz mumkin. Xususan, biz $+_m$ bilan belgilanadigan ushbu butun sonlarni qo’shishni quyidagicha aniqlaymiz: $$a +_m b = (a + b) \\textbf{ mod } m,$$ bu yerda ushbu tenglamaning o’ng tomonidagi qo’shish butun sonlarni odatiy qo’shish hisoblanadi va biz $\\cdot_m$ bilan belgilanadigan ushbu butun sonlarni ko’paytirishni quyidagicha aniqlaymiz: $$a \\cdot_m b = (a \\cdot b) \\textbf{ mod } m,$$ bu yerda ushbu tenglamaning o’ng tomonidagi ko’paytirish butun sonlarni odatiy ko’paytirish hisoblanadi. $+_m$ va $\\cdot_m$ amallari $m$ modul bo’yicha qo’shish va ko’paytirish deb ataladi va biz ushbu amallardan foydalanganimizda, $m$ **modul bo’yicha arifmetika** bilan shug’ullanyapmiz deyiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S25",
+              "title": "4-QISM. $\\mathbf{Z}_m$ da arifmetika",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M11-S25.png"
+            },
+            {
+              "id": "M11-S26",
+              "title": "$m$ modul bo'yicha arifmetika",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M11-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a +_m b = (a + b) \\textbf{ mod } m,\\qquad a \\cdot_m b = (a \\cdot b) \\textbf{ mod } m",
+              "label": "Z_m dagi amallar (S26)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-17-E1",
+            "M11-ML-17-E2",
+            "M11-ML-17-E3",
+            "M11-ML-17-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\mathbf Z_m = \\{0, 1, \\dots, m - 1\\}$; $a +_m b = (a + b) \\textbf{ mod } m$, $a \\cdot_m b = (ab) \\textbf{ mod } m$. Jadvalning har bir katagi — oddiy natijaning $m$ ga bo'lgandagi qoldig'i."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-18"
+        }
+      ],
+      "notes_for_reviewers": "S26 dagi $\\mathbf Z_5$ ko'paytirish jadvali slayd asosida (M11-IC-06 da ham bor)."
+    },
+    {
+      "id": "M11-ML-18",
+      "segment_id": "M11-SEG-18",
+      "order": 18,
+      "title": "Z_m amallarining xossalari",
+      "video_only": false,
+      "objective": "$\\mathbf Z_m$ amallarining xossalarini (yopiqlik, assotsiativlik, kommutativlik, neytral va qarama-qarshi elementlar, distributivlik) bilish; ko'paytirishga nisbatan teskari element har doim ham mavjud emasligini va nolning bo'luvchilarini ko'rsatish.",
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "concepts": [
+        "zm_properties",
+        "zm_inverses",
+        "commutative_ring"
+      ],
+      "slide_range": [
+        "M11-S27",
+        "M11-S27"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$+_m$ va $\\cdot_m$ amallari butun sonlarni odatiy qo’shish va ko’paytirishning ko’plab bir xil xossalarini qanoatlantiradi. Xususan, ular quyidagi xossalarni qanoatlantiradi:"
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Yopiqlik** Agar $a$ va $b$ lar $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $a +_m b$ va $a \\cdot_m b$ ham $\\mathbf{Z}_m$ ga tegishli bo’ladi."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Assotsiativlik** Agar $a$, $b$ va $c$ lar $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $(a +_m b) +_m c = a +_m (b +_m c)$ va $(a \\cdot_m b) \\cdot_m c = a \\cdot_m (b \\cdot_m c)$."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Kommutativlik** Agar $a$ va $b$ lar $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $a +_m b = b +_m a$ va $a \\cdot_m b = b \\cdot_m a$."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Neytral elementlar** 0 va 1 elementlari mos ravishda $m$ modul bo’yicha qo’shish va ko’paytirish uchun neytral elementlar hisoblanadi. Ya’ni, agar $a$ soni $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $a +_m 0 = 0 +_m a = a$ va $a \\cdot_m 1 = 1 \\cdot_m a = a$."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Qarama-qarshi elementlar** Agar $a \\neq 0$ soni $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $m - a$ soni $a$ ning $m$ modul bo’yicha qarama-qarshi elementi bo’ladi va 0 o’ziga o’zi qarama-qarshi elementdir. Ya’ni, $a +_m (m - a) = 0$ va $0 +_m 0 = 0$."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Distributivlik** Agar $a$, $b$ va $c$ lar $\\mathbf{Z}_m$ ga tegishli bo’lsa, u holda $a \\cdot_m (b +_m c) = (a \\cdot_m b) +_m (a \\cdot_m c)$ va $(a +_m b) \\cdot_m c = (a \\cdot_m c) +_m (b \\cdot_m c)$."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu xossalar butun sonlarning xossalari bilan birgalikda $m$ modul bo’yicha taqqoslamalar va qoldiqlar uchun biz ishlab chiqqan xossalardan kelib chiqadi; ularning isbotlarini 48-50-mashqlar sifatida qoldiramiz. E’tibor bering, biz $\\mathbf{Z}_m$ ning har bir elementi qarama-qarshi elementga ega degan xossani keltirdik, ammo ko’paytirishga nisbatan teskari elementlar uchun o’xshash xossa kiritilmagan. Buning sababi, $m$ modul bo’yicha teskari elementlar har doim ham mavjud bo’lavermaydi. Masalan, o’quvchi tekshirib ko’rishi mumkinki, 2 ning 6 modul bo’yicha ko’paytirishga nisbatan teskari elementi yo’q. Keyingi mavzularda qachon butun sonning $m$ modul bo’yicha ko’paytirishga nisbatan teskari elementi mavjud bo’lishi haqidagi savolga qaytamiz."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** $\\mathbf{Z}_m$ to’plami $m$ modul bo’yicha qo’shish va ko’paytirish amallari bilan sanab o’tilgan xossalarni qanoatlantirganligi sababli, $\\mathbf{Z}_m$ to’plami modulyar qo’shish amali bilan **kommutativ gruppa** va ushbu ikkala amal bilan birgalikda esa **kommutativ halqa** deb ataladi. E’tibor bering, butun sonlar to’plami odatiy qo’shish va ko’paytirish amallari bilan ham kommutativ halqa tashkil qiladi. Gruppalar va halqalar mavhum algebrani o’z ichiga olgan kurslarda o’rganiladi."
+            },
+            {
+              "ref": "M11-L-11.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma:*** 36-mashqda va keyingi bo’limlarda, qachonki biz $\\mathbf{Z}_m$ bilan ishlaganimizda $+_m$ va $\\cdot_m$ amallari uchun operator belgisida $m$ indeksiz $+$ va $\\cdot$ belgilashlaridan foydalanamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S27",
+              "title": "$\\mathbf Z_m$ amallarining xossalari",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M11-S27.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-18-E1",
+            "M11-ML-18-E2",
+            "M11-ML-18-E3",
+            "M11-ML-18-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\mathbf Z_m$ da $+_m$ va $\\cdot_m$ yopiq, assotsiativ, kommutativ, distributiv; neytral elementlar 0 va 1; $a$ ning qarama-qarshisi $m - a$. $\\mathbf Z_m$ — kommutativ halqa. Ko'paytirishga teskari har doim ham yo'q: $\\mathbf Z_6$ da $2 \\cdot 3 = 0$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-19"
+        }
+      ],
+      "notes_for_reviewers": "S27 dagi $\\mathbf Z_6$ misollari ($2 \\cdot_6 x = 1$ yechimsiz, $2 \\cdot_6 3 = 0$) slayd asosida. Ma'ruzadagi „36-mashqda” havolasi mashqlar raqamlariga mos emas (M11-CONS-01)."
+    },
+    {
+      "id": "M11-ML-19",
+      "segment_id": "M11-SEG-19",
+      "order": 19,
+      "title": "Keys: nazorat raqami",
+      "video_only": false,
+      "objective": "ISBN-10 nazorat raqamini $\\sum i x_i \\equiv 0 \\pmod{11}$ shartidan topish, raqamni tekshirish va bu usul qaysi xatolarni aniqlashini tushuntirish.",
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "concepts": [
+        "check_digit"
+      ],
+      "slide_range": [
+        "M11-S28",
+        "M11-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S28",
+              "title": "Keys: nazorat raqami",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M11-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-19-E1",
+            "M11-ML-19-E2",
+            "M11-ML-19-E3",
+            "M11-ML-19-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "ISBN-10: $\\sum_{i=1}^{10} i x_i \\equiv 0 \\pmod{11}$; $10 \\equiv -1$ bo'lgani uchun $x_{10} = \\sum_{i=1}^{9} i x_i \\textbf{ mod } 11$ (10 bo'lsa X). Bitta raqam xatosi va qo'shni raqamlar almashishi albatta aniqlanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "S28 dagi ISBN-10 keysi (0-07-288008-?) slayd asosida; ma'ruzada nazorat raqamlari faqat tatbiq sifatida tilga olinadi (11.1.1)."
+    },
+    {
+      "id": "M11-ML-20",
+      "segment_id": "M11-SEG-20",
+      "order": 20,
+      "title": "V-3. Z_m da arifmetika (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M11-S29",
+        "M11-S30"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S29",
+              "title": "V-3. $\\mathbf Z_m$ da arifmetika",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M11-S30",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: $\\mathbf Z_m$ da amallar, qarama-qarshi va teskari elementlar, tenglama, qoldiqlar bilan hisoblash, kalendar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M11-ML-21"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M11-ML-21",
+      "segment_id": "M11-SEG-21",
+      "order": 21,
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari.",
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2",
+        "M11-LO3",
+        "M11-LO4",
+        "M11-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M11-S31",
+        "M11-S34"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M11-S31",
+              "title": "5-QISM. Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M11-S31.png"
+            },
+            {
+              "id": "M11-S32",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M11-S32.png"
+            },
+            {
+              "id": "M11-S33",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M11-S33.png"
+            },
+            {
+              "id": "M11-S34",
+              "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M11-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M11-IC-02",
+            "M11-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M11-ML-21-E1",
+            "M11-ML-21-E2",
+            "M11-ML-21-E3",
+            "M11-ML-21-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$a \\mid b \\iff b = ac$; $a = dq + r$, $0 \\le r < d$; $a \\equiv b \\pmod m \\iff m \\mid (a - b) \\iff a \\textbf{ mod } m = b \\textbf{ mod } m$; taqqoslamalarni qo'shish, ko'paytirish, darajaga ko'tarish mumkin, bo'lish — yo'q; $\\mathbf Z_m$ — kommutativ halqa."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "S32 (xulosa) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 11.2.3 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

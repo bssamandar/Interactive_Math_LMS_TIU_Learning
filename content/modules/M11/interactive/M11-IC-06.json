@@ -1,0 +1,79 @@
+{
+  "id": "M11-IC-06",
+  "type": "zm-table",
+  "title": "Z_m jadvallari: qarama-qarshi va teskari elementlar",
+  "purpose": "m va amalni tanlang. Qo'shish jadvalida 0 (yashil) har satrda bir marta — har bir element qarama-qarshiga ega. Ko'paytirish jadvalida 1 (yashil) o'zaro teskari juftlarni, qizil 0 esa noldan farqli sonlar ko'paytmasi nol bo'lgan holatlarni ko'rsatadi.",
+  "config": {
+    "m": 5,
+    "op": "*",
+    "presets": [
+      {
+        "label": "S26: Z₅, ko'paytirish",
+        "m": 5,
+        "op": "*",
+        "expect": {
+          "units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "zero_divisors": []
+        }
+      },
+      {
+        "label": "51-mashq: Z₅, qo'shish",
+        "m": 5,
+        "op": "+"
+      },
+      {
+        "label": "S27: Z₆, ko'paytirish",
+        "m": 6,
+        "op": "*",
+        "expect": {
+          "units": [
+            1,
+            5
+          ],
+          "zero_divisors": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "label": "52-mashq: Z₆, qo'shish",
+        "m": 6,
+        "op": "+"
+      },
+      {
+        "label": "Z₁₀, ko'paytirish",
+        "m": 10,
+        "op": "*",
+        "expect": {
+          "units": [
+            1,
+            3,
+            7,
+            9
+          ]
+        }
+      },
+      {
+        "label": "Z₁₁, ko'paytirish",
+        "m": 11,
+        "op": "*",
+        "expect": {
+          "zero_divisors": []
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S26",
+    "M11-S27",
+    "M11-L-11.2.2",
+    "M11-L-11.2.3"
+  ]
+}
