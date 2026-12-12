@@ -1,0 +1,304 @@
+{
+  "module": "M10",
+  "terms": [
+    {
+      "id": "M10-G01",
+      "term": "algoritm",
+      "en": "algorithm",
+      "definition": "Hisoblashni bajarish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligi; so'z al-Xorazmiy nomidan.",
+      "refs": [
+        "M10-L-DEF-10.1-01",
+        "M10-S06"
+      ],
+      "first_segment": "M10-SEG-02"
+    },
+    {
+      "id": "M10-G02",
+      "term": "psevdokod",
+      "en": "pseudocode",
+      "definition": "Algoritmning tilga bog'liq bo'lmagan, lekin aniq yozuvi: oddiy til va dastur o'rtasidagi oraliq qadam.",
+      "refs": [
+        "M10-L-10.1.1",
+        "M10-S06"
+      ],
+      "first_segment": "M10-SEG-02"
+    },
+    {
+      "id": "M10-G03",
+      "term": "iz",
+      "en": "trace",
+      "definition": "Berilgan kiritishda algoritm qadamlari va o'zgaruvchilar qiymatlarining ketma-ketligi.",
+      "refs": [
+        "M10-L-10.1.1",
+        "M10-S07"
+      ],
+      "first_segment": "M10-SEG-03"
+    },
+    {
+      "id": "M10-G04",
+      "term": "algoritmning xususiyatlari",
+      "en": "properties of algorithms",
+      "definition": "Kiritish, chiqish, aniqlik, to'g'rilik, cheklilik, samaradorlik, umumiylik.",
+      "refs": [
+        "M10-L-10.1.1",
+        "M10-S08"
+      ],
+      "first_segment": "M10-SEG-04"
+    },
+    {
+      "id": "M10-G05",
+      "term": "qidiruv muammosi",
+      "en": "searching problem",
+      "definition": "Turli a₁, …, aₙ ro'yxatida x ni topish: x = aᵢ bo'lsa i, aks holda 0.",
+      "refs": [
+        "M10-L-10.1.2",
+        "M10-S10"
+      ],
+      "first_segment": "M10-SEG-05"
+    },
+    {
+      "id": "M10-G06",
+      "term": "chiziqli (ketma-ket) qidiruv",
+      "en": "linear (sequential) search",
+      "definition": "x ni a₁, a₂, … bilan ketma-ket solishtirish; eng yomon holatda n taqqoslash, tartib shart emas.",
+      "refs": [
+        "M10-L-10.1.2",
+        "M10-S10"
+      ],
+      "first_segment": "M10-SEG-05"
+    },
+    {
+      "id": "M10-G07",
+      "term": "binar qidiruv",
+      "en": "binary search",
+      "definition": "Saralangan ro'yxatda x ni o'rta had aₘ, m = ⌊(i + j)/2⌋, bilan solishtirib oraliqni yarmiga qisqartirish; ≈ log₂ n qadam.",
+      "refs": [
+        "M10-L-10.1.2",
+        "M10-S11"
+      ],
+      "first_segment": "M10-SEG-06"
+    },
+    {
+      "id": "M10-G08",
+      "term": "saralash",
+      "en": "sorting",
+      "definition": "Elementlari orasida tartib berilgan ro'yxatni o'sish tartibida joylashtirish.",
+      "refs": [
+        "M10-L-10.1.3",
+        "M10-S14"
+      ],
+      "first_segment": "M10-SEG-07"
+    },
+    {
+      "id": "M10-G09",
+      "term": "pufakchali saralash",
+      "en": "bubble sort",
+      "definition": "Qo'shni juftlarni solishtirib, noto'g'ri tartibdagilarini almashtirish; n(n − 1)/2 taqqoslash.",
+      "refs": [
+        "M10-L-10.1.3",
+        "M10-S14"
+      ],
+      "first_segment": "M10-SEG-07"
+    },
+    {
+      "id": "M10-G10",
+      "term": "inversiya",
+      "en": "inversion",
+      "definition": "Ro'yxatdagi noto'g'ri tartibdagi juftlik (i < j, aᵢ > aⱼ); pufakchali saralashdagi almashtirishlar soniga teng.",
+      "refs": [
+        "M10-S15"
+      ],
+      "first_segment": "M10-SEG-07"
+    },
+    {
+      "id": "M10-G11",
+      "term": "kiritish saralashi",
+      "en": "insertion sort",
+      "definition": "j-qadamda aⱼ ni saralangan a₁, …, aⱼ₋₁ ichidagi to'g'ri joyga kiritish.",
+      "refs": [
+        "M10-L-10.1.3",
+        "M10-S16"
+      ],
+      "first_segment": "M10-SEG-08"
+    },
+    {
+      "id": "M10-G12",
+      "term": "andoza va matn",
+      "en": "pattern, text",
+      "definition": "P = p₁…pₘ andoza T = t₁…tₙ matnda qidiriladi.",
+      "refs": [
+        "M10-L-10.1.4",
+        "M10-S18"
+      ],
+      "first_segment": "M10-SEG-09"
+    },
+    {
+      "id": "M10-G13",
+      "term": "siljish",
+      "en": "shift",
+      "definition": "P matnda s siljish bilan uchraydi: t_{s+1} = p₁, …, t_{s+m} = pₘ (s = 0 — matn boshidan).",
+      "refs": [
+        "M10-L-10.1.4",
+        "M10-S18"
+      ],
+      "first_segment": "M10-SEG-09"
+    },
+    {
+      "id": "M10-G14",
+      "term": "sodda satr moslashtiruvchi",
+      "en": "naive string matcher",
+      "definition": "s = 0, …, n − m siljishlarning har birini tekshiradigan to'la tanlash algoritmi.",
+      "refs": [
+        "M10-L-10.1.4",
+        "M10-S18"
+      ],
+      "first_segment": "M10-SEG-09"
+    },
+    {
+      "id": "M10-G15",
+      "term": "to'la tanlash",
+      "en": "brute force",
+      "definition": "Hech qanday murakkablik kiritmasdan, barcha imkoniyatlarni bevosita tekshirish yondashuvi.",
+      "refs": [
+        "M10-L-CH10",
+        "M10-L-10.1.4"
+      ],
+      "first_segment": "M10-SEG-09"
+    },
+    {
+      "id": "M10-G16",
+      "term": "optimallashtirish muammosi",
+      "en": "optimization problem",
+      "definition": "Biror parametrni minimallashtiradigan yoki maksimallashtiradigan yechimni topish.",
+      "refs": [
+        "M10-L-10.1.5",
+        "M10-S19"
+      ],
+      "first_segment": "M10-SEG-10"
+    },
+    {
+      "id": "M10-G17",
+      "term": "ochko'z algoritm",
+      "en": "greedy algorithm",
+      "definition": "Har qadamda shu lahzada eng yaxshi ko'ringan tanlovni qiladigan algoritm; doim ham global optimum bermaydi.",
+      "refs": [
+        "M10-L-10.1.5",
+        "M10-S19"
+      ],
+      "first_segment": "M10-SEG-10"
+    },
+    {
+      "id": "M10-G18",
+      "term": "kassir algoritmi",
+      "en": "cashier's algorithm",
+      "definition": "Qaytimni har qadamda qoldiqqa sig'adigan eng katta nominaldagi tanga bilan berish (7-Algoritm).",
+      "refs": [
+        "M10-L-10.1.5",
+        "M10-S19"
+      ],
+      "first_segment": "M10-SEG-10"
+    },
+    {
+      "id": "M10-G19",
+      "term": "kontrmisol",
+      "en": "counterexample",
+      "definition": "Ochko'z algoritm optimal bo'lmagan kiritish (masalan, 25, 10, 1 tangalar va 30 sent).",
+      "refs": [
+        "M10-L-10.1.5",
+        "M10-S20"
+      ],
+      "first_segment": "M10-SEG-11"
+    },
+    {
+      "id": "M10-G20",
+      "term": "to'xtash muammosi",
+      "en": "halting problem",
+      "definition": "Dastur P va kiritish I bo'yicha „P to'xtaydimi?” deb javob beradigan umumiy algoritm mavjud emas (Tyuring, 1936).",
+      "refs": [
+        "M10-L-10.1.5",
+        "M10-S21"
+      ],
+      "first_segment": "M10-SEG-12"
+    },
+    {
+      "id": "M10-G21",
+      "term": "katta-O",
+      "symbol": "O(g(x))",
+      "en": "big-O",
+      "definition": "x > k da |f(x)| ≤ C|g(x)| bo'ladigan C, k mavjud: f g ning biror karralisidan tez o'smaydi (yuqori chegara).",
+      "refs": [
+        "M10-L-DEF-10.2-01",
+        "M10-S26"
+      ],
+      "first_segment": "M10-SEG-15"
+    },
+    {
+      "id": "M10-G22",
+      "term": "guvohlar",
+      "en": "witnesses",
+      "definition": "Katta-O (Ω, Θ) ta'rifidagi C va k; bitta juft kifoya.",
+      "refs": [
+        "M10-L-10.2.2",
+        "M10-S26"
+      ],
+      "first_segment": "M10-SEG-15"
+    },
+    {
+      "id": "M10-G23",
+      "term": "Landau belgisi",
+      "en": "Landau symbol",
+      "definition": "Katta-O belgisining boshqa nomi; Bachmann (1892) kiritgan, Landau keng qo'llagan.",
+      "refs": [
+        "M10-L-10.2.2",
+        "M10-S28"
+      ],
+      "first_segment": "M10-SEG-16"
+    },
+    {
+      "id": "M10-G24",
+      "term": "katta-Omega",
+      "symbol": "Ω(g(x))",
+      "en": "big-Omega",
+      "definition": "x > k da |f(x)| ≥ C|g(x)| bo'ladigan musbat C, k mavjud (quyi chegara); f = Ω(g) ⇔ g = O(f).",
+      "refs": [
+        "M10-L-DEF-10.2-02",
+        "M10-S37"
+      ],
+      "first_segment": "M10-SEG-23"
+    },
+    {
+      "id": "M10-G25",
+      "term": "katta-Teta",
+      "symbol": "Θ(g(x))",
+      "en": "big-Theta",
+      "definition": "f = O(g) va f = Ω(g): C₁|g| ≤ |f| ≤ C₂|g| (x > k); aniq tartib.",
+      "refs": [
+        "M10-L-DEF-10.2-03",
+        "M10-S38"
+      ],
+      "first_segment": "M10-SEG-24"
+    },
+    {
+      "id": "M10-G26",
+      "term": "bir xil tartibli funksiyalar",
+      "en": "functions of the same order",
+      "definition": "f = Θ(g) bo'lgan funksiyalar; f ning tartibi g.",
+      "refs": [
+        "M10-L-DEF-10.2-03",
+        "M10-S38"
+      ],
+      "first_segment": "M10-SEG-24"
+    },
+    {
+      "id": "M10-G27",
+      "term": "hisoblash murakkabligi",
+      "en": "computational complexity",
+      "definition": "Algoritm muammoni hal qilish uchun talab qiladigan vaqt va xotira o'lchovi.",
+      "refs": [
+        "M10-L-CH10",
+        "M10-S41"
+      ],
+      "first_segment": "M10-SEG-27"
+    }
+  ]
+}

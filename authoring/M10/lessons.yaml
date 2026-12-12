@@ -1,0 +1,1358 @@
+# Micro-lessons of module M10 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Algorithms are checked by tools/lmslib/algos.py (algo, algo_options, algo_claim), growth of functions
+# by tools/lmslib/growth.py (growth, witness, growth_true_options, witness_options, growth_items,
+# theta_items, growth_min_power, order_steps with `growth`), numbers by tools/lmslib/numexpr.py.
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M10-SEG-01:
+  objective: "Algoritmlar kundalik texnologiyalarda qayerda ishlashini ko'rish va mavzu rejasini bilish."
+  theory:
+    paragraphs:
+      - "M10-L-CH10::Algoritm — muammoni hal qiluvchi aniq"
+      - "M10-L-CH10::Ko'plab muammolarni umumiy muammolarning maxsus holatlari"
+      - "M10-L-10.1.1::Diskret matematikada yuzaga keladigan ko'plab umumiy muammolar"
+  slides_note: "S04 dagi misollar (navigator, kontaktlar, antivirus, kassa) va „10⁶ ta nom” savoli faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [algorithms_everywhere]
+      prompt: "S04: antivirus fayl ichidan „imzo” satrini izlaydi. Bu qaysi muammo?"
+      options:
+        - {text: "satrlarni moslashtirish (andozani matnda qidirish)", correct: true}
+        - {text: "ro'yxatni saralash"}
+        - {text: "eng qisqa yo'lni topish"}
+        - {text: "qaytimni eng kam tanga bilan berish"}
+      feedback:
+        correct: "To'g'ri: imzo — andoza $P$, fayl — matn $T$; bu mavzuning 4-qismida o'rganiladi."
+        incorrect: "Fayl ichida ma'lum belgi ketma-ketligi qidirilmoqda — bu andoza va matn masalasi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [algorithms_everywhere]
+      prompt: "S04: tartibsiz ro'yxatda $10^6$ ta nom bor. Kerakli nomni ketma-ket solishtirib topish uchun eng yomon holatda nechta taqqoslash kerak?"
+      answer: 1000000
+      check: {kind: num_value, expr: "10^6"}
+      feedback:
+        correct: "To'g'ri: tartib bo'lmasa, eng yomon holatda har bir nom bilan solishtiramiz — $10^6$ ta."
+        incorrect: "Kerakli nom oxirida (yoki umuman yo'q) bo'lishi mumkin: hamma nom tekshiriladi."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [algorithms_everywhere]
+      prompt: "S04 xulosasi: saralangan ro'yxatda xuddi shu qidiruv ≈ 20 taqqoslash oladi. Qaysi xulosa to'g'ri?"
+      options:
+        - {text: "algoritmni tanlash kompyuterni tezrog'iga almashtirishdan ko'ra muhimroq bo'lishi mumkin", correct: true}
+        - {text: "saralangan ro'yxatda qidiruv har doim 20 ta taqqoslash oladi, ro'yxat uzunligiga bog'liq emas"}
+        - {text: "tartibsiz ro'yxatda ham 20 ta taqqoslash yetadi"}
+        - {text: "farq faqat 20 marta"}
+      feedback:
+        correct: "To'g'ri: $10^6$ ga qarshi 20 — ellik ming marta farq; buni hech bir apparat yangilanishi bermaydi."
+        incorrect: "20 — $n = 10^6$ uchun; $n$ o'zgarsa, u ham (sekin, $\\log_2 n$ kabi) o'zgaradi."
+  summary: "Algoritm — muammoni hal qiluvchi aniq ko'rsatmalar ketma-ketligi. Navigator, kontaktlar, antivirus, kassa — hammasi algoritm. Bir xil masalada algoritm tanlovi ming va million marta farq qilishi mumkin."
+
+M10-SEG-02:
+  objective: "Algoritm ta'rifini, so'zning al-Xorazmiy nomidan kelib chiqqanini va psevdokod nima uchun kerakligini bilish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.1::Tegishli matematik modelni o'rnatish yechimning faqat bir qismidir"
+    blocks: [M10-L-DEF-10.1-01]
+    paragraphs_after:
+      - "M10-L-10.1.1::Algoritm atamasi to'qqizinchi asr matematigi"
+      - "M10-L-10.1.1::ABU JA'FAR MUHAMMAD IBN MUSO AL-XORAZMIY"
+      - "M10-L-10.1.1::Al-Xorazmiy, astronom va matematik"
+      - "M10-L-10.1.1::Ushbu fanda ishlatiladigan psevdokod oson tushunilishi"
+  slides_note: "Al-Xorazmiy biografiyasi ma'ruzadan olindi (slaydda S06); portret fayli (1.png) yo'q (M10-GAP-01)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [algorithm_def]
+      prompt: "1-ta'rifga ko'ra algoritm nima?"
+      options:
+        - {text: "hisoblashni bajarish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligi", correct: true}
+        - {text: "istalgan dasturlash tilidagi dastur"}
+        - {text: "muammoning javobi"}
+        - {text: "cheksiz davom etadigan hisoblash jarayoni"}
+      feedback:
+        correct: "To'g'ri: asosiy so'zlar — aniq va chekli."
+        incorrect: "Algoritm — javob emas, javobga olib boradigan aniq va chekli qadamlar."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [algorithm_def]
+      prompt: "Ma'ruza va S06 bo'yicha al-Xorazmiy haqida qaysilari to'g'ri? Barchasini belgilang."
+      options:
+        - {text: "„algoritm” so'zi uning nomining lotincha talaffuzidan kelib chiqqan", correct: true}
+        - {text: "„algebra” so'zi uning „Kitob al-jabr val-muqobala” asaridagi „al-jabr” so'zidan olingan", correct: true}
+        - {text: "u Bag'doddagi „Bayt ul-Hikma” a'zosi bo'lgan", correct: true}
+        - {text: "u katta-$O$ belgisini kiritgan"}
+      feedback:
+        correct: "To'g'ri: uning hind raqamlari haqidagi kitobi Yevropaga o'nlik sanoq sistemasini olib kirgan."
+        incorrect: "Katta-$O$ belgisini 1892-yilda P. Bachmann kiritgan (5-qism)."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [pseudocode]
+      prompt: "Nega ma'ruzada algoritmlar ma'lum bir dasturlash tilida emas, psevdokodda yoziladi?"
+      options:
+        - {text: "psevdokod tilga bog'liq emas, lekin aniq; undan istalgan tilda dastur yozish mumkin", correct: true}
+        - {text: "psevdokod kompyuterda tezroq ishlaydi"}
+        - {text: "psevdokodda xato qilib bo'lmaydi"}
+        - {text: "dasturlash tillarida algoritm yozib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: psevdokod — oddiy til va dastur o'rtasidagi oraliq qadam."
+        incorrect: "Psevdokod bajarilmaydi; u algoritmni tilga bog'lamasdan aniq tasvirlash uchun."
+  summary: "Algoritm — aniq ko'rsatmalarning chekli ketma-ketligi; so'z IX asr olimi al-Xorazmiy nomidan. Biz algoritmlarni psevdokodda yozamiz: tilga bog'liq emas, lekin aniq."
+
+M10-SEG-03:
+  objective: "1-Algoritmni (eng katta element) psevdokodda o'qish, berilgan ro'yxat uchun izini qurish va taqqoslashlar sonini sanash."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.1::Ketma-ketlikdagi eng katta elementni topish muammosi nisbatan oddiy"
+      - "M10-L-10.1.1::1-misolning yechimi:"
+    paragraphs_after:
+      - "M10-L-10.1.1::Ushbu algoritm birinchi bo'lib ketma-ketlikning boshlang'ich hadi"
+      - "M10-L-10.1.1::Algoritm qanday ishlashini tushunish uchun"
+  worked_example: M10-L-EX-10.1-01
+  components: [M10-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [max_algorithm]
+      prompt: "1-Algoritmda $\\mathit{max}$ qachon yangilanadi?"
+      options:
+        - {text: "faqat $\\mathit{max} < a_i$ bo'lganda", correct: true}
+        - {text: "$\\mathit{max} \\le a_i$ bo'lganda (teng bo'lsa ham)"}
+        - {text: "har bir qadamda"}
+        - {text: "faqat oxirgi qadamda"}
+      feedback:
+        correct: "To'g'ri: shart qat'iy — teng had kelganda $\\mathit{max}$ o'zgarmaydi."
+        incorrect: "Psevdokoddagi shartni o'qing: if $\\mathit{max} < a_i$ then $\\mathit{max} := a_i$."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [max_algorithm, trace]
+      prompt: "1-mashq: $1, 8, 12, 9, 11, 2, 14, 5, 10, 4$ ro'yxatida 1-Algoritm bajarilganda $\\mathit{max}$ necha marta yangilanadi (boshlang'ich $\\mathit{max} := a_1$ ni sanamang)?"
+      answer: 3
+      check: {kind: algo, algo: max, list: [1, 8, 12, 9, 11, 2, 14, 5, 10, 4], field: updates}
+      feedback:
+        correct: "To'g'ri: $1 \\to 8 \\to 12 \\to 14$ — uch marta; natija 14."
+        incorrect: "Izni yozing: $\\mathit{max}$ faqat undan katta had kelganda o'zgaradi."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [max_algorithm]
+      prompt: "$n$ ta haddan iborat ro'yxatda 1-Algoritm nechta $\\mathit{max} < a_i$ taqqoslashini bajaradi? $n = 25$ uchun javob bering."
+      answer: 24
+      check: {kind: num_value, expr: "25 - 1"}
+      feedback:
+        correct: "To'g'ri: $i = 2, \\dots, n$ — har birida bitta taqqoslash, jami $n - 1$."
+        incorrect: "for tsikli $i := 2$ dan $n$ gacha: bu $n - 1$ ta qadam."
+  summary: "1-Algoritm: $\\mathit{max} := a_1$, so'ng har bir keyingi hadni solishtirib, kattarog'ini saqlaymiz. Iz (trace) — har qadamdagi qiymatlar jadvali. Taqqoslashlar soni doim $n - 1$; teng had $\\mathit{max}$ ni yangilamaydi."
+
+M10-SEG-04:
+  objective: "Algoritmning yetti xususiyatini bilish va protseduraga qaysi xususiyat yetishmasligini aniqlash."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.1::ALGORITMLARNING XUSUSIYATLARI"
+      - "M10-L-10.1.1::- Kiritish (Input)."
+      - "M10-L-10.1.1::- Chiqarish (Output)."
+      - "M10-L-10.1.1::- Aniqlik (Definiteness)."
+      - "M10-L-10.1.1::- To'g'rilik (Correctness)."
+      - "M10-L-10.1.1::- Cheklilik (Finiteness)."
+      - "M10-L-10.1.1::- Samaradorlik (Effectiveness)."
+      - "M10-L-10.1.1::- Umumiylik (Generality)."
+  worked_example: M10-L-EX-10.1-02
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [algorithm_properties]
+      prompt: "S08: `while n > 0: n := 2n` protsedurasiga ($n$ — musbat butun son) qaysi xususiyat yetishmaydi?"
+      options:
+        - {text: "cheklilik — u hech qachon tugamaydi", correct: true}
+        - {text: "aniqlik"}
+        - {text: "kiritish"}
+        - {text: "umumiylik"}
+      feedback:
+        correct: "To'g'ri: $n$ har qadamda ikki baravar oshadi va doim musbat qoladi — tsikl to'xtamaydi."
+        incorrect: "Tsikl sharti $n > 0$ qachon yolg'on bo'ladi? Hech qachon."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [algorithm_properties]
+      prompt: "2-mashq: har bir protseduraga asosan qaysi xususiyat yetishmaydi?"
+      categories: ["cheklilik", "samaradorlik", "aniqlik"]
+      items:
+        - {text: "`divide(n)`: while $n \\ge 0$: $m := 1/n$; $n := n - 1$ — $n = 0$ da $1/0$ hisoblanadi", answer: "samaradorlik"}
+        - {text: "`choose(a, b)`: $x := a$ yoki $b$", answer: "aniqlik"}
+        - {text: "`double(n)`: while $n > 0$: $n := 2n$", answer: "cheklilik"}
+      feedback:
+        correct: "To'g'ri: $1/0$ ni bajarib bo'lmaydi (samaradorlik), „$a$ yoki $b$” — qaysi biri noma'lum (aniqlik), cheksiz tsikl — cheklilik."
+        incorrect: "Har bir qadamni bajarish mumkinmi (samaradorlik), qadam bir ma'noli belgilanganmi (aniqlik), jarayon tugaydimi (cheklilik)?"
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [algorithm_properties]
+      prompt: "Talaba: „1-Algoritm umumiy, chunki u $8, 4, 11, 3, 10$ ro'yxatida to'g'ri javob berdi.” Xato qayerda?"
+      options:
+        - {text: "umumiylik — bitta misolda emas, har qanday chekli butun sonlar ketma-ketligida ishlash; bitta misol buni isbotlamaydi", correct: true}
+        - {text: "xato yo'q: bitta to'g'ri misol yetarli"}
+        - {text: "1-Algoritm umumiy emas"}
+        - {text: "umumiylik — algoritm tez ishlashi demak"}
+      feedback:
+        correct: "To'g'ri: 2-misolda umumiylik algoritm istalgan chekli ketma-ketlikka qo'llanishi bilan asoslanadi."
+        incorrect: "Bitta muvaffaqiyatli sinov umumiy tasdiqni isbotlamaydi (7-mavzu: misol isbot emas)."
+  summary: "Yetti xususiyat: kiritish, chiqish, aniqlik, to'g'rilik, cheklilik, samaradorlik, umumiylik. Cheksiz tsikl — cheklilik yo'q; „$a$ yoki $b$” — aniqlik yo'q; bajarib bo'lmaydigan qadam ($1/0$) — samaradorlik yo'q."
+
+M10-SEG-05:
+  objective: "Qidiruv muammosini ta'riflash, chiziqli qidiruvni bajarish va eng yomon holatdagi taqqoslashlar sonini bilish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.2::Tartiblangan ro'yxatda elementni izlash muammosi"
+      - "M10-L-10.1.2::Umumiy qidiruv muammosini quyidagicha ta'riflash"
+      - "M10-L-10.1.2::CHIZIQLI QIDIRUV"
+      - "M10-L-10.1.2::2-ALGORITM Chiziqli qidiruv algoritmi."
+  components: [M10-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [search_problem]
+      prompt: "Qidiruv muammosida $x$ ro'yxatda bo'lmasa, algoritm nimani qaytaradi?"
+      options:
+        - {text: "0", correct: true}
+        - {text: "$n$"}
+        - {text: "$-1$"}
+        - {text: "oxirgi hadni"}
+      feedback:
+        correct: "To'g'ri: javob — $x = a_i$ bo'lsa $i$, aks holda 0 (indekslar 1 dan boshlanadi)."
+        incorrect: "Ma'ruzadagi kelishuv: topilmasa, $\\mathit{location} := 0$."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [linear_search]
+      prompt: "13a-mashq: $1, 3, 4, 5, 6, 8, 9, 11$ ro'yxatida chiziqli qidiruv bilan 9 ni izlaganda $x$ nechta had bilan solishtiriladi?"
+      answer: 7
+      check: {kind: algo, algo: linear, x: 9, list: [1, 3, 4, 5, 6, 8, 9, 11], field: comparisons}
+      feedback:
+        correct: "To'g'ri: 9 — 7-had; 1, 3, 4, 5, 6, 8, 9 bilan solishtiriladi, $\\mathit{location} = 7$."
+        incorrect: "Chiziqli qidiruv boshidan boshlab har bir hadni tekshiradi, topilgan joyda to'xtaydi."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [linear_search]
+      prompt: "S10: chiziqli qidiruv qanday ro'yxatlarda ishlaydi va eng yomon holatda nechta taqqoslash bajaradi?"
+      options:
+        - {text: "istalgan ro'yxatda (tartib shart emas); eng yomon holatda $n$ ta", correct: true}
+        - {text: "faqat saralangan ro'yxatda; $\\log_2 n$ ta"}
+        - {text: "istalgan ro'yxatda; har doim 1 ta"}
+        - {text: "faqat saralangan ro'yxatda; $n/2$ ta"}
+      feedback:
+        correct: "To'g'ri: tartibdan foydalanmagani uchun ham har qanday ro'yxatda ishlaydi, lekin $n$ tagacha taqqoslaydi."
+        incorrect: "$\\log_2 n$ — binar qidiruv va u saralangan ro'yxat talab qiladi."
+  summary: "Qidiruv: $x = a_i$ bo'lsa $i$, aks holda 0. Chiziqli qidiruv $x$ ni $a_1, a_2, \\dots$ bilan ketma-ket solishtiradi; ro'yxat tartibi shart emas; eng yomon holat — $n$ taqqoslash."
+
+M10-SEG-06:
+  objective: "Saralangan ro'yxatda binar qidiruvni bajarish: $i$, $j$, $m = \\lfloor (i + j)/2 \\rfloor$ ni kuzatish; qadamlar soni $\\approx \\log_2 n$ ekanini tushunish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.2::BINAR QIDIRUV"
+    paragraphs_after:
+      - "M10-L-10.1.2::Endi binar qidiruv algoritmining qadamlarini belgilaymiz"
+      - "M10-L-10.1.2::Endilikda qidiruv ko'pi bilan"
+      - "M10-L-10.1.2::3-ALGORITM Binar qidiruv algoritmi."
+      - "M10-L-10.1.2::3-Algoritm qidirilayotgan ketma-ketlik qismini"
+  worked_example: M10-L-EX-10.1-03
+  components: [M10-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [binary_search]
+      prompt: "Binar qidiruvni qo'llash uchun ro'yxat qanday bo'lishi kerak?"
+      options:
+        - {text: "o'sish tartibida saralangan", correct: true}
+        - {text: "istalgan tartibda"}
+        - {text: "juft sondagi hadli"}
+        - {text: "$2^k$ ta hadli"}
+      feedback:
+        correct: "To'g'ri: $x$ ni o'rta had bilan solishtirib, qaysi yarmida ekanini faqat tartib bo'lsa bilamiz."
+        incorrect: "„$x > a_m$ bo'lsa, o'ng yarmida” degan xulosa qachon to'g'ri?"
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [binary_search]
+      prompt: "$1, 3, 4, 5, 6, 8, 9, 11$ ro'yxatida 3-Algoritm bilan $x = 4$ ni qidirganda $m$ qanday qiymatlarni oladi?"
+      options:
+        - {text: "4, 2, 3", value: [4, 2, 3], correct: true}
+        - {text: "4, 3", value: [4, 3]}
+        - {text: "5, 3, 2", value: [5, 3, 2]}
+        - {text: "4, 2, 3, 3", value: [4, 2, 3, 3]}
+      check: {kind: algo_options, algo: binary, x: 4, list: [1, 3, 4, 5, 6, 8, 9, 11], field: mids}
+      feedback:
+        correct: "To'g'ri: $m = 4$ ($4 \\le 5$, $j := 4$), $m = 2$ ($4 > 3$, $i := 3$), $m = 3$ ($4 \\le 4$, $j := 3$); $i = j = 3$, $\\mathit{location} = 3$."
+        incorrect: "Har qadamda $m = \\lfloor (i + j)/2 \\rfloor$; $x > a_m$ bo'lsa $i := m + 1$, aks holda $j := m$; tsikl $i < j$ ekan davom etadi."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [binary_search]
+      prompt: "S11: binar qidiruvda har qadamda oraliq taxminan ikki marta kichrayadi. $n = 1024 = 2^{10}$ ta hadli ro'yxatda tsikl necha marta bajariladi (oraliq bitta hadgacha qisqarguncha)?"
+      answer: 10
+      check: {kind: algo, algo: binary, x: 1, list_range: 1024, field: mids, len: true}
+      feedback:
+        correct: "To'g'ri: $1024 \\to 512 \\to \\dots \\to 1$ — 10 ta bo'linish, $\\log_2 1024 = 10$."
+        incorrect: "Necha marta ikkiga bo'lsak, 1024 dan 1 ga tushamiz?"
+  summary: "Binar qidiruv saralangan ro'yxatda ishlaydi: $m = \\lfloor (i + j)/2 \\rfloor$, $x > a_m$ bo'lsa $i := m + 1$, aks holda $j := m$; $i = j$ bo'lganda bitta taqqoslash. Qadamlar soni $\\approx \\log_2 n$: $n = 10^6$ da ~20."
+
+M10-SEG-07:
+  objective: "Saralash muammosini bilish; pufakchali saralashni bajarish, taqqoslashlar soni $n(n - 1)/2$ va almashtirishlar soni = inversiyalar ekanini qo'llash."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.3::Ro'yxat elementlarini tartiblash yoki saralash"
+      - "M10-L-10.1.3::Faraz qilaylik, bizda to'plamning elementlari ro'yxati"
+      - "M10-L-10.1.3::PUFAKCHALI SARALASH"
+    paragraphs_after:
+      - "M10-L-10.1.3::Pufakchali saralash 4-Algoritmda"
+      - "M10-L-10.1.3::4-ALGORITM Pufakchali saralash algoritmi."
+  worked_example: M10-L-EX-10.1-04
+  formulas:
+    - {latex: "(n - 1) + (n - 2) + \\dots + 1 = \\dfrac{n(n - 1)}{2}", label: "Pufakchali saralashdagi taqqoslashlar (S14)", check: {claim: "sum(i, 1, n - 1, i) = n(n - 1)/2", var: n, from: 1, to: 60}}
+  components: [M10-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [bubble_sort]
+      prompt: "Pufakchali saralashning birinchi o'tishidan keyin nima kafolatlanadi?"
+      options:
+        - {text: "eng katta element ro'yxat oxirida turadi", correct: true}
+        - {text: "eng kichik element boshida turadi"}
+        - {text: "ro'yxat to'liq saralangan"}
+        - {text: "hech narsa kafolatlanmaydi"}
+      feedback:
+        correct: "To'g'ri: eng katta element har bir taqqoslashda o'ngga suriladi — „pufakcha” kabi oxirga chiqadi."
+        incorrect: "4-misol: birinchi o'tishdan keyin $2, 3, 1, 4, 5$ — boshida eng kichik emas, lekin oxirida 5."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [bubble_sort, inversions]
+      prompt: "Mustaqil ish (S45): $6, 2, 3, 1, 5, 4$ ro'yxatini pufakchali saralashda jami nechta almashtirish bajariladi?"
+      answer: 8
+      check: {kind: algo, algo: bubble, list: [6, 2, 3, 1, 5, 4], field: swaps}
+      feedback:
+        correct: "To'g'ri: inversiyalar — $6$ bilan beshta juft, $(2, 1)$, $(3, 1)$, $(5, 4)$: jami 8."
+        incorrect: "Almashtirishlar soni = noto'g'ri tartibdagi juftlar (inversiyalar) soni (S15)."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [bubble_sort]
+      prompt: "Talaba: „Ro'yxat $1, 2, 3, 4, 5$ allaqachon saralangan, shuning uchun 4-Algoritm hech qanday taqqoslash bajarmaydi.” Bu to'g'rimi?"
+      answer: false
+      check: {kind: algo_claim, algo: bubble, list: [1, 2, 3, 4, 5], field: comparisons, equals: 0}
+      feedback:
+        correct: "To'g'ri: almashtirish 0 ta, lekin 4-Algoritm baribir hamma o'tishlarni bajaradi — $4 + 3 + 2 + 1 = 10$ taqqoslash."
+        incorrect: "Psevdokodda „saralanganmi?” degan tekshiruv yo'q: ikki for tsikli to'liq bajariladi."
+  summary: "Pufakchali saralash qo'shni juftlarni solishtirib, noto'g'ri tartibdagilarni almashtiradi; har o'tishda eng katta element oxirga chiqadi. Taqqoslashlar har doim $n(n - 1)/2$; almashtirishlar = inversiyalar soni."
+
+M10-SEG-08:
+  objective: "Kiritish saralashini bajarish: navbatdagi elementni saralangan qismdagi o'z joyiga qo'yish; 5-Algoritmdagi taqqoslashlarni sanash."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.3::KIRITISH SARALASHI"
+      - "M10-L-10.1.3::Umuman olganda, kiritish saralashining"
+    paragraphs_after:
+      - "M10-L-10.1.3::5-ALGORITM Kiritish saralashi algoritmi."
+  worked_example: M10-L-EX-10.1-05
+  components: [M10-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [insertion_sort]
+      prompt: "Kiritish saralashining $j$-qadami boshlanganda nima to'g'ri?"
+      options:
+        - {text: "dastlabki $j - 1$ ta element o'zaro saralangan", correct: true}
+        - {text: "oxirgi $j - 1$ ta element o'z joyida"}
+        - {text: "ro'yxatdagi eng katta $j - 1$ ta element topilgan"}
+        - {text: "ro'yxat to'liq saralangan"}
+      feedback:
+        correct: "To'g'ri: S16 — „qo'ldagi saralangan qism”, navbatdagi karta unga qo'shiladi."
+        incorrect: "Oxirgi elementlarni joyiga qo'yadigani — pufakchali saralash; kiritish saralashi boshidan o'sadi."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [insertion_sort]
+      prompt: "Mustaqil ish (S45): $6, 2, 3, 1, 5, 4$ ga kiritish saralashi. $j = 4$ qadamidan keyin ro'yxat qanday?"
+      options:
+        - {text: "$1, 2, 3, 6, 5, 4$", value: [1, 2, 3, 6, 5, 4], correct: true}
+        - {text: "$2, 3, 6, 1, 5, 4$", value: [2, 3, 6, 1, 5, 4]}
+        - {text: "$1, 2, 3, 4, 5, 6$", value: [1, 2, 3, 4, 5, 6]}
+        - {text: "$2, 1, 3, 6, 5, 4$", value: [2, 1, 3, 6, 5, 4]}
+      check: {kind: algo_options, algo: insertion, list: [6, 2, 3, 1, 5, 4], field: steps, index: 2}
+      feedback:
+        correct: "To'g'ri: $j = 2$: $2, 6, \\dots$; $j = 3$: $2, 3, 6, \\dots$; $j = 4$: 1 boshiga — $1, 2, 3, 6, 5, 4$."
+        incorrect: "$j$-qadamda faqat $a_j$ saralangan qismga kiritiladi; qolganlari hali joyida."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [insertion_sort]
+      prompt: "5-Algoritmda joy chapdan chiziqli qidiriladi (`while a_j > a_i`). Allaqachon saralangan $1, 2, 3, 4, 5$ ro'yxatida bu shart jami necha marta tekshiriladi?"
+      answer: 14
+      check: {kind: algo, algo: insertion, list: [1, 2, 3, 4, 5], field: comparisons}
+      feedback:
+        correct: "To'g'ri: $j = 2, 3, 4, 5$ da shart $j$ marta tekshiriladi: $2 + 3 + 4 + 5 = 14$. Bu versiya uchun saralangan ro'yxat — eng yomon holat."
+        incorrect: "Har bir $a_j$ o'zidan oldingi barcha hadlardan katta: $i$ toki $a_i = a_j$ bo'lguncha oshadi."
+  summary: "Kiritish saralashi: $j = 2, \\dots, n$ uchun $a_j$ saralangan $a_1, \\dots, a_{j-1}$ ichidagi to'g'ri joyga qo'yiladi (joy chiziqli qidiruv bilan topiladi), qolganlari o'ngga suriladi."
+
+M10-SEG-09:
+  objective: "Andoza, matn va siljish tushunchalarini bilish; sodda satr moslashtiruvchi bilan barcha to'g'ri siljishlarni topish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.4::Qidirish va saralash kompyuter fanida"
+      - "M10-L-10.1.4::Matn satrida andozaning qayerda uchrashini"
+      - "M10-L-10.1.4::Endi biz satrlarni moslashtirish uchun to'la tanlash"
+      - "M10-L-10.1.4::6-ALGORITM Sodda satr moslashtiruvchi."
+    blocks: [M10-L-FIG-10.1.2]
+    paragraphs_after:
+      - "M10-L-10.1.4::Sodda satr moslashtiruvchidan tashqari"
+  components: [M10-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [string_matching]
+      prompt: "$P = p_1 \\dots p_m$ andoza $T$ matnda $s$ siljish bilan uchraydi, agar…"
+      options:
+        - {text: "$t_{s+1} = p_1, \\dots, t_{s+m} = p_m$", correct: true}
+        - {text: "$t_s = p_1, \\dots, t_{s+m-1} = p_m$"}
+        - {text: "$P$ ning birinchi belgisi $T$ ning $s$-belgisi bilan bir xil"}
+        - {text: "$T$ da $P$ ning barcha belgilari uchrasa"}
+      feedback:
+        correct: "To'g'ri: $s$ — andozadan oldin turgan belgilar soni, $s = 0$ — matn boshidan."
+        incorrect: "S23 dagi tipik xato: siljishni 1 dan sanash. $s$ siljishda andoza $(s + 1)$-belgidan boshlanadi."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [naive_matcher]
+      prompt: "$P = \\mathtt{ana}$ andoza $T = \\mathtt{bananas}$ matnda qaysi siljishlar bilan uchraydi?"
+      options:
+        - {text: "$s = 1$ va $s = 3$", value: [1, 3], correct: true}
+        - {text: "faqat $s = 1$", value: [1]}
+        - {text: "$s = 2$ va $s = 4$", value: [2, 4]}
+        - {text: "$s = 1, 3, 5$", value: [1, 3, 5]}
+      check: {kind: algo_options, algo: match, text: bananas, pattern: ana, field: shifts}
+      feedback:
+        correct: "To'g'ri: $t_2 t_3 t_4 = \\mathtt{ana}$ va $t_4 t_5 t_6 = \\mathtt{ana}$; uchrashlar ustma-ust tushishi mumkin."
+        incorrect: "Har bir $s = 0, \\dots, n - m$ ni tekshiring; $s$ — oldingi belgilar soni."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [naive_matcher]
+      prompt: "DNK misoli: $T = \\mathtt{CATCACAGAGA}$ ($n = 11$), $P = \\mathtt{CAG}$ ($m = 3$). 6-Algoritm nechta $s$ siljishni tekshiradi?"
+      answer: 9
+      check: {kind: algo, algo: match, text: CATCACAGAGA, pattern: CAG, field: rows, len: true}
+      feedback:
+        correct: "To'g'ri: $s = 0, 1, \\dots, n - m = 8$ — 9 ta siljish; to'g'risi faqat $s = 5$."
+        incorrect: "for $s := 0$ to $n - m$: bu $n - m + 1$ ta qiymat."
+  summary: "Andoza $P$ matn $T$ da $s$ siljish bilan uchraydi: $t_{s+1} \\dots t_{s+m} = P$. Sodda moslashtiruvchi $s = 0, \\dots, n - m$ ni tekshiradi va har birida belgilarni chapdan solishtiradi. Qo'llanishi: Ctrl+F, antivirus, DNK."
+
+M10-SEG-10:
+  objective: "Optimallashtirish muammosi va ochko'z algoritm tushunchasini bilish; kassir algoritmini bajarish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.5::Ushbu fanda biz o'rganadigan ko'plab algoritmlar"
+      - "M10-L-10.1.5::Ajablanarlisi shundaki"
+    paragraphs_after:
+      - "M10-L-10.1.5::Biz $n$ sent uchun istalgan tanga nominallari"
+      - "M10-L-10.1.5::7-ALGORITM Kassir algoritmi."
+  worked_example: M10-L-EX-10.1-06
+  components: [M10-IC-05]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [greedy]
+      prompt: "Qaysi algoritm „ochko'z” deb ataladi?"
+      options:
+        - {text: "har qadamda shu lahzada eng yaxshi ko'ringan tanlovni qiladigan algoritm", correct: true}
+        - {text: "har doim optimal yechim beradigan algoritm"}
+        - {text: "barcha mumkin bo'lgan yechimlarni ko'rib chiqadigan algoritm"}
+        - {text: "eng ko'p xotira ishlatadigan algoritm"}
+      feedback:
+        correct: "To'g'ri: algoritm optimal yechim bersa ham, bermasa ham „ochko'z” deyiladi."
+        incorrect: "Hamma variantni ko'rish — to'la tanlash (brute force); ochko'z — faqat lokal eng yaxshi tanlov."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [cashier]
+      prompt: "Mustaqil ish (S45): 25, 10, 5, 1 sentlik tangalar bilan kassir algoritmi 99 sent qaytimni nechta tanga bilan beradi?"
+      answer: 9
+      check: {kind: algo, algo: change, coins: [25, 10, 5, 1], n: 99, field: total}
+      feedback:
+        correct: "To'g'ri: $99 = 3 \\cdot 25 + 2 \\cdot 10 + 0 \\cdot 5 + 4 \\cdot 1$ — 9 ta tanga."
+        incorrect: "Har qadamda qoldiqdan oshmaydigan eng katta tangani oling: avval 25 likdan iloji boricha ko'p."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [cashier]
+      prompt: "Kassir algoritmi 48 sentni (25, 10, 5, 1) qanday beradi? $(d_1, d_2, d_3, d_4)$ — 25, 10, 5, 1 liklar soni."
+      options:
+        - {text: "$(1, 2, 0, 3)$", value: [1, 2, 0, 3], correct: true}
+        - {text: "$(1, 2, 1, 0)$", value: [1, 2, 1, 0]}
+        - {text: "$(0, 4, 1, 3)$", value: [0, 4, 1, 3]}
+        - {text: "$(1, 1, 2, 3)$", value: [1, 1, 2, 3]}
+      check: {kind: algo_options, algo: change, coins: [25, 10, 5, 1], n: 48, field: counts}
+      feedback:
+        correct: "To'g'ri: $48 - 25 = 23$, $23 - 10 - 10 = 3$, 5 lik sig'maydi, $3 = 1 + 1 + 1$: 6 ta tanga."
+        incorrect: "Yig'indi 48 bo'lishi yetarli emas — algoritm har qadamda eng katta tangani oladi ($(1, 2, 1, 0)$ yig'indisi 50)."
+  summary: "Ochko'z algoritm har qadamda lokal eng yaxshi tanlovni qiladi. Kassir algoritmi: $c_1 > c_2 > \\dots > c_r$ nominallar bo'yicha, har biridan qoldiqqa sig'guncha oladi. 67 sent: $25 + 25 + 10 + 5 + 1 + 1$ — 6 ta tanga."
+
+M10-SEG-11:
+  objective: "Ochko'z algoritm optimalligini isbotlash (Lemma 1, Teorema 1) yoki kontrmisol bilan rad etish; ma'ruzalarni rejalashtirishda to'g'ri mezonni tanlash."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.5::Biz $c_1, c_2, \\dots, c_r$ nominaldagi har qanday"
+      - "M10-L-10.1.5::LEMMA 1"
+      - "M10-L-10.1.5::Isbot. Biz ziddiyat"
+      - "M10-L-10.1.5::TEOREMA 1"
+      - "M10-L-10.1.5::Isbot. Ziddiyat orqali isbotlashdan foydalanamiz."
+      - "M10-L-10.1.5::Ikki xil qaytim berish usulida"
+      - "M10-L-10.1.5::Ochko'z algoritm belgilangan mezon bo'yicha"
+    paragraphs_after:
+      - "M10-L-10.1.5::8-ALGORITM Ma'ruzalarni rejalashtirish uchun ochko'z algoritm."
+  worked_example: M10-L-EX-10.1-07
+  components: [M10-IC-05, M10-IC-06]
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [greedy_optimality]
+      prompt: "Lemma 1: 25, 10, 5, 1 bilan eng kam tangali qaytimda o'nlik, beshlik va bir sentliklar jami ko'pi bilan necha sent bo'ladi?"
+      answer: 24
+      check: {kind: num_value, expr: "10 + 10 + 4"}
+      feedback:
+        correct: "To'g'ri: ko'pi bilan 2 ta 10 lik, 4 ta 1 lik va 2 ta 10 lik bilan 5 lik birga emas — $10 + 10 + 4 = 24$."
+        incorrect: "Uch 10 lik $= 25 + 5$, ikki 5 lik $= 10$, besh 1 lik $= 5$, $10 + 10 + 5 = 25$ — bular almashtiriladi."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [scheduling]
+      prompt: "Ma'ruzalar: A 9–11, B 10–13, C 11–12, D 12–15, E 13–14 (bir ma'ruza boshqasi tugaganda boshlanishi mumkin). „Eng erta tugaydigan” ochko'z mezon qaysilarini tanlaydi?"
+      options:
+        - {text: "A, C, E", value: [A, C, E], correct: true}
+        - {text: "A, C, D", value: [A, C, D]}
+        - {text: "A, D", value: [A, D]}
+        - {text: "B, E", value: [B, E]}
+      check: {kind: algo_options, algo: schedule, rule: earliest_end, field: chosen, talks: [{name: A, s: 9, e: 11}, {name: B, s: 10, e: 13}, {name: C, s: 11, e: 12}, {name: D, s: 12, e: 15}, {name: E, s: 13, e: 14}]}
+      feedback:
+        correct: "To'g'ri: A (11 da tugaydi), C (12), keyin E (14); D E bilan ustma-ust. 3 ta — maksimum."
+        incorrect: "Tugash vaqti bo'yicha tartiblang: A 11, C 12, B 13, E 14, D 15 — va mos kelganini oling."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [greedy_optimality, cashier]
+      prompt: "Talaba: „Kassir algoritmi har qanday nominallarda eng kam tanga beradi.” 4, 3, 1 birlikli tangalar uchun qaysi summa kontrmisol bo'ladi?"
+      options:
+        - {text: "6", n: 6, correct: true}
+        - {text: "5", n: 5}
+        - {text: "7", n: 7}
+        - {text: "8", n: 8}
+      check: {kind: greedy_counterexample_options, coins: [4, 3, 1]}
+      feedback:
+        correct: "To'g'ri: ochko'z $6 = 4 + 1 + 1$ (3 ta), optimal $6 = 3 + 3$ (2 ta). Teorema 1 faqat 25, 10, 5, 1 uchun."
+        incorrect: "Har bir summa uchun ochko'z va eng kam tangalarni solishtiring: $5 = 4 + 1$, $7 = 4 + 3$, $8 = 4 + 4$ — optimal."
+  summary: "Ochko'z algoritmning optimalligini isbotlash yoki kontrmisol topish kerak. 25, 10, 5, 1 da kassir optimal (Lemma 1: qolgan tangalar $\\le 24$ sent); 25, 10, 1 da 30 sent — kontrmisol. Rejalashtirishda faqat „eng erta tugaydigan” mezon optimal."
+
+M10-SEG-12:
+  objective: "To'xtash muammosini ta'riflash va uning yechimsizligi isbotining g'oyasini (o'z-o'ziga qo'llash va ziddiyat) tushunish."
+  theory:
+    paragraphs:
+      - "M10-L-10.1.5::TO'XTASH MUAMMOSI (THE HALTING PROBLEM)"
+      - "M10-L-10.1.5::Birinchidan, kompyuter dasturini ma'lumotlar bilan"
+      - "M10-L-10.1.5::Birinchidan, to'xtash muammosining yechimi"
+      - "M10-L-10.1.5::Endi, xuddi shu $H(P, I)$ protsedurasidan"
+      - "M10-L-10.1.5::Endi biz $K$ dasturini"
+      - "M10-L-10.1.5::Endi $H(K, K)$ ning natijasi"
+      - "M10-L-10.1.5::Natijada, bunday $H(P, I)$ protsedurasi"
+      - "M10-L-10.1.5::ALAN MATHISON TYURING"
+      - "M10-L-10.1.5::Ingliz matematigi va mantiqchisi"
+  slides_note: "Tyuring biografiyasi ma'ruzadan olindi (slaydda S21); portret fayli yo'q (M10-GAP-01). Ma'ruzadagi 10.1.3-rasm (sxema) LMS da faqat sarlavha bilan."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [halting_problem]
+      prompt: "To'xtash muammosi nimani so'raydi?"
+      options:
+        - {text: "ixtiyoriy $P$ dastur va $I$ kiritish uchun „$P$ kiritish $I$ da qachondir to'xtaydimi?” ga javob beradigan algoritm bormi", correct: true}
+        - {text: "berilgan dastur necha soniyada to'xtashini topish"}
+        - {text: "kompyuterni qanday qilib to'xtatish"}
+        - {text: "dasturdagi barcha sintaktik xatolarni topish"}
+      feedback:
+        correct: "To'g'ri: savol — umumiy $H(P, I)$ protsedura mavjudmi; Tyuring (1936) — yo'q."
+        incorrect: "Gap aniq bir dastur haqida emas, barcha dastur va kiritishlar uchun ishlaydigan bitta algoritm haqida."
+    - id: E2
+      level: apply
+      type: order_steps
+      requires: [halting_problem, contradiction_proof]
+      prompt: "To'xtash muammosi yechimsizligi isbotining qadamlarini tartiblang (S21)."
+      steps:
+        - {text: "Faraz: barcha $P$, $I$ uchun javob beradigan $H(P, I)$ mavjud"}
+        - {text: "$K(P)$ ni quramiz: $H(P, P)$ = „to'xtaydi” bo'lsa, cheksiz aylanadi; aks holda to'xtaydi"}
+        - {text: "$K$ ga o'zini kiritamiz: $K(K)$ ni qaraymiz"}
+        - {text: "$K(K)$ to'xtasa ham, aylansa ham ziddiyat kelib chiqadi"}
+        - {text: "Demak, bunday $H$ mavjud emas"}
+      feedback:
+        correct: "To'g'ri: bu — ziddiyat orqali isbot (7-mavzu) va „o'z-o'ziga qo'llash” g'oyasi."
+        incorrect: "Avval faraz, so'ng $H$ dan foydalanuvchi $K$, keyin $K(K)$ va ikki holatda ham ziddiyat."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [halting_problem]
+      prompt: "Teoremadan amaliy xulosa qaysi?"
+      options:
+        - {text: "istalgan dasturda cheksiz tsikl borligini har doim aniqlaydigan umumiy tekshiruvchi dastur yozib bo'lmaydi", correct: true}
+        - {text: "hech bir dasturning to'xtashini aniqlab bo'lmaydi"}
+        - {text: "kompyuterlar faqat chekli tsikllarni bajara oladi"}
+        - {text: "yetarlicha tez kompyuterda to'xtash muammosi yechiladi"}
+      feedback:
+        correct: "To'g'ri: alohida dasturlar uchun javob topish mumkin, lekin barcha holatlar uchun bitta algoritm yo'q."
+        incorrect: "Teorema „umumiy algoritm yo'q” deydi; aniq bir sodda dastur uchun javobni ko'pincha bilamiz. Tezlik bu yerda yordam bermaydi."
+  summary: "To'xtash muammosi: dastur $P$ va kiritish $I$ bo'yicha „$P$ to'xtaydimi?” deb javob beradigan $H(P, I)$ yo'q. Isbot: $H$ bilan $K$ ni qurib, $K(K)$ da ziddiyat. Tyuring, 1936 — hisoblab bo'lmaydigan muammolar mavjud."
+
+M10-SEG-13:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: maksimum, binar qidiruv, pufakchali saralash, kassir algoritmi, satrlarni moslashtirish (faqat video)."
+
+M10-SEG-14:
+  objective: "Nega algoritmlarni amallar sonining o'sishi bo'yicha taqqoslashimizni tushunish: katta $n$ da bosh had hal qiladi, o'zgarmas ko'paytuvchi va apparat tezligi o'sish turini o'zgartirmaydi."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.1::Oldingi bo'limda biz algoritm tushunchasini"
+      - "M10-L-10.2.1::Ushbu bo'limda kiritiladigan"
+      - "M10-L-10.2.1::Katta-$O$ belgisi yordamida kiritish hajmi"
+      - "M10-L-10.2.1::Bu bo'lim katta-$O$ belgisi hamda"
+  slides_note: "S25 dagi jadval ($A = 100n^2 + 17n + 4$ va $B = n^3$, $n = 10 \\dots 10^4$) slayddan olindi; ma'ruzada faqat $n = 10$ qiymati bor."
+  components: [M10-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [growth_motivation]
+      prompt: "S25: $A$ algoritm $100n^2 + 17n + 4$ ta, $B$ algoritm $n^3$ ta amal bajaradi. $n = 10$ da qaysi biri kam amal bajaradi?"
+      options:
+        - {text: "$B$ (1000 ga qarshi 10 174)", correct: true}
+        - {text: "$A$"}
+        - {text: "ikkalasi teng"}
+        - {text: "aniqlab bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: kichik $n$ da $B$ yutadi, lekin $n > 100$ dan boshlab $A$ ancha kam amal bajaradi."
+        incorrect: "$100 \\cdot 10^2 + 17 \\cdot 10 + 4 = 10\\,174$, $10^3 = 1000$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [growth_motivation]
+      prompt: "S25 jadvali: $n = 100$ da $A$ algoritm nechta amal bajaradi ($100n^2 + 17n + 4$)?"
+      answer: 1001704
+      check: {kind: num_value, expr: "100 * 100^2 + 17 * 100 + 4"}
+      feedback:
+        correct: "To'g'ri: $1\\,000\\,000 + 1700 + 4 = 1\\,001\\,704$ — bu $B$ ning $10^6$ siga deyarli teng; keyin $A$ o'zib ketadi."
+        incorrect: "$100 \\cdot 10\\,000 = 1\\,000\\,000$, so'ng $17 \\cdot 100$ va $4$ ni qo'shing."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [growth_motivation]
+      prompt: "Kompyuterni million marta tezrog'iga almashtirsak, $n^3$ amalli algoritm bilan nima o'zgaradi?"
+      options:
+        - {text: "vaqt o'zgarmas songa ($10^6$ ga) bo'linadi, lekin o'sish turi $n^3$ qoladi", correct: true}
+        - {text: "algoritm $n^2$ amalli bo'lib qoladi"}
+        - {text: "katta $n$ da u $100n^2 + 17n + 4$ amalli algoritmdan tezroq bo'ladi"}
+        - {text: "hech narsa o'zgarmaydi"}
+      feedback:
+        correct: "To'g'ri: apparat o'zgarmas ko'paytuvchini o'zgartiradi; katta $n$ da $n^2$ baribir $n^3$ dan sekin o'sadi."
+        incorrect: "Tezlik har bir amalni tezlashtiradi, amallar soni (funksiya) esa o'sha-o'sha."
+  summary: "Algoritmlarni amallar soni funksiyasining o'sishi bilan taqqoslaymiz. Katta $n$ da bosh had va uning darajasi hal qiladi: o'zgarmas ko'paytuvchi (100), kichik hadlar ($17n + 4$) va apparat tezligi o'sish turini o'zgartirmaydi."
+
+M10-SEG-15:
+  objective: "Katta-$O$ ta'rifini o'qish va qo'llash: guvohlar $C$ va $k$, bitta juft kifoya; $f(x) = O(g(x))$ yozuvidagi „=” tenglik emasligini bilish."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.2::Funksiyalarning o'sishi ko'pincha maxsus belgi"
+    blocks: [M10-L-DEF-10.2-01]
+    paragraphs_after:
+      - "M10-L-10.2.2::Eslatma. Intuitiv ravishda"
+      - "M10-L-10.2.2::Ta'rifdagi $C$ va $k$ o'zgarmaslar"
+      - "M10-L-10.2.2::Agar bir juft guvoh mavjud bo'lsa"
+      - "M10-L-10.2.2::Eslatma. $f(x)$ ning $O(g(x))$ ekanligi ko'pincha"
+      - "M10-L-10.2.2::Katta-$O$ belgisi ishlatilganda $g$ funksiya"
+    blocks_after: [M10-L-FIG-10.2.2]
+  formulas:
+    - {latex: "|f(x)| \\le C\\,|g(x)| \\quad (x > k)", label: "Katta-O ta'rifi (1-ta'rif)"}
+  components: [M10-IC-08]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [big_o, witnesses]
+      prompt: "Ta'rifdagi $C$ va $k$ o'zgarmaslar nima deb ataladi va nechta juftini topish kerak?"
+      options:
+        - {text: "guvohlar; bitta juft kifoya (keyin cheksiz ko'p juft bor)", correct: true}
+        - {text: "guvohlar; barcha juftlarni topish kerak"}
+        - {text: "koeffitsiyentlar; eng kichik juftni topish shart"}
+        - {text: "chegaralar; $C = k$ bo'lishi kerak"}
+      feedback:
+        correct: "To'g'ri: $C, k$ guvoh bo'lsa, $C' > C$, $k' > k$ ham guvoh."
+        incorrect: "Ta'rif „shunday $C$ va $k$ mavjud bo'lsaki…” deydi — bitta juft yetarli."
+    - id: E2
+      level: apply
+      type: true_false
+      requires: [big_o, witnesses]
+      prompt: "$f(x) = 5x + 3$, $g(x) = x$. $C = 6$, $k = 3$ — $f(x) = O(g(x))$ uchun guvohlar (ya'ni $x > 3$ da $5x + 3 \\le 6x$)."
+      answer: true
+      check: {kind: witness, f: "5x + 3", g: "x", C: 6, k: 3, rel: O}
+      feedback:
+        correct: "To'g'ri: $5x + 3 \\le 6x \\iff x \\ge 3$; demak $x > 3$ da bajariladi."
+        incorrect: "Tengsizlikni yeching: $5x + 3 \\le 6x \\iff 3 \\le x$."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [big_o]
+      prompt: "Talaba: „$x^2 = O(x^3)$ va $x^2 = O(x^2)$, demak $O(x^3) = O(x^2)$.” Xato qayerda?"
+      options:
+        - {text: "„=” bu yerda tenglik emas: $x^2 \\in O(x^3)$ va $x^2 \\in O(x^2)$ dan to'plamlar tengligi kelib chiqmaydi", correct: true}
+        - {text: "$x^2$ funksiya $O(x^3)$ emas"}
+        - {text: "$x^2$ funksiya $O(x^2)$ emas"}
+        - {text: "xato yo'q"}
+      feedback:
+        correct: "To'g'ri: $O(g(x))$ — funksiyalar to'plami; $x^3 \\in O(x^3)$, lekin $x^3 \\notin O(x^2)$."
+        incorrect: "Eslatmani o'qing: $f(x) = O(g(x))$ — „$f$ to'plamga tegishli” degani, haqiqiy tenglik emas."
+  summary: "$f(x) = O(g(x))$: shunday $C$, $k$ bor-ki, $x > k$ da $|f(x)| \\le C|g(x)|$ — $f$ $g$ ning biror karralisidan tez o'smaydi. $C$, $k$ — guvohlar, bitta juft kifoya. „=” — tenglik emas, $f(x) \\in O(g(x))$."
+
+M10-SEG-16:
+  objective: "Guvohlarni topish usulini qo'llash (avval $k$, keyin $C$) va $f$ $O(g)$ emasligini ziddiyat orqali isbotlash; katta-$O$ tarixini bilish."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.2::TA'RIF BILAN ISHLASH"
+    blocks: [M10-L-EX-10.2-02, M10-L-EX-10.2-03, M10-L-EX-10.2-04]
+    paragraphs_after:
+      - "M10-L-10.2.2::Katta-$O$ belgisining tarixi"
+      - "M10-L-10.2.2::PAUL GUSTAV HEINRICH BACHMANN"
+      - "M10-L-10.2.2::Lyuteran ruhoniysining o'g'li"
+      - "M10-L-10.2.2::EDMUND LANDAU"
+      - "M10-L-10.2.2::Berlinlik ginekologning o'g'li"
+  worked_example: M10-L-EX-10.2-01
+  slides_note: "Bachmann va Landau biografiyalari ma'ruzadan olindi (slaydda S28); portret fayllari yo'q (M10-GAP-01)."
+  formulas:
+    - {latex: "x^2 + 2x + 1 \\le 4x^2 \\quad (x > 1)", label: "1-misol: C = 4, k = 1", check: {witness_f: "x^2 + 2x + 1", witness_g: "x^2", C: 4, k: 1}}
+    - {latex: "7x^2 < x^3 \\quad (x > 7)", label: "2-misol: C = 1, k = 7", check: {witness_f: "7x^2", witness_g: "x^3", C: 1, k: 7}}
+  components: [M10-IC-08]
+  exercises:
+    - id: E1
+      level: solve
+      type: multi
+      requires: [witnesses]
+      prompt: "9-mashqdagi $f(x) = x^2 + 4x + 17$ va $g(x) = x^2$. Qaysi juftliklar $f(x) = O(x^2)$ ning guvohlari? Barchasini belgilang."
+      options:
+        - {text: "$C = 22$, $k = 1$", C: 22, k: 1, correct: true}
+        - {text: "$C = 1$, $k = 1$", C: 1, k: 1}
+        - {text: "$C = 2$, $k = 17$", C: 2, k: 17, correct: true}
+        - {text: "$C = 3$, $k = 0$", C: 3, k: 0}
+      check: {kind: witness_options, f: "x^2 + 4x + 17", g: "x^2", rel: O}
+      feedback:
+        correct: "To'g'ri: $x > 1$ da $4x \\le 4x^2$, $17 \\le 17x^2$ — $22x^2$; $x > 17$ da $4x + 17 \\le x^2$. $C = 1$ hech qachon yaramaydi, $C = 3$ esa $x \\approx 1$ da buziladi."
+        incorrect: "Har bir juftni tekshiring: $x > k$ dagi BARCHA $x$ da $x^2 + 4x + 17 \\le Cx^2$ bo'lishi kerak (vidjetda sinab ko'ring)."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [not_big_o]
+      prompt: "3-misol: „$n > k$ da $n^2 \\le Cn$” farazi ziddiyatga olib keladi. Qaysi $n$ ziddiyatni ko'rsatadi?"
+      options:
+        - {text: "$n = \\max(k, C) + 1$", correct: true}
+        - {text: "$n = k$"}
+        - {text: "$n = 1$"}
+        - {text: "$n = C - 1$"}
+      feedback:
+        correct: "To'g'ri: bu $n$ uchun $n > k$, lekin $n \\le C$ buziladi."
+        incorrect: "Bizga ham $n > k$ (faraz ishlaydigan soha), ham $n > C$ kerak."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [big_o_history]
+      prompt: "S28: katta-$O$ belgisini birinchi bo'lib kim va qachon kiritgan?"
+      options:
+        - {text: "Paul Bachmann, 1892-yil, „Analytische Zahlentheorie”", correct: true}
+        - {text: "Edmund Landau, 1936-yil"}
+        - {text: "Donald Knuth, 1968-yil"}
+        - {text: "al-Xorazmiy, IX asr"}
+      feedback:
+        correct: "To'g'ri: Landau uni butun ijodida qo'llagani uchun „Landau belgisi”; Knuth informatikada ommalashtirgan va $\\Omega$, $\\Theta$ ni kiritgan."
+        incorrect: "Belgi sonlar nazariyasidan chiqqan — Bachmann kitobidan."
+  summary: "Usul: avval $|f(x)|$ ni oson baholash imkonini beruvchi $k$ ni, keyin $C$ ni tanlang ($x > 1$ da $x \\le x^2$, $1 \\le x^2$). $f$ $O(g)$ emasligi: guvohlar bor deb faraz qilib, $x = \\max(k, C) + 1$ da ziddiyat. Bachmann (1892), Landau, Knuth."
+
+M10-SEG-17:
+  objective: "Ko'phadning katta-$O$ bahosini (1-teorema) va $1 + \\dots + n$, $n!$, $\\log n!$ uchun baholarni qo'llash."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.3::Ko'phadlar funksiyalarning o'sishini baholashda"
+      - "M10-L-10.2.3::TEOREMA 1"
+      - "M10-L-10.2.3::Isbot. Uchburchak tengsizligi"
+      - "M10-L-10.2.3::Endi aniqlanish sohasi musbat butun sonlar"
+    paragraphs_after:
+      - "M10-L-10.2.3::Keyingi misolda faktorial va uning logarifmi"
+    blocks_after: [M10-L-EX-10.2-06]
+  worked_example: M10-L-EX-10.2-05
+  formulas:
+    - {latex: "x^4 + 9x^3 + 4x + 7 \\le 21x^4 \\quad (x > 1)", label: "1-teorema: C = |a₄| + … + |a₀|", check: {witness_f: "x^4 + 9x^3 + 4x + 7", witness_g: "x^4", C: 21, k: 1}}
+    - {latex: "n! \\le n^n,\\qquad \\log n! \\le n \\log n", label: "6-misol (C = k = 1)", check: {witness_f: "log(n!)", witness_g: "n log n", C: 1, k: 1}}
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [polynomial_big_o]
+      prompt: "1-teorema bo'yicha $f(x) = a_n x^n + \\dots + a_0$ uchun qaysi guvohlar olinadi?"
+      options:
+        - {text: "$C = |a_n| + |a_{n-1}| + \\dots + |a_0|$, $k = 1$", correct: true}
+        - {text: "$C = |a_n|$, $k = 1$"}
+        - {text: "$C = a_n + \\dots + a_0$ (modulsiz), $k = 0$"}
+        - {text: "$C = n$, $k = n$"}
+      feedback:
+        correct: "To'g'ri: $x > 1$ da $|a_i| x^i \\le |a_i| x^n$, uchburchak tengsizligi bilan qo'shamiz."
+        incorrect: "Faqat bosh koeffitsiyent yetmaydi: boshqa hadlar ham $x^n$ bilan baholanadi."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [polynomial_big_o]
+      prompt: "3-mashq (S45): $x^4 + 9x^3 + 4x + 7$ funksiya $O(x^4)$. 1-teorema usulida $k = 1$ bo'lganda $C$ guvoh nechaga teng?"
+      answer: 21
+      check: {kind: num_value, expr: "1 + 9 + 4 + 7"}
+      feedback:
+        correct: "To'g'ri: $x > 1$ da $x^4 + 9x^3 + 4x + 7 \\le (1 + 9 + 4 + 7)x^4 = 21x^4$."
+        incorrect: "Koeffitsiyentlar modullarini qo'shing (yo'q hadning koeffitsiyenti 0)."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [sum_factorial_bounds]
+      prompt: "Talaba: „$1 + 2 + \\dots + n$ dagi har bir had $n$ dan oshmaydi, demak yig'indi $O(n)$.” Bu to'g'rimi?"
+      answer: false
+      check: {kind: growth, f: "n(n + 1)/2", g: "n", rel: O}
+      feedback:
+        correct: "To'g'ri: hadlar soni ham $n$ ta — $n + n + \\dots + n = n^2$, ya'ni $O(n^2)$; yig'indi $n(n + 1)/2$ va u $O(n)$ emas."
+        incorrect: "5-misol: $1 + \\dots + n \\le n \\cdot n = n^2$. „Har bir had $\\le n$” ni hadlar soniga ko'paytirish kerak."
+  summary: "1-teorema: $n$-darajali ko'phad $O(x^n)$, guvohlar $C = |a_n| + \\dots + |a_0|$, $k = 1$. $1 + \\dots + n \\le n^2$; $n! \\le n^n$; $\\log n! \\le n \\log n$ (hammasi $C = k = 1$)."
+
+M10-SEG-18:
+  objective: "$n < 2^n$ dan $n = O(2^n)$ va $\\log n = O(n)$ ni chiqarish; logarifm asosi faqat o'zgarmas ko'paytuvchi ekanini va asosiy funksiyalar tartibini bilish."
+  theory:
+    paragraphs_after:
+      - "M10-L-10.2.3::Katta-$O$ belgisi algoritmning bajaradigan amallari sonini"
+    blocks_after: [M10-L-FIG-10.2.3]
+  worked_example: M10-L-EX-10.2-07
+  formulas:
+    - {latex: "\\log_b n = \\dfrac{\\log n}{\\log b} < \\dfrac{n}{\\log b} \\quad (b > 1)", label: "Asosni almashtirish (7-misol)"}
+    - {latex: "1 \\prec \\log n \\prec n \\prec n\\log n \\prec n^2 \\prec 2^n \\prec n!", label: "Asosiy funksiyalar (S30)", check: {growth_f: "n log n", growth_g: "n^2", rel: O}}
+  components: [M10-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: true_false
+      requires: [log_exp_growth]
+      prompt: "$\\log_{10} n$ funksiya $O(n)$."
+      answer: true
+      check: {kind: growth, f: "log10(n)", g: "n", rel: O}
+      feedback:
+        correct: "To'g'ri: $\\log_{10} n = \\log n / \\log 10 < n / \\log 10$; guvohlar $C = 1/\\log 10$, $k = 1$."
+        incorrect: "Asosni almashtirish formulasi: har qanday $b > 1$ uchun $\\log_b n$ — $\\log n$ ning o'zgarmas karralisi."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [log_exp_growth]
+      prompt: "Qaysi tasdiqlar to'g'ri? Barchasini belgilang."
+      options:
+        - {text: "$n$ funksiya $O(2^n)$", f: "n", g: "2^n", rel: O, correct: true}
+        - {text: "$2^n$ funksiya $O(n^{10})$", f: "2^n", g: "n^10", rel: O}
+        - {text: "$\\log n$ funksiya $O(\\sqrt n)$", f: "log n", g: "sqrt(n)", rel: O, correct: true}
+        - {text: "$n^2$ funksiya $O(n \\log n)$", f: "n^2", g: "n log n", rel: O}
+      check: {kind: growth_true_options}
+      feedback:
+        correct: "To'g'ri: ko'rsatkichli funksiya har qanday darajadan tez, logarifm har qanday musbat darajadan sekin o'sadi."
+        incorrect: "S30 qatoriga qarang: $\\log n \\prec n \\prec n \\log n \\prec n^2 \\prec 2^n$; chapdagisi o'ngdagisining katta-$O$ si, teskarisi emas."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [log_exp_growth]
+      prompt: "S30 grafigida $n!$ va $2^n$ chiziqlari kesishadi. $n! > 2^n$ bajariladigan eng kichik musbat butun $n$ ni toping."
+      answer: 4
+      check: {kind: num_least_base, claim: "n! > 2^n", var: n, from: 1, to: 40}
+      feedback:
+        correct: "To'g'ri: $3! = 6 < 8$, $4! = 24 > 16$ — va bundan keyin $n!$ har doim oldinda (7-mavzu, induksiya)."
+        incorrect: "Kichik $n$ larni sinang: $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$ va $2^n$: 2, 4, 8, 16."
+  summary: "$n < 2^n$ $\\Rightarrow$ $n = O(2^n)$, logarifmlab $\\log n = O(n)$ ($C = k = 1$). Asos faqat o'zgarmas ko'paytuvchi: $\\log_b n = \\log n / \\log b$. Tartib: $1, \\log n, n, n\\log n, n^2, 2^n, n!$ — har biri keyingisidan sekin."
+
+M10-SEG-19:
+  objective: "Logarifm darajasi, $n$ ning darajasi, ko'rsatkichli funksiyalar va faktorial orasidagi katta-$O$ munosabatlarini qo'llab, funksiyalarni o'sish bo'yicha tartiblash."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.3::LOGARIFMLAR, DARAJALAR VA KO'RSATKICHLI FUNKSIYALAR"
+      - "M10-L-10.2.3::1-teoremadan $d > c > 1$ bo'lsa"
+  worked_example: M10-L-EX-10.2-08
+  formulas:
+    - {latex: "(\\log_b n)^c = O(n^d),\\quad n^d = O(b^n),\\quad b^n = O(c^n)\\ (c > b),\\quad c^n = O(n!)", label: "Foydali solishtirishlar (S31)", check: {growth_f: "(log n)^3", growth_g: "n^(1/2)", rel: O}}
+  components: [M10-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: true_false
+      requires: [growth_hierarchy]
+      prompt: "$(\\log n)^5$ funksiya $O(\\sqrt n)$ (kichik $n$ larda $(\\log n)^5$ katta bo'lsa ham)."
+      answer: true
+      check: {kind: growth, f: "(log n)^5", g: "sqrt(n)", rel: O}
+      feedback:
+        correct: "To'g'ri: logarifmning har qanday musbat darajasi $n$ ning har qanday musbat darajasidan sekin o'sadi — faqat $k$ katta bo'ladi."
+        incorrect: "Katta-$O$ — „yetarlicha katta $x$ larda” degan tasdiq; kichik $n$ dagi qiymatlar hal qilmaydi."
+    - id: E2
+      level: solve
+      type: order_steps
+      requires: [growth_hierarchy]
+      prompt: "21-mashq (S45): funksiyalarni har biri keyingisining katta-$O$ si bo'ladigan qilib tartiblang (eng sekin o'suvchidan boshlang)."
+      steps:
+        - {text: "$1000 \\log n$", growth: "1000 log n"}
+        - {text: "$\\sqrt n$", growth: "sqrt(n)"}
+        - {text: "$n \\log n$", growth: "n log n"}
+        - {text: "$n^2 / 1\\,000\\,000$", growth: "n^2/1000000"}
+        - {text: "$2^n$", growth: "2^n"}
+        - {text: "$3^n$", growth: "3^n"}
+        - {text: "$2n!$", growth: "2 n!"}
+      feedback:
+        correct: "To'g'ri: o'zgarmas ko'paytuvchilar (1000, $10^{-6}$, 2) tartibga ta'sir qilmaydi; $2^n \\prec 3^n$, chunki asos kichik."
+        incorrect: "Avval o'zgarmas ko'paytuvchilarni tashlang, so'ng S31 qoidalari: logarifm ≺ daraja ≺ ko'rsatkichli ≺ faktorial."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [growth_hierarchy]
+      prompt: "Talaba: „$n = 10$ da $(1{,}1)^n \\approx 2{,}6$, $n^2 = 100$. Demak $(1{,}1)^n = O(n^2)$.” Xato qayerda?"
+      options:
+        - {text: "katta-$O$ katta $n$ lar haqida: $(1{,}1)^n$ oxir-oqibat har qanday ko'phaddan o'zib ketadi, shuning uchun $O(n^2)$ emas", correct: true}
+        - {text: "xato yo'q"}
+        - {text: "$(1{,}1)^n$ funksiya $O(1)$"}
+        - {text: "$n^2$ funksiya $O((1{,}1)^n)$ emas"}
+      feedback:
+        correct: "To'g'ri: S31 — „$(1{,}1)^n$ kichik $n$ larda juda sekin, lekin har qanday ko'phaddan oxir-oqibat o'zib ketadi”."
+        incorrect: "Bitta qiymatni solishtirish o'sishni ko'rsatmaydi; $n^d = O(b^n)$, teskarisi emas ($b > 1$)."
+  summary: "$(\\log_b n)^c \\prec n^d \\prec b^n \\prec c^n \\prec n!$ ($c > b > 1$, $d > 0$). O'zgarmas ko'paytuvchilar tartibni o'zgartirmaydi; kichik $n$ dagi qiymatlar aldashi mumkin."
+
+M10-SEG-20:
+  objective: "Yig'indi (2-teorema, 1-natija) va ko'paytma (3-teorema) qoidalarini bilish va algoritm tuzilishiga (ketma-ket bo'laklar, ichma-ich tsikllar) qo'llash."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.4::Ko'p algoritmlar ikki yoki undan ortiq"
+      - "M10-L-10.2.4::Faraz qilaylik, $f_1(x)$ funksiya"
+      - "M10-L-10.2.4::TEOREMA 2"
+      - "M10-L-10.2.4::Ko'pincha $f_1$ va $f_2$ uchun bahoda"
+      - "M10-L-10.2.4::NATIJA 1"
+      - "M10-L-10.2.4::Ko'paytma uchun ham shunga o'xshash"
+      - "M10-L-10.2.4::TEOREMA 3"
+      - "M10-L-10.2.4::Katta-$O$ bahosida maqsad"
+  formulas:
+    - {latex: "f_1 + f_2 = O(\\max(|g_1|, |g_2|)),\\qquad f_1 f_2 = O(g_1 g_2)", label: "2- va 3-teoremalar"}
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [sum_rule]
+      prompt: "S32: dastur ketma-ket ikki bo'lakdan iborat: $O(n)$ ishlaydigan for tsikli, so'ng $O(n \\log n)$ saralash. Butun dastur bahosi?"
+      options:
+        - {text: "$O(n \\log n)$ — yig'indida kattasi qoladi", correct: true}
+        - {text: "$O(n^2 \\log n)$"}
+        - {text: "$O(n + \\log n)$"}
+        - {text: "$O(n)$"}
+      feedback:
+        correct: "To'g'ri: 2-teorema — $O(\\max(n, n \\log n)) = O(n \\log n)$."
+        incorrect: "Ketma-ket bo'laklar qo'shiladi, ko'paytirilmaydi; yig'indida tezroq o'suvchisi qoladi."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [product_rule]
+      prompt: "Tashqi tsikl $n$ marta bajariladi, har safar ichida binar qidiruv ($O(\\log n)$) chaqiriladi. Baho?"
+      options:
+        - {text: "$O(n \\log n)$", correct: true}
+        - {text: "$O(n + \\log n)$"}
+        - {text: "$O(\\log n)$"}
+        - {text: "$O(n^2)$"}
+      feedback:
+        correct: "To'g'ri: ichma-ich tsikllar — ko'paytma, 3-teorema: $O(n) \\cdot O(\\log n) = O(n \\log n)$."
+        incorrect: "Ichki ish har bir tashqi qadamda takrorlanadi — baholar ko'paytiriladi."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [sum_rule, product_rule]
+      prompt: "$f(n) = 4n^3 + n^2 \\log n$ uchun eng yaxshi (eng sekin o'suvchi sodda) baho qaysi?"
+      options:
+        - {text: "$O(n^3)$", f: "4n^3 + n^2 log n", g: "n^3", rel: Theta, correct: true}
+        - {text: "$O(n^2 \\log n)$", f: "4n^3 + n^2 log n", g: "n^2 log n", rel: Theta}
+        - {text: "$O(n^3 \\log n)$", f: "4n^3 + n^2 log n", g: "n^3 log n", rel: Theta}
+        - {text: "$O(n^5 \\log n)$", f: "4n^3 + n^2 log n", g: "n^5 log n", rel: Theta}
+      check: {kind: growth_true_options}
+      feedback:
+        correct: "To'g'ri: $n^2 \\log n = O(n^3)$ ($\\log n \\le n$), yig'indida kattasi — $n^3$. $O(n^3 \\log n)$ ham rost, lekin aniq emas."
+        incorrect: "Har bir qo'shiluvchini baholang va kattasini oling; ortiqcha $\\log n$ ko'paytuvchi bahoni yomonlashtiradi."
+  summary: "Yig'indi: $O(g_1) + O(g_2) = O(\\max(|g_1|, |g_2|))$ — ketma-ket bo'laklarda kattasi qoladi. Ko'paytma: $O(g_1) \\cdot O(g_2) = O(g_1 g_2)$ — ichma-ich tsikllar. Maqsad — eng sodda va eng sekin o'suvchi $g$."
+
+M10-SEG-21:
+  objective: "2- va 3-teoremalarni ketma-ket qo'llab, murakkab ifodaning katta-$O$ bahosini topish."
+  theory:
+    blocks_after: [M10-L-EX-10.2-10]
+  worked_example: M10-L-EX-10.2-09
+  formulas:
+    - {latex: "3n\\log(n!) + (n^2 + 3)\\log n = O(n^2 \\log n)", label: "9-misol", check: {growth_f: "3n log(n!) + (n^2 + 3) log n", growth_g: "n^2 log n", rel: Theta}}
+    - {latex: "(x + 1)\\log(x^2 + 1) + 3x^2 = O(x^2)", label: "10-misol", check: {growth_f: "(x + 1) log(x^2 + 1) + 3x^2", growth_g: "x^2", rel: Theta}}
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [combined_estimates]
+      prompt: "9-misolda $3n \\log(n!)$ ning bahosi $O(n) \\cdot O(n \\log n)$ dan olinadi. Bu qaysi teorema?"
+      options:
+        - {text: "3-teorema (ko'paytma)", correct: true}
+        - {text: "2-teorema (yig'indi)"}
+        - {text: "1-teorema (ko'phad)"}
+        - {text: "4-teorema (ko'phad tartibi)"}
+      feedback:
+        correct: "To'g'ri: ikki bahoning ko'paytmasi — $O(n^2 \\log n)$."
+        incorrect: "Ifodada ko'paytuvchilar ($3n$ va $\\log n!$) ko'paytirilmoqda."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [combined_estimates]
+      prompt: "$f(n) = (n^2 + 8)(n + 1) + n \\log(n!)$ uchun eng yaxshi katta-$O$ baho qaysi?"
+      options:
+        - {text: "$O(n^3)$", f: "(n^2 + 8)(n + 1) + n log(n!)", g: "n^3", rel: Theta, correct: true}
+        - {text: "$O(n^2 \\log n)$", f: "(n^2 + 8)(n + 1) + n log(n!)", g: "n^2 log n", rel: Theta}
+        - {text: "$O(n^3 \\log n)$", f: "(n^2 + 8)(n + 1) + n log(n!)", g: "n^3 log n", rel: Theta}
+        - {text: "$O(n^2)$", f: "(n^2 + 8)(n + 1) + n log(n!)", g: "n^2", rel: Theta}
+      check: {kind: growth_true_options}
+      feedback:
+        correct: "To'g'ri: $(n^2 + 8)(n + 1) = O(n^2) \\cdot O(n) = O(n^3)$; $n \\log n! = O(n) \\cdot O(n \\log n) = O(n^2 \\log n)$; kattasi $n^3$."
+        incorrect: "Har bir qo'shiluvchini 3-teorema bilan baholang, so'ng 2-teorema bilan kattasini oling: $n^2 \\log n \\prec n^3$."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [product_rule]
+      prompt: "Talaba: „$n^2 = O(n^2)$ va $\\log n = O(\\log n)$, demak $n^2 \\log n = O(n^2 + \\log n)$.” Bu to'g'rimi?"
+      answer: false
+      check: {kind: growth, f: "n^2 log n", g: "n^2 + log n", rel: O}
+      feedback:
+        correct: "To'g'ri: ko'paytmada baholar ko'paytiriladi — $O(n^2 \\log n)$; $n^2 + \\log n = \\Theta(n^2)$, $n^2 \\log n$ esa undan tez o'sadi."
+        incorrect: "3-teorema: $f_1 f_2 = O(g_1 g_2)$. Yig'indini ko'paytmaga ishlatish — tipik xato."
+  summary: "Murakkab ifoda: har bir ko'paytmani 3-teorema, so'ng yig'indini 2-teorema bilan baholang; kattasi qoladi. 9-misol: $O(n^2 \\log n)$; 10-misol: $O(x^2)$ ($x \\log x \\le x^2$)."
+
+M10-SEG-22:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: guvohlarni topish, katta-O munosabatini tekshirish, murakkab ifoda bahosi, funksiyalarni tartiblash, kasr ifodaning darajasi (faqat video)."
+
+M10-SEG-23:
+  objective: "Katta-Omega ta'rifini bilish (quyi chegara), $f = \\Omega(g) \\iff g = O(f)$ ni qo'llash va guvohlarni topish."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.5::Katta-$O$ belgisi funksiya o'sishi uchun faqat"
+    blocks: [M10-L-DEF-10.2-02]
+    paragraphs_after:
+      - "M10-L-10.2.5::$f(x)$ funksiya $\\Omega(g(x))$ bo'ladi faqat va faqat"
+  worked_example: M10-L-EX-10.2-11
+  formulas:
+    - {latex: "|f(x)| \\ge C\\,|g(x)| \\quad (x > k)", label: "Katta-Omega (2-ta'rif)"}
+    - {latex: "8x^3 + 5x^2 + 7 \\ge 8x^3", label: "11-misol: C = 8, k = 1", check: {witness_f: "8x^3 + 5x^2 + 7", witness_g: "x^3", C: 8, k: 1, rel: Omega}}
+  components: [M10-IC-08]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [big_omega]
+      prompt: "$f(x) = \\Omega(g(x))$ nimani bildiradi?"
+      options:
+        - {text: "yetarlicha katta $x$ larda $|f(x)| \\ge C|g(x)|$: $f$ $g$ dan sekin o'smaydi (quyi chegara)", correct: true}
+        - {text: "$f$ funksiya $O(g)$ emas"}
+        - {text: "$|f(x)| \\le C|g(x)|$ barcha $x$ larda"}
+        - {text: "$f$ va $g$ teng"}
+      feedback:
+        correct: "To'g'ri: $\\Omega$ — quyi chegara; $\\Omega$ ni „$O$ emas” deb tushunish tipik xato."
+        incorrect: "2-ta'rifda tengsizlik belgisi teskari: $|f(x)| \\ge C|g(x)|$, $x > k$."
+    - id: E2
+      level: solve
+      type: multi
+      requires: [big_omega]
+      prompt: "$f(x) = 4x^2 - 3x + 1$ funksiya $\\Omega(x^2)$. Qaysi juftliklar guvoh bo'ladi ($x > k$ da $f(x) \\ge Cx^2$)? Barchasini belgilang."
+      options:
+        - {text: "$C = 4$, $k = 1$", C: 4, k: 1}
+        - {text: "$C = 1$, $k = 1$", C: 1, k: 1, correct: true}
+        - {text: "$C = 3$, $k = 1$", C: 3, k: 1}
+        - {text: "$C = 3$, $k = 3$", C: 3, k: 3, correct: true}
+      check: {kind: witness_options, f: "4x^2 - 3x + 1", g: "x^2", rel: Omega}
+      feedback:
+        correct: "To'g'ri: $C = 1$: $3x^2 - 3x + 1 > 0$ har doim; $C = 3$: $x^2 - 3x + 1 \\ge 0 \\iff x \\ge 2{,}62\\ldots$, shuning uchun $k = 3$ kerak; $C = 4$ hech qachon ($-3x + 1 < 0$)."
+        incorrect: "$f(x) - Cx^2 \\ge 0$ ni har bir $C$ uchun yeching; bosh koeffitsiyent 4 bo'lsa ham, $C = 4$ manfiy had tufayli yaramaydi."
+    - id: E3
+      level: apply
+      type: true_false
+      requires: [big_omega]
+      prompt: "11-misoldan: $x^3$ funksiya $O(8x^3 + 5x^2 + 7)$, guvohlar $C = 1/8$, $k = 1$."
+      answer: true
+      check: {kind: witness, f: "x^3", g: "8x^3 + 5x^2 + 7", C: 0.125, k: 1, rel: O}
+      feedback:
+        correct: "To'g'ri: $f \\ge 8x^3 \\iff x^3 \\le \\frac18 f$ — $f = \\Omega(g) \\iff g = O(f)$, guvoh $1/C$."
+        incorrect: "$|f| \\ge C|g| \\iff |g| \\le (1/C)|f|$: Omega guvohidan katta-$O$ guvohi olinadi."
+  summary: "$f(x) = \\Omega(g(x))$: shunday musbat $C$, $k$ bor-ki, $x > k$ da $|f(x)| \\ge C|g(x)|$ — quyi chegara. $f = \\Omega(g) \\iff g = O(f)$ (guvoh $1/C$). 11-misol: $8x^3 + 5x^2 + 7 = \\Omega(x^3)$, $C = 8$, $k = 1$."
+
+M10-SEG-24:
+  objective: "Katta-Teta ta'rifini (ham $O$, ham $\\Omega$) bilish va $C_1|g| \\le |f| \\le C_2|g|$ guvohlarini topish; funksiyani tartibi bo'yicha sinflash."
+  theory:
+    blocks: [M10-L-DEF-10.2-03]
+    paragraphs_after:
+      - "M10-L-10.2.5::Eslatma. $f(x)$ funksiya $\\Theta(g(x))$ bo'ladi faqat va faqat"
+  formulas:
+    - {latex: "C_1|g(x)| \\le |f(x)| \\le C_2|g(x)| \\quad (x > k)", label: "Katta-Teta (3-ta'rif, eslatma)"}
+  slides_note: "S38 dagi misol ($1 + \\dots + n$ uchun $\\Theta(n^2)$, ma'ruzaning 12-misoli) ma'ruzada va slaydda bor; LMS mashqlarida u ishlatilmaydi (yakuniy test bilan bog'liq)."
+  components: [M10-IC-08]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [big_theta]
+      prompt: "$f(x) = \\Theta(g(x))$ qachon bo'ladi?"
+      options:
+        - {text: "$f(x) = O(g(x))$ va $f(x) = \\Omega(g(x))$ bo'lganda", correct: true}
+        - {text: "faqat $f(x) = O(g(x))$ bo'lganda"}
+        - {text: "$f(x) = g(x)$ bo'lganda"}
+        - {text: "$f(x) = O(g(x))$, lekin $g(x)$ funksiya $O(f(x))$ emas bo'lganda"}
+      feedback:
+        correct: "To'g'ri: bunda $f$ va $g$ bir xil tartibli; teng kuchli sharti — $f = O(g)$ va $g = O(f)$."
+        incorrect: "Θ — ham yuqori, ham quyi chegara."
+    - id: E2
+      level: solve
+      type: multi
+      requires: [big_theta, witnesses]
+      prompt: "$f(n) = 2n^2 + 3n = \\Theta(n^2)$. Yuqori chegara $f(n) \\le C_2 n^2$ ($n > 1$) uchun qaysi $C_2$ yaraydi? Barchasini belgilang."
+      options:
+        - {text: "$C_2 = 2$", C: 2, k: 1}
+        - {text: "$C_2 = 3$", C: 3, k: 1}
+        - {text: "$C_2 = 5$", C: 5, k: 1, correct: true}
+        - {text: "$C_2 = 6$", C: 6, k: 1, correct: true}
+      check: {kind: witness_options, f: "2n^2 + 3n", g: "n^2", rel: O}
+      feedback:
+        correct: "To'g'ri: $n > 1$ da $3n \\le 3n^2$, shuning uchun $f \\le 5n^2$; $C_2 = 3$ esa $n < 3$ da buziladi. Quyi chegara: $C_1 = 2$."
+        incorrect: "$2n^2 + 3n \\le C_2 n^2 \\iff 3n \\le (C_2 - 2)n^2 \\iff n \\ge 3/(C_2 - 2)$ — bu $n > 1$ da bajarilishi kerak."
+    - id: E3
+      level: transfer
+      type: classify
+      requires: [big_theta]
+      prompt: "Har bir funksiyani tartibi bo'yicha sinflang."
+      categories: ["Θ(n)", "Θ(n log n)", "Θ(n²)"]
+      items:
+        - {text: "$3n + \\log n$", f: "3n + log n", answer: "Θ(n)"}
+        - {text: "$n \\log(n^2)$", f: "n log(n^2)", answer: "Θ(n log n)"}
+        - {text: "$(n + 1)^2 / 4$", f: "(n + 1)^2/4", answer: "Θ(n²)"}
+        - {text: "$n \\log n + 100n$", f: "n log n + 100n", answer: "Θ(n log n)"}
+      check: {kind: theta_items, map: {"Θ(n)": "n", "Θ(n log n)": "n log n", "Θ(n²)": "n^2"}}
+      feedback:
+        correct: "To'g'ri: $\\log(n^2) = 2\\log n$ — o'zgarmas ko'paytuvchi; $100n \\prec n \\log n$; $(n + 1)^2/4$ — ikkinchi darajali ko'phad."
+        incorrect: "O'zgarmas ko'paytuvchilarni tashlang va eng tez o'suvchi qo'shiluvchini qoldiring."
+  summary: "$f = \\Theta(g)$: ham $O(g)$, ham $\\Omega(g)$, ya'ni $x > k$ da $C_1|g| \\le |f| \\le C_2|g|$; $f$ ning tartibi $g$. Teng kuchli: $f = O(g)$ va $g = O(f)$."
+
+M10-SEG-25:
+  objective: "Ko'phadning tartibi bosh had darajasi ekanini (4-teorema) qo'llash va $\\Theta$ guvohlarini topish."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.5::Odatda funksiyaning o'sish tartibini baholash"
+      - "M10-L-10.2.5::TEOREMA 4"
+      - "M10-L-10.2.5::Isbot. 1-teoremaga ko'ra"
+    blocks_after: [M10-L-EX-10.2-14]
+  worked_example: M10-L-EX-10.2-13
+  formulas:
+    - {latex: "a_n x^n + \\dots + a_0 = \\Theta(x^n)\\quad (a_n \\ne 0)", label: "4-teorema", check: {growth_f: "-x^99 + 40001x^98 + 100003x", growth_g: "x^99", rel: Theta}}
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [polynomial_order]
+      prompt: "$f(x) = -2x^7 + 900x^6 + 5$ funksiya $\\Theta(x^d)$. $d$ ni toping."
+      answer: 7
+      check: {kind: growth_min_power, f: "-2x^7 + 900x^6 + 5"}
+      feedback:
+        correct: "To'g'ri: 4-teorema — tartibni bosh had belgilaydi, koeffitsiyentlar va ishoralar emas."
+        incorrect: "Eng yuqori darajali hadni toping ($a_n \\ne 0$)."
+    - id: E2
+      level: solve
+      type: multi
+      requires: [polynomial_order, big_omega]
+      prompt: "25-mashq (S45): $5n^3 - 2n^2 + 7 = \\Theta(n^3)$. Quyi chegara $f(n) \\ge C_1 n^3$ ($n > 1$) uchun qaysi $C_1$ yaraydi? Barchasini belgilang."
+      options:
+        - {text: "$C_1 = 3$", C: 3, k: 1, correct: true}
+        - {text: "$C_1 = 4$", C: 4, k: 1, correct: true}
+        - {text: "$C_1 = 5$", C: 5, k: 1}
+        - {text: "$C_1 = 6$", C: 6, k: 1}
+      check: {kind: witness_options, f: "5n^3 - 2n^2 + 7", g: "n^3", rel: Omega}
+      feedback:
+        correct: "To'g'ri: $C_1 = 3$: $2n^3 - 2n^2 + 7 > 0$; $C_1 = 4$: $n^3 - 2n^2 + 7 > 0$ (minimumi $n = 4/3$ da musbat); $C_1 = 5$: $7 \\ge 2n^2$ katta $n$ da buziladi. Yuqori: $C_2 = 12$."
+        incorrect: "$f(n) - C_1 n^3 \\ge 0$ ni tekshiring; $C_1 = 5$ (bosh koeffitsiyent) manfiy $-2n^2$ tufayli yaramaydi."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [polynomial_order]
+      prompt: "Talaba: „$x^{19} - 18x^4 - 10\\,112$ da manfiy hadlar bor, ular $x^{19}$ ni „yeydi”, shuning uchun tartib $x^4$.” Xato qayerda?"
+      options:
+        - {text: "katta $x$ da $x^{19}$ barcha kichik hadlardan ustun: 4-teorema bo'yicha tartib $x^{19}$", correct: true}
+        - {text: "xato yo'q, tartib $x^4$"}
+        - {text: "tartib $x^{19} - 18x^4$"}
+        - {text: "manfiy qiymatli funksiyaning tartibi bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri (14-misol): $x > k$ da kichik hadlar yig'indisi $\\le \\frac{|a_n|}{2}x^n$, shuning uchun $|f| \\ge \\frac12 x^{19}$."
+        incorrect: "4-teorema isbotiga qarang: yetarlicha katta $x$ da $|f(x)| \\ge \\frac{|a_n|}{2}x^n$."
+  summary: "4-teorema: $a_n \\ne 0$ bo'lsa, $a_n x^n + \\dots + a_0 = \\Theta(x^n)$. Quyi chegara isboti: $x > k$ da kichik hadlar $\\le \\frac{|a_n|}{2}x^n$. $3x^2 + 8x\\log x = \\Theta(x^2)$ (13-misol)."
+
+M10-SEG-26:
+  objective: "$O$, $\\Omega$, $\\Theta$ dan qaysi birini qachon ishlatishni bilish; „$O$ ni $\\Theta$ ma'nosida” ishlatish odatini tanish."
+  theory:
+    paragraphs:
+      - "M10-L-10.2.5::Bu bo'limning katta qismi katta-$O$ ga"
+      - "M10-L-10.2.5::Eslatma. Knuth ta'kidlaganidek"
+      - "M10-L-10.2.5::DONALD E. KNUTH"
+      - "M10-L-10.2.5::Knuth Miluokida o'sgan"
+  slides_note: "S40 dagi jadval ($O \\approx \\le$, $\\Omega \\approx \\ge$, $\\Theta \\approx \\approx$) faqat slaydda. Knuth biografiyasi ma'ruzadan olindi; portret fayli yo'q (M10-GAP-01)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [notation_choice]
+      prompt: "S40 jadvali: qaysi belgi „aniq tartib” ni bildiradi?"
+      options:
+        - {text: "$\\Theta$", correct: true}
+        - {text: "$O$"}
+        - {text: "$\\Omega$"}
+        - {text: "uchalasi ham"}
+      feedback:
+        correct: "To'g'ri: $O$ — yuqori, $\\Omega$ — quyi chegara, $\\Theta$ — ikkalasi, ya'ni aniq tartib."
+        incorrect: "Aniq tartib uchun ham yuqori, ham quyi chegara kerak."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [notation_choice]
+      prompt: "Kitobda „pufakchali saralash $O(n^2)$ amal bajaradi” deyilgan. Qaysi xulosa qat'iy to'g'ri?"
+      options:
+        - {text: "amallar soni $n^2$ ning biror karralisidan oshmaydi; $O(n^3)$ deyish ham rost bo'lardi", correct: true}
+        - {text: "amallar soni aniq $n^2$"}
+        - {text: "amallar soni kamida $n^2$"}
+        - {text: "algoritm $O(n)$ emasligi isbotlangan"}
+      feedback:
+        correct: "To'g'ri: $O$ faqat yuqori chegara. Aniq tartibni aytish uchun $\\Theta(n^2)$ yoziladi (taqqoslashlar $n(n - 1)/2$)."
+        incorrect: "Knuth eslatmasi: ko'pchilik $O$ ni $\\Theta$ ma'nosida ishlatadi, lekin ta'rif bo'yicha $O$ — faqat yuqoridan baho."
+    - id: E3
+      level: transfer
+      type: classify
+      requires: [notation_choice]
+      prompt: "$f(n) = 3n^2 + n$. Har bir tasdiq rostmi?"
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$f(n) = O(n^3)$", f: "3n^2 + n", g: "n^3", rel: O, answer: "rost"}
+        - {text: "$f(n) = \\Theta(n^3)$", f: "3n^2 + n", g: "n^3", rel: Theta, answer: "yolg'on"}
+        - {text: "$f(n) = \\Omega(n)$", f: "3n^2 + n", g: "n", rel: Omega, answer: "rost"}
+        - {text: "$f(n) = \\Theta(n^2)$", f: "3n^2 + n", g: "n^2", rel: Theta, answer: "rost"}
+      check: {kind: growth_items}
+      feedback:
+        correct: "To'g'ri: $O(n^3)$ va $\\Omega(n)$ — rost, lekin bo'sh baholar; aniq tartib — $\\Theta(n^2)$."
+        incorrect: "$\\Theta(n^3)$ uchun $\\Omega(n^3)$ ham kerak edi — $3n^2 + n \\ge Cn^3$ katta $n$ da buziladi."
+  summary: "$f = O(g)$ — $f \\lesssim g$, $f = \\Omega(g)$ — $f \\gtrsim g$, $f = \\Theta(g)$ — $f \\approx g$ (o'zgarmas ko'paytuvchigacha). Ko'p mualliflar $O$ ni $\\Theta$ o'rnida ishlatadi; aniq tartib kerak bo'lsa — $\\Theta$."
+
+M10-SEG-27:
+  objective: "Murakkablik bahosini amaliy vaqtga aylantirish: $n$ ma'lumot va sekundiga amallar soni bo'yicha vaqtni hisoblash."
+  theory: {}
+  slides_note: "S41 jadvali ($n = 10^6$, $10^9$ amal/soniya) va pufakchali / birlashtirish saralashi keysi faqat slaydda; ma'ruzada bu misol yo'q."
+  components: [M10-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [practical_complexity]
+      prompt: "S41: $n = 10^6$ yozuv, kompyuter sekundiga $10^9$ amal bajaradi. $\\Theta(n^2)$ algoritm taxminan qancha ishlaydi?"
+      options:
+        - {text: "$10^3$ soniya ≈ 17 daqiqa", correct: true}
+        - {text: "0,001 soniya"}
+        - {text: "0,02 soniya"}
+        - {text: "koinot yoshidan ko'p"}
+      feedback:
+        correct: "To'g'ri: $10^{12} / 10^9 = 1000$ soniya — chorak soatdan ko'p."
+        incorrect: "Amallar soni $n^2 = 10^{12}$; uni tezlikka bo'ling."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [practical_complexity]
+      prompt: "$n = 2^{20}$ ($\\approx 10^6$) da $n \\log_2 n$ amalli algoritm nechta amal bajaradi?"
+      answer: 20971520
+      check: {kind: num_value, expr: "2^20 * 20"}
+      feedback:
+        correct: "To'g'ri: $2^{20} \\cdot 20 \\approx 2 \\cdot 10^7$ — $10^9$ amal/soniyada 0,02 soniya (S41)."
+        incorrect: "$\\log_2 2^{20} = 20$; $2^{20} = 1\\,048\\,576$."
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [practical_complexity]
+      prompt: "Algoritm $\\Theta(n^2)$ dan $\\Theta(n \\log n)$ ga o'tsa, $n$ marta / $\\log_2 n$ marta tezlashadi. $n = 2^{16} = 65\\,536$ uchun bu necha marta?"
+      answer: 4096
+      check: {kind: num_value, expr: "2^16 / 16"}
+      feedback:
+        correct: "To'g'ri: $n^2 / (n \\log n) = n / \\log n = 65\\,536 / 16 = 4096$. $n = 10^6$ da bu ≈ 50 000 (S41)."
+        incorrect: "$n^2 / (n \\log_2 n) = n / \\log_2 n$ va $\\log_2 2^{16} = 16$."
+  summary: "Vaqt ≈ amallar soni / tezlik. $n = 10^6$, $10^9$ amal/s: $\\log n$ — $2 \\cdot 10^{-8}$ s, $n$ — 0,001 s, $n \\log n$ — 0,02 s, $n^2$ — 17 daqiqa, $2^n$ — koinot yoshidan ko'p. Yaxshiroq algoritm apparatdan ko'ra ko'proq yutuq beradi."
+
+M10-SEG-28:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: katta-Ω guvohlari, katta-Θ guvohlari, tartibni aniqlash, ikki algoritmni solishtirish, ko'rsatkichli funksiyalar (faqat video)."
+
+M10-SEG-29:
+  objective: "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari."
+  theory: {}
+  slides_note: "S44 (xulosa) va S45 (mustaqil ish) — slayd asosida. S46 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 10.1.6 va 10.2.6 mashqlari — mustaqil ish uchun."
+  components: [M10-IC-01, M10-IC-07]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [growth_hierarchy]
+      prompt: "S44: qaysi qator funksiyalarni o'sish bo'yicha to'g'ri tartiblaydi?"
+      options:
+        - {text: "$1 \\prec \\log n \\prec n \\prec n\\log n \\prec n^2 \\prec 2^n \\prec n!$", correct: true}
+        - {text: "$1 \\prec n \\prec \\log n \\prec n\\log n \\prec n^2 \\prec n! \\prec 2^n$"}
+        - {text: "$\\log n \\prec 1 \\prec n \\prec n^2 \\prec n\\log n \\prec 2^n \\prec n!$"}
+        - {text: "$1 \\prec \\log n \\prec n\\log n \\prec n \\prec 2^n \\prec n^2 \\prec n!$"}
+      feedback:
+        correct: "To'g'ri: har biri keyingisidan sekin — nisbat nolga intiladi."
+        incorrect: "Logarifm $n$ dan sekin; ko'rsatkichli funksiya ko'phaddan, faktorial esa ko'rsatkichlidan tez."
+    - id: E2
+      level: apply
+      type: true_false
+      requires: [witnesses]
+      prompt: "4-mashq (S45): $2^x + 17 = O(3^x)$, guvohlar $C = 18$, $k = 0$."
+      answer: true
+      check: {kind: witness, f: "2^x + 17", g: "3^x", C: 18, k: 0, rel: O}
+      feedback:
+        correct: "To'g'ri: $x > 0$ da $2^x \\le 3^x$ va $17 \\le 17 \\cdot 3^x$, demak $2^x + 17 \\le 18 \\cdot 3^x$."
+        incorrect: "Har bir qo'shiluvchini alohida $3^x$ bilan baholang ($x > 0$ da $3^x > 1$)."
+    - id: E3
+      level: solve
+      type: multi
+      requires: [witnesses]
+      prompt: "5-mashq: $(x^2 + 1)/(x + 1) = O(x)$. Qaysi juftliklar guvoh? Barchasini belgilang."
+      options:
+        - {text: "$C = 1$, $k = 1$", C: 1, k: 1, correct: true}
+        - {text: "$C = 1$, $k = 0$", C: 1, k: 0}
+        - {text: "$C = 2$, $k = 0$", C: 2, k: 0}
+        - {text: "$C = 2$, $k = 1$", C: 2, k: 1, correct: true}
+      check: {kind: witness_options, f: "(x^2 + 1)/(x + 1)", g: "x", rel: O}
+      feedback:
+        correct: "To'g'ri: $\\frac{x^2 + 1}{x + 1} \\le x \\iff x^2 + 1 \\le x^2 + x \\iff x \\ge 1$. $x$ nolga yaqin bo'lsa, chap tomon $\\approx 1$, $Cx \\approx 0$ — $k = 0$ yaramaydi."
+        incorrect: "Tengsizlikni $x + 1 > 0$ ga ko'paytirib yeching va $x \\to 0^+$ holatini tekshiring."
+  summary: "Algoritm — 7 xususiyatli chekli ko'rsatmalar; qidiruv: chiziqli ($n$), binar ($\\approx \\log_2 n$); saralash: $n(n - 1)/2$ tagacha taqqoslash; ochko'z — doim ham optimal emas; to'xtash muammosi yechimsiz. $O$ — yuqori, $\\Omega$ — quyi, $\\Theta$ — aniq tartib; ko'phad — bosh had darajasi; yig'indida kattasi, ko'paytmada ko'paytma."

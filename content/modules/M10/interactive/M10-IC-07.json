@@ -1,0 +1,81 @@
+{
+  "id": "M10-IC-07",
+  "type": "growth-lab",
+  "title": "O'sish laboratoriyasi: grafik va amaliy vaqt",
+  "purpose": "Funksiyalarni „;” bilan kiriting (log — 2 asosli). Grafik logarifmik masshtabda; jadval tanlangan n dagi qiymatni va sekundiga berilgan amal tezligida ketadigan vaqtni ko'rsatadi.",
+  "config": {
+    "functions": [
+      "1",
+      "log n",
+      "n",
+      "n log n",
+      "n^2",
+      "2^n",
+      "n!"
+    ],
+    "n_max": 8,
+    "n": 16,
+    "ops_per_second": "1e9",
+    "presets": [
+      {
+        "label": "S30: asosiy funksiyalar",
+        "functions": [
+          "1",
+          "log n",
+          "n",
+          "n log n",
+          "n^2",
+          "2^n",
+          "n!"
+        ],
+        "n_max": 8,
+        "n": 16,
+        "expect_increasing": true
+      },
+      {
+        "label": "S25: 100n² + 17n + 4 va n³",
+        "functions": [
+          "100n^2 + 17n + 4",
+          "n^3"
+        ],
+        "n_max": 200,
+        "n": 10000
+      },
+      {
+        "label": "8-misol: oltita funksiya",
+        "functions": [
+          "(log n)^2",
+          "8sqrt(n)",
+          "2n log n",
+          "n^2",
+          "1.1^n",
+          "n!"
+        ],
+        "n_max": 60,
+        "n": 1000,
+        "expect_increasing": true
+      },
+      {
+        "label": "S41: n = 10⁶ ma'lumot",
+        "functions": [
+          "log n",
+          "n",
+          "n log n",
+          "n^2",
+          "2^n"
+        ],
+        "n_max": 40,
+        "n": 1000000,
+        "expect_increasing": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S25",
+    "M10-S30",
+    "M10-S31",
+    "M10-S41",
+    "M10-L-EX-10.2-08",
+    "M10-L-FIG-10.2.3"
+  ]
+}

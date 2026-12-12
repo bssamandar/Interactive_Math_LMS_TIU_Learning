@@ -1,0 +1,2789 @@
+{
+  "module": "M10",
+  "lessons": [
+    {
+      "id": "M10-ML-01",
+      "segment_id": "M10-SEG-01",
+      "order": 1,
+      "title": "Kirish: algoritmlar hamma joyda",
+      "video_only": false,
+      "objective": "Algoritmlar kundalik texnologiyalarda qayerda ishlashini ko'rish va mavzu rejasini bilish.",
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "concepts": [
+        "algorithms_everywhere"
+      ],
+      "slide_range": [
+        "M10-S01",
+        "M10-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-CH10",
+              "origin": "lecture_verbatim",
+              "markdown": "**A**lgoritm — muammoni hal qiluvchi aniq ko’rsatmalarning chekli ketma-ketligi. Ushbu mavzuda qidiruv, saralash, satrlarni moslashtirish va ochko’z algoritmlarni, to’xtash muammosini, so’ngra algoritmlar samaradorligini baholash tili — katta-$O$, katta-$\\Omega$ va katta-$\\Theta$ belgilarini o’rganamiz."
+            },
+            {
+              "ref": "M10-L-CH10",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’plab muammolarni umumiy muammolarning maxsus holatlari sifatida qarash orqali hal qilish mumkin. Masalan, 101, 12, 144, 212, 98 ketma-ketligidagi eng katta butun sonni topish muammosini ko’rib chiqaylik. Bu butun sonlar ketma-ketligidan eng katta butun sonni topish muammosining o’ziga xos holatidir. Ushbu umumiy muammoni hal qilish uchun biz algoritmni keltirishimiz kerak, u ushbu umumiy muammoni hal qilishda foydalaniladigan qadamlar ketma-ketligini belgilab beradi. Ushbu fanda biz ko’plab turli xil muammolarni hal qilish uchun algoritmlarni o’rganamiz. Masalan, ushbu mavzuda biz kompyuter fanidagi eng muhim ikkita muammo uchun algoritmlarni kiritamiz: ro’yxatdan elementni qidirish va ro’yxatni uning elementlari o’sib boruvchi, kamayuvchi yoki alifbo tartibida kabi belgilangan tartibda joylashishi uchun saralash. Fanning keyingi mavzularida biz ikkita butun sonning eng katta umumiy bo’luvchisini topadigan, chekli to’plamning barcha tartiblarini yaratadigan, tarmoqdagi tugunlar o’rtasidagi eng qisqa yo’lni topadigan va boshqa ko’plab muammolarni hal qiladigan algoritmlarni ishlab chiqamiz."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Diskret matematikada yuzaga keladigan ko’plab umumiy muammolar sinflari mavjud. Masalan: berilgan butun sonlar ketma-ketligidan eng kattasini topish; berilgan to’plamning barcha to’plamosti qismlarini ro’yxatlash; berilgan butun sonlar to’plamini o’sib borish tartibida joylashtirish; berilgan tarmoqda ikkita tugun orasidagi eng qisqa yo’lni topish. Bunday muammoga duch kelganda, birinchi navbatda muammoni matematik kontekstga o’zgartiradigan modelni qurish kerak. Bunday modellarda foydalaniladigan diskret tuzilmalarga to’plamlar, ketma-ketliklar va funksiyalar — 8- va 9-mavzularda muhokama qilingan tuzilmalar — shuningdek, o’rinlashtirishlar, munosabatlar, graflar, daraxtlar, tarmoqlar va chekli avtomatlar kabi boshqa tuzilmalar — keyingi mavzularda muhokama qilinadigan tushunchalar kiradi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M10-S01.png"
+            },
+            {
+              "id": "M10-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M10-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M10-S03.png"
+            },
+            {
+              "id": "M10-S04",
+              "title": "Algoritmlar hamma joyda",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M10-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-01-E1",
+            "M10-ML-01-E2",
+            "M10-ML-01-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Algoritm — muammoni hal qiluvchi aniq ko'rsatmalar ketma-ketligi. Navigator, kontaktlar, antivirus, kassa — hammasi algoritm. Bir xil masalada algoritm tanlovi ming va million marta farq qilishi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S04 dagi misollar (navigator, kontaktlar, antivirus, kassa) va „10⁶ ta nom” savoli faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M10-ML-02",
+      "segment_id": "M10-SEG-02",
+      "order": 2,
+      "title": "Algoritm nima? Al-Xorazmiy",
+      "video_only": false,
+      "objective": "Algoritm ta'rifini, so'zning al-Xorazmiy nomidan kelib chiqqanini va psevdokod nima uchun kerakligini bilish.",
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "concepts": [
+        "algorithm_def",
+        "pseudocode"
+      ],
+      "slide_range": [
+        "M10-S05",
+        "M10-S06"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Tegishli matematik modelni o’rnatish yechimning faqat bir qismidir. Yechimni yakunlash uchun model yordamida umumiy muammoni hal qiladigan usul kerak. Ideal holda, kerakli javobga olib keladigan qadamlar ketma-ketligiga rioya qiluvchi jarayon talab qilinadi. Bunday qadamlar ketma-ketligi **algoritm** deb ataladi."
+            },
+            {
+              "ref": "M10-L-DEF-10.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> *Algoritm* – bu hisoblashni amalga oshirish yoki muammoni hal qilish uchun aniq ko’rsatmalarning chekli ketma-ketligidir.\n>"
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Algoritm* atamasi to’qqizinchi asr matematigi *al-Xorazmiy* ismining buzib talaffuz qilinishidan kelib chiqqan bo’lib, uning hind raqamlari haqidagi kitobi zamonaviy o’nlik sanoq sistemasining asosi hisoblanadi. Dastlab, *algorizm* so’zi o’nlik sanoq sistemasi yordamida arifmetik amallarni bajarish qoidalari uchun ishlatilgan. *Algorizm* o’n sakkizinchi asrga kelib *algoritm* so’ziga aylandi. Hisoblash mashinalariga bo’lgan qiziqishning ortishi bilan algoritm tushunchasiga nafaqat arifmetik amallarni bajarish jarayonlarini, balki muammolarni hal qilish uchun barcha aniq jarayonlarni o’z ichiga oluvchi umumiyroq ma’no berildi. (Butun sonlar ustida arifmetik amallarni bajarish algoritmlarini sonlar nazariyasi mavzularida muhokama qilamiz.)"
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**ABU JA’FAR MUHAMMAD IBN MUSO AL-XORAZMIY (taxm. 780 – taxm. 850)**"
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Al-Xorazmiy, astronom va matematik, Bag’doddagi olimlar akademiyasi — ,,Bayt ul-Hikma” (Donishmandlar uyi) a’zosi bo’lgan. Al-Xorazmiy nomi ,,Xorazmdan” degan ma’noni anglatadi, Xorazm — bugungi O’zbekiston hududidagi tarixiy viloyat, Xiva shahri uning markazlaridan biri. Al-Xorazmiy matematika, astronomiya va geografiyaga oid kitoblar yozgan. G’arbiy yevropaliklar birinchi marta uning asarlaridan algebra haqida bilib olishgan. *Algebra* so’zi uning *Kitob al-jabr val-muqobala* kitobi nomining bir qismi bo’lgan *al-jabr* so’zidan kelib chiqqan. Bu kitob lotin tiliga tarjima qilingan va keng qo’llanilgan darslik bo’lgan. Uning hind raqamlaridan foydalanish haqidagi kitobida ushbu raqamlar yordamida arifmetik amallarni bajarish tartiblari tasvirlangan. Yevropalik mualliflar uning ismining lotincha buzilgan talaffuzidan (keyinchalik *algoritm* so’ziga aylangan) hind raqamlari bilan arifmetika fanini tasvirlash uchun foydalanishgan."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu fanda ishlatiladigan psevdokod oson tushunilishi uchun ishlab chiqilgan. Bu turli xil dasturlash tillaridan birida algoritmlarni amalga oshiradigan dasturlarni tuzishda oraliq qadam bo’lib xizmat qilishi mumkin. Garchi bu psevdokod Java, C, C++ yoki boshqa biror dasturlash tilining sintaksisiga rioya qilmasa ham, zamonaviy dasturlash tili bilan tanish bo’lgan talabalar uni kuzatishni oson deb bilishadi. Ushbu psevdokod va dasturlash tilidagi kod o’rtasidagi asosiy farq shundaki, biz ushbu ko’rsatmani amalga oshirish uchun ko’p qatorli kod talab qilinsa ham, har qanday yaxshi belgilangan ko’rsatmadan foydalanishimiz mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S05",
+              "title": "1-QISM. Algoritm tushunchasi",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M10-S05.png"
+            },
+            {
+              "id": "M10-S06",
+              "title": "Algoritm nima?",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M10-S06.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-02-E1",
+            "M10-ML-02-E2",
+            "M10-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Algoritm — aniq ko'rsatmalarning chekli ketma-ketligi; so'z IX asr olimi al-Xorazmiy nomidan. Biz algoritmlarni psevdokodda yozamiz: tilga bog'liq emas, lekin aniq."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "Al-Xorazmiy biografiyasi ma'ruzadan olindi (slaydda S06); portret fayli (1.png) yo'q (M10-GAP-01)."
+    },
+    {
+      "id": "M10-ML-03",
+      "segment_id": "M10-SEG-03",
+      "order": 3,
+      "title": "Birinchi algoritm: eng katta element",
+      "video_only": false,
+      "objective": "1-Algoritmni (eng katta element) psevdokodda o'qish, berilgan ro'yxat uchun izini qurish va taqqoslashlar sonini sanash.",
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "concepts": [
+        "max_algorithm",
+        "trace"
+      ],
+      "slide_range": [
+        "M10-S07",
+        "M10-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ketma-ketlikdagi eng katta elementni topish muammosi nisbatan oddiy bo’lsa-da, u algoritm tushunchasini yaxshi yoritib beradi. Shuningdek, butun sonlarning chekli ketma-ketligida eng katta butun son talab qilinadigan ko’plab holatlar mavjud. Masalan, universitet minglab talabalar topshirgan raqobatbardosh imtihondagi eng yuqori ballni topishi kerak bo’lishi mumkin. Yoki sport tashkiloti har oyda eng yuqori reytingga ega a’zoni aniqlashni xohlashi mumkin. Biz chekli butun sonlar ketma-ketligidagi eng katta elementni topish muammosi yuzaga kelganda foydalanish mumkin bo’lgan algoritmni ishlab chiqmoqchimiz."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*1-misolning yechimi:* Biz quyidagi qadamlarni bajaramiz."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu algoritm birinchi bo’lib ketma-ketlikning boshlang’ich hadi $a_1$ ni $max$ o’zgaruvchisiga o’zlashtiradi. \"for\" tsikli ketma-ketlik hadlarini ketma-ket tekshirish uchun ishlatiladi. Agar biror had $max$ ning joriy qiymatidan katta bo’lsa, u $max$ ning yangi qiymati sifatida o’zlashtiriladi. Barcha hadlar tekshirilgandan so’ng algoritm tugaydi. Tugatilganda $max$ ning qiymati ketma-ketlikdagi eng katta element hisoblanadi."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Algoritm qanday ishlashini tushunish uchun ma’lum bir kiritish berilganda uning qadamlarini ko’rsatadigan **iz (trace)** ni qurish foydalidir. Masalan, 8, 4, 11, 3, 10 kiritishlari bilan 1-Algoritmning izi $max$ ni boshlang’ich hadning qiymati 8 ga tenglashtirish bilan boshlanadi. Keyin u ikkinchi had 4 ni $max$ ning joriy qiymati 8 bilan taqqoslaydi. $4 \\le 8$ bo’lganligi sababli, $max$ o’zgarishsiz qoladi. Keyin algoritm uchinchi had 11 ni $max$ ning joriy qiymati 8 bilan taqqoslaydi. $8 < 11$ bo’lganligi sababli, $max$ 11 ga tenglashtiriladi. So’ngra algoritm to’rtinchi had 3 ni va $max$ ning joriy qiymati 11 ni taqqoslaydi. $3 \\le 11$ bo’lgani uchun $max$ o’zgarishsiz qoladi. Nihoyat, algoritm oxirgi had 10 ni va $max$ ning joriy qiymati 11 ni taqqoslaydi. $10 \\le 11$ bo’lgani uchun $max$ o’zgarishsiz qoladi. Beshta had bo’lganligi sababli, bizda $n = 5$ mavjud. Shunday qilib, oxirgi had 10 ni tekshirgandan so’ng, algoritm $max = 11$ bilan tugaydi. Tugatilganda algoritm 11 ketma-ketlikdagi eng katta had ekanligini xabar qiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S07",
+              "title": "Birinchi algoritm: eng katta elementni topish",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M10-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nButun sonlarning chekli ketma-ketligidagi maksimal (eng katta) qiymatni topish algoritmini tasvirlang.\n\nYechim quyida, matn davomida keltiriladi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-03-E1",
+            "M10-ML-03-E2",
+            "M10-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "1-Algoritm: $\\mathit{max} := a_1$, so'ng har bir keyingi hadni solishtirib, kattarog'ini saqlaymiz. Iz (trace) — har qadamdagi qiymatlar jadvali. Taqqoslashlar soni doim $n - 1$; teng had $\\mathit{max}$ ni yangilamaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-04",
+      "segment_id": "M10-SEG-04",
+      "order": 4,
+      "title": "Algoritmlarning xususiyatlari",
+      "video_only": false,
+      "objective": "Algoritmning yetti xususiyatini bilish va protseduraga qaysi xususiyat yetishmasligini aniqlash.",
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "concepts": [
+        "algorithm_properties"
+      ],
+      "slide_range": [
+        "M10-S08",
+        "M10-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**ALGORITMLARNING XUSUSIYATLARI** Umumiy algoritmlarda mavjud bo’lgan bir nechta xususiyatlar mavjud. Algoritmlar tasvirlanganda ularni yodda tutish foydalidir. Bu xususiyatlar quyidagilar:"
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Kiritish (Input).* Algoritm belgilangan to’plamdan kiritish qiymatlariga ega."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Chiqarish (Output).* Algoritm har bir kiritish qiymatlari to’plamidan belgilangan to’plamdagi chiqarish qiymatlarini hosil qiladi. Chiqarish qiymatlari muammoning yechimidir."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Aniqlik (Definiteness).* Algoritmning qadamlari aniq belgilangan bo’lishi kerak."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *To’g’rilik (Correctness).* Algoritm har bir kiritish qiymatlari to’plami uchun to’g’ri chiqarish qiymatlarini hosil qilishi kerak."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Cheklilik (Finiteness).* Algoritm to’plamdagi har qanday kiritish uchun chekli (lekin ehtimol katta) miqdordagi qadamlardan so’ng istalgan natijani berishi kerak."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Samaradorlik (Effectiveness).* Algoritmning har bir qadamini aniq va chekli vaqt ichida bajarish imkoni bo’lishi kerak."
+            },
+            {
+              "ref": "M10-L-10.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "- *Umumiylik (Generality).* Jarayon faqat ma’lum bir kiritish qiymatlari to’plami uchun emas, balki kerakli shakldagi barcha muammolar uchun qo’llanilishi kerak."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S08",
+              "title": "Algoritmlarning xususiyatlari",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M10-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\nButun sonlarning chekli ketma-ketligida maksimal elementni topish uchun 1-Algoritm ro’yxatga olingan barcha xususiyatlarga ega ekanligini ko’rsating.\n\n***Yechim:*** 1-Algoritmga kiritish butun sonlar ketma-ketligidir. Chiqarish esa ketma-ketlikdagi eng katta butun sondir. Algoritmning har bir qadami aniq belgilangan, chunki faqat o’zlashtirishlar, chekli tsikl va shartli operatorlar mavjud. Algoritmning to’g’riligini ko’rsatish uchun biz algoritm tugallanganda $max$ o’zgaruvchisining qiymati ketma-ketlik hadlarining maksimumiga teng ekanligini ko’rsatishimiz kerak. Buni ko’rish uchun $max$ ning boshlang’ich qiymati ketma-ketlikning birinchi hadi ekanligini unutmang; ketma-ketlikning keyingi hadlari tekshirilganda, agar had ilgari tekshirilgan hadlarning maksimumidan oshsa, $max$ shu hadning qiymatiga yangilanadi. Ushbu (norasmiy) dalil shuni ko’rsatadiki, barcha hadlar tekshirilganda $max$ eng katta hadning qiymatiga teng bo’ladi. (Buning qat’iy isboti 7-mavzuda o’rganilgan matematik induksiyadan foydalanishni talab qiladi.) Algoritm chekli miqdordagi qadamlardan foydalanadi, chunki u ketma-ketlikdagi barcha butun sonlar tekshirilgandan so’ng tugaydi. Algoritm chekli vaqt ichida bajarilishi mumkin, chunki har bir qadam yo taqqoslash, yo o’zlashtirishdir, bunday qadamlarning soni chekli va bu ikkala operatsiyaning har biri chekli vaqt talab qiladi. Va nihoyat, 1-Algoritm umumiydir, chunki undan har qanday chekli butun sonlar ketma-ketligining maksimumini topish uchun foydalanish mumkin.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-04-E1",
+            "M10-ML-04-E2",
+            "M10-ML-04-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Yetti xususiyat: kiritish, chiqish, aniqlik, to'g'rilik, cheklilik, samaradorlik, umumiylik. Cheksiz tsikl — cheklilik yo'q; „$a$ yoki $b$” — aniqlik yo'q; bajarib bo'lmaydigan qadam ($1/0$) — samaradorlik yo'q."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-05",
+      "segment_id": "M10-SEG-05",
+      "order": 5,
+      "title": "Qidiruv muammosi va chiziqli qidiruv",
+      "video_only": false,
+      "objective": "Qidiruv muammosini ta'riflash, chiziqli qidiruvni bajarish va eng yomon holatdagi taqqoslashlar sonini bilish.",
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "concepts": [
+        "search_problem",
+        "linear_search"
+      ],
+      "slide_range": [
+        "M10-S09",
+        "M10-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Tartiblangan ro’yxatda elementni izlash muammosi ko’plab kontekstlarda yuzaga keladi. Masalan, so’zlarning imlosini tekshiradigan dastur ularni lug’atdan qidiradi, bu shunchaki so’zlarning tartiblangan ro’yxatidir. Bunday turdagi muammolar **qidiruv muammolari (searching problems)** deb ataladi. Ushbu bo’limda qidirish uchun bir nechta algoritmlarni muhokama qilamiz. Keyingi mavzuda (algoritmlar murakkabligi) ushbu algoritmlarning har biri tomonidan ishlatiladigan qadamlar sonini o’rganamiz."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Umumiy qidiruv muammosini quyidagicha ta’riflash mumkin: Har xil $a_1, a_2, \\dots, a_n$ elementlar ro’yxatida $x$ elementni topish yoki uning ro’yxatda yo’qligini aniqlash. Ushbu qidiruv muammosining yechimi ro’yxatdagi $x$ ga teng bo’lgan hadning o’rni (ya’ni, agar $x = a_i$ bo’lsa, $i$ yechim hisoblanadi) va agar $x$ ro’yxatda bo’lmasa, 0 hisoblanadi."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**CHIZIQLI QIDIRUV** Biz taqdim etadigan birinchi algoritm **chiziqli qidiruv (linear search)** yoki **ketma-ket qidiruv (sequential search)** algoritmi deb ataladi. Chiziqli qidiruv algoritmi $x$ va $a_1$ ni taqqoslash bilan boshlanadi. Agar $x = a_1$ bo’lsa, yechim $a_1$ ning o’rni, ya’ni 1 bo’ladi. Agar $x \\neq a_1$ bo’lsa, $x$ ni $a_2$ bilan taqqoslang. Agar $x = a_2$ bo’lsa, yechim $a_2$ ning o’rni, ya’ni 2 bo’ladi. Agar $x \\neq a_2$ bo’lsa, $x$ ni $a_3$ bilan taqqoslang. Agar moslik topilmasa, to moslik topilgunga qadar $x$ ni ketma-ketlikdagi har bir had bilan taqqoslab, ushbu jarayonni davom ettiring, topilganda yechim o’sha hadning o’rni bo’ladi. Agar butun ro’yxat qidirilgan bo’lsa-yu $x$ topilmasa, yechim 0 ga teng bo’ladi. Chiziqli qidiruv algoritmi uchun psevdokod 2-Algoritm sifatida ko’rsatilgan."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-ALGORITM Chiziqli qidiruv algoritmi.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S09",
+              "title": "2-QISM. Qidiruv algoritmlari",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M10-S09.png"
+            },
+            {
+              "id": "M10-S10",
+              "title": "Qidiruv muammosi va chiziqli qidiruv",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M10-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-05-E1",
+            "M10-ML-05-E2",
+            "M10-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Qidiruv: $x = a_i$ bo'lsa $i$, aks holda 0. Chiziqli qidiruv $x$ ni $a_1, a_2, \\dots$ bilan ketma-ket solishtiradi; ro'yxat tartibi shart emas; eng yomon holat — $n$ taqqoslash."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-06",
+      "segment_id": "M10-SEG-06",
+      "order": 6,
+      "title": "Binar qidiruv",
+      "video_only": false,
+      "objective": "Saralangan ro'yxatda binar qidiruvni bajarish: $i$, $j$, $m = \\lfloor (i + j)/2 \\rfloor$ ni kuzatish; qadamlar soni $\\approx \\log_2 n$ ekanini tushunish.",
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "concepts": [
+        "binary_search"
+      ],
+      "slide_range": [
+        "M10-S11",
+        "M10-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**BINAR QIDIRUV** Endi biz boshqa qidiruv algoritmini ko’rib chiqamiz. Ushbu algoritm ro’yxatda hadlar o’sib borish tartibida joylashgan bo’lsa ishlatilishi mumkin (masalan: agar hadlar sonlar bo’lsa, ular eng kichigidan eng kattasiga qarab sanab o’tiladi; agar ular so’zlar bo’lsa, leksikografik yoki alifbo tartibida sanab o’tiladi). Bu ikkinchi qidiruv algoritmi **binar qidiruv algoritmi (binary search algorithm)** deb ataladi. U qidirilayotgan elementni ro’yxatning o’rta hadi bilan taqqoslash orqali davom etadi. So’ngra ro’yxat bir xil o’lchamdagi yoki bu kichikroq ro’yxatlarning birida ikkinchisidan bitta kam had bo’lgan ikkita kichikroq qism-ro’yxatga bo’linadi. Qidiruv qidirilayotgan element va o’rta hadni taqqoslash asosida tegishli qism-ro’yxatga cheklash orqali davom etadi. Binar qidiruv chiziqli qidiruvga qaraganda ancha samarali: $n$ ta elementda chiziqli qidiruv $n$ tagacha, binar qidiruv esa taxminan $\\log_2 n$ ta taqqoslash bajaradi. 3-misol binar qidiruv qanday ishlashini namoyish etadi."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi binar qidiruv algoritmining qadamlarini belgilaymiz. $a_1 < a_2 < \\dots < a_n$ bo’lgan $a_1, a_2, \\dots, a_n$ ro’yxatidan $x$ butun sonini qidirish uchun, dastlab $x$ ni ro’yxatning o’rta hadi $a_m$ bilan taqqoslang, bu yerda $m = \\lfloor(n + 1)/2\\rfloor$. ($\\lfloor x \\rfloor$ – bu $x$ dan oshmaydigan eng katta butun son ekanligini yodda tuting.) Agar $x > a_m$ bo’lsa, $x$ ni qidirish ro’yxatning ikkinchi yarmiga, ya’ni $a_{m+1}, a_{m+2}, \\dots, a_n$ ga cheklanadi. Agar $x$ $a_m$ dan katta bo’lmasa, $x$ ni qidirish ro’yxatning birinchi yarmiga, ya’ni $a_1, a_2, \\dots, a_m$ ga cheklanadi."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Endilikda qidiruv ko’pi bilan $\\lceil n/2 \\rceil$ ta elementga ega bo’lgan ro’yxat bilan cheklandi. ($\\lceil x \\rceil$ – bu $x$ dan katta yoki unga teng bo’lgan eng kichik butun son ekanligini eslang.) Xuddi shu jarayondan foydalanib, $x$ ni cheklangan ro’yxatning o’rta hadi bilan taqqoslang. So’ngra qidiruvni ro’yxatning birinchi yoki ikkinchi yarmiga cheklang. Ushbu jarayonni bitta hadli ro’yxat olinmaguncha takrorlang. Shundan so’ng ushbu had $x$ ga teng yoki teng emasligini aniqlang. Binar qidiruv algoritmi uchun psevdokod 3-Algoritm sifatida keltirilgan."
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-ALGORITM Binar qidiruv algoritmi.**"
+            },
+            {
+              "ref": "M10-L-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "3-Algoritm qidirilayotgan ketma-ketlik qismini ketma-ket toraytirish orqali davom etadi. Har qanday bosqichda faqat $a_i$ dan $a_j$ gacha bo’lgan hadlar ko’rib chiqiladi. Boshqacha aytganda, $i$ va $j$ mos ravishda qolgan hadlarning eng kichik va eng katta indekslaridir. 3-Algoritm ketma-ketlikning qidirilayotgan qismini to ketma-ketlikning faqat bitta hadi qolguniga qadar toraytirishda davom etadi. Bu amalga oshirilgandan so’ng, ushbu had $x$ ga teng yoki teng emasligini ko’rish uchun taqqoslash amalga oshiriladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S11",
+              "title": "Binar qidiruv",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M10-S11.png"
+            },
+            {
+              "id": "M10-S12",
+              "title": "Binar qidiruv: 19 ni qidiramiz",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M10-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\nQuyidagi ro’yxatdan 19 ni qidirish:\n\n1  2  3  5  6  7  8  10  12  13  15  16  18  19  20  22\n\n***Yechim:*** Dastlab 16 ta haddan iborat bo’lgan ushbu ro’yxatni har birida sakkizta had bo’lgan ikkita kichikroq ro’yxatga bo’ling, ya’ni,\n\n1  2  3  5  6  7  8  10 12  13  15  16  18  19  20  22.\n\nSo’ngra, 19 ni birinchi ro’yxatdagi eng katta had bilan taqqoslang. $10 < 19$ bo’lganligi sababli, 19 ni qidirish asl ro’yxatning 9-hadidan 16-hadigacha bo’lgan ro’yxat bilan cheklanishi mumkin. Keyin, sakkizta hadga ega bo’lgan ushbu ro’yxatni har birida to’rttadan had bo’lgan ikkita kichikroq ro’yxatga bo’ling, ya’ni,\n\n12  13  15  16 18  19  20  22.\n\n$16 < 19$ bo’lganligi sababli (19 ni birinchi ro’yxatning eng katta hadi bilan taqqoslaganda), qidiruv asl ro’yxatning 13-hadidan 16-hadigacha bo’lgan qismini o’z ichiga olgan ushbu ro’yxatlarning ikkinchisiga cheklanadi. 18 19 20 22 ro’yxati ikkita ro’yxatga bo’linadi, ya’ni,\n\n18  19 20  22.\n\n19 ushbu ikkita ro’yxatning birinchisidagi eng katta haddan katta bo’lmagani uchun (u ham 19 ga teng), qidiruv birinchi ro’yxatga cheklanadi: 18 19, u asl ro’yxatning 13 va 14-hadlarini o’z ichiga oladi. Keyin ikkita haddan iborat ushbu ro’yxat har birida bittadan had bo’lgan ikkita ro’yxatga bo’linadi: 18 va 19. $18 < 19$ bo’lgani uchun qidiruv ikkinchi ro’yxatga cheklanadi: ro’yxatning 14-hadini o’z ichiga olgan ro’yxatga, ya’ni 19. Qidiruv bitta hadgacha qisqargach, taqqoslash amalga oshiriladi va 19 asl ro’yxatdagi 14-had ekanligi aniqlanadi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-06-E1",
+            "M10-ML-06-E2",
+            "M10-ML-06-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Binar qidiruv saralangan ro'yxatda ishlaydi: $m = \\lfloor (i + j)/2 \\rfloor$, $x > a_m$ bo'lsa $i := m + 1$, aks holda $j := m$; $i = j$ bo'lganda bitta taqqoslash. Qadamlar soni $\\approx \\log_2 n$: $n = 10^6$ da ~20."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-07",
+      "segment_id": "M10-SEG-07",
+      "order": 7,
+      "title": "Saralash va pufakchali saralash",
+      "video_only": false,
+      "objective": "Saralash muammosini bilish; pufakchali saralashni bajarish, taqqoslashlar soni $n(n - 1)/2$ va almashtirishlar soni = inversiyalar ekanini qo'llash.",
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "concepts": [
+        "sorting",
+        "bubble_sort",
+        "inversions"
+      ],
+      "slide_range": [
+        "M10-S13",
+        "M10-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ro’yxat elementlarini tartiblash yoki saralash ko’p uchraydigan muammo. Masalan, telefon ma’lumotnomasini tuzish uchun abonentlar ismlarini alifbo tartibida joylashtirish kerak bo’ladi. Xuddi shunday, qo’shiqlarni yuklab olish tartibida joylashtirish elektron musiqa do’koniga eng mashhur qo’shiqlarni aniqlash imkonini beradi. Kompyuterlarda ishlov beriladigan ma’lumotlarning sezilarli qismi saralashga sarflanadi, shuning uchun samarali saralash algoritmlari amaliyotda katta ahamiyatga ega."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, bizda to’plamning elementlari ro’yxati berilgan va elementlar orasida tartib aniqlangan. **Saralash** — bu elementlarni o’sish tartibida joylashtirish. Masalan, $7, 2, 1, 4, 5, 9$ ro’yxatini saralash $1, 2, 4, 5, 7, 9$ ro’yxatini beradi; $d, h, c, a, f$ ro’yxatini (alifbo tartibida) saralash $a, c, d, f, h$ ni beradi. Saralashning ko’plab algoritmlari ishlab chiqilgan. Ulardan ba’zilari — **pufakchali saralash** (bubble sort), **kiritish saralashi** (insertion sort), tanlash saralashi, birlashtirish saralashi (merge sort), tez saralash (quicksort) va boshqalar. Ushbu bo’limda ikkita oddiy algoritmni ko’rib chiqamiz."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**PUFAKCHALI SARALASH** **Pufakchali saralash (bubble sort)** eng oddiy, lekin eng samarali bo’lmagan saralash algoritmlaridan biridir. U qo’shni elementlarni ketma-ket taqqoslab, agar ular noto’g’ri tartibda bo’lsa, o’rnini almashtirish orqali ro’yxatni o’sish tartibida joylashtiradi. Har bir o’tishda eng katta element ,,pufakcha” kabi ro’yxat oxiriga suzib chiqadi, shundan algoritm nomi kelib chiqqan."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Pufakchali saralash 4-Algoritmda psevdokod ko’rinishida keltirilgan."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**4-ALGORITM Pufakchali saralash algoritmi.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S13",
+              "title": "3-QISM. Saralash",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M10-S13.png"
+            },
+            {
+              "id": "M10-S14",
+              "title": "Saralash va pufakchali saralash",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M10-S14.png"
+            },
+            {
+              "id": "M10-S15",
+              "title": "Pufakchali saralash: $3,2,4,1,5$",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M10-S15.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(n - 1) + (n - 2) + \\dots + 1 = \\dfrac{n(n - 1)}{2}",
+              "label": "Pufakchali saralashdagi taqqoslashlar (S14)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-04",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 4**\n\n$3, 2, 4, 1, 5$ ro’yxatini o’sish tartibida joylashtirish uchun pufakchali saralashdan foydalaning.\n\n***Yechim:*** Algoritm qadamlari 10.1.1-rasmda ko’rsatilgan. Birinchi o’tishda $3$ va $2$ o’rin almashadi ($2,3,4,1,5$), $3$ va $4$ joyida qoladi, $4$ va $1$ o’rin almashadi ($2,3,1,4,5$), $4$ va $5$ joyida qoladi: eng katta element $5$ o’z joyida. Ikkinchi o’tishda $2,3$ joyida, $3$ va $1$ o’rin almashadi ($2,1,3,4,5$), $3,4$ joyida. Uchinchi o’tishda $2$ va $1$ o’rin almashadi ($1,2,3,4,5$), $2,3$ joyida. To’rtinchi o’tishda $1,2$ joyida qoladi. Natija: $1, 2, 3, 4, 5$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-07-E1",
+            "M10-ML-07-E2",
+            "M10-ML-07-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Pufakchali saralash qo'shni juftlarni solishtirib, noto'g'ri tartibdagilarni almashtiradi; har o'tishda eng katta element oxirga chiqadi. Taqqoslashlar har doim $n(n - 1)/2$; almashtirishlar = inversiyalar soni."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-08",
+      "segment_id": "M10-SEG-08",
+      "order": 8,
+      "title": "Kiritish saralashi",
+      "video_only": false,
+      "objective": "Kiritish saralashini bajarish: navbatdagi elementni saralangan qismdagi o'z joyiga qo'yish; 5-Algoritmdagi taqqoslashlarni sanash.",
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "concepts": [
+        "insertion_sort"
+      ],
+      "slide_range": [
+        "M10-S16",
+        "M10-S16"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**KIRITISH SARALASHI** **Kiritish saralashi (insertion sort)** oddiy saralash algoritmidir, biroq u odatda eng samaralilaridan emas. $n$ ta elementdan iborat ro’yxatni saralash uchun kiritish saralashi ikkinchi elementdan boshlanadi. Kiritish saralashi ushbu ikkinchi elementni birinchi element bilan taqqoslaydi va agar u birinchi elementdan oshmasa, uni birinchi elementdan oldin, agar u birinchi elementdan oshsa, birinchi elementdan keyin kiritadi. Bu vaqtda dastlabki ikkita element to’g’ri tartibda bo’ladi. Uchinchi element avval birinchi element bilan taqqoslanadi; agar u birinchi elementdan katta bo’lsa, u ikkinchi element bilan taqqoslanadi; u dastlabki uchta element orasida to’g’ri pozitsiyaga kiritiladi."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Umuman olganda, kiritish saralashining $j$-qadamida ro’yxatning $j$-elementi avvaldan saralangan $j - 1$ ta elementdan iborat ro’yxatdagi to’g’ri o’rniga kiritiladi. Ro’yxatga $j$-elementni kiritish uchun chiziqli qidiruv usulidan foydalaniladi; $j$-element ro’yxatning boshidagi avvaldan saralangan $j - 1$ ta element bilan to ushbu elementdan kam bo’lmagan birinchi element topilguncha yoki barcha $j - 1$ ta element bilan taqqoslanguncha ketma-ket taqqoslanadi; $j$-element birinchi $j$ ta element saralanadigan qilib to’g’ri pozitsiyaga kiritiladi. Algoritm oxirgi element $n - 1$ ta elementdan iborat avvaldan saralangan ro’yxatga nisbatan to’g’ri joylashtirilguncha davom etadi. Kiritish saralashi 5-Algoritmda psevdokodda tasvirlangan."
+            },
+            {
+              "ref": "M10-L-10.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**5-ALGORITM Kiritish saralashi algoritmi.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S16",
+              "title": "Kiritish saralashi",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M10-S16.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\n3, 2, 4, 1, 5 ro’yxati elementlarini o’sib borish tartibida joylashtirish uchun kiritish saralashidan foydalaning.\n\n***Yechim:*** Kiritish saralashi dastlab 2 va 3 ni taqqoslaydi. $3 > 2$ bo’lganligi sababli, u 2 ni birinchi o’ringa qo’yadi va ${2, 3}, 4, 1, 5$ ro’yxatini hosil qiladi (ro’yxatning saralangan qismi rangli ko’rsatilgan). Keyin u uchinchi element, 4 ni ro’yxatning saralangan qismiga $4 > 2$ va $4 > 3$ taqqoslashlarini amalga oshirish orqali kiritadi. $4 > 3$ bo’lganligi sababli, 4 uchinchi o’rinda qoladi. Bu vaqtda ro’yxat ${2, 3, 4}, 1, 5$ bo’ladi va biz dastlabki uchta elementning tartibi to’g’ri ekanligini bilamiz. Keyin, biz avvaldan saralangan $2, 3, 4$ elementlar orasidan to’rtinchi element, 1 uchun to’g’ri joyni topamiz. $1 < 2$ bo’lganligi sababli, biz ${1, 2, 3, 4}, 5$ ro’yxatini olamiz. Va nihoyat, biz $5 > 1, 5 > 2, 5 > 3$ va $5 > 4$ ni ketma-ket taqqoslash orqali 5 ni to’g’ri pozitsiyaga kiritamiz. $5 > 4$ bo’lganligi sababli, u ro’yxatning oxirida qolib, butun ro’yxat uchun to’g’ri tartibni hosil qiladi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-08-E1",
+            "M10-ML-08-E2",
+            "M10-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Kiritish saralashi: $j = 2, \\dots, n$ uchun $a_j$ saralangan $a_1, \\dots, a_{j-1}$ ichidagi to'g'ri joyga qo'yiladi (joy chiziqli qidiruv bilan topiladi), qolganlari o'ngga suriladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-09",
+      "segment_id": "M10-SEG-09",
+      "order": 9,
+      "title": "Satrlarni moslashtirish",
+      "video_only": false,
+      "objective": "Andoza, matn va siljish tushunchalarini bilish; sodda satr moslashtiruvchi bilan barcha to'g'ri siljishlarni topish.",
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "concepts": [
+        "string_matching",
+        "naive_matcher"
+      ],
+      "slide_range": [
+        "M10-S17",
+        "M10-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Qidirish va saralash kompyuter fanida eng ko’p uchraydigan muammolar bo’lsa-da, boshqa ko’plab muammolar ham tez-tez yuzaga keladi. Ushbu muammolardan biri **andoza (pattern)** deb ataladigan ma’lum bir $P$ belgilari satri **matn (text)** deb ataladigan boshqa bir $T$ satri ichida uchrashi yoki uchramasligini va agar uchrasa, uning qayerda joylashganligini so’raydi. Masalan, 101 andozasi 11001011 satri ichida topilishi mumkinligini so’rashimiz mumkin. Tekshiruv orqali 101 andozasi 11001011 matnida to’rtta belgi siljishi bilan uchrashini ko’rishimiz mumkin, chunki 101 matnning beshinchi, oltinchi va yettinchi belgilari orqali hosil bo’lgan satrdir. Boshqa tomondan, 111 andozasi 110110001101 matni ichida uchramaydi."
+            },
+            {
+              "ref": "M10-L-10.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Matn satrida andozaning qayerda uchrashini topish **satrlarni moslashtirish (string matching)** deb ataladi. Satrlarni moslashtirish keng ko’lamli ilovalarda, jumladan matn tahrirlash, spam-filtrlar, kompyuter tarmog’idagi hujumlarni qidiruvchi tizimlar, qidiruv tizimlari, plagiatni aniqlash, bioinformatika va boshqa ko’plab muhim ilovalarda muhim rol o’ynaydi. Masalan, matn tahrirlashda, biz satrni boshqa satr bilan almashtirishimiz uchun uning barcha uchrashish joylarini topishimiz kerak bo’lganda satrlarni moslashtirish muammosi yuzaga keladi. Qidiruv tizimlari qidiruv kalit so’zlarining veb-sahifalardagi so’zlar bilan mosligini izlaydi. Bioinformatikadagi ko’plab muammolar to’rtta asosdan iborat bo’lgan DNK molekulalarini o’rganishda yuzaga keladi: timin (T), adenin (A), sitozin (C) va guanin (G). DNK ketma-ketligini aniqlash jarayoni DNKdagi to’rtta asosning tartibini aniqlashdir. Bu T, A, C va G to’rtta harfidan tuzilgan satrlarni o’z ichiga olgan satrlarni moslashtirish muammolariga olib keladi. Masalan, CAG andozasi CATCACAGAGA matnida uchrashini so’rashimiz mumkin. Javob ha, chunki u beshta belgiga siljish orqali uchraydi. Genom haqidagi savollarni hal qilish satrlarni moslashtirish uchun samarali algoritmlardan foydalanishni talab qiladi, ayniqsa inson genomini ifodalovchi satr taxminan $3 \\times 10^9$ ta belgidan iborat bo’lganligi sababli."
+            },
+            {
+              "ref": "M10-L-10.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi biz satrlarni moslashtirish uchun to’la tanlash (brute force) algoritmini, **sodda satr moslashtiruvchi (naive string matcher)** deb ataladigan 6-Algoritmni tasvirlaymiz. Ushbu algoritmga kiritish biz moslashtirmoqchi bo’lgan $P = p_1p_2\\dots p_m$ andoza va $T = t_1t_2\\dots t_n$ matndir. Agar ushbu andoza $T$ matnda $s + 1$ pozitsiyadan boshlansa, biz $P$ andoza $T$ da $s$ **siljish (shift)** bilan uchraydi deymiz, ya’ni $t_{s+1} = p_1, t_{s+2} = p_2, \\dots, t_{s+m} = p_m$ bo’lganda. Barcha to’g’ri siljishlarni topish uchun, sodda satr moslashtiruvchi barcha mumkin bo’lgan $s$ siljishlar orqali $s=0$ dan $s=n-m$ gacha yugurib chiqib, $s$ ning to’g’ri siljish ekanligini tekshiradi. 10.1.2-rasmda biz 6-Algoritmning $T = eceyeye$ matnida $P = eye$ andozasini qidirish uchun foydalanilgandagi jarayonini namoyish etamiz."
+            },
+            {
+              "ref": "M10-L-10.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**6-ALGORITM Sodda satr moslashtiruvchi.**"
+            },
+            {
+              "ref": "M10-L-FIG-10.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 10.1.2: <span class=\"math inline\"><em>P</em> = <em>e</em><em>y</em><em>e</em></span> va <span class=\"math inline\"><em>T</em> = <em>e</em><em>c</em><em>e</em><em>y</em><em>e</em><em>y</em><em>e</em></span> bo’lganda sodda satr moslashtiruvchining qadamlari. Mos tushishlar uzluksiz chiziq bilan, mos tushmasliklar esa egri-bugri chiziq bilan belgilangan. Algoritm ikkita to’g’ri siljishni topadi: <span class=\"math inline\"><em>s</em> = 2</span> va <span class=\"math inline\"><em>s</em> = 4</span>.*"
+            },
+            {
+              "ref": "M10-L-10.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Sodda satr moslashtiruvchidan tashqari boshqa ko’plab satrlarni moslashtirish algoritmlari ham ishlab chiqilgan. Ushbu algoritmlar ularni sodda satr moslashtiruvchiga qaraganda samaraliroq qilish uchun hayratlanarli darajada xilma-xil yondashuvlardan foydalanadi. Ular haqida ko’proq ma’lumotni algoritmlar va bioinformatikaga oid adabiyotlarda (masalan, Kormen va boshqalarning ,,Algoritmlar: tuzilishi va tahlili” kitobida) topish mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S17",
+              "title": "4-QISM. Satrlar, ochko'z algoritmlar, to'xtash muammosi",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M10-S17.png"
+            },
+            {
+              "id": "M10-S18",
+              "title": "Satrlarni moslashtirish",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M10-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-09-E1",
+            "M10-ML-09-E2",
+            "M10-ML-09-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Andoza $P$ matn $T$ da $s$ siljish bilan uchraydi: $t_{s+1} \\dots t_{s+m} = P$. Sodda moslashtiruvchi $s = 0, \\dots, n - m$ ni tekshiradi va har birida belgilarni chapdan solishtiradi. Qo'llanishi: Ctrl+F, antivirus, DNK."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-10",
+      "segment_id": "M10-SEG-10",
+      "order": 10,
+      "title": "Ochko'z algoritmlar: kassir algoritmi",
+      "video_only": false,
+      "objective": "Optimallashtirish muammosi va ochko'z algoritm tushunchasini bilish; kassir algoritmini bajarish.",
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "concepts": [
+        "greedy",
+        "cashier"
+      ],
+      "slide_range": [
+        "M10-S19",
+        "M10-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu fanda biz o’rganadigan ko’plab algoritmlar **optimallashtirish muammolari (optimization problems)** ni hal qilish uchun mo’ljallangan. Bunday muammolarning maqsadi berilgan muammo uchun ba’zi bir parametr qiymatini minimallashtiradigan yoki maksimallashtiradigan yechimni topishdir. Ushbu matnda keyinroq o’rganiladigan optimallashtirish muammolariga eng kam umumiy masofaga ega bo’lgan ikkita shahar o’rtasidagi yo’nalishni topish, eng kam bitlardan foydalangan holda xabarlarni kodlash usulini aniqlash va eng kam optik tolali ulanishlardan foydalangan holda tarmoq tugunlari o’rtasidagi optik tolali aloqalar to’plamini topish kiradi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ajablanarlisi shundaki, ko’pincha eng oddiy yondashuvlardan biri optimallashtirish muammosining yechimiga olib keladi. Ushbu yondashuv optimal yechimga olib kelishi mumkin bo’lgan barcha qadamlar ketma-ketligini ko’rib chiqish o’rniga, har bir qadamda eng yaxshi tanlovni tanlaydi. Har bir qadamda \"eng yaxshi\" ko’rinadigan narsani tanlaydigan algoritmlar **ochko’z algoritmlar (greedy algorithms)** deb ataladi. Ochko’z algoritm ruxsat etilgan yechimni topishini bilganimizdan so’ng, uning optimal yechim topgan yoki yo’qligini aniqlashimiz kerak. (E’tibor bering, algoritm optimal yechim topadimi yoki yo’qmi, biz uni \"ochko’z\" deb ataymiz.) Buni amalga oshirish uchun biz yechimning optimal ekanligini isbotlaymiz yoki algoritmning optimal bo’lmagan yechim beradigan qarshi misolini (counterexample) ko’rsatamiz. Ushbu tushunchalarni yanada aniqroq qilish uchun biz tangalar yordamida qaytim beruvchi **kassir algoritmini (cashier’s algorithm)** ko’rib chiqamiz. (Ushbu algoritm kassir algoritmi deb ataladi, chunki kassalar elektron ko’rinishga kelishidan oldingi davrlarda kassirlar qaytim berish uchun ushbu algoritmdan tez-tez foydalanishgan.)"
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz $n$ sent uchun istalgan tanga nominallari to’plamidan foydalanuvchi kassir algoritmini 7-Algoritm sifatida keltiramiz."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**7-ALGORITM Kassir algoritmi.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S19",
+              "title": "Ochko'z algoritmlar: kassir algoritmi",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M10-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\n$n$ sentlik qaytimni chorakliklar (25 sent), o’nliklar (10 sent), beshliklar (5 sent) va bir sentliklar yordamida eng kam umumiy miqdordagi tangalardan foydalanib berish muammosini ko’rib chiqing. Biz har bir qadamda lokal optimal tanlovni amalga oshirish orqali $n$ sent uchun qaytim beradigan ochko’z algoritmni o’ylab topishimiz mumkin; ya’ni har bir qadamda umumiy summani $n$ sentdan oshirib yubormasdan qaytimlar to’plamiga qo’shish mumkin bo’lgan eng katta nominaldagi tangani tanlaymiz. Masalan, 67 sent uchun qaytim berishda avval choraklik tangani tanlaymiz (42 sent qoladi). Keyin ikkinchi choraklik tangani tanlaymiz (17 sent qoladi), so’ngra o’nlik tangani (7 sent qoladi), keyin beshlik tangani (2 sent qoladi), undan keyin bir sentlik (1 sent qoladi), va nihoyat, yana bir sentlik tangani tanlaymiz. Jami: $25+25+10+5+1+1=67$ sent, 6 ta tanga.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-10-E1",
+            "M10-ML-10-E2",
+            "M10-ML-10-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ochko'z algoritm har qadamda lokal eng yaxshi tanlovni qiladi. Kassir algoritmi: $c_1 > c_2 > \\dots > c_r$ nominallar bo'yicha, har biridan qoldiqqa sig'guncha oladi. 67 sent: $25 + 25 + 10 + 5 + 1 + 1$ — 6 ta tanga."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-11",
+      "segment_id": "M10-SEG-11",
+      "order": 11,
+      "title": "Ochko'zlik har doim ham optimal emas",
+      "video_only": false,
+      "objective": "Ochko'z algoritm optimalligini isbotlash (Lemma 1, Teorema 1) yoki kontrmisol bilan rad etish; ma'ruzalarni rejalashtirishda to'g'ri mezonni tanlash.",
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "concepts": [
+        "greedy_optimality",
+        "scheduling"
+      ],
+      "slide_range": [
+        "M10-S20",
+        "M10-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz $c_1, c_2, \\dots, c_r$ nominaldagi har qanday chekli tangalar to’plamidan foydalanib qaytim beradigan ochko’z algoritm hisoblangan kassir algoritmini tasvirlab berdik. Xususan, to’rtta nominal — choraklik, o’nlik, beshlik va bir sentliklar bo’lgan holatda bizda $c_1 = 25, c_2 = 10, c_3 = 5$ va $c_4 = 1$ bo’ladi. Ushbu holat uchun biz ushbu algoritm eng kam tangalardan foydalanish ma’nosida optimal yechimga olib kelishini ko’rsatamiz. Isbotni boshlashdan oldin, kassir algoritmi (7-Algoritm) har doim ham eng kam miqdordagi tangalardan foydalanib qaytim bermaydigan tangalar to’plamlari mavjudligini ko’rsatamiz. Masalan, agar biz faqat chorakliklar, o’nliklar va bir sentliklardan (beshlik tangalarsiz) foydalansak, kassir algoritmi 30 sent uchun oltita tangadan — bitta choraklik va beshta bir sentlikdan foydalanib qaytim qaytaradi, holbuki biz uchta tangadan, xususan uchta o’nlikdan foydalanishimiz mumkin edi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**LEMMA 1** Agar $n$ musbat butun son bo’lsa, u holda chorakliklar, o’nliklar, beshliklar va bir sentliklar yordamida iloji boricha eng kam tanga ishlatib $n$ sent qaytim berilganda ko’pi bilan ikkita o’nlik, ko’pi bilan bitta beshlik, ko’pi bilan to’rtta bir sentlik bo’ladi hamda bir vaqtning o’zida ikkita o’nlik va bitta beshlik bo’lishi mumkin emas. O’nlik, beshlik va bir sentliklardagi qaytim miqdori 24 sentdan oshishi mumkin emas."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot.* Biz ziddiyat (qarama-qarshilik) orqali isbotlashdan foydalanamiz. Biz agar ma’lum turdagi tangalar soni belgilanganidan ko’p bo’lsa, ularni bir xil qiymatga ega bo’lgan kamroq tangalar bilan almashtirishimiz mumkinligini ko’rsatamiz. E’tibor bering, agar bizda uchta o’nlik bo’lsa, ularni bitta choraklik va bitta beshlik bilan almashtirishimiz mumkin; agar bizda ikkita beshlik bo’lsa, ularni bitta o’nlik bilan almashtirishimiz mumkin; agar bizda beshta bir sentlik bo’lsa, ularni bitta beshlik bilan almashtirishimiz mumkin; agar bizda ikkita o’nlik va bitta beshlik bo’lsa, ularni bitta choraklik bilan almashtirishimiz mumkin. Bizda ko’pi bilan ikkita o’nlik, bitta beshlik va to’rtta bir sentlik bo’lishi mumkin bo’lganligi sababli va bizda bir vaqtning o’zida ikkita o’nlik va bitta beshlik bo’lishi mumkin emasligi sababli, o’nlik, beshlik va bir sentliklar orqali qaytariladigan maksimal qiymat $10+10+4=24$ sentga teng degan xulosa kelib chiqadi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**TEOREMA 1** Kassir algoritmi (7-Algoritm) chorakliklar, o’nliklar, beshliklar va bir sentliklardan foydalanib qaytim berishda doimo eng kam tangalardan foydalangan holda qaytim beradi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot.* Ziddiyat orqali isbotlashdan foydalanamiz. Faraz qilaylik shunday $n$ musbat butun son mavjudki, $n$ sent uchun choraklik, o’nlik, beshlik va bir sentliklardan foydalanib ochko’z algoritm topganidan ko’ra kamroq tanga ishlatadigan qaytim berish usuli bor. Avval shuni ta’kidlaymizki, ushbu optimal usulda ishlatilgan chorakliklar soni $q'$ ochko’z algoritm orqali ishlatilgan chorakliklar soni $q$ bilan bir xil bo’lishi kerak. Buni ko’rsatish uchun avvalo shuni ta’kidlaymizki, ochko’z algoritm imkon qadar ko’proq chorakliklardan foydalanadi, shuning uchun $q' \\le q$. Biroq, shuningdek, $q'$ $q$ dan kichik bo’lishi ham mumkin emas. Agar shunday bo’lsa, biz qaytimni qaytarishning ushbu optimal usulida kamida 25 sentni o’nlik, beshlik va bir sentliklar yordamida to’ldirishimiz kerak bo’lar edi. Lekin Lemma 1 ga ko’ra bu imkonsiz."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki xil qaytim berish usulida bir xil miqdordagi chorakliklar bo’lishi kerakligi sababli, ushbu ikki usuldagi o’nlik, beshlik va bir sentliklarning qiymati bir xil bo’lishi va bu tangalarning qiymati 24 sentdan oshmasligi kerak. O’nlik tangalar soni bir xil bo’lishi kerak, chunki ochko’z algoritm imkon qadar ko’p o’nliklardan foydalangan va Lemma 1 ga ko’ra, eng kam tangalardan foydalanib qaytim qilinganda ko’pi bilan bitta beshlik va to’rtta bir sentlik olinadi, shu sababli qaytim berishning optimal usulida ham iloji boricha ko’proq o’nliklar olinadi. Xuddi shunday holatda, biz bir xil miqdordagi beshlik va oxir-oqibat, bir xil miqdordagi bir sentliklarga ega bo’lamiz. Bu farazimizga zid."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ochko’z algoritm belgilangan mezon bo’yicha har bir qadamda eng yaxshi tanlovni amalga oshiradi. Keyingi misol tanlash uchun mavjud bo’lgan ko’plab mumkin bo’lgan mezonlardan qaysi birini tanlashni hal qilish qiyin bo’lishi mumkinligini ko’rsatadi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**8-ALGORITM Ma’ruzalarni rejalashtirish uchun ochko’z algoritm.**"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S20",
+              "title": "Ochko'zlik har doim ham optimal emas",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M10-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.1-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\nFaraz qilaylik, bizda boshlanish va tugash vaqtlari oldindan belgilangan taklif qilingan ma’ruzalar to’plami mavjud. Ma’ruza boshlangandan so’ng u tugaguniga qadar davom etishi, ikkita ma’ruza bir vaqtning o’zida davom etishi mumkin emasligi hamda bir ma’ruza boshqasi tugagan vaqtda boshlanishi mumkinligi shartlaridan kelib chiqib, ma’ruzalar zalida iloji boricha ko’proq ma’ruzalarni rejalashtirish uchun ochko’z algoritmni ishlab chiqing. Faraz qilamizki, $j$-ma’ruza $s_j$ vaqtida (bu yerda $s$ *start* so’zidan) boshlanadi va $e_j$ vaqtida (bu yerda $e$ *end* so’zidan) tugaydi.\n\n***Yechim:*** Eng ko’p ma’ruzalarni rejalashtirish uchun, ya’ni optimal jadval tuzish uchun ochko’z algoritmdan foydalanishda, har bir qadamda qaysi ma’ruzani qo’shishni qanday tanlashni hal qilishimiz kerak. Har bir qadamda ma’ruzani tanlash uchun turli mezonlardan foydalanishimiz mumkin, bu yerda biz avval tanlangan ma’ruzalarga to’g’ri kelmaydigan ma’ruzalar ichidan tanlaymiz. Masalan, biz ma’ruzalarni eng erta boshlanish vaqti bo’yicha qo’shishimiz, eng qisqa vaqt bo’yicha qo’shishimiz, eng erta tugash vaqti bo’yicha qo’shishimiz yoki boshqa qandaydir mezonlardan foydalanishimiz mumkin.\n\nKeling, endi ushbu ehtimoliy mezonlarni ko’rib chiqaylik. Faraz qilaylik, biz allaqachon tanlangan ma’ruzalarga mos keladigan ma’ruzalar ichidan eng erta boshlanadiganini qo’shamiz. Biz bunday algoritm har doim ham optimal jadvalni bermasligini ko’rish uchun qarshi misol keltirishimiz mumkin. Masalan, faraz qilaylik bizda uchta ma’ruza bor: 1-ma’ruza ertalab soat 8:00 da boshlanib peshin 12:00 da tugaydi, 2-ma’ruza soat 9:00 da boshlanib 10:00 da tugaydi, 3-ma’ruza soat 11:00 da boshlanib 12:00 da tugaydi. Biz avval 1-ma’ruzani tanlaymiz, chunki u eng erta boshlanadi. Ammo 1-ma’ruzani tanlaganimizdan so’ng, biz 2-ma’ruzani yoki 3-ma’ruzani tanlay olmaymiz, chunki ularning ikkalasi ham 1-ma’ruza bilan ustma-ust tushadi. Shuning uchun, ushbu ochko’z algoritm faqat bitta ma’ruzani tanlaydi. Bu optimal emas, chunki biz vaqtlari ustma-ust tushmaydigan 2-ma’ruza va 3-ma’ruzani rejalashtirishimiz mumkin edi.\n\nEndi faraz qilaylik, biz avval tanlangan ma’ruzalar bilan ustma-ust tushmaydigan ma’ruzalar orasidan eng qisqa vaqt davom etadiganini qo’shamiz. Yana biz ushbu ochko’z algoritm doimo optimal jadval hosil qilmasligini ko’rsatish uchun qarshi misol keltirishimiz mumkin. Shunday qilib, faraz qilaylik bizda uchta ma’ruza bor: 1-ma’ruza soat 8:00 da boshlanib 9:15 da tugaydi, 2-ma’ruza 9:00 da boshlanib 10:00 da tugaydi va 3-ma’ruza 9:45 da boshlanib 11:00 da tugaydi. Biz eng qisqa bo’lgani, ya’ni bir soat talab qilgani uchun 2-ma’ruzani tanlaymiz. Biz 2-ma’ruzani tanlaganimizdan so’ng, 1-ma’ruza yoki 3-ma’ruzani tanlay olmaymiz, chunki ularning hech biri 2-ma’ruza bilan mos kelmaydi. Shu sababli, bu ochko’z algoritm faqat bitta ma’ruzani tanlaydi. Biroq, vaqtlari o’zaro mos keladigan ikkita ma’ruzani — 1-ma’ruza va 3-ma’ruzani tanlash mumkin.\n\nBiroq shuni ko’rsatish mumkinki, agar har bir qadamda biz allaqachon tanlangan ma’ruzalar bilan mos keladigan ma’ruzalar orasidan eng erta tugash vaqtiga ega bo’lgan ma’ruzani tanlasak, iloji boricha ko’p ma’ruzalarni rejalashtirgan bo’lamiz. Buni matematik induksiya usuli (7-mavzu) yordamida isbotlash mumkin. Qilinadigan birinchi qadam — bu ma’ruzalarni ularning tugash vaqti o’sib borishiga qarab tartiblash. Ushbu saralashdan so’ng, ma’ruzalarni $e_1 \\le e_2 \\le \\dots \\le e_n$ qilib qayta raqamlaymiz. Natijadagi ochko’z algoritm 8-Algoritm sifatida keltirilgan.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-05",
+            "M10-IC-06"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-11-E1",
+            "M10-ML-11-E2",
+            "M10-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ochko'z algoritmning optimalligini isbotlash yoki kontrmisol topish kerak. 25, 10, 5, 1 da kassir optimal (Lemma 1: qolgan tangalar $\\le 24$ sent); 25, 10, 1 da 30 sent — kontrmisol. Rejalashtirishda faqat „eng erta tugaydigan” mezon optimal."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-12",
+      "segment_id": "M10-SEG-12",
+      "order": 12,
+      "title": "To'xtash muammosi",
+      "video_only": false,
+      "objective": "To'xtash muammosini ta'riflash va uning yechimsizligi isbotining g'oyasini (o'z-o'ziga qo'llash va ziddiyat) tushunish.",
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "concepts": [
+        "halting_problem"
+      ],
+      "slide_range": [
+        "M10-S21",
+        "M10-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**TO’XTASH MUAMMOSI (THE HALTING PROBLEM)** Kompyuter fanidagi eng mashhur teoremalardan biri shuni ko’rsatadiki, kompyuter yordamida hal qilib bo’lmaydigan muammolar mavjud. Xususan, **to’xtash muammosi** shunday bir algoritm yoki protsedura bor yoki yo’qligini so’raydiki, u kompyuter dasturini va o’sha dastur uchun kiritish (input) ma’lumotlarini qabul qilib, o’sha kiritish bilan ishga tushirilganda dasturning qachondir to’xtashini (halt) yoki yo’qligini aniqlab bera oladi. Keling, buni aniqroq qilib tushuntiramiz."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Birinchidan, kompyuter dasturini ma’lumotlar bilan bir xil tarzda satr sifatida ifodalash mumkinligiga e’tibor bering. (Shuning uchun dastur va ma’lumotlarni kompyuter xotirasida saqlash mumkin.) Natijada, kompyuter dasturining o’zi boshqa bir dastur uchun kiritish sifatida berilishi mumkin. Bunday qilinganida dastur o’qilishi kutilgan kompyuter dasturidagi kabi oddiy belgilardan iborat satr sifatida qayta ishlanadi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Birinchidan, to’xtash muammosining yechimi, ya’ni $H(P, I)$ protsedurasi (algoritmi) mavjud deb faraz qilaylik. $H(P, I)$ protsedurasi $P$ dasturni va $P$ dastur uchun $I$ kiritish ma’lumotlarini o’ziga kiritish sifatida qabul qiladi. Agar $P$ dasturi $I$ kiritish bilan ishga tushirilganda qachondir to’xtasa, $H(P, I)$ ,,to’xtaydi” (halts) degan satrni chop etadi va to’xtaydi. Agar $P$ dasturi $I$ kiritish bilan ishga tushirilganda to’xtamasa, $H(P, I)$ ,,cheksiz aylanadi” (loops forever) degan satrni chop etadi va to’xtaydi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi, xuddi shu $H(P, I)$ protsedurasidan o’zining ichki dasturi (qism dastur) sifatida foydalanuvchi va kiritish sifatida $P$ dasturini qabul qiluvchi $K(P)$ protsedurasini ko’rib chiqaylik. (Eslang, kiritish shunchaki satr hisoblanadi, shuning uchun dastur o’zining kiritishi bo’lishi mumkin.) $K(P)$ ga $P$ dasturi kiritish sifatida berilganda, u avvalo $H(P, P)$ ni chaqiradi. Agar $H(P, P)$ ning natijasi ,,cheksiz aylanadi” bo’lsa, ya’ni $P$ dasturiga $P$ kiritish sifatida berilganda u cheksiz aylansa, u holda $K(P)$ to’xtaydi. Agar $H(P, P)$ ning natijasi ,,to’xtaydi” bo’lsa, ya’ni $P$ dasturiga $P$ kiritish sifatida berilganda to’xtasa, u holda $K(P)$ cheksiz aylanadi. Bunga agar $H(P, P)$ to’xtasa, $K(P)$ ni cheksiz tsiklni bajarishga o’tkazish orqali erishiladi."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi biz $K$ dasturini ayni shu $K$ dasturining o’ziga kiritish sifatida beramiz. $K$ ga kiritish sifatida $K$ berilsa, nima bo’ladi? Agar $H(K, K)$ ning natijasi ,,cheksiz aylanadi” bo’lsa, bu $K$ ga kiritish sifatida $K$ berilganda u cheksiz aylanishini anglatadi. Biroq, $K$ ning ta’rifiga ko’ra, agar $H(K, K)$ ning natijasi ,,cheksiz aylanadi” bo’lsa, u holda $K(K)$ to’xtashi kerak. Qarama-qarshilik (ziddiyat)."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi $H(K, K)$ ning natijasi ,,to’xtaydi” deb faraz qilaylik. Bu $K$ ga kiritish sifatida $K$ berilganda u to’xtashini anglatadi. Biroq, $K$ ning ta’rifiga ko’ra, agar $H(K, K)$ ,,to’xtaydi” degan natija bersa, $K(K)$ cheksiz aylanishi kerak. Yana bir qarama-qarshilik."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Natijada, bunday $H(P, I)$ protsedurasi mavjud bo’lishi mumkin emas. Biz to’xtash muammosini hal qilib bo’lmasligini isbotladik. Bu natijani 1936-yilda ingliz matematigi Alan Tyuring isbotlagan."
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**ALAN MATHISON TYURING (1912 – 1954)**"
+            },
+            {
+              "ref": "M10-L-10.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ingliz matematigi va mantiqchisi Alan Tyuring Kembrij universitetining King’s kollejida tahsil olgan. 1936-yilda e’lon qilingan ,,Hisoblanuvchi sonlar haqida” maqolasida u hisoblashning abstrakt modeli — bugun *Tyuring mashinasi* deb ataladigan qurilmani taklif qildi va to’xtash muammosini hech bir algoritm hal qila olmasligini isbotladi. Bu natija algoritm tushunchasining chegaralarini ko’rsatgan birinchi chuqur teoremalardan biridir. Ikkinchi jahon urushi yillarida Tyuring Bletchli-Parkda ,,Enigma” shifrini ochish ishlariga rahbarlik qilgan. Urushdan keyin u dastlabki elektron kompyuterlarni loyihalashda qatnashgan va sun’iy intellekt sohasiga asos solgan ,,Tyuring testi”ni taklif qilgan. Kompyuter fanlari bo’yicha eng nufuzli mukofot — Tyuring mukofoti uning nomi bilan ataladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S21",
+              "title": "To'xtash muammosi: hamma narsani hisoblab bo'lmaydi",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M10-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-12-E1",
+            "M10-ML-12-E2",
+            "M10-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'xtash muammosi: dastur $P$ va kiritish $I$ bo'yicha „$P$ to'xtaydimi?” deb javob beradigan $H(P, I)$ yo'q. Isbot: $H$ bilan $K$ ni qurib, $K(K)$ da ziddiyat. Tyuring, 1936 — hisoblab bo'lmaydigan muammolar mavjud."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "Tyuring biografiyasi ma'ruzadan olindi (slaydda S21); portret fayli yo'q (M10-GAP-01). Ma'ruzadagi 10.1.3-rasm (sxema) LMS da faqat sarlavha bilan."
+    },
+    {
+      "id": "M10-ML-13",
+      "segment_id": "M10-SEG-13",
+      "order": 13,
+      "title": "V-1. Algoritmlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M10-S22",
+        "M10-S23"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S22",
+              "title": "V-1. Algoritmlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M10-S23",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: maksimum, binar qidiruv, pufakchali saralash, kassir algoritmi, satrlarni moslashtirish (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-14"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M10-ML-14",
+      "segment_id": "M10-SEG-14",
+      "order": 14,
+      "title": "Nega „o'sish” muhim?",
+      "video_only": false,
+      "objective": "Nega algoritmlarni amallar sonining o'sishi bo'yicha taqqoslashimizni tushunish: katta $n$ da bosh had hal qiladi, o'zgarmas ko'paytuvchi va apparat tezligi o'sish turini o'zgartirmaydi.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "growth_motivation"
+      ],
+      "slide_range": [
+        "M10-S24",
+        "M10-S25"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Oldingi bo’limda biz algoritm tushunchasini muhokama qildik va turli muammolarni hal qiladigan, jumladan, ro’yxatdan elementni qidirish va ro’yxatni saralash algoritmlarini kiritdik. Endi bu algoritmlar qanchalik *samarali* ekanini taqqoslash uchun til kerak. Muammoni hal qilish uchun ketadigan vaqt faqat bajariladigan amallar soniga emas, balki dasturni ishga tushiradigan apparat (hardware) va dasturiy ta’minotga (software) ham bog’liq. Biroq apparat va dasturiy ta’minotni almashtirganimizda $n$ o’lchamdagi muammoni hal qilish vaqti taqriban biror o’zgarmas songa ko’payadi xolos. Masalan, superkompyuter $n$ o’lchamdagi muammoni shaxsiy kompyuterga qaraganda million marta tezroq hal qilishi mumkin, lekin bu ko’paytuvchi $n$ ga bog’liq emas."
+            },
+            {
+              "ref": "M10-L-10.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limda kiritiladigan **katta-$O$ belgisi**ning (big-$O$ notation) afzalligi shundaki, u o’zgarmas ko’paytuvchilar va kichikroq tartibli hadlar haqida qayg’urmasdan funksiyaning o’sishini baholash imkonini beradi. Katta-$O$ belgisidan foydalanib, algoritmda ishlatiladigan turli amallar bir xil vaqt talab qiladi deb faraz qilishimiz mumkin, bu esa tahlilni ancha soddalashtiradi."
+            },
+            {
+              "ref": "M10-L-10.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ belgisi yordamida kiritish hajmi oshgani sayin algoritmdan foydalanish amaliymi yoki yo’qligini aniqlash va ikkita algoritmni taqqoslash mumkin. Masalan, bitta muammo uchun ikkita algoritmdan biri $100n^2 + 17n + 4$ ta, ikkinchisi $n^3$ ta amal bajarsa, $n$ katta bo’lganda birinchi algoritm ancha kam amal bajaradi, garchi $n$ kichik bo’lganda (masalan, $n = 10$ da: $10\\,174$ ga qarshi $1000$) ko’proq amal ishlatsa ham."
+            },
+            {
+              "ref": "M10-L-10.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu bo’lim katta-$O$ belgisi hamda unga aloqador katta-Omega ($\\Omega$) va katta-Teta ($\\Theta$) belgilarini tanishtiradi va algoritmlarni tahlil qilishda ishlatiladigan muhim funksiyalar uchun baholarni o’rnatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S24",
+              "title": "5-QISM. Katta-$O$ belgisi",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M10-S24.png"
+            },
+            {
+              "id": "M10-S25",
+              "title": "Nega „o'sish” muhim?",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M10-S25.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-14-E1",
+            "M10-ML-14-E2",
+            "M10-ML-14-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Algoritmlarni amallar soni funksiyasining o'sishi bilan taqqoslaymiz. Katta $n$ da bosh had va uning darajasi hal qiladi: o'zgarmas ko'paytuvchi (100), kichik hadlar ($17n + 4$) va apparat tezligi o'sish turini o'zgartirmaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "S25 dagi jadval ($A = 100n^2 + 17n + 4$ va $B = n^3$, $n = 10 \\dots 10^4$) slayddan olindi; ma'ruzada faqat $n = 10$ qiymati bor."
+    },
+    {
+      "id": "M10-ML-15",
+      "segment_id": "M10-SEG-15",
+      "order": 15,
+      "title": "Katta-O ta'rifi",
+      "video_only": false,
+      "objective": "Katta-$O$ ta'rifini o'qish va qo'llash: guvohlar $C$ va $k$, bitta juft kifoya; $f(x) = O(g(x))$ yozuvidagi „=” tenglik emasligini bilish.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "big_o",
+        "witnesses"
+      ],
+      "slide_range": [
+        "M10-S26",
+        "M10-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Funksiyalarning o’sishi ko’pincha maxsus belgi yordamida tasvirlanadi. Quyidagi ta’rif ushbu belgini tavsiflaydi."
+            },
+            {
+              "ref": "M10-L-DEF-10.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> $f$ va $g$ butun sonlar to’plamidan yoki haqiqiy sonlar to’plamidan haqiqiy sonlar to’plamiga akslantiruvchi funksiyalar bo’lsin. Agar shunday $C$ va $k$ o’zgarmaslar mavjud bo’lsaki, $x > k$ bo’lganda $$|f(x)| \\leq C|g(x)|$$ bajarilsa, $f(x)$ funksiya $O(g(x))$ deyiladi. [Bu ,,$f(x)$ funksiya $g(x)$ ning katta-O si” deb o’qiladi.]\n>"
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma.*** Intuitiv ravishda, $f(x)$ ning $O(g(x))$ ekanligi shuni anglatadiki, $x$ cheksiz o’sganda $f(x)$ funksiya $g(x)$ ning qandaydir o’zgarmas karralisidan tezroq o’smaydi."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ta’rifdagi $C$ va $k$ o’zgarmaslar $f(x)$ ning $O(g(x))$ ekanligi munosabatining **guvohlari** (witnesses) deb ataladi. $f(x)$ ning $O(g(x))$ ekanligini ko’rsatish uchun $x > k$ bo’lganda $|f(x)| \\leq C|g(x)|$ bajariladigan faqat *bitta* juft guvohni topish kifoya."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar bir juft guvoh mavjud bo’lsa, guvohlarning *cheksiz ko’p* juftligi mavjud bo’ladi. Haqiqatan, $C$ va $k$ guvohlar bo’lsa, $C < C'$ va $k < k'$ bo’lgan ixtiyoriy $C'$ va $k'$ ham guvohlar juftligi bo’ladi, chunki $x > k' > k$ bo’lganda $|f(x)| \\leq C|g(x)| \\leq C'|g(x)|$."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma.*** $f(x)$ ning $O(g(x))$ ekanligi ko’pincha $f(x) = O(g(x))$ deb yoziladi. Biroq bu yerdagi tenglik belgisi *haqiqiy* tenglikni bildirmaydi: u faqat yetarlicha katta argumentlar uchun $f$ va $g$ qiymatlarini bog’lovchi tengsizlik o’rinli ekanini aytadi. Shuning uchun $f(x) \\in O(g(x))$ deb yozish ham qabul qilingan: $O(g(x))$ — $O(g(x))$ bo’lgan funksiyalar to’plami."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ belgisi ishlatilganda $g$ funksiya odatda tayanch funksiyalar orasidan imkon qadar sekin o’suvchisi qilib tanlanadi (masalan, $x^n$ ko’rinishidagi funksiyalar). Bundan keyin deyarli doim faqat musbat qiymatli funksiyalar bilan ishlaymiz, shuning uchun modul belgilarini tashlab yuborish mumkin. 10.2.2-rasm $f(x)$ funksiya $O(g(x))$ munosabatini tasvirlaydi."
+            },
+            {
+              "ref": "M10-L-FIG-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 10.2.2: <span class=\"math inline\"><em>f</em>(<em>x</em>)</span> funksiya <span class=\"math inline\"><em>O</em>(<em>g</em>(<em>x</em>))</span> dir: <span class=\"math inline\"><em>x</em> &gt; <em>k</em></span> dan boshlab <span class=\"math inline\"><em>f</em></span> grafigi <span class=\"math inline\"><em>C</em><em>g</em></span> grafigidan pastda (rangli qism).*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S26",
+              "title": "Katta-$O$ ta'rifi",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M10-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|f(x)| \\le C\\,|g(x)| \\quad (x > k)",
+              "label": "Katta-O ta'rifi (1-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-15-E1",
+            "M10-ML-15-E2",
+            "M10-ML-15-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$f(x) = O(g(x))$: shunday $C$, $k$ bor-ki, $x > k$ da $|f(x)| \\le C|g(x)|$ — $f$ $g$ ning biror karralisidan tez o'smaydi. $C$, $k$ — guvohlar, bitta juft kifoya. „=” — tenglik emas, $f(x) \\in O(g(x))$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-16",
+      "segment_id": "M10-SEG-16",
+      "order": 16,
+      "title": "Guvohlarni topish; katta-O tarixi",
+      "video_only": false,
+      "objective": "Guvohlarni topish usulini qo'llash (avval $k$, keyin $C$) va $f$ $O(g)$ emasligini ziddiyat orqali isbotlash; katta-$O$ tarixini bilish.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "not_big_o",
+        "big_o_history"
+      ],
+      "slide_range": [
+        "M10-S27",
+        "M10-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**TA’RIF BILAN ISHLASH** Guvohlarni topishning foydali yondashuvi: avval $x > k$ bo’lganda $|f(x)|$ ni oson baholash imkonini beruvchi $k$ ni tanlaymiz, so’ngra bu bahodan $x > k$ uchun $|f(x)| \\leq C|g(x)|$ bajariladigan $C$ ni topamiz. Bu yondashuv 1-misolda ko’rsatilgan."
+            },
+            {
+              "ref": "M10-L-EX-10.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 2**\n\n$7x^2$ funksiya $O(x^3)$ ekanligini ko’rsating.\n\n***Yechim:*** $x > 7$ bo’lganda $7x^2 < x^3$ ($x > 7$ tengsizlikning ikkala tomonini $x^2$ ga ko’paytiramiz). Demak, $C = 1$ va $k = 7$ guvohlar bo’ladi. Muqobil ravishda, $x > 1$ da $7x^2 < 7x^3$, shuning uchun $C = 7$ va $k = 1$ ham guvohlar."
+            },
+            {
+              "ref": "M10-L-EX-10.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\n$n^2$ funksiya $O(n)$ emasligini ko’rsating.\n\n***Yechim:*** Teskarisini faraz qilaylik: $n > k$ da $n^2 \\leq Cn$ bajariladigan $C$ va $k$ mavjud. U holda $n > k$ da $n \\leq C$, ya’ni yetarlicha katta barcha $n$ lar $C$ dan oshmaydi. Lekin $n = \\max(k, C) + 1$ uchun bu noto’g’ri. Ziddiyat. Demak, $n^2$ funksiya $O(n)$ emas."
+            },
+            {
+              "ref": "M10-L-EX-10.2-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\nOldingi misolda $7x^2$ funksiya $O(x^3)$ ekanligini ko’rdik. $x^3$ funksiya $O(7x^2)$ bo’ladimi?\n\n***Yechim:*** Faraz qilaylik, $x > k$ da $x^3 \\leq C\\cdot 7x^2$. U holda $x > k$ da $x \\leq 7C$. Bu $x = \\max(k, 7C)+1$ uchun noto’g’ri. Demak, $x^3$ funksiya $O(7x^2)$ emas."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ belgisining tarixi Katta-$O$ belgisi matematikada bir asrdan ko’proq vaqtdan beri ishlatiladi. Nemis matematigi Paul Bachmann 1892-yilda sonlar nazariyasiga oid kitobida katta-$O$ belgisini birinchi bo’lib kiritgan. U ba’zan butun faoliyati davomida ushbu belgidan foydalangan nemis matematigi Edmund Landau sharafiga **Landau belgisi** deb ataladi. Belgining kompyuter fanlarida qo’llanilishini katta-$\\Omega$ va katta-$\\Theta$ belgilarini ham kiritgan Donald Knuth ommalashtirgan."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**PAUL GUSTAV HEINRICH BACHMANN (1837 – 1920)**"
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Lyuteran ruhoniysining o’g’li bo’lgan Paul Bachmann otasining taqvodor turmush tarzi va musiqaga muhabbatini baham ko’rgan. Uning matematik iste’dodini o’qituvchilaridan biri kashf etgan. Shveysariyada sil kasalligidan tuzalgach, Bachmann Berlin va Gettingen universitetlarida tahsil oldi, Gettingenda mashhur sonlar nazariyotchisi Dirixlening ma’ruzalarida qatnashdi. 1862-yilda Kummer rahbarligida guruhlar nazariyasiga bag’ishlangan dissertatsiyani himoya qildi. Breslau, keyinroq Myunster universitetlarida professor bo’lgan. Nafaqaga chiqqach, matematik asarlar yozishni davom ettirdi, pianino chaldi va gazetalarda musiqa tanqidchisi bo’lib ishladi. Uning asarlari orasida sonlar nazariyasining besh jildlik tahlili, elementar sonlar nazariyasi bo’yicha ikki jildlik asar, irratsional sonlar va Fermaning so’nggi teoremasi haqidagi kitoblar bor. U katta-$O$ belgisini 1892-yilda nashr etilgan *Analytische Zahlentheorie* kitobida kiritgan."
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**EDMUND LANDAU (1877 – 1938)**"
+            },
+            {
+              "ref": "M10-L-10.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Berlinlik ginekologning o’g’li bo’lgan Edmund Landau Berlindagi o’rta maktab va universitetda o’qigan va 1899-yilda Frobenius rahbarligida doktorlik darajasini olgan. Avval Berlin universitetida dars bergan, so’ngra Gettingenga ko’chib o’tib, natsistlar uni dars berishdan chetlatguncha u yerda professor bo’lgan. Uning asosiy hissasi analitik sonlar nazariyasida, xususan, tub sonlarning taqsimlanishiga oid muhim natijalardir. U sonlar nazariyasi bo’yicha uch jildlik asar hamda sonlar nazariyasi va matematik analiz bo’yicha boshqa kitoblar muallifi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S27",
+              "title": "Guvohlarni topish",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M10-S27.png"
+            },
+            {
+              "id": "M10-S28",
+              "title": "Katta-$O$ tarixi",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M10-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x^2 + 2x + 1 \\le 4x^2 \\quad (x > 1)",
+              "label": "1-misol: C = 4, k = 1",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "7x^2 < x^3 \\quad (x > 7)",
+              "label": "2-misol: C = 1, k = 7",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\n$f(x) = x^2 + 2x + 1$ funksiya $O(x^2)$ ekanligini ko’rsating.\n\n***Yechim:*** $x > 1$ bo’lganda $x < x^2$ va $1 < x^2$. Shuning uchun $$0 \\leq x^2 + 2x + 1 \\leq x^2 + 2x^2 + x^2 = 4x^2 \\qquad (x > 1),$$ (10.2.1-rasm). Demak, $C = 4$ va $k = 1$ guvohlar $f(x)$ ning $O(x^2)$ ekanligini ko’rsatadi. (Bu yerda modul belgisi shart emas: $x$ musbat bo’lganda barcha funksiyalar musbat.)\n\nMuqobil ravishda, $x > 2$ bo’lganda $2x \\leq x^2$ va $1 \\leq x^2$, shuning uchun $$0 \\leq x^2 + 2x + 1 \\leq x^2 + x^2 + x^2 = 3x^2,$$ ya’ni $C = 3$ va $k = 2$ ham guvoh bo’la oladi.\n\n,,$f(x)$ funksiya $O(x^2)$” munosabatida $x^2$ ni yetarlicha katta $x$ larda undan kattaroq qiymat qabul qiluvchi ixtiyoriy funksiya bilan almashtirish mumkin: $f(x)$ funksiya $O(x^3)$, $O(x^2 + x + 7)$ va hokazo.\n\nShuningdek, $x > 1$ da $x^2 < x^2 + 2x + 1$ bo’lgani uchun $x^2$ funksiya $O(x^2 + 2x + 1)$ dir ($C = 1$, $k = 1$).",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-16-E1",
+            "M10-ML-16-E2",
+            "M10-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Usul: avval $|f(x)|$ ni oson baholash imkonini beruvchi $k$ ni, keyin $C$ ni tanlang ($x > 1$ da $x \\le x^2$, $1 \\le x^2$). $f$ $O(g)$ emasligi: guvohlar bor deb faraz qilib, $x = \\max(k, C) + 1$ da ziddiyat. Bachmann (1892), Landau, Knuth."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-17"
+        }
+      ],
+      "notes_for_reviewers": "Bachmann va Landau biografiyalari ma'ruzadan olindi (slaydda S28); portret fayllari yo'q (M10-GAP-01)."
+    },
+    {
+      "id": "M10-ML-17",
+      "segment_id": "M10-SEG-17",
+      "order": 17,
+      "title": "Ko'phadlar: bosh had hal qiladi",
+      "video_only": false,
+      "objective": "Ko'phadning katta-$O$ bahosini (1-teorema) va $1 + \\dots + n$, $n!$, $\\log n!$ uchun baholarni qo'llash.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "polynomial_big_o",
+        "sum_factorial_bounds"
+      ],
+      "slide_range": [
+        "M10-S29",
+        "M10-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’phadlar funksiyalarning o’sishini baholashda tez-tez uchraydi. Har safar alohida tahlil qilish o’rniga, ko’phadning o’sishini baholaydigan umumiy natijadan foydalanamiz. 1-teorema ko’phadning bosh hadi uning o’sishida ustunlik qilishini ko’rsatadi: $n$ yoki undan kichik darajali ko’phad $O(x^n)$ dir."
+            },
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**TEOREMA 1** $f(x) = a_n x^n + a_{n-1}x^{n-1} + \\dots + a_1 x + a_0$ bo’lsin, bu yerda $a_0, a_1, \\dots, a_n$ — haqiqiy sonlar. U holda $f(x)$ funksiya $O(x^n)$ bo’ladi."
+            },
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot.* Uchburchak tengsizligi $|a+b| \\leq |a| + |b|$ dan foydalanib, $x > 1$ bo’lganda quyidagiga ega bo’lamiz: $$\\begin{aligned}\n|f(x)| &= |a_n x^n + a_{n-1} x^{n-1} + \\dots + a_1 x + a_0| \\\\\n&\\leq |a_n|x^n + |a_{n-1}|x^{n-1} + \\dots + |a_1|x + |a_0| \\\\\n&= x^n \\Big(|a_n| + \\frac{|a_{n-1}|}{x} + \\dots + \\frac{|a_1|}{x^{n-1}} + \\frac{|a_0|}{x^n}\\Big) \\\\\n&\\leq x^n (|a_n| + |a_{n-1}| + \\dots + |a_1| + |a_0|).\n\\end{aligned}$$ Demak, $x > 1$ da $|f(x)| \\leq Cx^n$, bu yerda $C = |a_n| + |a_{n-1}| + \\dots + |a_0|$. Shunday qilib, bu $C$ va $k = 1$ guvohlar $f(x)$ ning $O(x^n)$ ekanligini ko’rsatadi."
+            },
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi aniqlanish sohasi musbat butun sonlar to’plami bo’lgan funksiyalarga oid misollarni keltiramiz."
+            },
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi misolda faktorial va uning logarifmi uchun baholar olinadi; ular saralash algoritmlarining qadamlar sonini tahlil qilishda muhim."
+            },
+            {
+              "ref": "M10-L-EX-10.2-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\nFaktorial funksiya $f(n) = n! = 1 \\cdot 2 \\cdot 3 \\cdots n$ (va $0! = 1$) hamda uning logarifmi uchun katta-$O$ baholarini keltiring. Masalan, $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$; $n!$ juda tez o’sadi: $20! = 2\\,432\\,902\\,008\\,176\\,640\\,000$.\n\n***Yechim:*** Ko’paytmadagi har bir ko’paytuvchi $n$ dan oshmaydi: $$n! = 1 \\cdot 2 \\cdot 3 \\cdots n \\leq n \\cdot n \\cdots n = n^n.$$ Demak, $C = 1$, $k = 1$ guvohlar bilan $n!$ funksiya $O(n^n)$. Ikkala tomonni logarifmlab, $$\\log n! \\leq \\log n^n = n \\log n,$$ ya’ni yana $C = 1$, $k = 1$ bilan $\\log n!$ funksiya $O(n \\log n)$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S29",
+              "title": "Ko'phadlar: bosh had hal qiladi",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M10-S29.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "x^4 + 9x^3 + 4x + 7 \\le 21x^4 \\quad (x > 1)",
+              "label": "1-teorema: C = |a₄| + … + |a₀|",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "n! \\le n^n,\\qquad \\log n! \\le n \\log n",
+              "label": "6-misol (C = k = 1)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\nDastlabki $n$ ta musbat butun sonlar yig’indisini katta-$O$ belgisi yordamida baholang.\n\n***Yechim:*** Yig’indidagi har bir qo’shiluvchi $n$ dan oshmaydi, shuning uchun $$1 + 2 + \\dots + n \\leq n + n + \\dots + n = n^2.$$ Demak, $C = 1$ va $k = 1$ guvohlar bilan $1 + 2 + \\dots + n$ ifoda $O(n^2)$ dir.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-17-E1",
+            "M10-ML-17-E2",
+            "M10-ML-17-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "1-teorema: $n$-darajali ko'phad $O(x^n)$, guvohlar $C = |a_n| + \\dots + |a_0|$, $k = 1$. $1 + \\dots + n \\le n^2$; $n! \\le n^n$; $\\log n! \\le n \\log n$ (hammasi $C = k = 1$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-18"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-18",
+      "segment_id": "M10-SEG-18",
+      "order": 18,
+      "title": "Logarifm va eksponentaning o'rni",
+      "video_only": false,
+      "objective": "$n < 2^n$ dan $n = O(2^n)$ va $\\log n = O(n)$ ni chiqarish; logarifm asosi faqat o'zgarmas ko'paytuvchi ekanini va asosiy funksiyalar tartibini bilish.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "log_exp_growth"
+      ],
+      "slide_range": [
+        "M10-S30",
+        "M10-S30"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ belgisi algoritmning bajaradigan amallari sonini baholash uchun ishlatiladi. Bunday baholarda ko’pincha quyidagi funksiyalar qatnashadi: $$1,\\quad \\log n,\\quad n,\\quad n \\log n,\\quad n^2,\\quad 2^n,\\quad n!$$ Matematik analiz yordamida ro’yxatdagi har bir funksiya keyingisidan sekinroq o’sishini ko’rsatish mumkin: ularning nisbati $n \\to \\infty$ da nolga intiladi. 10.2.3-rasmda bu funksiyalarning grafiklari vertikal o’qi logarifmik masshtabda (har bir belgida qiymat ikki baravar ortadi) ko’rsatilgan."
+            },
+            {
+              "ref": "M10-L-FIG-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 10.2.3: Katta-<span class=\"math inline\"><em>O</em></span> baholarida ko’p ishlatiladigan funksiyalarning o’sishi (vertikal o’q logarifmik masshtabda).*"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S30",
+              "title": "Logarifm va eksponentaning o'rni",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M10-S30.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\log_b n = \\dfrac{\\log n}{\\log b} < \\dfrac{n}{\\log b} \\quad (b > 1)",
+              "label": "Asosni almashtirish (7-misol)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "1 \\prec \\log n \\prec n \\prec n\\log n \\prec n^2 \\prec 2^n \\prec n!",
+              "label": "Asosiy funksiyalar (S30)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\n7-mavzuda matematik induksiya yordamida barcha musbat butun $n$ lar uchun $n < 2^n$ ekanligi isbotlangan. Bundan $n$ funksiya $O(2^n)$ ekanligini va $\\log n$ funksiya $O(n)$ ekanligini keltirib chiqaring.\n\n***Yechim:*** $n < 2^n$ dan $C = k = 1$ guvohlar bilan $n$ funksiya $O(2^n)$. Logarifm o’suvchi funksiya bo’lgani uchun tengsizlikning ikkala tomonini 2 asosda logarifmlab, $\\log n < n$ ni olamiz. Demak, $\\log n$ funksiya $O(n)$ ($C = k = 1$).\n\nAgar logarifm asosi $b > 1$, $b \\neq 2$ bo’lsa ham, $\\log_b n$ funksiya $O(n)$, chunki logarifm asosini almashtirish formulasiga ko’ra $$\\log_b n = \\frac{\\log n}{\\log b} < \\frac{n}{\\log b}.$$ Bu yerda $C = 1/\\log b$ va $k = 1$ guvohlar.",
+          "slides": [
+            "M10-S30"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-18-E1",
+            "M10-ML-18-E2",
+            "M10-ML-18-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n < 2^n$ $\\Rightarrow$ $n = O(2^n)$, logarifmlab $\\log n = O(n)$ ($C = k = 1$). Asos faqat o'zgarmas ko'paytuvchi: $\\log_b n = \\log n / \\log b$. Tartib: $1, \\log n, n, n\\log n, n^2, 2^n, n!$ — har biri keyingisidan sekin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-19"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-19",
+      "segment_id": "M10-SEG-19",
+      "order": 19,
+      "title": "Foydali solishtirishlar va tartiblash",
+      "video_only": false,
+      "objective": "Logarifm darajasi, $n$ ning darajasi, ko'rsatkichli funksiyalar va faktorial orasidagi katta-$O$ munosabatlarini qo'llab, funksiyalarni o'sish bo'yicha tartiblash.",
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "concepts": [
+        "growth_hierarchy"
+      ],
+      "slide_range": [
+        "M10-S31",
+        "M10-S31"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "**LOGARIFMLAR, DARAJALAR VA KO’RSATKICHLI FUNKSIYALAR** Funksiyalar logarifmning darajasi, $n$ ning darajasi yoki $b > 1$ uchun $b^n$ ko’rinishida bo’lganda ular orasidagi katta-$O$ munosabatlarini aniqlashga yordam beradigan foydali faktlarni keltiramiz (isbotlari matematik analiz vositalari bilan bajariladi)."
+            },
+            {
+              "ref": "M10-L-10.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "1-teoremadan $d > c > 1$ bo’lsa, $n^c$ funksiya $O(n^d)$ ekani kelib chiqadi; teskarisi o’rinli emas: $$n^c \\text{ funksiya } O(n^d), \\text{ ammo } n^d \\text{ funksiya } O(n^c) \\text{ emas} \\qquad (d > c > 1).$$ 7-misolda $b > 1$ da $\\log_b n$ funksiya $O(n)$ ekanini ko’rdik. Umumiyroq, $b > 1$, $c, d > 0$ bo’lsa: $$(\\log_b n)^c \\text{ funksiya } O(n^d), \\text{ ammo } n^d \\text{ funksiya } O((\\log_b n)^c) \\text{ emas.}$$ Ya’ni logarifmning har qanday musbat darajasi $n$ ning har qanday musbat darajasidan sekin o’sadi. Shuningdek, $d > 0$, $b > 1$ bo’lsa: $$n^d \\text{ funksiya } O(b^n), \\text{ ammo } b^n \\text{ funksiya } O(n^d) \\text{ emas,}$$ $c > b > 1$ bo’lsa: $$b^n \\text{ funksiya } O(c^n), \\text{ ammo } c^n \\text{ funksiya } O(b^n) \\text{ emas,}$$ ya’ni asosi birdan katta ikki ko’rsatkichli funksiyadan biri ikkinchisi uchun katta-$O$ bo’ladi faqat va faqat shu holdaki, uning asosi kichik yoki teng bo’lsa. Nihoyat, $c > 1$ bo’lsa: $$c^n \\text{ funksiya } O(n!), \\text{ ammo } n! \\text{ funksiya } O(c^n) \\text{ emas.}$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S31",
+              "title": "Foydali solishtirishlar va tartiblash",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M10-S31.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(\\log_b n)^c = O(n^d),\\quad n^d = O(b^n),\\quad b^n = O(c^n)\\ (c > b),\\quad c^n = O(n!)",
+              "label": "Foydali solishtirishlar (S31)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\n$f_1(n) = 8\\sqrt{n}$, $f_2(n) = (\\log n)^2$, $f_3(n) = 2n \\log n$, $f_4(n) = n!$, $f_5(n) = (1{,}1)^n$ va $f_6(n) = n^2$ funksiyalarni shunday tartiblangki, har bir funksiya o’zidan keyingisining katta-$O$ si bo’lsin.\n\n***Yechim:*** Yuqoridagi faktlarga ko’ra eng sekin o’suvchi $f_2(n) = (\\log n)^2$ (logarifmning darajasi $n$ ning har qanday musbat darajasidan sekin o’sadi). Keyin tartib bilan $f_1(n) = 8n^{1/2}$, $f_3(n) = 2n \\log n$ ($n$ dan tez, lekin har qanday $c > 1$ uchun $n^c$ dan sekin) va $f_6(n) = n^2$. So’ng ko’rsatkichli $f_5(n) = (1{,}1)^n$ va nihoyat eng tez o’suvchi $f_4(n) = n!$: $$(\\log n)^2,\\quad 8\\sqrt{n},\\quad 2n\\log n,\\quad n^2,\\quad (1{,}1)^n,\\quad n!. \\qquad {\\blacktriangleleft}$$",
+          "slides": [
+            "M10-S31"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-19-E1",
+            "M10-ML-19-E2",
+            "M10-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$(\\log_b n)^c \\prec n^d \\prec b^n \\prec c^n \\prec n!$ ($c > b > 1$, $d > 0$). O'zgarmas ko'paytuvchilar tartibni o'zgartirmaydi; kichik $n$ dagi qiymatlar aldashi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-20"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-20",
+      "segment_id": "M10-SEG-20",
+      "order": 20,
+      "title": "Yig'indi va ko'paytmaning o'sishi",
+      "video_only": false,
+      "objective": "Yig'indi (2-teorema, 1-natija) va ko'paytma (3-teorema) qoidalarini bilish va algoritm tuzilishiga (ketma-ket bo'laklar, ichma-ich tsikllar) qo'llash.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "sum_rule",
+        "product_rule"
+      ],
+      "slide_range": [
+        "M10-S32",
+        "M10-S32"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’p algoritmlar ikki yoki undan ortiq alohida qism-protseduralardan iborat. Bunday algoritmning qadamlar soni qism-protseduralar qadamlari sonining yig’indisiga teng. Umumiy baho uchun har bir qism-protsedura bahosini topib, so’ng ularni birlashtirish kerak."
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, $f_1(x)$ funksiya $O(g_1(x))$, $f_2(x)$ funksiya $O(g_2(x))$. Ta’rifga ko’ra shunday $C_1, C_2, k_1, k_2$ mavjudki, $x > k_1$ da $|f_1(x)| \\leq C_1|g_1(x)|$ va $x > k_2$ da $|f_2(x)| \\leq C_2|g_2(x)|$. Uchburchak tengsizligidan $$|(f_1 + f_2)(x)| = |f_1(x) + f_2(x)| \\leq |f_1(x)| + |f_2(x)|.$$ $x > k = \\max(k_1, k_2)$ bo’lganda, $g(x) = \\max(|g_1(x)|, |g_2(x)|)$ deb olsak, $$\\begin{aligned}\n|f_1(x)| + |f_2(x)| &\\leq C_1|g_1(x)| + C_2|g_2(x)| \\\\\n&\\leq C_1|g(x)| + C_2|g(x)| = (C_1 + C_2)|g(x)| = C|g(x)|,\n\\end{aligned}$$ bu yerda $C = C_1 + C_2$. [$\\max(a, b)$ — $a$ va $b$ ning kattasi.]"
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**TEOREMA 2** $f_1(x)$ funksiya $O(g_1(x))$ va $f_2(x)$ funksiya $O(g_2(x))$ bo’lsin. U holda $(f_1 + f_2)(x)$ funksiya $O(g(x))$ bo’ladi, bu yerda barcha $x$ lar uchun $g(x) = \\max(|g_1(x)|, |g_2(x)|)$."
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’pincha $f_1$ va $f_2$ uchun bahoda bir xil $g$ qatnashadi. U holda $\\max(g(x), g(x)) = g(x)$ bo’lgani uchun quyidagi natija kelib chiqadi."
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**NATIJA 1** $f_1(x)$ va $f_2(x)$ funksiyalarning ikkalasi ham $O(g(x))$ bo’lsin. U holda $(f_1 + f_2)(x)$ funksiya $O(g(x))$ bo’ladi."
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’paytma uchun ham shunga o’xshash baho olinadi. $x > \\max(k_1, k_2)$ bo’lganda $$\\begin{aligned}|(f_1f_2)(x)| &= |f_1(x)|\\,|f_2(x)| \\leq C_1|g_1(x)|\\,C_2|g_2(x)| \\\\ &= C\\,|(g_1g_2)(x)|, \\qquad C = C_1C_2.\\end{aligned}$$"
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**TEOREMA 3** $f_1(x)$ funksiya $O(g_1(x))$ va $f_2(x)$ funksiya $O(g_2(x))$ bo’lsin. U holda $(f_1f_2)(x)$ funksiya $O(g_1(x)g_2(x))$ bo’ladi."
+            },
+            {
+              "ref": "M10-L-10.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ bahosida maqsad — $f(x)$ funksiya $O(g(x))$ bo’ladigan imkon qadar sodda va sekin o’suvchi $g(x)$ ni tanlash. 9- va 10-misollar buni 2- va 3-teoremalar yordamida qanday bajarishni ko’rsatadi. Bunday tahlil dasturlarning ishlash vaqtini baholashda keng qo’llaniladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S32",
+              "title": "Yig'indi va ko'paytmaning o'sishi",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M10-S32.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "f_1 + f_2 = O(\\max(|g_1|, |g_2|)),\\qquad f_1 f_2 = O(g_1 g_2)",
+              "label": "2- va 3-teoremalar",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-20-E1",
+            "M10-ML-20-E2",
+            "M10-ML-20-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Yig'indi: $O(g_1) + O(g_2) = O(\\max(|g_1|, |g_2|))$ — ketma-ket bo'laklarda kattasi qoladi. Ko'paytma: $O(g_1) \\cdot O(g_2) = O(g_1 g_2)$ — ichma-ich tsikllar. Maqsad — eng sodda va eng sekin o'suvchi $g$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-21"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-21",
+      "segment_id": "M10-SEG-21",
+      "order": 21,
+      "title": "Teoremalarni qo'llash",
+      "video_only": false,
+      "objective": "2- va 3-teoremalarni ketma-ket qo'llab, murakkab ifodaning katta-$O$ bahosini topish.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "combined_estimates"
+      ],
+      "slide_range": [
+        "M10-S33",
+        "M10-S33"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-EX-10.2-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n$f(x) = (x + 1) \\log(x^2 + 1) + 3x^2$ funksiya uchun katta-$O$ bahosini toping.\n\n***Yechim:*** $(x + 1)$ funksiya $O(x)$. $x > 1$ da $x^2 + 1 \\leq 2x^2$, shuning uchun $x > 2$ da $$\\log(x^2 + 1) \\leq \\log(2x^2) = \\log 2 + 2 \\log x \\leq 3 \\log x,$$ ya’ni $\\log(x^2 + 1)$ funksiya $O(\\log x)$. 3-teoremadan $(x + 1) \\log(x^2 + 1)$ funksiya $O(x \\log x)$. $3x^2$ funksiya $O(x^2)$ bo’lgani uchun 2-teoremaga ko’ra $f(x)$ funksiya $O(\\max(x \\log x, x^2))$. $x > 1$ da $x \\log x \\leq x^2$, demak, $f(x)$ funksiya $O(x^2)$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S33",
+              "title": "Teoremalarni qo'llash",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M10-S33.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "3n\\log(n!) + (n^2 + 3)\\log n = O(n^2 \\log n)",
+              "label": "9-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "(x + 1)\\log(x^2 + 1) + 3x^2 = O(x^2)",
+              "label": "10-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-09",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 9**\n\n$n$ musbat butun son bo’lganda $f(n) = 3n \\log(n!) + (n^2 + 3)\\log n$ funksiya uchun katta-$O$ bahosini toping.\n\n***Yechim:*** Avval $3n \\log(n!)$ ni baholaymiz. 6-misolga ko’ra $\\log(n!)$ funksiya $O(n \\log n)$; $3n$ funksiya $O(n)$. 3-teoremaga ko’ra $3n \\log(n!)$ funksiya $O(n^2 \\log n)$.\n\nKeyin $(n^2 + 3) \\log n$ ni baholaymiz. $n > 2$ da $n^2 + 3 < 2n^2$, ya’ni $n^2 + 3$ funksiya $O(n^2)$; 3-teoremaga ko’ra $(n^2 + 3) \\log n$ funksiya $O(n^2 \\log n)$.\n\n2-teorema (aniqrog’i 1-natija) bo’yicha ikkala bahoni birlashtirib, $f(n)$ funksiya $O(n^2 \\log n)$ ekanini olamiz.",
+          "slides": [
+            "M10-S33"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-21-E1",
+            "M10-ML-21-E2",
+            "M10-ML-21-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Murakkab ifoda: har bir ko'paytmani 3-teorema, so'ng yig'indini 2-teorema bilan baholang; kattasi qoladi. 9-misol: $O(n^2 \\log n)$; 10-misol: $O(x^2)$ ($x \\log x \\le x^2$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-22"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-22",
+      "segment_id": "M10-SEG-22",
+      "order": 22,
+      "title": "V-2. Katta-O belgisi (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M10-S34",
+        "M10-S35"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S34",
+              "title": "V-2. Katta-$O$ belgisi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M10-S35",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-22",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: guvohlarni topish, katta-O munosabatini tekshirish, murakkab ifoda bahosi, funksiyalarni tartiblash, kasr ifodaning darajasi (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-23"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M10-ML-23",
+      "segment_id": "M10-SEG-23",
+      "order": 23,
+      "title": "Quyi chegara: katta-Omega",
+      "video_only": false,
+      "objective": "Katta-Omega ta'rifini bilish (quyi chegara), $f = \\Omega(g) \\iff g = O(f)$ ni qo'llash va guvohlarni topish.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "big_omega"
+      ],
+      "slide_range": [
+        "M10-S36",
+        "M10-S37"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Katta-$O$ belgisi funksiya o’sishi uchun faqat *yuqori chegara* beradi, *quyi chegara* haqida hech narsa demaydi. Masalan, $f(x) = 3x^2 + 8x \\log x$ funksiya $O(x^3)$, lekin u $x^3$ kabi tez o’smaydi. Shuning uchun quyi chegara beruvchi **katta-Omega** va ham yuqori, ham quyi chegara beruvchi **katta-Teta** belgilarini kiritamiz."
+            },
+            {
+              "ref": "M10-L-DEF-10.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> $f$ va $g$ butun yoki haqiqiy sonlar to’plamidan haqiqiy sonlar to’plamiga akslantiruvchi funksiyalar bo’lsin. Agar shunday musbat $C$ va $k$ o’zgarmaslar mavjud bo’lsaki, $x > k$ da $$|f(x)| \\geq C|g(x)|$$ bajarilsa, $f(x)$ funksiya $\\Omega(g(x))$ deyiladi. [,,$f(x)$ funksiya $g(x)$ ning katta-Omegasi” deb o’qiladi.]\n>"
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "$f(x)$ funksiya $\\Omega(g(x))$ bo’ladi faqat va faqat shu holdaki, $g(x)$ funksiya $O(f(x))$ bo’lsa: $x > k$ da $|f(x)| \\geq C|g(x)|$ tengsizlik $|g(x)| \\leq (1/C)|f(x)|$ ga teng kuchli."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S36",
+              "title": "6-QISM. Katta-$\\Omega$ va katta-$\\Theta$",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": "presentations/slides/M10-S36.png"
+            },
+            {
+              "id": "M10-S37",
+              "title": "Quyi chegara: katta-Omega",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": "presentations/slides/M10-S37.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-23",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|f(x)| \\ge C\\,|g(x)| \\quad (x > k)",
+              "label": "Katta-Omega (2-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "8x^3 + 5x^2 + 7 \\ge 8x^3",
+              "label": "11-misol: C = 8, k = 1",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-11",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 11**\n\n$f(x) = 8x^3 + 5x^2 + 7$ funksiya $\\Omega(x^3)$ ekanligini ko’rsating.\n\n***Yechim:*** Barcha musbat $x$ lar uchun $f(x) = 8x^3 + 5x^2 + 7 \\geq 8x^3$. Demak, $C = 8$ va $k = 1$ guvohlar bilan $x > 1$ da $|f(x)| \\geq 8|x^3|$, ya’ni $f(x)$ funksiya $\\Omega(x^3)$.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-23-E1",
+            "M10-ML-23-E2",
+            "M10-ML-23-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$f(x) = \\Omega(g(x))$: shunday musbat $C$, $k$ bor-ki, $x > k$ da $|f(x)| \\ge C|g(x)|$ — quyi chegara. $f = \\Omega(g) \\iff g = O(f)$ (guvoh $1/C$). 11-misol: $8x^3 + 5x^2 + 7 = \\Omega(x^3)$, $C = 8$, $k = 1$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-24"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-24",
+      "segment_id": "M10-SEG-24",
+      "order": 24,
+      "title": "Aniq tartib: katta-Teta",
+      "video_only": false,
+      "objective": "Katta-Teta ta'rifini (ham $O$, ham $\\Omega$) bilish va $C_1|g| \\le |f| \\le C_2|g|$ guvohlarini topish; funksiyani tartibi bo'yicha sinflash.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "big_theta"
+      ],
+      "slide_range": [
+        "M10-S38",
+        "M10-S38"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-DEF-10.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> $f$ va $g$ butun yoki haqiqiy sonlar to’plamidan haqiqiy sonlar to’plamiga akslantiruvchi funksiyalar bo’lsin. Agar $f(x)$ funksiya ham $O(g(x))$, ham $\\Omega(g(x))$ bo’lsa, $f(x)$ funksiya $\\Theta(g(x))$ deyiladi. Bu holda $f(x)$ ning **tartibi** $g(x)$ deyiladi, $f(x)$ va $g(x)$ esa **bir xil tartibli** deyiladi.\n>"
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma.*** $f(x)$ funksiya $\\Theta(g(x))$ bo’ladi faqat va faqat shu holdaki, shunday musbat $C_1$, $C_2$ va $k$ mavjud bo’lsaki, $x > k$ da $$C_1|g(x)| \\leq |f(x)| \\leq C_2|g(x)|.$$ Shuningdek, $f(x)$ funksiya $\\Theta(g(x))$ $\\iff$ $f(x)$ funksiya $O(g(x))$ va $g(x)$ funksiya $O(f(x))$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S38",
+              "title": "Aniq tartib: katta-Teta",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": "presentations/slides/M10-S38.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-24",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "C_1|g(x)| \\le |f(x)| \\le C_2|g(x)| \\quad (x > k)",
+              "label": "Katta-Teta (3-ta'rif, eslatma)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-08"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-24-E1",
+            "M10-ML-24-E2",
+            "M10-ML-24-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$f = \\Theta(g)$: ham $O(g)$, ham $\\Omega(g)$, ya'ni $x > k$ da $C_1|g| \\le |f| \\le C_2|g|$; $f$ ning tartibi $g$. Teng kuchli: $f = O(g)$ va $g = O(f)$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-25"
+        }
+      ],
+      "notes_for_reviewers": "S38 dagi misol ($1 + \\dots + n$ uchun $\\Theta(n^2)$, ma'ruzaning 12-misoli) ma'ruzada va slaydda bor; LMS mashqlarida u ishlatilmaydi (yakuniy test bilan bog'liq)."
+    },
+    {
+      "id": "M10-ML-25",
+      "segment_id": "M10-SEG-25",
+      "order": 25,
+      "title": "Ko'phadning tartibi",
+      "video_only": false,
+      "objective": "Ko'phadning tartibi bosh had darajasi ekanini (4-teorema) qo'llash va $\\Theta$ guvohlarini topish.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "polynomial_order"
+      ],
+      "slide_range": [
+        "M10-S39",
+        "M10-S39"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Odatda funksiyaning o’sish tartibini baholash uchun $1, \\log n, n, n \\log n, n^2, n^3, \\dots, 2^n, 3^n, \\dots, n!$ kabi sodda funksiyalardan biri tanlanadi. Foydali fakt shundaki, ko’phadning bosh hadi uning tartibini belgilaydi."
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**TEOREMA 4** $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\dots + a_1 x + a_0$ bo’lsin, bu yerda $a_0, a_1, \\dots, a_n$ — haqiqiy sonlar va $a_n \\neq 0$. U holda $f(x)$ ning tartibi $x^n$, ya’ni $f(x)$ funksiya $\\Theta(x^n)$."
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot.* 1-teoremaga ko’ra $f(x)$ funksiya $O(x^n)$. $\\Omega(x^n)$ ekanini ko’rsatish uchun $|a+b| \\geq |a| - |b|$ tengsizligidan foydalanamiz: $x > 0$ da $$\\begin{aligned}\n|f(x)| &\\geq |a_n| x^n - (|a_{n-1}| x^{n-1} + \\dots + |a_1| x + |a_0|) \\\\\n&= x^n \\Big(|a_n| - \\frac{|a_{n-1}|}{x} - \\dots - \\frac{|a_1|}{x^{n-1}} - \\frac{|a_0|}{x^n}\\Big).\n\\end{aligned}$$ Har bir $i = 0, 1, \\dots, n-1$ uchun $x > \\max\\big(1, \\frac{2n|a_i|}{|a_n|}\\big)$ bo’lsa, $\\frac{|a_i|}{x^{n-i}} \\leq \\frac{|a_i|}{x} < \\frac{|a_n|}{2n}$. Shuning uchun $k = \\max\\big(1, \\max\\limits_{0 \\leq i \\leq n-1} \\frac{2n|a_i|}{|a_n|}\\big)$ deb olsak, $x > k$ da $$|f(x)| \\geq x^n \\Big(|a_n| - n \\cdot \\frac{|a_n|}{2n}\\Big) = \\frac{|a_n|}{2} x^n.$$ Demak, $C = |a_n|/2$ va shu $k$ bilan $f(x)$ funksiya $\\Omega(x^n)$. U ham $O(x^n)$ bo’lgani uchun $\\Theta(x^n)$."
+            },
+            {
+              "ref": "M10-L-EX-10.2-14",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 14**\n\n$3x^8 + 10x^7 + 221x^2 + 1444$,  $x^{19} - 18x^4 - 10\\,112$ va $-x^{99} + 40\\,001x^{98} + 100\\,003x$ ko’phadlarning tartiblarini aniqlang.\n\n***Yechim:*** 4-teoremaga ko’ra tartiblar mos ravishda $x^8$, $x^{19}$ va $x^{99}$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S39",
+              "title": "Ko'phadning tartibi",
+              "video_only": false,
+              "student_pdf_frame": 34,
+              "image": "presentations/slides/M10-S39.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-25",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a_n x^n + \\dots + a_0 = \\Theta(x^n)\\quad (a_n \\ne 0)",
+              "label": "4-teorema",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M10-L-EX-10.2-13",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 13**\n\n$3x^2 + 8x \\log x$ funksiya $\\Theta(x^2)$ ekanligini ko’rsating.\n\n***Yechim:*** $x > 1$ da $0 \\leq 8x \\log x \\leq 8x^2$, shuning uchun $3x^2 + 8x \\log x \\leq 11x^2$, ya’ni funksiya $O(x^2)$. Shuningdek, $x > 1$ da $3x^2 + 8x \\log x \\geq 3x^2$, ya’ni funksiya $\\Omega(x^2)$. Demak, $3x^2 + 8x \\log x$ funksiya $\\Theta(x^2)$.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-25-E1",
+            "M10-ML-25-E2",
+            "M10-ML-25-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "4-teorema: $a_n \\ne 0$ bo'lsa, $a_n x^n + \\dots + a_0 = \\Theta(x^n)$. Quyi chegara isboti: $x > k$ da kichik hadlar $\\le \\frac{|a_n|}{2}x^n$. $3x^2 + 8x\\log x = \\Theta(x^2)$ (13-misol)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-26"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M10-ML-26",
+      "segment_id": "M10-SEG-26",
+      "order": 26,
+      "title": "O, Ω, Θ: qaysi birini qachon?",
+      "video_only": false,
+      "objective": "$O$, $\\Omega$, $\\Theta$ dan qaysi birini qachon ishlatishni bilish; „$O$ ni $\\Theta$ ma'nosida” ishlatish odatini tanish.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "notation_choice"
+      ],
+      "slide_range": [
+        "M10-S40",
+        "M10-S40"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu bo’limning katta qismi katta-$O$ ga bag’ishlangan bo’lsa-da, katta-$\\Omega$ va katta-$\\Theta$ ham shunchalik muhim. Algoritmlar murakkabligini tahlil qilishda (keyingi mavzu) algoritm bajaradigan amallar sonini to’liq tavsiflash uchun ko’pincha katta-$\\Theta$ ishlatiladi."
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "***Eslatma.*** Knuth ta’kidlaganidek, katta-$O$ belgisi ko’pincha e’tiborsiz mualliflar va ma’ruzachilar tomonidan katta-$\\Theta$ ma’nosida ishlatiladi. Katta-$O$ ni ko’rganda buni yodda tuting. Hozirgi tendensiya — ham yuqori, ham quyi chegara kerak bo’lganda katta-$\\Theta$ dan foydalanish."
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**DONALD E. KNUTH (1938-yilda tug’ilgan)**"
+            },
+            {
+              "ref": "M10-L-10.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Knuth Miluokida o’sgan; otasi lyuteran o’rta maktabida buxgalteriyadan dars bergan va kichik bosmaxonaga ega bo’lgan. Sakkizinchi sinfda ,,Ziegler’s Giant Bar” harflaridan 4500 dan ortiq so’z tuzib, tanlovda g’olib chiqqan. Case texnologiya institutida fizikadan matematikaga o’tib, 1960-yilda bir vaqtda bakalavr va magistr darajalarini olgan; u yerda basketbol jamoasi o’yinchilarini baholash formulasini tuzgani matbuotda yoritilgan. 1963-yilda Kaliforniya texnologiya institutida Ph.D. darajasini olgan, 1968-yildan Stenford universiteti professori, 1992-yilda yozuvchilikka e’tibor qaratish uchun nafaqaga chiqqan. U 1962-yilda boshlagan *The Art of Computer Programming* (,,Kompyuterda dasturlash san’ati”) seriyasi algoritmlar va ma’lumotlar tuzilmalari bo’yicha klassik asarga aylangan. Knuth hisoblash murakkabligini zamonaviy o’rganishning asoschilaridan biri; matematik tipografiyadan qoniqmagani uchun TeX va Metafont tizimlarini yaratgan — ushbu ma’ruza matni ham LaTeX (TeX asosida) yozilgan. U 1974-yilgi Tyuring mukofoti va 1979-yilgi AQSh Milliy fan medali sohibi. Knuth kitoblaridagi har bir xatoni birinchi bo’lib topgan kishiga \\$2,56 to’laydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S40",
+              "title": "$O$, $\\Omega$, $\\Theta$: qaysi birini qachon?",
+              "video_only": false,
+              "student_pdf_frame": 35,
+              "image": "presentations/slides/M10-S40.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-26",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-26-E1",
+            "M10-ML-26-E2",
+            "M10-ML-26-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$f = O(g)$ — $f \\lesssim g$, $f = \\Omega(g)$ — $f \\gtrsim g$, $f = \\Theta(g)$ — $f \\approx g$ (o'zgarmas ko'paytuvchigacha). Ko'p mualliflar $O$ ni $\\Theta$ o'rnida ishlatadi; aniq tartib kerak bo'lsa — $\\Theta$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-27"
+        }
+      ],
+      "notes_for_reviewers": "S40 dagi jadval ($O \\approx \\le$, $\\Omega \\approx \\ge$, $\\Theta \\approx \\approx$) faqat slaydda. Knuth biografiyasi ma'ruzadan olindi; portret fayli yo'q (M10-GAP-01)."
+    },
+    {
+      "id": "M10-ML-27",
+      "segment_id": "M10-SEG-27",
+      "order": 27,
+      "title": "Amaliy keys: million yozuv, milliard amal",
+      "video_only": false,
+      "objective": "Murakkablik bahosini amaliy vaqtga aylantirish: $n$ ma'lumot va sekundiga amallar soni bo'yicha vaqtni hisoblash.",
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "concepts": [
+        "practical_complexity"
+      ],
+      "slide_range": [
+        "M10-S41",
+        "M10-S41"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S41",
+              "title": "Amaliy keys: $n=10^6$ ma'lumot, $10^9$ amal/soniya",
+              "video_only": false,
+              "student_pdf_frame": 36,
+              "image": "presentations/slides/M10-S41.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-27",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-27-E1",
+            "M10-ML-27-E2",
+            "M10-ML-27-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Vaqt ≈ amallar soni / tezlik. $n = 10^6$, $10^9$ amal/s: $\\log n$ — $2 \\cdot 10^{-8}$ s, $n$ — 0,001 s, $n \\log n$ — 0,02 s, $n^2$ — 17 daqiqa, $2^n$ — koinot yoshidan ko'p. Yaxshiroq algoritm apparatdan ko'ra ko'proq yutuq beradi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-28"
+        }
+      ],
+      "notes_for_reviewers": "S41 jadvali ($n = 10^6$, $10^9$ amal/soniya) va pufakchali / birlashtirish saralashi keysi faqat slaydda; ma'ruzada bu misol yo'q."
+    },
+    {
+      "id": "M10-ML-28",
+      "segment_id": "M10-SEG-28",
+      "order": 28,
+      "title": "V-3. Katta-Ω va katta-Θ (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M10-S42",
+        "M10-S43"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S42",
+              "title": "V-3. Katta-$\\Omega$ va katta-$\\Theta$",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M10-S43",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-28",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: katta-Ω guvohlari, katta-Θ guvohlari, tartibni aniqlash, ikki algoritmni solishtirish, ko'rsatkichli funksiyalar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M10-ML-29"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M10-ML-29",
+      "segment_id": "M10-SEG-29",
+      "order": 29,
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari.",
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4",
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M10-S44",
+        "M10-S46"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M10-S44",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 37,
+              "image": "presentations/slides/M10-S44.png"
+            },
+            {
+              "id": "M10-S45",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 38,
+              "image": "presentations/slides/M10-S45.png"
+            },
+            {
+              "id": "M10-S46",
+              "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M10-VID-29",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M10-IC-01",
+            "M10-IC-07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M10-ML-29-E1",
+            "M10-ML-29-E2",
+            "M10-ML-29-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Algoritm — 7 xususiyatli chekli ko'rsatmalar; qidiruv: chiziqli ($n$), binar ($\\approx \\log_2 n$); saralash: $n(n - 1)/2$ tagacha taqqoslash; ochko'z — doim ham optimal emas; to'xtash muammosi yechimsiz. $O$ — yuqori, $\\Omega$ — quyi, $\\Theta$ — aniq tartib; ko'phad — bosh had darajasi; yig'indida kattasi, ko'paytmada ko'paytma."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "S44 (xulosa) va S45 (mustaqil ish) — slayd asosida. S46 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 10.1.6 va 10.2.6 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}
