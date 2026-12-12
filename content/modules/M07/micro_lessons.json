@@ -48,7 +48,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": null
+              "image": "presentations/slides/M07-S01.png"
             },
             {
               "id": "M07-S02",
@@ -62,14 +62,14 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": null
+              "image": "presentations/slides/M07-S03.png"
             },
             {
               "id": "M07-S04",
               "title": "Nega „ko'p misolda tekshirdim” — isbot emas?",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": null
+              "image": "presentations/slides/M07-S04.png"
             }
           ]
         },
@@ -155,21 +155,21 @@
               "title": "1-QISM. Isbot va asosiy atamalar",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": null
+              "image": "presentations/slides/M07-S05.png"
             },
             {
               "id": "M07-S06",
               "title": "Asosiy atamalar",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": null
+              "image": "presentations/slides/M07-S06.png"
             },
             {
               "id": "M07-S07",
               "title": "Aristotel: deduktiv isbot g'oyasining asoschisi",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": null
+              "image": "presentations/slides/M07-S07.png"
             }
           ]
         },
@@ -259,7 +259,7 @@
               "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": null
+              "image": "presentations/slides/M07-S08.png"
             }
           ]
         },
@@ -335,14 +335,14 @@
               "title": "2-QISM. To'g'ridan-to'g'ri isbot",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": null
+              "image": "presentations/slides/M07-S09.png"
             },
             {
               "id": "M07-S10",
               "title": "To'g'ridan-to'g'ri isbot: $p$ dan $q$ ga yo'l",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": null
+              "image": "presentations/slides/M07-S10.png"
             }
           ]
         },
@@ -431,7 +431,7 @@
               "title": "Misol: ikki ratsional sonning yig'indisi",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": null
+              "image": "presentations/slides/M07-S11.png"
             }
           ]
         },
@@ -519,14 +519,14 @@
               "title": "3-QISM. Kontrapozitsiya, bo'sh va trivial isbot",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": null
+              "image": "presentations/slides/M07-S12.png"
             },
             {
               "id": "M07-S13",
               "title": "Kontrapozitsiya yordamida isbotlash",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": null
+              "image": "presentations/slides/M07-S13.png"
             }
           ]
         },
@@ -618,7 +618,7 @@
               "title": "Yana ikki misol: qachon kontrapozitsiya qulay?",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": null
+              "image": "presentations/slides/M07-S14.png"
             }
           ]
         },
@@ -705,7 +705,7 @@
               "title": "Bo'sh va trivial isbotlar",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": null
+              "image": "presentations/slides/M07-S15.png"
             }
           ]
         },
@@ -792,7 +792,7 @@
               "title": "Kichik isbotlash strategiyasi",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": null
+              "image": "presentations/slides/M07-S16.png"
             }
           ]
         },
@@ -932,14 +932,14 @@
               "title": "4-QISM. Qarama-qarshilik, ekvivalentlik, kontrmisol",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": null
+              "image": "presentations/slides/M07-S19.png"
             },
             {
               "id": "M07-S20",
               "title": "Qarama-qarshilik yordamida isbotlash",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": null
+              "image": "presentations/slides/M07-S20.png"
             }
           ]
         },
@@ -1028,7 +1028,7 @@
               "title": "Klassika: $\\sqrt2$ irratsional (11-misol)",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": null
+              "image": "presentations/slides/M07-S21.png"
             }
           ]
         },
@@ -1126,7 +1126,7 @@
               "title": "Raymond Smullyan va ritsarlar oroli",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": null
+              "image": "presentations/slides/M07-S22.png"
             }
           ]
         },
@@ -1226,14 +1226,14 @@
               "title": "Ekvivalentlik isbotlari",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": null
+              "image": "presentations/slides/M07-S23.png"
             },
             {
               "id": "M07-S24",
               "title": "George Boole: mantiqdan algebraga",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": null
+              "image": "presentations/slides/M07-S24.png"
             }
           ]
         },
@@ -1322,7 +1322,7 @@
               "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": null
+              "image": "presentations/slides/M07-S25.png"
             }
           ]
         },
@@ -1459,14 +1459,14 @@
               "title": "5-QISM. Isbotlardagi xatolar",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": null
+              "image": "presentations/slides/M07-S28.png"
             },
             {
               "id": "M07-S29",
               "title": "„$1=2$” isboti: xato qayerda? (16-misol)",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": null
+              "image": "presentations/slides/M07-S29.png"
             }
           ]
         },
@@ -1563,7 +1563,7 @@
               "title": "Mantiqiy xatolar (17–19-misollar)",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": null
+              "image": "presentations/slides/M07-S30.png"
             }
           ]
         },
@@ -1641,7 +1641,7 @@
               "title": "Aqliy hujum: qaysi usul?",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": null
+              "image": "presentations/slides/M07-S31.png"
             }
           ]
         },
@@ -1731,14 +1731,14 @@
               "title": "6-QISM. Matematik induksiya",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": null
+              "image": "presentations/slides/M07-S32.png"
             },
             {
               "id": "M07-S33",
               "title": "Cheksiz narvon va dominolar",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": null
+              "image": "presentations/slides/M07-S33.png"
             }
           ]
         },
@@ -1839,7 +1839,7 @@
               "title": "Matematik induksiya prinsipi",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": null
+              "image": "presentations/slides/M07-S34.png"
             }
           ]
         },
@@ -1914,7 +1914,7 @@
               "title": "Induksiya bo'yicha isbot shabloni",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": null
+              "image": "presentations/slides/M07-S35.png"
             }
           ]
         },
@@ -2018,7 +2018,7 @@
               "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz (2-misol)",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": null
+              "image": "presentations/slides/M07-S36.png"
             }
           ]
         },
@@ -2127,7 +2127,7 @@
               "title": "Geometrik progressiya va tengsizliklar",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": null
+              "image": "presentations/slides/M07-S37.png"
             }
           ]
         },
@@ -2234,7 +2234,7 @@
               "title": "Bo'linuvchanlik va xato induksiya",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": null
+              "image": "presentations/slides/M07-S38.png"
             }
           ]
         },
@@ -2386,7 +2386,7 @@
               "title": "Amaliy keys: dastur to'g'riligini isbotlash",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": null
+              "image": "presentations/slides/M07-S41.png"
             }
           ]
         },
@@ -2445,14 +2445,14 @@
               "title": "Xulosa: isbot usullari xaritasi",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": null
+              "image": "presentations/slides/M07-S42.png"
             },
             {
               "id": "M07-S43",
               "title": "O'zingizni tekshiring",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": null
+              "image": "presentations/slides/M07-S43.png"
             },
             {
               "id": "M07-S44",
@@ -2466,7 +2466,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 37,
-              "image": null
+              "image": "presentations/slides/M07-S45.png"
             }
           ]
         },

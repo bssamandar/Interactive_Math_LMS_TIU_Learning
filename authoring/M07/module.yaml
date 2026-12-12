@@ -16,7 +16,7 @@ sources:
   lecture_pdf: "7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.pdf"   # received 2026-12-12 (47 pages)
   slides_tex: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.tex"
   slides_text: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf.txt"   # text layer of the video PDF (45 frames)
-  slides_pdf: null          # NOT RECEIVED — slide images pending (math_notes M07-GAP-01)
+  slides_pdf: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.compiled.pdf"   # compiled 2026-12-12 from the owner's slides .tex as is (\videotrue, pdflatex, 104 pages); owner's own PDF not received (math_notes M07-GAP-01)
   syllabus: null
   textbook_original: null
   video_full: null

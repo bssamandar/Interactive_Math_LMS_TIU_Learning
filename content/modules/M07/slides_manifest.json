@@ -23,7 +23,7 @@
       "student_frame": 1,
       "id": "M07-S01",
       "segment_id": "M07-SEG-01",
-      "image": null
+      "image": "presentations/slides/M07-S01.png"
     },
     {
       "kind": "frame",
@@ -75,7 +75,7 @@
       "student_frame": 2,
       "id": "M07-S03",
       "segment_id": "M07-SEG-01",
-      "image": null
+      "image": "presentations/slides/M07-S03.png"
     },
     {
       "kind": "frame",
@@ -109,7 +109,7 @@
       "student_frame": 3,
       "id": "M07-S04",
       "segment_id": "M07-SEG-01",
-      "image": null
+      "image": "presentations/slides/M07-S04.png"
     },
     {
       "kind": "section_divider",
@@ -128,7 +128,7 @@
       "text": "1-QISM\nIsbot va asosiy atamalar",
       "id": "M07-S05",
       "segment_id": "M07-SEG-02",
-      "image": null
+      "image": "presentations/slides/M07-S05.png"
     },
     {
       "kind": "frame",
@@ -165,7 +165,7 @@
       "student_frame": 5,
       "id": "M07-S06",
       "segment_id": "M07-SEG-02",
-      "image": null
+      "image": "presentations/slides/M07-S06.png"
     },
     {
       "kind": "frame",
@@ -195,7 +195,7 @@
       "student_frame": 6,
       "id": "M07-S07",
       "segment_id": "M07-SEG-02",
-      "image": null
+      "image": "presentations/slides/M07-S07.png"
     },
     {
       "kind": "frame",
@@ -239,7 +239,7 @@
       "student_frame": 7,
       "id": "M07-S08",
       "segment_id": "M07-SEG-03",
-      "image": null
+      "image": "presentations/slides/M07-S08.png"
     },
     {
       "kind": "section_divider",
@@ -258,7 +258,7 @@
       "text": "2-QISM\nTo'g'ridan-to'g'ri isbot",
       "id": "M07-S09",
       "segment_id": "M07-SEG-04",
-      "image": null
+      "image": "presentations/slides/M07-S09.png"
     },
     {
       "kind": "frame",
@@ -302,7 +302,7 @@
       "student_frame": 9,
       "id": "M07-S10",
       "segment_id": "M07-SEG-04",
-      "image": null
+      "image": "presentations/slides/M07-S10.png"
     },
     {
       "kind": "frame",
@@ -353,7 +353,7 @@
       "student_frame": 10,
       "id": "M07-S11",
       "segment_id": "M07-SEG-05",
-      "image": null
+      "image": "presentations/slides/M07-S11.png"
     },
     {
       "kind": "section_divider",
@@ -372,7 +372,7 @@
       "text": "3-QISM\nKontrapozitsiya, bo'sh va trivial isbot",
       "id": "M07-S12",
       "segment_id": "M07-SEG-06",
-      "image": null
+      "image": "presentations/slides/M07-S12.png"
     },
     {
       "kind": "frame",
@@ -416,7 +416,7 @@
       "student_frame": 12,
       "id": "M07-S13",
       "segment_id": "M07-SEG-06",
-      "image": null
+      "image": "presentations/slides/M07-S13.png"
     },
     {
       "kind": "frame",
@@ -460,7 +460,7 @@
       "student_frame": 13,
       "id": "M07-S14",
       "segment_id": "M07-SEG-07",
-      "image": null
+      "image": "presentations/slides/M07-S14.png"
     },
     {
       "kind": "frame",
@@ -518,7 +518,7 @@
       "student_frame": 14,
       "id": "M07-S15",
       "segment_id": "M07-SEG-08",
-      "image": null
+      "image": "presentations/slides/M07-S15.png"
     },
     {
       "kind": "frame",
@@ -548,7 +548,7 @@
       "student_frame": 15,
       "id": "M07-S16",
       "segment_id": "M07-SEG-09",
-      "image": null
+      "image": "presentations/slides/M07-S16.png"
     },
     {
       "kind": "frame",
@@ -629,7 +629,7 @@
       "text": "4-QISM\nQarama-qarshilik, ekvivalentlik, kontrmisol",
       "id": "M07-S19",
       "segment_id": "M07-SEG-11",
-      "image": null
+      "image": "presentations/slides/M07-S19.png"
     },
     {
       "kind": "frame",
@@ -673,7 +673,7 @@
       "student_frame": 17,
       "id": "M07-S20",
       "segment_id": "M07-SEG-11",
-      "image": null
+      "image": "presentations/slides/M07-S20.png"
     },
     {
       "kind": "frame",
@@ -710,7 +710,7 @@
       "student_frame": 18,
       "id": "M07-S21",
       "segment_id": "M07-SEG-12",
-      "image": null
+      "image": "presentations/slides/M07-S21.png"
     },
     {
       "kind": "frame",
@@ -740,7 +740,7 @@
       "student_frame": 19,
       "id": "M07-S22",
       "segment_id": "M07-SEG-13",
-      "image": null
+      "image": "presentations/slides/M07-S22.png"
     },
     {
       "kind": "frame",
@@ -784,7 +784,7 @@
       "student_frame": 20,
       "id": "M07-S23",
       "segment_id": "M07-SEG-14",
-      "image": null
+      "image": "presentations/slides/M07-S23.png"
     },
     {
       "kind": "frame",
@@ -814,7 +814,7 @@
       "student_frame": 21,
       "id": "M07-S24",
       "segment_id": "M07-SEG-14",
-      "image": null
+      "image": "presentations/slides/M07-S24.png"
     },
     {
       "kind": "frame",
@@ -851,7 +851,7 @@
       "student_frame": 22,
       "id": "M07-S25",
       "segment_id": "M07-SEG-15",
-      "image": null
+      "image": "presentations/slides/M07-S25.png"
     },
     {
       "kind": "frame",
@@ -932,7 +932,7 @@
       "text": "5-QISM\nIsbotlardagi xatolar",
       "id": "M07-S28",
       "segment_id": "M07-SEG-17",
-      "image": null
+      "image": "presentations/slides/M07-S28.png"
     },
     {
       "kind": "frame",
@@ -976,7 +976,7 @@
       "student_frame": 24,
       "id": "M07-S29",
       "segment_id": "M07-SEG-17",
-      "image": null
+      "image": "presentations/slides/M07-S29.png"
     },
     {
       "kind": "frame",
@@ -1027,7 +1027,7 @@
       "student_frame": 25,
       "id": "M07-S30",
       "segment_id": "M07-SEG-18",
-      "image": null
+      "image": "presentations/slides/M07-S30.png"
     },
     {
       "kind": "frame",
@@ -1057,7 +1057,7 @@
       "student_frame": 26,
       "id": "M07-S31",
       "segment_id": "M07-SEG-19",
-      "image": null
+      "image": "presentations/slides/M07-S31.png"
     },
     {
       "kind": "section_divider",
@@ -1076,7 +1076,7 @@
       "text": "6-QISM\nMatematik induksiya",
       "id": "M07-S32",
       "segment_id": "M07-SEG-20",
-      "image": null
+      "image": "presentations/slides/M07-S32.png"
     },
     {
       "kind": "frame",
@@ -1098,7 +1098,7 @@
       "student_frame": 28,
       "id": "M07-S33",
       "segment_id": "M07-SEG-20",
-      "image": null
+      "image": "presentations/slides/M07-S33.png"
     },
     {
       "kind": "frame",
@@ -1142,7 +1142,7 @@
       "student_frame": 29,
       "id": "M07-S34",
       "segment_id": "M07-SEG-21",
-      "image": null
+      "image": "presentations/slides/M07-S34.png"
     },
     {
       "kind": "frame",
@@ -1179,7 +1179,7 @@
       "student_frame": 30,
       "id": "M07-S35",
       "segment_id": "M07-SEG-22",
-      "image": null
+      "image": "presentations/slides/M07-S35.png"
     },
     {
       "kind": "frame",
@@ -1209,7 +1209,7 @@
       "student_frame": 31,
       "id": "M07-S36",
       "segment_id": "M07-SEG-23",
-      "image": null
+      "image": "presentations/slides/M07-S36.png"
     },
     {
       "kind": "frame",
@@ -1267,7 +1267,7 @@
       "student_frame": 32,
       "id": "M07-S37",
       "segment_id": "M07-SEG-24",
-      "image": null
+      "image": "presentations/slides/M07-S37.png"
     },
     {
       "kind": "frame",
@@ -1318,7 +1318,7 @@
       "student_frame": 33,
       "id": "M07-S38",
       "segment_id": "M07-SEG-25",
-      "image": null
+      "image": "presentations/slides/M07-S38.png"
     },
     {
       "kind": "frame",
@@ -1424,7 +1424,7 @@
       "student_frame": 34,
       "id": "M07-S41",
       "segment_id": "M07-SEG-27",
-      "image": null
+      "image": "presentations/slides/M07-S41.png"
     },
     {
       "kind": "frame",
@@ -1446,7 +1446,7 @@
       "student_frame": 35,
       "id": "M07-S42",
       "segment_id": "M07-SEG-28",
-      "image": null
+      "image": "presentations/slides/M07-S42.png"
     },
     {
       "kind": "frame",
@@ -1476,7 +1476,7 @@
       "student_frame": 36,
       "id": "M07-S43",
       "segment_id": "M07-SEG-28",
-      "image": null
+      "image": "presentations/slides/M07-S43.png"
     },
     {
       "kind": "frame",
@@ -1526,7 +1526,7 @@
       "student_frame": 37,
       "id": "M07-S45",
       "segment_id": "M07-SEG-28",
-      "image": null
+      "image": "presentations/slides/M07-S45.png"
     }
   ],
   "slide_lecture_links": []
