@@ -1,0 +1,119 @@
+{
+  "module": "M12",
+  "policy": "Original sources are NOT modified. Findings are listed here for the owner.",
+  "findings": [
+    {
+      "id": "M12-ERR-01",
+      "category": "math_error",
+      "severity": "medium",
+      "location": {
+        "lecture": [
+          "M12-L-EX-12.1-09"
+        ]
+      },
+      "finding": "9-misolda „foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ikki baravar kam bo'ladi” deyilgan. Har bir o'rinda ikkita bit qo'shilishi bajariladi, demak umumiy son bitlar sonidan ko'pi bilan ikki baravar KO'P (≤ 2n); xulosa O(n) to'g'ri.",
+      "suggested_fix": "„… bitlar sonining ko'pi bilan ikki barobariga teng bo'ladi” deb yozish."
+    },
+    {
+      "id": "M12-CONS-01",
+      "category": "consistency",
+      "severity": "low",
+      "location": {
+        "slides": [
+          "M12-S04",
+          "M12-S13"
+        ]
+      },
+      "finding": "S04 da „Tezkor algoritm: atigi 20 ta ko'paytirish” deyilgan. 644 = (1010000100)₂ uchun 5-algoritm 10 ta kvadratga ko'tarish va 3 ta x·power, jami 13 ta ko'paytirish bajaradi (S13 jadvali); 20 = 2·10 — yuqori baho.",
+      "suggested_fix": "„ko'pi bilan 20 ta (aslida 13 ta) ko'paytirish” deb aniqlashtirish."
+    },
+    {
+      "id": "M12-CONS-02",
+      "category": "consistency",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M12-L-12.2.4"
+        ],
+        "slides": [
+          "M12-S22"
+        ]
+      },
+      "finding": "Grin–Tao teoremasi yili: ma'ruzada „2006-yilda … isbotlashga muvaffaq bo'lishdi”, S22 da „Tao va Grin (2004)”. (Preprint 2004-yilda, nashr 2008-yilda chiqqan.)",
+      "suggested_fix": "Bir xil yilni ko'rsatish (masalan, „2004-yilda e'lon qilingan”)."
+    },
+    {
+      "id": "M12-CONS-03",
+      "category": "consistency",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M12-L-12.1.4",
+          "M12-L-12.2.4"
+        ]
+      },
+      "finding": "Mashqlarga havolalar asl darslik raqamlashidan qolgan: 12.1.4 da „64-mashqqa qarang” (12.1.5 da 30 ta mashq bor); 12.2.4 da „9-mashqqa qarang” ($2^n - 1$ tub ⇒ $n$ tub — bu 12.2.9 dagi 19-mashq) va „54 va 55-mashqlarda” (12.2.9 da 39 ta mashq bor).",
+      "suggested_fix": "Havolalarni 19-mashqqa almashtirish, mavjud bo'lmaganlarini olib tashlash."
+    },
+    {
+      "id": "M12-CONS-04",
+      "category": "consistency",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M12-L-12.1.2",
+          "M12-L-12.2.7"
+        ]
+      },
+      "finding": "Algoritm raqamlari bo'limlarda qaytadan boshlanadi: 12.1 da „1-ALGORITM” — b asosdagi yoyilma, 12.2 da „1-ALGORITM” — Yevklid algoritmi; jadvallar ham har bo'limda „1-JADVAL” dan boshlanadi. LMS da jadvallar 12.1.1, 12.2.1, 12.2.2 deb raqamlandi.",
+      "suggested_fix": "Yevklid algoritmini „6-algoritm” deb (yoki bo'lim raqami bilan) belgilash."
+    },
+    {
+      "id": "M12-GAP-01",
+      "category": "content_gap",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M12-L-12.2.4",
+          "M12-L-12.2.5",
+          "M12-L-12.2.7",
+          "M12-L-12.2.8"
+        ],
+        "slides": [
+          "M12-S19",
+          "M12-S20",
+          "M12-S22",
+          "M12-S27",
+          "M12-S28"
+        ]
+      },
+      "finding": "Biografiyalardagi 9 ta portret fayli (1.png … 9.png: Eratosfen, Mersenn, de la Valle-Pussen, Adamar, Tao, Goldbax, Chjan, Yevklid, Bezu) yuklanmagan; slaydlardagi „[portret]” ramkalari bo'sh. S19 dagi g'alvir rasmi ham TikZ/rasm sifatida yo'q — M12-IC-05 uni interaktiv chizadi.",
+      "suggested_fix": "Litsenziyasi aniq portret fayllarini berish (yoki ramkalarni olib tashlash)."
+    },
+    {
+      "id": "M12-TEST-01",
+      "category": "assessment_integrity",
+      "severity": "medium",
+      "location": {
+        "slides": [
+          "M12-S10",
+          "M12-S19",
+          "M12-S20"
+        ],
+        "lecture": [
+          "M12-L-EX-12.1-08",
+          "M12-L-EX-12.2-05",
+          "M12-L-12.2.9"
+        ]
+      },
+      "finding": "Video-slaydlardagi (V-1…V-3) ayrim savollar ochiq slaydlarda, ma'ruza misollarida yoki mashqlarida yechimi bilan (yoki bir xil tuzilishda) uchraydi, shuning uchun yakuniy test savollari kamroq farqlovchi bo'ladi. Bunday misollar LMS darslarida alohida misol yoki mashq sifatida ishlatilmadi. Savollar ro'yxati faqat yopiq papkadagi hisobotda (restricted/authoring/M12/assessment_notes.md).",
+      "suggested_fix": "V-slaydlardagi sonlarni o'zgartirish yoki mos misol va mashqlarni boshqasiga almashtirish."
+    }
+  ],
+  "counts": {
+    "assessment_integrity": 1,
+    "consistency": 4,
+    "content_gap": 1,
+    "math_error": 1
+  }
+}

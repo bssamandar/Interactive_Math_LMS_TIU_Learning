@@ -1,0 +1,58 @@
+{
+  "id": "M12-IC-03",
+  "type": "binary-arith",
+  "title": "Ikkilik qo'shish va ko'paytirish",
+  "purpose": "Ikkita ikkilik sonni kiriting. Qo'shishda jadval har bir o'rindagi aⱼ + bⱼ + c ni, yozilgan bit sⱼ ni va keyingi o'ringa o'tgan dildagi raqamni ko'rsatadi (2-algoritm). Ko'paytirishda a ning surilgan nusxalari — qismiy ko'paytmalar qo'shiladi (3-algoritm).",
+  "config": {
+    "x": "10011",
+    "y": "1101",
+    "op": "add",
+    "presets": [
+      {
+        "label": "10011 + 1101",
+        "x": "10011",
+        "y": "1101",
+        "op": "add",
+        "expect": {
+          "value": "100000",
+          "carries": 5
+        }
+      },
+      {
+        "label": "10-misol: 110 · 101",
+        "x": "110",
+        "y": "101",
+        "op": "mul",
+        "expect": {
+          "value": "11110",
+          "shifts": 2
+        }
+      },
+      {
+        "label": "1111 + 1",
+        "x": "1111",
+        "y": "1",
+        "op": "add",
+        "expect": {
+          "value": "10000",
+          "carries": 4
+        }
+      },
+      {
+        "label": "1011 · 1101",
+        "x": "1011",
+        "y": "1101",
+        "op": "mul",
+        "expect": {
+          "value": "10001111"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S10",
+    "M12-S11",
+    "M12-L-12.1.3",
+    "M12-L-EX-12.1-10"
+  ]
+}

@@ -104,8 +104,11 @@
     {
       "id": "M12",
       "week": 12,
-      "title": "12-mavzu",
-      "status": "in_preparation"
+      "title": "Butun sonlarni tasvirlash, tub sonlar va EKUB",
+      "status": "ready",
+      "lessons": 21,
+      "exercises": 71,
+      "qa": null
     },
     {
       "id": "M13",

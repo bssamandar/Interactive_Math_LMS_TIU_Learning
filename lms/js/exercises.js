@@ -66,7 +66,7 @@
 
   B.numeric = function (ex) {
     const inp = h('input', { type: 'text', inputmode: 'decimal', class: 'short' });
-    return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: Number(inp.value.replace(',', '.')) === Number(ex.key.answer) }; } };
+    return { el: h('div', {}, inp), check() { if (!norm(inp.value)) return null; return { ok: Number(inp.value.replace(',', '.').replace(/−/g, '-').replace(/\s/g, '')) === Number(ex.key.answer) }; } };
   };
 
   // sets (module 8): the typed set is evaluated by lms/js/sets.js and compared as a value
@@ -100,6 +100,49 @@
     return {
       el: h('div', {}, h('pre', { class: 'bits' }, `  ${ex.x}\n${ex.op.padEnd(2)}${ex.y}`), inp),
       check() { if (!norm(inp.value)) return null; return { ok: inp.value.replace(/\s/g, '') === ex.key.answer.replace(/\s/g, '') }; },
+    };
+  };
+
+  // number representations (module 12): a digit string in base key.base; "(30071)_8" and spaces are accepted
+  B.base_input = function (ex) {
+    const N = root.NTheory;
+    const inp = h('input', { type: 'text', class: 'mono', placeholder: `(…)${subscript(ex.key.base)}`, spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, ex.key.base === 16 ? 'Raqamlar: 0–9, A–F. Bo‘sh joy qo‘yish mumkin.' : `Faqat 0 … ${ex.key.base - 1} raqamlari. Bo‘sh joy qo‘yish mumkin.`)),
+      check() {
+        let v = norm(inp.value);
+        if (!v) return null;
+        v = v.replace(/^\((.*)\)\s*(_\{?\d+\}?|[₀-₉]+)?$/, '$1');
+        const d = N.clean(v).replace(/^0+(?=.)/, '');
+        try { N.fromBase(d, ex.key.base); } catch (e) { return { ok: false, msg: e.message }; }
+        return { ok: d === ex.key.answer };
+      },
+    };
+  };
+  function subscript(n) { return String(n).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[+c]); }
+
+  // canonical factorization (module 12): p^e·q·… ; every factor must be prime and the product must be n
+  B.factor_input = function (ex) {
+    const N = root.NTheory;
+    const inp = h('input', { type: 'text', class: 'mono', placeholder: '2^3·5·7', spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, 'Ko‘paytuvchilarni · yoki * bilan ajrating, darajani ^ bilan yozing: 2^3·5·7.')),
+      check() {
+        const v = norm(inp.value).replace(/\\cdot|×/g, '·').replace(/\*/g, '·').replace(/\s/g, '').replace(/(\d)[xX](?=\d)/g, '$1·');
+        if (!v) return null;
+        const exps = new Map();
+        for (const tok of v.split('·')) {
+          const m = tok.match(/^(\d+)(?:\^\{?(\d+)\}?)?$/);
+          if (!m) return { ok: false, msg: `„${tok}” — ko‘paytuvchini p yoki p^e ko‘rinishida yozing.` };
+          const p = Number(m[1]), e = m[2] ? Number(m[2]) : 1;
+          if (!N.isPrime(p)) return { ok: false, msg: `${p} tub son emas — uni ham ko‘paytuvchilarga ajrating.` };
+          exps.set(p, (exps.get(p) || 0) + e);
+        }
+        let prod = 1;
+        for (const [p, e] of exps) prod *= p ** e;
+        if (prod !== ex.key.n) return { ok: false, msg: `Ko‘paytma ${prod}, ${ex.key.n} emas.` };
+        return { ok: true };
+      },
     };
   };
 

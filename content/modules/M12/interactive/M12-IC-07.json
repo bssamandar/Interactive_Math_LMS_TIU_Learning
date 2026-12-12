@@ -1,0 +1,73 @@
+{
+  "id": "M12-IC-07",
+  "type": "euclid-lab",
+  "title": "Yevklid algoritmi va Bezu koeffitsiyentlari",
+  "purpose": "a va b ni kiriting: har qatorda x = y·q + r, keyingi qatorda (x, y) o'rniga (y, r) olinadi; oxirgi noldan farqli qoldiq — EKUB. „Kengaytirilgan algoritm” tugmasi sⱼ, tⱼ ustunlarini qo'shadi va gcd = s·a + t·b ni tekshiradi.",
+  "config": {
+    "a": 252,
+    "b": 198,
+    "extended": true,
+    "presets": [
+      {
+        "label": "16-misol: 414 va 662",
+        "a": 414,
+        "b": 662,
+        "extended": false,
+        "expect": {
+          "value": 2,
+          "divisions": 5
+        }
+      },
+      {
+        "label": "17–18-misol: 252 va 198",
+        "a": 252,
+        "b": 198,
+        "extended": true,
+        "expect": {
+          "value": 18,
+          "s": 4,
+          "t": -5
+        }
+      },
+      {
+        "label": "Matn: 287 va 91",
+        "a": 287,
+        "b": 91,
+        "extended": false,
+        "expect": {
+          "value": 7,
+          "divisions": 3
+        }
+      },
+      {
+        "label": "Matn: 6 va 14",
+        "a": 6,
+        "b": 14,
+        "extended": true,
+        "expect": {
+          "value": 2,
+          "s": -2,
+          "t": 1
+        }
+      },
+      {
+        "label": "11-misol: 17 va 22",
+        "a": 17,
+        "b": 22,
+        "extended": true,
+        "expect": {
+          "value": 1
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S27",
+    "M12-S28",
+    "M12-L-12.2.7",
+    "M12-L-12.2.8",
+    "M12-L-EX-12.2-16",
+    "M12-L-EX-12.2-17",
+    "M12-L-EX-12.2-18"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "M12-IC-06",
+  "type": "factor-lab",
+  "title": "Sinov bo'lishi, kanonik yoyilma, EKUB va EKUK",
+  "purpose": "n ni kiriting: √n gacha bo'lgan tub sonlarga ketma-ket bo'lib ko'riladi (2-teorema), topilgan bo'luvchi bilan bo'lish davom ettiriladi va kanonik yoyilma hosil bo'ladi. Ikkinchi son kiritilsa, EKUB va EKUK daraja ko'rsatkichlarining min va max i orqali hisoblanadi.",
+  "config": {
+    "n": 7007,
+    "presets": [
+      {
+        "label": "3-misol: 101 tubmi?",
+        "n": 101,
+        "expect": {
+          "prime": true,
+          "text": "101"
+        }
+      },
+      {
+        "label": "4-misol: 7007",
+        "n": 7007,
+        "expect": {
+          "prime": false,
+          "text": "7^2·11·13"
+        }
+      },
+      {
+        "label": "2-misol: 999",
+        "n": 999,
+        "expect": {
+          "text": "3^3·37"
+        }
+      },
+      {
+        "label": "S20: 30031",
+        "n": 30031,
+        "expect": {
+          "prime": false,
+          "text": "59·509"
+        }
+      },
+      {
+        "label": "14-misol: 120 va 500",
+        "n": 120,
+        "m": 500,
+        "expect": {
+          "gcd": 20,
+          "lcm": 3000
+        }
+      },
+      {
+        "label": "10-misol: 24 va 36",
+        "n": 24,
+        "m": 36,
+        "expect": {
+          "gcd": 12,
+          "lcm": 72
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S17",
+    "M12-S18",
+    "M12-S20",
+    "M12-S26",
+    "M12-L-EX-12.2-03",
+    "M12-L-EX-12.2-04",
+    "M12-L-EX-12.2-14"
+  ]
+}

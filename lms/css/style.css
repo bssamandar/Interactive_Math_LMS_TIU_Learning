@@ -172,3 +172,10 @@ table.tt.cg td{text-align:left}table.tt.cg tr.sel{background:#eef6ff}table.tt.cg
 .clk-n.st{fill:#2563eb;font-weight:700}.clk-n.res{fill:#16a34a;font-weight:700}.clk-hand{stroke-width:3;stroke-linecap:round}.clk-hand.st{stroke:#2563eb}.clk-hand.res{stroke:#16a34a}.clk-c{fill:#444}
 .scroll{overflow-x:auto}table.tt.pc td.cyc{background:#dbeafe}table.tt.zm td.one{background:#dcfce7;font-weight:700}table.tt.zm td.zd{background:#fee2e2;color:var(--bad);font-weight:700}
 table.tt.zm th,table.tt.isbn th{background:#f4f4f0}
+/* module 12: number representations, primes, gcd */
+table.tt.nb td.hl{background:#dbeafe;font-weight:600}table.tt.nb tr.on td{background:#f0fdf4}table.tt.nb tr.last td{color:#888}table.tt.nb th{background:#f4f4f0}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.blk{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-family:ui-monospace,monospace}
+.blk .dig{font-weight:700;color:var(--acc)}pre.bits.col{font-size:1.05em;line-height:1.35}pre.bits .carry{color:#c2410c}
+.sv-grid{display:grid;grid-template-columns:repeat(10,minmax(2.2em,1fr));gap:3px;margin:6px 0;max-width:520px}.sv{display:inline-block;text-align:center;border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-family:ui-monospace,monospace;font-size:.9em}
+.sv.one{color:#aaa}.sv.pr{background:#dcfce7;font-weight:700}.sv.x{text-decoration:line-through;color:#999}.sv.x.r0{background:#fee2e2}.sv.x.r1{background:#fef3c7}.sv.x.r2{background:#e0e7ff}.sv.x.r3{background:#fae8ff}.sv.x.r4{background:#e2e8f0}
+.sv.x.bad{color:var(--bad);text-decoration:none;background:#fee2e2;font-weight:700}.sv-list{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
