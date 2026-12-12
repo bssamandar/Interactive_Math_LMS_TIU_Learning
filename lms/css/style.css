@@ -179,3 +179,12 @@ table.tt.nb td.hl{background:#dbeafe;font-weight:600}table.tt.nb tr.on td{backgr
 .sv-grid{display:grid;grid-template-columns:repeat(10,minmax(2.2em,1fr));gap:3px;margin:6px 0;max-width:520px}.sv{display:inline-block;text-align:center;border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-family:ui-monospace,monospace;font-size:.9em}
 .sv.one{color:#aaa}.sv.pr{background:#dcfce7;font-weight:700}.sv.x{text-decoration:line-through;color:#999}.sv.x.r0{background:#fee2e2}.sv.x.r1{background:#fef3c7}.sv.x.r2{background:#e0e7ff}.sv.x.r3{background:#fae8ff}.sv.x.r4{background:#e2e8f0}
 .sv.x.bad{color:var(--bad);text-decoration:none;background:#fee2e2;font-weight:700}.sv-list{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+
+/* module 13: recursion widgets */
+svg.rtree { display: block; margin: .4em 0; max-width: 100%; height: auto; }
+svg.rtree line.edge { stroke: #8a94a6; stroke-width: 1.6; }
+svg.rtree circle.node { fill: #fff; stroke: #1e5aa8; stroke-width: 2; }
+svg.rtree circle.node.leaf { fill: #dbeafe; }
+svg.rtree circle.node.inner { fill: #fff; }
+svg.rtree text.nlabel { font-size: 11px; fill: #1f2937; font-family: inherit; }
+table.tt td.dim { color: #b6bcc8; }

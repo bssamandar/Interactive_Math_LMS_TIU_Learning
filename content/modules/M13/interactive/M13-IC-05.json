@@ -1,0 +1,72 @@
+{
+  "id": "M13-IC-05",
+  "type": "tree-builder",
+  "title": "To'la binar daraxtlar: n(T), h(T) va 2-teorema",
+  "purpose": "Daraxtni „.” (bitta uch) va (T₁ T₂) yozuvi bilan kiriting yoki tugmalar bilan quring (T · •, • · T, T · T). Dastur daraxtni chizadi, uchlar soni, balandlik, barglar va ichki uchlarni hisoblaydi hamda n(T) ≤ 2^(h(T)+1) − 1 ni tekshiradi.",
+  "config": {
+    "text": "((. .) .)",
+    "presets": [
+      {
+        "label": "bazis: bitta uch",
+        "text": ".",
+        "expect": {
+          "n": 1,
+          "h": 0
+        }
+      },
+      {
+        "label": "1-qadam: • · •",
+        "text": "(. .)",
+        "expect": {
+          "n": 3,
+          "h": 1,
+          "leaves": 2
+        }
+      },
+      {
+        "label": "2-qadam: (• · •) · •",
+        "text": "((. .) .)",
+        "expect": {
+          "n": 5,
+          "h": 2
+        }
+      },
+      {
+        "label": "to'liq daraxt, h = 2",
+        "text": "((. .) (. .))",
+        "expect": {
+          "n": 7,
+          "h": 2,
+          "bound": 7
+        }
+      },
+      {
+        "label": "((. .) ((. .) .))",
+        "text": "((. .) ((. .) .))",
+        "expect": {
+          "n": 9,
+          "h": 3,
+          "leaves": 5,
+          "internal": 4
+        }
+      },
+      {
+        "label": "zanjir: h = 4",
+        "text": "((((. .) .) .) .)",
+        "expect": {
+          "n": 9,
+          "h": 4,
+          "bound": 31
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S17",
+    "M13-S18",
+    "M13-S19",
+    "M13-S25",
+    "M13-L-DEF-05",
+    "M13-L-DEF-06"
+  ]
+}

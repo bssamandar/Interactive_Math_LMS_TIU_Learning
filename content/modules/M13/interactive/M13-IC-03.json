@@ -1,0 +1,109 @@
+{
+  "id": "M13-IC-03",
+  "type": "rset-builder",
+  "title": "Rekursiv to'plamlar va satrlar quruvchisi",
+  "purpose": "Bazis elementlarini va rekursiv qadam qoidasini (x va y orqali) kiriting: har bir qo'llanishda qaysi yangi elementlar paydo bo'lishini ko'ring. „Satrlar” rejimida Σ alifbo ustidagi satrlar λ dan boshlab bittadan belgi qo'shib quriladi.",
+  "config": {
+    "mode": "numbers",
+    "base": [
+      3
+    ],
+    "rule": "x + y",
+    "steps": 3,
+    "presets": [
+      {
+        "label": "5-misol: 3 ∈ S, x + y",
+        "mode": "numbers",
+        "base": [
+          3
+        ],
+        "rule": "x + y",
+        "steps": 2,
+        "expect": {
+          "elements": [
+            3,
+            6,
+            9,
+            12
+          ]
+        }
+      },
+      {
+        "label": "2 ning darajalari: 1 ∈ S, 2x",
+        "mode": "numbers",
+        "base": [
+          1
+        ],
+        "rule": "2*x",
+        "steps": 5,
+        "x": 32,
+        "expect": {
+          "member": true,
+          "count": 6
+        }
+      },
+      {
+        "label": "toq sonlar: 1 ∈ S, x + 2",
+        "mode": "numbers",
+        "base": [
+          1
+        ],
+        "rule": "x + 2",
+        "steps": 4,
+        "expect": {
+          "elements": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      },
+      {
+        "label": "3 ning darajalari: 3 ∈ S, x·y",
+        "mode": "numbers",
+        "base": [
+          3
+        ],
+        "rule": "x*y",
+        "steps": 2,
+        "upto": 1000,
+        "expect": {
+          "elements": [
+            3,
+            9,
+            27,
+            81
+          ]
+        }
+      },
+      {
+        "label": "6-misol: Σ = {0, 1}",
+        "mode": "strings",
+        "alphabet": "0, 1",
+        "steps": 2,
+        "expect": {
+          "exact": 4,
+          "upto": 7
+        }
+      },
+      {
+        "label": "Σ = {a, b, c}",
+        "mode": "strings",
+        "alphabet": "a, b, c",
+        "steps": 2,
+        "expect": {
+          "exact": 9,
+          "upto": 13
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S14",
+    "M13-S15",
+    "M13-L-EX-13.1-05",
+    "M13-L-EX-13.1-06"
+  ]
+}

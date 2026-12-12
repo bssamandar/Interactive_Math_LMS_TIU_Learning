@@ -1,0 +1,1288 @@
+# Micro-lessons of module M13 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Recursive sets, strings, formulae, trees and algorithms are checked by tools/lmslib/recursion.py
+# (rc, rc_claim, rc_options, list_input, tree_input, wff_input), recurrences by tools/lmslib/funcs.py
+# (rec_term, rec_seq), numbers and claims by tools/lmslib/numexpr.py.
+# Public exercises never reuse the questions of the video-only V-slides (final-test source); the lecture
+# exercise that coincides with a V-slide question (13.2.5, 1 b) stays in the alignment only.
+
+M13-SEG-01:
+  objective: "Rekursiya nima ekanini va bu mavzuda nimalar (rekursiv ta'riflar, strukturaviy induksiya, rekursiv algoritmlar) o'rganilishini bilish."
+  theory:
+    paragraphs:
+      - "M13-L-CH13::Ba'zan obyektni oshkora ta'riflash qiyin"
+      - "M13-L-CH13::Rekursiv ta'riflangan obyektlar haqidagi"
+      - "M13-L-13.1.1::Ba'zan obyektni to'g'ridan-to'g'ri"
+      - "M13-L-13.1.1::Rekursiyadan ketma-ketliklar"
+      - "M13-L-13.1.1::To'plamni rekursiv ta'riflaganda"
+  slides_note: "S03 (reja) va S04 (papkalar daraxti, JSON/XML va HTML DOM, kompilyator grammatikasi, sorted() va qo'shib saralash, „qatordagi o'rningiz” savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda. Ma'ruzadagi 13.1.1-rasm (rekursiv rasm) fayli ma'ruza manbasida yo'q; xuddi shu rasm S06 da bor."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [recursion_intro]
+      prompt: "S04: quyidagilardan qaysi biri tabiiy rekursiv struktura?"
+      options:
+        - {text: "kompyuterdagi papkalar daraxti: papka ichida yana papkalar bo'ladi", correct: true}
+        - {text: "telefon raqami"}
+        - {text: "bitta butun son, masalan 45"}
+        - {text: "sana: kun, oy va yil"}
+      feedback:
+        correct: "To'g'ri: papka — fayllar va kichikroq papkalardan tuzilgan; har bir ichki papka ham xuddi shunday tuzilgan."
+        incorrect: "Rekursiv struktura o'zining kichikroq nusxalaridan tuziladi. S04 dagi birinchi misolga qarang."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [recursion_intro]
+      prompt: "13.1.1: $a_0 = 1$, $a_{n+1} = 2a_n$ rekursiv ta'rifi bo'yicha $a_6$ ni toping."
+      answer: 64
+      check: {kind: rec_term, rule: "2p", init: [1], k: 6}
+      feedback:
+        correct: "To'g'ri: $1, 2, 4, 8, 16, 32, 64$ — bu $a_n = 2^n$ ning rekursiv ta'rifi."
+        incorrect: "Har bir had oldingisining ikki barobari: $a_1 = 2$, $a_2 = 4$, … ni $a_6$ gacha davom ettiring."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [recursion_intro]
+      prompt: "S04 savoli: auditoriyada o'z qatoringiz raqamini faqat qo'shnilaringizga savol berib qanday bilasiz?"
+      options:
+        - {text: "Oldingi qatordagidan uning raqamini so'rayman va unga 1 qo'shaman; birinchi qatordagi kishi o'z raqamini (1) biladi", correct: true}
+        - {text: "Barcha qatorlarni orqadan oldinga sanab chiqaman"}
+        - {text: "Bu savolga javob berib bo'lmaydi"}
+        - {text: "Har kimdan tasodifiy raqam so'rayman"}
+      feedback:
+        correct: "To'g'ri: „birinchi qator — 1” bazis qadami, „mening raqamim = oldingi raqam + 1” — rekursiv qadam."
+        incorrect: "Masalani kichikroq masalaga (oldingi qatorning raqami) keltiring va qayerda to'xtashni (birinchi qator) ayting."
+  summary: "Rekursiya — obyektni o'zi orqali ta'riflash. Rekursiv ta'rif ikki qismdan iborat: bazis qadami (boshlang'ich qiymatlar yoki elementlar) va rekursiv qadam (yangisini oldingilardan topish qoidasi). Rekursiv ta'riflangan obyektlar haqidagi tasdiqlar (strukturaviy) induksiya bilan isbotlanadi."
+
+M13-SEG-02:
+  objective: "Manfiymas butun sonlarda aniqlangan funksiyani bazis qadami va rekursiv qadam bilan ta'riflash, rekursiv ta'rif bo'yicha qiymatlarni hisoblash va ta'rif to'g'ri yoki yo'qligini aniqlash."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.2::Aniqlanish sohasi manfiymas"
+      - "M13-L-13.1.2::BAZIS QADAMI: Funksiyaning noldagi"
+      - "M13-L-13.1.2::REKURSIV QADAM: Funksiyaning butun"
+      - "M13-L-13.1.2::Bunday ta'rif rekursiv"
+  worked_example: M13-L-EX-13.1-01
+  formulas:
+    - {latex: "f(0) = c,\\qquad f(n+1) = F\\big(n, f(0), \\dots, f(n)\\big)", label: "rekursiv (induktiv) ta'rif: bazis qadami va rekursiv qadam"}
+  components: [M13-IC-01]
+  slides_note: "S07 dagi misol ($f(0) = 3$, $f(n+1) = 2f(n) + 3$) ma'ruzaning 1-misoli bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: list_input
+      requires: [recursive_function]
+      prompt: "1-mashq c): $f(0) = 1$, $f(n+1) = 2^{f(n)}$. $f(1), f(2), f(3), f(4)$ ni tartib bilan yozing."
+      answer: [2, 4, 16, 65536]
+      check: {kind: rec_seq, rule: "2^p", init: [1], from: 1, to: 4}
+      feedback:
+        correct: "To'g'ri: $2^1 = 2$, $2^2 = 4$, $2^4 = 16$, $2^{16} = 65536$ — qiymatlar juda tez o'sadi."
+        incorrect: "Rekursiv qadamni ketma-ket qo'llang: $f(1) = 2^{f(0)} = 2^1$, so'ng $f(2) = 2^{f(1)}$, …"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [recursive_function]
+      prompt: "1-mashq b): $f(0) = 1$, $f(n+1) = 3f(n)$. $f(4)$ = ?"
+      answer: 81
+      check: {kind: rec_term, rule: "3p", init: [1], k: 4}
+      feedback:
+        correct: "To'g'ri: $1, 3, 9, 27, 81$, ya'ni $f(n) = 3^n$."
+        incorrect: "Har qadamda 3 ga ko'paytiring: $f(1) = 3$, $f(2) = 9$, …"
+    - id: E3
+      level: solve
+      type: list_input
+      requires: [recursive_function]
+      prompt: "2-mashq b): $f(0) = 3$, $f(n+1) = 3f(n) + 7$. $f(1), \\dots, f(5)$ ni toping."
+      answer: [16, 55, 172, 523, 1576]
+      check: {kind: rec_seq, rule: "3p + 7", init: [3], from: 1, to: 5}
+      feedback:
+        correct: "To'g'ri: $3 \\cdot 3 + 7 = 16$, $3 \\cdot 16 + 7 = 55$, $3 \\cdot 55 + 7 = 172$, $3 \\cdot 172 + 7 = 523$, $3 \\cdot 523 + 7 = 1576$."
+        incorrect: "Har bir qiymat oldingisidan $3f(n) + 7$ bilan topiladi; $f(1) = 3 \\cdot 3 + 7$."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [well_defined]
+      prompt: "5–6-mashqlar: quyidagilardan qaysi biri manfiymas butun sonlarda funksiyaning to'g'ri rekursiv ta'rifi EMAS?"
+      options:
+        - {text: "$f(0) = 0$, $f(1) = 1$, $n \\ge 2$ uchun $f(n) = 2f(n+1)$", correct: true}
+        - {text: "$f(0) = 1$, $n \\ge 1$ uchun $f(n) = f(n-1) - 1$"}
+        - {text: "$f(0) = 1$, $f(1) = 2$, $n \\ge 2$ uchun $f(n) = 2f(n-2)$"}
+        - {text: "$f(0) = 2$, $f(1) = 3$, $n \\ge 2$ uchun $f(n) = f(n-1) - 1$"}
+      feedback:
+        correct: "To'g'ri: $f(2)$ ni $f(3)$ orqali, $f(3)$ ni $f(4)$ orqali ifodalaydi — qiymat hech qachon bazisga yetmaydi. Rekursiv qadam faqat kichikroq argumentlarga tayanishi kerak."
+        incorrect: "Rekursiv qadamda $f(n)$ faqat kichikroq argumentlardagi qiymatlar orqali topilishi kerak. Qaysi variantda katta argument ishlatilgan?"
+  summary: "Manfiymas butun sonlarda funksiya rekursiv ta'riflanadi: bazis qadamida $f(0)$, rekursiv qadamda $f(n+1)$ ni kichikroq argumentlardagi qiymatlar orqali topish qoidasi beriladi. Bunday ta'rif yaxshi aniqlangan — har bir $n$ uchun qiymat yagona (induksiya prinsipi). Rekursiv ta'riflangan ketma-ketlik — rekurrent munosabat."
+
+M13-SEG-03:
+  objective: "Daraja $a^n$ va yig'indi $\\sum_{k=0}^n a_k$ ning rekursiv ta'riflarini bilish va bir nechta boshlang'ich qiymatli rekursiv ta'riflardan foydalanish."
+  theory:
+    paragraphs: []
+    blocks: [M13-L-EX-13.1-03]
+    paragraphs_after:
+      - "M13-L-13.1.2::Ba'zi rekursiv ta'riflarda funksiyaning dastlabki"
+  worked_example: M13-L-EX-13.1-02
+  formulas:
+    - {latex: "a^0 = 1,\\quad a^{n+1} = a \\cdot a^n;\\qquad \\sum_{k=0}^{0} a_k = a_0,\\quad \\sum_{k=0}^{n+1} a_k = \\Big(\\sum_{k=0}^{n} a_k\\Big) + a_{n+1}", label: "daraja va yig'indining rekursiv ta'rifi"}
+  components: [M13-IC-01]
+  slides_note: "S08 dagi ta'riflar ma'ruzaning 2- va 3-misollari bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [recursive_power_sum]
+      prompt: "Qaysi juftlik $a^n$ ($a \\ne 0$, $n \\ge 0$) ning rekursiv ta'rifi?"
+      options:
+        - {text: "$a^0 = 1$, $a^{n+1} = a \\cdot a^n$", correct: true}
+        - {text: "$a^0 = 0$, $a^{n+1} = a \\cdot a^n$"}
+        - {text: "$a^0 = 1$, $a^{n+1} = a^n + a$"}
+        - {text: "$a^1 = a$, $a^{n+1} = a^n \\cdot a^n$"}
+      feedback:
+        correct: "To'g'ri: bu ikki tenglik barcha manfiymas $n$ uchun $a^n$ ni yagona aniqlaydi (2-misol)."
+        incorrect: "$a^0 = 0$ bo'lsa hamma daraja 0 bo'lib qoladi; $a^n + a$ — qo'shish; $a^n \\cdot a^n = a^{2n}$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [recursive_power_sum]
+      prompt: "3-misoldagi ta'rif bo'yicha $a_k = k^2$ uchun $S_n = \\sum_{k=0}^{n} a_k$ ni hisoblang: $S_0 = a_0$, $S_{n} = S_{n-1} + a_{n}$. $S_4$ = ?"
+      answer: 30
+      check: {kind: rec_term, rule: "p + n^2", init: [0], k: 4}
+      feedback:
+        correct: "To'g'ri: $S_0 = 0$, $S_1 = 1$, $S_2 = 5$, $S_3 = 14$, $S_4 = 30$."
+        incorrect: "Har qadamda navbatdagi hadni qo'shing: $S_1 = 0 + 1$, $S_2 = S_1 + 4$, $S_3 = S_2 + 9$, $S_4 = S_3 + 16$."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [recursive_power_sum]
+      prompt: "7-mashq: $a_n = 6n$ ($n = 0, 1, 2, \\dots$) ketma-ketlikning rekursiv ta'rifi qaysi?"
+      options:
+        - {text: "$a_0 = 0$, $a_{n+1} = a_n + 6$", correct: true}
+        - {text: "$a_0 = 6$, $a_{n+1} = a_n + 6$"}
+        - {text: "$a_0 = 0$, $a_{n+1} = 6a_n$"}
+        - {text: "$a_0 = 0$, $a_{n+1} = a_n + n$"}
+      feedback:
+        correct: "To'g'ri: $a_0 = 6 \\cdot 0 = 0$ va $a_{n+1} - a_n = 6(n+1) - 6n = 6$."
+        incorrect: "Bazisni $a_0 = 6 \\cdot 0$ dan, rekursiv qadamni $a_{n+1} - a_n$ ayirmadan toping. $a_0 = 6$ bo'lsa $a_n = 6n + 6$ chiqadi, $6a_n$ esa doim 0."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [recursive_power_sum]
+      prompt: "3-mashq a): $f(0) = -1$, $f(1) = 2$ va $n \\ge 1$ uchun $f(n+1) = f(n) + 3f(n-1)$. $f(5)$ = ?"
+      answer: 17
+      check: {kind: rec_term, rule: "p + 3q", init: [-1, 2], k: 5}
+      feedback:
+        correct: "To'g'ri: $f(2) = 2 - 3 = -1$, $f(3) = -1 + 6 = 5$, $f(4) = 5 - 3 = 2$, $f(5) = 2 + 15 = 17$."
+        incorrect: "Ikkita oldingi qiymat kerak: $f(2) = f(1) + 3f(0) = 2 + 3 \\cdot (-1)$, so'ng $f(3) = f(2) + 3f(1)$, …"
+  summary: "$a^0 = 1$, $a^{n+1} = a \\cdot a^n$; $\\sum_{k=0}^{0} a_k = a_0$, $\\sum_{k=0}^{n+1} a_k = \\sum_{k=0}^{n} a_k + a_{n+1}$. Ba'zi ta'riflarda dastlabki $k$ ta qiymat beriladi va keyingisi oldingi $k$ tasi orqali topiladi; bunday ta'riflarning to'g'riligi kuchli induksiyadan kelib chiqadi."
+
+M13-SEG-04:
+  objective: "Fibonachchi sonlarining rekursiv ta'rifini bilish va $n \\ge 3$ uchun $f_n > \\alpha^{n-2}$ ning kuchli induksiya bilan isbotini (ikki holatli bazis bilan) tushunish."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.2::Fibonachchi sonlari $f_0, f_1"
+    blocks: [M13-L-EX-13.1-04]
+    paragraphs_after:
+      - "M13-L-13.1.2::Eslatma 4-misoldagi"
+      - "M13-L-13.1.2::FIBONACHCHI (1170"
+      - "M13-L-13.1.2::Fibonachchi (filius"
+  formulas:
+    - {latex: "f_0 = 0,\\quad f_1 = 1,\\quad f_n = f_{n-1} + f_{n-2}\\ (n \\ge 2);\\qquad f_n > \\alpha^{n-2}\\ (n \\ge 3),\\ \\alpha = \\tfrac{1 + \\sqrt5}{2}", label: "Fibonachchi sonlari va ularning o'sishi (4-misol)"}
+  components: [M13-IC-01]
+  slides_note: "S09 dagi jadval $f_0, \\dots, f_{10}$ va Fibonachchi haqidagi ma'lumot; S10 — 4-misolning isboti. Fibonachchi portreti faqat slaydda (ma'ruza manbasida rasm fayli yo'q)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [fibonacci_growth]
+      prompt: "Rekursiv ta'rif bo'yicha $f_{15}$ ni toping."
+      answer: 610
+      check: {kind: rec_term, rule: "p + q", init: [0, 1], k: 15}
+      feedback:
+        correct: "To'g'ri: $\\dots, f_{13} = 233$, $f_{14} = 377$, $f_{15} = 610$."
+        incorrect: "Jadvalni (S09) davom ettiring: har bir had oldingi ikkitasining yig'indisi."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [fibonacci_growth]
+      prompt: "4-misolda nega bazis qadamida ikkita holat — $P(3)$ va $P(4)$ — tekshiriladi?"
+      options:
+        - {text: "Induktiv qadam $f_{k+1} = f_k + f_{k-1}$ ga, ya'ni ikkita oldingi holatga tayanadi va faqat $k \\ge 4$ uchun ishlaydi; $P(3) \\to P(4)$ ni u bermaydi", correct: true}
+        - {text: "Chunki $P(3)$ yolg'on"}
+        - {text: "Chunki kuchli induksiyada bazis doim ikkita bo'ladi"}
+        - {text: "Bu shart emas, bitta $P(3)$ yetarli edi"}
+      feedback:
+        correct: "To'g'ri: ma'ruzadagi eslatmaga qarang — $P(4)$ ni induktiv qadamdan keltirib chiqarib bo'lmaydi, shuning uchun u alohida tekshiriladi."
+        incorrect: "Induktiv qadamda $f_{k-1} > \\alpha^{k-3}$ ham ishlatiladi. $k = 3$ da bu $f_2 > \\alpha^0$ bo'lardi — u to'g'rimi?"
+    - id: E3
+      level: solve
+      type: true_false
+      requires: [fibonacci_growth]
+      prompt: "$f_n > \\alpha^{n-2}$ tengsizlik $n = 2$ uchun ham o'rinli."
+      answer: false
+      check: {kind: num_claim, claim: "1 > 1"}
+      feedback:
+        correct: "To'g'ri: $f_2 = 1$ va $\\alpha^0 = 1$, $1 > 1$ yolg'on. Shuning uchun tasdiq $n \\ge 3$ uchun aytilgan."
+        incorrect: "$f_2 = 1$ va $\\alpha^{2-2} = \\alpha^0 = 1$. Qat'iy tengsizlik bajariladimi?"
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [fibonacci_growth]
+      prompt: "8-mashq: $f_1^2 + f_2^2 + \\dots + f_n^2 = f_n f_{n+1}$. $n = 6$ uchun chap tomon yig'indisini hisoblang (u $f_6 f_7$ ga teng chiqishi kerak)."
+      answer: 104
+      check: {kind: num_value, expr: "1 + 1 + 4 + 9 + 25 + 64"}
+      feedback:
+        correct: "To'g'ri: $1 + 1 + 4 + 9 + 25 + 64 = 104 = 8 \\cdot 13 = f_6 f_7$. Umumiy holni induksiya bilan isbotlang."
+        incorrect: "$f_1, \\dots, f_6 = 1, 1, 2, 3, 5, 8$; ularning kvadratlarini qo'shing."
+  summary: "$f_0 = 0$, $f_1 = 1$, $f_n = f_{n-1} + f_{n-2}$. $\\alpha = (1 + \\sqrt5)/2$ uchun $\\alpha^2 = \\alpha + 1$, shuning uchun kuchli induksiya bilan $n \\ge 3$ da $f_n > \\alpha^{n-2}$; induktiv qadam ikki oldingi holatga tayangani uchun bazisda $P(3)$ va $P(4)$ tekshiriladi."
+
+M13-SEG-05:
+  objective: "Lame teoremasini (Yevklid algoritmidagi bo'lishlar soni ≤ 5 · (b ning raqamlari soni)) bilish, uning Fibonachchi sonlariga asoslangan isbotini tushunish va $O(\\log b)$ bahoni chiqarish."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.2::Endi 12-mavzuda o'rganilgan Yevklid"
+      - "M13-L-13.1.2::1-TEOREMA (LAME TEOREMASI)"
+      - "M13-L-13.1.2::Isbot: Yevklid algoritmi"
+      - "M13-L-13.1.2::$b$ ning raqamlari soni"
+      - "M13-L-13.1.2::GABRIEL LAME"
+      - "M13-L-13.1.2::Lame 1813"
+  formulas:
+    - {latex: "a \\ge b > 0:\\quad \\#\\{\\text{bo'lishlar}\\} \\le 5k\\ \\ (k \\text{ — } b \\text{ ning o'nlik raqamlari soni}),\\ \\text{ya'ni } O(\\log b)", label: "Lame teoremasi (1-teorema)"}
+  components: [M13-IC-02]
+  slides_note: "S11 — teorema va isbot g'oyasi ($r_n \\ge f_2$, …, $b \\ge f_{n+1} > \\alpha^{n-1}$). Ma'ruzadagi Lame portreti fayli manbada yo'q."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [lame_theorem]
+      prompt: "Lame teoremasiga ko'ra $\\gcd(610, 377)$ ni Yevklid algoritmi bilan topishda bo'lishlar soni ko'pi bilan nechta bo'ladi?"
+      answer: 15
+      check: {kind: num_value, expr: "5 * 3"}
+      feedback:
+        correct: "To'g'ri: $b = 377$ — uch xonali, demak $\\le 5 \\cdot 3 = 15$ ta bo'lish."
+        incorrect: "Kichik son $b = 377$ ning o'nlik raqamlarini sanang va 5 ga ko'paytiring."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [lame_theorem]
+      prompt: "Aslida $\\gcd(610, 377)$ ni topishda Yevklid algoritmi nechta bo'lish bajaradi? (M13-IC-02 da tekshiring.)"
+      answer: 13
+      check: {kind: nt, fn: euclid, a: 610, b: 377, field: divisions}
+      feedback:
+        correct: "To'g'ri: $610 = f_{15}$, $377 = f_{14}$ — qo'shni Fibonachchi sonlari; bo'linmalar 1 (oxirgisi 2), qoldiqlar $233, 144, \\dots, 1, 0$."
+        incorrect: "Qo'shni Fibonachchi sonlari uchun har bir qoldiq — oldingi Fibonachchi soni: $610 = 377 + 233$, $377 = 233 + 144$, … ."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [lame_theorem]
+      prompt: "Lame teoremasining isbotida nega aynan Fibonachchi sonlari paydo bo'ladi?"
+      options:
+        - {text: "Har bir bo'linma $q_i \\ge 1$ bo'lgani uchun $r_{i-1} \\ge r_i + r_{i+1}$ — qoldiqlar kamida Fibonachchi sonlaridek kamayadi", correct: true}
+        - {text: "Yevklid algoritmi faqat Fibonachchi sonlari uchun ishlaydi"}
+        - {text: "Qoldiqlar doim tub sonlar bo'ladi"}
+        - {text: "Bo'linmalar Fibonachchi sonlari bo'ladi"}
+      feedback:
+        correct: "To'g'ri: pastdan yuqoriga $r_n \\ge f_2$, $r_{n-1} \\ge f_3$, …, $b \\ge f_{n+1}$; eng yomon hol — qo'shni Fibonachchi sonlari."
+        incorrect: "$r_{i-1} = r_i q_i + r_{i+1}$ va $q_i \\ge 1$ dan nima kelib chiqadi? Bu Fibonachchi rekurrentligiga o'xshaydi."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [lame_theorem]
+      prompt: "$a \\ge b$ va $b = 1\\,000\\,000$ bo'lsa, Lame teoremasiga ko'ra Yevklid algoritmi ko'pi bilan nechta bo'lish bajaradi?"
+      answer: 35
+      check: {kind: num_value, expr: "5 * 7"}
+      feedback:
+        correct: "To'g'ri: $10^6$ — yetti xonali son, $5 \\cdot 7 = 35$. Million bilan ishlaganda ham bir necha o'nlab qadam — $O(\\log b)$."
+        incorrect: "$1\\,000\\,000$ da nechta o'nlik raqam bor? Bo'lishlar soni $\\le 5k$."
+  summary: "Lame teoremasi: $a \\ge b > 0$ bo'lsa, Yevklid algoritmi $\\gcd(a, b)$ ni topishda $b$ ning o'nlik raqamlari sonining besh baravaridan ko'p bo'lish bajarmaydi. Isbot: $n$ ta bo'lish bo'lsa, $b \\ge f_{n+1} > \\alpha^{n-1}$, $\\log_{10} \\alpha > 1/5$. Natija: Yevklid algoritmi $O(\\log b)$ ta bo'lish bajaradi."
+
+M13-SEG-06:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: rekursiv funksiya qiymatlari, Fibonachchi sonlari, Lame bahosi, ketma-ketlikning rekursiv ta'rifi (faqat video)."
+
+M13-SEG-07:
+  objective: "To'plamni bazis qadami, rekursiv qadam va istisno qoidasi bilan rekursiv ta'riflash va uning elementlarini qadam-baqadam hosil qilish."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.3::To'plamlarning rekursiv ta'riflari ham"
+  worked_example: M13-L-EX-13.1-05
+  components: [M13-IC-03]
+  slides_note: "S14 dagi misol ($3 \\in S$; $x, y \\in S \\Rightarrow x + y \\in S$) ma'ruzaning 5-misoli bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [recursive_set]
+      prompt: "Rekursiv ta'rifdagi istisno qoidasi nimani bildiradi?"
+      options:
+        - {text: "To'plamda bazis qadamida berilgan yoki rekursiv qadamni chekli marta qo'llab hosil qilingan elementlardan boshqa element yo'q", correct: true}
+        - {text: "To'plamdan ba'zi elementlar chiqarib tashlanadi"}
+        - {text: "Rekursiv qadamni faqat bir marta qo'llash mumkin"}
+        - {text: "Bazis qadamidagi elementlar to'plamga kirmaydi"}
+      feedback:
+        correct: "To'g'ri: aks holda 5-misoldagi $S$ ga, masalan, $1$ ni ham qo'shib qo'yish mumkin bo'lardi."
+        incorrect: "Istisno qoidasi to'plamni „eng kichik” qiladi: unda faqat ta'rif bilan hosil bo'ladigan elementlar bor."
+    - id: E2
+      level: apply
+      type: list_input
+      requires: [recursive_set]
+      prompt: "$2 \\in S$; $x, y \\in S \\Rightarrow x + y \\in S$. Bazis qadami va rekursiv qadamni ko'pi bilan ikki marta qo'llab hosil bo'ladigan barcha elementlarni o'sish tartibida yozing."
+      answer: [2, 4, 6, 8]
+      check: {kind: rc, fn: rset, base: [2], rule: "x + y", steps: 2, field: elements}
+      feedback:
+        correct: "To'g'ri: bazis — 2; birinchi qo'llanish — $2 + 2 = 4$; ikkinchisi — $2 + 4 = 6$ va $4 + 4 = 8$."
+        incorrect: "5-misoldagidek ishlang: har qadamda allaqachon hosil bo'lgan elementlarning barcha juft yig'indilarini oling."
+    - id: E3
+      level: solve
+      type: true_false
+      requires: [recursive_set]
+      prompt: "$1 \\in S$; $x \\in S \\Rightarrow 2x \\in S$ bo'lsin. U holda $64 \\in S$."
+      answer: true
+      check: {kind: rc_claim, fn: rset, base: [1], rule: "2*x", steps: 6, x: 64, field: member}
+      feedback:
+        correct: "To'g'ri: $1, 2, 4, 8, 16, 32, 64$ — rekursiv qadamni 6 marta qo'llash yetarli; $S$ — 2 ning darajalari."
+        incorrect: "Rekursiv qadamni ketma-ket qo'llang: $1 \\to 2 \\to 4 \\to \\dots$"
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [recursive_set]
+      prompt: "Qaysi rekursiv ta'rif barcha musbat toq sonlar to'plamini beradi?"
+      options:
+        - {text: "$1 \\in S$; $x \\in S \\Rightarrow x + 2 \\in S$", correct: true}
+        - {text: "$1 \\in S$; $x, y \\in S \\Rightarrow x + y \\in S$"}
+        - {text: "$1 \\in S$; $x \\in S \\Rightarrow 2x + 1 \\in S$"}
+        - {text: "$3 \\in S$; $x \\in S \\Rightarrow x + 2 \\in S$"}
+      feedback:
+        correct: "To'g'ri: $1, 3, 5, 7, \\dots$ Boshqa variantlar barcha musbat sonlarni ($1 + 1 = 2$), faqat $1, 3, 7, 15, \\dots$ ni yoki 1 siz toq sonlarni beradi."
+        incorrect: "Har bir variant uchun birinchi bir nechta elementni M13-IC-03 da hosil qilib ko'ring."
+  summary: "To'plamning rekursiv ta'rifi: bazis qadami (boshlang'ich elementlar), rekursiv qadam (mavjud elementlardan yangilarini qurish qoidasi) va istisno qoidasi (boshqa elementlar yo'q). Masalan, $3 \\in S$, $x, y \\in S \\Rightarrow x + y \\in S$ — 3 ga karrali musbat sonlar."
+
+M13-SEG-08:
+  objective: "$\\Sigma$ alifbo ustidagi satrlar to'plami $\\Sigma^*$, konkatenatsiya va satr uzunligining rekursiv ta'riflarini bilish va qo'llash."
+  theory:
+    blocks: [M13-L-DEF-01]
+    paragraphs:
+      - "M13-L-13.1.3::Rekursiv ta'riflar satrlarni"
+      - "M13-L-13.1.3::Bazis qadami bo'sh satr"
+    blocks_after: [M13-L-EX-13.1-06, M13-L-DEF-02]
+    paragraphs_after:
+      - "M13-L-13.1.3::Konkatenatsiya ko'pincha"
+  worked_example: M13-L-EX-13.1-07
+  formulas:
+    - {latex: "\\lambda \\in \\Sigma^*;\\quad w \\in \\Sigma^*,\\ x \\in \\Sigma \\Rightarrow wx \\in \\Sigma^*;\\qquad l(\\lambda) = 0,\\quad l(wx) = l(w) + 1", label: "satrlar (1-ta'rif) va satr uzunligi (7-misol)"}
+  components: [M13-IC-03]
+  slides_note: "S15 dagi ta'riflar va misollar ($\\Sigma = \\{0, 1\\}$, $abra \\cdot cadabra$) ma'ruzaning 1-, 2-ta'riflari va 6-, 7-misollari bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [strings_def]
+      prompt: "1-ta'rifdagi $\\lambda$ nima va uning uzunligi nechaga teng?"
+      options:
+        - {text: "bo'sh satr (hech qanday belgisiz), $l(\\lambda) = 0$", correct: true}
+        - {text: "alifboning birinchi belgisi, $l(\\lambda) = 1$"}
+        - {text: "probel belgisi, $l(\\lambda) = 1$"}
+        - {text: "barcha satrlar to'plami, $l(\\lambda) = \\infty$"}
+      feedback:
+        correct: "To'g'ri: $\\lambda$ — bazis qadamidagi yagona element; $w \\cdot \\lambda = w$."
+        incorrect: "Bazis qadamiga qarang: $\\lambda$ — hech qanday belgisi yo'q satr."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [strings_def]
+      prompt: "$\\Sigma = \\{a, b, c\\}$. Rekursiv qadamni aynan ikki marta qo'llaganda (ya'ni uzunligi 2 bo'lgan) nechta yangi satr hosil bo'ladi?"
+      answer: 9
+      check: {kind: rc, fn: strings, s: 3, k: 2, field: exact}
+      feedback:
+        correct: "To'g'ri: har bir uzunligi 1 bo'lgan satr oxiriga 3 xil belgi qo'shiladi: $3 \\cdot 3 = 9$ ($aa, ab, \\dots, cc$)."
+        incorrect: "Birinchi qo'llanishda $a, b, c$; ikkinchisida har birining oxiriga $a$, $b$ yoki $c$ qo'shiladi."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [concatenation_length]
+      prompt: "$w_1 = 01$, $w_2 = 110$. $w_1 \\cdot w_2$ ni 2-ta'rif bo'yicha hisoblashda rekursiv qadam ($w_1 \\cdot (w_2x) = (w_1 \\cdot w_2)x$) necha marta qo'llanadi?"
+      answer: 3
+      check: {kind: num_value, expr: "3"}
+      feedback:
+        correct: "To'g'ri: $w_2$ ning har bir belgisi uchun bir marta: $01 \\cdot 110 = (01 \\cdot 11)0 = ((01 \\cdot 1)1)0 = (((01 \\cdot \\lambda)1)1)0 = 01110$."
+        incorrect: "Rekursiv qadam $w_2$ dan oxirgi belgini ajratadi; $w_2$ bo'sh satrga kelguncha necha qadam kerak?"
+    - id: E4
+      level: transfer
+      type: order_steps
+      requires: [concatenation_length]
+      prompt: "2-ta'rif bo'yicha $ab \\cdot cd$ ni hisoblash qadamlarini tartiblang."
+      steps:
+        - {text: "$ab \\cdot cd = (ab \\cdot c)d$ — rekursiv qadam"}
+        - {text: "$(ab \\cdot c)d = ((ab \\cdot \\lambda)c)d$ — yana rekursiv qadam"}
+        - {text: "$((ab \\cdot \\lambda)c)d = ((ab)c)d$ — bazis qadami: $w \\cdot \\lambda = w$"}
+        - {text: "$((ab)c)d = abcd$"}
+      feedback:
+        correct: "To'g'ri: rekursiv qadam ikkinchi satrni qisqartiradi, bazis qadami esa bo'sh satrga yetganda ishlaydi."
+        incorrect: "Avval $cd$ dan oxirgi belgi $d$ ajratiladi, so'ng $c$, keyin bo'sh satr qoladi va $w \\cdot \\lambda = w$ qo'llanadi."
+  summary: "$\\Sigma^*$: $\\lambda \\in \\Sigma^*$; $w \\in \\Sigma^*$, $x \\in \\Sigma$ ⇒ $wx \\in \\Sigma^*$. Konkatenatsiya: $w \\cdot \\lambda = w$, $w_1 \\cdot (w_2x) = (w_1 \\cdot w_2)x$. Uzunlik: $l(\\lambda) = 0$, $l(wx) = l(w) + 1$. $|\\Sigma| = s$ bo'lsa, uzunligi $k$ bo'lgan satrlar $s^k$ ta."
+
+M13-SEG-09:
+  objective: "Mulohazalar mantiqidagi va arifmetik to'g'ri tuzilgan formulalarning rekursiv ta'rifini bilish va satr to'g'ri tuzilgan formula ekanini aniqlash."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.3::Rekursiv ta'riflarning yana bir muhim"
+    blocks: [M13-L-EX-13.1-09]
+  worked_example: M13-L-EX-13.1-08
+  components: [M13-IC-04]
+  slides_note: "S16 dagi misollar ma'ruzaning 8- va 9-misollari bilan bir xil; slayd qo'shimcha ravishda kompilyatorlar ifodalarni shu grammatika bo'yicha tahlil qilishini eslatadi."
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [wff]
+      prompt: "8-misoldagi ta'rif bo'yicha har bir satrni ajrating."
+      categories: ["to'g'ri tuzilgan formula", "formula emas"]
+      items:
+        - {text: "$(p \\land q)$", formula: "(p ∧ q)", answer: "to'g'ri tuzilgan formula"}
+        - {text: "$p \\land q$", formula: "p ∧ q", answer: "formula emas"}
+        - {text: "$((\\neg p) \\to q)$", formula: "((¬p) → q)", answer: "to'g'ri tuzilgan formula"}
+        - {text: "$(\\neg p \\to q)$", formula: "(¬p → q)", answer: "formula emas"}
+        - {text: "$(p \\lor (q \\leftrightarrow \\mathbf{T}))$", formula: "(p ∨ (q ↔ T))", answer: "to'g'ri tuzilgan formula"}
+        - {text: "$pq \\land$", formula: "pq∧", answer: "formula emas"}
+      check: {kind: rc_items, fn: wff, wff_kind: prop}
+      feedback:
+        correct: "To'g'ri: ta'rifda har bir amal o'z qavsi bilan qo'shiladi — $(\\neg E)$, $(E \\land F)$. $p \\land q$ va $(\\neg p \\to q)$ da qavslar yetishmaydi."
+        incorrect: "Formulani ta'rif qoidalari bilan qurib ko'ring (M13-IC-04): har bir rekursiv qadam bitta juft qavs qo'shadi."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [wff]
+      prompt: "9-misoldagi ta'rif bo'yicha qaysi satr to'g'ri tuzilgan arifmetik formula?"
+      options:
+        - {text: "$((x + 3) \\uparrow y)$", formula: "((x + 3) ^ y)", correct: true, value: true}
+        - {text: "$x\\,3\\,+$", formula: "x 3 +", value: true}
+        - {text: "$(x + )$", formula: "(x + )", value: true}
+        - {text: "$* x / y$", formula: "* x / y", value: true}
+      check: {kind: rc_options, fn: wff, wff_kind: arith, per_option: true}
+      feedback:
+        correct: "To'g'ri: $(x + 3)$ formula, demak $((x + 3) \\uparrow y)$ ham formula. Qolganlarini ta'rif qoidalari bilan hosil qilib bo'lmaydi."
+        incorrect: "Rekursiv qadam faqat $(F \\circ G)$ ko'rinishidagi satrlarni beradi: ikki formula, ular orasida amal va tashqi qavslar."
+    - id: E3
+      level: solve
+      type: wff_input
+      requires: [wff]
+      prompt: "$p$, $q$ o'zgaruvchilari, $\\neg$ va $\\to$ amallaridan foydalanib, rekursiv qadam aynan 3 marta qo'llanib hosil bo'ladigan to'g'ri tuzilgan formula yozing."
+      kind: prop
+      require: {steps: 3, uses: ["¬", "→"]}
+      example: "((¬p) → (q → p))"
+      feedback:
+        correct: "To'g'ri: har bir amal — rekursiv qadamning bitta qo'llanishi."
+        incorrect: "Har bir amal o'z qavsiga ega bo'lishi kerak; masalan, avval $(\\neg p)$, so'ng $(q \\to p)$, keyin ularni $\\to$ bilan birlashtiring."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [wff]
+      prompt: "Talaba: „$(3 / 0)$ to'g'ri tuzilgan formula emas, chunki nolga bo'lib bo'lmaydi”. Bu fikr haqida nima deysiz?"
+      options:
+        - {text: "Noto'g'ri: ta'rif faqat sintaksisni tekshiradi; $3$ va $0$ formulalar, demak $(3 / 0)$ ham formula", correct: true}
+        - {text: "To'g'ri: qiymati aniqlanmagan ifoda formula bo'la olmaydi"}
+        - {text: "To'g'ri: bo'lish amali ta'rifda yo'q"}
+        - {text: "Noto'g'ri, chunki $3/0 = 0$"}
+      feedback:
+        correct: "To'g'ri: 9-misoldagi izohga qarang — bu yerda faqat sintaksis muhim, qiymat emas."
+        incorrect: "9-misol: bazisda raqamlar formulalar, rekursiv qadam esa $(F / G)$ ni ham beradi. Qiymat haqida hech narsa aytilmagan."
+  summary: "To'g'ri tuzilgan formulalar rekursiv ta'riflanadi: bazis — $\\mathbf{T}$, $\\mathbf{F}$, o'zgaruvchilar (yoki raqamlar va o'zgaruvchilar); rekursiv qadam — $(\\neg E)$, $(E \\land F)$, … (yoki $(F + G)$, $(F * G)$, …). Satr formula bo'lishi uchun uni ta'rif qoidalari bilan qurish mumkin bo'lishi kerak; ta'rif faqat sintaksisni tekshiradi."
+
+M13-SEG-10:
+  objective: "Ildizli daraxtlar, kengaytirilgan va to'la binar daraxtlarning rekursiv ta'riflarini bilish va ularni qadam-baqadam qurish."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.3::Daraxtlar graflarning maxsus turi"
+    blocks: [M13-L-DEF-03]
+    paragraphs_after:
+      - "M13-L-13.1.3::13.1.2-rasmda bazis qadamidan"
+      - "M13-L-13.1.3::Binar daraxtlar — ildizli"
+    blocks_after: [M13-L-DEF-04]
+    paragraphs_more:
+      - "M13-L-13.1.3::13.1.3-rasmda rekursiv qadamni"
+    blocks_more: [M13-L-DEF-05]
+  components: [M13-IC-05]
+  slides_note: "S17–S19 dagi rasmlar (bazis, 1-, 2-, 3-qadam) ma'ruzaning 13.1.2–13.1.4-rasmlariga mos; ma'ruzadagi TikZ chizmalar slayd rasmlarida ko'rinadi."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [binary_trees]
+      prompt: "Kengaytirilgan va to'la binar daraxtlarning ta'riflari nimasi bilan farq qiladi?"
+      options:
+        - {text: "Bazis qadami bilan: kengaytirilganda — bo'sh to'plam, to'lada — bitta uch; shuning uchun kengaytirilgan daraxtda qism-daraxt bo'sh bo'lishi mumkin", correct: true}
+        - {text: "Rekursiv qadamda to'la binar daraxt uchta qism-daraxtga ega"}
+        - {text: "Kengaytirilgan binar daraxtda ildiz bo'lmaydi"}
+        - {text: "Hech narsasi bilan, ular bir xil"}
+      feedback:
+        correct: "To'g'ri: ma'ruzada aytilganidek, to'la binar daraxtlar ta'rifi faqat bazis qadami bilan farq qiladi."
+        incorrect: "4- va 5-ta'riflarning bazis qadamlarini solishtiring."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [binary_trees]
+      prompt: "To'la binar daraxtlar: bazisdagi bitta uchdan rekursiv qadamni bir marta qo'llab $T_1 = T_2 = \\bullet$ dan bitta yangi daraxt hosil bo'ladi. Rekursiv qadamni ikkinchi marta qo'llaganda (bu ikki daraxtdan chap va o'ng qism-daraxtni tanlab) nechta YANGI daraxt hosil bo'ladi?"
+      answer: 3
+      check: {kind: num_value, expr: "2*2 - 1"}
+      feedback:
+        correct: "To'g'ri: $(T_1, T_2)$ juftliklari 4 ta; $(\\bullet, \\bullet)$ allaqachon bor, yangilari $(\\bullet, A)$, $(A, \\bullet)$, $(A, A)$, bu yerda $A = \\bullet \\cdot \\bullet$ (13.1.4-rasm, 2-qadam)."
+        incorrect: "Chap qism-daraxt uchun 2 tanlov, o'ng uchun 2 tanlov; ulardan bittasi oldingi qadamda hosil bo'lgan."
+    - id: E3
+      level: solve
+      type: tree_input
+      requires: [binary_trees]
+      prompt: "9 ta uchli va balandligi 4 bo'lgan to'la binar daraxt yozing („.” — bitta uch, (T₁ T₂) — $T_1 \\cdot T_2$)."
+      require: {n: 9, h: 4}
+      example: "((((. .) .) .) .)"
+      feedback:
+        correct: "To'g'ri: har bir rekursiv qadam bitta ildiz va qism-daraxtlarni qo'shadi; balandlik eng uzun shoxga bog'liq."
+        incorrect: "Balandlik 4 bo'lishi uchun 4 marta ichma-ich $T \\cdot \\bullet$ ni qo'llang: $(. .)$, $((. .) .)$, …"
+    - id: E4
+      level: transfer
+      type: true_false
+      requires: [binary_trees]
+      prompt: "Ildizi va faqat chap qism-daraxtida bitta uchi bor (o'ng qism-daraxti bo'sh) daraxt — to'la binar daraxt."
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu kengaytirilgan binar daraxt, lekin to'la emas — to'la binar daraxtda ikkala qism-daraxt ham bo'sh bo'lmaydi."
+        incorrect: "5-ta'rifga ko'ra $T_1$ va $T_2$ ikkalasi ham to'la binar daraxt (kamida bitta uch). Bo'sh qism-daraxtga ruxsat bormi?"
+  summary: "Ildizli daraxt: bitta uch — daraxt; kesishmaydigan $T_1, \\dots, T_n$ ning ildizlarini yangi ildizga bog'lasak, yana daraxt. Kengaytirilgan binar daraxt: bazis — bo'sh to'plam; $T_1 \\cdot T_2$ — ildiz, chap va o'ng qism-daraxt (bo'sh bo'lishi mumkin). To'la binar daraxt: bazis — bitta uch; qism-daraxtlar bo'sh emas."
+
+M13-SEG-11:
+  objective: "Rekursiv ta'riflangan to'plam haqidagi tasdiqni oddiy induksiya bilan va strukturaviy induksiya bilan isbotlash; strukturaviy induksiyaning to'g'riligini tushuntirish."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.4::Rekursiv ta'riflangan to'plamlar haqidagi natijalarni isbotlash uchun odatda"
+    paragraphs_after:
+      - "M13-L-13.1.4::Rekursiv ta'riflangan to'plamlar haqidagi natijalarni isbotlashda bevosita"
+      - "M13-L-13.1.4::BAZIS QADAMI: Natija ta'rifning"
+      - "M13-L-13.1.4::REKURSIV QADAM: Agar natija rekursiv qadamda"
+      - "M13-L-13.1.4::Strukturaviy induksiyaning to'g'riligi"
+  worked_example: M13-L-EX-13.1-10
+  slides_note: "S21 — strukturaviy induksiya sxemasi va uning asosi; S22 — 10-misol (ma'ruza bilan bir xil)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [structural_induction]
+      prompt: "Strukturaviy induksiya nima uchun to'g'ri isbot usuli?"
+      options:
+        - {text: "$P(n)$: „natija rekursiv qadamni $\\le n$ marta qo'llab hosil bo'lgan barcha elementlar uchun o'rinli” deb olsak, bazis $P(0)$ ni, rekursiv qadam $P(k) \\to P(k+1)$ ni beradi — bu oddiy matematik induksiya", correct: true}
+        - {text: "Chunki rekursiv to'plamlar chekli"}
+        - {text: "Chunki uni bir nechta misolda tekshirish yetarli"}
+        - {text: "Chunki u ziddiyat orqali isbotdir"}
+      feedback:
+        correct: "To'g'ri: strukturaviy induksiya — manfiymas butun sonlar bo'yicha induksiyaning qulay shakli."
+        incorrect: "Ma'ruzadagi „Strukturaviy induksiyaning to'g'riligi” xatboshisiga qarang."
+    - id: E2
+      level: apply
+      type: order_steps
+      requires: [sets_by_induction]
+      prompt: "10-misolda $S \\subseteq A$ (har bir element 3 ga bo'linadi) ning strukturaviy induksiya bilan isbot qadamlarini tartiblang."
+      steps:
+        - {text: "Bazis: bazis qadamidagi element $3 = 3 \\cdot 1$, u $A$ da"}
+        - {text: "Rekursiv qadam uchun faraz: $x, y \\in S$ va $x, y \\in A$, ya'ni $3 \\mid x$, $3 \\mid y$"}
+        - {text: "11-mavzudagi 1-teoremaga ko'ra $3 \\mid (x + y)$"}
+        - {text: "Demak, yangi element $x + y$ ham $A$ da; strukturaviy induksiyaga ko'ra $S \\subseteq A$"}
+      feedback:
+        correct: "To'g'ri: bazis qadamidagi elementlar, so'ng rekursiv qadam bilan qurilgan yangi element."
+        incorrect: "Avval bazis elementini tekshiring, keyin rekursiv qadamda ishlatilgan $x, y$ uchun faraz qiling va $x + y$ haqida xulosa chiqaring."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [structural_induction]
+      prompt: "$3 \\in S$; $x, y \\in S \\Rightarrow xy \\in S$. „$S$ ning har bir elementi toq” ni strukturaviy induksiya bilan isbotlashda rekursiv qadam qanday bo'ladi?"
+      options:
+        - {text: "$x$ va $y$ toq deb faraz qilib, $xy$ ham toq ekanini ko'rsatamiz: $(2a+1)(2b+1) = 2(2ab + a + b) + 1$", correct: true}
+        - {text: "$3$ toq ekanini ko'rsatamiz"}
+        - {text: "$x$ toq deb faraz qilib, $x + 1$ toq ekanini ko'rsatamiz"}
+        - {text: "$xy$ toq deb faraz qilib, $x$ toq ekanini ko'rsatamiz"}
+      feedback:
+        correct: "To'g'ri: rekursiv qadamda yangi element $xy$ ni qurishda ishlatilgan $x$, $y$ uchun natija o'rinli deb faraz qilinadi."
+        incorrect: "„$3$ toq” — bazis qadami. Rekursiv qadam ta'rifdagi qoidaga ($xy$) mos bo'lishi kerak."
+    - id: E4
+      level: error_analysis
+      type: true_false
+      requires: [sets_by_induction]
+      prompt: "10-misolda $S \\subseteq A$ ni isbotlash uchun $A$ ning har bir elementi $S$ da ekanini ko'rsatish kerak."
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu $A \\subseteq S$ — isbotning boshqa yarmi (oddiy induksiya bilan). $S \\subseteq A$ uchun $S$ ning har bir elementi $A$ da ekanini ko'rsatamiz."
+        incorrect: "$S \\subseteq A$: $S$ ning har bir elementi $A$ da. Qaysi to'plamning elementlari haqida gap ketmoqda?"
+  summary: "Strukturaviy induksiya: bazis qadami — natija ta'rifning bazis elementlari uchun o'rinli; rekursiv qadam — natija yangi elementni qurishda ishlatilgan elementlar uchun o'rinli bo'lsa, yangi element uchun ham o'rinli. U „rekursiv qadamni $\\le n$ marta qo'llash” bo'yicha oddiy induksiyaga keltiriladi. $A = S$ uchun $A \\subseteq S$ va $S \\subseteq A$ alohida isbotlanadi."
+
+M13-SEG-12:
+  objective: "Strukturaviy induksiyani to'g'ri tuzilgan formulalar (qavslar muvozanati) va satrlar ($l(xy) = l(x) + l(y)$) uchun qo'llash."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.4::STRUKTURAVIY INDUKSIYA MISOLLARI"
+      - "M13-L-13.1.4::BAZIS QADAMI: Natija $\\mathbf{T}$"
+      - "M13-L-13.1.4::REKURSIV QADAM: Agar natija $p$ va $q$"
+    blocks: [M13-L-EX-13.1-11]
+    paragraphs_after:
+      - "M13-L-13.1.4::$P(w)$ — $\\Sigma^*$ satrlar"
+  worked_example: M13-L-EX-13.1-12
+  components: [M13-IC-04]
+  slides_note: "S23 (qavslar muvozanati) va S24 (satr uzunligi) ma'ruzaning 11- va 12-misollari bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [paren_balance]
+      prompt: "11-misolning rekursiv qadamida $(p \\land q)$ formulada chap qavslar soni nechta?"
+      options:
+        - {text: "$l_p + l_q + 1$", correct: true}
+        - {text: "$l_p + l_q$"}
+        - {text: "$l_p \\cdot l_q$"}
+        - {text: "$l_p + 1$"}
+      feedback:
+        correct: "To'g'ri: $p$ va $q$ dagi chap qavslar va yangi tashqi qavs. O'ng qavslar ham $r_p + r_q + 1$, induktiv farazga ko'ra ular teng."
+        incorrect: "Yangi formula $(p \\land q)$ — $p$, $q$ va bitta yangi „(”."
+    - id: E2
+      level: error_analysis
+      type: true_false
+      requires: [paren_balance]
+      prompt: "Chap va o'ng qavslar soni teng bo'lgan har qanday satr to'g'ri tuzilgan formula bo'ladi."
+      answer: false
+      check: {kind: rc_claim, fn: wff, text: ")p(", field: value}
+      feedback:
+        correct: "To'g'ri: masalan, $)p($ yoki $(p q)$ — qavslar teng, lekin formula emas. 11-misol faqat zaruriy shartni beradi."
+        incorrect: "11-misol: formula ⇒ qavslar teng. Teskari tasdiq ham to'g'rimi? $)p($ ni M13-IC-04 da tekshiring."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [string_length_proof]
+      prompt: "12-misolda $l(xy) = l(x) + l(y)$ qaysi o'zgaruvchi bo'yicha strukturaviy induksiya bilan isbotlanadi?"
+      options:
+        - {text: "$y$ bo'yicha: $P(y)$ — „har qanday $x$ uchun $l(xy) = l(x) + l(y)$”", correct: true}
+        - {text: "$x$ bo'yicha"}
+        - {text: "$l(x)$ son bo'yicha oddiy induksiya bilan"}
+        - {text: "Induksiyasiz, to'g'ridan-to'g'ri"}
+      feedback:
+        correct: "To'g'ri: satrlar o'ng tomondan belgi qo'shib quriladi ($wx$), shuning uchun ikkinchi satr $y$ bo'yicha induksiya qulay."
+        incorrect: "1-ta'rifdagi rekursiv qadam $wx$ — o'ngga belgi qo'shadi. Qaysi satrga belgi qo'shganda $xy$ ham shunday o'zgaradi?"
+    - id: E4
+      level: apply
+      type: order_steps
+      requires: [string_length_proof]
+      prompt: "12-misolning rekursiv qadamidagi tengliklar zanjirini tartiblang ($a \\in \\Sigma$)."
+      steps:
+        - {text: "$l(x(ya)) = l((xy)a)$ — konkatenatsiya ta'rifi"}
+        - {text: "$= l(xy) + 1$ — uzunlik ta'rifi"}
+        - {text: "$= l(x) + l(y) + 1$ — induktiv faraz $P(y)$"}
+        - {text: "$= l(x) + l(ya)$ — uzunlik ta'rifi: $l(ya) = l(y) + 1$"}
+      feedback:
+        correct: "To'g'ri: har bir qadam ta'rifga yoki induktiv farazga tayanadi."
+        incorrect: "Avval $x(ya)$ ni $(xy)a$ deb yozing, so'ng uzunlik ta'rifi, induktiv faraz va yana uzunlik ta'rifi."
+  summary: "Mulohazalar formulalari uchun strukturaviy induksiya: bazis — $\\mathbf{T}$, $\\mathbf{F}$, o'zgaruvchilar; rekursiv qadam — $(\\neg p)$, $(p \\land q)$, … . Shu usul bilan har bir formulada chap va o'ng qavslar soni teng. Satrlar uchun: bazis $P(\\lambda)$, rekursiv qadam $P(w) \\Rightarrow P(wx)$; masalan, $l(xy) = l(x) + l(y)$."
+
+M13-SEG-13:
+  objective: "To'la binar daraxtning balandligi $h(T)$ va uchlar soni $n(T)$ ning rekursiv ta'riflarini bilish va $n(T) \\le 2^{h(T)+1} - 1$ (2-teorema) ni strukturaviy induksiya bilan isbotlash."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.4::To'la binar daraxtlar haqidagi natijani"
+    blocks: [M13-L-DEF-06]
+    paragraphs_after:
+      - "M13-L-13.1.4::To'la binar daraxtdagi uchlar soni"
+      - "M13-L-13.1.4::2-TEOREMA Agar $T$"
+      - "M13-L-13.1.4::Isbot: Strukturaviy induksiya bilan."
+      - "M13-L-13.1.4::BAZIS QADAMI: Bitta uchli daraxt"
+      - "M13-L-13.1.4::REKURSIV QADAM: $n(T_1)"
+  formulas:
+    - {latex: "h(\\bullet) = 0,\\ h(T_1 \\cdot T_2) = 1 + \\max(h(T_1), h(T_2));\\quad n(\\bullet) = 1,\\ n(T_1 \\cdot T_2) = 1 + n(T_1) + n(T_2);\\quad n(T) \\le 2^{h(T)+1} - 1", label: "balandlik, uchlar soni va 2-teorema"}
+  components: [M13-IC-05]
+  slides_note: "S25 dagi ta'riflar va 2-teoremaning isboti ma'ruza bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [tree_height_nodes]
+      prompt: "$T = (\\bullet \\cdot \\bullet) \\cdot ((\\bullet \\cdot \\bullet) \\cdot \\bullet)$, ya'ni yozuvda ((. .) ((. .) .)). $n(T)$ = ?"
+      answer: 9
+      check: {kind: rc, fn: tree, text: "((. .) ((. .) .))", field: n}
+      feedback:
+        correct: "To'g'ri: chap qism-daraxtda 3, o'ngda 5 ta uch, $n(T) = 1 + 3 + 5 = 9$."
+        incorrect: "$n(T_1 \\cdot T_2) = 1 + n(T_1) + n(T_2)$; avval $n(\\bullet \\cdot \\bullet) = 3$ ni toping."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [tree_height_nodes]
+      prompt: "2-teoremaga ko'ra balandligi 4 bo'lgan to'la binar daraxtda ko'pi bilan nechta uch bo'ladi?"
+      answer: 31
+      check: {kind: num_value, expr: "2^(4+1) - 1"}
+      feedback:
+        correct: "To'g'ri: $2^{4+1} - 1 = 31$; tenglik barcha darajalar to'la bo'lganda bajariladi ($1 + 2 + 4 + 8 + 16$)."
+        incorrect: "$n(T) \\le 2^{h(T)+1} - 1$ ga $h = 4$ ni qo'ying."
+    - id: E3
+      level: solve
+      type: tree_input
+      requires: [tree_height_nodes]
+      prompt: "11 ta uchli, balandligi 4 bo'lgan va 6 ta bargga ega to'la binar daraxt yozing."
+      require: {n: 11, h: 4, leaves: 6}
+      example: "((((. .) .) .) (. .))"
+      feedback:
+        correct: "To'g'ri: M13-IC-05 da daraxtingizni chizib ko'ring — barglar ichki uchlardan bitta ko'p."
+        incorrect: "To'la binar daraxtda $n = 2 \\cdot (\\text{barglar}) - 1$. Balandlik 4 bo'lishi uchun bitta shox 4 qavatli bo'lsin; qolgan uchlarni ikkinchi qism-daraxtga qo'ying."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [tree_height_nodes]
+      prompt: "10-mashq: to'la binar daraxtda barglar soni $l(T) = i(T) + 1$ ($i(T)$ — ichki uchlar soni). Agar daraxtda 8 ta ichki uch bo'lsa, nechta barg bor?"
+      answer: 9
+      check: {kind: rc, fn: tree, text: "((((((((. .) .) .) .) .) .) .) .)", field: leaves}
+      feedback:
+        correct: "To'g'ri: $l(T) = 8 + 1 = 9$, jami $n(T) = 17$ ta uch. Bu tasdiqni strukturaviy induksiya bilan isbotlang: $l(T_1 \\cdot T_2) = l(T_1) + l(T_2)$, $i(T_1 \\cdot T_2) = i(T_1) + i(T_2) + 1$."
+        incorrect: "Har bir rekursiv qadam bitta ichki uch (yangi ildiz) qo'shadi; barglar soni qanday o'zgaradi?"
+  summary: "To'la binar daraxt uchun $h(\\bullet) = 0$, $h(T_1 \\cdot T_2) = 1 + \\max(h(T_1), h(T_2))$; $n(\\bullet) = 1$, $n(T_1 \\cdot T_2) = 1 + n(T_1) + n(T_2)$. 2-teorema (strukturaviy induksiya): $n(T) \\le 2^{h(T)+1} - 1$. Barglar soni ichki uchlar sonidan bitta ko'p."
+
+M13-SEG-14:
+  objective: "$\\mathbf{N} \\times \\mathbf{N}$ dagi leksikografik tartibni bilish va ikki indeksli rekursiv ta'rif haqidagi tasdiqni umumlashgan induksiya bilan isbotlash."
+  theory:
+    paragraphs:
+      - "M13-L-13.1.5::Matematik induksiyani butun sonlardan"
+  worked_example: M13-L-EX-13.1-13
+  components: [M13-IC-06]
+  slides_note: "S26 dagi ta'rif va misol ma'ruzaning 13-misoli bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [generalized_induction]
+      prompt: "Leksikografik tartibda qaysi juftlik kichik?"
+      options:
+        - {text: "$(2, 5)$ juftligi $(3, 0)$ dan kichik", correct: true}
+        - {text: "$(3, 0)$ juftligi $(2, 5)$ dan kichik"}
+        - {text: "Ular teng"}
+        - {text: "Ularni taqqoslab bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: birinchi koordinatalar $2 < 3$, ikkinchisi muhim emas — lug'atdagi so'zlar kabi."
+        incorrect: "Avval birinchi koordinatalarni solishtiring; ular teng bo'lsagina ikkinchilarga qaraladi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [generalized_induction]
+      prompt: "13-misoldagi rekursiv ta'rif bo'yicha $a_{3,4}$ ni toping."
+      answer: 13
+      check: {kind: rc, fn: amn, m: 3, n: 4}
+      feedback:
+        correct: "To'g'ri: $a_{3,0} = 3$, $a_{3,1} = 4$, $a_{3,2} = 6$, $a_{3,3} = 9$, $a_{3,4} = 13 = 3 + 4 \\cdot 5/2$."
+        incorrect: "Avval $a_{3,0} = a_{2,0} + 1 = \\dots = 3$, so'ng $n$ bo'yicha $a_{3,n} = a_{3,n-1} + n$. Yoki formuladan: $m + n(n+1)/2$."
+    - id: E3
+      level: apply
+      type: order_steps
+      requires: [generalized_induction]
+      prompt: "Juftliklarni leksikografik tartibda (kichigidan boshlab) joylashtiring."
+      steps:
+        - {text: "$(0, 5)$"}
+        - {text: "$(1, 0)$"}
+        - {text: "$(1, 2)$"}
+        - {text: "$(2, 0)$"}
+      feedback:
+        correct: "To'g'ri: $(0, 5) < (1, 0)$, chunki $0 < 1$; $(1, 0) < (1, 2)$, chunki birinchilari teng va $0 < 2$."
+        incorrect: "Birinchi koordinata bo'yicha tartiblang, teng bo'lganlarini ikkinchi koordinata bo'yicha."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [generalized_induction]
+      prompt: "$\\mathbf{N} \\times \\mathbf{N}$ da leksikografik tartib bo'yicha induksiya o'tkazish mumkinligining asosi nima?"
+      options:
+        - {text: "Bu tartibda har bir bo'sh bo'lmagan qism-to'plam eng kichik elementga ega (to'la tartiblangan)", correct: true}
+        - {text: "$\\mathbf{N} \\times \\mathbf{N}$ chekli to'plam"}
+        - {text: "Har bir juftlikdan keyin aynan bitta keyingi juftlik bor va oldingisi ham bitta"}
+        - {text: "Leksikografik tartib $m + n$ yig'indi bo'yicha tartiblaydi"}
+      feedback:
+        correct: "To'g'ri: aynan shu xossa induksiyaning asosi; $(1, 0)$ dan oldin cheksiz ko'p $(0, n)$ juftliklar borligiga qaramay, induksiya ishlaydi."
+        incorrect: "Ma'ruza: induksiyani to'la tartiblangan boshqa to'plamlarga ham kengaytirish mumkin. To'la tartiblanganlik nimani anglatadi?"
+  summary: "Leksikografik tartib: $(x_1, y_1) < (x_2, y_2)$, agar $x_1 < x_2$ yoki $x_1 = x_2$ va $y_1 < y_2$. Bu tartibda $\\mathbf{N} \\times \\mathbf{N}$ to'la tartiblangan, shuning uchun $a_{m,n}$ kabi ikki indeksli rekursiv ta'riflar haqidagi tasdiqlar umumlashgan induksiya bilan isbotlanadi; masalan, $a_{m,n} = m + n(n+1)/2$."
+
+M13-SEG-15:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: rekursiv to'plamlar, satrlar, to'la binar daraxtlar, formulalar va strukturaviy induksiya (faqat video)."
+
+M13-SEG-16:
+  objective: "Rekursiv algoritm ta'rifini bilish, $n!$ va $a^n$ ning rekursiv algoritmlarini (1-, 2-algoritm) kuzatib chiqish: chaqiruvlar pastga, qiymatlar yuqoriga."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.1::Ba'zan masalaning yechimini"
+    blocks: [M13-L-DEF-07]
+    paragraphs_after:
+      - "M13-L-13.2.1::1-ALGORITM."
+      - "M13-L-13.2.1::procedure factorial"
+    blocks_after: [M13-L-EX-13.2-02]
+    paragraphs_more:
+      - "M13-L-13.2.1::2-ALGORITM."
+      - "M13-L-13.2.1::procedure power"
+  worked_example: M13-L-EX-13.2-01
+  components: [M13-IC-07]
+  slides_note: "S30 dagi ikki protsedura va $4! = 4 \\cdot 3! = \\dots = 24$ kuzatuvi ma'ruzaning 1-, 2-algoritmlari va 1-misoli bilan bir xil."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [recursive_algorithm]
+      prompt: "7-ta'rifga ko'ra qaysi algoritm rekursiv?"
+      options:
+        - {text: "masalani xuddi shu masalaning kichikroq kiritish qiymatli holatiga keltirib yechadigan algoritm", correct: true}
+        - {text: "for sikli ishlatadigan har qanday algoritm"}
+        - {text: "o'zini cheksiz ko'p marta chaqiradigan algoritm"}
+        - {text: "faqat bitta qadamdan iborat algoritm"}
+      feedback:
+        correct: "To'g'ri: kichraytirish bazis holatga ($n = 0$ kabi) yetguncha davom etadi va u yerda to'xtaydi."
+        incorrect: "Rekursiv algoritm o'zini kichikroq kiritish bilan chaqiradi va bazis holatda to'xtaydi."
+    - id: E2
+      level: apply
+      type: list_input
+      requires: [recursive_algorithm]
+      prompt: "2-mashq a): $power(3, 3)$ ni 2-algoritm bilan hisoblang. Chaqiruvlar qaytargan qiymatlarni pastdan yuqoriga — $power(3, 0)$ dan $power(3, 3)$ gacha — yozing."
+      answer: [1, 3, 9, 27]
+      check: {kind: rc, fn: power, a: 3, n: 3, field: returns}
+      feedback:
+        correct: "To'g'ri: $power(3, 0) = 1$, so'ng $3 \\cdot 1 = 3$, $3 \\cdot 3 = 9$, $3 \\cdot 9 = 27$."
+        incorrect: "Avval chaqiruvlar $n = 3, 2, 1, 0$ gacha tushadi; $n = 0$ da 1 qaytadi, har yuqoriga chiqishda $a$ ga ko'paytiriladi."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [recursive_algorithm]
+      prompt: "$power(2, 10)$ ni 2-algoritm bilan hisoblashda nechta ko'paytirish bajariladi?"
+      answer: 10
+      check: {kind: rc, fn: power, a: 2, n: 10, field: mults}
+      feedback:
+        correct: "To'g'ri: $n = 10, 9, \\dots, 1$ bo'lgan har bir chaqiruvda bittadan ko'paytirish; $power(2, 0)$ da ko'paytirish yo'q."
+        incorrect: "Chaqiruvlar $n = 10, \\dots, 0$ — 11 ta; ulardan qaysilari $a \\cdot power(\\dots)$ ni hisoblaydi?"
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [recursive_algorithm]
+      prompt: "11-mashq: faqat qo'shishdan foydalanib $nx$ ($n \\ge 1$) ni hisoblovchi to'g'ri rekursiv algoritm qaysi?"
+      options:
+        - {text: "if $n = 1$ then return $x$ else return $x + mult(n - 1, x)$", correct: true}
+        - {text: "if $n = 1$ then return $x$ else return $x \\cdot mult(n - 1, x)$"}
+        - {text: "return $x + mult(n, x)$"}
+        - {text: "if $n = 1$ then return $1$ else return $x + mult(n - 1, x)$"}
+      feedback:
+        correct: "To'g'ri: $1 \\cdot x = x$ (bazis) va $nx = x + (n-1)x$ (rekursiv qadam)."
+        incorrect: "Bazis holat to'g'ri qiymat bersin ($1 \\cdot x = x$), rekursiv chaqiruv esa kichikroq $n$ bilan va faqat qo'shish bilan bo'lsin."
+  summary: "Rekursiv algoritm masalani xuddi shu masalaning kichikroq kiritishli holatiga keltiradi va bazis holatda to'xtaydi. $factorial(n)$: $n = 0$ da 1, aks holda $n \\cdot factorial(n-1)$; $power(a, n)$: $n = 0$ da 1, aks holda $a \\cdot power(a, n-1)$. Hisoblash avval pastga (chaqiruvlar), so'ng yuqoriga (qaytgan qiymatlar) boradi; $n + 1$ ta chaqiruv va $n$ ta ko'paytirish."
+
+M13-SEG-17:
+  objective: "EKUB ning rekursiv algoritmini (3-algoritm) va rekursiv modulli darajaga ko'tarishni (4-algoritm) kuzatib chiqish va chaqiruvlar sonini baholash."
+  theory:
+    blocks: [M13-L-EX-13.2-03]
+    paragraphs:
+      - "M13-L-13.2.1::3-ALGORITM."
+      - "M13-L-13.2.1::procedure gcd"
+    paragraphs_after:
+      - "M13-L-13.2.1::4-ALGORITM."
+      - "M13-L-13.2.1::procedure mpower"
+  worked_example: M13-L-EX-13.2-04
+  components: [M13-IC-07]
+  slides_note: "S31 ($\\gcd(5, 8)$) va S32 ($mpower(2, 5, 3)$) dagi kuzatuvlar ma'ruzaning 3- va 4-misollari bilan bir xil; S32 qo'shimcha ravishda $O(\\log n)$ chaqiruvni eslatadi."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [recursive_gcd_modexp]
+      prompt: "3-mashq: $\\gcd(12, 17)$ ni 3-algoritm bilan hisoblashda jami nechta chaqiruv (birinchisi bilan) bajariladi?"
+      answer: 5
+      check: {kind: rc, fn: gcd, a: 12, b: 17, field: calls}
+      feedback:
+        correct: "To'g'ri: $\\gcd(12, 17) \\to \\gcd(5, 12) \\to \\gcd(2, 5) \\to \\gcd(1, 2) \\to \\gcd(0, 1) = 1$."
+        incorrect: "Har qadamda $(a, b) \\to (b \\textbf{ mod } a, a)$; $a = 0$ bo'lguncha davom eting va chaqiruvlarni sanang."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [recursive_gcd_modexp]
+      prompt: "3-algoritm $a < b$ ni talab qiladi. Nega rekursiv chaqiruv $gcd(b \\textbf{ mod } a, a)$ da ham bu shart saqlanadi?"
+      options:
+        - {text: "Chunki $0 \\le b \\textbf{ mod } a < a$", correct: true}
+        - {text: "Chunki $b \\textbf{ mod } a > a$"}
+        - {text: "Chunki $a$ har doim tub son"}
+        - {text: "Shart saqlanmaydi, lekin bu muhim emas"}
+      feedback:
+        correct: "To'g'ri: qoldiq bo'luvchidan kichik, shuning uchun yangi juftlikda ham birinchi son ikkinchisidan kichik."
+        incorrect: "Bo'lish algoritmi (11-mavzu): $b = aq + r$, $0 \\le r < a$."
+    - id: E3
+      level: solve
+      type: list_input
+      requires: [recursive_gcd_modexp]
+      prompt: "6-mashq: $3^7 \\textbf{ mod } 11$ ni 4-algoritm bilan hisoblang. Chaqiruvlar $n = 7, 3, 1, 0$; ularning qaytargan qiymatlarini pastdan yuqoriga ($n = 0$ dan $n = 7$ gacha) yozing."
+      answer: [1, 3, 5, 9]
+      check: {kind: rc, fn: mpower, b: 3, n: 7, m: 11, field: returns}
+      feedback:
+        correct: "To'g'ri: $1$; $n = 1$ toq: $(1 \\cdot 3) \\textbf{ mod } 11 = 3$; $n = 3$ toq: $(9 \\cdot 3) \\textbf{ mod } 11 = 5$; $n = 7$ toq: $(25 \\textbf{ mod } 11 \\cdot 3) \\textbf{ mod } 11 = 9$."
+        incorrect: "Toq $n$ da: $(mpower(b, \\lfloor n/2 \\rfloor, m)^2 \\textbf{ mod } m \\cdot b \\textbf{ mod } m) \\textbf{ mod } m$. Pastdan boshlang: $mpower(3, 0, 11) = 1$."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [recursive_gcd_modexp]
+      prompt: "4-algoritm bilan $b^{1000} \\textbf{ mod } m$ ni hisoblashda jami nechta chaqiruv bajariladi?"
+      answer: 11
+      check: {kind: rc, fn: mpower, b: 2, n: 1000, m: 7, field: calls}
+      feedback:
+        correct: "To'g'ri: $n = 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1, 0$ — 11 ta, ya'ni $O(\\log n)$; 2-algoritm esa 1001 ta chaqiruv qilardi."
+        incorrect: "Har chaqiruvda $n$ o'rniga $\\lfloor n/2 \\rfloor$ olinadi; 0 ga yetguncha sanang."
+  summary: "Rekursiv EKUB: $\\gcd(0, b) = b$, $\\gcd(a, b) = \\gcd(b \\textbf{ mod } a, a)$ ($a < b$). Rekursiv modulli daraja: $n = 0$ da 1; juft $n$ da $mpower(b, n/2, m)^2 \\textbf{ mod } m$; toq $n$ da yana $b$ ga ko'paytiriladi. Har chaqiruvda $n$ ikki baravar kamayadi — $O(\\log n)$ chaqiruv."
+
+M13-SEG-18:
+  objective: "Chiziqli va binar qidiruvning rekursiv shakllarini (5-, 6-algoritm) bilish va ularni kuzatib chiqish."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.1::Endi 10-mavzuda o'rganilgan"
+    blocks: [M13-L-EX-13.2-05]
+    paragraphs_after:
+      - "M13-L-13.2.1::5-ALGORITM."
+      - "M13-L-13.2.1::procedure search"
+    blocks_after: [M13-L-EX-13.2-06]
+    paragraphs_more:
+      - "M13-L-13.2.1::6-ALGORITM."
+      - "M13-L-13.2.1::procedure binary search"
+  components: [M13-IC-07]
+  slides_note: "S33 dagi ikki protsedura ma'ruzaning 5- va 6-algoritmlari bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [recursive_search]
+      prompt: "7-mashq: $1, 2, 3, 4, 5, 6$ ro'yxatida $2$ ni 5-algoritm bilan qidirganda nechta chaqiruv bajariladi?"
+      answer: 2
+      check: {kind: rc, fn: lsearch, x: 2, list: [1, 2, 3, 4, 5, 6], field: calls}
+      feedback:
+        correct: "To'g'ri: $search(1, 6, 2)$: $a_1 \\ne 2$ ⇒ $search(2, 6, 2)$: $a_2 = 2$ ⇒ 2 qaytadi."
+        incorrect: "Har bir chaqiruv bitta elementni tekshiradi; birinchi mos kelganda to'xtaydi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [recursive_search]
+      prompt: "8-mashq: $2, 4, 6, 8, 10, 12, 14$ ro'yxatida $12$ ni 5-algoritm bilan qidiring. Algoritm qaysi o'rinni qaytaradi?"
+      answer: 6
+      check: {kind: rc, fn: lsearch, x: 12, list: [2, 4, 6, 8, 10, 12, 14]}
+      feedback:
+        correct: "To'g'ri: $a_6 = 12$; bunga 6 ta chaqiruv kerak bo'ladi."
+        incorrect: "$a_1 = 2$, $a_2 = 4$, … ; qaysi $i$ da $a_i = 12$?"
+    - id: E3
+      level: solve
+      type: list_input
+      requires: [recursive_search]
+      prompt: "9-mashq: $1, 2, \\dots, 10$ ro'yxatida $10$ ni 6-algoritm bilan qidiring. Har bir chaqiruvdagi o'rta indeks $m$ larni tartib bilan yozing."
+      answer: [5, 8, 9, 10]
+      check: {kind: rc, fn: bsearch, x: 10, list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], field: mids}
+      feedback:
+        correct: "To'g'ri: $(1, 10)$: $m = 5$; $(6, 10)$: $m = 8$; $(9, 10)$: $m = 9$; $(10, 10)$: $m = 10$, $a_{10} = 10$."
+        incorrect: "$m = \\lfloor (i + j)/2 \\rfloor$; $x > a_m$ bo'lsa keyingi chaqiruv $(m + 1, j)$."
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [recursive_search]
+      prompt: "10-mashq: $1, 3, 5, 7, 9, 11$ ro'yxatida $4$ ni 6-algoritm bilan qidirganda nechta chaqiruvdan keyin algoritm 0 qaytaradi?"
+      answer: 3
+      check: {kind: rc, fn: bsearch, x: 4, list: [1, 3, 5, 7, 9, 11], field: ncalls}
+      feedback:
+        correct: "To'g'ri: $(1, 6)$, $m = 3$: $4 < 5$ ⇒ $(1, 2)$, $m = 1$: $4 > 1$ ⇒ $(2, 2)$, $m = 2$: $4 > 3$, lekin $j = m$ ⇒ 0."
+        incorrect: "Har chaqiruvda qidirish oralig'i taxminan ikki baravar kichrayadi; oraliq bitta elementga kelganda nima bo'ladi?"
+  summary: "Rekursiv chiziqli qidiruv: $a_i = x$ bo'lsa $i$, $i = j$ bo'lsa 0, aks holda $search(i + 1, j, x)$. Rekursiv binar qidiruv: $m = \\lfloor (i + j)/2 \\rfloor$; $x = a_m$ bo'lsa $m$, aks holda chap yoki o'ng yarimda qidiriladi, oraliq tugasa 0. Har chaqiruvda masala ko'pi bilan yarmiga kichrayadi."
+
+M13-SEG-19:
+  objective: "Rekursiv algoritm barcha kiritishlar uchun to'g'ri ishlashini matematik va kuchli induksiya bilan isbotlash (2- va 4-algoritmlar)."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.2::Matematik induksiya va kuchli"
+    paragraphs_after:
+      - "M13-L-13.2.2::Ko'pincha rekursiv algoritmlarning"
+    blocks_after: [M13-L-EX-13.2-08]
+  worked_example: M13-L-EX-13.2-07
+  slides_note: "S34 dagi ikki isbot ma'ruzaning 7- va 8-misollari bilan bir xil; slayd „bazis holat = bazis qadam, rekursiv chaqiruv = induktiv faraz” moslikni ta'kidlaydi."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [algorithm_correctness]
+      prompt: "S34: rekursiv algoritmning to'g'riligini induksiya bilan isbotlashda nimaga nima mos keladi?"
+      options:
+        - {text: "bazis holat — bazis qadamga, rekursiv chaqiruvning natijasi — induktiv farazga", correct: true}
+        - {text: "bazis holat — induktiv farazga, rekursiv chaqiruv — bazis qadamga"}
+        - {text: "algoritmning nomi — tasdiqqa"}
+        - {text: "hech narsa mos kelmaydi, bular alohida narsalar"}
+      feedback:
+        correct: "To'g'ri: kichikroq kiritish uchun chaqiruv to'g'ri ishlaydi deb faraz qilamiz va joriy qadamni tekshiramiz."
+        incorrect: "7-misolga qarang: $power(a, k) = a^k$ — induktiv faraz, $power(a, 0) = 1$ — bazis."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [algorithm_correctness]
+      prompt: "Nega 4-algoritmning ($mpower$) to'g'riligi uchun oddiy emas, kuchli induksiya kerak?"
+      options:
+        - {text: "Chunki $mpower(b, k, m)$ o'zini $k - 1$ bilan emas, $\\lfloor k/2 \\rfloor$ bilan chaqiradi — faraz barcha $j < k$ uchun kerak", correct: true}
+        - {text: "Chunki $m$ katta son"}
+        - {text: "Chunki algoritmda ko'paytirish bor"}
+        - {text: "Oddiy induksiya ham yetarli edi"}
+      feedback:
+        correct: "To'g'ri: $\\lfloor k/2 \\rfloor$ ixtiyoriy kichikroq son bo'lishi mumkin, shuning uchun „barcha $0 \\le j < k$ uchun to'g'ri” deb faraz qilinadi."
+        incorrect: "Rekursiv chaqiruvdagi daraja ko'rsatkichiga qarang: u $k - 1$ mi?"
+    - id: E3
+      level: apply
+      type: order_steps
+      requires: [algorithm_correctness]
+      prompt: "1-algoritm ($factorial$) to'g'riligining induksiya bilan isbotini tartiblang."
+      steps:
+        - {text: "Bazis: $n = 0$ da algoritm 1 qaytaradi va $0! = 1$"}
+        - {text: "Induktiv faraz: biror $k \\ge 0$ uchun $factorial(k) = k!$"}
+        - {text: "$k + 1 > 0$ bo'lgani uchun algoritm $(k+1) \\cdot factorial(k)$ ni qaytaradi"}
+        - {text: "Farazga ko'ra bu $(k+1) \\cdot k! = (k+1)!$"}
+        - {text: "Matematik induksiyaga ko'ra barcha $n \\ge 0$ uchun $factorial(n) = n!$"}
+      feedback:
+        correct: "To'g'ri: bu 7-misoldagi $power$ isbotining aynan nusxasi."
+        incorrect: "Bazis, induktiv faraz, algoritm nimani qaytarishi, farazni qo'llash va xulosa — shu tartibda."
+    - id: E4
+      level: error_analysis
+      type: true_false
+      requires: [algorithm_correctness]
+      prompt: "2-algoritm ($power$) ning to'g'riligi $a$ bo'yicha induksiya bilan isbotlanadi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: rekursiya daraja ko'rsatkichini kamaytiradi, shuning uchun induksiya $n$ bo'yicha; tasdiq barcha $a \\ne 0$ uchun bir vaqtda isbotlanadi."
+        incorrect: "Rekursiv chaqiruvda qaysi argument kichrayadi: $a$ mi yoki $n$ mi?"
+  summary: "Rekursiv algoritm to'g'riligi induksiya bilan isbotlanadi: bazis holat — bazis qadam, kichikroq kiritish uchun chaqiruvning to'g'riligi — induktiv faraz. Chaqiruv $n - 1$ bilan bo'lsa oddiy induksiya ($power$), ixtiyoriy kichikroq qiymat bilan bo'lsa ($\\lfloor n/2 \\rfloor$, $mpower$) — kuchli induksiya."
+
+M13-SEG-20:
+  objective: "Fibonachchi sonlarini rekursiv (7-algoritm) va iterativ (8-algoritm) hisoblashni taqqoslash: qo'shishlar soni $f_{n+1} - 1$ va $n - 1$."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.3::Rekursiv ta'rif funksiyaning qiymatini"
+      - "M13-L-13.2.3::7-ALGORITM."
+      - "M13-L-13.2.3::procedure fibonacci"
+      - "M13-L-13.2.3::Rekursiv protsedurada"
+      - "M13-L-13.2.3::8-ALGORITM."
+      - "M13-L-13.2.3::procedure iterative fibonacci"
+      - "M13-L-13.2.3::Bu protsedura"
+      - "M13-L-13.2.3::Shunga qaramay"
+  components: [M13-IC-08]
+  slides_note: "S35 dagi ikki protsedura va $f_4$ ning rekursiv hisoblash daraxti (13.2.1-rasm) ma'ruza bilan bir xil; rasm faqat slaydda ko'rinadi, M13-IC-08 uni chizib beradi."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [recursion_vs_iteration]
+      prompt: "7-algoritm $f_5$ ni hisoblashda nechta qo'shish bajaradi?"
+      answer: 7
+      check: {kind: rc, fn: fib, n: 5, field: additions}
+      feedback:
+        correct: "To'g'ri: $f_6 - 1 = 8 - 1 = 7$. Daraxtni M13-IC-08 da ko'ring: har bir ichki uch — bitta qo'shish."
+        incorrect: "Ma'ruza: rekursiv algoritm $f_n$ uchun $f_{n+1} - 1$ ta qo'shish bajaradi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [recursion_vs_iteration]
+      prompt: "8-algoritm (iterativ) $f_{20}$ ni hisoblashda nechta qo'shish bajaradi?"
+      answer: 19
+      check: {kind: rc, fn: fib, n: 20, field: iter_additions}
+      feedback:
+        correct: "To'g'ri: sikl $n - 1 = 19$ marta bajariladi, har birida bitta qo'shish. Rekursiv usul esa $f_{21} - 1 = 10\\,945$ ta qo'shish qilardi."
+        incorrect: "Sikl $i := 1$ dan $n - 1$ gacha; har iteratsiyada $z := x + y$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [recursion_vs_iteration]
+      prompt: "13.2.1-rasmdagi $f_4$ ni rekursiv hisoblash daraxtida nechta uch (ya'ni $fibonacci$ chaqiruvi) bor?"
+      answer: 9
+      check: {kind: rc, fn: fib, n: 4, field: calls}
+      feedback:
+        correct: "To'g'ri: 4 ta ichki uch (qo'shishlar) va 5 ta barg ($f_1$ yoki $f_0$); jami $2f_5 - 1 = 9$."
+        incorrect: "$f_4 \\to f_3, f_2$; $f_3 \\to f_2, f_1$; $f_2 \\to f_1, f_0$ … barcha uchlarni sanang (M13-IC-08)."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [recursion_vs_iteration]
+      prompt: "Kamroq samarali bo'lsa ham rekursiv protsedura qachon afzal ko'riladi?"
+      options:
+        - {text: "Rekursiv yondashuvni yozish oson, iterativni esa qiyin bo'lganda — masalan, daraxtlarni aylanib chiqishda", correct: true}
+        - {text: "Hech qachon — iteratsiya har doim yaxshiroq"}
+        - {text: "Faqat Fibonachchi sonlari uchun"}
+        - {text: "Kompyuter xotirasi cheksiz bo'lganda"}
+      feedback:
+        correct: "To'g'ri: ma'ruzaning oxirgi xatboshisi. S43 savoli: qiymatlarni eslab qolish (memoizatsiya) bilan rekursiv Fibonachchi ham $O(n)$ bo'ladi."
+        incorrect: "13.2.3 ning oxirgi xatboshisiga qarang."
+  summary: "Rekursiv Fibonachchi (7-algoritm) bir xil qiymatlarni qayta-qayta hisoblaydi: $f_n$ uchun $f_{n+1} - 1$ ta qo'shish (eksponensial). Iterativ algoritm (8-algoritm) bazisdan boshlab har bir $f_k$ ni bir marta topadi: $n - 1$ ta qo'shish. Rekursiya yozish oson bo'lgan joyda (daraxtlar) baribir qulay."
+
+M13-SEG-21:
+  objective: "Qo'shib saralash (9-algoritm) va ikki tartiblangan ro'yxatni qo'shish (10-algoritm) ni bajarish; 1-lemma: $m + n - 1$ ta taqqoslash yetarli."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.4::Endi qo'shib saralash"
+    paragraphs_after:
+      - "M13-L-13.2.4::Umuman, qo'shib saralash ro'yxatni"
+      - "M13-L-13.2.4::9-ALGORITM."
+      - "M13-L-13.2.4::procedure mergesort"
+    blocks_after: [M13-L-EX-13.2-10, M13-L-TAB-13.2.1]
+    paragraphs_more:
+      - "M13-L-13.2.4::Umumiy holda: bo'sh"
+      - "M13-L-13.2.4::10-ALGORITM."
+      - "M13-L-13.2.4::procedure merge($L_1"
+      - "M13-L-13.2.4::Har bir taqqoslashdan keyin"
+      - "M13-L-13.2.4::1-LEMMA"
+      - "M13-L-13.2.4::Isbot: Har bir taqqoslash"
+  worked_example: M13-L-EX-13.2-09
+  components: [M13-IC-09]
+  slides_note: "S37 (13.2.2-rasm, $8, 2, 4, 6, 9, 7, 10, 1, 5, 3$) va S38 (13.2.1-jadval, 1-lemma, 3-teorema) ma'ruza bilan bir xil; 13.2.2-rasm faqat slaydda, M13-IC-09 bosqichlarni ko'rsatadi."
+  exercises:
+    - id: E1
+      level: apply
+      type: list_input
+      requires: [merge_lists]
+      prompt: "10-algoritm bilan $1, 5, 8$ va $2, 3, 9$ ro'yxatlarini qo'shing. Natijani yozing."
+      answer: [1, 2, 3, 5, 8, 9]
+      check: {kind: rc, fn: merge, a: [1, 5, 8], b: [2, 3, 9]}
+      feedback:
+        correct: "To'g'ri: har qadamda ikki ro'yxatning birinchi elementlaridan kichigi olinadi."
+        incorrect: "13.2.1-jadvaldagidek: $1 < 2$, $2 < 5$, $3 < 5$, $5 < 9$, $8 < 9$, so'ng $9$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [merge_lists]
+      prompt: "$2, 4$ va $1, 3, 5, 7$ ro'yxatlarini 10-algoritm bilan qo'shishda nechta taqqoslash bajariladi?"
+      answer: 4
+      check: {kind: rc, fn: merge, a: [2, 4], b: [1, 3, 5, 7], field: comparisons}
+      feedback:
+        correct: "To'g'ri: $1 < 2$, $2 < 3$, $3 < 4$, $4 < 5$ — birinchi ro'yxat bo'shadi, $5, 7$ taqqoslashsiz qo'shiladi. Bu $m + n - 1 = 5$ dan kam."
+        incorrect: "Ro'yxatlardan biri bo'shagach, taqqoslash to'xtaydi. M13-IC-09 da qadam-baqadam ko'ring."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [merge_sort, merge_lists]
+      prompt: "15-mashq: $5, 1, 4, 2, 3$ ro'yxatini 9-algoritm bilan saralashda jami nechta taqqoslash bajariladi?"
+      answer: 8
+      check: {kind: rc, fn: mergesort, list: [5, 1, 4, 2, 3], field: comparisons}
+      feedback:
+        correct: "To'g'ri: $[5, 1] \\to [1, 5]$ (1); $[2, 3]$ (1); $[4] + [2, 3] \\to [2, 3, 4]$ (2); $[1, 5] + [2, 3, 4]$ (4) — jami 8."
+        incorrect: "Avval ro'yxat $\\lfloor 5/2 \\rfloor = 2$ va 3 elementli qismlarga bo'linadi; har bir qo'shishdagi taqqoslashlarni qo'shing."
+    - id: E4
+      level: identify
+      type: mcq
+      requires: [merge_lists]
+      prompt: "1-lemma: $m$ va $n$ elementli ikki tartiblangan ro'yxatni qo'shishda ko'pi bilan nechta taqqoslash kerak?"
+      options:
+        - {text: "$m + n - 1$", correct: true}
+        - {text: "$m + n$"}
+        - {text: "$mn$"}
+        - {text: "$\\max(m, n)$"}
+      feedback:
+        correct: "To'g'ri: har taqqoslash bitta elementni joylaydi, oxirgi element esa doim taqqoslashsiz qo'shiladi."
+        incorrect: "Har taqqoslashdan keyin qo'shilgan ro'yxatga bitta element o'tadi; ro'yxatlardan biri bo'shaganda nima bo'ladi?"
+  summary: "Qo'shib saralash: ro'yxat $\\lfloor n/2 \\rfloor$ va qolgan qismga bo'linadi, har biri rekursiv saralanadi va ikkalasi qo'shiladi. Qo'shish (10-algoritm): ikki ro'yxatning birinchi elementlaridan kichigi natija oxiriga o'tadi; biri bo'shasa, ikkinchisi qo'shiladi. 1-lemma: $\\le m + n - 1$ taqqoslash."
+
+M13-SEG-22:
+  objective: "Qo'shib saralash $O(n \\log n)$ ta taqqoslash bajarishini (3-teorema) tushunish va uni $n = 2^m$ uchun hisoblash."
+  theory:
+    paragraphs:
+      - "M13-L-13.2.4::3-TEOREMA"
+      - "M13-L-13.2.4::Isbot: Soddalik uchun"
+  formulas:
+    - {latex: "\\sum_{k=1}^{m} \\frac{n}{2^k}\\,(2^k - 1) = n\\log_2 n - n + 1 \\le n \\log_2 n \\qquad (n = 2^m)", label: "qo'shib saralashdagi taqqoslashlar (3-teorema)"}
+  components: [M13-IC-09]
+  slides_note: "S39 — 3-teoremaning isboti va qo'shimcha misollar: $n = 8$ da $4 \\cdot 1 + 2 \\cdot 3 + 1 \\cdot 7 = 17$; $n = 10^6$ da qo'shib saralash taxminan $2 \\cdot 10^7$, pufakcha saralash esa $5 \\cdot 10^{11}$ taqqoslash."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [merge_sort_complexity]
+      prompt: "3-teorema isbotidagi baho bo'yicha $n = 16$ elementli ro'yxatni qo'shib saralashda ko'pi bilan nechta taqqoslash bajariladi? ($n \\log_2 n - n + 1$)"
+      answer: 49
+      check: {kind: num_value, expr: "16*4 - 16 + 1"}
+      feedback:
+        correct: "To'g'ri: $16 \\cdot 4 - 16 + 1 = 49$, ya'ni $8 \\cdot 1 + 4 \\cdot 3 + 2 \\cdot 7 + 1 \\cdot 15$."
+        incorrect: "$\\log_2 16 = 4$; formulaga qo'ying yoki bosqichlar bo'yicha qo'shing: $\\frac{n}{2^k}(2^k - 1)$, $k = 1, \\dots, 4$."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [merge_sort_complexity]
+      prompt: "$8, 7, 6, 5, 4, 3, 2, 1$ ro'yxatini 9-algoritm bilan saralashda aslida nechta taqqoslash bajariladi? (M13-IC-09 da tekshiring.)"
+      answer: 12
+      check: {kind: rc, fn: mergesort, list: [8, 7, 6, 5, 4, 3, 2, 1], field: comparisons}
+      feedback:
+        correct: "To'g'ri: $4 \\cdot 1 + 2 \\cdot 2 + 1 \\cdot 4 = 12$ — bu S39 dagi eng yomon holat bahosi 17 dan kam: teskari tartibda har qo'shishda bir ro'yxat tez bo'shaydi."
+        incorrect: "Juftlarni qo'shish: 4 ta taqqoslash; ikki elementli ro'yxatlarni qo'shish: har biri 2 ta; oxirgi qo'shish: 4 ta."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [merge_sort_complexity]
+      prompt: "3-teorema isbotida $k$-bosqichda nechta qo'shish bajariladi va har biri ko'pi bilan nechta taqqoslash talab qiladi?"
+      options:
+        - {text: "$n/2^k$ ta qo'shish, har biri $\\le 2^k - 1$ taqqoslash", correct: true}
+        - {text: "$2^k$ ta qo'shish, har biri $\\le n$ taqqoslash"}
+        - {text: "bitta qo'shish, $n - 1$ taqqoslash"}
+        - {text: "$k$ ta qo'shish, har biri $\\le k$ taqqoslash"}
+      feedback:
+        correct: "To'g'ri: $2^{k-1}$ elementli ikki ro'yxat qo'shiladi — 1-lemmaga ko'ra $2^{k-1} + 2^{k-1} - 1 = 2^k - 1$."
+        incorrect: "$k$-bosqichda $2^{k-1}$ elementli ro'yxatlar juft-juft qo'shiladi; 1-lemmani qo'llang."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [merge_sort_complexity]
+      prompt: "S39: nega $10^6$ elementli ro'yxat uchun qo'shib saralash pufakcha saralashdan ancha tez?"
+      options:
+        - {text: "$n \\log_2 n \\approx 2 \\cdot 10^7$, pufakcha saralash esa $\\approx n^2/2 = 5 \\cdot 10^{11}$ taqqoslash qiladi", correct: true}
+        - {text: "Chunki qo'shib saralash taqqoslashsiz ishlaydi"}
+        - {text: "Chunki pufakcha saralash noto'g'ri natija beradi"}
+        - {text: "Farqi yo'q, ikkalasi $O(n^2)$"}
+      feedback:
+        correct: "To'g'ri: $O(n \\log n)$ va $O(n^2)$ farqi katta $n$ da minglab marta (10-mavzudagi o'sish tartiblarini eslang)."
+        incorrect: "Taqqoslashlar sonini solishtiring: $n \\log_2 n$ va $n(n-1)/2$."
+  summary: "3-teorema: qo'shib saralash $n$ elementli ro'yxat uchun $O(n \\log n)$ taqqoslash bajaradi. $n = 2^m$ da $k$-bosqichda $n/2^k$ ta qo'shish, har biri $\\le 2^k - 1$ taqqoslash; jami $n \\log_2 n - n + 1 \\le n \\log_2 n$."
+
+M13-SEG-23:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: faktorial, EKUB va modulli daraja algoritmlarini kuzatish, rekursiv va iterativ Fibonachchi, ro'yxatlarni qo'shish (faqat video)."
+
+M13-SEG-24:
+  objective: "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari."
+  theory: {}
+  slides_note: "S43 (xulosa, keyingi mavzu — binar munosabatlar, memoizatsiya savoli) va S44 (mustaqil ish) — slayd asosida. S45 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 13.1.6 va 13.2.5 mashqlari — mustaqil ish uchun."
+  components: [M13-IC-07, M13-IC-09]
+  exercises:
+    - id: E1
+      level: apply
+      type: list_input
+      requires: [recursive_function]
+      prompt: "S44 (1-mashq d): $f(0) = 1$, $f(n+1) = f(n)^2 + f(n) + 1$. $f(1), f(2), f(3), f(4)$ ni toping."
+      answer: [3, 13, 183, 33673]
+      check: {kind: rec_seq, rule: "p^2 + p + 1", init: [1], from: 1, to: 4}
+      feedback:
+        correct: "To'g'ri: $1 + 1 + 1 = 3$, $9 + 3 + 1 = 13$, $169 + 13 + 1 = 183$, $33489 + 183 + 1 = 33673$."
+        incorrect: "Har qadamda oldingi qiymatni $x$ deb $x^2 + x + 1$ ni hisoblang."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [recursive_algorithm]
+      prompt: "13-mashq: dastlabki $n$ ta musbat butun sonning yig'indisini topuvchi to'g'ri rekursiv algoritm qaysi?"
+      options:
+        - {text: "if $n = 1$ then return $1$ else return $n + sum(n - 1)$", correct: true}
+        - {text: "if $n = 1$ then return $1$ else return $n \\cdot sum(n - 1)$"}
+        - {text: "return $n + sum(n - 1)$"}
+        - {text: "if $n = 1$ then return $0$ else return $n + sum(n - 1)$"}
+      feedback:
+        correct: "To'g'ri: bazis $1 = 1$, rekursiv qadam $1 + \\dots + n = (1 + \\dots + (n-1)) + n$."
+        incorrect: "Bazis holat to'xtashni ta'minlasin va to'g'ri qiymat bersin; ko'paytirish $n!$ ni beradi."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [recursive_function]
+      prompt: "14-mashq: dastlabki $n$ ta toq musbat sonning yig'indisi $S(0) = 0$, $S(n) = S(n-1) + (2n - 1)$ rekursiv ta'rifi bo'yicha $S(9)$ = ?"
+      answer: 81
+      check: {kind: rec_term, rule: "p + 2n - 1", init: [0], k: 9}
+      feedback:
+        correct: "To'g'ri: $1 + 3 + \\dots + 17 = 81 = 9^2$ — umuman $S(n) = n^2$ (7-mavzudagi induksiya misoli)."
+        incorrect: "Har qadamda navbatdagi toq son $2n - 1$ qo'shiladi: $S(1) = 1$, $S(2) = 4$, …"
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [recursion_vs_iteration]
+      prompt: "S43 savoli: rekursiv Fibonachchini qanday qilib $O(n)$ ga tezlashtirish mumkin?"
+      options:
+        - {text: "Hisoblangan $f_k$ qiymatlarini saqlab (memoizatsiya), har birini faqat bir marta hisoblash orqali", correct: true}
+        - {text: "Chaqiruvlarni teskari tartibda bajarish orqali"}
+        - {text: "Bazis holatlarni olib tashlash orqali"}
+        - {text: "Buning iloji yo'q"}
+      feedback:
+        correct: "To'g'ri: shunda har bir $f_k$ ($k \\le n$) bitta qo'shish bilan topiladi — iterativ algoritm bilan bir xil $n - 1$ ta qo'shish."
+        incorrect: "13.2.1-rasmda $f_2$ necha marta hisoblanyapti? Takroriy hisoblashlarni qanday yo'qotish mumkin?"
+  summary: "Rekursiv ta'rif = bazis qadami + rekursiv qadam (+ istisno qoidasi). $f_n > \\alpha^{n-2}$; Lame: Yevklid algoritmi $O(\\log b)$. Strukturaviy induksiya — rekursiv to'plamlar uchun; to'la binar daraxtda $n(T) \\le 2^{h(T)+1} - 1$. Rekursiv algoritmlar to'g'riligi induksiya bilan isbotlanadi; iteratsiya ko'pincha tejamli. Qo'shib saralash — $O(n \\log n)$ taqqoslash."

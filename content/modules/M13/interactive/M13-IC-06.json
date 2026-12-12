@@ -1,0 +1,42 @@
+{
+  "id": "M13-IC-06",
+  "type": "lex-grid",
+  "title": "Umumlashgan induksiya: aₘ,ₙ jadvali",
+  "purpose": "13-misoldagi aₘ,ₙ qiymatlari leksikografik tartibda — (0,0), (0,1), …, (1,0), … — bittalab hisoblanadi. „Keyingi” tugmasi har bir yangi qiymat qaysi oldingi qiymatdan olinganini va m + n(n+1)/2 formulasi bilan mosligini ko'rsatadi.",
+  "config": {
+    "m": 3,
+    "n": 3,
+    "presets": [
+      {
+        "label": "m, n ≤ 3",
+        "m": 3,
+        "n": 3,
+        "expect": {
+          "value": 9,
+          "formula": 9
+        }
+      },
+      {
+        "label": "m, n ≤ 5",
+        "m": 5,
+        "n": 5,
+        "expect": {
+          "value": 20,
+          "formula": 20
+        }
+      },
+      {
+        "label": "m ≤ 2, n ≤ 6",
+        "m": 2,
+        "n": 6,
+        "expect": {
+          "value": 23
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S26",
+    "M13-L-EX-13.1-13"
+  ]
+}
