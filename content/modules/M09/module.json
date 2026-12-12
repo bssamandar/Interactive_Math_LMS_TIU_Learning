@@ -1,0 +1,565 @@
+{
+  "id": "M09",
+  "slug": "funksiyalar-ketma-ketliklar-yigindilar",
+  "week": 9,
+  "title": "Funksiyalar, ketma-ketliklar va yig'indilar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "9.1",
+    "9.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M09-LO1",
+      "text": "Funksiyani ta'riflaydi; aniqlanish, qiymatlar va o'zgarish sohalarini, qism to'plam tasvirini topadi; funksiya bo'lmagan moslikni tanib oladi."
+    },
+    {
+      "id": "M09-LO2",
+      "text": "Funksiyaning inyektiv, syuryektiv yoki biyektiv ekanini aniqlaydi va isbotlaydi (yoki kontrmisol bilan rad etadi)."
+    },
+    {
+      "id": "M09-LO3",
+      "text": "Teskari funksiya va kompozitsiyani topadi; f ∘ g va g ∘ f farqini, f⁻¹ ≠ 1/f ekanini tushunadi."
+    },
+    {
+      "id": "M09-LO4",
+      "text": "Quyi va yuqori butun qism, faktorial funksiyalarini hisoblaydi, ularning xossalarini qo'llaydi va amaliy masalalarda (bayt, paket, idish) ishlatadi."
+    },
+    {
+      "id": "M09-LO5",
+      "text": "Ketma-ketlikni yopiq formula yoki rekurrent munosabat bilan beradi, hadlarni hisoblaydi, iteratsiya bilan yopiq formulani topadi va dastlabki hadlar bo'yicha qoidani taxmin qiladi."
+    },
+    {
+      "id": "M09-LO6",
+      "text": "Σ belgisi bilan ishlaydi: yig'indini yoyadi, indeksni suradi, geometrik progressiya va 9.3-jadval formulalarini, ikki karrali yig'indini qo'llaydi."
+    }
+  ],
+  "concepts": {
+    "function_motivation": "Nega funksiyalar: informatikadagi misollar",
+    "function_def": "Funksiya ta'rifi (akslantirish)",
+    "function_as_relation": "Funksiya — A × B dagi munosabat",
+    "domain_codomain": "Aniqlanish sohasi va qiymatlar sohasi",
+    "range": "O'zgarish sohasi, tasvir va asl",
+    "real_valued_ops": "Haqiqiy qiymatli funksiyalarning yig'indisi va ko'paytmasi",
+    "image_of_subset": "Qism to'plamning tasviri f(S)",
+    "injective": "Birga-bir (inyektiv) funksiya",
+    "monotone": "O'suvchi va kamayuvchi funksiyalar",
+    "surjective": "Ustiga (syuryektiv) funksiya",
+    "bijection": "Biyeksiya (o'zaro bir qiymatli moslik)",
+    "identity_function": "Ayniyat funksiyasi",
+    "finite_inj_surj": "Chekli A da f: A → A uchun inyektiv ⇔ syuryektiv",
+    "inj_surj_proofs": "Inyektiv/syuryektiv ekanini isbotlash yo'riqnomasi",
+    "inverse": "Teskari funksiya",
+    "restriction": "Sohani toraytirib teskarilanuvchi funksiya hosil qilish",
+    "composition": "Funksiyalar kompozitsiyasi f ∘ g",
+    "function_graph": "Funksiya grafigi",
+    "floor_ceil": "Quyi va yuqori butun qism",
+    "floor_properties": "Floor va ceiling xossalari",
+    "floor_ceil_apps": "Floor/ceiling amaliyotda: bayt, paket, idish",
+    "factorial": "Faktorial va Stirling formulasi",
+    "partial_function": "Qisman funksiyalar",
+    "sequence": "Ketma-ketlik va uning hadlari",
+    "geometric_prog": "Geometrik progressiya",
+    "arithmetic_prog": "Arifmetik progressiya",
+    "strings": "Chekli ketma-ketlik — satr; bo'sh satr",
+    "recurrence": "Rekurrent munosabat va boshlang'ich shartlar",
+    "closed_formula": "Yopiq formula; rekurrent munosabat yechimi",
+    "iteration": "Iteratsiya usuli",
+    "fibonacci": "Fibonachchi ketma-ketligi",
+    "compound_interest": "Murakkab foiz — rekurrent model",
+    "sequence_guessing": "Ketma-ketlik qoidasini taxmin qilish va OEIS",
+    "summation": "Yig'indi belgisi Σ, indeks va chegaralar",
+    "index_shift": "Yig'indi indeksini surish",
+    "geometric_sum": "Geometrik progressiya yig'indisi (1-teorema)",
+    "sum_formulas": "Muhim yig'indilar formulalari (9.3-jadval)",
+    "double_sum": "Ikki karrali yig'indi",
+    "sum_splitting": "Yig'indini ayirma orqali hisoblash"
+  },
+  "lessons": [
+    {
+      "id": "M09-ML-01",
+      "title": "Kirish: funksiyalar hamma joyda",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-02",
+      "title": "Funksiya ta'rifi",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-03",
+      "title": "Aniqlanish, qiymatlar va o'zgarish sohalari",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-04",
+      "title": "Sohalarni aniqlash; funksiyalar yig'indisi va ko'paytmasi",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-05",
+      "title": "Qism to'plamning tasviri",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-06",
+      "title": "Birga-bir funksiya (inyeksiya)",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-07",
+      "title": "Ustiga funksiya (syuryeksiya)",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-08",
+      "title": "Biyeksiya va to'rt holat",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-09",
+      "title": "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-10",
+      "title": "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M09-ML-11",
+      "title": "Teskari funksiya",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-12",
+      "title": "Funksiyalar kompozitsiyasi",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-13",
+      "title": "Funksiya grafigi. Quyi va yuqori butun qism",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-14",
+      "title": "Floor va ceiling xossalari",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-15",
+      "title": "Keys: baytlar, paketlar va tarmoq",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-16",
+      "title": "Faktorial, Stirling formulasi va qisman funksiyalar",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-17",
+      "title": "V-2. Teskari funksiya, kompozitsiya, butun qism (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M09-ML-18",
+      "title": "Ketma-ketlik — butun sonlarda aniqlangan funksiya",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-19",
+      "title": "Rekurrent munosabatlar va iteratsiya",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-20",
+      "title": "Fibonachchi sonlari",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-21",
+      "title": "Keys: murakkab foiz",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-22",
+      "title": "Ketma-ketlikni taxmin qilish va OEIS",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-23",
+      "title": "Yig'indi belgisi Σ",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-24",
+      "title": "Geometrik progressiya yig'indisi va muhim formulalar",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-25",
+      "title": "Formulalardan foydalanish va ikki karrali yig'indi",
+      "video_only": false
+    },
+    {
+      "id": "M09-ML-26",
+      "title": "V-3. Ketma-ketliklar va yig'indilar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M09-ML-27",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "(f_1 + f_2)(x) = f_1(x) + f_2(x),\\quad (f_1 f_2)(x) = f_1(x)\\,f_2(x)",
+        "label": "Yig'indi va ko'paytma (3-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "x^2 + (x - x^2) = x,\\quad x^2 (x - x^2) = x^3 - x^4",
+        "label": "6-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\forall a\\,\\forall b\\,(f(a) = f(b) \\rightarrow a = b)",
+        "label": "Inyektivlik (5-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\forall a\\,\\forall b\\,(a \\neq b \\rightarrow f(a) \\neq f(b))",
+        "label": "Kontrapozitsiya ko'rinishi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)",
+        "label": "Syuryektivlik (7-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "f^{-1}(b) = a \\iff f(a) = b",
+        "label": "Teskari funksiya (9-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "(f \\circ g)(a) = f(g(a))",
+        "label": "Kompozitsiya (10-ta'rif): avval g",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "f^{-1} \\circ f = \\iota_A,\\quad f \\circ f^{-1} = \\iota_B",
+        "label": "Teskari bilan kompozitsiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\lfloor 3.1 \\rfloor = 3,\\ \\lceil 3.1 \\rceil = 4,\\ \\lfloor -\\tfrac12 \\rfloor = -1,\\ \\lceil -\\tfrac12 \\rceil = 0",
+        "label": "S20 jadvali",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\lfloor x \\rfloor = n \\iff n \\le x < n + 1",
+        "label": "(1a)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "x - 1 < \\lfloor x \\rfloor \\le x \\le \\lceil x \\rceil < x + 1",
+        "label": "(2)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\lfloor -x \\rfloor = -\\lceil x \\rceil",
+        "label": "(3a), x = k/12 da tekshirildi",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n",
+        "label": "(4a), x = k/12, n = 5",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "n! \\sim \\sqrt{2\\pi n}\\,(n/e)^n",
+        "label": "Stirling formulasi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "6! = 720",
+        "label": "33-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "a_n = 3n \\text{ yechim: } 2 \\cdot 3(n - 1) - 3(n - 2) = 3n",
+        "label": "9-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "P_n = 1.11\\,P_{n-1} \\Rightarrow P_n = (1.11)^n P_0",
+        "label": "11-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{j=m}^{n} (a x_j + b y_j) = a\\sum x_j + b\\sum y_j",
+        "label": "Chiziqlilik",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\sum_{j=1}^{5} j^2 = \\sum_{k=0}^{4} (k + 1)^2 = 55",
+        "label": "Indeksni surish (20-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{j=0}^{n} a r^j = \\frac{a r^{n+1} - a}{r - 1}\\ (r \\ne 1)",
+        "label": "1-teorema (a = 3, r = 2 da tekshirildi)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}",
+        "label": "9.3-jadval",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}",
+        "label": "9.3-jadval",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{k=1}^{n} k^3 = \\frac{n^2(n+1)^2}{4}",
+        "label": "9.3-jadval",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\sum_{k=0}^{\\infty} x^k = \\frac{1}{1 - x},\\ |x| < 1",
+        "label": "9.3-jadval (cheksiz qator)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\sum_{k=m}^{n} a_k = \\sum_{k=1}^{n} a_k - \\sum_{k=1}^{m-1} a_k",
+        "label": "Quyi chegarani 1 ga keltirish",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      }
+    ],
+    "practice": [
+      "M09-ML-01-E3",
+      "M09-ML-02-E3",
+      "M09-ML-04-E3",
+      "M09-ML-06-E3",
+      "M09-ML-07-E3",
+      "M09-ML-08-E3",
+      "M09-ML-09-E2",
+      "M09-ML-09-E3",
+      "M09-ML-12-E3",
+      "M09-ML-15-E2",
+      "M09-ML-15-E3",
+      "M09-ML-16-E3",
+      "M09-ML-19-E2",
+      "M09-ML-20-E3",
+      "M09-ML-21-E3",
+      "M09-ML-22-E2",
+      "M09-ML-22-E3",
+      "M09-ML-23-E3",
+      "M09-ML-25-E1"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M09-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "9-mavzu_Funksiyalar_ketma-ketliklar_yigindilar_tahrirlangan.tex",
+      "present": true,
+      "bytes": 120113,
+      "sha256": "19bd548ab64297d81d124b022cf91bf73032f8cad1863b9ce92069a2d89f3743",
+      "stored": "restricted/sources/M09/9-mavzu_Funksiyalar_ketma-ketliklar_yigindilar_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.tex",
+      "present": true,
+      "bytes": 60104,
+      "sha256": "892c28a4d5ddf9765c776dba486cd3bac2cf2d549206dbe185a814b2b59b14cb",
+      "stored": "restricted/sources/M09/9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.pdf",
+      "present": true,
+      "bytes": 551740,
+      "sha256": "9fff3794b05c6d6a7dac35a4e0299a118015cd0b875a663cd864f145034c8a86",
+      "stored": "restricted/sources/M09/9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 27,
+    "lessons": 27,
+    "exercises": 72,
+    "exercise_levels": {
+      "identify": 18,
+      "apply": 28,
+      "solve": 9,
+      "error_analysis": 7,
+      "transfer": 10
+    },
+    "components": 5,
+    "glossary_terms": 33,
+    "slide_frames": 40
+  }
+}

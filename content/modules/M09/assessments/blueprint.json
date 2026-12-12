@@ -1,0 +1,160 @@
+{
+  "module": "M09",
+  "status": "restricted_items",
+  "items": [
+    {
+      "id": "M09-AS-Q01",
+      "type": "set_input",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 1
+    },
+    {
+      "id": "M09-AS-Q02",
+      "type": "set_input",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 1
+    },
+    {
+      "id": "M09-AS-Q03",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 2
+    },
+    {
+      "id": "M09-AS-Q04",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 3
+    },
+    {
+      "id": "M09-AS-Q05",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 4
+    },
+    {
+      "id": "M09-AS-Q06",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S15",
+      "band": 5
+    },
+    {
+      "id": "M09-AS-Q07",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 1
+    },
+    {
+      "id": "M09-AS-Q08",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 1
+    },
+    {
+      "id": "M09-AS-Q09",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 2
+    },
+    {
+      "id": "M09-AS-Q10",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 3
+    },
+    {
+      "id": "M09-AS-Q11",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 3
+    },
+    {
+      "id": "M09-AS-Q12",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 4
+    },
+    {
+      "id": "M09-AS-Q13",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S24",
+      "band": 5
+    },
+    {
+      "id": "M09-AS-Q14",
+      "type": "mcq",
+      "points": 1,
+      "source_slide": "M09-S35",
+      "band": 1
+    },
+    {
+      "id": "M09-AS-Q15",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S35",
+      "band": 2
+    },
+    {
+      "id": "M09-AS-Q16",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S35",
+      "band": 3
+    },
+    {
+      "id": "M09-AS-Q17",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S35",
+      "band": 4
+    },
+    {
+      "id": "M09-AS-Q18",
+      "type": "numeric",
+      "points": 1,
+      "source_slide": "M09-S35",
+      "band": 5
+    },
+    {
+      "id": "M09-AS-Q19",
+      "type": "control_code",
+      "points": 0,
+      "source_slide": "M09-S15",
+      "band": null
+    },
+    {
+      "id": "M09-AS-Q20",
+      "type": "control_code",
+      "points": 0,
+      "source_slide": "M09-S24",
+      "band": null
+    },
+    {
+      "id": "M09-AS-Q21",
+      "type": "control_code",
+      "points": 0,
+      "source_slide": "M09-S35",
+      "band": null
+    }
+  ],
+  "settings": {
+    "time_limit_min": 30,
+    "attempts": 2,
+    "pass_percent": 60,
+    "shuffle_options": true
+  },
+  "note": "Savollar matni va kalitlari ochiq repozitoriyda saqlanmaydi (V-slaydlar test manbasi). To'liq fayl: restricted/build/M09/assessment.json"
+}

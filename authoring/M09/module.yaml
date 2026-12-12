@@ -1,0 +1,114 @@
+# Authoring source of truth for module M09 (same standard as M01–M08).
+id: M09
+slug: funksiyalar-ketma-ketliklar-yigindilar
+week: 9
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Funksiyalar, ketma-ketliklar va yig'indilar"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["9.1", "9.2"]   # numbering of the lecture .tex itself (9-BOB)
+dialect: logic              # numbers use tools/lmslib/numexpr.py; finite functions tools/lmslib/funcs.py
+
+sources:
+  lecture_tex: "9-mavzu_Funksiyalar_ketma-ketliklar_yigindilar_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.tex"
+  slides_text: null
+  slides_pdf: "9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1, 6, 7 and 8 that module 9 builds on.
+prior_concepts: [proposition, implication, converse_contrapositive_inverse, predicate, domain, universal_quantifier, existential_quantifier,
+                 counterexample, direct_proof, contraposition, induction_principle, induction_sums, set_element, set_builder, number_sets, subset,
+                 cardinality, ordered_tuple, cartesian_product, relation_intro, intervals, bit_strings]
+
+learning_outcomes:
+  - id: M09-LO1
+    text: "Funksiyani ta'riflaydi; aniqlanish, qiymatlar va o'zgarish sohalarini, qism to'plam tasvirini topadi; funksiya bo'lmagan moslikni tanib oladi."
+  - id: M09-LO2
+    text: "Funksiyaning inyektiv, syuryektiv yoki biyektiv ekanini aniqlaydi va isbotlaydi (yoki kontrmisol bilan rad etadi)."
+  - id: M09-LO3
+    text: "Teskari funksiya va kompozitsiyani topadi; f ∘ g va g ∘ f farqini, f⁻¹ ≠ 1/f ekanini tushunadi."
+  - id: M09-LO4
+    text: "Quyi va yuqori butun qism, faktorial funksiyalarini hisoblaydi, ularning xossalarini qo'llaydi va amaliy masalalarda (bayt, paket, idish) ishlatadi."
+  - id: M09-LO5
+    text: "Ketma-ketlikni yopiq formula yoki rekurrent munosabat bilan beradi, hadlarni hisoblaydi, iteratsiya bilan yopiq formulani topadi va dastlabki hadlar bo'yicha qoidani taxmin qiladi."
+  - id: M09-LO6
+    text: "Σ belgisi bilan ishlaydi: yig'indini yoyadi, indeksni suradi, geometrik progressiya va 9.3-jadval formulalarini, ikki karrali yig'indini qo'llaydi."
+
+concepts:
+  function_motivation: "Nega funksiyalar: informatikadagi misollar"
+  function_def: "Funksiya ta'rifi (akslantirish)"
+  function_as_relation: "Funksiya — A × B dagi munosabat"
+  domain_codomain: "Aniqlanish sohasi va qiymatlar sohasi"
+  range: "O'zgarish sohasi, tasvir va asl"
+  real_valued_ops: "Haqiqiy qiymatli funksiyalarning yig'indisi va ko'paytmasi"
+  image_of_subset: "Qism to'plamning tasviri f(S)"
+  injective: "Birga-bir (inyektiv) funksiya"
+  monotone: "O'suvchi va kamayuvchi funksiyalar"
+  surjective: "Ustiga (syuryektiv) funksiya"
+  bijection: "Biyeksiya (o'zaro bir qiymatli moslik)"
+  identity_function: "Ayniyat funksiyasi"
+  finite_inj_surj: "Chekli A da f: A → A uchun inyektiv ⇔ syuryektiv"
+  inj_surj_proofs: "Inyektiv/syuryektiv ekanini isbotlash yo'riqnomasi"
+  inverse: "Teskari funksiya"
+  restriction: "Sohani toraytirib teskarilanuvchi funksiya hosil qilish"
+  composition: "Funksiyalar kompozitsiyasi f ∘ g"
+  function_graph: "Funksiya grafigi"
+  floor_ceil: "Quyi va yuqori butun qism"
+  floor_properties: "Floor va ceiling xossalari"
+  floor_ceil_apps: "Floor/ceiling amaliyotda: bayt, paket, idish"
+  factorial: "Faktorial va Stirling formulasi"
+  partial_function: "Qisman funksiyalar"
+  sequence: "Ketma-ketlik va uning hadlari"
+  geometric_prog: "Geometrik progressiya"
+  arithmetic_prog: "Arifmetik progressiya"
+  strings: "Chekli ketma-ketlik — satr; bo'sh satr"
+  recurrence: "Rekurrent munosabat va boshlang'ich shartlar"
+  closed_formula: "Yopiq formula; rekurrent munosabat yechimi"
+  iteration: "Iteratsiya usuli"
+  fibonacci: "Fibonachchi ketma-ketligi"
+  compound_interest: "Murakkab foiz — rekurrent model"
+  sequence_guessing: "Ketma-ketlik qoidasini taxmin qilish va OEIS"
+  summation: "Yig'indi belgisi Σ, indeks va chegaralar"
+  index_shift: "Yig'indi indeksini surish"
+  geometric_sum: "Geometrik progressiya yig'indisi (1-teorema)"
+  sum_formulas: "Muhim yig'indilar formulalari (9.3-jadval)"
+  double_sum: "Ikki karrali yig'indi"
+  sum_splitting: "Yig'indini ayirma orqali hisoblash"
+
+segments:
+  - {id: M09-SEG-01, title: "Kirish: funksiyalar hamma joyda", frames: [1, 4], teaches: [function_motivation], lecture: [M09-L-9.1, M09-L-9.1.1], objectives: [M09-LO1]}
+  - {id: M09-SEG-02, title: "Funksiya ta'rifi", frames: [5, 6], teaches: [function_def, function_as_relation], lecture: [M09-L-DEF-9.1-01, M09-L-DEF-9.1-02, M09-L-EX-9.1-02], objectives: [M09-LO1]}
+  - {id: M09-SEG-03, title: "Aniqlanish, qiymatlar va o'zgarish sohalari", frames: [7, 7], teaches: [domain_codomain, range], lecture: [M09-L-EX-9.1-01], objectives: [M09-LO1]}
+  - {id: M09-SEG-04, title: "Sohalarni aniqlash; funksiyalar yig'indisi va ko'paytmasi", frames: [8, 8], teaches: [real_valued_ops], lecture: [M09-L-EX-9.1-03, M09-L-EX-9.1-04, M09-L-EX-9.1-05, M09-L-DEF-9.1-03, M09-L-EX-9.1-06], objectives: [M09-LO1]}
+  - {id: M09-SEG-05, title: "Qism to'plamning tasviri", frames: [9, 9], teaches: [image_of_subset], lecture: [M09-L-DEF-9.1-04, M09-L-EX-9.1-07], objectives: [M09-LO1]}
+  - {id: M09-SEG-06, title: "Birga-bir funksiya (inyeksiya)", frames: [10, 11], teaches: [injective, monotone], lecture: [M09-L-9.1.2, M09-L-DEF-9.1-05, M09-L-EX-9.1-08, M09-L-EX-9.1-09, M09-L-EX-9.1-10, M09-L-EX-9.1-11, M09-L-DEF-9.1-06, M09-L-EX-9.1-12], objectives: [M09-LO2]}
+  - {id: M09-SEG-07, title: "Ustiga funksiya (syuryeksiya)", frames: [12, 12], teaches: [surjective], lecture: [M09-L-DEF-9.1-07, M09-L-EX-9.1-13, M09-L-EX-9.1-14, M09-L-EX-9.1-15, M09-L-EX-9.1-16], objectives: [M09-LO2]}
+  - {id: M09-SEG-08, title: "Biyeksiya va to'rt holat", frames: [13, 13], teaches: [bijection, identity_function, finite_inj_surj], lecture: [M09-L-DEF-9.1-08, M09-L-EX-9.1-17, M09-L-EX-9.1-18, M09-L-FIG-9.1.5], objectives: [M09-LO2]}
+  - {id: M09-SEG-09, title: "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi", frames: [14, 14], teaches: [inj_surj_proofs], lecture: [], objectives: [M09-LO2]}
+  - {id: M09-SEG-10, title: "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)", frames: [15, 16], teaches: [], video_only: true, lecture: [], objectives: [M09-LO1, M09-LO2]}
+  - {id: M09-SEG-11, title: "Teskari funksiya", frames: [17, 18], teaches: [inverse, restriction], lecture: [M09-L-9.1.3, M09-L-DEF-9.1-09, M09-L-EX-9.1-19, M09-L-EX-9.1-20, M09-L-EX-9.1-21, M09-L-EX-9.1-22], objectives: [M09-LO3]}
+  - {id: M09-SEG-12, title: "Funksiyalar kompozitsiyasi", frames: [19, 19], teaches: [composition], lecture: [M09-L-DEF-9.1-10, M09-L-EX-9.1-23, M09-L-EX-9.1-24, M09-L-EX-9.1-25, M09-L-FIG-9.1.7], objectives: [M09-LO3]}
+  - {id: M09-SEG-13, title: "Funksiya grafigi. Quyi va yuqori butun qism", frames: [20, 20], teaches: [function_graph, floor_ceil], lecture: [M09-L-9.1.4, M09-L-DEF-9.1-11, M09-L-EX-9.1-26, M09-L-EX-9.1-27, M09-L-9.1.5, M09-L-DEF-9.1-12, M09-L-EX-9.1-28], objectives: [M09-LO4]}
+  - {id: M09-SEG-14, title: "Floor va ceiling xossalari", frames: [21, 21], teaches: [floor_properties], lecture: [M09-L-EX-9.1-31, M09-L-EX-9.1-32], objectives: [M09-LO4]}
+  - {id: M09-SEG-15, title: "Keys: baytlar, paketlar va tarmoq", frames: [22, 22], teaches: [floor_ceil_apps], lecture: [M09-L-EX-9.1-29, M09-L-EX-9.1-30], objectives: [M09-LO4]}
+  - {id: M09-SEG-16, title: "Faktorial, Stirling formulasi va qisman funksiyalar", frames: [23, 23], teaches: [factorial, partial_function], lecture: [M09-L-EX-9.1-33, M09-L-9.1.6, M09-L-DEF-9.1-13, M09-L-EX-9.1-34], objectives: [M09-LO4]}
+  - {id: M09-SEG-17, title: "V-2. Teskari funksiya, kompozitsiya, butun qism (faqat video)", frames: [24, 25], teaches: [], video_only: true, lecture: [], objectives: [M09-LO3, M09-LO4]}
+  - {id: M09-SEG-18, title: "Ketma-ketlik — butun sonlarda aniqlangan funksiya", frames: [26, 27], teaches: [sequence, geometric_prog, arithmetic_prog, strings], lecture: [M09-L-9.2, M09-L-9.2.1, M09-L-9.2.2, M09-L-DEF-9.2-01, M09-L-EX-9.2-01, M09-L-DEF-9.2-02, M09-L-EX-9.2-02, M09-L-DEF-9.2-03, M09-L-EX-9.2-03, M09-L-EX-9.2-04], objectives: [M09-LO5]}
+  - {id: M09-SEG-19, title: "Rekurrent munosabatlar va iteratsiya", frames: [28, 28], teaches: [recurrence, closed_formula, iteration], lecture: [M09-L-9.2.3, M09-L-DEF-9.2-04, M09-L-EX-9.2-05, M09-L-EX-9.2-06, M09-L-EX-9.2-09, M09-L-EX-9.2-10], objectives: [M09-LO5]}
+  - {id: M09-SEG-20, title: "Fibonachchi sonlari", frames: [29, 29], teaches: [fibonacci], lecture: [M09-L-DEF-9.2-05, M09-L-EX-9.2-07, M09-L-EX-9.2-08], objectives: [M09-LO5]}
+  - {id: M09-SEG-21, title: "Keys: murakkab foiz", frames: [30, 30], teaches: [compound_interest], lecture: [M09-L-EX-9.2-11], objectives: [M09-LO5]}
+  - {id: M09-SEG-22, title: "Ketma-ketlikni taxmin qilish va OEIS", frames: [31, 31], teaches: [sequence_guessing], lecture: [M09-L-9.2.4, M09-L-EX-9.2-12, M09-L-EX-9.2-13, M09-L-EX-9.2-14, M09-L-EX-9.2-15, M09-L-EX-9.2-16], objectives: [M09-LO5]}
+  - {id: M09-SEG-23, title: "Yig'indi belgisi Σ", frames: [32, 32], teaches: [summation, index_shift], lecture: [M09-L-9.2.5, M09-L-EX-9.2-17, M09-L-EX-9.2-18, M09-L-EX-9.2-19, M09-L-EX-9.2-20, M09-L-EX-9.2-22], objectives: [M09-LO6]}
+  - {id: M09-SEG-24, title: "Geometrik progressiya yig'indisi va muhim formulalar", frames: [33, 33], teaches: [geometric_sum, sum_formulas], lecture: [], objectives: [M09-LO6]}
+  - {id: M09-SEG-25, title: "Formulalardan foydalanish va ikki karrali yig'indi", frames: [34, 34], teaches: [double_sum, sum_splitting], lecture: [M09-L-EX-9.2-21, M09-L-EX-9.2-23], objectives: [M09-LO6]}
+  - {id: M09-SEG-26, title: "V-3. Ketma-ketliklar va yig'indilar (faqat video)", frames: [35, 36], teaches: [], video_only: true, lecture: [], objectives: [M09-LO5, M09-LO6]}
+  - {id: M09-SEG-27, title: "Xulosa va o'zingizni tekshiring", frames: [37, 40], teaches: [], lecture: [M09-L-9.1.7, M09-L-9.2.6], objectives: [M09-LO1, M09-LO2, M09-LO3, M09-LO4, M09-LO5, M09-LO6]}
+
+# The slide parts 1–3 follow §9.1 of the lecture, part 4 follows §9.2.
+slide_example_map: {"1": "9.1", "2": "9.1", "3": "9.1", "4": "9.2"}
