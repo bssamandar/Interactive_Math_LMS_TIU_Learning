@@ -1,0 +1,1077 @@
+# Micro-lessons of module M06 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Predicate dialect (tools/lmslib/predlogic.py ↔ lms/js/predlogic.js): ∀x, ∃x, ∃!x, ∀x<0 (cheklangan),
+# ¬ ∧ ∨ → ↔, P(x, y), taqqoslashlar x + y = 0, x² ≥ x. Quantifiers bind tighter than connectives.
+# formula_input answers are compared by truth values over a fixed list of finite structures
+# (every interpretation of the predicates on small domains + numeric domains); `form: neg_atoms`
+# additionally asks that ¬ stands only before predicates/comparisons. Truth values over ℤ or ℝ cannot be
+# computed by the engine — such items are checked by hand (they follow the lecture's own reasoning).
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M06-SEG-01:
+  objective: "Mulohazalar mantiqi nimaga yetmasligini va predikatlar mantiqi nimani qo'shishini bilish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.1::1-mavzuda o‘rganilgan mulohazalar mantig‘i"
+      - "M06-L-1.4.1::Ushbu bo‘limda biz mantiqning yanada kuchliroq"
+      - "M06-L-1.4.1::Predikat mantiqini tushunish uchun"
+  slides_note: "Reja (S03) va qo'llanish sohalari (S04) slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [proposition]
+      prompt: "„Tarmoqqa ulangan har bir kompyuter to'g'ri ishlamoqda” mulohazasidan „MATH3 to'g'ri ishlamoqda” degan xulosani mulohazalar mantiqi nega chiqara olmaydi?"
+      options:
+        - {text: "Mulohazalar mantiqida „har bir” va „biror” tushunchalari yo'q: gap bitta bo'linmas mulohaza deb qaraladi", correct: true}
+        - {text: "Chunki birinchi gap yolg'on"}
+        - {text: "Chunki ikkinchi gap mulohaza emas"}
+        - {text: "Chunki implikatsiyaning teskarisi har doim yolg'on"}
+      feedback:
+        correct: "To'g'ri: predikatlar mantiqi obyektlar, ularning xossalari va „barcha / mavjud” so'zlarini (kvantorlarni) qo'shadi."
+        incorrect: "S04: mulohazalar mantiqida gapning ichki tuzilishi (obyekt va uning xossasi) ko'rinmaydi."
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [proposition, truth_value]
+      prompt: "„$x > 3$” — mulohaza (u rost yoki yolg'on)."
+      answer: false
+      feedback:
+        correct: "To'g'ri: $x$ ga qiymat berilmaguncha bu gap rost ham, yolg'on ham emas. Bunday gaplar — predikatlar."
+        incorrect: "$x$ nimaga teng? Qiymat berilmasa, gapning rostlik qiymati aniqlanmaydi."
+  summary: "Predikatlar mantiqi obyektlar, ularning xossalari va munosabatlari hamda „barcha” va „mavjud” (kvantorlar) bilan ishlaydi; u dastur spetsifikatsiyasi, SQL, sun'iy intellekt va verifikatsiyada qo'llaniladi."
+
+M06-SEG-02:
+  objective: "Predikat va mulohazaviy funksiyani tushunish, o'zgaruvchiga qiymat berib rostlik qiymatini topish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.2::O’zgaruvchilarni o’z ichiga olgan quyidagi tasdiqlar"
+      - "M06-L-1.4.2::ko’pincha matematik tasdiqlarda"
+      - "M06-L-1.4.2::\"$x$ soni 3 dan katta\" tasdig’i ikki qismdan"
+    blocks: [M06-L-EX-1.4-02]
+  worked_example: M06-L-EX-1.4-01
+  components: [M06-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [predicate]
+      prompt: "$P(x)$: „$x \\le 4$” (1.4-§ mashqlari, 1). Har bir mulohazaning rostlik qiymatini aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$P(0)$", formula: "0 ≤ 4", answer: "rost"}
+        - {text: "$P(4)$", formula: "4 ≤ 4", answer: "rost"}
+        - {text: "$P(6)$", formula: "6 ≤ 4", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [0]}
+      feedback:
+        correct: "To'g'ri: $x$ o'rniga son qo'yilgach, predikat mulohazaga aylanadi. $4 \\le 4$ rost — „≤” tenglikni ham qamraydi."
+        incorrect: "$x$ o'rniga sonni qo'ying va hosil bo'lgan tengsizlikni tekshiring."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [predicate]
+      prompt: "„$x$ kompyuteri to'g'ri ishlamoqda” gapida predikat qaysi qism?"
+      options:
+        - {text: "„to'g'ri ishlamoqda”", correct: true}
+        - {text: "„$x$ kompyuteri”"}
+        - {text: "butun gap"}
+        - {text: "gapda predikat yo'q"}
+      feedback:
+        correct: "To'g'ri: $x$ — ega (subyekt), „to'g'ri ishlamoqda” — u ega bo'lishi mumkin bo'lgan xossa, ya'ni predikat."
+        incorrect: "Ega — kim/nima haqida gap ketmoqda; predikat — unga beriladigan xossa."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [predicate]
+      prompt: "2-misol: hujum ostida faqat CS2 va MATH1. Talaba: „$A(\\text{CS1})$ — rost, chunki CS1 ham kampusdagi kompyuter”. To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: $A(x)$ „$x$ hujum ostida” degani; CS1 ro'yxatda yo'q, demak $A(\\text{CS1})$ — yolg'on."
+        incorrect: "$A(x)$ predikati nimani bildiradi? CS1 hujum ostidagilar ro'yxatidami?"
+  summary: "Predikat — o'zgaruvchili gap: „$x$” — ega, „3 dan katta” — predikat. $P(x)$ — $P$ mulohazaviy funksiyaning $x$ dagi qiymati; $x$ ga qiymat berilsa, u rost yoki yolg'on mulohazaga aylanadi."
+
+M06-SEG-03:
+  objective: "Ko'p o'rinli predikatlarning qiymatini topish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.2::Bizda birdan ortiq o’zgaruvchini"
+      - "M06-L-1.4.2::Shunga o’xshash tarzda, biz \"$x + y = z$\""
+      - "M06-L-1.4.2::Umumiy holda, $x_1, x_2"
+      - "M06-L-1.4.2::$P(x_1, x_2, \\dots, x_n)$ ko’rinishidagi"
+  worked_example: M06-L-EX-1.4-04
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [n_ary_predicate]
+      prompt: "$R(x, y, z)$: „$x + y = z$”. Har bir mulohazaning qiymatini aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$R(2, 3, 5)$", formula: "R(2, 3, 5)", answer: "rost"}
+        - {text: "$R(1, 1, 3)$", formula: "R(1, 1, 3)", answer: "yolg'on"}
+        - {text: "$R(-2, 2, 0)$", formula: "R(-2, 2, 0)", answer: "rost"}
+        - {text: "$R(4, 0, 0)$", formula: "R(4, 0, 0)", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [0], defs: {R: {args: [x, y, z], def: "x + y = z"}}}
+      feedback:
+        correct: "To'g'ri: argumentlar tartib bilan $x, y, z$ o'rniga qo'yiladi."
+        incorrect: "Birinchi argument — $x$, ikkinchisi — $y$, uchinchisi — $z$. $x + y = z$ ni tekshiring."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [n_ary_predicate]
+      prompt: "$x$ va $y$ ning sohasi $\\{0, 1, 2, 3, 4\\}$; $Q(x, y)$: „$x = 2y$”. $Q(x, y)$ rost bo'ladigan $(x, y)$ juftliklar nechta?"
+      answer: 3
+      check: {kind: pred_count, formula: "x = 2y", var: [x, y], domain: [0, 1, 2, 3, 4]}
+      feedback:
+        correct: "To'g'ri: $(0,0)$, $(2,1)$, $(4,2)$."
+        incorrect: "Har bir $y$ uchun $x = 2y$ ni hisoblang va u sohada bormi, tekshiring."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [n_ary_predicate]
+      prompt: "4-misoldagi $A(c, n)$: „$c$ kompyuter $n$ tarmoqqa ulangan” qanday predikat?"
+      options:
+        - {text: "2-o'rinli (binar) predikat", correct: true}
+        - {text: "1-o'rinli predikat"}
+        - {text: "mulohaza"}
+        - {text: "3-o'rinli predikat"}
+      feedback:
+        correct: "To'g'ri: ikkita o'zgaruvchi — $c$ va $n$; $P(x_1, \\dots, x_n)$ — $n$-o'rinli predikat."
+        incorrect: "Predikatda nechta o'zgaruvchi bor?"
+  summary: "$Q(x, y)$, $R(x, y, z)$ — ko'p o'rinli predikatlar. Umumiy holda $P(x_1, \\dots, x_n)$ — $n$-o'rinli ($n$-ar) predikatning $n$-talikdagi qiymati."
+
+M06-SEG-04:
+  objective: "Predikatlarning dasturlardagi o'rnini — shartli operator, predshart va postshartni — tushunish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.2::Dasturda ushbu tasdiqqa duch kelinganda"
+      - "M06-L-1.4.2::Predikatlar, shuningdek, kompyuter dasturlarining"
+      - "M06-L-1.4.2::Ko‘pchilik Charles Peirce ni"
+  worked_example: M06-L-EX-1.4-07
+  slides_note: "Peirce portreti (S09) fayli manbada yo'q — slaydda ramka chiqadi (math_notes M06-GAP-01)."
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [predicate, pre_postcondition]
+      prompt: "$P(x)$: „$x > 1$” (1.4-§ mashqlari, 4). Operator $\\textbf{if } P(x) \\textbf{ then } x := 1$ bajarilishidan oldin $x = 3$ edi. Bajarilgandan keyin $x$ nechaga teng?"
+      answer: 1
+      check: {kind: pred_value, formula: "3 > 1", domain: [0]}
+      feedback:
+        correct: "To'g'ri: $P(3)$ rost, shuning uchun o'zlashtirish bajariladi va $x = 1$."
+        incorrect: "Avval $P(3)$ ning qiymatini toping: agar rost bo'lsa, $x := 1$ bajariladi."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [pre_postcondition]
+      prompt: "$x$ va $y$ ni almashtiruvchi dasturning predsharti „$x = a \\wedge y = b$”. Qaysi biri uning to'g'ri postsharti?"
+      options:
+        - {text: "$x = b \\wedge y = a$", correct: true}
+        - {text: "$x = a \\wedge y = b$"}
+        - {text: "$x = y$"}
+        - {text: "$\\text{temp} = b$"}
+      feedback:
+        correct: "To'g'ri: dastur yakunida qiymatlar almashgan bo'lishi kerak."
+        incorrect: "7-misol: uch qadamdan keyin $x$ va $y$ da qanday qiymatlar bo'ladi?"
+    - id: E3
+      level: transfer
+      type: numeric
+      requires: [predicate]
+      prompt: "$\\textbf{if } x > 0 \\textbf{ then } x := x + 1$ operatori ketma-ket ikki marta bajariladi. Boshida $x = 1$ bo'lsa, oxirida $x$ nechaga teng?"
+      answer: 3
+      feedback:
+        correct: "To'g'ri: $P(1)$ rost → $x = 2$; $P(2)$ rost → $x = 3$."
+        incorrect: "Har bir bajarilishda avval $x > 0$ ni tekshiring, keyin o'zlashtiring."
+  summary: "Shartli operatorda predikat joriy qiymat bilan tekshiriladi. Predshart — to'g'ri kirish ma'lumotlarining xossasi, postshart — natija qanoatlantirishi kerak bo'lgan shart; ular dastur to'g'riligini isbotlashda ishlatiladi."
+
+M06-SEG-05:
+  objective: "Umumiylik kvantorining ma'nosini, sohaning ahamiyatini va kontrmisol tushunchasini bilish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.3::Mulohazaviy funksiyadagi o’zgaruvchilarga qiymatlar"
+      - "M06-L-1.4.3::**umumiylik kvantori** (universal quantification)"
+      - "M06-L-1.4.3::**mavjudlik kvantori** (existential quantification)"
+      - "M06-L-1.4.3::Ko’pgina matematik tasdiqlar ma’lum bir sohadagi"
+    blocks: [M06-L-DEF-1.4.1, M06-L-TAB-1.4.1]
+    paragraphs_after:
+      - "M06-L-1.4.3::E’tibor bering, $\\forall xP(x)$ yolg‘on ekanligini"
+      - "M06-L-1.4.3::Avval ta’kidlaganimizdek, kvantorlar ishlatilganda"
+  worked_example: M06-L-EX-1.4-09
+  components: [M06-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [universal_quantifier, domain]
+      prompt: "Soha $\\{-2, -1, 0, 1, 2\\}$. Har bir mulohazaning qiymatini aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\forall x\\,(x^2 \\ge 0)$", formula: "∀x (x^2 ≥ 0)", answer: "rost"}
+        - {text: "$\\forall x\\,(2x > x)$", formula: "∀x (2x > x)", answer: "yolg'on"}
+        - {text: "$\\forall x\\,(x + 1 > x)$", formula: "∀x (x + 1 > x)", answer: "rost"}
+        - {text: "$\\forall x\\,(x^3 \\ge x)$", formula: "∀x (x^3 ≥ x)", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [-2, -1, 0, 1, 2]}
+      feedback:
+        correct: "To'g'ri: $2x > x$ uchun $x = 0$, $x^3 \\ge x$ uchun $x = -2$ kontrmisol."
+        incorrect: "Har bir $\\forall$ uchun sohadan bitta kontrmisol qidiring; topilmasa — rost."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [universal_quantifier, counterexample]
+      prompt: "Butun sonlar sohasida $\\forall n\\,(n^2 \\ge 2n)$ yolg'on. Uning yagona kontrmisolini toping: $n = ?$"
+      answer: 1
+      check: {kind: pred_counterexample, formula: "n^2 ≥ 2n", var: n}
+      feedback:
+        correct: "To'g'ri: $n^2 - 2n = n(n-2) < 0$ faqat $0 < n < 2$ da, butun sonlardan bu yerda faqat $n = 1$: $1 \\ge 2$ yolg'on."
+        incorrect: "$n^2 - 2n = n(n-2)$ qachon manfiy? Shu oraliqdagi butun sonni toping."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [universal_quantifier, counterexample]
+      prompt: "Talaba: „$\\forall x\\,P(x)$ yolg'on ekanini ko'rsatish uchun kamida ikkita kontrmisol kerak.” To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: bitta kontrmisol yetarli — u $P(x)$ ning „barcha $x$ da rost” emasligini ko'rsatadi."
+        incorrect: "1.4.1-jadval: $\\forall x\\,P(x)$ qachon yolg'on?"
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [universal_quantifier, domain]
+      prompt: "$\\forall x\\,(x^3 \\ge x)$ qaysi sohada rost?"
+      options:
+        - {text: "musbat butun sonlar $\\{1, 2, 3, \\dots\\}$", correct: true}
+        - {text: "butun sonlar"}
+        - {text: "haqiqiy sonlar"}
+        - {text: "$[0, 1]$ oraliqdagi haqiqiy sonlar"}
+      feedback:
+        correct: "To'g'ri: $x \\ge 1$ da $x^3 \\ge x$. Butun sonlarda $x = -2$, haqiqiy sonlarda va $[0,1]$ da $x = \\tfrac12$ kontrmisol."
+        incorrect: "Har bir soha uchun kontrmisol qidiring: $x = -2$? $x = \\tfrac12$?"
+  summary: "$\\forall x\\,P(x)$ — sohadagi barcha $x$ uchun $P(x)$. Soha albatta ko'rsatiladi: bir formula turli sohalarda turlicha qiymat oladi. Rad etish uchun bitta kontrmisol yetarli."
+
+M06-SEG-06:
+  objective: "Mavjudlik va yagonalik kvantorlarining qiymatini aniqlash."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.3::Ko’pgina matematik tasdiqlar ma’lum bir xususiyatga"
+    blocks: [M06-L-DEF-1.4.2]
+    paragraphs_after:
+      - "M06-L-1.4.3::$\\exists x P(x)$ tasdig’i ishlatilganda"
+      - "M06-L-1.4.3::$\\exists x P(x)$ tasdig’i yolg’on bo’ladi"
+      - "M06-L-1.4.3::Biz hozircha umumiylik va mavjudlik"
+      - "M06-L-1.4.3::$\\exists! x P(x)$"
+  worked_example: M06-L-EX-1.4-13
+  components: [M06-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [existential_quantifier, uniqueness_quantifier]
+      prompt: "Soha $\\{-2, -1, 0, 1, 2, 3\\}$. Har bir mulohazaning qiymatini aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\exists x\\,(x^2 = 4)$", formula: "∃x (x^2 = 4)", answer: "rost"}
+        - {text: "$\\exists! x\\,(x^2 = 4)$", formula: "∃!x (x^2 = 4)", answer: "yolg'on"}
+        - {text: "$\\exists! x\\,(x^3 = 8)$", formula: "∃!x (x^3 = 8)", answer: "rost"}
+        - {text: "$\\exists x\\,(x = x + 1)$", formula: "∃x (x = x + 1)", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [-2, -1, 0, 1, 2, 3]}
+      feedback:
+        correct: "To'g'ri: $x^2 = 4$ ning ikki yechimi ($\\pm2$) bor — „mavjud” rost, „yagona” yolg'on."
+        incorrect: "$\\exists$ uchun bitta guvoh yetarli; $\\exists!$ uchun aynan bitta element kerak."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [existential_quantifier]
+      prompt: "Soha $\\{1, 2, \\dots, 10\\}$, $P(x)$: „$x^2 - 5x + 6 = 0$”. Sohaning nechta elementi uchun $P(x)$ rost? (Shundan $\\exists x\\,P(x)$ va $\\exists! x\\,P(x)$ qiymatini ham chiqaring.)"
+      answer: 2
+      check: {kind: pred_count, formula: "x^2 - 5x + 6 = 0", var: x, domain: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+      feedback:
+        correct: "To'g'ri: $x = 2$ va $x = 3$. Demak $\\exists x\\,P(x)$ rost, $\\exists! x\\,P(x)$ yolg'on."
+        incorrect: "$x^2 - 5x + 6 = (x-2)(x-3)$."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [existential_quantifier]
+      prompt: "$\\exists x\\,P(x)$ qachon yolg'on?"
+      options:
+        - {text: "Sohadagi har bir $x$ uchun $P(x)$ yolg'on bo'lsa", correct: true}
+        - {text: "Kamida bitta $x$ uchun $P(x)$ yolg'on bo'lsa"}
+        - {text: "Aynan bitta $x$ uchun $P(x)$ rost bo'lsa"}
+        - {text: "$P(x)$ ikki va undan ortiq $x$ da rost bo'lsa"}
+      feedback:
+        correct: "To'g'ri (1.4.1-jadval): rost qiluvchi birorta ham element bo'lmasa."
+        incorrect: "1.4.1-jadvalning ikkinchi qatoriga qarang."
+    - id: E4
+      level: transfer
+      type: true_false
+      requires: [existential_quantifier, domain]
+      prompt: "Soha bo'sh bo'lsa, har qanday $Q(x)$ uchun $\\exists x\\,Q(x)$ yolg'on."
+      answer: true
+      feedback:
+        correct: "To'g'ri: bo'sh sohada guvoh bo'ladigan element yo'q (va aksincha, $\\forall x\\,Q(x)$ rost bo'ladi)."
+        incorrect: "Ma'ruzadagi izohni eslang: bo'sh sohada $Q(x)$ rost bo'ladigan element bormi?"
+  summary: "$\\exists x\\,P(x)$ — kamida bitta $x$ da $P(x)$ rost (guvoh yetarli). $\\exists! x\\,P(x)$ — aynan bitta $x$ da rost; 0 ta yoki $\\ge 2$ ta bo'lsa yolg'on."
+
+M06-SEG-07:
+  objective: "Chekli sohada kvantorni kon'yunksiya va diz'yunksiya bilan almashtirish; kvantorni sikl sifatida ko'rish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.4::Kvantorning sohasi chekli bo’lganda"
+      - "M06-L-1.4.4::Shunga o’xshash tarzda, soha elementlari"
+      - "M06-L-1.4.4::Kvantorning mantiqiy qiymatini aniqlashda"
+  formulas:
+    - {latex: "\\forall x\\,P(x)\\equiv P(x_1)\\wedge P(x_2)\\wedge\\cdots\\wedge P(x_n)", label: "Chekli soha: ∀ — kon'yunksiya"}
+    - {latex: "\\exists x\\,P(x)\\equiv P(x_1)\\vee P(x_2)\\vee\\cdots\\vee P(x_n)", label: "Chekli soha: ∃ — diz'yunksiya"}
+  components: [M06-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: multi
+      requires: [finite_domain, de_morgan]
+      prompt: "$P(x)$ ning sohasi $\\{0, 1, 2, 3, 4\\}$ (1.4-§ mashqlari, 17). Qaysi ifodalar $\\exists x\\,\\neg P(x)$ ga teng? (Barchasini belgilang.)"
+      options:
+        - {text: "$\\neg P(0) \\vee \\neg P(1) \\vee \\neg P(2) \\vee \\neg P(3) \\vee \\neg P(4)$", formula: "¬P(0) ∨ ¬P(1) ∨ ¬P(2) ∨ ¬P(3) ∨ ¬P(4)", correct: true}
+        - {text: "$\\neg P(0) \\wedge \\neg P(1) \\wedge \\neg P(2) \\wedge \\neg P(3) \\wedge \\neg P(4)$", formula: "¬P(0) ∧ ¬P(1) ∧ ¬P(2) ∧ ¬P(3) ∧ ¬P(4)"}
+        - {text: "$\\neg\\bigl(P(0) \\wedge P(1) \\wedge P(2) \\wedge P(3) \\wedge P(4)\\bigr)$", formula: "¬(P(0) ∧ P(1) ∧ P(2) ∧ P(3) ∧ P(4))", correct: true}
+        - {text: "$\\neg\\bigl(P(0) \\vee P(1) \\vee P(2) \\vee P(3) \\vee P(4)\\bigr)$", formula: "¬(P(0) ∨ P(1) ∨ P(2) ∨ P(3) ∨ P(4))"}
+      check: {kind: pred_domain_equiv_options, target: "∃x ¬P(x)", domain: [0, 1, 2, 3, 4]}
+      feedback:
+        correct: "To'g'ri: $\\exists$ — diz'yunksiya; uchinchi ifoda ham unga De Morgan qonuni bo'yicha teng."
+        incorrect: "$\\exists$ diz'yunksiyaga aylanadi. Keyin De Morgan: $\\neg(A \\wedge B) \\equiv \\neg A \\vee \\neg B$."
+    - id: E2
+      level: apply
+      type: classify
+      requires: [finite_domain]
+      prompt: "Soha $\\{1, 2, 3, 4, 5\\}$. Kvantorni kon'yunksiya/diz'yunksiyaga yoyib, qiymatini aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\forall x\\,(x < 6)$", formula: "∀x (x < 6)", answer: "rost"}
+        - {text: "$\\exists x\\,(x^2 = 9)$", formula: "∃x (x^2 = 9)", answer: "rost"}
+        - {text: "$\\forall x\\,(2x > 5)$", formula: "∀x (2x > 5)", answer: "yolg'on"}
+        - {text: "$\\exists x\\,(x > 5)$", formula: "∃x (x > 5)", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [1, 2, 3, 4, 5]}
+      feedback:
+        correct: "To'g'ri: $\\forall$ — beshta mulohazaning kon'yunksiyasi, $\\exists$ — diz'yunksiyasi."
+        incorrect: "Masalan, $\\forall x\\,(2x > 5) \\equiv (2 > 5) \\wedge (4 > 5) \\wedge \\cdots$ — birinchi hadning o'zi yolg'on."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [finite_domain, counterexample]
+      prompt: "Soha $\\{-2, -1, 0, 1, 2\\}$, $P(x)$: „$x^2 < 3$”. $\\forall x\\,P(x)$ ni sikl bilan tekshirganda nechta element kontrmisol bo'ladi?"
+      answer: 2
+      check: {kind: pred_count, formula: "¬(x^2 < 3)", var: x, domain: [-2, -1, 0, 1, 2]}
+      feedback:
+        correct: "To'g'ri: $x = -2$ va $x = 2$ ($4 < 3$ yolg'on). Sikl birinchisida ($x = -2$) to'xtaydi."
+        incorrect: "Har bir element uchun $x^2 < 3$ ni tekshiring."
+  summary: "Chekli sohada $\\forall x\\,P(x) \\equiv P(x_1) \\wedge \\cdots \\wedge P(x_n)$, $\\exists x\\,P(x) \\equiv P(x_1) \\vee \\cdots \\vee P(x_n)$. Dasturda: $\\forall$ — birinchi yolg'onda to'xtaydigan sikl, $\\exists$ — birinchi rostda to'xtaydigan qidiruv."
+
+M06-SEG-08:
+  objective: "Cheklangan kvantorlarni, kvantorlarning ustunligini, bog'langan va erkin o'zgaruvchilarni tushunish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.5::Kvantorning sohasini cheklash uchun"
+      - "M06-L-1.4.5::Shuni ta’kidlash joizki, umumiylik kvantorning cheklanishi"
+      - "M06-L-1.4.6::$\\forall$ va $\\exists$ kvantorlari mulohazalar hisobidagi"
+      - "M06-L-1.4.7::$x$ o’zgaruvchisiga nisbatan kvantor"
+      - "M06-L-1.4.7::Mantiqiy ifodaning kvantor tatbiq etiladigan"
+  worked_example: M06-L-EX-1.4-17
+  blocks_after: [M06-L-EX-1.4-18]
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [restricted_quantifier]
+      prompt: "$\\exists z > 0\\;Q(z)$ qaysi ifodaga teng?"
+      options:
+        - {text: "$\\exists z\\,(z > 0 \\wedge Q(z))$", formula: "∃z (z > 0 ∧ Q(z))", correct: true}
+        - {text: "$\\exists z\\,(z > 0 \\to Q(z))$", formula: "∃z (z > 0 → Q(z))"}
+        - {text: "$\\forall z\\,(z > 0 \\to Q(z))$", formula: "∀z (z > 0 → Q(z))"}
+        - {text: "$\\exists z\\,(Q(z) \\to z > 0)$", formula: "∃z (Q(z) → z > 0)"}
+      check: {kind: pred_equiv_options, target: "∃z>0 Q(z)"}
+      feedback:
+        correct: "To'g'ri: cheklangan $\\exists$ — kon'yunksiya, cheklangan $\\forall$ — implikatsiya."
+        incorrect: "$\\exists z\\,(z > 0 \\to Q(z))$ manfiy $z$ bo'lsa ham rost bo'lib qoladi. Cheklangan $\\exists$ qaysi bog'lovchiga aylanadi?"
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [quantifier_precedence]
+      prompt: "$\\forall x\\,P(x) \\vee Q(x)$ qanday o'qiladi?"
+      options:
+        - {text: "$(\\forall x\\,P(x)) \\vee Q(x)$ — oxirgi $x$ erkin", correct: true}
+        - {text: "$\\forall x\\,(P(x) \\vee Q(x))$"}
+        - {text: "$\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$"}
+        - {text: "bunday yozuv ma'nosiz"}
+      feedback:
+        correct: "To'g'ri: $\\forall$ va $\\exists$ barcha bog'lovchilardan oldin bajariladi (1.4.6)."
+        incorrect: "Kvantorlarning ustunligi bog'lovchilarnikidan yuqori."
+    - id: E3
+      level: apply
+      type: classify
+      requires: [bound_free]
+      prompt: "O'zgaruvchilarni turkumlang."
+      categories: ["bog'langan", "erkin"]
+      items:
+        - {text: "$\\exists x\\,(x + y = 1)$ dagi $x$", answer: "bog'langan"}
+        - {text: "$\\exists x\\,(x + y = 1)$ dagi $y$", answer: "erkin"}
+        - {text: "$\\forall x\\,P(x) \\wedge Q(x)$ dagi oxirgi $x$", answer: "erkin"}
+        - {text: "$\\exists x\\,(P(x) \\wedge Q(x)) \\vee \\forall x\\,R(x)$ dagi barcha $x$", answer: "bog'langan"}
+      feedback:
+        correct: "To'g'ri: o'zgaruvchi o'z kvantorining ta'sir sohasidan tashqarida bo'lsa — erkin."
+        incorrect: "Har bir kvantorning ta'sir sohasi qayerda tugaydi? (18-misol)"
+    - id: E4
+      level: apply
+      type: formula_input
+      requires: [restricted_quantifier, universal_quantifier]
+      prompt: "„Har bir manfiy $x$ uchun $R(x)$” ni yozing (soha — haqiqiy sonlar)."
+      answer: "∀x (x < 0 → R(x))"
+      feedback:
+        correct: "To'g'ri. Qisqa yozuv: $\\forall x < 0\\;R(x)$."
+        incorrect: "Cheklangan $\\forall$ implikatsiyaga aylanadi: $\\forall x\\,(\\text{shart} \\to R(x))$. Masalan: ∀x (x < 0 → R(x))"
+  summary: "$\\forall x < 0\\;P(x) \\equiv \\forall x\\,(x < 0 \\to P(x))$, $\\exists z > 0\\;P(z) \\equiv \\exists z\\,(z > 0 \\wedge P(z))$. Kvantorlar bog'lovchilardan oldin bajariladi. Kvantor ta'sir sohasidagi o'zgaruvchi — bog'langan, qolganlari — erkin."
+
+M06-SEG-09:
+  objective: "Kvantorli ifodalar ekvivalentligini tushunish: ∀ ∧ ustida va ∃ ∨ ustida taqsimlanadi, aksi emas."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.8::1.3-bo’limda biz murakkab mulohazalarning"
+    blocks: [M06-L-DEF-1.4.3]
+  worked_example: M06-L-EX-1.4-19
+  formulas:
+    - {latex: "\\forall x\\,(P(x)\\wedge Q(x))\\equiv\\forall x\\,P(x)\\wedge\\forall x\\,Q(x)", label: "∀ kon'yunksiya ustida (19-misol)", check: {a: "∀x (P(x) ∧ Q(x))", b: "∀x P(x) ∧ ∀x Q(x)"}}
+    - {latex: "\\exists x\\,(P(x)\\vee Q(x))\\equiv\\exists x\\,P(x)\\vee\\exists x\\,Q(x)", label: "∃ diz'yunksiya ustida", check: {a: "∃x (P(x) ∨ Q(x))", b: "∃x P(x) ∨ ∃x Q(x)"}}
+  components: [M06-IC-02]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [quantified_equivalence]
+      prompt: "Juftliklarni turkumlang: ular har qanday $P$, $Q$ va har qanday sohada teng kuchlimi?"
+      categories: ["ekvivalent", "ekvivalent emas"]
+      items:
+        - {text: "$\\exists x\\,(P(x) \\vee Q(x))$ va $\\exists x\\,P(x) \\vee \\exists x\\,Q(x)$", a: "∃x (P(x) ∨ Q(x))", b: "∃x P(x) ∨ ∃x Q(x)", answer: "ekvivalent"}
+        - {text: "$\\exists x\\,(P(x) \\wedge Q(x))$ va $\\exists x\\,P(x) \\wedge \\exists x\\,Q(x)$", a: "∃x (P(x) ∧ Q(x))", b: "∃x P(x) ∧ ∃x Q(x)", answer: "ekvivalent emas"}
+        - {text: "$\\forall x\\,(P(x) \\vee Q(x))$ va $\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$", a: "∀x (P(x) ∨ Q(x))", b: "∀x P(x) ∨ ∀x Q(x)", answer: "ekvivalent emas"}
+        - {text: "$\\forall x\\,\\neg\\neg P(x)$ va $\\forall x\\,P(x)$", a: "∀x ¬¬P(x)", b: "∀x P(x)", answer: "ekvivalent"}
+      check: {kind: pred_equivalence_pairs}
+      feedback:
+        correct: "To'g'ri: $\\forall$ kon'yunksiya ustida, $\\exists$ diz'yunksiya ustida taqsimlanadi; boshqa juftliklar emas."
+        incorrect: "Kontrmisol qidiring: soha $\\{1, 2\\}$, $P$ faqat 1 da, $Q$ faqat 2 da rost."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [quantified_equivalence, counterexample]
+      prompt: "Qaysi holat $\\forall x\\,(P(x) \\vee Q(x))$ va $\\forall x\\,P(x) \\vee \\forall x\\,Q(x)$ teng emasligini ko'rsatadi (chap tomon rost, o'ng tomon yolg'on)?"
+      options:
+        - {text: "Soha $\\{1, 2\\}$, $P$: „juft”, $Q$: „toq”", formula: "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))", domain: [1, 2], defs: {P: {args: [x], def: "(-1)^x = 1"}, Q: {args: [x], def: "(-1)^x = -1"}}, correct: true}
+        - {text: "Soha $\\{2, 4\\}$, $P$: „juft”, $Q$: „toq”", formula: "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))", domain: [2, 4], defs: {P: {args: [x], def: "(-1)^x = 1"}, Q: {args: [x], def: "(-1)^x = -1"}}}
+        - {text: "Soha $\\{1, 2\\}$, $P$: „$x > 0$”, $Q$: „$x > 5$”", formula: "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))", domain: [1, 2], defs: {P: {args: [x], def: "x > 0"}, Q: {args: [x], def: "x > 5"}}}
+        - {text: "Soha $\\{1, 3\\}$, $P$: „juft”, $Q$: „toq”", formula: "∀x (P(x) ∨ Q(x)) ∧ ¬(∀x P(x) ∨ ∀x Q(x))", domain: [1, 3], defs: {P: {args: [x], def: "(-1)^x = 1"}, Q: {args: [x], def: "(-1)^x = -1"}}}
+      check: {kind: pred_true_options}
+      feedback:
+        correct: "To'g'ri: har bir son juft yoki toq, lekin hammasi juft ham, hammasi toq ham emas (S16)."
+        incorrect: "Chap tomon rost bo'lishi, lekin $\\forall x\\,P(x)$ va $\\forall x\\,Q(x)$ ikkalasi ham yolg'on bo'lishi kerak."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [quantified_equivalence]
+      prompt: "Talaba: „$\\exists x\\,(P(x) \\wedge Q(x)) \\equiv \\exists x\\,P(x) \\wedge \\exists x\\,Q(x)$, chunki $\\forall$ uchun ham shunday.” To'g'rimi?"
+      answer: false
+      check: {kind: pred_equivalent, a: "∃x (P(x) ∧ Q(x))", b: "∃x P(x) ∧ ∃x Q(x)"}
+      feedback:
+        correct: "To'g'ri: o'ng tomonda guvohlar turli elementlar bo'lishi mumkin (bir talaba futbol, boshqasi shaxmat o'ynaydi), chap tomonda esa bitta element ikkala xossaga ega."
+        incorrect: "Ikkala xossaga ega bitta element bo'lmasa-chi?"
+  summary: "Ekvivalentlik — istalgan predikatlar va istalgan sohada bir xil qiymat. $\\forall$ kon'yunksiya ustida, $\\exists$ diz'yunksiya ustida taqsimlanadi; $\\forall$ — $\\vee$ ustida va $\\exists$ — $\\wedge$ ustida taqsimlanmaydi."
+
+M06-SEG-10:
+  video_only: true
+  objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-1 topshirig'i predikat va kvantorlarning qiymatiga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M06-SEG-11:
+  objective: "Kvantorlar uchun De Morgan qonunlari bilan kvantorli ifodalarni inkor qilish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.9::Biz ko’pincha kvantorli ifodalarning inkorini"
+      - "M06-L-1.4.9::Ushbu tasdiq umumiylik kvantoridir"
+      - "M06-L-1.4.9::Ushbu misol quyidagi mantiqiy ekvivalentlikni"
+      - "M06-L-1.4.9::Xuddi shuningdek, mavjudlik kvantorning inkori"
+      - "M06-L-1.4.9::Kvantorlar uchun inkor qoidalari"
+    blocks: [M06-L-TAB-1.4.2]
+  worked_example: M06-L-EX-1.4-20
+  formulas:
+    - {latex: "\\neg\\forall x\\,P(x)\\equiv\\exists x\\,\\neg P(x)", label: "De Morgan (∀)", check: {a: "¬∀x P(x)", b: "∃x ¬P(x)"}}
+    - {latex: "\\neg\\exists x\\,P(x)\\equiv\\forall x\\,\\neg P(x)", label: "De Morgan (∃)", check: {a: "¬∃x P(x)", b: "∀x ¬P(x)"}}
+  components: [M06-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [quantifier_de_morgan]
+      prompt: "$\\neg\\exists x\\,(x^2 < 0)$ ni inkor belgisi kvantor oldida turmaydigan shaklda yozing."
+      formula: "¬∃x (x^2 < 0)"
+      answer: "∀x (x^2 ≥ 0)"
+      form: neg_atoms
+      feedback:
+        correct: "To'g'ri: $\\neg\\exists \\to \\forall\\neg$, so'ng $\\neg(x^2 < 0) \\equiv x^2 \\ge 0$."
+        incorrect: "Avval kvantorni almashtiring ($\\neg\\exists x \\equiv \\forall x\\,\\neg$), so'ng tengsizlikni inkor qiling. Masalan: ∀x (x^2 ≥ 0)"
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [quantifier_de_morgan, de_morgan]
+      prompt: "$\\neg\\forall x\\,(P(x) \\vee Q(x))$ ni inkor faqat predikatlar oldida turadigan shaklda yozing."
+      formula: "¬∀x (P(x) ∨ Q(x))"
+      answer: "∃x (¬P(x) ∧ ¬Q(x))"
+      form: neg_atoms
+      feedback:
+        correct: "To'g'ri: $\\exists x\\,\\neg(P(x) \\vee Q(x)) \\equiv \\exists x\\,(\\neg P(x) \\wedge \\neg Q(x))$."
+        incorrect: "Ikki qadam: kvantor uchun De Morgan, keyin diz'yunksiya uchun De Morgan."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [quantifier_de_morgan]
+      prompt: "„Guruhdagi har bir talaba darsga keldi” ning inkori qaysi?"
+      options:
+        - {text: "„Guruhda darsga kelmagan kamida bitta talaba bor”", correct: true}
+        - {text: "„Guruhdagi hech bir talaba darsga kelmadi”"}
+        - {text: "„Guruhdagi ba'zi talabalar darsga keldi”"}
+        - {text: "„Guruhdagi har bir talaba darsga kelmadi”"}
+      feedback:
+        correct: "To'g'ri: $\\neg\\forall x\\,K(x) \\equiv \\exists x\\,\\neg K(x)$."
+        incorrect: "„Hech kim kelmadi” — $\\forall x\\,\\neg K(x)$, bu inkordan kuchliroq. Inkor uchun bitta kelmagan talaba yetarli."
+    - id: E4
+      level: transfer
+      type: formula_input
+      requires: [quantifier_de_morgan, implication]
+      prompt: "$\\neg\\exists x\\,(P(x) \\wedge \\neg Q(x))$ ga teng va inkor belgisi umuman qatnashmaydigan ifodani yozing."
+      formula: "¬∃x (P(x) ∧ ¬Q(x))"
+      answer: "∀x (P(x) → Q(x))"
+      forbid_ops: [not]
+      feedback:
+        correct: "To'g'ri: $\\forall x\\,(\\neg P(x) \\vee Q(x)) \\equiv \\forall x\\,(P(x) \\to Q(x))$."
+        incorrect: "De Morgan bilan $\\forall x\\,(\\neg P(x) \\vee Q(x))$ ni oling; $\\neg p \\vee q$ qaysi bog'lovchiga teng?"
+  summary: "$\\neg\\forall x\\,P(x) \\equiv \\exists x\\,\\neg P(x)$, $\\neg\\exists x\\,P(x) \\equiv \\forall x\\,\\neg P(x)$. Chekli sohada bu oddiy De Morgan qonunlari. Inkorni qadamma-qadam ichkariga kiriting."
+
+M06-SEG-12:
+  objective: "Tabiiy tildagi gaplarni kvantorli ifodalarga tarjima qilish: ∀ bilan →, ∃ bilan ∧."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.10::Ingliz tilidagi (yoki boshqa tabiiy tillardagi)"
+      - "M06-L-1.4.10::Biroq, boshqa to’g’ri yondashuvlar ham mavjud"
+      - "M06-L-1.4.10::Agar $S(x)$ predikati $x$ shaxsning"
+      - "M06-L-1.4.10::23-misolda biz bir xil mulohazani"
+  components: [M06-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [quantified_translation]
+      prompt: "Soha — barcha odamlar; $T(x)$: „$x$ talaba”, $K(x)$: „$x$ kutubxonaga a'zo”. „Har bir talaba kutubxonaga a'zo” ni yozing."
+      answer: "∀x (T(x) → K(x))"
+      feedback:
+        correct: "To'g'ri: $\\forall$ bilan implikatsiya."
+        incorrect: "$\\forall x\\,(T(x) \\wedge K(x))$ „hamma odamlar talaba va a'zo” degani. Masalan: ∀x (T(x) → K(x))"
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [quantified_translation]
+      prompt: "Xuddi shu predikatlar bilan: „Ba'zi talabalar kutubxonaga a'zo emas.”"
+      answer: "∃x (T(x) ∧ ¬K(x))"
+      feedback:
+        correct: "To'g'ri: $\\exists$ bilan kon'yunksiya."
+        incorrect: "Shunday $x$ bor: u talaba VA a'zo emas."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [quantified_translation, implication]
+      prompt: "„Kutubxonaga a'zo talaba bor” ni talaba $\\exists x\\,(T(x) \\to K(x))$ deb yozdi. Nima uchun bu xato?"
+      options:
+        - {text: "Talaba bo'lmagan bitta odam bo'lsa ham formula rost bo'lib qoladi", correct: true}
+        - {text: "$\\exists$ bilan implikatsiya yozish taqiqlangan, formula ma'nosiz"}
+        - {text: "Formula hech qachon rost bo'lmaydi"}
+        - {text: "Xato yo'q, bu to'g'ri tarjima"}
+      feedback:
+        correct: "To'g'ri: $T(x)$ yolg'on bo'lgan $x$ uchun $T(x) \\to K(x)$ rost — guvoh topiladi (S22)."
+        incorrect: "Talaba bo'lmagan odam $x$ uchun $T(x) \\to K(x)$ qiymati qanday?"
+    - id: E4
+      level: apply
+      type: formula_input
+      requires: [quantified_translation]
+      prompt: "1.4-§ mashqlari, 9: soha — maktab talabalari; $P(x)$: „$x$ rus tilida gapira oladi”, $Q(x)$: „$x$ C++ ni biladi”. „Maktabingizda rus tilida gapira oladigan va C++ ni biladigan talaba mavjud.”"
+      answer: "∃x (P(x) ∧ Q(x))"
+      feedback:
+        correct: "To'g'ri."
+        incorrect: "Bitta talaba ikkala xossaga ham ega: $\\exists x\\,(\\ldots \\wedge \\ldots)$."
+  summary: "Soha cheklanmagan bo'lsa: „har bir $S$ — $C$” → $\\forall x\\,(S(x) \\to C(x))$; „ba'zi $S$ — $M$” → $\\exists x\\,(S(x) \\wedge M(x))$. $\\forall$ bilan $\\wedge$ va $\\exists$ bilan $\\to$ — tipik xatolar."
+
+M06-SEG-13:
+  objective: "Tizim spetsifikatsiyalarini va Lewis Carroll argumentlarini kvantorlar bilan yozish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.12::Lewis Carroll (asl ismi C. L. Dodgson"
+      - "M06-L-1.4.12::Charles Lutwidge Dodgson adabiy asarlarida"
+    blocks: [M06-L-EX-1.4-25]
+  worked_example: M06-L-EX-1.4-27
+  slides_note: "Lewis Carroll portreti (S24) fayli manbada yo'q — slaydda ramka chiqadi (math_notes M06-GAP-01)."
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [quantified_spec, quantifier_de_morgan]
+      prompt: "„Hech bir katta qush asal bilan oziqlanmaydi” ($Q$: katta qush, $R$: asal bilan oziqlanadi) qaysi ifodaga teng?"
+      options:
+        - {text: "$\\forall x\\,(Q(x) \\to \\neg R(x))$", formula: "∀x (Q(x) → ¬R(x))", correct: true}
+        - {text: "$\\forall x\\,(\\neg Q(x) \\to R(x))$", formula: "∀x (¬Q(x) → R(x))"}
+        - {text: "$\\exists x\\,(Q(x) \\wedge \\neg R(x))$", formula: "∃x (Q(x) ∧ ¬R(x))"}
+        - {text: "$\\neg\\forall x\\,(Q(x) \\to R(x))$", formula: "¬∀x (Q(x) → R(x))"}
+      check: {kind: pred_equiv_options, target: "¬∃x (Q(x) ∧ R(x))"}
+      feedback:
+        correct: "To'g'ri: $\\neg\\exists x\\,(Q \\wedge R) \\equiv \\forall x\\,(\\neg Q \\vee \\neg R) \\equiv \\forall x\\,(Q \\to \\neg R)$."
+        incorrect: "27-misol: $\\neg\\exists x\\,(Q(x) \\wedge R(x))$ ni De Morgan bilan o'zgartiring."
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [quantified_spec]
+      prompt: "Soha — barcha hayvonlar; $M(x)$: „$x$ mushuk”, $B(x)$: „$x$ baliq yeydi”. „Ba'zi mushuklar baliq yemaydi” ni yozing."
+      answer: "∃x (M(x) ∧ ¬B(x))"
+      feedback:
+        correct: "To'g'ri. 26-misoldagi „Ba'zi sherlar qahva ichmaydi” bilan bir xil shakl."
+        incorrect: "$\\exists x\\,(M(x) \\to \\neg B(x))$ mushuk bo'lmagan hayvon uchun ham rost — 26-misol eslatmasi."
+    - id: E3
+      level: transfer
+      type: formula_input
+      requires: [quantified_spec]
+      prompt: "Spetsifikatsiya: „Hech bir bloklangan foydalanuvchi faol emas.” Soha — foydalanuvchilar; $B(u)$: „$u$ bloklangan”, $A(u)$: „$u$ faol”."
+      answer: "¬∃u (B(u) ∧ A(u))"
+      feedback:
+        correct: "To'g'ri (teng kuchli shakl: $\\forall u\\,(B(u) \\to \\neg A(u))$)."
+        incorrect: "„Hech bir … emas” — $\\neg\\exists$ yoki $\\forall \\ldots \\to \\neg$."
+  summary: "Spetsifikatsiyalar ko'pincha „har bir … ” ($\\forall\\,\\to$) va „kamida bitta … ” ($\\exists\\,\\wedge$) shaklida. „Hech bir $Q$ — $R$ emas” = $\\neg\\exists x\\,(Q \\wedge R) \\equiv \\forall x\\,(Q \\to \\neg R)$."
+
+M06-SEG-14:
+  video_only: true
+  objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-2 topshirig'i kvantorli ifodalarning inkori va tarjimasiga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M06-SEG-15:
+  objective: "Ichma-ich kvantorlarni o'qish va ularni ichma-ich sikl sifatida tekshirish."
+  theory:
+    paragraphs:
+      - "M06-L-1.5.1::1.4-bo‘limda biz mavjudlik kvantori"
+      - "M06-L-1.5.1::E’tibor bering, kvantorning ta’sir doirasidagi"
+      - "M06-L-1.5.2::Bir nechta o‘zgaruvchili kvantorlar bilan"
+      - "M06-L-1.5.2::Agar biror o‘zgaruvchining sohasi cheksiz"
+  worked_example: M06-L-EX-1.5-02
+  components: [M06-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [nested_quantifier]
+      prompt: "$x$ va $y$ ning sohasi $\\{0, 1, 2\\}$. Qiymatlarni aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\forall x\\,\\exists y\\,(x \\le y)$", formula: "∀x∃y (x ≤ y)", answer: "rost"}
+        - {text: "$\\exists y\\,\\forall x\\,(x \\le y)$", formula: "∃y∀x (x ≤ y)", answer: "rost"}
+        - {text: "$\\forall x\\,\\exists y\\,(x < y)$", formula: "∀x∃y (x < y)", answer: "yolg'on"}
+        - {text: "$\\exists x\\,\\forall y\\,(x \\le y)$", formula: "∃x∀y (x ≤ y)", answer: "rost"}
+      check: {kind: pred_values, domain: [0, 1, 2]}
+      feedback:
+        correct: "To'g'ri: $y = 2$ — eng katta element, $x = 0$ — eng kichik; $x = 2$ uchun $x < y$ bo'ladigan $y$ yo'q."
+        incorrect: "Jadval tuzing: qator — $x$, ustun — $y$. $\\forall x\\exists y$ — har bir qatorda T bormi?"
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [nested_quantifier]
+      prompt: "$\\forall x\\,\\forall y\\,((x < 0) \\wedge (y < 0) \\to (xy > 0))$ (soha — haqiqiy sonlar) so'z bilan qanday aytiladi?"
+      options:
+        - {text: "Ikki manfiy sonning ko'paytmasi musbat", correct: true}
+        - {text: "Shunday ikki manfiy son borki, ko'paytmasi musbat"}
+        - {text: "Ko'paytmasi musbat bo'lgan sonlar manfiy"}
+        - {text: "Manfiy va musbat sonning ko'paytmasi manfiy"}
+      feedback:
+        correct: "To'g'ri (2-misolga o'xshash): ikki $\\forall$ — „har qanday ikki”."
+        incorrect: "Kvantorlarni ($\\forall\\forall$) va implikatsiyaning shartini o'qing."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [nested_quantifier]
+      prompt: "Soha $\\{1, 2, 3\\}$. $Q(x) = \\exists y\\,(x + y = 4)$ — sohaning nechta $x$ elementi uchun rost?"
+      answer: 3
+      check: {kind: pred_count, formula: "∃y (x + y = 4)", var: x, domain: [1, 2, 3]}
+      feedback:
+        correct: "To'g'ri: $x = 1, 2, 3$ uchun mos ravishda $y = 3, 2, 1$. Demak $\\forall x\\,\\exists y\\,(x + y = 4)$ bu sohada rost."
+        incorrect: "Har bir $x$ uchun $y = 4 - x$ sohada bormi?"
+  summary: "$\\forall x\\,\\exists y\\,P(x,y)$ — $\\forall x\\,Q(x)$, bunda $Q(x) = \\exists y\\,P(x,y)$. Tekshirish — ichma-ich sikl: tashqi sikl $x$ bo'yicha, ichki sikl $y$ bo'yicha."
+
+M06-SEG-16:
+  objective: "Kvantorlar tartibining ma'noga ta'sirini tushunish."
+  theory:
+    paragraphs:
+      - "M06-L-1.5.3::Ko‘plab matematik mulohazalar bir nechta"
+      - "M06-L-1.5.3::Bu misol shuni ko‘rsatadiki: agar"
+      - "M06-L-1.5.3::Misol 4 shuni ko‘rsatadiki"
+      - "M06-L-1.5.3::Boshqacha aytganda, ikkinchi holatda"
+    blocks: [M06-L-TAB-1.5.1]
+  worked_example: M06-L-EX-1.5-03
+  components: [M06-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [quantifier_order]
+      prompt: "Qaysi biri har qanday $P$ va har qanday sohada rost?"
+      options:
+        - {text: "$\\exists y\\,\\forall x\\,P(x,y) \\to \\forall x\\,\\exists y\\,P(x,y)$", formula: "∃y∀x P(x,y) → ∀x∃y P(x,y)", correct: true}
+        - {text: "$\\forall x\\,\\exists y\\,P(x,y) \\to \\exists y\\,\\forall x\\,P(x,y)$", formula: "∀x∃y P(x,y) → ∃y∀x P(x,y)"}
+        - {text: "$\\forall x\\,\\exists y\\,P(x,y) \\leftrightarrow \\exists y\\,\\forall x\\,P(x,y)$", formula: "∀x∃y P(x,y) ↔ ∃y∀x P(x,y)"}
+        - {text: "$\\exists x\\,\\forall y\\,P(x,y) \\leftrightarrow \\forall y\\,\\exists x\\,P(x,y)$", formula: "∃x∀y P(x,y) ↔ ∀y∃x P(x,y)"}
+      check: {kind: pred_equiv_options, target: "T"}
+      feedback:
+        correct: "To'g'ri: hamma $x$ ga yaraydigan bitta $y$ bo'lsa, u har bir $x$ uchun ham yaraydi. Teskarisi har doim emas."
+        incorrect: "Kuchliroq shart: $y$ hamma $x$ uchun bir xil ($\\exists y\\forall x$). Qaysi tomonga xulosa chiqarish mumkin?"
+    - id: E2
+      level: apply
+      type: classify
+      requires: [quantifier_order]
+      prompt: "Soha $\\{1, 2, 3\\}$, $P(x, y)$: „$x + y = 4$”. Qiymatlarni aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\forall x\\,\\exists y\\,P(x,y)$", formula: "∀x∃y (x + y = 4)", answer: "rost"}
+        - {text: "$\\exists y\\,\\forall x\\,P(x,y)$", formula: "∃y∀x (x + y = 4)", answer: "yolg'on"}
+        - {text: "$\\exists x\\,\\exists y\\,P(x,y)$", formula: "∃x∃y (x + y = 4)", answer: "rost"}
+        - {text: "$\\forall x\\,\\forall y\\,P(x,y)$", formula: "∀x∀y (x + y = 4)", answer: "yolg'on"}
+      check: {kind: pred_values, domain: [1, 2, 3]}
+      feedback:
+        correct: "To'g'ri: har bir $x$ ga o'z $y = 4 - x$ si bor, lekin hamma $x$ ga yaraydigan bitta $y$ yo'q."
+        incorrect: "1.5.1-jadval: $\\forall x\\exists y$ — har bir qatorda T; $\\exists y\\forall x$ — butunlay T bo'lgan ustun."
+    - id: E3
+      level: apply
+      type: true_false
+      requires: [quantifier_order]
+      prompt: "Butun sonlar sohasida $\\forall x\\,\\exists y\\,(x + y = 1)$ rost."
+      answer: true
+      feedback:
+        correct: "To'g'ri: har bir $x$ uchun $y = 1 - x$ butun son."
+        incorrect: "Berilgan $x$ uchun $y$ ni $x$ orqali ifodalang."
+    - id: E4
+      level: error_analysis
+      type: true_false
+      requires: [quantifier_order]
+      prompt: "Talaba: „$\\forall x\\,\\exists y\\,P(x,y)$ va $\\exists y\\,\\forall x\\,P(x,y)$ bir xil — faqat kvantorlar joyi almashgan.” To'g'rimi?"
+      answer: false
+      check: {kind: pred_equivalent, a: "∀x∃y P(x,y)", b: "∃y∀x P(x,y)"}
+      feedback:
+        correct: "To'g'ri: birinchisida $y$ $x$ ga bog'liq bo'lishi mumkin, ikkinchisida — yo'q. Turli kvantorlar tartibi ma'noni o'zgartiradi."
+        incorrect: "4-misolni eslang: $x + y = 0$ uchun bu ikki mulohazaning qiymati turlicha."
+  summary: "Bir xil kvantorlar ($\\forall\\forall$ yoki $\\exists\\exists$) tartibi ahamiyatsiz. Turli kvantorlarda tartib muhim: $\\exists y\\forall x\\,P \\Rightarrow \\forall x\\exists y\\,P$, teskarisi har doim emas."
+
+M06-SEG-17:
+  objective: "Matematik gaplarni ichma-ich kvantorli ifodalarga tarjima qilish."
+  theory:
+    paragraphs:
+      - "M06-L-1.5.4::Tabiiy tilda ifodalangan matematik"
+    blocks: [M06-L-EX-1.5-06]
+  worked_example: M06-L-EX-1.5-07
+  blocks_after: [M06-L-EX-1.5-08]
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [nested_math_translation]
+      prompt: "„Ikki manfiy haqiqiy sonning yig'indisi manfiy” ni yozing (soha — haqiqiy sonlar, $x$ va $y$ dan foydalaning)."
+      answer: "∀x∀y ((x < 0) ∧ (y < 0) → (x + y < 0))"
+      feedback:
+        correct: "To'g'ri: 6-misol bilan bir xil shakl."
+        incorrect: "Yashirin kvantorlar: „har qanday ikki son uchun, agar … bo'lsa, …”. Masalan: ∀x∀y ((x < 0) ∧ (y < 0) → (x + y < 0))"
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [nested_math_translation, restricted_quantifier]
+      prompt: "„Har bir musbat haqiqiy sonning kvadrat ildizi bor” (soha — haqiqiy sonlar) qaysi ifoda?"
+      options:
+        - {text: "$\\forall x\\,(x > 0 \\to \\exists y\\,(y^2 = x))$", correct: true}
+        - {text: "$\\exists y\\,\\forall x\\,(x > 0 \\to y^2 = x)$"}
+        - {text: "$\\forall x\\,\\exists y\\,(x > 0 \\wedge y^2 = x)$"}
+        - {text: "$\\exists x\\,(x > 0 \\wedge \\exists y\\,(y^2 = x))$"}
+      feedback:
+        correct: "To'g'ri: 7-misoldagi kabi — $\\forall$ bilan implikatsiya, ildiz $y$ esa $x$ ga bog'liq."
+        incorrect: "Uchinchi variant manfiy $x$ da yolg'on; ikkinchisida bitta $y$ hamma $x$ ga ildiz bo'lishi kerak."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [nested_math_translation, quantifier_order]
+      prompt: "Limit ta'rifida $\\forall\\varepsilon > 0\\;\\exists\\delta > 0$ o'rniga $\\exists\\delta > 0\\;\\forall\\varepsilon > 0$ yozilsa nima o'zgaradi?"
+      options:
+        - {text: "$\\delta$ endi $\\varepsilon$ ga bog'liq bo'lmaydi — bitta $\\delta$ barcha $\\varepsilon$ uchun yaroqli bo'lishi kerak: bu boshqa (xato) ta'rif", correct: true}
+        - {text: "Hech narsa: kvantorlar tartibi ahamiyatsiz"}
+        - {text: "Ta'rif kuchsizroq bo'ladi"}
+        - {text: "$x$ ning sohasi o'zgaradi"}
+      feedback:
+        correct: "To'g'ri (S31): avval $\\varepsilon$, keyin unga bog'liq $\\delta$."
+        incorrect: "Turli kvantorlar tartibini almashtirish ma'noni o'zgartiradi (S29)."
+  summary: "Tarjima: avval yashirin kvantorlar va sohani ochiq yozing („har qanday ikki son uchun …”), keyin o'zgaruvchilarni kiriting. Cheklangan kvantorlar: $\\forall\\varepsilon > 0\\;\\exists\\delta > 0\\;\\forall x\\,(\\ldots)$."
+
+M06-SEG-18:
+  objective: "Ichma-ich kvantorli ifodalarni tabiiy tilga va tabiiy tildan ifodalarga tarjima qilish."
+  theory:
+    paragraphs:
+      - "M06-L-1.5.5::Ichma-ich kvantorlar qatnashgan mantiqiy ifodalarni"
+    blocks: [M06-L-EX-1.5-10, M06-L-EX-1.5-11, M06-L-EX-1.5-13]
+  worked_example: M06-L-EX-1.5-09
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [nested_translation]
+      prompt: "$F(x, y)$: „$x$ va $y$ do'st”, soha — maktab talabalari. $\\forall x\\,\\exists y\\,F(x, y)$ nimani bildiradi?"
+      options:
+        - {text: "Har bir talabaning kamida bitta do'sti bor", correct: true}
+        - {text: "Hammaning do'sti bo'lgan talaba bor"}
+        - {text: "Hamma talabalar o'zaro do'st"}
+        - {text: "Kamida ikki talaba do'st"}
+      feedback:
+        correct: "To'g'ri: har bir $x$ uchun o'z $y$ si."
+        incorrect: "Tashqi kvantor — $\\forall x$, ichkisi — $\\exists y$: „har bir … uchun shunday … bor”."
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [nested_translation]
+      prompt: "Soha — barcha odamlar; $L(x, y)$: „$x$ $y$ ni hurmat qiladi”. „Hamma hurmat qiladigan odam bor” ni yozing."
+      answer: "∃y∀x L(x, y)"
+      feedback:
+        correct: "To'g'ri: bitta $y$, uni barcha $x$ hurmat qiladi."
+        incorrect: "Avval „odam bor” ($\\exists y$), keyin „hamma uni hurmat qiladi” ($\\forall x\\,L(x, y)$)."
+    - id: E3
+      level: apply
+      type: formula_input
+      requires: [nested_translation]
+      prompt: "Xuddi shu $L$ bilan: „Har kimni hurmat qiladigan odam bor.”"
+      answer: "∃x∀y L(x, y)"
+      feedback:
+        correct: "To'g'ri: endi bitta $x$ barcha $y$ ni hurmat qiladi — argumentlar o'rni muhim."
+        incorrect: "Kim hurmat qiladi (birinchi argument) va kimni (ikkinchi argument)?"
+    - id: E4
+      level: error_analysis
+      type: true_false
+      requires: [nested_translation, quantifier_order]
+      prompt: "„Hamma hurmat qiladigan odam bor” ni talaba $\\forall x\\,\\exists y\\,L(x, y)$ deb yozdi. Bu to'g'ri tarjimami?"
+      answer: false
+      check: {kind: pred_equivalent, a: "∀x∃y L(x, y)", b: "∃y∀x L(x, y)"}
+      feedback:
+        correct: "To'g'ri: $\\forall x\\,\\exists y\\,L(x, y)$ — „har kim kimnidir hurmat qiladi”; hurmat qilinadiganlar turli odamlar bo'lishi mumkin."
+        incorrect: "Kvantorlar tartibini o'qing: har bir $x$ uchun o'z $y$ si — bu boshqa gap."
+  summary: "Tarjimada avval predikatlarni so'zma-so'z o'qing, keyin tabiiy gapga ixchamlang. Kvantorlar tartibi va predikat argumentlarining o'rni ma'noni belgilaydi."
+
+M06-SEG-19:
+  objective: "Ichma-ich kvantorli ifodalarni inkor qilish."
+  theory: {}
+  slides_note: "Ichma-ich kvantorlarning inkori (S34) faqat slaydda: ma'ruzada (1.5.1 da va'da qilingan) alohida band yo'q — math_notes M06-GAP-02."
+  formulas:
+    - {latex: "\\neg\\forall x\\,\\exists y\\,(xy=1)\\equiv\\exists x\\,\\forall y\\,(xy\\ne1)", label: "S34", check: {a: "¬∀x∃y (xy = 1)", b: "∃x∀y (xy ≠ 1)"}}
+    - {latex: "\\neg\\exists w\\,\\forall a\\,\\exists f\\,(P(w,f)\\wedge Q(f,a))\\equiv\\forall w\\,\\exists a\\,\\forall f\\,\\neg(P(w,f)\\wedge Q(f,a))", label: "S34: aviakompaniyalar", check: {a: "¬∃w∀a∃f (P(w,f) ∧ Q(f,a))", b: "∀w∃a∀f ¬(P(w,f) ∧ Q(f,a))"}}
+  components: [M06-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [nested_negation]
+      prompt: "$\\neg\\exists x\\,\\forall y\\,(x + y > 0)$ ni inkor belgisi umuman qatnashmaydigan shaklda yozing."
+      formula: "¬∃x∀y (x + y > 0)"
+      answer: "∀x∃y (x + y ≤ 0)"
+      form: neg_atoms
+      feedback:
+        correct: "To'g'ri: har bir kvantor almashadi, oxirida $\\neg(x + y > 0) \\equiv x + y \\le 0$."
+        incorrect: "Inkorni chapdan o'ngga o'tkazing: $\\neg\\exists \\to \\forall\\neg$, $\\neg\\forall \\to \\exists\\neg$."
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [nested_negation, de_morgan]
+      prompt: "$\\neg\\forall x\\,\\exists y\\,(P(x, y) \\wedge Q(y))$ ni inkor faqat predikatlar oldida turadigan shaklda yozing."
+      formula: "¬∀x∃y (P(x, y) ∧ Q(y))"
+      answer: "∃x∀y (¬P(x, y) ∨ ¬Q(y))"
+      form: neg_atoms
+      feedback:
+        correct: "To'g'ri: $\\exists x\\,\\forall y\\,\\neg(P \\wedge Q)$, so'ng De Morgan."
+        incorrect: "Ikkala kvantorni ham almashtiring, keyin kon'yunksiyaning inkori."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [nested_negation]
+      prompt: "$\\neg\\exists x\\,\\forall y\\,\\exists z\\,P(x, y, z)$ ga qaysi ifoda teng?"
+      options:
+        - {text: "$\\forall x\\,\\exists y\\,\\forall z\\,\\neg P(x, y, z)$", formula: "∀x∃y∀z ¬P(x, y, z)", correct: true}
+        - {text: "$\\forall x\\,\\forall y\\,\\exists z\\,\\neg P(x, y, z)$", formula: "∀x∀y∃z ¬P(x, y, z)"}
+        - {text: "$\\exists x\\,\\exists y\\,\\forall z\\,\\neg P(x, y, z)$", formula: "∃x∃y∀z ¬P(x, y, z)"}
+        - {text: "$\\forall x\\,\\exists y\\,\\forall z\\,P(x, y, z)$", formula: "∀x∃y∀z P(x, y, z)"}
+      check: {kind: pred_equiv_options, target: "¬∃x∀y∃z P(x, y, z)"}
+      feedback:
+        correct: "To'g'ri: uchala kvantor almashadi, inkor predikat oldiga keladi."
+        incorrect: "Tipik xato — faqat birinchi kvantorni almashtirish. Har bir kvantor $\\forall \\leftrightarrow \\exists$."
+  summary: "Ichma-ich kvantorlarda inkorni ichkariga o'tkazganda har bir kvantor almashadi ($\\forall \\leftrightarrow \\exists$), oxirida inkor predikat oldida turadi."
+
+M06-SEG-20:
+  video_only: true
+  objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-3 topshirig'i ichma-ich kvantorlarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M06-SEG-21:
+  objective: "Prolog faktlari, qoidalari va so'rovlarini predikatlar mantiqi orqali tushunish."
+  theory:
+    paragraphs:
+      - "M06-L-1.4.13::Dasturlash tillarining muhim turlaridan biri"
+      - "M06-L-1.4.13::Prolog dasturlari mulohazalardan"
+  worked_example: M06-L-EX-1.4-28
+  components: []
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [logic_programming]
+      prompt: "28-misoldagi dastur uchun `?teaches(X,kevin)` so'roviga Prolog nima javob beradi?"
+      options:
+        - {text: "chan", correct: true}
+        - {text: "patel"}
+        - {text: "chan, grossman"}
+        - {text: "no"}
+      feedback:
+        correct: "To'g'ri: kevin faqat math273 ga yozilgan, uni chan o'qitadi."
+        incorrect: "`teaches(P,S) :- instructor(P,C), enrolled(S,C)`: kevin qaysi kursga yozilgan?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [logic_programming]
+      prompt: "Shu dasturda `?enrolled(X,cs301)` so'roviga nechta javob qaytadi?"
+      answer: 2
+      feedback:
+        correct: "To'g'ri: juana va kiko."
+        incorrect: "Faktlar ro'yxatida `enrolled(…,cs301)` nechta?"
+    - id: E3
+      level: transfer
+      type: formula_input
+      requires: [logic_programming, nested_quantifier]
+      prompt: "Prolog qoidasini predikatlar mantiqida yozing: $I(p, c)$ — instructor, $E(s, c)$ — enrolled, $T(p, s)$ — teaches. Har qanday $p$, $s$ uchun: agar shunday kurs $c$ bo'lsaki, $p$ uni o'qitsa va $s$ unga yozilgan bo'lsa, $p$ $s$ ga dars beradi."
+      answer: "∀p∀s (∃c (I(p, c) ∧ E(s, c)) → T(p, s))"
+      feedback:
+        correct: "To'g'ri. Teng kuchli shakl: $\\forall p\\,\\forall s\\,\\forall c\\,((I(p,c) \\wedge E(s,c)) \\to T(p,s))$."
+        incorrect: "Qoidaning tanasi — „shunday $c$ bor” ($\\exists c$, vergul — $\\wedge$), boshi — $T(p, s)$; qoida — implikatsiya."
+  summary: "Prolog dasturi = faktlar + qoidalar. Qoida `teaches(P,S) :- instructor(P,C), enrolled(S,C)` — $\\forall p\\,\\forall s\\,(\\exists c\\,(I(p,c) \\wedge E(s,c)) \\to T(p,s))$; vergul — $\\wedge$, nuqtali vergul — $\\vee$."
+
+M06-SEG-22:
+  objective: "Axborot tizimi (LMS) qoidalarini predikatlar va kvantorlar bilan formallashtirish va tahlil qilish."
+  theory: {}
+  slides_note: "Amaliy keys (S39–S40) faqat slaydda: ma'ruzada mos band yo'q."
+  components: [M06-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [lms_rules, quantified_translation]
+      prompt: "$S(x)$: „$x$ talaba”, $P(x)$: „$x$ professor”. „Hech kim ham talaba, ham professor emas” ni yozing."
+      answer: "¬∃x (S(x) ∧ P(x))"
+      feedback:
+        correct: "To'g'ri (S39 dagi shakllar: $\\forall x\\,\\neg(S(x) \\wedge P(x)) \\equiv \\forall x\\,(S(x) \\to \\neg P(x))$)."
+        incorrect: "„Hech kim … emas” — $\\neg\\exists$."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [lms_rules, quantifier_de_morgan]
+      prompt: "„Faol bo'lmagan professor dars bera olmaydi”: $\\neg\\exists x\\,\\exists y\\,(P(x) \\wedge \\neg A(x) \\wedge C(y) \\wedge T(x, y))$. Uning $\\forall$ ko'rinishi qaysi?"
+      options:
+        - {text: "$\\forall x\\,\\forall y\\,((P(x) \\wedge C(y) \\wedge T(x, y)) \\to A(x))$", formula: "∀x∀y ((P(x) ∧ C(y) ∧ T(x, y)) → A(x))", correct: true}
+        - {text: "$\\forall x\\,\\forall y\\,((P(x) \\wedge A(x)) \\to T(x, y))$", formula: "∀x∀y ((P(x) ∧ A(x)) → T(x, y))"}
+        - {text: "$\\forall x\\,\\exists y\\,((P(x) \\wedge C(y) \\wedge T(x, y)) \\to A(x))$", formula: "∀x∃y ((P(x) ∧ C(y) ∧ T(x, y)) → A(x))"}
+        - {text: "$\\forall x\\,\\forall y\\,(T(x, y) \\to \\neg A(x))$", formula: "∀x∀y (T(x, y) → ¬A(x))"}
+      check: {kind: pred_equiv_options, target: "¬∃x∃y (P(x) ∧ ¬A(x) ∧ C(y) ∧ T(x, y))"}
+      feedback:
+        correct: "To'g'ri (S40, 3-vazifa): $\\neg\\exists\\exists \\to \\forall\\forall\\neg$, so'ng $\\neg(a \\wedge \\neg b) \\equiv a \\to b$."
+        incorrect: "Inkorni ichkariga kiriting va $\\neg(X \\wedge \\neg A) \\equiv X \\to A$ dan foydalaning."
+    - id: E3
+      level: transfer
+      type: formula_input
+      requires: [lms_rules, nested_quantifier]
+      prompt: "$C(y)$: „$y$ kurs”, $S(x)$: „$x$ talaba”, $R(x, y)$: „$x$ $y$ ga yozilgan”. „Hech kim yozilmagan kurs bor” ni yozing."
+      answer: "∃y (C(y) ∧ ¬∃x (S(x) ∧ R(x, y)))"
+      feedback:
+        correct: "To'g'ri (S40, 2-vazifa; teng kuchli: $\\exists y\\,(C(y) \\wedge \\forall x\\,(S(x) \\to \\neg R(x, y)))$)."
+        incorrect: "Shunday kurs $y$ bor: u kurs VA unga yozilgan talaba yo'q."
+    - id: E4
+      level: identify
+      type: mcq
+      requires: [lms_rules, nested_translation]
+      prompt: "$\\exists x\\,(S(x) \\wedge \\forall y\\,(C(y) \\to R(x, y)))$ ni so'z bilan ayting."
+      options:
+        - {text: "Barcha kurslarga yozilgan talaba bor", correct: true}
+        - {text: "Har bir kursga kamida bitta talaba yozilgan"}
+        - {text: "Har bir talaba kamida bitta kursga yozilgan"}
+        - {text: "Hech bir talaba kursga yozilmagan"}
+      feedback:
+        correct: "To'g'ri. Real tizimda bu odatiy emas — test akkaunti yoki xato bo'lishi mumkin (S40)."
+        incorrect: "Tashqi kvantor $\\exists x$ (bitta talaba), ichkisi $\\forall y$ (barcha kurslar)."
+  summary: "Tizim qoidalari: „har bir … ” → $\\forall\\,\\to$, „mavjud” → $\\exists\\,\\wedge$, „hech kim” → $\\neg\\exists$. Formallashtirilgan qoidalarni tekshirish va inkor qilish mumkin — bu ma'lumotlar bazasi so'rovlari va verifikatsiyaning asosi."
+
+M06-SEG-23:
+  objective: "Mavzuni xulosalash va o'zini tekshirish savollarini yechish."
+  theory: {}
+  slides_note: "Xulosa va „O'zingizni tekshiring” (S41–S42) slaydda. S43 (test oldidan nazorat ro'yxati) — faqat videoda."
+  components: [M06-IC-05]
+  exercises:
+    - id: E1
+      level: apply
+      type: multi
+      requires: [existential_quantifier, universal_quantifier, uniqueness_quantifier]
+      prompt: "S42, 1: $P(x)$: „$x = x^2$”, soha — butun sonlar. Qaysi mulohazalar rost? (Barchasini belgilang.)"
+      options:
+        - {text: "$\\exists x\\,P(x)$", correct: true}
+        - {text: "$\\forall x\\,P(x)$"}
+        - {text: "$\\exists! x\\,P(x)$"}
+        - {text: "$\\exists x\\,\\neg P(x)$", correct: true}
+      feedback:
+        correct: "To'g'ri: $x = x^2$ faqat $x = 0$ va $x = 1$ da — guvoh bor, lekin yagona emas; $x = 2$ kontrmisol."
+        incorrect: "$x^2 - x = x(x - 1) = 0$ ning butun yechimlari nechta?"
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [quantified_translation, existential_quantifier]
+      prompt: "S42, 3: soha — sinf talabalari, $S(x)$: „$x$ suza oladi”. „Sinfda suza olmaydigan talaba bor” ni yozing."
+      answer: "∃x ¬S(x)"
+      feedback:
+        correct: "To'g'ri: soha allaqachon sinf talabalari, shuning uchun qo'shimcha predikat kerak emas."
+        incorrect: "„… bor” — $\\exists$; „suza olmaydi” — $\\neg S(x)$."
+    - id: E3
+      level: apply
+      type: formula_input
+      requires: [nested_negation]
+      prompt: "S42, 4: $\\neg\\exists x\\,\\forall y\\,P(x, y)$ ni inkor faqat predikat oldida turadigan shaklda yozing."
+      formula: "¬∃x∀y P(x, y)"
+      answer: "∀x∃y ¬P(x, y)"
+      form: neg_atoms
+      feedback:
+        correct: "To'g'ri."
+        incorrect: "Ikkala kvantor ham almashadi."
+    - id: E4
+      level: apply
+      type: classify
+      requires: [quantifier_order]
+      prompt: "S42, 5: soha — butun sonlar. Qiymatlarni aniqlang."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$\\forall x\\,\\exists y\\,(x < y)$", answer: "rost"}
+        - {text: "$\\exists y\\,\\forall x\\,(x < y)$", answer: "yolg'on"}
+      feedback:
+        correct: "To'g'ri: har bir $x$ dan katta $y = x + 1$ bor, lekin eng katta butun son yo'q."
+        incorrect: "$\\exists y\\,\\forall x\\,(x < y)$ — barcha butun sonlardan katta bitta butun son. U bormi?"
+  summary: "Predikat qiymat berilsa mulohazaga aylanadi; $\\forall$ — rad etish uchun bitta kontrmisol, $\\exists$ — bitta guvoh; $\\neg\\forall \\equiv \\exists\\neg$, $\\neg\\exists \\equiv \\forall\\neg$; tarjimada $\\forall$ bilan $\\to$, $\\exists$ bilan $\\wedge$; turli kvantorlar tartibi ma'noni o'zgartiradi."

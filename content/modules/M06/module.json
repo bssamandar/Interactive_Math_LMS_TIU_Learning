@@ -1,0 +1,422 @@
+{
+  "id": "M06",
+  "slug": "predikatlar-va-kvantorlar",
+  "week": 6,
+  "title": "Predikatlar va kvantorlar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "1.4",
+    "1.5"
+  ],
+  "dialect": "predicate",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M06-LO1",
+      "text": "Predikat (mulohazaviy funksiya) tushunchasini tushuntiradi va o'zgaruvchilarga qiymat berib uning rostlik qiymatini topadi."
+    },
+    {
+      "id": "M06-LO2",
+      "text": "∀, ∃ va ∃! kvantorli mulohazalarning qiymatini berilgan sohada aniqlaydi, kontrmisol va guvoh keltiradi; chekli sohada kvantorni kon'yunksiya/diz'yunksiya bilan almashtiradi."
+    },
+    {
+      "id": "M06-LO3",
+      "text": "Cheklangan kvantorlar, kvantorlar ustunligi, bog'langan va erkin o'zgaruvchilarni farqlaydi; kvantorli ekvivalentlikni tekshiradi."
+    },
+    {
+      "id": "M06-LO4",
+      "text": "Kvantorlar uchun De Morgan qonunlari bilan inkorni predikat oldigacha olib kiradi (ichma-ich kvantorlarda ham)."
+    },
+    {
+      "id": "M06-LO5",
+      "text": "Tabiiy tildagi gaplarni (tizim spetsifikatsiyalari, Lewis Carroll misollari) predikatlar va kvantorlar bilan yozadi va aksincha; ∀ bilan →, ∃ bilan ∧ qoidasini qo'llaydi."
+    },
+    {
+      "id": "M06-LO6",
+      "text": "Ichma-ich kvantorlar tartibining ma'noga ta'sirini tushuntiradi, ularning qiymatini topadi va predikatlar mantiqining Prolog va axborot tizimlarida qo'llanishini ko'rsatadi."
+    }
+  ],
+  "concepts": {
+    "predicate": "Predikat va mulohazaviy funksiya",
+    "n_ary_predicate": "Ko'p o'rinli (n-ar) predikat",
+    "pre_postcondition": "Predshart va postshart",
+    "domain": "Mulohaza sohasi",
+    "universal_quantifier": "Umumiylik kvantori ∀",
+    "counterexample": "Kontrmisol",
+    "existential_quantifier": "Mavjudlik kvantori ∃",
+    "uniqueness_quantifier": "Yagonalik kvantori ∃!",
+    "finite_domain": "Chekli sohada kvantor = kon'yunksiya / diz'yunksiya",
+    "restricted_quantifier": "Cheklangan kvantorlar",
+    "quantifier_precedence": "Kvantorlarning ustunligi",
+    "bound_free": "Bog'langan va erkin o'zgaruvchilar, ta'sir sohasi",
+    "quantified_equivalence": "Kvantorli ifodalarning ekvivalentligi",
+    "quantifier_de_morgan": "Kvantorlar uchun De Morgan qonunlari",
+    "quantified_translation": "Tabiiy tildan kvantorli ifodaga tarjima",
+    "quantified_spec": "Tizim spetsifikatsiyalari va Lewis Carroll misollari",
+    "nested_quantifier": "Ichma-ich kvantorlar",
+    "quantifier_order": "Kvantorlar tartibi",
+    "nested_math_translation": "Matematik gaplarni ichma-ich kvantorlarga tarjima",
+    "nested_translation": "Ichma-ich kvantorli ifoda ↔ tabiiy til",
+    "nested_negation": "Ichma-ich kvantorlarning inkori",
+    "logic_programming": "Mantiqiy dasturlash (Prolog)",
+    "lms_rules": "Amaliy keys: LMS qoidalarini formallashtirish"
+  },
+  "lessons": [
+    {
+      "id": "M06-ML-01",
+      "title": "Kirish: nega mulohazalar mantiqi yetmaydi?",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-02",
+      "title": "Predikat va mulohazaviy funksiya",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-03",
+      "title": "Ko'p o'rinli predikatlar",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-04",
+      "title": "Predikatlar dasturlarda: predshart va postshart",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-05",
+      "title": "Umumiylik kvantori va soha",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-06",
+      "title": "Mavjudlik va yagonalik kvantorlari",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-07",
+      "title": "Chekli soha: kvantor = kon'yunksiya / diz'yunksiya",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-08",
+      "title": "Cheklangan kvantorlar, ustunlik va bog'lash",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-09",
+      "title": "Kvantorli ekvivalentlik",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-10",
+      "title": "V-1. Predikatlar va kvantorlar qiymati (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M06-ML-11",
+      "title": "Kvantorlar uchun De Morgan qonunlari",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-12",
+      "title": "Tabiiy tildan tarjima: ∀ bilan →, ∃ bilan ∧",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-13",
+      "title": "Tizim spetsifikatsiyalari va Lewis Carroll misollari",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-14",
+      "title": "V-2. Inkor va tarjima (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M06-ML-15",
+      "title": "Ichma-ich kvantorlar",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-16",
+      "title": "Kvantorlar tartibi muhim",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-17",
+      "title": "Matematik gaplarni ichma-ich kvantorlarga tarjima qilish",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-18",
+      "title": "Ichma-ich kvantorlar va tabiiy til",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-19",
+      "title": "Ichma-ich kvantorlarning inkori",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-20",
+      "title": "V-3. Ichma-ich kvantorlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M06-ML-21",
+      "title": "Mantiqiy dasturlash: Prolog",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-22",
+      "title": "Amaliy keys: LMS qoidalarini formallashtirish",
+      "video_only": false
+    },
+    {
+      "id": "M06-ML-23",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "\\forall x\\,P(x)\\equiv P(x_1)\\wedge P(x_2)\\wedge\\cdots\\wedge P(x_n)",
+        "label": "Chekli soha: ∀ — kon'yunksiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\exists x\\,P(x)\\equiv P(x_1)\\vee P(x_2)\\vee\\cdots\\vee P(x_n)",
+        "label": "Chekli soha: ∃ — diz'yunksiya",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\forall x\\,(P(x)\\wedge Q(x))\\equiv\\forall x\\,P(x)\\wedge\\forall x\\,Q(x)",
+        "label": "∀ kon'yunksiya ustida (19-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\exists x\\,(P(x)\\vee Q(x))\\equiv\\exists x\\,P(x)\\vee\\exists x\\,Q(x)",
+        "label": "∃ diz'yunksiya ustida",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg\\forall x\\,P(x)\\equiv\\exists x\\,\\neg P(x)",
+        "label": "De Morgan (∀)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg\\exists x\\,P(x)\\equiv\\forall x\\,\\neg P(x)",
+        "label": "De Morgan (∃)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg\\forall x\\,\\exists y\\,(xy=1)\\equiv\\exists x\\,\\forall y\\,(xy\\ne1)",
+        "label": "S34",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\neg\\exists w\\,\\forall a\\,\\exists f\\,(P(w,f)\\wedge Q(f,a))\\equiv\\forall w\\,\\exists a\\,\\forall f\\,\\neg(P(w,f)\\wedge Q(f,a))",
+        "label": "S34: aviakompaniyalar",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      }
+    ],
+    "practice": [
+      "M06-ML-03-E2",
+      "M06-ML-04-E3",
+      "M06-ML-05-E2",
+      "M06-ML-05-E4",
+      "M06-ML-06-E2",
+      "M06-ML-06-E4",
+      "M06-ML-07-E3",
+      "M06-ML-09-E2",
+      "M06-ML-11-E4",
+      "M06-ML-13-E3",
+      "M06-ML-15-E3",
+      "M06-ML-17-E3",
+      "M06-ML-21-E3",
+      "M06-ML-22-E3"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M06-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "6-mavzu_Predikatlar_va_kvantorlar_tahrirlangan.tex",
+      "present": true,
+      "bytes": 88040,
+      "sha256": "47623591b6f6c991f6ca840cb8e29c1ed14359bb5a22d5916e2d760df04ad9ff",
+      "stored": "restricted/sources/M06/6-mavzu_Predikatlar_va_kvantorlar_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "6-mavzu_Taqdimot_Predikatlar_va_kvantorlar.tex",
+      "present": true,
+      "bytes": 54392,
+      "sha256": "815a041243dd9e2f3da6654fa47245b3c89f25766d179d647a7d7461dbcf7ada",
+      "stored": "restricted/sources/M06/6-mavzu_Taqdimot_Predikatlar_va_kvantorlar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "6-mavzu_Taqdimot_Predikatlar_va_kvantorlar.pdf",
+      "present": true,
+      "bytes": 597394,
+      "sha256": "7ac574f086fb7670d7408f7091fe9c678f653a54aa0d88a6dde531cc2ed80b2f",
+      "stored": "restricted/sources/M06/6-mavzu_Taqdimot_Predikatlar_va_kvantorlar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 23,
+    "lessons": 23,
+    "exercises": 68,
+    "exercise_levels": {
+      "identify": 10,
+      "apply": 37,
+      "solve": 6,
+      "error_analysis": 7,
+      "transfer": 8
+    },
+    "components": 6,
+    "glossary_terms": 15,
+    "slide_frames": 44
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "M06-IC-01",
+  "type": "quantifier-lab",
+  "title": "Kvantor laboratoriyasi: ∀, ∃, ∃! chekli sohada",
+  "purpose": "Sohani va P(x) ni o'zgartiring: jadvalda P ning qiymatlari, ∀ — kon'yunksiya, ∃ — diz'yunksiya sifatida; kontrmisol va guvoh avtomatik ko'rsatiladi.",
+  "config": {
+    "var": "x",
+    "domain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "def": "x < 2",
+    "presets": [
+      {
+        "label": "x < 2, {0,1,2,3}",
+        "domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "def": "x < 2"
+      },
+      {
+        "label": "x + 1 > x, {−2,…,2}",
+        "domain": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "def": "x + 1 > x"
+      },
+      {
+        "label": "x = x², {−1,0,1,2}",
+        "domain": [
+          -1,
+          0,
+          1,
+          2
+        ],
+        "def": "x = x^2"
+      },
+      {
+        "label": "2x = 4, {0,…,4}",
+        "domain": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "def": "2x = 4"
+      },
+      {
+        "label": "x² = 1, {−1,0,1}",
+        "domain": [
+          -1,
+          0,
+          1
+        ],
+        "def": "x^2 = 1"
+      }
+    ]
+  },
+  "source_refs": [
+    "M06-L-1.4.3",
+    "M06-L-1.4.4",
+    "M06-L-TAB-1.4.1",
+    "M06-S11",
+    "M06-S13",
+    "M06-S14"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "M06-IC-05",
+  "type": "nested-quantifiers",
+  "title": "Ichma-ich kvantorlar: x×y jadvali",
+  "purpose": "Har bir qator — tashqi sikl (x), ustun — ichki sikl (y). ∀y/∃y ustunlari va ∀x/∃x qatori orqali ∀x∃y, ∃y∀x va boshqa to'rt tartibni solishtiring.",
+  "config": {
+    "domain": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "def": "x < y",
+    "presets": [
+      {
+        "label": "x < y, {1,…,4}",
+        "domain": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "def": "x < y"
+      },
+      {
+        "label": "x + y = 4, {0,…,4}",
+        "domain": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "def": "x + y = 4"
+      },
+      {
+        "label": "x ≤ y, {0,…,3}",
+        "domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "def": "x ≤ y"
+      },
+      {
+        "label": "x·y = 0, {−1,0,1}",
+        "domain": [
+          -1,
+          0,
+          1
+        ],
+        "def": "x·y = 0"
+      }
+    ]
+  },
+  "source_refs": [
+    "M06-L-1.5.2",
+    "M06-L-1.5.3",
+    "M06-L-TAB-1.5.1",
+    "M06-S28",
+    "M06-S29"
+  ]
+}
