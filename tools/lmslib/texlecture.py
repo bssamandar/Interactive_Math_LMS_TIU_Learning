@@ -280,6 +280,10 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     s = s.replace("\\cellcolor", "\\relax")
     # a text-mode \quad after a bold run-in heading: pandoc swallows the next token ("\quad 6-mavzu" -> "-mavzu")
     s = re.sub(r"(\\textbf\{(?:[^{}]|\{[^{}]*\})*\})\s*\\q?quad\s*", r"\1 ", s)
+    # a text-mode \quad / \qquad in a math-free center block also swallows the next token
+    # ("10 \qquad 12 13" -> "10 13"); "\qquad{}" does not
+    s = re.sub(r"\\begin\{center\}[^$]*?\\end\{center\}",
+               lambda m_: re.sub(r"\\(q?quad)(?![A-Za-z{])", r"\\\1{}", m_.group(0)), s)
     md = _pandoc(s)
     md = _post(md, index)
     _number_exercises(md, index, module_id)

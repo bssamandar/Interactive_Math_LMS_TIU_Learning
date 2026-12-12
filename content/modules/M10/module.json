@@ -1,0 +1,528 @@
+{
+  "id": "M10",
+  "slug": "algoritmlar-va-funksiyalar-osishi",
+  "week": 10,
+  "title": "Algoritmlar va funksiyalarning o'sishi",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "10.1",
+    "10.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M10-LO1",
+      "text": "Algoritm tushunchasini va uning yetti xususiyatini biladi; algoritmni psevdokodda yozadi, berilgan kiritish uchun izini (trace) quradi va yetishmayotgan xususiyatni aniqlaydi."
+    },
+    {
+      "id": "M10-LO2",
+      "text": "Chiziqli va binar qidiruvni qadamma-qadam bajaradi, ularning taqqoslashlar sonini (n ga qarshi ≈ log₂ n) solishtiradi."
+    },
+    {
+      "id": "M10-LO3",
+      "text": "Pufakchali va kiritish saralashini bajaradi; taqqoslashlar soni n(n − 1)/2 va almashtirishlar soni = inversiyalar ekanini qo'llaydi; sodda satr moslashtiruvchi bilan to'g'ri siljishlarni topadi."
+    },
+    {
+      "id": "M10-LO4",
+      "text": "Ochko'z algoritmlarni (kassir, ma'ruzalarni rejalashtirish) qo'llaydi, optimal emasligini kontrmisol bilan ko'rsatadi; to'xtash muammosi yechimsizligining g'oyasini tushuntiradi."
+    },
+    {
+      "id": "M10-LO5",
+      "text": "Katta-O ta'rifini qo'llaydi: guvohlar C va k ni topadi, f = O(g) emasligini isbotlaydi, ko'phad, logarifm, daraja, ko'rsatkichli funksiya va faktorialni o'sish bo'yicha tartiblaydi."
+    },
+    {
+      "id": "M10-LO6",
+      "text": "Yig'indi va ko'paytma teoremalari bilan murakkab ifodaning katta-O bahosini topadi; katta-Ω va katta-Θ ni ta'riflaydi, ko'phadning tartibini aniqlaydi va murakkablikni amaliy vaqtga aylantiradi."
+    }
+  ],
+  "concepts": {
+    "algorithms_everywhere": "Algoritmlar hamma joyda: navigator, kontaktlar, antivirus",
+    "algorithm_def": "Algoritm ta'rifi; al-Xorazmiy va „algoritm” so'zi",
+    "pseudocode": "Psevdokod",
+    "max_algorithm": "1-Algoritm: eng katta elementni topish",
+    "trace": "Algoritm izi (trace)",
+    "algorithm_properties": "Algoritmning xususiyatlari (kiritish, chiqish, aniqlik, to'g'rilik, cheklilik, samaradorlik, umumiylik)",
+    "search_problem": "Qidiruv muammosi",
+    "linear_search": "Chiziqli (ketma-ket) qidiruv",
+    "binary_search": "Binar qidiruv",
+    "sorting": "Saralash muammosi",
+    "bubble_sort": "Pufakchali saralash",
+    "inversions": "Inversiyalar va almashtirishlar soni",
+    "insertion_sort": "Kiritish saralashi",
+    "string_matching": "Satrlarni moslashtirish, andoza va siljish",
+    "naive_matcher": "Sodda satr moslashtiruvchi (to'la tanlash)",
+    "greedy": "Ochko'z algoritmlar",
+    "cashier": "Kassir algoritmi",
+    "greedy_optimality": "Ochko'z algoritmning optimalligi: isbot yoki kontrmisol",
+    "scheduling": "Ma'ruzalarni rejalashtirish (eng erta tugaydigan)",
+    "halting_problem": "To'xtash muammosi",
+    "growth_motivation": "Nega o'sish muhim: o'zgarmas ko'paytuvchi va kichik hadlar",
+    "big_o": "Katta-O ta'rifi",
+    "witnesses": "Guvohlar C va k",
+    "not_big_o": "f = O(g) emasligini isbotlash",
+    "big_o_history": "Katta-O tarixi: Bachmann, Landau, Knuth",
+    "polynomial_big_o": "Ko'phadning katta-O bahosi (1-teorema)",
+    "sum_factorial_bounds": "1 + … + n, n! va log n! uchun baholar",
+    "log_exp_growth": "Logarifm, daraja va ko'rsatkichli funksiyalarning o'sishi",
+    "growth_hierarchy": "O'sish iyerarxiyasi va funksiyalarni tartiblash",
+    "sum_rule": "Yig'indi teoremasi (2-teorema, 1-natija)",
+    "product_rule": "Ko'paytma teoremasi (3-teorema)",
+    "combined_estimates": "Teoremalarni qo'llab baho topish",
+    "big_omega": "Katta-Omega: quyi chegara",
+    "big_theta": "Katta-Teta: aniq tartib",
+    "polynomial_order": "Ko'phadning tartibi (4-teorema)",
+    "notation_choice": "O, Ω, Θ: qaysi birini qachon",
+    "practical_complexity": "Murakkablikdan amaliy vaqtga"
+  },
+  "lessons": [
+    {
+      "id": "M10-ML-01",
+      "title": "Kirish: algoritmlar hamma joyda",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-02",
+      "title": "Algoritm nima? Al-Xorazmiy",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-03",
+      "title": "Birinchi algoritm: eng katta element",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-04",
+      "title": "Algoritmlarning xususiyatlari",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-05",
+      "title": "Qidiruv muammosi va chiziqli qidiruv",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-06",
+      "title": "Binar qidiruv",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-07",
+      "title": "Saralash va pufakchali saralash",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-08",
+      "title": "Kiritish saralashi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-09",
+      "title": "Satrlarni moslashtirish",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-10",
+      "title": "Ochko'z algoritmlar: kassir algoritmi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-11",
+      "title": "Ochko'zlik har doim ham optimal emas",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-12",
+      "title": "To'xtash muammosi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-13",
+      "title": "V-1. Algoritmlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M10-ML-14",
+      "title": "Nega „o'sish” muhim?",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-15",
+      "title": "Katta-O ta'rifi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-16",
+      "title": "Guvohlarni topish; katta-O tarixi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-17",
+      "title": "Ko'phadlar: bosh had hal qiladi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-18",
+      "title": "Logarifm va eksponentaning o'rni",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-19",
+      "title": "Foydali solishtirishlar va tartiblash",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-20",
+      "title": "Yig'indi va ko'paytmaning o'sishi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-21",
+      "title": "Teoremalarni qo'llash",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-22",
+      "title": "V-2. Katta-O belgisi (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M10-ML-23",
+      "title": "Quyi chegara: katta-Omega",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-24",
+      "title": "Aniq tartib: katta-Teta",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-25",
+      "title": "Ko'phadning tartibi",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-26",
+      "title": "O, Ω, Θ: qaysi birini qachon?",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-27",
+      "title": "Amaliy keys: million yozuv, milliard amal",
+      "video_only": false
+    },
+    {
+      "id": "M10-ML-28",
+      "title": "V-3. Katta-Ω va katta-Θ (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M10-ML-29",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "(n - 1) + (n - 2) + \\dots + 1 = \\dfrac{n(n - 1)}{2}",
+        "label": "Pufakchali saralashdagi taqqoslashlar (S14)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "|f(x)| \\le C\\,|g(x)| \\quad (x > k)",
+        "label": "Katta-O ta'rifi (1-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "x^2 + 2x + 1 \\le 4x^2 \\quad (x > 1)",
+        "label": "1-misol: C = 4, k = 1",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "7x^2 < x^3 \\quad (x > 7)",
+        "label": "2-misol: C = 1, k = 7",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "x^4 + 9x^3 + 4x + 7 \\le 21x^4 \\quad (x > 1)",
+        "label": "1-teorema: C = |a₄| + … + |a₀|",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "n! \\le n^n,\\qquad \\log n! \\le n \\log n",
+        "label": "6-misol (C = k = 1)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\log_b n = \\dfrac{\\log n}{\\log b} < \\dfrac{n}{\\log b} \\quad (b > 1)",
+        "label": "Asosni almashtirish (7-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "1 \\prec \\log n \\prec n \\prec n\\log n \\prec n^2 \\prec 2^n \\prec n!",
+        "label": "Asosiy funksiyalar (S30)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "(\\log_b n)^c = O(n^d),\\quad n^d = O(b^n),\\quad b^n = O(c^n)\\ (c > b),\\quad c^n = O(n!)",
+        "label": "Foydali solishtirishlar (S31)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "f_1 + f_2 = O(\\max(|g_1|, |g_2|)),\\qquad f_1 f_2 = O(g_1 g_2)",
+        "label": "2- va 3-teoremalar",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "3n\\log(n!) + (n^2 + 3)\\log n = O(n^2 \\log n)",
+        "label": "9-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "(x + 1)\\log(x^2 + 1) + 3x^2 = O(x^2)",
+        "label": "10-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "|f(x)| \\ge C\\,|g(x)| \\quad (x > k)",
+        "label": "Katta-Omega (2-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "8x^3 + 5x^2 + 7 \\ge 8x^3",
+        "label": "11-misol: C = 8, k = 1",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "C_1|g(x)| \\le |f(x)| \\le C_2|g(x)| \\quad (x > k)",
+        "label": "Katta-Teta (3-ta'rif, eslatma)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a_n x^n + \\dots + a_0 = \\Theta(x^n)\\quad (a_n \\ne 0)",
+        "label": "4-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      }
+    ],
+    "practice": [
+      "M10-ML-01-E3",
+      "M10-ML-02-E3",
+      "M10-ML-03-E2",
+      "M10-ML-05-E2",
+      "M10-ML-05-E3",
+      "M10-ML-06-E2",
+      "M10-ML-06-E3",
+      "M10-ML-07-E2",
+      "M10-ML-08-E2",
+      "M10-ML-08-E3",
+      "M10-ML-09-E2",
+      "M10-ML-10-E2",
+      "M10-ML-11-E2",
+      "M10-ML-12-E3",
+      "M10-ML-14-E3",
+      "M10-ML-16-E1",
+      "M10-ML-17-E2",
+      "M10-ML-18-E3",
+      "M10-ML-19-E2",
+      "M10-ML-20-E3",
+      "M10-ML-21-E2",
+      "M10-ML-23-E2",
+      "M10-ML-24-E2",
+      "M10-ML-24-E3",
+      "M10-ML-25-E2",
+      "M10-ML-26-E3",
+      "M10-ML-27-E3",
+      "M10-ML-29-E3"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M10-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "10-mavzu_Algoritmlar_va_funksiyalar_osishi_tahrirlangan.tex",
+      "present": true,
+      "bytes": 99316,
+      "sha256": "067110a30080a1e8f0959219fcf1b0255c7e9f9d4f4936c300205e1418f3e653",
+      "stored": "restricted/sources/M10/10-mavzu_Algoritmlar_va_funksiyalar_osishi_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "10-mavzu_Taqdimot_Algoritmlar_va_osish.tex",
+      "present": true,
+      "bytes": 66760,
+      "sha256": "11974b65cddb971fd3c25c8fb81f9073655d35e6cb995076e39422b1f4942f82",
+      "stored": "restricted/sources/M10/10-mavzu_Taqdimot_Algoritmlar_va_osish.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "10-mavzu_Taqdimot_Algoritmlar_va_osish.pdf",
+      "present": true,
+      "bytes": 541392,
+      "sha256": "ffdc9896d2043881de3af0da6730a0011fc7fbc3189b26133f4487ddf97d0cb2",
+      "stored": "restricted/sources/M10/10-mavzu_Taqdimot_Algoritmlar_va_osish.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 29,
+    "lessons": 29,
+    "exercises": 78,
+    "exercise_levels": {
+      "identify": 26,
+      "apply": 16,
+      "solve": 17,
+      "error_analysis": 8,
+      "transfer": 11
+    },
+    "components": 8,
+    "glossary_terms": 27,
+    "slide_frames": 46
+  }
+}

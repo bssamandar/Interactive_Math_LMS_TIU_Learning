@@ -1,0 +1,858 @@
+{
+  "module": "M10",
+  "original_video": {
+    "id": "M10-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M10-SEG-01",
+      "video_id": "M10-VID-01",
+      "title": "Kirish: algoritmlar hamma joyda",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03",
+        "M10-S04"
+      ],
+      "lecture_refs": [
+        "M10-L-CH10",
+        "M10-L-10.1"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-01.vtt",
+      "exercise_ids": [
+        "M10-ML-01-E1",
+        "M10-ML-01-E2",
+        "M10-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-02",
+      "video_id": "M10-VID-02",
+      "title": "Algoritm nima? Al-Xorazmiy",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S05",
+        "M10-S06"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.1",
+        "M10-L-DEF-10.1-01"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-02.vtt",
+      "exercise_ids": [
+        "M10-ML-02-E1",
+        "M10-ML-02-E2",
+        "M10-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-03",
+      "video_id": "M10-VID-03",
+      "title": "Birinchi algoritm: eng katta element",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S07"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-01"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-03.vtt",
+      "exercise_ids": [
+        "M10-ML-03-E1",
+        "M10-ML-03-E2",
+        "M10-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-04",
+      "video_id": "M10-VID-04",
+      "title": "Algoritmlarning xususiyatlari",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S08"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-02"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-04.vtt",
+      "exercise_ids": [
+        "M10-ML-04-E1",
+        "M10-ML-04-E2",
+        "M10-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-05",
+      "video_id": "M10-VID-05",
+      "title": "Qidiruv muammosi va chiziqli qidiruv",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S09",
+        "M10-S10"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.2"
+      ],
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-05.vtt",
+      "exercise_ids": [
+        "M10-ML-05-E1",
+        "M10-ML-05-E2",
+        "M10-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-06",
+      "video_id": "M10-VID-06",
+      "title": "Binar qidiruv",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S11",
+        "M10-S12"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-03"
+      ],
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-06.vtt",
+      "exercise_ids": [
+        "M10-ML-06-E1",
+        "M10-ML-06-E2",
+        "M10-ML-06-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-07",
+      "video_id": "M10-VID-07",
+      "title": "Saralash va pufakchali saralash",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S13",
+        "M10-S14",
+        "M10-S15"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.3",
+        "M10-L-EX-10.1-04",
+        "M10-L-FIG-10.1.1"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-07.vtt",
+      "exercise_ids": [
+        "M10-ML-07-E1",
+        "M10-ML-07-E2",
+        "M10-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-08",
+      "video_id": "M10-VID-08",
+      "title": "Kiritish saralashi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S16"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-05"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-08.vtt",
+      "exercise_ids": [
+        "M10-ML-08-E1",
+        "M10-ML-08-E2",
+        "M10-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-09",
+      "video_id": "M10-VID-09",
+      "title": "Satrlarni moslashtirish",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S17",
+        "M10-S18"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.4",
+        "M10-L-FIG-10.1.2"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-09.vtt",
+      "exercise_ids": [
+        "M10-ML-09-E1",
+        "M10-ML-09-E2",
+        "M10-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-10",
+      "video_id": "M10-VID-10",
+      "title": "Ochko'z algoritmlar: kassir algoritmi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S19"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.5",
+        "M10-L-EX-10.1-06"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-10.vtt",
+      "exercise_ids": [
+        "M10-ML-10-E1",
+        "M10-ML-10-E2",
+        "M10-ML-10-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-11",
+      "video_id": "M10-VID-11",
+      "title": "Ochko'zlik har doim ham optimal emas",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S20"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-07"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-11.vtt",
+      "exercise_ids": [
+        "M10-ML-11-E1",
+        "M10-ML-11-E2",
+        "M10-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-12",
+      "video_id": "M10-VID-12",
+      "title": "To'xtash muammosi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S21"
+      ],
+      "lecture_refs": [
+        "M10-L-FIG-10.1.3"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-12.vtt",
+      "exercise_ids": [
+        "M10-ML-12-E1",
+        "M10-ML-12-E2",
+        "M10-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-13",
+      "video_id": "M10-VID-13",
+      "title": "V-1. Algoritmlar (faqat video)",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S22",
+        "M10-S23"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-13.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M10-SEG-14",
+      "video_id": "M10-VID-14",
+      "title": "Nega „o'sish” muhim?",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S24",
+        "M10-S25"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2",
+        "M10-L-10.2.1"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-14.vtt",
+      "exercise_ids": [
+        "M10-ML-14-E1",
+        "M10-ML-14-E2",
+        "M10-ML-14-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-15",
+      "video_id": "M10-VID-15",
+      "title": "Katta-O ta'rifi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S26"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.2",
+        "M10-L-DEF-10.2-01",
+        "M10-L-FIG-10.2.2"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-15.vtt",
+      "exercise_ids": [
+        "M10-ML-15-E1",
+        "M10-ML-15-E2",
+        "M10-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-16",
+      "video_id": "M10-VID-16",
+      "title": "Guvohlarni topish; katta-O tarixi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S27",
+        "M10-S28"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-01",
+        "M10-L-FIG-10.2.1",
+        "M10-L-EX-10.2-02",
+        "M10-L-EX-10.2-03",
+        "M10-L-EX-10.2-04"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-16.vtt",
+      "exercise_ids": [
+        "M10-ML-16-E1",
+        "M10-ML-16-E2",
+        "M10-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-17",
+      "video_id": "M10-VID-17",
+      "title": "Ko'phadlar: bosh had hal qiladi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S29"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.3",
+        "M10-L-EX-10.2-05",
+        "M10-L-EX-10.2-06"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-17.vtt",
+      "exercise_ids": [
+        "M10-ML-17-E1",
+        "M10-ML-17-E2",
+        "M10-ML-17-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-18",
+      "video_id": "M10-VID-18",
+      "title": "Logarifm va eksponentaning o'rni",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S30"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-07",
+        "M10-L-FIG-10.2.3"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-18.vtt",
+      "exercise_ids": [
+        "M10-ML-18-E1",
+        "M10-ML-18-E2",
+        "M10-ML-18-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-19",
+      "video_id": "M10-VID-19",
+      "title": "Foydali solishtirishlar va tartiblash",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S31"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-08"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-19.vtt",
+      "exercise_ids": [
+        "M10-ML-19-E1",
+        "M10-ML-19-E2",
+        "M10-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-20",
+      "video_id": "M10-VID-20",
+      "title": "Yig'indi va ko'paytmaning o'sishi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S32"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.4"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-20.vtt",
+      "exercise_ids": [
+        "M10-ML-20-E1",
+        "M10-ML-20-E2",
+        "M10-ML-20-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-21",
+      "video_id": "M10-VID-21",
+      "title": "Teoremalarni qo'llash",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S33"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-09",
+        "M10-L-EX-10.2-10"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-21.vtt",
+      "exercise_ids": [
+        "M10-ML-21-E1",
+        "M10-ML-21-E2",
+        "M10-ML-21-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-22",
+      "video_id": "M10-VID-22",
+      "title": "V-2. Katta-O belgisi (faqat video)",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S34",
+        "M10-S35"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-22.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M10-SEG-23",
+      "video_id": "M10-VID-23",
+      "title": "Quyi chegara: katta-Omega",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S36",
+        "M10-S37"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.5",
+        "M10-L-DEF-10.2-02",
+        "M10-L-EX-10.2-11"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-23.vtt",
+      "exercise_ids": [
+        "M10-ML-23-E1",
+        "M10-ML-23-E2",
+        "M10-ML-23-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-24",
+      "video_id": "M10-VID-24",
+      "title": "Aniq tartib: katta-Teta",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S38"
+      ],
+      "lecture_refs": [
+        "M10-L-DEF-10.2-03",
+        "M10-L-EX-10.2-12"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-24.vtt",
+      "exercise_ids": [
+        "M10-ML-24-E1",
+        "M10-ML-24-E2",
+        "M10-ML-24-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-25",
+      "video_id": "M10-VID-25",
+      "title": "Ko'phadning tartibi",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S39"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-13",
+        "M10-L-EX-10.2-14"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-25.vtt",
+      "exercise_ids": [
+        "M10-ML-25-E1",
+        "M10-ML-25-E2",
+        "M10-ML-25-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-26",
+      "video_id": "M10-VID-26",
+      "title": "O, Ω, Θ: qaysi birini qachon?",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S40"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-26.vtt",
+      "exercise_ids": [
+        "M10-ML-26-E1",
+        "M10-ML-26-E2",
+        "M10-ML-26-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-27",
+      "video_id": "M10-VID-27",
+      "title": "Amaliy keys: million yozuv, milliard amal",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S41"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-27.vtt",
+      "exercise_ids": [
+        "M10-ML-27-E1",
+        "M10-ML-27-E2",
+        "M10-ML-27-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M10-SEG-28",
+      "video_id": "M10-VID-28",
+      "title": "V-3. Katta-Ω va katta-Θ (faqat video)",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S42",
+        "M10-S43"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-28.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M10-SEG-29",
+      "video_id": "M10-VID-29",
+      "title": "Xulosa va mustaqil ish",
+      "source_video": "M10-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M10-S44",
+        "M10-S45",
+        "M10-S46"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.6",
+        "M10-L-10.2.6"
+      ],
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4",
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M10-VID-29.vtt",
+      "exercise_ids": [
+        "M10-ML-29-E1",
+        "M10-ML-29-E2",
+        "M10-ML-29-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}
