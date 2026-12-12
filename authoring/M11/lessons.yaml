@@ -1,0 +1,1057 @@
+# Micro-lessons of module M11 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Division, remainders and Z_m are checked by tools/lmslib/modarith.py (mod, mod_options, mod_claim),
+# numbers and claims by tools/lmslib/numexpr.py (num_value, num_claim, num_claims, num_true_options).
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M11-SEG-01:
+  objective: "Sonlar nazariyasi nimani o'rganishini va qoldiqlar (soat, hafta, nazorat raqamlari, xesh-jadvallar) qayerda ishlatilishini bilish."
+  theory:
+    paragraphs:
+      - "M11-L-CH11::Matematikaning butun sonlar va ularning xossalarini"
+      - "M11-L-CH11::Modulli (,,soat”) arifmetika butun sonlarni"
+      - "M11-L-11.1.1::Biz ushbu bo'limda ishlab chiqadigan g'oyalar"
+  slides_note: "S03 (reja) va S04 (soat, hafta, nazorat raqamlari, xesh-jadval misollari) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [number_theory_intro]
+      prompt: "S04: soat 23:00 dan 5 soat keyin 4:00 bo'ladi. Bu qaysi hisobga mos?"
+      options:
+        - {text: "$28 \\textbf{ mod } 24 = 4$", value: 4, correct: true}
+        - {text: "$28 \\textbf{ div } 24 = 1$", value: 1}
+        - {text: "$23 - 5 = 18$", value: 18}
+        - {text: "$5 \\textbf{ mod } 24 = 5$", value: 5}
+      check: {kind: mod_options, fn: clock, start: 23, delta: 5, m: 24}
+      feedback:
+        correct: "To'g'ri: $23 + 5 = 28$, to'liq sutka (24 soat) tashlab yuboriladi — qoldiq 4."
+        incorrect: "Soat ko'rsatkichi 24 dan keyin yana 0 dan boshlanadi: $23 + 5$ ni 24 ga bo'lgandagi qoldiqni oling."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [number_theory_intro]
+      prompt: "S04: bugundan 100 kun keyin haftaning kuni bugundan necha kun keyingi kun bilan bir xil? ($100 \\textbf{ mod } 7$)"
+      answer: 2
+      check: {kind: num_value, expr: "mod(100, 7)"}
+      feedback:
+        correct: "To'g'ri: $100 = 7 \\cdot 14 + 2$ — 14 ta to'liq hafta va yana 2 kun."
+        incorrect: "100 ni 7 ga bo'ling: to'liq haftalar kunni o'zgartirmaydi, faqat qoldiq muhim."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [number_theory_intro]
+      prompt: "S04: xesh-jadvalda $k$ kalit $k \\textbf{ mod } m$ katakka yoziladi. $m = 10$ bo'lsa, 1234 kaliti qaysi katakka tushadi?"
+      options:
+        - {text: "4", value: 4, correct: true}
+        - {text: "123", value: 123}
+        - {text: "1", value: 1}
+        - {text: "10", value: 10}
+      check: {kind: mod_options, fn: divmod, a: 1234, d: 10, field: r}
+      feedback:
+        correct: "To'g'ri: $1234 = 10 \\cdot 123 + 4$; 10 ga bo'lgandagi qoldiq — oxirgi raqam."
+        incorrect: "Katak raqami — qoldiq ($0 \\le r < 10$), bo'linma emas."
+  summary: "Sonlar nazariyasi butun sonlarni o'rganadi. Modulli („soat”) arifmetika qoldiqlar bilan ishlaydi: soat, hafta kunlari, nazorat raqamlari, xesh-jadvallar, psevdotasodifiy sonlar va kriptografiya shunga tayanadi."
+
+M11-SEG-02:
+  objective: "Bo'linuvchanlik ta'rifini bilish: $a \\mid b$ ni $b = ac$ orqali tekshirish, bo'luvchi va karrali atamalarini to'g'ri ishlatish, $a \\mid b$ mulohaza ekanini $b/a$ sondan farqlash."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.2::Bir butun son noldan farqli ikkinchi butun songa"
+    blocks: [M11-L-DEF-01]
+    paragraphs_after:
+      - "M11-L-11.1.2::Eslatma: Asosiy mulohazalar to'plami"
+  worked_example: M11-L-EX-11.1-01
+  components: [M11-IC-01]
+  slides_note: "S06 dagi qo'shimcha misollar ($-5 \\mid 35$, $7 \\mid 0$, $1 \\mid b$) va „$a \\mid b$ — mulohaza, $a/b$ — son” izohi slayd asosida."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [divides_def, divides_vs_fraction]
+      prompt: "Quyidagilardan qaysi biri mulohaza (rost yoki yolg'on bo'la oladi)?"
+      options:
+        - {text: "$3 \\mid 12$", correct: true}
+        - {text: "$12/3$"}
+        - {text: "$3 \\cdot 4$"}
+        - {text: "$12 - 3$"}
+      feedback:
+        correct: "To'g'ri: $3 \\mid 12$ — „3 soni 12 ni bo'ladi” degan tasdiq (rost). $12/3$ esa son (4)."
+        incorrect: "$a \\mid b$ — tasdiq, qolganlari — sonlar."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [divides_def]
+      prompt: "1-mashq: 17 soni quyidagi sonlarning qaysilarini bo'ladi? Barchasini belgilang."
+      options:
+        - {text: "68", claim: "17 | 68", correct: true}
+        - {text: "84", claim: "17 | 84"}
+        - {text: "357", claim: "17 | 357", correct: true}
+        - {text: "1001", claim: "17 | 1001"}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: $68 = 17 \\cdot 4$, $357 = 17 \\cdot 21$; $84 = 17 \\cdot 4 + 16$, $1001 = 17 \\cdot 58 + 15$."
+        incorrect: "Har birini $17c$ ko'rinishida yozib ko'ring: $c$ butun chiqishi kerak."
+    - id: E3
+      level: solve
+      type: classify
+      requires: [divides_def]
+      prompt: "Har bir tasdiqni rost yoki yolg'onga ajrating (S06 va 1-ta'rif)."
+      categories: ["rost", "yolg'on"]
+      items:
+        - {text: "$-5 \\mid 35$", claim: "(-5) | 35", answer: "rost"}
+        - {text: "$12 \\mid 3$", claim: "12 | 3", answer: "yolg'on"}
+        - {text: "$1 \\mid 2026$", claim: "1 | 2026", answer: "rost"}
+        - {text: "$7 \\mid 0$", claim: "7 | 0", answer: "rost"}
+        - {text: "$6 \\mid 63$", claim: "6 | 63", answer: "yolg'on"}
+      check: {kind: num_claims}
+      feedback:
+        correct: "To'g'ri: $35 = (-5)(-7)$, $2026 = 1 \\cdot 2026$, $0 = 7 \\cdot 0$; $3/12$ va $63/6 = 10{,}5$ butun emas."
+        incorrect: "Ta'rif: $b = ac$ bo'ladigan butun $c$ bormi? $c = 0$ ham butun son."
+  summary: "$a \\ne 0$ uchun $a \\mid b$ ⇔ $b = ac$ bo'ladigan butun $c$ mavjud; $a$ — bo'luvchi (faktor), $b$ — karrali. $a \\mid b$ — mulohaza, $b/a$ — son. Har qanday $a \\ne 0$ uchun $a \\mid 0$ va $1 \\mid b$."
+
+M11-SEG-03:
+  objective: "$n$ dan oshmaydigan $d$ ga karrali musbat sonlar sonini $\\lfloor n/d \\rfloor$ formulasi bilan topish va formulani asoslash."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.2::11.1.1-rasmda sonlar o'qida musbat butun"
+  worked_example: M11-L-EX-11.1-02
+  formulas:
+    - {latex: "\\#\\{\\,x : 1 \\le x \\le n,\\ d \\mid x\\,\\} = \\lfloor n/d \\rfloor", label: "Karralilar soni (2-misol)", check: {claim: "floor(n/7) = sum(x, 1, n, 1 - min(mod(x, 7), 1))", var: n, from: 1, to: 80}}
+  components: [M11-IC-01]
+  slides_note: "Ma'ruzadagi 11.1.1-rasm chizmasi hali SVG ko'rinishida yo'q; uning o'rniga M11-IC-01 sonlar o'qini chizadi."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [count_multiples]
+      prompt: "200 dan oshmaydigan nechta musbat butun son 9 ga bo'linadi?"
+      answer: 22
+      check: {kind: mod, fn: count_multiples, n: 200, d: 9}
+      feedback:
+        correct: "To'g'ri: $\\lfloor 200/9 \\rfloor = \\lfloor 22{,}2 \\rfloor = 22$ ($9 \\cdot 22 = 198 \\le 200$)."
+        incorrect: "Karralilar $9k$, $0 < 9k \\le 200$, ya'ni $k \\le 200/9$ — pastga yaxlitlang."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [count_multiples]
+      prompt: "Mustaqil ish (S33): 1000 dan oshmaydigan nechta musbat son 7 ga bo'linadi, lekin 11 ga bo'linmaydi?"
+      answer: 130
+      check: {kind: num_count_true, claim: "7 | n ∧ ¬(11 | n)", var: n, from: 1, to: 1000}
+      feedback:
+        correct: "To'g'ri: 7 ga karralilar $\\lfloor 1000/7 \\rfloor = 142$ ta; ulardan 11 ga ham bo'linadiganlari $7 \\cdot 11 = 77$ ga karrali: $\\lfloor 1000/77 \\rfloor = 12$ ta. $142 - 12 = 130$."
+        incorrect: "Avval 7 ga karralilarni sanang, keyin ulardan 7 ga ham, 11 ga ham (ya'ni 77 ga) bo'linadiganlarini ayiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [count_multiples]
+      prompt: "Talaba: „50 dan oshmaydigan 6 ga karrali musbat sonlar soni $\\lceil 50/6 \\rceil = 9$” dedi. Xato qayerda?"
+      options:
+        - {text: "yuqoriga emas, pastga yaxlitlash kerak: $\\lfloor 50/6 \\rfloor = 8$, chunki $6 \\cdot 9 = 54 > 50$", correct: true}
+        - {text: "javob to'g'ri: 9 ta"}
+        - {text: "$50/6$ ni yaxlitlamaslik kerak: $8{,}33$ ta"}
+        - {text: "0 ni ham sanash kerak: 10 ta"}
+      feedback:
+        correct: "To'g'ri: eng katta karrali $6 \\cdot 8 = 48 \\le 50$; 9-karrali 54 chegaradan oshadi."
+        incorrect: "Oxirgi karrali $6k \\le 50$ bo'lishi kerak; $k = 9$ da $54 > 50$."
+  summary: "$d$ ga karrali musbat sonlar $dk$ ko'rinishida; $0 < dk \\le n \\iff 0 < k \\le n/d$. Demak, ularning soni $\\lfloor n/d \\rfloor$ (masalan, 100 gacha 7 ga karralilar 14 ta)."
+
+M11-SEG-04:
+  objective: "Bo'linuvchanlikning uch xossasini (1-teorema) va 1-xulosani bilish, ularni qo'llash va sodda isbotlarni ta'rif orqali bajarish; noto'g'ri tasdiqni kontrmisol bilan rad etish."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.2::Butun sonlar bo'linuvchanligining ba'zi asosiy xossalari"
+      - "M11-L-11.1.2::1-TEOREMA"
+      - "M11-L-11.1.2::$a, b$ va $c$ butun sonlar bo'lsin, bu yerda $a \\neq 0$. U holda"
+      - "M11-L-11.1.2::1. agar $a \\mid b$ va $a \\mid c$"
+      - "M11-L-11.1.2::2. agar $a \\mid b$ bo'lsa"
+      - "M11-L-11.1.2::3. agar $a \\mid b$ va $b \\mid c$"
+      - "M11-L-11.1.2::Isbot: Biz (i) ning to'g'ridan-to'g'ri isbotini"
+      - "M11-L-11.1.2::1-teorema quyidagi foydali natijaga ega."
+      - "M11-L-11.1.2::1-XULOSA"
+      - "M11-L-11.1.2::Agar $a, b$ va $c$ butun sonlar bo'lib, $a \\neq 0$ hamda"
+      - "M11-L-11.1.2::Isbot: Biz to'g'ridan-to'g'ri isbot keltiramiz."
+  formulas:
+    - {latex: "a \\mid b,\\ a \\mid c \\ \\Longrightarrow\\ a \\mid mb + nc \\quad (m, n \\in \\mathbf Z)", label: "1-xulosa (S08)"}
+  slides_note: "S08 dagi $7 \\mid (3 \\cdot 21 - 2 \\cdot 35)$ misoli slayd asosida."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [divisibility_props]
+      prompt: "1-teoremaning qaysi qismi tranzitivlik deb ataladi (S08)?"
+      options:
+        - {text: "$a \\mid b$ va $b \\mid c$ bo'lsa, $a \\mid c$", correct: true}
+        - {text: "$a \\mid b$ va $a \\mid c$ bo'lsa, $a \\mid (b + c)$"}
+        - {text: "$a \\mid b$ bo'lsa, $a \\mid bc$"}
+        - {text: "$a \\mid b$ bo'lsa, $b \\mid a$"}
+      feedback:
+        correct: "To'g'ri: bo'linish „zanjir bo'ylab” o'tadi: $a \\mid b \\mid c$."
+        incorrect: "Tranzitivlik — uchta son va ikki shart: $a \\mid b$, $b \\mid c$."
+    - id: E2
+      level: apply
+      type: true_false
+      requires: [linear_combination]
+      prompt: "$6 \\mid 42$ va $6 \\mid 18$. 1-xulosaga ko'ra $6 \\mid (5 \\cdot 42 - 7 \\cdot 18)$."
+      answer: true
+      check: {kind: num_claim, claim: "6 | (5*42 - 7*18)"}
+      feedback:
+        correct: "To'g'ri: $m = 5$, $n = -7$; $210 - 126 = 84 = 6 \\cdot 14$."
+        incorrect: "1-xulosa ixtiyoriy butun $m$, $n$ (manfiy ham) uchun o'rinli: $5 \\cdot 42 - 7 \\cdot 18 = 84$."
+    - id: E3
+      level: solve
+      type: multi
+      requires: [divisibility_props, counterexample_proof]
+      prompt: "8-mashq: „$a \\mid bc$ bo'lsa, $a \\mid b$ yoki $a \\mid c$” tasdig'iga qaysi uchliklar kontrmisol bo'ladi? Barchasini belgilang."
+      options:
+        - {text: "$a = 6$, $b = 2$, $c = 3$", claim: "6 | 2*3 ∧ ¬(6 | 2) ∧ ¬(6 | 3)", correct: true}
+        - {text: "$a = 3$, $b = 2$, $c = 6$", claim: "3 | 2*6 ∧ ¬(3 | 2) ∧ ¬(3 | 6)"}
+        - {text: "$a = 4$, $b = 2$, $c = 6$", claim: "4 | 2*6 ∧ ¬(4 | 2) ∧ ¬(4 | 6)", correct: true}
+        - {text: "$a = 5$, $b = 10$, $c = 1$", claim: "5 | 10*1 ∧ ¬(5 | 10) ∧ ¬(5 | 1)"}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: $6 \\mid 6$, lekin $6 \\nmid 2$, $6 \\nmid 3$; $4 \\mid 12$, lekin $4 \\nmid 2$, $4 \\nmid 6$. Demak tasdiq yolg'on (tub $a$ uchun esa u to'g'ri — 12-mavzu)."
+        incorrect: "Kontrmisolda uch shart bir vaqtda bajarilishi kerak: $a \\mid bc$, $a \\nmid b$, $a \\nmid c$."
+    - id: E4
+      level: solve
+      type: order_steps
+      requires: [divisibility_props, direct_proof]
+      prompt: "4-mashq: 1-teoremaning (iii) qismini ($a \\mid b$, $b \\mid c$ ⇒ $a \\mid c$) isbotlash qadamlarini tartiblang."
+      steps:
+        - {text: "$a \\mid b$ va $b \\mid c$ deb faraz qilamiz."}
+        - {text: "Ta'rifga ko'ra $b = as$ va $c = bt$ bo'ladigan butun $s$, $t$ mavjud."}
+        - {text: "O'rniga qo'yamiz: $c = bt = (as)t = a(st)$."}
+        - {text: "$st$ butun son, demak $a \\mid c$."}
+      feedback:
+        correct: "To'g'ri: faraz → ta'rif → o'rniga qo'yish → xulosa (to'g'ridan-to'g'ri isbot)."
+        incorrect: "Avval farazni ta'rif bo'yicha tenglik ko'rinishida yozing, so'ng birini ikkinchisiga qo'ying."
+  summary: "1-teorema: $a \\mid b$, $a \\mid c$ ⇒ $a \\mid b + c$; $a \\mid b$ ⇒ $a \\mid bc$; $a \\mid b$, $b \\mid c$ ⇒ $a \\mid c$. 1-xulosa: $a \\mid mb + nc$. Isbotlar ta'rifdan: $b = as$, $c = at$ deb yozish kifoya. „$a \\mid bc$ ⇒ $a \\mid b$ yoki $a \\mid c$” umuman yolg'on ($6 \\mid 2 \\cdot 3$)."
+
+M11-SEG-05:
+  objective: "Bo'linish algoritmini (2-teorema) bilish: istalgan butun $a$ va musbat $d$ uchun $a = dq + r$, $0 \\le r < d$; $q = a \\textbf{ div } d = \\lfloor a/d \\rfloor$ va $r = a \\textbf{ mod } d$ ni topish."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.3::Butun son musbat butun songa bo'linganda"
+      - "M11-L-11.1.3::2-TEOREMA"
+      - "M11-L-11.1.3::BO'LINISH ALGORITMI"
+      - "M11-L-11.1.3::Bo'linish algoritmining isboti"
+      - "M11-L-11.1.3::Eslatma: 2-teorema aslida algoritm emas"
+    blocks: [M11-L-DEF-02]
+    paragraphs_after:
+      - "M11-L-11.1.3::Eslatma: E'tibor bering, qat'iy belgilangan"
+  formulas:
+    - {latex: "a = dq + r,\\quad 0 \\le r < d,\\qquad q = \\lfloor a/d \\rfloor,\\ \\ r = a - d\\lfloor a/d \\rfloor", label: "Bo'linish algoritmi (2-teorema, S10)", check: {claim: "0 ≤ n - 7*floor(n/7) ∧ n - 7*floor(n/7) < 7 ∧ mod(n, 7) = n - 7*floor(n/7)", var: n, from: -60, to: 60}}
+  components: [M11-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [division_algorithm]
+      prompt: "$a = dq + r$ tengligida $q$ va $r$ ni yagona qiladigan shart qaysi?"
+      options:
+        - {text: "$0 \\le r < d$", correct: true}
+        - {text: "$0 < r \\le d$"}
+        - {text: "$|r| < d$"}
+        - {text: "$q \\ge 0$"}
+      feedback:
+        correct: "To'g'ri: masalan $-11 = 3(-4) + 1 = 3(-3) - 2$, lekin faqat birinchisida $0 \\le r < 3$."
+        incorrect: "Qoldiq manfiy bo'lmaydi va bo'luvchidan kichik: $0 \\le r < d$ (S10)."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [div_mod]
+      prompt: "13-mashq: 789 ni 23 ga bo'lgandagi bo'linma ($789 \\textbf{ div } 23$) nechaga teng?"
+      answer: 34
+      check: {kind: mod, fn: divmod, a: 789, d: 23, field: q}
+      feedback:
+        correct: "To'g'ri: $789 = 23 \\cdot 34 + 7$, $0 \\le 7 < 23$."
+        incorrect: "$23 \\cdot 34 = 782 \\le 789 < 23 \\cdot 35 = 805$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [div_mod]
+      prompt: "28-mashq: $a = 10299$, $m = 999$ bo'lsa, $a \\textbf{ mod } m$ nechaga teng?"
+      answer: 309
+      check: {kind: mod, fn: divmod, a: 10299, d: 999, field: r}
+      feedback:
+        correct: "To'g'ri: $10299 = 999 \\cdot 10 + 309$, demak $a \\textbf{ div } m = 10$, $a \\textbf{ mod } m = 309$."
+        incorrect: "$\\lfloor 10299/999 \\rfloor = 10$; $r = 10299 - 9990$."
+  summary: "Bo'linish algoritmi: $a = dq + r$, $0 \\le r < d$ — $q$ va $r$ yagona. $q = a \\textbf{ div } d = \\lfloor a/d \\rfloor$ (bo'linma), $r = a \\textbf{ mod } d = a - d\\lfloor a/d \\rfloor$ (qoldiq). Teorema mavjudlikni aytadi; nom an'anaviy."
+
+M11-SEG-06:
+  objective: "Manfiy bo'linuvchi uchun bo'linma va qoldiqni to'g'ri topish: bo'linma pastga yaxlitlanadi, qoldiq doim $0 \\le r < d$."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.3::3 va 4-misollar bo'linish algoritmini namoyish etadi."
+    blocks: [M11-L-EX-11.1-03]
+  worked_example: M11-L-EX-11.1-04
+  components: [M11-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [negative_dividend]
+      prompt: "4-misol: nega $-11 = 3(-3) - 2$ tengligidan qoldiq $-2$ deb olinmaydi?"
+      options:
+        - {text: "$r = -2$ qiymat $0 \\le r < 3$ shartini buzadi", correct: true}
+        - {text: "tenglik noto'g'ri: $3(-3) - 2 \\ne -11$"}
+        - {text: "bo'linma musbat bo'lishi kerak"}
+        - {text: "manfiy sonni bo'lib bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: tenglik to'g'ri, lekin qoldiq sharti bajarilmaydi; to'g'risi $-11 = 3(-4) + 1$."
+        incorrect: "Tenglik to'g'ri ($-9 - 2 = -11$). Muammo qoldiqda: u manfiy bo'lmasligi kerak."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [negative_dividend]
+      prompt: "14-mashq: $-2002$ ni 87 ga bo'lgandagi bo'linma ($-2002 \\textbf{ div } 87$) nechaga teng?"
+      answer: -24
+      check: {kind: mod, fn: divmod, a: -2002, d: 87, field: q}
+      feedback:
+        correct: "To'g'ri: $-2002/87 \\approx -23{,}01$, pastga yaxlitlasak $-24$; $-2002 = 87 \\cdot (-24) + 86$."
+        incorrect: "Pastga yaxlitlash manfiy sonda „moduli kattaroq” tomonga: $\\lfloor -23{,}01 \\rfloor = -24$, $-23$ emas."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [negative_dividend]
+      prompt: "26-mashq: $-101 \\textbf{ mod } 13$ ni hisoblang."
+      answer: 3
+      check: {kind: num_value, expr: "mod(-101, 13)"}
+      feedback:
+        correct: "To'g'ri: $-101 = 13 \\cdot (-8) + 3$, $0 \\le 3 < 13$."
+        incorrect: "$\\lfloor -101/13 \\rfloor = \\lfloor -7{,}77 \\rfloor = -8$; $r = -101 + 104$."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [negative_dividend]
+      prompt: "Talaba: „$-100 \\textbf{ div } 101 = 0$, $-100 \\textbf{ mod } 101 = -100$” deb yozdi (14-mashq). To'g'risi qaysi?"
+      options:
+        - {text: "$-100 \\textbf{ div } 101 = -1$, $-100 \\textbf{ mod } 101 = 1$", correct: true}
+        - {text: "talaba haq"}
+        - {text: "$-100 \\textbf{ div } 101 = 0$, $-100 \\textbf{ mod } 101 = 100$"}
+        - {text: "$-100 \\textbf{ div } 101 = -1$, $-100 \\textbf{ mod } 101 = -1$"}
+      feedback:
+        correct: "To'g'ri: $-100 = 101 \\cdot (-1) + 1$; $\\lfloor -0{,}99 \\rfloor = -1$."
+        incorrect: "Qoldiq $-100$ bo'lishi mumkin emas. $\\lfloor -100/101 \\rfloor = -1$ va $r = -100 + 101$."
+  summary: "Manfiy $a$ uchun ham $0 \\le r < d$: bo'linma pastga yaxlitlanadi ($\\lfloor -11/3 \\rfloor = -4$), shuning uchun $-11 \\textbf{ div } 3 = -4$, $-11 \\textbf{ mod } 3 = 1$, $-2$ emas."
+
+M11-SEG-07:
+  objective: "Dasturlash tillaridagi % operatori matematik mod dan qachon farq qilishini bilish va manfiy sonlar uchun to'g'ri qoldiqni dasturda olish."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.3::Eslatma: Dasturlash tilida modulyar arifmetika uchun"
+  components: [M11-IC-02]
+  slides_note: "S12 dagi tillar jadvali (Python, C/C++/Java, JavaScript) va `((a % d) + d) % d` tuzatishi slayd asosida."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [programming_mod]
+      prompt: "S12: Java dasturida `-17 % 5` ifodasi qanday natija beradi?"
+      options:
+        - {text: "$-2$", value: -2, correct: true}
+        - {text: "3", value: 3}
+        - {text: "2", value: 2}
+        - {text: "$-3$", value: -3}
+      check: {kind: mod_options, fn: trunc, a: -17, d: 5, field: r}
+      feedback:
+        correct: "To'g'ri: Java bo'linmani nolga qarab yaxlitlaydi ($-3$), qoldiq $-17 - 5 \\cdot (-3) = -2$. Matematikada esa $-17 \\textbf{ mod } 5 = 3$."
+        incorrect: "C, C++, Java, JavaScript da bo'linma nolga qarab kesiladi; Python da esa natija 3 (matematik mod)."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [programming_mod]
+      prompt: "C++ dasturida `-23 % 6` ifodasining qiymati qanday chiqadi?"
+      answer: -5
+      check: {kind: mod, fn: trunc, a: -23, d: 6, field: r}
+      feedback:
+        correct: "To'g'ri: $-23/6 \\approx -3{,}83$ nolga qarab $-3$ ga kesiladi; $-23 - 6 \\cdot (-3) = -5$."
+        incorrect: "C++ da bo'linma $-3$ (nolga qarab), qoldiq $a - d \\cdot q$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [programming_mod, negative_dividend]
+      prompt: "S12 dagi tuzatish `r = ((a % d) + d) % d` bilan $a = -23$, $d = 6$ uchun C++ da $r$ nechaga teng bo'ladi?"
+      answer: 1
+      check: {kind: num_value, expr: "mod(-23, 6)"}
+      feedback:
+        correct: "To'g'ri: $((-5) + 6) \\% 6 = 1 = -23 \\textbf{ mod } 6$, chunki $-23 = 6 \\cdot (-4) + 1$."
+        incorrect: "Avval `-23 % 6 = -5`, unga 6 qo'shamiz va yana % 6 olamiz."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [programming_mod]
+      prompt: "Xesh-jadvalda indeks `h = key % size` (Java) deb hisoblanadi. Kalit manfiy bo'lishi mumkin. Nima qilish kerak?"
+      options:
+        - {text: "`h = ((key % size) + size) % size` — indeks doim $0 \\ldots size - 1$ da bo'ladi", correct: true}
+        - {text: "hech narsa: % doim manfiy bo'lmagan natija beradi"}
+        - {text: "`h = key / size` dan foydalanish"}
+        - {text: "`h = -(key % size)` deb olish"}
+      feedback:
+        correct: "To'g'ri: S12 — manfiy indeks dastur qulashining klassik sababi."
+        incorrect: "Java da `-7 % 4 = -3` — massivning manfiy indeksi. Matematik mod ni tuzatish formulasi bilan oling."
+  summary: "Matematikada $a \\textbf{ mod } d \\ge 0$. Python ning % shunday; C, C++, Java, JavaScript esa bo'linmani nolga qarab kesadi va manfiy $a$ da manfiy qoldiq beradi ($-17 \\% 5 = -2$). Tuzatish: `((a % d) + d) % d`."
+
+M11-SEG-08:
+  objective: "div va mod ni ayirish orqali hisoblaydigan sodda protsedurani o'qish, uning qadamlar sonini baholash va katta sonlar uchun bo'linma va qoldiqni topish."
+  theory:
+    paragraphs:
+      - "M11-L-11.1.3::E'tibor bering, butun $a$ soni butun $d$ soniga bo'linadi faqat"
+  components: [M11-IC-02]
+  slides_note: "S13 dagi divmod psevdokodi, uning $O(q)$ bahosi va to'ldiriladigan jadval — slayd asosida (ma'ruzada yo'q)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [divmod_procedure]
+      prompt: "S13 dagi divmod protsedurasida ($a \\ge 0$) while sikli necha marta bajariladi?"
+      options:
+        - {text: "$q = a \\textbf{ div } d$ marta", correct: true}
+        - {text: "$r = a \\textbf{ mod } d$ marta"}
+        - {text: "$a$ marta"}
+        - {text: "$\\log_2 a$ marta"}
+      feedback:
+        correct: "To'g'ri: har aylanishda $r$ dan $d$ ayriladi va $q$ bittaga oshadi — shuning uchun $O(q)$ qadam."
+        incorrect: "Sikl tugaganda $q$ — nechta marta $d$ ayrilganini ko'rsatadi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [divmod_procedure]
+      prompt: "divmod(47, 5) bajarilganda $r := r - d$ qadami necha marta bajariladi?"
+      answer: 9
+      check: {kind: mod, fn: divmod, a: 47, d: 5, field: q}
+      feedback:
+        correct: "To'g'ri: $47 \\to 42 \\to \\dots \\to 2$; 9 marta ayirildi, $47 = 5 \\cdot 9 + 2$."
+        incorrect: "Sikl $r \\ge 5$ bo'lguncha ishlaydi: $47 - 5k < 5$ bo'ladigan eng kichik $k$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [div_mod]
+      prompt: "14-mashq: $1\\,234\\,567$ ni 1001 ga bo'lgandagi qoldiqni toping."
+      answer: 334
+      check: {kind: mod, fn: divmod, a: 1234567, d: 1001, field: r}
+      feedback:
+        correct: "To'g'ri: $1\\,234\\,567 = 1001 \\cdot 1233 + 334$."
+        incorrect: "$\\lfloor 1\\,234\\,567/1001 \\rfloor = 1233$; $1001 \\cdot 1233 = 1\\,234\\,233$."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [divmod_procedure, negative_dividend]
+      prompt: "Nega S13 dagi sodda protsedura manfiy $a$ uchun to'g'ri javob bermaydi?"
+      options:
+        - {text: "$r = a < 0$ bo'lganda $r \\ge d$ sharti darhol yolg'on, protsedura $q = 0$ va manfiy $r$ qaytaradi", correct: true}
+        - {text: "sikl cheksiz davom etadi"}
+        - {text: "u nolga bo'lishga olib keladi"}
+        - {text: "u to'g'ri ishlaydi"}
+      feedback:
+        correct: "To'g'ri: masalan divmod($-7$, 3) natijasi $(0, -7)$, to'g'risi esa $(-3, 2)$. Manfiy $a$ uchun $r$ ga $d$ qo'shib, $q$ ni kamaytirish kerak."
+        incorrect: "Protsedurani $a = -7$, $d = 3$ bilan bajarib ko'ring."
+  summary: "Sodda divmod: $r := a$; $r \\ge d$ bo'lguncha $r := r - d$, $q := q + 1$. U $O(q)$ qadam oladi (ustun bilan bo'lish ancha tez) va faqat $a \\ge 0$ uchun yozilgan. $d \\mid a \\iff a \\textbf{ mod } d = 0$."
+
+M11-SEG-09:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: karralilar soni, div va mod (manfiy son bilan ham), qoldiqlar bilan hisoblash (faqat video)."
+
+M11-SEG-10:
+  objective: "Taqqoslama ta'rifini bilish: $a \\equiv b \\pmod m \\iff m \\mid (a - b)$; taqqoslama (munosabat) va $\\textbf{mod}$ (funksiya) farqini va 3-teoremani ($a \\equiv b \\iff a \\textbf{ mod } m = b \\textbf{ mod } m$) qo'llash."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.1::Ba'zi vaziyatlarda biz butun sonni"
+    blocks: [M11-L-DEF-03]
+    paragraphs_after:
+      - "M11-L-11.2.1::Garchi $a \\equiv b \\pmod m$ va"
+      - "M11-L-11.2.1::3-TEOREMA"
+      - "M11-L-11.2.1::$a$ va $b$ butun sonlar, $m$ esa musbat butun son bo'lsin."
+      - "M11-L-11.2.1::3-teoremaning isboti 21 va 22-mashqlar"
+  formulas:
+    - {latex: "a \\equiv b \\pmod m \\iff m \\mid (a - b) \\iff a \\textbf{ mod } m = b \\textbf{ mod } m", label: "Taqqoslama va 3-teorema (S17)", check: {claim: "(¬(5 | (n - 3)) ∨ mod(n, 5) = mod(3, 5)) ∧ (¬(mod(n, 5) = mod(3, 5)) ∨ 5 | (n - 3))", var: n, from: -40, to: 40}}
+  components: [M11-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [congruence_vs_mod]
+      prompt: "S17: $a \\equiv b \\pmod m$ va $a \\textbf{ mod } m = b$ yozuvlari haqida qaysi gap to'g'ri?"
+      options:
+        - {text: "birinchisi — butun sonlar orasidagi munosabat (rost/yolg'on), ikkinchisida $a \\textbf{ mod } m$ — funksiya qiymati (son)", correct: true}
+        - {text: "ikkalasi bir xil ma'noni bildiradi"}
+        - {text: "ikkalasi ham funksiya"}
+        - {text: "birinchisi — son, ikkinchisi — munosabat"}
+      feedback:
+        correct: "To'g'ri: masalan $17 \\equiv 5 \\pmod 6$ rost, lekin $17 \\textbf{ mod } 6 = 5$ ham, $5 \\textbf{ mod } 6 = 5$ ham — son."
+        incorrect: "$\\equiv$ — munosabat; $\\textbf{mod}$ — qoldiqni beradigan funksiya. Ular 3-teorema orqali bog'langan."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [congruence_def]
+      prompt: "35-mashq: quyidagi sonlarning qaysilari 17 modul bo'yicha 5 ga taqqoslanadi? Barchasini belgilang."
+      options:
+        - {text: "80", claim: "17 | (80 - 5)"}
+        - {text: "103", claim: "17 | (103 - 5)"}
+        - {text: "$-29$", claim: "17 | (-29 - 5)", correct: true}
+        - {text: "$-122$", claim: "17 | (-122 - 5)"}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: faqat $-29 - 5 = -34 = 17 \\cdot (-2)$. $75$, $98$, $-127$ esa 17 ga bo'linmaydi."
+        incorrect: "Har bir $a$ uchun $a - 5$ ni hisoblang va 17 ga bo'linishini tekshiring."
+    - id: E3
+      level: solve
+      type: true_false
+      requires: [congruence_def]
+      prompt: "$-9 \\equiv 13 \\pmod{11}$."
+      answer: true
+      check: {kind: mod_claim, fn: congruent, a: -9, b: 13, m: 11}
+      feedback:
+        correct: "To'g'ri: $-9 - 13 = -22 = 11 \\cdot (-2)$; qoldiqlar ham teng: $-9 \\textbf{ mod } 11 = 2 = 13 \\textbf{ mod } 11$."
+        incorrect: "$a - b = -22$ ni 11 bo'ladimi? Manfiy son ham karrali bo'la oladi."
+  summary: "$a \\equiv b \\pmod m$ ⇔ $m \\mid (a - b)$; $m$ — modul. Bu munosabat; $a \\textbf{ mod } m$ esa funksiya. 3-teorema: $a \\equiv b \\pmod m$ ⇔ $a$ va $b$ ning $m$ ga bo'lgandagi qoldiqlari teng."
+
+M11-SEG-11:
+  objective: "Ikki sonning taqqoslanishini ta'rif va 3-teorema bilan tekshirish; taqqoslamalar nazariyasini yaratgan K. F. Gauss haqida bilish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.1::Buyuk nemis matematigi Karl Fridrix Gauss"
+  worked_example: M11-L-EX-11.2-05
+  components: [M11-IC-03]
+  slides_note: "Gauss biografiyasi ma'ruzadan (11.2.1); slayddagi portret fayli yo'q (M11-GAP-01)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [congruence_def]
+      prompt: "5-misol: nega $24 \\not\\equiv 14 \\pmod 6$?"
+      options:
+        - {text: "$24 - 14 = 10$ va 6 soni 10 ni bo'lmaydi", correct: true}
+        - {text: "24 va 14 juft sonlar"}
+        - {text: "$24 > 14$"}
+        - {text: "24 soni 6 ga bo'linadi, 14 esa yo'q, shuning uchun taqqoslama ta'rifi qo'llanmaydi"}
+      feedback:
+        correct: "To'g'ri. 3-teorema bilan ham: $24 \\textbf{ mod } 6 = 0 \\ne 2 = 14 \\textbf{ mod } 6$."
+        incorrect: "Ta'rifni qo'llang: $m \\mid (a - b)$ bajariladimi?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [gauss]
+      prompt: "Gauss biografiyasi: o'qituvchi dastlabki 100 ta musbat butun sonning yig'indisini so'ragan. Gauss 101 ga teng 50 ta juftlik tuzib topgan yig'indi nechaga teng?"
+      answer: 5050
+      check: {kind: num_value, expr: "sum(i, 1, 100, i)"}
+      feedback:
+        correct: "To'g'ri: $50 \\cdot 101 = 5050$."
+        incorrect: "$1 + 100, 2 + 99, \\dots, 50 + 51$ — har bir juftlik 101, juftliklar soni 50."
+    - id: E3
+      level: solve
+      type: multi
+      requires: [congruence_def]
+      prompt: "34-mashq: quyidagilarning qaysilari 7 modul bo'yicha 3 ga taqqoslanadi? Barchasini belgilang."
+      options:
+        - {text: "37", claim: "7 | (37 - 3)"}
+        - {text: "66", claim: "7 | (66 - 3)", correct: true}
+        - {text: "$-17$", claim: "7 | (-17 - 3)"}
+        - {text: "$-67$", claim: "7 | (-67 - 3)", correct: true}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: $66 - 3 = 63 = 7 \\cdot 9$, $-67 - 3 = -70 = 7 \\cdot (-10)$; $34$ va $-20$ esa 7 ga bo'linmaydi."
+        incorrect: "Yoki qoldiqlarni solishtiring: $66 \\textbf{ mod } 7 = 3$, $-67 \\textbf{ mod } 7 = 3$, $37 \\textbf{ mod } 7 = 2$, $-17 \\textbf{ mod } 7 = 4$."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [gauss]
+      prompt: "S18 va ma'ruza: Gauss taqqoslamalar nazariyasini ($\\equiv$ belgisi bilan) qaysi asarida bayon qilgan?"
+      options:
+        - {text: "„Disquisitiones Arithmeticae” („Arifmetik tadqiqotlar”, 1801)", correct: true}
+        - {text: "„Kitob al-jabr val-muqobala”"}
+        - {text: "„Negizlar” (Yevklid)"}
+        - {text: "„Mantiq qonunlari” (Bul)"}
+      feedback:
+        correct: "To'g'ri: shu kitob bilan Gauss zamonaviy sonlar nazariyasiga asos solgan."
+        incorrect: "Ma'ruzadagi Gauss biografiyasining oxirgi jumlasini o'qing."
+  summary: "$17 \\equiv 5 \\pmod 6$, chunki $6 \\mid 12$; $24 \\not\\equiv 14 \\pmod 6$, chunki $6 \\nmid 10$. Taqqoslamalar tushunchasini XVIII asr oxirida K. F. Gauss kiritgan („Disquisitiones Arithmeticae”, 1801)."
+
+M11-SEG-12:
+  objective: "4-teoremani ($a \\equiv b \\iff a = b + km$) qo'llash, taqqoslama sinflarini yozish va berilgan oraliqda sinf vakilini topish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.1::4-teorema taqqoslamalar bilan ishlashning"
+      - "M11-L-11.2.1::4-TEOREMA"
+      - "M11-L-11.2.1::$m$ musbat butun son bo'lsin. $a$ va $b$ butun sonlar $m$ modul"
+      - "M11-L-11.2.1::Isbot: Agar $a \\equiv b \\pmod m$ bo'lsa"
+      - "M11-L-11.2.1::$m$ moduli bo'yicha $a$ ga taqqoslanadigan barcha"
+  formulas:
+    - {latex: "[a]_m = \\{\\,a + km : k \\in \\mathbf Z\\,\\} = \\{\\dots,\\ a - m,\\ a,\\ a + m,\\ \\dots\\}", label: "Taqqoslama sinfi (S19)"}
+  components: [M11-IC-03]
+  slides_note: "S19 dagi $m = 4$ uchun to'rtta sinf jadvali slayd asosida (M11-IC-03 da ham bor)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [congruence_k]
+      prompt: "4-teorema: $a \\equiv b \\pmod m$ qachon o'rinli?"
+      options:
+        - {text: "$a = b + km$ bo'ladigan butun $k$ mavjud bo'lsa", correct: true}
+        - {text: "$a = bm$ bo'lsa"}
+        - {text: "$a + b = m$ bo'lsa"}
+        - {text: "$a$ va $b$ ikkalasi $m$ dan kichik bo'lsa"}
+      feedback:
+        correct: "To'g'ri: $m \\mid (a - b)$ ⇔ $a - b = km$ ⇔ $a = b + km$."
+        incorrect: "Ta'rifdagi $m \\mid (a - b)$ ni tenglik ko'rinishida yozing."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [congruence_classes]
+      prompt: "30-mashq: $a \\equiv 43 \\pmod{23}$ va $-22 \\le a \\le 0$ bo'lsa, $a$ ni toping."
+      answer: -3
+      check: {kind: mod, fn: residue_class, a: 43, m: 23, lo: -22, hi: 0, field: members, index: 0}
+      feedback:
+        correct: "To'g'ri: $43 - 2 \\cdot 23 = -3$, $-22 \\le -3 \\le 0$."
+        incorrect: "$43 + 23k$ ko'rinishidagi sonlardan oraliqqa tushganini toping: $43, 20, -3, -26, \\dots$"
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [congruence_classes]
+      prompt: "31-mashq: $a \\equiv 99 \\pmod{41}$ va $100 \\le a \\le 140$ bo'lsa, $a$ ni toping."
+      answer: 140
+      check: {kind: mod, fn: residue_class, a: 99, m: 41, lo: 100, hi: 140, field: members, index: 0}
+      feedback:
+        correct: "To'g'ri: $99 + 41 = 140$; $99 < 100$, keyingisi 181 esa 140 dan katta."
+        incorrect: "99 ga 41 qo'shib yoki ayirib oraliqqa tushiring."
+    - id: E4
+      level: apply
+      type: multi
+      requires: [congruence_classes]
+      prompt: "32-mashq: quyidagilarning qaysilari 12 modul bo'yicha 4 ga taqqoslanadi? Barchasini belgilang."
+      options:
+        - {text: "16", claim: "12 | (16 - 4)", correct: true}
+        - {text: "$-8$", claim: "12 | (-8 - 4)", correct: true}
+        - {text: "14", claim: "12 | (14 - 4)"}
+        - {text: "40", claim: "12 | (40 - 4)", correct: true}
+        - {text: "8", claim: "12 | (8 - 4)"}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: $[4]_{12} = \\{\\dots, -20, -8, 4, 16, 28, 40, \\dots\\}$."
+        incorrect: "Sinf a'zolari $4 + 12k$: 4 dan boshlab 12 qadam bilan har ikki tomonga yuring."
+  summary: "$a \\equiv b \\pmod m$ ⇔ $a = b + km$. $a$ ning sinfi $[a]_m = \\{a + km\\}$; $m$ modul bo'yicha rosa $m$ ta sinf bor, ular kesishmaydi va $\\mathbf Z$ ni to'liq qoplaydi."
+
+M11-SEG-13:
+  objective: "5-teorema bo'yicha taqqoslamalarni qo'shish va ko'paytirish; taqqoslamani har doim ham bo'lib bo'lmasligini va $a^c \\equiv b^d$ noto'g'ri bo'lishi mumkinligini kontrmisol bilan ko'rsatish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.1::5-teorema qo'shish va ko'paytirish amallari"
+      - "M11-L-11.2.1::5-TEOREMA"
+      - "M11-L-11.2.1::$m$ musbat butun son bo'lsin. Agar $a \\equiv b \\pmod m$ va $c"
+      - "M11-L-11.2.1::Isbot: Biz to'g'ridan-to'g'ri isbotdan foydalanamiz."
+  worked_example: M11-L-EX-11.2-06
+  formulas:
+    - {latex: "a \\equiv b,\\ c \\equiv d \\pmod m \\ \\Longrightarrow\\ a + c \\equiv b + d,\\ \\ ac \\equiv bd \\pmod m", label: "5-teorema (S20)"}
+  slides_note: "S20 dagi $14 \\equiv 8 \\pmod 6$ ⇒ $7 \\not\\equiv 4$ ogohlantirishi slayd asosida; ma'ruzadagi „Diqqat” izohi ham shu haqda."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [no_division]
+      prompt: "S20: $a \\equiv b \\pmod m$ va $c \\equiv d \\pmod m$ dan qaysi xulosa umuman olganda chiqmaydi?"
+      options:
+        - {text: "$a/c \\equiv b/d \\pmod m$ (bo'lish)", correct: true}
+        - {text: "$a + c \\equiv b + d \\pmod m$"}
+        - {text: "$ac \\equiv bd \\pmod m$"}
+        - {text: "$a - c \\equiv b - d \\pmod m$"}
+      feedback:
+        correct: "To'g'ri: qo'shish, ayirish, ko'paytirish va natural darajaga ko'tarish mumkin, bo'lish — yo'q."
+        incorrect: "5-teorema va 40-mashq yig'indi, ayirma, ko'paytmani kafolatlaydi; bo'lish haqida esa „Diqqat” izohiga qarang."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [congruence_arith]
+      prompt: "18-mashq: $a \\equiv 11$, $b \\equiv 3 \\pmod{19}$. $0 \\le c \\le 18$ va $c \\equiv 7a + 3b \\pmod{19}$ bo'lsa, $c$ = ?"
+      answer: 10
+      check: {kind: num_value, expr: "mod(7*11 + 3*3, 19)"}
+      feedback:
+        correct: "To'g'ri: $7 \\cdot 11 + 3 \\cdot 3 = 86 = 19 \\cdot 4 + 10$."
+        incorrect: "5-teoremaga ko'ra $a$ va $b$ o'rniga 11 va 3 ni qo'yib, natijani 19 ga bo'lgandagi qoldiqni oling."
+    - id: E3
+      level: error_analysis
+      type: multi
+      requires: [no_division, counterexample_proof]
+      prompt: "43-mashq (a): „$ac \\equiv bc \\pmod m$ bo'lsa, $a \\equiv b \\pmod m$” tasdig'iga qaysilari kontrmisol? Barchasini belgilang."
+      options:
+        - {text: "$a = 2$, $b = 5$, $c = 2$, $m = 6$", claim: "mod(2*2, 6) = mod(5*2, 6) ∧ ¬(mod(2, 6) = mod(5, 6))", correct: true}
+        - {text: "$a = 1$, $b = 4$, $c = 3$, $m = 9$", claim: "mod(1*3, 9) = mod(4*3, 9) ∧ ¬(mod(1, 9) = mod(4, 9))", correct: true}
+        - {text: "$a = 2$, $b = 7$, $c = 3$, $m = 5$", claim: "mod(2*3, 5) = mod(7*3, 5) ∧ ¬(mod(2, 5) = mod(7, 5))"}
+        - {text: "$a = 3$, $b = 4$, $c = 5$, $m = 7$", claim: "mod(3*5, 7) = mod(4*5, 7) ∧ ¬(mod(3, 7) = mod(4, 7))"}
+      check: {kind: num_true_options}
+      feedback:
+        correct: "To'g'ri: $4 \\equiv 10 \\pmod 6$, lekin $2 \\not\\equiv 5$; $3 \\equiv 12 \\pmod 9$, lekin $1 \\not\\equiv 4$. Ikkala holatda $c$ va $m$ umumiy bo'luvchiga ega."
+        incorrect: "Kontrmisolda $ac \\equiv bc$ bajarilishi, lekin $a \\not\\equiv b$ bo'lishi kerak. Uchinchi variantda $2 \\equiv 7 \\pmod 5$, to'rtinchisida $15 \\not\\equiv 20 \\pmod 7$."
+    - id: E4
+      level: transfer
+      type: true_false
+      requires: [congruence_arith]
+      prompt: "43-mashq (b): $a \\equiv b \\pmod m$ va $c \\equiv d \\pmod m$ ($c, d > 0$) bo'lsa, har doim $a^c \\equiv b^d \\pmod m$."
+      answer: false
+      feedback:
+        correct: "To'g'ri, bu yolg'on: $2 \\equiv 2$, $1 \\equiv 4 \\pmod 3$, lekin $2^1 = 2 \\not\\equiv 16 = 2^4 \\pmod 3$. Daraja ko'rsatkichini modul bo'yicha almashtirib bo'lmaydi (47-mashq: faqat $a^k \\equiv b^k$)."
+        incorrect: "Kichik kontrmisol izlang: $m = 3$, $a = b = 2$, $c = 1$, $d = 4$."
+  summary: "5-teorema: taqqoslamalarni qo'shish va ko'paytirish mumkin ($7 \\equiv 2$, $11 \\equiv 1 \\pmod 5$ ⇒ $18 \\equiv 3$, $77 \\equiv 2$). Bo'lish umuman mumkin emas ($14 \\equiv 8 \\pmod 6$, lekin $7 \\not\\equiv 4$), daraja ko'rsatkichini almashtirish ham."
+
+M11-SEG-14:
+  objective: "2-xulosa bilan katta sonlarning qoldig'ini bosqichma-bosqich hisoblash va daraja qoldiqlarining davriyligidan foydalanib $a^k \\textbf{ mod } m$ ni topish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.1::2-xulosa ikkita butun sonning"
+      - "M11-L-11.2.1::2-XULOSA"
+      - "M11-L-11.2.1::$m$ musbat butun son hamda $a$ va $b$ butun sonlar bo'lsin."
+      - "M11-L-11.2.1::Isbot: $\\textbf{mod } m$ va $m$ modul"
+      - "M11-L-11.2.1::Ushbu xulosadagi tengliklar"
+      - "M11-L-11.2.1::Kriptografiyani o'rganishda"
+  worked_example: M11-L-EX-11.2-07
+  formulas:
+    - {latex: "(a + b) \\textbf{ mod } m = ((a \\textbf{ mod } m) + (b \\textbf{ mod } m)) \\textbf{ mod } m,\\quad ab \\textbf{ mod } m = ((a \\textbf{ mod } m)(b \\textbf{ mod } m)) \\textbf{ mod } m", label: "2-xulosa (S21)", check: {claim: "mod(n + 58, 7) = mod(mod(n, 7) + mod(58, 7), 7) ∧ mod(n*58, 7) = mod(mod(n, 7)*mod(58, 7), 7)", var: n, from: -50, to: 50}}
+  components: [M11-IC-05]
+  slides_note: "S21 dagi $3^{100} \\textbf{ mod } 7$ misoli (daraja qoldiqlarining davri 6) slayd asosida."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [power_cycles]
+      prompt: "S21: $3^1, 3^2, 3^3, \\dots$ ning 7 ga bo'lgandagi qoldiqlari necha qadamdan keyin takrorlanadi?"
+      options:
+        - {text: "6", value: 6, correct: true}
+        - {text: "7", value: 7}
+        - {text: "3", value: 3}
+        - {text: "100", value: 100}
+      check: {kind: mod_options, fn: power_cycle, a: 3, m: 7, field: period}
+      feedback:
+        correct: "To'g'ri: $3, 2, 6, 4, 5, 1$ — keyin yana $3, 2, \\dots$ ($3^6 \\equiv 1$)."
+        incorrect: "Qoldiqlarni ketma-ket hisoblang: har safar oldingi qoldiqni 3 ga ko'paytirib, 7 ga bo'ling."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [mod_reduction]
+      prompt: "36-mashq: $(177 \\textbf{ mod } 31 \\cdot 270 \\textbf{ mod } 31) \\textbf{ mod } 31$ ni hisoblang."
+      answer: 19
+      check: {kind: num_value, expr: "mod(mod(177, 31)*mod(270, 31), 31)"}
+      feedback:
+        correct: "To'g'ri: $177 \\textbf{ mod } 31 = 22$, $270 \\textbf{ mod } 31 = 22$, $484 \\textbf{ mod } 31 = 19$."
+        incorrect: "Avval har bir qoldiqni toping ($177 = 31 \\cdot 5 + 22$, $270 = 31 \\cdot 8 + 22$), keyin ko'paytmani yana 31 ga bo'ling."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [mod_reduction]
+      prompt: "38-mashq: $(7^3 \\textbf{ mod } 23)^2 \\textbf{ mod } 31$ ni hisoblang."
+      answer: 7
+      check: {kind: num_value, expr: "mod(mod(7^3, 23)^2, 31)"}
+      feedback:
+        correct: "To'g'ri: $7^3 = 343 = 23 \\cdot 14 + 21$; $21^2 = 441 = 31 \\cdot 14 + 7$."
+        incorrect: "7-misoldagi kabi ikki bosqichda: avval $343 \\textbf{ mod } 23$, keyin uning kvadratini 31 ga bo'ling."
+    - id: E4
+      level: solve
+      type: numeric
+      requires: [power_cycles]
+      prompt: "Mustaqil ish (S33): $2^{2026} \\textbf{ mod } 9$ ni toping."
+      answer: 7
+      check: {kind: num_value, expr: "mod(2^2026, 9)"}
+      feedback:
+        correct: "To'g'ri: $2, 4, 8, 7, 5, 1$ — davr 6; $2026 = 6 \\cdot 337 + 4$, demak $2^{2026} \\equiv 2^4 = 16 \\equiv 7 \\pmod 9$."
+        incorrect: "Avval $2^k \\textbf{ mod } 9$ ning davrini toping, keyin 2026 ni davrga bo'lgandagi qoldiqdan foydalaning."
+  summary: "2-xulosa: yig'indi va ko'paytmaning qoldig'i qoldiqlar orqali topiladi — katta sonni to'liq hisoblash shart emas. Daraja qoldiqlari takrorlanadi: $3^6 \\equiv 1 \\pmod 7$, shuning uchun $3^{100} \\equiv 3^4 \\equiv 4$."
+
+M11-SEG-15:
+  objective: "Soat (12 va 24 soatlik) va hafta kunlari masalalarini $(\\text{boshlang'ich} + \\Delta) \\textbf{ mod } m$ ko'rinishida yechish."
+  theory: {}
+  components: [M11-IC-04]
+  slides_note: "S22 dagi kalendar (chorshanba + 2026 kun) va soat (8:00 + 145 soat) keyslari slayd asosida; ma'ruzaning 11.2.1 kirish qismi (50 soat misoli) va 15, 16, 55-mashqlar shu mavzuda."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [clock_calendar]
+      prompt: "16-mashq: 24 soatlik soat 2:00 ni ko'rsatgandan 100 soat o'tgach soat necha bo'ladi? (Soatni kiriting.)"
+      answer: 6
+      check: {kind: mod, fn: clock, start: 2, delta: 100, m: 24}
+      feedback:
+        correct: "To'g'ri: $(2 + 100) \\textbf{ mod } 24 = 102 \\textbf{ mod } 24 = 6$ — soat 6:00."
+        incorrect: "$100 = 24 \\cdot 4 + 4$: to'rt sutka va yana 4 soat."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [clock_calendar, negative_dividend]
+      prompt: "15-mashq: 12 soatlik soat 12:00 ni ko'rsatishidan 40 soat oldin soat necha bo'lgan?"
+      answer: 8
+      check: {kind: mod, fn: clock, start: 0, delta: -40, m: 12}
+      feedback:
+        correct: "To'g'ri: 12:00 ni 0 deb olamiz: $(0 - 40) \\textbf{ mod } 12 = 8$ ($-40 = 12 \\cdot (-4) + 8$) — soat 8:00."
+        incorrect: "Oldingi vaqt — manfiy $\\Delta$. $-40 \\textbf{ mod } 12$ ni bo'linish algoritmi bilan toping (qoldiq manfiy bo'lmaydi)."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [clock_calendar]
+      prompt: "55-mashq: hozir dushanba. 1000 kundan keyin haftaning qaysi kuni bo'ladi? (Du = 0, …, Ya = 6.)"
+      options:
+        - {text: "yakshanba", value: 6, correct: true}
+        - {text: "shanba", value: 5}
+        - {text: "dushanba", value: 0}
+        - {text: "chorshanba", value: 2}
+      check: {kind: mod_options, fn: weekday, start: 0, days: 1000}
+      feedback:
+        correct: "To'g'ri: $1000 = 7 \\cdot 142 + 6$; $(0 + 6) \\textbf{ mod } 7 = 6$ — yakshanba."
+        incorrect: "1000 ni 7 ga bo'ling: to'liq haftalar kunni o'zgartirmaydi."
+    - id: E4
+      level: error_analysis
+      type: mcq
+      requires: [clock_calendar]
+      prompt: "Talaba S22 keysini shunday yechdi: „$2026 \\textbf{ mod } 7 = 3$, demak 3-kun — chorshanba”. Xato qayerda?"
+      options:
+        - {text: "boshlang'ich kunni qo'shmagan: chorshanba = 2, $(2 + 3) \\textbf{ mod } 7 = 5$ — shanba", correct: true}
+        - {text: "$2026 \\textbf{ mod } 7$ noto'g'ri hisoblangan"}
+        - {text: "7 emas, 30 ga bo'lish kerak edi"}
+        - {text: "xato yo'q"}
+      feedback:
+        correct: "To'g'ri: qoldiq — necha kun siljish; uni bugungi kun raqamiga qo'shish kerak."
+        incorrect: "$2026 = 7 \\cdot 289 + 3$ to'g'ri. Lekin 3 — bugundan siljish, kun raqami emas."
+  summary: "Soat va kalendar — modulli arifmetika: natija $(\\text{boshlang'ich} + \\Delta) \\textbf{ mod } m$, bunda $m = 12$, $24$ yoki $7$. Kunlarni 0 dan raqamlang va oldingi vaqt uchun $\\Delta$ ni manfiy oling."
+
+M11-SEG-16:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: taqqoslama sinfidagi sonlar, qoldiqlar bilan hisoblash, daraja qoldig'i, soat masalasi, $\\mathbf Z_m$ dagi tenglama (faqat video)."
+
+M11-SEG-17:
+  objective: "$\\mathbf Z_m$ to'plamini va undagi $+_m$, $\\cdot_m$ amallarini bilish, ularni hisoblash va jadval tuzish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.2::Biz $m$ dan kichik bo'lgan manfiy bo'lmagan butun sonlar"
+  formulas:
+    - {latex: "a +_m b = (a + b) \\textbf{ mod } m,\\qquad a \\cdot_m b = (a \\cdot b) \\textbf{ mod } m", label: "Z_m dagi amallar (S26)"}
+  components: [M11-IC-06]
+  slides_note: "S26 dagi $\\mathbf Z_5$ ko'paytirish jadvali slayd asosida (M11-IC-06 da ham bor)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [zm_ops]
+      prompt: "$\\mathbf Z_m$ qaysi to'plam?"
+      options:
+        - {text: "$\\{0, 1, \\dots, m - 1\\}$", correct: true}
+        - {text: "$\\{1, 2, \\dots, m\\}$"}
+        - {text: "$m$ ga karrali butun sonlar"}
+        - {text: "barcha butun sonlar"}
+      feedback:
+        correct: "To'g'ri: $m$ dan kichik manfiy bo'lmagan butun sonlar — $m$ ga bo'lgandagi barcha mumkin bo'lgan qoldiqlar."
+        incorrect: "$\\mathbf Z_m$ elementlari — qoldiqlar, ular $0 \\le r < m$."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [zm_ops]
+      prompt: "$8 +_{12} 9$ ni hisoblang."
+      answer: 5
+      check: {kind: num_value, expr: "mod(8 + 9, 12)"}
+      feedback:
+        correct: "To'g'ri: $(8 + 9) \\textbf{ mod } 12 = 17 \\textbf{ mod } 12 = 5$ (12 soatlik soatdagi kabi)."
+        incorrect: "Oddiy yig'indini oling va 12 ga bo'lgandagi qoldiqni toping."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [zm_ops]
+      prompt: "$6 \\cdot_{13} 9$ ni hisoblang."
+      answer: 2
+      check: {kind: num_value, expr: "mod(6*9, 13)"}
+      feedback:
+        correct: "To'g'ri: $54 = 13 \\cdot 4 + 2$."
+        incorrect: "$6 \\cdot 9 = 54$ ni 13 ga bo'lgandagi qoldiqni toping."
+    - id: E4
+      level: apply
+      type: mcq
+      requires: [zm_ops]
+      prompt: "51-mashq: $\\mathbf Z_5$ ning qo'shish jadvalidagi $a = 3$ satri ($3 +_5 0, \\dots, 3 +_5 4$) qanday?"
+      options:
+        - {text: "3, 4, 0, 1, 2", value: [3, 4, 0, 1, 2], correct: true}
+        - {text: "3, 4, 5, 6, 7", value: [3, 4, 5, 6, 7]}
+        - {text: "0, 3, 1, 4, 2", value: [0, 3, 1, 4, 2]}
+        - {text: "3, 2, 1, 0, 4", value: [3, 2, 1, 0, 4]}
+      check: {kind: mod_options, fn: table, m: 5, op: "+", field: table, index: 3}
+      feedback:
+        correct: "To'g'ri: $3 + 2 = 5 \\equiv 0$, $3 + 3 = 6 \\equiv 1$, $3 + 4 = 7 \\equiv 2$."
+        incorrect: "Natijalar $\\mathbf Z_5$ da qolishi kerak (yopiqlik): 5 dan katta yig'indini 5 ga bo'lgandagi qoldiq bilan almashtiring. „0, 3, 1, 4, 2” — ko'paytirish satri."
+  summary: "$\\mathbf Z_m = \\{0, 1, \\dots, m - 1\\}$; $a +_m b = (a + b) \\textbf{ mod } m$, $a \\cdot_m b = (ab) \\textbf{ mod } m$. Jadvalning har bir katagi — oddiy natijaning $m$ ga bo'lgandagi qoldig'i."
+
+M11-SEG-18:
+  objective: "$\\mathbf Z_m$ amallarining xossalarini (yopiqlik, assotsiativlik, kommutativlik, neytral va qarama-qarshi elementlar, distributivlik) bilish; ko'paytirishga nisbatan teskari element har doim ham mavjud emasligini va nolning bo'luvchilarini ko'rsatish."
+  theory:
+    paragraphs:
+      - "M11-L-11.2.2::$+_m$ va $\\cdot_m$ amallari butun sonlarni odatiy"
+      - "M11-L-11.2.2::Yopiqlik Agar"
+      - "M11-L-11.2.2::Assotsiativlik Agar"
+      - "M11-L-11.2.2::Kommutativlik Agar"
+      - "M11-L-11.2.2::Neytral elementlar"
+      - "M11-L-11.2.2::Qarama-qarshi elementlar"
+      - "M11-L-11.2.2::Distributivlik Agar"
+      - "M11-L-11.2.2::Ushbu xossalar butun sonlarning xossalari"
+      - "M11-L-11.2.2::Eslatma: $\\mathbf{Z}_m$ to'plami"
+      - "M11-L-11.2.2::Eslatma: 36-mashqda va keyingi"
+  components: [M11-IC-06]
+  slides_note: "S27 dagi $\\mathbf Z_6$ misollari ($2 \\cdot_6 x = 1$ yechimsiz, $2 \\cdot_6 3 = 0$) slayd asosida. Ma'ruzadagi „36-mashqda” havolasi mashqlar raqamlariga mos emas (M11-CONS-01)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [zm_properties, zm_inverses]
+      prompt: "Quyidagi xossalardan qaysi biri $\\mathbf Z_m$ da HAR DOIM ham bajarilmaydi?"
+      options:
+        - {text: "har bir $a \\ne 0$ ning ko'paytirishga nisbatan teskari elementi bor", correct: true}
+        - {text: "har bir $a$ ning qo'shishga nisbatan qarama-qarshi elementi bor"}
+        - {text: "$a \\cdot_m (b +_m c) = (a \\cdot_m b) +_m (a \\cdot_m c)$"}
+        - {text: "$a +_m b = b +_m a$"}
+      feedback:
+        correct: "To'g'ri: masalan, 2 ning 6 modul bo'yicha teskarisi yo'q ($2x \\textbf{ mod } 6 \\in \\{0, 2, 4\\}$)."
+        incorrect: "Ma'ruzada ko'paytirishga nisbatan teskari element xossalar ro'yxatiga kiritilmagan — sababini o'qing."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [zm_inverses]
+      prompt: "$\\mathbf Z_{12}$ da 5 ning qo'shishga nisbatan qarama-qarshi elementi nechaga teng?"
+      answer: 7
+      check: {kind: mod, fn: add_inverse, a: 5, m: 12}
+      feedback:
+        correct: "To'g'ri: $m - a = 12 - 5 = 7$, $5 +_{12} 7 = 0$."
+        incorrect: "$5 +_{12} x = 0$ bo'ladigan $x \\in \\mathbf Z_{12}$ ni toping (manfiy son $\\mathbf Z_{12}$ da yo'q)."
+    - id: E3
+      level: solve
+      type: multi
+      requires: [zm_inverses]
+      prompt: "$\\mathbf Z_{10}$ ning qaysi elementlari ko'paytirishga nisbatan teskari elementga ega? Barchasini belgilang."
+      options:
+        - {text: "3", member: 3, correct: true}
+        - {text: "5", member: 5}
+        - {text: "7", member: 7, correct: true}
+        - {text: "4", member: 4}
+        - {text: "9", member: 9, correct: true}
+      check: {kind: mod_options, fn: units, m: 10, field: members}
+      feedback:
+        correct: "To'g'ri: $3 \\cdot 7 = 21 \\equiv 1$, $9 \\cdot 9 = 81 \\equiv 1 \\pmod{10}$. 5 va 4 da esa $5 \\cdot 2 \\equiv 0$, $4 \\cdot 5 \\equiv 0$ — teskari yo'q."
+        incorrect: "Har bir $a$ uchun $a \\cdot x \\textbf{ mod } 10 = 1$ bo'ladigan $x$ ni qidiring (M11-IC-06 jadvalida yashil kataklar)."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [zm_inverses, commutative_ring]
+      prompt: "S27: $\\mathbf Z_6$ da $2 \\cdot_6 3 = 0$. Bu nimani ko'rsatadi?"
+      options:
+        - {text: "$\\mathbf Z_6$ da noldan farqli sonlar ko'paytmasi nol bo'lishi mumkin; shuning uchun 2 va 3 ning teskarisi yo'q", correct: true}
+        - {text: "$\\mathbf Z_6$ da hisoblash xato"}
+        - {text: "2 yoki 3 aslida nolga teng"}
+        - {text: "$\\mathbf Z_6$ halqa emas"}
+      feedback:
+        correct: "To'g'ri: agar $2x \\equiv 1$ bo'lsa, $3 = 3 \\cdot 1 \\equiv 3 \\cdot 2x = 6x \\equiv 0$ — ziddiyat. $m$ tub bo'lsa, bunday holat bo'lmaydi (12–13-mavzular)."
+        incorrect: "$\\mathbf Z_6$ baribir kommutativ halqa; gap teskari elementlarda."
+  summary: "$\\mathbf Z_m$ da $+_m$ va $\\cdot_m$ yopiq, assotsiativ, kommutativ, distributiv; neytral elementlar 0 va 1; $a$ ning qarama-qarshisi $m - a$. $\\mathbf Z_m$ — kommutativ halqa. Ko'paytirishga teskari har doim ham yo'q: $\\mathbf Z_6$ da $2 \\cdot 3 = 0$."
+
+M11-SEG-19:
+  objective: "ISBN-10 nazorat raqamini $\\sum i x_i \\equiv 0 \\pmod{11}$ shartidan topish, raqamni tekshirish va bu usul qaysi xatolarni aniqlashini tushuntirish."
+  theory: {}
+  components: [M11-IC-07]
+  slides_note: "S28 dagi ISBN-10 keysi (0-07-288008-?) slayd asosida; ma'ruzada nazorat raqamlari faqat tatbiq sifatida tilga olinadi (11.1.1)."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [check_digit]
+      prompt: "S28: $x_1x_2 \\dots x_{10}$ kitob raqami qachon to'g'ri hisoblanadi?"
+      options:
+        - {text: "$\\sum_{i=1}^{10} i\\,x_i \\equiv 0 \\pmod{11}$", correct: true}
+        - {text: "$\\sum_{i=1}^{10} x_i \\equiv 0 \\pmod{10}$"}
+        - {text: "$x_{10} = x_1 + \\dots + x_9$"}
+        - {text: "raqamlar yig'indisi 11 ga teng"}
+      feedback:
+        correct: "To'g'ri: raqamlar o'rni bo'yicha vaznlanadi, yig'indi 11 ga karrali bo'lishi kerak."
+        incorrect: "S28 dagi formulaga qarang: har bir raqam o'z o'rni $i$ ga ko'paytiriladi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [check_digit]
+      prompt: "Mustaqil ish (S33): 0-321-50033-? ISBN raqamining nazorat raqami $x_{10}$ ni toping."
+      answer: 4
+      check: {kind: mod, fn: isbn10_check, digits: "032150033"}
+      feedback:
+        correct: "To'g'ri: $\\sum_{i=1}^{9} i x_i = 0 + 6 + 6 + 4 + 25 + 0 + 0 + 24 + 27 = 92 \\equiv 4 \\pmod{11}$; $10 \\equiv -1$ bo'lgani uchun $4 - x_{10} \\equiv 0$, $x_{10} = 4$."
+        incorrect: "S28 dagi kabi: avval $\\sum_{i=1}^{9} i x_i$ ni 11 ga bo'ling; $10 x_{10} \\equiv -x_{10} \\pmod{11}$."
+    - id: E3
+      level: solve
+      type: true_false
+      requires: [check_digit]
+      prompt: "1-4028-9462-7 to'g'ri ISBN-10 raqami."
+      answer: true
+      check: {kind: mod_claim, fn: isbn10_valid, digits: "1402894627"}
+      feedback:
+        correct: "To'g'ri: $1 + 8 + 0 + 8 + 40 + 54 + 28 + 48 + 18 + 70 = 275 = 11 \\cdot 25$."
+        incorrect: "$\\sum i x_i$ ni hisoblang: $1\\cdot1 + 2\\cdot4 + 3\\cdot0 + \\dots + 10\\cdot7$."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [check_digit]
+      prompt: "Nega ISBN-10 da bitta raqam xatosi har doim aniqlanadi?"
+      options:
+        - {text: "$i$-raqam $x$ dan $y$ ga o'zgarsa, yig'indi $i(y - x)$ ga o'zgaradi; $1 \\le i \\le 10$ va $0 < |y - x| \\le 10$ bo'lgani uchun bu 11 ga karrali emas", correct: true}
+        - {text: "chunki 11 > 10"}
+        - {text: "chunki raqamlar yig'indisi o'zgaradi"}
+        - {text: "aniqlanmaydi — faqat o'rin almashishlar aniqlanadi"}
+      feedback:
+        correct: "To'g'ri: 11 tub son, $i$ ham, $y - x$ ham 11 ga bo'linmaydi, demak ko'paytmasi ham (12-mavzu). Qo'shni raqamlar almashishida ham yig'indi $\\pm(x_{i+1} - x_i)$ ga o'zgaradi."
+        incorrect: "Yig'indi qanchaga o'zgarishini yozing va u 11 ga bo'linishi mumkinmi, tekshiring (M11-IC-07 dagi tugmalar)."
+  summary: "ISBN-10: $\\sum_{i=1}^{10} i x_i \\equiv 0 \\pmod{11}$; $10 \\equiv -1$ bo'lgani uchun $x_{10} = \\sum_{i=1}^{9} i x_i \\textbf{ mod } 11$ (10 bo'lsa X). Bitta raqam xatosi va qo'shni raqamlar almashishi albatta aniqlanadi."
+
+M11-SEG-20:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: $\\mathbf Z_m$ da amallar, qarama-qarshi va teskari elementlar, tenglama, qoldiqlar bilan hisoblash, kalendar (faqat video)."
+
+M11-SEG-21:
+  objective: "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari."
+  theory: {}
+  slides_note: "S32 (xulosa) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 11.2.3 mashqlari — mustaqil ish uchun."
+  components: [M11-IC-02, M11-IC-05]
+  exercises:
+    - id: E1
+      level: transfer
+      type: mcq
+      requires: [mod_reduction, power_cycles]
+      prompt: "S32 savoli: nega „son 9 ga bo'linadi ⇔ raqamlari yig'indisi 9 ga bo'linadi”?"
+      options:
+        - {text: "$10 \\equiv 1 \\pmod 9$, shuning uchun $10^k \\equiv 1$ va $\\sum d_k 10^k \\equiv \\sum d_k \\pmod 9$", correct: true}
+        - {text: "chunki 9 — eng katta raqam"}
+        - {text: "chunki $10 \\equiv 0 \\pmod 9$"}
+        - {text: "bu qoida faqat ikki xonali sonlar uchun o'rinli"}
+      feedback:
+        correct: "To'g'ri: 5-teorema (ko'paytirish va qo'shish) bo'yicha son o'z raqamlari yig'indisiga 9 modul bo'yicha taqqoslanadi."
+        incorrect: "$10 \\textbf{ mod } 9$ ni hisoblang va $10^k$ ning qoldig'ini toping (M11-IC-05)."
+    - id: E2
+      level: solve
+      type: true_false
+      requires: [divisibility_props]
+      prompt: "54-mashq (S33): har qanday butun $n$ uchun $6 \\mid n^3 - n$."
+      answer: true
+      check: {kind: num_claim, claim: "6 | (n^3 - n)", var: n, from: -60, to: 60}
+      feedback:
+        correct: "To'g'ri: $n^3 - n = (n - 1)n(n + 1)$ — uchta ketma-ket sonning ko'paytmasi: ular orasida juft son ham, 3 ga karrali son ham bor. (Sinov emas, isbot shu.)"
+        incorrect: "$n^3 - n$ ni ko'paytuvchilarga ajrating: $(n - 1)n(n + 1)$."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [negative_dividend]
+      prompt: "28-mashq (S33): $-111 \\textbf{ mod } 99$ ni toping."
+      answer: 87
+      check: {kind: num_value, expr: "mod(-111, 99)"}
+      feedback:
+        correct: "To'g'ri: $-111 = 99 \\cdot (-2) + 87$."
+        incorrect: "$\\lfloor -111/99 \\rfloor = -2$ (pastga yaxlitlash), $r = -111 + 198$."
+    - id: E4
+      level: transfer
+      type: mcq
+      requires: [div_mod, surjective, injective]
+      prompt: "53-mashq: $d \\ge 2$ bo'lsin. $g : \\mathbf Z \\to \\mathbf Z$, $g(a) = a \\textbf{ mod } d$ funksiya haqida qaysi gap to'g'ri?"
+      options:
+        - {text: "na in'ektiv, na sur'ektiv", correct: true}
+        - {text: "in'ektiv, lekin sur'ektiv emas"}
+        - {text: "sur'ektiv, lekin in'ektiv emas"}
+        - {text: "biyektiv"}
+      feedback:
+        correct: "To'g'ri: $g(0) = g(d) = 0$ — in'ektiv emas; qiymatlar faqat $0, \\dots, d - 1$, masalan $-1$ yoki $d$ olinmaydi — sur'ektiv emas. ($f(a) = a \\textbf{ div } d$ esa sur'ektiv, lekin in'ektiv emas.)"
+        incorrect: "Qiymatlar to'plamini yozing: $a \\textbf{ mod } d \\in \\{0, \\dots, d - 1\\}$. Turli $a$ bir xil qoldiq bera oladimi?"
+  summary: "$a \\mid b \\iff b = ac$; $a = dq + r$, $0 \\le r < d$; $a \\equiv b \\pmod m \\iff m \\mid (a - b) \\iff a \\textbf{ mod } m = b \\textbf{ mod } m$; taqqoslamalarni qo'shish, ko'paytirish, darajaga ko'tarish mumkin, bo'lish — yo'q; $\\mathbf Z_m$ — kommutativ halqa."

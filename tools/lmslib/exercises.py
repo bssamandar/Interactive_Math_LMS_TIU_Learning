@@ -16,6 +16,7 @@ from . import sets as ST
 from . import funcs as FN
 from . import algos as AL
 from . import growth as GR
+from . import modarith as MA
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -181,6 +182,12 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                         chk = {**chk, "list": list(range(1, int(chk["list_range"]) + 1))}
                     v = AL.run(chk["algo"], chk)[chk["field"]]
                     val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
+                elif chk["kind"] == "mod":
+                    # chk: fn (divmod|trunc|count_multiples|clock|powmod|…, see modarith.run), its inputs, field
+                    v = MA.run(chk["fn"], chk)[chk.get("field", "value")]
+                    if isinstance(v, bool):
+                        v = f"{chk['fn']} gives a truth value, not a number"
+                    val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
                 elif chk["kind"] == "growth_min_power":
                     val = GR.min_power(chk["f"])
                 elif chk["kind"] == "num_count_true":
@@ -230,6 +237,11 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = AL.run(chk["algo"], chk)[chk["field"]] == chk["equals"]
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine {chk['field']} = {AL.run(chk['algo'], chk)[chk['field']]}")
+            elif chk and chk["kind"] == "mod_claim":
+                v = MA.run(chk["fn"], chk)[chk.get("field", "value")]
+                got = (v == chk["equals"]) if "equals" in chk else bool(v)
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine {chk['fn']} {chk.get('field', 'value')} = {v}")
             elif chk and chk["kind"] == "set_identity":
                 got = ST.identical(chk["a"], chk["b"])
                 if got != bool(ex["answer"]):
@@ -356,7 +368,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -432,6 +444,21 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if o.get("value") == got]
         if truth != correct:
             errs.append(f"algo_options: engine {chk['field']} = {got}, keyed {correct}")
+    elif k == "mod_options":
+        # options carry `value` (number, list or bool); keyed = those equal to the engine's field.
+        # With chk.per_option, each option carries its own inputs (merged over chk) and `value`.
+        def _mget(c):
+            v = MA.run(c["fn"], c)[c.get("field", "value")]
+            return v[int(c["index"])] if "index" in c else v
+        if chk.get("per_option"):
+            truth = [i for i, o in enumerate(ex["options"])
+                     if _mget({**chk, **{x: y for x, y in o.items() if x not in ("text", "correct", "value")}}) == o.get("value", True)]
+        else:
+            got = _mget(chk)
+            # an option with `member` is right when it belongs to the engine's list (e.g. units of Z_m)
+            truth = [i for i, o in enumerate(ex["options"]) if (o["member"] in got if "member" in o else o.get("value") == got)]
+        if truth != correct:
+            errs.append(f"mod_options: engine says {truth}, keyed {correct}")
     elif k == "greedy_counterexample_options":
         # options carry `n`; keyed = amounts where the cashier's algorithm is not optimal for chk.coins
         fails = set(AL.greedy_fails(chk["coins"], max(o["n"] for o in ex["options"])))

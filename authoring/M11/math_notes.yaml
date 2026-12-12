@@ -1,0 +1,35 @@
+# Findings about the ORIGINAL M11 sources (they are not edited; the owner decides).
+# Engine re-checks (tools/lmslib/modarith.py, tools/lmslib/numexpr.py; no wrong mathematical result found):
+# MISOL 1–8, S06 examples, S07 (⌊100/7⌋ = 14), S08 corollary example, S11, S12 language table, S13 table,
+# S18 check, S19 classes for m = 4, S20 examples, S21 (MISOL 7 and 3¹⁰⁰ mod 7 = 4), S22 calendar and clock,
+# S26 Z₅ multiplication table, S27 Z₆ examples, S28 ISBN check digit, V-1…V-3 solutions.
+- id: M11-GAP-01
+  category: content_gap
+  severity: low
+  location: {lecture: [M11-L-11.2.1], slides: [M11-S18]}
+  finding: "Gauss portreti fayli (1.png) yuklanmagan; ma'ruzada rasm chiqmaydi, S18 dagi „[portret]” ramkasi bo'sh."
+  suggested_fix: "Litsenziyasi aniq portret faylini berish (yoki ramkani olib tashlash)."
+- id: M11-GAP-02
+  category: content_gap
+  severity: low
+  location: {lecture: [M11-L-FIG-11.1.1], slides: [M11-S04, M11-S07]}
+  finding: "11.1.1-rasm (sonlar o'qida d ga karralilar) va S04, S07 dagi chizmalar TikZ da; LMS da ular slayd rasmi sifatida ko'rinadi, ma'ruza matnida esa SVG o'rniga izoh qoladi. Interaktiv M11-IC-01 xuddi shu sonlar o'qini chizadi."
+  suggested_fix: "Ma'ruza chizmasini SVG ga eksport qilib berish (ixtiyoriy)."
+- id: M11-CONS-01
+  category: consistency
+  severity: low
+  location: {lecture: [M11-L-11.2.2, M11-L-11.2.3]}
+  finding: "11.2.2 dagi eslatmada „36-mashqda va keyingi bo'limlarda … +ₘ va ·ₘ uchun indeksiz + va · ishlatamiz” deyilgan, lekin 36-mashq mod hisoblashi haqida; Zₘ jadvallari 51–52-mashqlarda. Havola asl darslik raqamlashidan qolgan."
+  suggested_fix: "Havolani „51–52-mashqlarda” ga almashtirish."
+- id: M11-LING-01
+  category: terminology
+  severity: low
+  location: {lecture: [M11-L-11.2.3]}
+  finding: "53-mashqda „ustiga (suryektiv)” yozilgan; loyiha qarori bo'yicha LMS matnlarida „sur'ektiv” ishlatiladi. Ma'ruza matni o'zgartirilmadi."
+  suggested_fix: "Ma'ruzada ham „sur'ektiv” imlosiga o'tish."
+- id: M11-TEST-01
+  category: assessment_integrity
+  severity: medium
+  location: {slides: [M11-S26, M11-S33], lecture: [M11-L-EX-11.2-08, M11-L-11.2.3]}
+  finding: "Video-slaydlardagi (V-1…V-3) ayrim savollar ochiq slaydlarda, ma'ruza misollarida yoki mashqlarida yechimi bilan (yoki bir xil tuzilishda) uchraydi, shuning uchun yakuniy test savollari kamroq farqlovchi bo'ladi. Savollar ro'yxati faqat yopiq papkadagi hisobotda (restricted/authoring/M11/assessment_notes.md)."
+  suggested_fix: "V-slaydlardagi sonlarni o'zgartirish yoki mos misol va mashqlarni boshqasiga almashtirish."

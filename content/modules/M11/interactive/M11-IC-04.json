@@ -1,0 +1,73 @@
+{
+  "id": "M11-IC-04",
+  "type": "mod-clock",
+  "title": "Soat va kalendar arifmetikasi",
+  "purpose": "Soat yoki hafta kunlari — bu qoldiqlar: (boshlang'ich + Δ) mod m. Rejimni tanlang (12, 24 soat yoki 7 kun), boshlang'ich qiymatni va o'tgan vaqtni kiriting (oldingi vaqt uchun Δ manfiy).",
+  "config": {
+    "m": 24,
+    "start": 8,
+    "delta": 145,
+    "presets": [
+      {
+        "label": "S22: 8:00 + 145 soat",
+        "m": 24,
+        "start": 8,
+        "delta": 145,
+        "expect": {
+          "value": 9
+        }
+      },
+      {
+        "label": "S22: chorshanba + 2026 kun",
+        "m": 7,
+        "start": 2,
+        "delta": 2026,
+        "expect": {
+          "value": 5
+        }
+      },
+      {
+        "label": "S04: 23:00 + 5 soat",
+        "m": 24,
+        "start": 23,
+        "delta": 5,
+        "expect": {
+          "value": 4
+        }
+      },
+      {
+        "label": "15-mashq: 11:00 + 80 soat (12 soatlik)",
+        "m": 12,
+        "start": 11,
+        "delta": 80,
+        "expect": {
+          "value": 7
+        }
+      },
+      {
+        "label": "16-mashq: 12:00 dan 45 soat oldin",
+        "m": 24,
+        "start": 12,
+        "delta": -45,
+        "expect": {
+          "value": 15
+        }
+      },
+      {
+        "label": "55-mashq: dushanba + 1000 kun",
+        "m": 7,
+        "start": 0,
+        "delta": 1000,
+        "expect": {
+          "value": 6
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S04",
+    "M11-S22",
+    "M11-L-11.2.1",
+    "M11-L-11.2.3"
+  ]
+}

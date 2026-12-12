@@ -1,0 +1,76 @@
+{
+  "id": "M11-IC-01",
+  "type": "divisibility-lab",
+  "title": "Bo'linuvchanlik: karralilar soni va a | b",
+  "purpose": "n va d ni o'zgartiring: sonlar o'qida d ga karralilar yashil bo'ladi, ularning soni ⌊n/d⌋. Pastda istalgan a va b uchun a | b ni tekshiring: b = a·c bo'ladigan butun c bormi?",
+  "config": {
+    "n": 100,
+    "d": 7,
+    "a": 3,
+    "b": 12,
+    "presets": [
+      {
+        "label": "2-misol: 100 gacha 7 ga karralilar",
+        "n": 100,
+        "d": 7,
+        "a": 3,
+        "b": 12,
+        "expect": {
+          "count": 14,
+          "divides": true
+        }
+      },
+      {
+        "label": "1-misol: 3 ∤ 7",
+        "n": 30,
+        "d": 3,
+        "a": 3,
+        "b": 7,
+        "expect": {
+          "count": 10,
+          "divides": false
+        }
+      },
+      {
+        "label": "S06: −5 | 35",
+        "n": 35,
+        "d": 5,
+        "a": -5,
+        "b": 35,
+        "expect": {
+          "count": 7,
+          "divides": true
+        }
+      },
+      {
+        "label": "S06: 7 | 0",
+        "n": 60,
+        "d": 12,
+        "a": 7,
+        "b": 0,
+        "expect": {
+          "count": 5,
+          "divides": true
+        }
+      },
+      {
+        "label": "1-mashq: 17 | 357?",
+        "n": 357,
+        "d": 17,
+        "a": 17,
+        "b": 357,
+        "expect": {
+          "count": 21,
+          "divides": true
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S06",
+    "M11-S07",
+    "M11-L-EX-11.1-01",
+    "M11-L-EX-11.1-02",
+    "M11-L-11.2.3"
+  ]
+}
