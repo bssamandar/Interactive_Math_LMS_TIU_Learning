@@ -1,0 +1,536 @@
+{
+  "module": "M12",
+  "components": [
+    {
+      "id": "M12-IC-01",
+      "type": "base-converter",
+      "title": "Asoslarni aylantirish: o'nlikdan b ga va b dan o'nlikka",
+      "purpose": "Yuqorida n va b ni kiriting: 1-algoritm n ni ketma-ket b ga bo'ladi, qoldiqlar pastdan yuqoriga o'qilib b asosdagi raqamlarni beradi. Pastda (…)_b yozuvini kiriting: yoyilma aₖ·bᵏ + … + a₀ yig'indisi sifatida hisoblanadi.",
+      "config": {
+        "n": 12345,
+        "b": 8,
+        "s": "1 0101 1111",
+        "from": 2,
+        "presets": [
+          {
+            "label": "1-misol: (1 0101 1111)₂",
+            "n": 351,
+            "b": 2,
+            "s": "101011111",
+            "from": 2,
+            "expect": {
+              "digits": "101011111",
+              "value": 351
+            }
+          },
+          {
+            "label": "2-misol: (7016)₈",
+            "n": 3598,
+            "b": 8,
+            "s": "7016",
+            "from": 8,
+            "expect": {
+              "digits": "7016",
+              "value": 3598
+            }
+          },
+          {
+            "label": "3-misol: (2AE0B)₁₆",
+            "n": 175627,
+            "b": 16,
+            "s": "2AE0B",
+            "from": 16,
+            "expect": {
+              "digits": "2AE0B",
+              "value": 175627
+            }
+          },
+          {
+            "label": "4-misol: 12345 → 8 asos",
+            "n": 12345,
+            "b": 8,
+            "s": "30071",
+            "from": 8,
+            "expect": {
+              "digits": "30071",
+              "value": 12345
+            }
+          },
+          {
+            "label": "5-misol: 177130 → 16 asos",
+            "n": 177130,
+            "b": 16,
+            "s": "2B3EA",
+            "from": 16,
+            "expect": {
+              "digits": "2B3EA",
+              "value": 177130
+            }
+          },
+          {
+            "label": "6-misol: 241 → 2 asos",
+            "n": 241,
+            "b": 2,
+            "s": "11110001",
+            "from": 2,
+            "expect": {
+              "digits": "11110001"
+            }
+          },
+          {
+            "label": "(245)₈ = 165",
+            "n": 165,
+            "b": 8,
+            "s": "245",
+            "from": 8,
+            "expect": {
+              "digits": "245",
+              "value": 165
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S06",
+        "M12-S07",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03",
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ]
+    },
+    {
+      "id": "M12-IC-02",
+      "type": "bit-grouping",
+      "title": "Guruhlash: ikkilik ↔ sakkizlik ↔ o'n oltilik",
+      "purpose": "Sonni ikkilik, sakkizlik yoki o'n oltilik asosda kiriting. Bitlar o'ngdan uchtalab (8 = 2³) va to'rttalab (16 = 2⁴) bloklarga bo'linadi; har bir blok bitta raqamga mos keladi.",
+      "config": {
+        "s": "11111010111100",
+        "from": 2,
+        "presets": [
+          {
+            "label": "7-misol: (11 1110 1011 1100)₂",
+            "s": "11111010111100",
+            "from": 2,
+            "expect": {
+              "oct": "37274",
+              "hex": "3EBC"
+            }
+          },
+          {
+            "label": "7-misol: (765)₈",
+            "s": "765",
+            "from": 8,
+            "expect": {
+              "bin": "111110101"
+            }
+          },
+          {
+            "label": "7-misol: (A8D)₁₆",
+            "s": "A8D",
+            "from": 16,
+            "expect": {
+              "bin": "101010001101"
+            }
+          },
+          {
+            "label": "S08: 241 = (F1)₁₆",
+            "s": "11110001",
+            "from": 2,
+            "expect": {
+              "hex": "F1",
+              "oct": "361"
+            }
+          },
+          {
+            "label": "Bayt: (1110 0101)₂ = (E5)₁₆",
+            "s": "11100101",
+            "from": 2,
+            "expect": {
+              "hex": "E5"
+            }
+          },
+          {
+            "label": "S04: rang kodi 34B1C9",
+            "s": "34B1C9",
+            "from": 16,
+            "expect": {
+              "bin": "1101001011000111001001"
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S08",
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ]
+    },
+    {
+      "id": "M12-IC-03",
+      "type": "binary-arith",
+      "title": "Ikkilik qo'shish va ko'paytirish",
+      "purpose": "Ikkita ikkilik sonni kiriting. Qo'shishda jadval har bir o'rindagi aⱼ + bⱼ + c ni, yozilgan bit sⱼ ni va keyingi o'ringa o'tgan dildagi raqamni ko'rsatadi (2-algoritm). Ko'paytirishda a ning surilgan nusxalari — qismiy ko'paytmalar qo'shiladi (3-algoritm).",
+      "config": {
+        "x": "10011",
+        "y": "1101",
+        "op": "add",
+        "presets": [
+          {
+            "label": "10011 + 1101",
+            "x": "10011",
+            "y": "1101",
+            "op": "add",
+            "expect": {
+              "value": "100000",
+              "carries": 5
+            }
+          },
+          {
+            "label": "10-misol: 110 · 101",
+            "x": "110",
+            "y": "101",
+            "op": "mul",
+            "expect": {
+              "value": "11110",
+              "shifts": 2
+            }
+          },
+          {
+            "label": "1111 + 1",
+            "x": "1111",
+            "y": "1",
+            "op": "add",
+            "expect": {
+              "value": "10000",
+              "carries": 4
+            }
+          },
+          {
+            "label": "1011 · 1101",
+            "x": "1011",
+            "y": "1101",
+            "op": "mul",
+            "expect": {
+              "value": "10001111"
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S10",
+        "M12-S11",
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-10"
+      ]
+    },
+    {
+      "id": "M12-IC-04",
+      "type": "modexp-lab",
+      "title": "Tezkor modulli darajaga ko'tarish (5-algoritm)",
+      "purpose": "b, n, m ni kiriting. n ikkilik yoyilmasiga yoyiladi; power ustuni b, b², b⁴, … ning m bo'yicha qoldiqlari (har safar kvadratga ko'tarib, mod m). aᵢ = 1 bo'lgan qatorda x power ga ko'paytiriladi.",
+      "config": {
+        "b": 3,
+        "n": 644,
+        "m": 645,
+        "presets": [
+          {
+            "label": "12-misol: 3^644 mod 645",
+            "b": 3,
+            "n": 644,
+            "m": 645,
+            "expect": {
+              "value": 36,
+              "mults": 13
+            }
+          },
+          {
+            "label": "3^11 = 3^8·3^2·3",
+            "b": 3,
+            "n": 11,
+            "m": 1000000,
+            "expect": {
+              "value": 177147
+            }
+          },
+          {
+            "label": "2^10 mod 1000",
+            "b": 2,
+            "n": 10,
+            "m": 1000,
+            "expect": {
+              "value": 24
+            }
+          },
+          {
+            "label": "7^100 mod 13",
+            "b": 7,
+            "n": 100,
+            "m": 13,
+            "expect": {
+              "value": 9
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S04",
+        "M12-S13",
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ]
+    },
+    {
+      "id": "M12-IC-05",
+      "type": "prime-sieve",
+      "title": "Eratosfen g'alviri",
+      "purpose": "„Keyingi qadam” tugmasini bosing: eng kichik o'chirilmagan son p tub; uning p² dan boshlab barcha karralilari o'chiriladi (har bir qadam o'z rangida). p² > n bo'lganda qolgan sonlarning hammasi tub.",
+      "config": {
+        "n": 100,
+        "presets": [
+          {
+            "label": "Ma'ruza: n = 100",
+            "n": 100,
+            "expect": {
+              "count": 25,
+              "last_p": 7
+            }
+          },
+          {
+            "label": "n = 30",
+            "n": 30,
+            "expect": {
+              "count": 10,
+              "last_p": 5
+            }
+          },
+          {
+            "label": "n = 120",
+            "n": 120,
+            "expect": {
+              "count": 30,
+              "last_p": 7
+            }
+          },
+          {
+            "label": "n = 200",
+            "n": 200,
+            "expect": {
+              "count": 46,
+              "last_p": 13
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S19",
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ]
+    },
+    {
+      "id": "M12-IC-06",
+      "type": "factor-lab",
+      "title": "Sinov bo'lishi, kanonik yoyilma, EKUB va EKUK",
+      "purpose": "n ni kiriting: √n gacha bo'lgan tub sonlarga ketma-ket bo'lib ko'riladi (2-teorema), topilgan bo'luvchi bilan bo'lish davom ettiriladi va kanonik yoyilma hosil bo'ladi. Ikkinchi son kiritilsa, EKUB va EKUK daraja ko'rsatkichlarining min va max i orqali hisoblanadi.",
+      "config": {
+        "n": 7007,
+        "presets": [
+          {
+            "label": "3-misol: 101 tubmi?",
+            "n": 101,
+            "expect": {
+              "prime": true,
+              "text": "101"
+            }
+          },
+          {
+            "label": "4-misol: 7007",
+            "n": 7007,
+            "expect": {
+              "prime": false,
+              "text": "7^2·11·13"
+            }
+          },
+          {
+            "label": "2-misol: 999",
+            "n": 999,
+            "expect": {
+              "text": "3^3·37"
+            }
+          },
+          {
+            "label": "S20: 30031",
+            "n": 30031,
+            "expect": {
+              "prime": false,
+              "text": "59·509"
+            }
+          },
+          {
+            "label": "14-misol: 120 va 500",
+            "n": 120,
+            "m": 500,
+            "expect": {
+              "gcd": 20,
+              "lcm": 3000
+            }
+          },
+          {
+            "label": "10-misol: 24 va 36",
+            "n": 24,
+            "m": 36,
+            "expect": {
+              "gcd": 12,
+              "lcm": 72
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S17",
+        "M12-S18",
+        "M12-S20",
+        "M12-S26",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04",
+        "M12-L-EX-12.2-14"
+      ]
+    },
+    {
+      "id": "M12-IC-07",
+      "type": "euclid-lab",
+      "title": "Yevklid algoritmi va Bezu koeffitsiyentlari",
+      "purpose": "a va b ni kiriting: har qatorda x = y·q + r, keyingi qatorda (x, y) o'rniga (y, r) olinadi; oxirgi noldan farqli qoldiq — EKUB. „Kengaytirilgan algoritm” tugmasi sⱼ, tⱼ ustunlarini qo'shadi va gcd = s·a + t·b ni tekshiradi.",
+      "config": {
+        "a": 252,
+        "b": 198,
+        "extended": true,
+        "presets": [
+          {
+            "label": "16-misol: 414 va 662",
+            "a": 414,
+            "b": 662,
+            "extended": false,
+            "expect": {
+              "value": 2,
+              "divisions": 5
+            }
+          },
+          {
+            "label": "17–18-misol: 252 va 198",
+            "a": 252,
+            "b": 198,
+            "extended": true,
+            "expect": {
+              "value": 18,
+              "s": 4,
+              "t": -5
+            }
+          },
+          {
+            "label": "Matn: 287 va 91",
+            "a": 287,
+            "b": 91,
+            "extended": false,
+            "expect": {
+              "value": 7,
+              "divisions": 3
+            }
+          },
+          {
+            "label": "Matn: 6 va 14",
+            "a": 6,
+            "b": 14,
+            "extended": true,
+            "expect": {
+              "value": 2,
+              "s": -2,
+              "t": 1
+            }
+          },
+          {
+            "label": "11-misol: 17 va 22",
+            "a": 17,
+            "b": 22,
+            "extended": true,
+            "expect": {
+              "value": 1
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S27",
+        "M12-S28",
+        "M12-L-12.2.7",
+        "M12-L-12.2.8",
+        "M12-L-EX-12.2-16",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ]
+    },
+    {
+      "id": "M12-IC-08",
+      "type": "prime-patterns",
+      "title": "Tub sonlar haqidagi farazlarni sinash",
+      "purpose": "Rejimni tanlang. n² − n + 41: qaysi n da birinchi murakkab qiymat chiqadi? Goldbax: juft n ni ikki tub son yig'indisiga yoyish usullari. Egizak tub sonlar: N gacha (p, p + 2) juftliklari. Mersenn: tub p lar uchun 2ᵖ − 1 tubmi?",
+      "config": {
+        "mode": "poly",
+        "n": 45,
+        "presets": [
+          {
+            "label": "6-misol: n² − n + 41, n ≤ 45",
+            "mode": "poly",
+            "n": 45,
+            "expect": {
+              "first_composite": 41
+            }
+          },
+          {
+            "label": "6-misol: n ≤ 40",
+            "mode": "poly",
+            "n": 40,
+            "expect": {
+              "first_composite": null
+            }
+          },
+          {
+            "label": "S22: Goldbax, 28",
+            "mode": "goldbach",
+            "n": 28,
+            "expect": {
+              "count": 2
+            }
+          },
+          {
+            "label": "Goldbax, 60",
+            "mode": "goldbach",
+            "n": 60,
+            "expect": {
+              "count": 6
+            }
+          },
+          {
+            "label": "9-misol: egizaklar 100 gacha",
+            "mode": "twins",
+            "n": 100,
+            "expect": {
+              "count": 8
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M12-S20",
+        "M12-S22",
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-09"
+      ]
+    }
+  ]
+}

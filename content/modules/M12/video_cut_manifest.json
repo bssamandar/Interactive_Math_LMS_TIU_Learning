@@ -1,0 +1,666 @@
+{
+  "module": "M12",
+  "original_video": {
+    "id": "M12-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M12-SEG-01",
+      "video_id": "M12-VID-01",
+      "title": "Kirish: sonlar kompyuterda va kriptografiyada",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S01",
+        "M12-S02",
+        "M12-S03",
+        "M12-S04"
+      ],
+      "lecture_refs": [
+        "M12-L-CH12",
+        "M12-L-12.1",
+        "M12-L-12.1.1"
+      ],
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-01.vtt",
+      "exercise_ids": [
+        "M12-ML-01-E1",
+        "M12-ML-01-E2",
+        "M12-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-02",
+      "video_id": "M12-VID-02",
+      "title": "b asosdagi yoyilma",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S05",
+        "M12-S06"
+      ],
+      "lecture_refs": [
+        "M12-L-12.1.2",
+        "M12-L-EX-12.1-01",
+        "M12-L-EX-12.1-02",
+        "M12-L-EX-12.1-03"
+      ],
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-02.vtt",
+      "exercise_ids": [
+        "M12-ML-02-E1",
+        "M12-ML-02-E2",
+        "M12-ML-02-E3",
+        "M12-ML-02-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-03",
+      "video_id": "M12-VID-03",
+      "title": "O'nlik sondan b asosga o'tish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S07"
+      ],
+      "lecture_refs": [
+        "M12-L-EX-12.1-04",
+        "M12-L-EX-12.1-05",
+        "M12-L-EX-12.1-06"
+      ],
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-03.vtt",
+      "exercise_ids": [
+        "M12-ML-03-E1",
+        "M12-ML-03-E2",
+        "M12-ML-03-E3",
+        "M12-ML-03-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-04",
+      "video_id": "M12-VID-04",
+      "title": "Ikkilik, sakkizlik va o'n oltilik: guruhlash",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S08"
+      ],
+      "lecture_refs": [
+        "M12-L-TAB-12.1.1",
+        "M12-L-EX-12.1-07"
+      ],
+      "learning_outcomes": [
+        "M12-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-04.vtt",
+      "exercise_ids": [
+        "M12-ML-04-E1",
+        "M12-ML-04-E2",
+        "M12-ML-04-E3",
+        "M12-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-05",
+      "video_id": "M12-VID-05",
+      "title": "Ikkilik sonlarni qo'shish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S09",
+        "M12-S10"
+      ],
+      "lecture_refs": [
+        "M12-L-12.1.3",
+        "M12-L-EX-12.1-08",
+        "M12-L-EX-12.1-09"
+      ],
+      "learning_outcomes": [
+        "M12-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-05.vtt",
+      "exercise_ids": [
+        "M12-ML-05-E1",
+        "M12-ML-05-E2",
+        "M12-ML-05-E3",
+        "M12-ML-05-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-06",
+      "video_id": "M12-VID-06",
+      "title": "Ikkilik sonlarni ko'paytirish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S11"
+      ],
+      "lecture_refs": [
+        "M12-L-EX-12.1-10",
+        "M12-L-EX-12.1-11"
+      ],
+      "learning_outcomes": [
+        "M12-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-06.vtt",
+      "exercise_ids": [
+        "M12-ML-06-E1",
+        "M12-ML-06-E2",
+        "M12-ML-06-E3",
+        "M12-ML-06-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-07",
+      "video_id": "M12-VID-07",
+      "title": "Tezkor modulli darajaga ko'tarish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S12",
+        "M12-S13"
+      ],
+      "lecture_refs": [
+        "M12-L-12.1.4",
+        "M12-L-EX-12.1-12"
+      ],
+      "learning_outcomes": [
+        "M12-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-07.vtt",
+      "exercise_ids": [
+        "M12-ML-07-E1",
+        "M12-ML-07-E2",
+        "M12-ML-07-E3",
+        "M12-ML-07-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-08",
+      "video_id": "M12-VID-08",
+      "title": "V-1. Tasvirlash va algoritmlar (faqat video)",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S14",
+        "M12-S15"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO2",
+        "M12-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-08.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M12-SEG-09",
+      "video_id": "M12-VID-09",
+      "title": "Tub va murakkab sonlar",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S16",
+        "M12-S17"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2",
+        "M12-L-12.2.1",
+        "M12-L-12.2.2",
+        "M12-L-DEF-01",
+        "M12-L-EX-12.2-01",
+        "M12-L-EX-12.2-02"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-09.vtt",
+      "exercise_ids": [
+        "M12-ML-09-E1",
+        "M12-ML-09-E2",
+        "M12-ML-09-E3",
+        "M12-ML-09-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-10",
+      "video_id": "M12-VID-10",
+      "title": "Sinov bo'lishi va kanonik yoyilmani topish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S18"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.3",
+        "M12-L-EX-12.2-03",
+        "M12-L-EX-12.2-04"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-10.vtt",
+      "exercise_ids": [
+        "M12-ML-10-E1",
+        "M12-ML-10-E2",
+        "M12-ML-10-E3",
+        "M12-ML-10-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-11",
+      "video_id": "M12-VID-11",
+      "title": "Eratosfen g'alviri",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S19"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.4",
+        "M12-L-TAB-12.2.1"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-11.vtt",
+      "exercise_ids": [
+        "M12-ML-11-E1",
+        "M12-ML-11-E2",
+        "M12-ML-11-E3",
+        "M12-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-12",
+      "video_id": "M12-VID-12",
+      "title": "Tub sonlar cheksiz ko'p; Mersenn sonlari",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S20"
+      ],
+      "lecture_refs": [
+        "M12-L-EX-12.2-05"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-12.vtt",
+      "exercise_ids": [
+        "M12-ML-12-E1",
+        "M12-ML-12-E2",
+        "M12-ML-12-E3",
+        "M12-ML-12-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-13",
+      "video_id": "M12-VID-13",
+      "title": "Tub sonlarning taqsimlanishi",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S21"
+      ],
+      "lecture_refs": [
+        "M12-L-TAB-12.2.2"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-13.vtt",
+      "exercise_ids": [
+        "M12-ML-13-E1",
+        "M12-ML-13-E2",
+        "M12-ML-13-E3",
+        "M12-ML-13-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-14",
+      "video_id": "M12-VID-14",
+      "title": "Farazlar va ochiq muammolar",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S22"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.5",
+        "M12-L-EX-12.2-06",
+        "M12-L-EX-12.2-07",
+        "M12-L-EX-12.2-08",
+        "M12-L-EX-12.2-09"
+      ],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-14.vtt",
+      "exercise_ids": [
+        "M12-ML-14-E1",
+        "M12-ML-14-E2",
+        "M12-ML-14-E3",
+        "M12-ML-14-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-15",
+      "video_id": "M12-VID-15",
+      "title": "V-2. Tub sonlar (faqat video)",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S23",
+        "M12-S24"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M12-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-15.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M12-SEG-16",
+      "video_id": "M12-VID-16",
+      "title": "EKUB va EKUK",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S25",
+        "M12-S26"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.6",
+        "M12-L-DEF-02",
+        "M12-L-DEF-03",
+        "M12-L-DEF-04",
+        "M12-L-DEF-05",
+        "M12-L-EX-12.2-10",
+        "M12-L-EX-12.2-11",
+        "M12-L-EX-12.2-12",
+        "M12-L-EX-12.2-13",
+        "M12-L-EX-12.2-14",
+        "M12-L-EX-12.2-15"
+      ],
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-16.vtt",
+      "exercise_ids": [
+        "M12-ML-16-E1",
+        "M12-ML-16-E2",
+        "M12-ML-16-E3",
+        "M12-ML-16-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-17",
+      "video_id": "M12-VID-17",
+      "title": "Yevklid algoritmi",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S27"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.7",
+        "M12-L-EX-12.2-16"
+      ],
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-17.vtt",
+      "exercise_ids": [
+        "M12-ML-17-E1",
+        "M12-ML-17-E2",
+        "M12-ML-17-E3",
+        "M12-ML-17-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-18",
+      "video_id": "M12-VID-18",
+      "title": "Bezu ayniyati",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S28"
+      ],
+      "lecture_refs": [
+        "M12-L-12.2.8",
+        "M12-L-DEF-06",
+        "M12-L-EX-12.2-17",
+        "M12-L-EX-12.2-18"
+      ],
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-18.vtt",
+      "exercise_ids": [
+        "M12-ML-18-E1",
+        "M12-ML-18-E2",
+        "M12-ML-18-E3",
+        "M12-ML-18-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-19",
+      "video_id": "M12-VID-19",
+      "title": "Bezu ayniyatining natijalari",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S29"
+      ],
+      "lecture_refs": [
+        "M12-L-EX-12.2-19"
+      ],
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-19.vtt",
+      "exercise_ids": [
+        "M12-ML-19-E1",
+        "M12-ML-19-E2",
+        "M12-ML-19-E3",
+        "M12-ML-19-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M12-SEG-20",
+      "video_id": "M12-VID-20",
+      "title": "V-3. EKUB, EKUK va Bezu (faqat video)",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S30",
+        "M12-S31"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-20.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M12-SEG-21",
+      "video_id": "M12-VID-21",
+      "title": "Xulosa va mustaqil ish",
+      "source_video": "M12-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M12-S32",
+        "M12-S33",
+        "M12-S34",
+        "M12-S35"
+      ],
+      "lecture_refs": [
+        "M12-L-12.1.5",
+        "M12-L-12.2.9"
+      ],
+      "learning_outcomes": [
+        "M12-LO1",
+        "M12-LO2",
+        "M12-LO3",
+        "M12-LO4",
+        "M12-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M12-VID-21.vtt",
+      "exercise_ids": [
+        "M12-ML-21-E1",
+        "M12-ML-21-E2",
+        "M12-ML-21-E3",
+        "M12-ML-21-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

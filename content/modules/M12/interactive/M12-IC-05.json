@@ -1,0 +1,48 @@
+{
+  "id": "M12-IC-05",
+  "type": "prime-sieve",
+  "title": "Eratosfen g'alviri",
+  "purpose": "„Keyingi qadam” tugmasini bosing: eng kichik o'chirilmagan son p tub; uning p² dan boshlab barcha karralilari o'chiriladi (har bir qadam o'z rangida). p² > n bo'lganda qolgan sonlarning hammasi tub.",
+  "config": {
+    "n": 100,
+    "presets": [
+      {
+        "label": "Ma'ruza: n = 100",
+        "n": 100,
+        "expect": {
+          "count": 25,
+          "last_p": 7
+        }
+      },
+      {
+        "label": "n = 30",
+        "n": 30,
+        "expect": {
+          "count": 10,
+          "last_p": 5
+        }
+      },
+      {
+        "label": "n = 120",
+        "n": 120,
+        "expect": {
+          "count": 30,
+          "last_p": 7
+        }
+      },
+      {
+        "label": "n = 200",
+        "n": 200,
+        "expect": {
+          "count": 46,
+          "last_p": 13
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S19",
+    "M12-L-12.2.4",
+    "M12-L-TAB-12.2.1"
+  ]
+}

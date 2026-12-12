@@ -17,6 +17,10 @@ from . import funcs as FN
 from . import algos as AL
 from . import growth as GR
 from . import modarith as MA
+from . import ntheory as NT
+
+# mod*/nt* check kinds: the same shapes, dispatched to modarith (module 11) or ntheory (module 12)
+_RUN = {"mod": MA.run, "nt": NT.run}
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -182,9 +186,9 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                         chk = {**chk, "list": list(range(1, int(chk["list_range"]) + 1))}
                     v = AL.run(chk["algo"], chk)[chk["field"]]
                     val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
-                elif chk["kind"] == "mod":
-                    # chk: fn (divmod|trunc|count_multiples|clock|powmod|…, see modarith.run), its inputs, field
-                    v = MA.run(chk["fn"], chk)[chk.get("field", "value")]
+                elif chk["kind"] in ("mod", "nt"):
+                    # chk: fn (divmod|trunc|…, see modarith.run; to_base|modexp|gcd|…, see ntheory.run), its inputs, field
+                    v = _RUN[chk["kind"]](chk["fn"], chk)[chk.get("field", "value")]
                     if isinstance(v, bool):
                         v = f"{chk['fn']} gives a truth value, not a number"
                     val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
@@ -237,8 +241,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = AL.run(chk["algo"], chk)[chk["field"]] == chk["equals"]
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine {chk['field']} = {AL.run(chk['algo'], chk)[chk['field']]}")
-            elif chk and chk["kind"] == "mod_claim":
-                v = MA.run(chk["fn"], chk)[chk.get("field", "value")]
+            elif chk and chk["kind"] in ("mod_claim", "nt_claim"):
+                v = _RUN[chk["kind"][:-6]](chk["fn"], chk)[chk.get("field", "value")]
                 got = (v == chk["equals"]) if "equals" in chk else bool(v)
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine {chk['fn']} {chk.get('field', 'value')} = {v}")
@@ -362,13 +366,30 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 if got != want:
                     errs.append(f"set_input: authored {ST.show(want)} != engine {ST.show(got)} ({chk['expr']})")
             key = {"answer": ST.show(want), "env": env, "allow_expr": bool(ex.get("allow_expr", False))}
+        elif t == "base_input":
+            # a digit string in base ex.base; the engine (chk kind nt, a fn whose value is a digit string) must agree
+            b = int(ex["base"])
+            want = NT.clean(ex["answer"]).lstrip("0") or "0"
+            NT.from_base(want, b)
+            chk = ex.get("check")
+            if chk:
+                got = NT.run(chk["fn"], chk)[chk.get("field", "value")]
+                if NT.clean(str(got)).lstrip("0") != want:
+                    errs.append(f"base_input: authored {want} != engine {got}")
+            key = {"answer": want, "base": b}
+        elif t == "factor_input":
+            # the canonical factorization of ex.n, typed as p^e·q·…; answer = engine text
+            f = NT.factor(ex["n"])
+            if "answer" in ex and ex["answer"].replace(" ", "").replace("*", "·") != f["text"]:
+                errs.append(f"factor_input: authored {ex['answer']} != engine {f['text']}")
+            key = {"n": int(ex["n"]), "factors": f["factors"], "answer": f["text"]}
         elif t == "control_code":
             key = {"answer": ex["answer"]}
         elif t == "project":
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, NT.NTError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -444,11 +465,11 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if o.get("value") == got]
         if truth != correct:
             errs.append(f"algo_options: engine {chk['field']} = {got}, keyed {correct}")
-    elif k == "mod_options":
+    elif k in ("mod_options", "nt_options"):
         # options carry `value` (number, list or bool); keyed = those equal to the engine's field.
         # With chk.per_option, each option carries its own inputs (merged over chk) and `value`.
         def _mget(c):
-            v = MA.run(c["fn"], c)[c.get("field", "value")]
+            v = _RUN[k[:-8]](c["fn"], c)[c.get("field", "value")]
             return v[int(c["index"])] if "index" in c else v
         if chk.get("per_option"):
             truth = [i for i, o in enumerate(ex["options"])
@@ -458,7 +479,7 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
             # an option with `member` is right when it belongs to the engine's list (e.g. units of Z_m)
             truth = [i for i, o in enumerate(ex["options"]) if (o["member"] in got if "member" in o else o.get("value") == got)]
         if truth != correct:
-            errs.append(f"mod_options: engine says {truth}, keyed {correct}")
+            errs.append(f"{k}: engine says {truth}, keyed {correct}")
     elif k == "greedy_counterexample_options":
         # options carry `n`; keyed = amounts where the cashier's algorithm is not optimal for chk.coins
         fails = set(AL.greedy_fails(chk["coins"], max(o["n"] for o in ex["options"])))

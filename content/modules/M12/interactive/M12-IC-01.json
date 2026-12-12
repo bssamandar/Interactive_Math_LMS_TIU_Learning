@@ -1,0 +1,100 @@
+{
+  "id": "M12-IC-01",
+  "type": "base-converter",
+  "title": "Asoslarni aylantirish: o'nlikdan b ga va b dan o'nlikka",
+  "purpose": "Yuqorida n va b ni kiriting: 1-algoritm n ni ketma-ket b ga bo'ladi, qoldiqlar pastdan yuqoriga o'qilib b asosdagi raqamlarni beradi. Pastda (…)_b yozuvini kiriting: yoyilma aₖ·bᵏ + … + a₀ yig'indisi sifatida hisoblanadi.",
+  "config": {
+    "n": 12345,
+    "b": 8,
+    "s": "1 0101 1111",
+    "from": 2,
+    "presets": [
+      {
+        "label": "1-misol: (1 0101 1111)₂",
+        "n": 351,
+        "b": 2,
+        "s": "101011111",
+        "from": 2,
+        "expect": {
+          "digits": "101011111",
+          "value": 351
+        }
+      },
+      {
+        "label": "2-misol: (7016)₈",
+        "n": 3598,
+        "b": 8,
+        "s": "7016",
+        "from": 8,
+        "expect": {
+          "digits": "7016",
+          "value": 3598
+        }
+      },
+      {
+        "label": "3-misol: (2AE0B)₁₆",
+        "n": 175627,
+        "b": 16,
+        "s": "2AE0B",
+        "from": 16,
+        "expect": {
+          "digits": "2AE0B",
+          "value": 175627
+        }
+      },
+      {
+        "label": "4-misol: 12345 → 8 asos",
+        "n": 12345,
+        "b": 8,
+        "s": "30071",
+        "from": 8,
+        "expect": {
+          "digits": "30071",
+          "value": 12345
+        }
+      },
+      {
+        "label": "5-misol: 177130 → 16 asos",
+        "n": 177130,
+        "b": 16,
+        "s": "2B3EA",
+        "from": 16,
+        "expect": {
+          "digits": "2B3EA",
+          "value": 177130
+        }
+      },
+      {
+        "label": "6-misol: 241 → 2 asos",
+        "n": 241,
+        "b": 2,
+        "s": "11110001",
+        "from": 2,
+        "expect": {
+          "digits": "11110001"
+        }
+      },
+      {
+        "label": "(245)₈ = 165",
+        "n": 165,
+        "b": 8,
+        "s": "245",
+        "from": 8,
+        "expect": {
+          "digits": "245",
+          "value": 165
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M12-S06",
+    "M12-S07",
+    "M12-L-EX-12.1-01",
+    "M12-L-EX-12.1-02",
+    "M12-L-EX-12.1-03",
+    "M12-L-EX-12.1-04",
+    "M12-L-EX-12.1-05",
+    "M12-L-EX-12.1-06"
+  ]
+}

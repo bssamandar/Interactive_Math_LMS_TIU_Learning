@@ -1,0 +1,446 @@
+{
+  "id": "M12",
+  "slug": "butun-sonlar-tub-sonlar-ekub",
+  "week": 12,
+  "title": "Butun sonlarni tasvirlash, tub sonlar va EKUB",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "12.1",
+    "12.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M12-LO1",
+      "text": "Butun sonni istalgan b > 1 asosda yozadi: (…)_b yoyilmasini o'nlikka aylantiradi, 1-algoritm (ketma-ket div va mod) bilan o'nlikdan b asosga o'tadi, ikkilik, sakkizlik va o'n oltilik yozuvlar orasida bitlarni guruhlab tez o'tadi."
+    },
+    {
+      "id": "M12-LO2",
+      "text": "Ikkilik sonlarni qo'shish (dildagi raqamlar bilan) va ko'paytirish (surish va qismiy ko'paytmalar) algoritmlarini bajaradi va ularning bit amallari sonini O(n) va O(n²) deb baholaydi."
+    },
+    {
+      "id": "M12-LO3",
+      "text": "Tezkor modulli darajaga ko'tarish algoritmi (5-algoritm) bilan b^n mod m ni daraja ko'rsatkichining ikkilik yoyilmasi bo'yicha qadam-baqadam hisoblaydi."
+    },
+    {
+      "id": "M12-LO4",
+      "text": "Tub va murakkab sonlarni ajratadi: sinov bo'lishi (√n gacha), kanonik yoyilma, Eratosfen g'alviri; tub sonlar cheksizligining isbotini, tub son haqidagi teoremani va ochiq farazlarni (Goldbax, egizak tub sonlar) tushuntiradi."
+    },
+    {
+      "id": "M12-LO5",
+      "text": "EKUB va EKUK ni ta'rif, kanonik yoyilma (min/max daraja) va Yevklid algoritmi bilan topadi, ab = gcd·lcm dan foydalanadi, Bezu koeffitsiyentlarini (orqaga qo'yish yoki kengaytirilgan Yevklid algoritmi) topadi va Bezu ayniyatining natijalarini qo'llaydi."
+    }
+  ],
+  "concepts": {
+    "representations_intro": "Sonlarni kompyuterda tasvirlash va bu mavzuning tatbiqlari",
+    "base_expansion": "b asosdagi yoyilma (1-teorema): (a_k … a_0)_b",
+    "hex_digits": "Ikkilik, sakkizlik, o'n oltilik raqamlar (A = 10, …, F = 15)",
+    "base_conversion": "O'nlikdan b asosga o'tish: ketma-ket div va mod (1-algoritm)",
+    "bit_grouping": "Ikkilik ↔ sakkizlik (3 bit) ↔ o'n oltilik (4 bit)",
+    "binary_addition": "Ikkilik qo'shish va dildagi raqam (2-algoritm), O(n)",
+    "binary_multiplication": "Ikkilik ko'paytirish: surish va qismiy ko'paytmalar (3-algoritm), O(n²)",
+    "modexp": "Tezkor modulli darajaga ko'tarish (5-algoritm)",
+    "prime_def": "Tub va murakkab sonlar (1-ta'rif)",
+    "fundamental_theorem": "Arifmetikaning asosiy teoremasi, kanonik yoyilma",
+    "trial_division": "Sinov bo'lishi: √n gacha tub bo'luvchilar (2-teorema)",
+    "sieve": "Eratosfen g'alviri",
+    "infinitude_primes": "Tub sonlar cheksiz ko'p (3-teorema, Yevklid isboti)",
+    "mersenne": "Mersenn sonlari 2^p − 1",
+    "prime_number_theorem": "Tub son haqidagi teorema: π(x) ~ x/ln x",
+    "conjectures": "Farazlar va ochiq muammolar: n² − n + 41, Goldbax, egizak tub sonlar",
+    "gcd_def": "Eng katta umumiy bo'luvchi (2-ta'rif)",
+    "coprime": "O'zaro tub va juft-jufti bilan o'zaro tub sonlar (3-, 4-ta'rif)",
+    "gcd_by_factorization": "EKUB va EKUK kanonik yoyilma orqali (min va max)",
+    "lcm_def": "Eng kichik umumiy karrali (5-ta'rif)",
+    "gcd_lcm_product": "ab = gcd(a, b) · lcm(a, b) (5-teorema)",
+    "euclid_algorithm": "Yevklid algoritmi va 1-lemma",
+    "bezout": "Bezu teoremasi va koeffitsiyentlari (6-teorema)",
+    "extended_euclid": "Kengaytirilgan Yevklid algoritmi",
+    "bezout_consequences": "2-, 3-lemma va kanonik yoyilmaning yagonaligi",
+    "congruence_division": "Taqqoslamani modul bilan o'zaro tub songa bo'lish (7-teorema)"
+  },
+  "lessons": [
+    {
+      "id": "M12-ML-01",
+      "title": "Kirish: sonlar kompyuterda va kriptografiyada",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-02",
+      "title": "b asosdagi yoyilma",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-03",
+      "title": "O'nlik sondan b asosga o'tish",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-04",
+      "title": "Ikkilik, sakkizlik va o'n oltilik: guruhlash",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-05",
+      "title": "Ikkilik sonlarni qo'shish",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-06",
+      "title": "Ikkilik sonlarni ko'paytirish",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-07",
+      "title": "Tezkor modulli darajaga ko'tarish",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-08",
+      "title": "V-1. Tasvirlash va algoritmlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M12-ML-09",
+      "title": "Tub va murakkab sonlar",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-10",
+      "title": "Sinov bo'lishi va kanonik yoyilmani topish",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-11",
+      "title": "Eratosfen g'alviri",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-12",
+      "title": "Tub sonlar cheksiz ko'p; Mersenn sonlari",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-13",
+      "title": "Tub sonlarning taqsimlanishi",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-14",
+      "title": "Farazlar va ochiq muammolar",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-15",
+      "title": "V-2. Tub sonlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M12-ML-16",
+      "title": "EKUB va EKUK",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-17",
+      "title": "Yevklid algoritmi",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-18",
+      "title": "Bezu ayniyati",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-19",
+      "title": "Bezu ayniyatining natijalari",
+      "video_only": false
+    },
+    {
+      "id": "M12-ML-20",
+      "title": "V-3. EKUB, EKUK va Bezu (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M12-ML-21",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "(a_k a_{k-1} \\dots a_1 a_0)_b = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0,\\quad 0 \\le a_i < b,\\ a_k \\ne 0",
+        "label": "b asosdagi yoyilma (1-teorema)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a_k = q \\textbf{ mod } b,\\qquad q := q \\textbf{ div } b\\quad (q = n \\text{ dan boshlab, } q = 0 \\text{ bo'lguncha})",
+        "label": "1-algoritm qadami",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "8 = 2^3:\\ 1 \\text{ sakkizlik raqam} = 3 \\text{ bit};\\qquad 16 = 2^4:\\ 1 \\text{ o'n oltilik raqam} = 4 \\text{ bit}",
+        "label": "Guruhlash (S08)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "d := \\lfloor (a_j + b_j + c)/2 \\rfloor,\\qquad s_j := a_j + b_j + c - 2d,\\qquad c := d",
+        "label": "2-algoritm qadami",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "ab = a(b_0 2^0) + a(b_1 2^1) + \\dots + a(b_{n-1} 2^{n-1})",
+        "label": "Qismiy ko'paytmalar (3-algoritm)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "n = (a_{k-1} \\dots a_1 a_0)_2 \\ \\Rightarrow\\ b^n = \\prod_{a_j = 1} b^{2^j},\\qquad b^{2^{j+1}} = \\big(b^{2^j}\\big)^2",
+        "label": "Ikkilik daraja (S13)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "n = p_1^{e_1} p_2^{e_2} \\cdots p_s^{e_s},\\quad p_1 < p_2 < \\dots < p_s \\text{ tub},\\ e_i \\ge 1",
+        "label": "Kanonik yoyilma (S17)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\lim_{x \\to \\infty} \\frac{\\pi(x)}{x / \\ln x} = 1",
+        "label": "Tub son haqidagi teorema (4-teorema)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\gcd(a, b) = \\prod p_i^{\\min(a_i, b_i)},\\qquad \\text{lcm}(a, b) = \\prod p_i^{\\max(a_i, b_i)},\\qquad ab = \\gcd(a, b) \\cdot \\text{lcm}(a, b)",
+        "label": "EKUB va EKUK (S26)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\gcd(a, b) = \\gcd(b, a \\textbf{ mod } b),\\qquad \\gcd(r_n, 0) = r_n",
+        "label": "Yevklid algoritmi (S27)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "s_0 = 1,\\ s_1 = 0,\\ t_0 = 0,\\ t_1 = 1;\\qquad s_j = s_{j-2} - q_{j-1} s_{j-1},\\quad t_j = t_{j-2} - q_{j-1} t_{j-1}",
+        "label": "Kengaytirilgan Yevklid algoritmi (S28)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "ac \\equiv bc \\pmod m,\\ \\gcd(c, m) = 1 \\ \\Rightarrow\\ a \\equiv b \\pmod m",
+        "label": "7-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M12-ML-01-E3",
+      "M12-ML-02-E3",
+      "M12-ML-03-E2",
+      "M12-ML-03-E3",
+      "M12-ML-04-E3",
+      "M12-ML-04-E4",
+      "M12-ML-05-E4",
+      "M12-ML-06-E4",
+      "M12-ML-07-E4",
+      "M12-ML-09-E4",
+      "M12-ML-10-E3",
+      "M12-ML-11-E3",
+      "M12-ML-11-E4",
+      "M12-ML-12-E3",
+      "M12-ML-12-E4",
+      "M12-ML-13-E3",
+      "M12-ML-13-E4",
+      "M12-ML-14-E3",
+      "M12-ML-16-E4",
+      "M12-ML-17-E3",
+      "M12-ML-18-E3",
+      "M12-ML-19-E4",
+      "M12-ML-21-E1",
+      "M12-ML-21-E2",
+      "M12-ML-21-E4"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M12-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "12-mavzu_Butun_sonlar_tub_sonlar_EKUB_tahrirlangan.tex",
+      "present": true,
+      "bytes": 129642,
+      "sha256": "00fbe25d211c094cd0a26189cc2ed80a1fffa5f16b6d2aa89f81db7f68fd6813",
+      "stored": "restricted/sources/M12/12-mavzu_Butun_sonlar_tub_sonlar_EKUB_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.tex",
+      "present": true,
+      "bytes": 54465,
+      "sha256": "f61af12a5bb43b1f910232864dc32589d78cf6d4432cfa75c1f367e2b9a1a090",
+      "stored": "restricted/sources/M12/12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.pdf",
+      "present": true,
+      "bytes": 500096,
+      "sha256": "5e69b0b6b268a652c42e50119e63596fd64671127982700bd967e16a4bc5306a",
+      "stored": "restricted/sources/M12/12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 21,
+    "lessons": 21,
+    "exercises": 71,
+    "exercise_levels": {
+      "identify": 12,
+      "apply": 29,
+      "solve": 14,
+      "error_analysis": 5,
+      "transfer": 11
+    },
+    "components": 8,
+    "glossary_terms": 24,
+    "slide_frames": 35
+  }
+}

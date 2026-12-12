@@ -1,0 +1,92 @@
+# Authoring source of truth for module M12 (same standard as M01–M11).
+id: M12
+slug: butun-sonlar-tub-sonlar-ekub
+week: 12
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Butun sonlarni tasvirlash, tub sonlar va EKUB"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["12.1", "12.2"]   # numbering of the lecture .tex itself (12-BOB)
+dialect: logic              # representations, primes, gcd: tools/lmslib/ntheory.py and tools/lmslib/numexpr.py
+
+sources:
+  lecture_tex: "12-mavzu_Butun_sonlar_tub_sonlar_EKUB_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.tex"
+  slides_text: null
+  slides_pdf: "12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 7–11 that module 12 builds on.
+prior_concepts: [contradiction_proof, counterexample_proof, induction_principle, algorithm_def, pseudocode, greedy, big_o,
+                 divides_def, division_algorithm, div_mod, divisibility_props, congruence_def, congruence_arith, no_division, mod_reduction]
+
+learning_outcomes:
+  - id: M12-LO1
+    text: "Butun sonni istalgan b > 1 asosda yozadi: (…)_b yoyilmasini o'nlikka aylantiradi, 1-algoritm (ketma-ket div va mod) bilan o'nlikdan b asosga o'tadi, ikkilik, sakkizlik va o'n oltilik yozuvlar orasida bitlarni guruhlab tez o'tadi."
+  - id: M12-LO2
+    text: "Ikkilik sonlarni qo'shish (dildagi raqamlar bilan) va ko'paytirish (surish va qismiy ko'paytmalar) algoritmlarini bajaradi va ularning bit amallari sonini O(n) va O(n²) deb baholaydi."
+  - id: M12-LO3
+    text: "Tezkor modulli darajaga ko'tarish algoritmi (5-algoritm) bilan b^n mod m ni daraja ko'rsatkichining ikkilik yoyilmasi bo'yicha qadam-baqadam hisoblaydi."
+  - id: M12-LO4
+    text: "Tub va murakkab sonlarni ajratadi: sinov bo'lishi (√n gacha), kanonik yoyilma, Eratosfen g'alviri; tub sonlar cheksizligining isbotini, tub son haqidagi teoremani va ochiq farazlarni (Goldbax, egizak tub sonlar) tushuntiradi."
+  - id: M12-LO5
+    text: "EKUB va EKUK ni ta'rif, kanonik yoyilma (min/max daraja) va Yevklid algoritmi bilan topadi, ab = gcd·lcm dan foydalanadi, Bezu koeffitsiyentlarini (orqaga qo'yish yoki kengaytirilgan Yevklid algoritmi) topadi va Bezu ayniyatining natijalarini qo'llaydi."
+
+concepts:
+  representations_intro: "Sonlarni kompyuterda tasvirlash va bu mavzuning tatbiqlari"
+  base_expansion: "b asosdagi yoyilma (1-teorema): (a_k … a_0)_b"
+  hex_digits: "Ikkilik, sakkizlik, o'n oltilik raqamlar (A = 10, …, F = 15)"
+  base_conversion: "O'nlikdan b asosga o'tish: ketma-ket div va mod (1-algoritm)"
+  bit_grouping: "Ikkilik ↔ sakkizlik (3 bit) ↔ o'n oltilik (4 bit)"
+  binary_addition: "Ikkilik qo'shish va dildagi raqam (2-algoritm), O(n)"
+  binary_multiplication: "Ikkilik ko'paytirish: surish va qismiy ko'paytmalar (3-algoritm), O(n²)"
+  modexp: "Tezkor modulli darajaga ko'tarish (5-algoritm)"
+  prime_def: "Tub va murakkab sonlar (1-ta'rif)"
+  fundamental_theorem: "Arifmetikaning asosiy teoremasi, kanonik yoyilma"
+  trial_division: "Sinov bo'lishi: √n gacha tub bo'luvchilar (2-teorema)"
+  sieve: "Eratosfen g'alviri"
+  infinitude_primes: "Tub sonlar cheksiz ko'p (3-teorema, Yevklid isboti)"
+  mersenne: "Mersenn sonlari 2^p − 1"
+  prime_number_theorem: "Tub son haqidagi teorema: π(x) ~ x/ln x"
+  conjectures: "Farazlar va ochiq muammolar: n² − n + 41, Goldbax, egizak tub sonlar"
+  gcd_def: "Eng katta umumiy bo'luvchi (2-ta'rif)"
+  coprime: "O'zaro tub va juft-jufti bilan o'zaro tub sonlar (3-, 4-ta'rif)"
+  gcd_by_factorization: "EKUB va EKUK kanonik yoyilma orqali (min va max)"
+  lcm_def: "Eng kichik umumiy karrali (5-ta'rif)"
+  gcd_lcm_product: "ab = gcd(a, b) · lcm(a, b) (5-teorema)"
+  euclid_algorithm: "Yevklid algoritmi va 1-lemma"
+  bezout: "Bezu teoremasi va koeffitsiyentlari (6-teorema)"
+  extended_euclid: "Kengaytirilgan Yevklid algoritmi"
+  bezout_consequences: "2-, 3-lemma va kanonik yoyilmaning yagonaligi"
+  congruence_division: "Taqqoslamani modul bilan o'zaro tub songa bo'lish (7-teorema)"
+
+segments:
+  - {id: M12-SEG-01, title: "Kirish: sonlar kompyuterda va kriptografiyada", frames: [1, 4], teaches: [representations_intro], lecture: [M12-L-CH12, M12-L-12.1, M12-L-12.1.1], objectives: [M12-LO1, M12-LO3]}
+  - {id: M12-SEG-02, title: "b asosdagi yoyilma", frames: [5, 6], teaches: [base_expansion, hex_digits], lecture: [M12-L-12.1.2, M12-L-EX-12.1-01, M12-L-EX-12.1-02, M12-L-EX-12.1-03], objectives: [M12-LO1]}
+  - {id: M12-SEG-03, title: "O'nlik sondan b asosga o'tish", frames: [7, 7], teaches: [base_conversion], lecture: [M12-L-EX-12.1-04, M12-L-EX-12.1-05, M12-L-EX-12.1-06], objectives: [M12-LO1]}
+  - {id: M12-SEG-04, title: "Ikkilik, sakkizlik va o'n oltilik: guruhlash", frames: [8, 8], teaches: [bit_grouping], lecture: [M12-L-TAB-12.1.1, M12-L-EX-12.1-07], objectives: [M12-LO1]}
+  - {id: M12-SEG-05, title: "Ikkilik sonlarni qo'shish", frames: [9, 10], teaches: [binary_addition], lecture: [M12-L-12.1.3, M12-L-EX-12.1-08, M12-L-EX-12.1-09], objectives: [M12-LO2]}
+  - {id: M12-SEG-06, title: "Ikkilik sonlarni ko'paytirish", frames: [11, 11], teaches: [binary_multiplication], lecture: [M12-L-EX-12.1-10, M12-L-EX-12.1-11], objectives: [M12-LO2]}
+  - {id: M12-SEG-07, title: "Tezkor modulli darajaga ko'tarish", frames: [12, 13], teaches: [modexp], lecture: [M12-L-12.1.4, M12-L-EX-12.1-12], objectives: [M12-LO3]}
+  - {id: M12-SEG-08, title: "V-1. Tasvirlash va algoritmlar (faqat video)", frames: [14, 15], teaches: [], video_only: true, lecture: [], objectives: [M12-LO1, M12-LO2, M12-LO3]}
+  - {id: M12-SEG-09, title: "Tub va murakkab sonlar", frames: [16, 17], teaches: [prime_def, fundamental_theorem], lecture: [M12-L-12.2, M12-L-12.2.1, M12-L-12.2.2, M12-L-DEF-01, M12-L-EX-12.2-01, M12-L-EX-12.2-02], objectives: [M12-LO4]}
+  - {id: M12-SEG-10, title: "Sinov bo'lishi va kanonik yoyilmani topish", frames: [18, 18], teaches: [trial_division], lecture: [M12-L-12.2.3, M12-L-EX-12.2-03, M12-L-EX-12.2-04], objectives: [M12-LO4]}
+  - {id: M12-SEG-11, title: "Eratosfen g'alviri", frames: [19, 19], teaches: [sieve], lecture: [M12-L-12.2.4, M12-L-TAB-12.2.1], objectives: [M12-LO4]}
+  - {id: M12-SEG-12, title: "Tub sonlar cheksiz ko'p; Mersenn sonlari", frames: [20, 20], teaches: [infinitude_primes, mersenne], lecture: [M12-L-EX-12.2-05], objectives: [M12-LO4]}
+  - {id: M12-SEG-13, title: "Tub sonlarning taqsimlanishi", frames: [21, 21], teaches: [prime_number_theorem], lecture: [M12-L-TAB-12.2.2], objectives: [M12-LO4]}
+  - {id: M12-SEG-14, title: "Farazlar va ochiq muammolar", frames: [22, 22], teaches: [conjectures], lecture: [M12-L-12.2.5, M12-L-EX-12.2-06, M12-L-EX-12.2-07, M12-L-EX-12.2-08, M12-L-EX-12.2-09], objectives: [M12-LO4]}
+  - {id: M12-SEG-15, title: "V-2. Tub sonlar (faqat video)", frames: [23, 24], teaches: [], video_only: true, lecture: [], objectives: [M12-LO4]}
+  - {id: M12-SEG-16, title: "EKUB va EKUK", frames: [25, 26], teaches: [gcd_def, coprime, gcd_by_factorization, lcm_def, gcd_lcm_product], lecture: [M12-L-12.2.6, M12-L-DEF-02, M12-L-DEF-03, M12-L-DEF-04, M12-L-DEF-05, M12-L-EX-12.2-10, M12-L-EX-12.2-11, M12-L-EX-12.2-12, M12-L-EX-12.2-13, M12-L-EX-12.2-14, M12-L-EX-12.2-15], objectives: [M12-LO5]}
+  - {id: M12-SEG-17, title: "Yevklid algoritmi", frames: [27, 27], teaches: [euclid_algorithm], lecture: [M12-L-12.2.7, M12-L-EX-12.2-16], objectives: [M12-LO5]}
+  - {id: M12-SEG-18, title: "Bezu ayniyati", frames: [28, 28], teaches: [bezout, extended_euclid], lecture: [M12-L-12.2.8, M12-L-DEF-06, M12-L-EX-12.2-17, M12-L-EX-12.2-18], objectives: [M12-LO5]}
+  - {id: M12-SEG-19, title: "Bezu ayniyatining natijalari", frames: [29, 29], teaches: [bezout_consequences, congruence_division], lecture: [M12-L-EX-12.2-19], objectives: [M12-LO5]}
+  - {id: M12-SEG-20, title: "V-3. EKUB, EKUK va Bezu (faqat video)", frames: [30, 31], teaches: [], video_only: true, lecture: [], objectives: [M12-LO5]}
+  - {id: M12-SEG-21, title: "Xulosa va mustaqil ish", frames: [32, 35], teaches: [], lecture: [M12-L-12.1.5, M12-L-12.2.9], objectives: [M12-LO1, M12-LO2, M12-LO3, M12-LO4, M12-LO5]}
+
+# The slide parts 1–3 follow §12.1 of the lecture, parts 4–6 follow §12.2.
+slide_example_map: {"1": "12.1", "2": "12.1", "3": "12.1", "4": "12.2", "5": "12.2", "6": "12.2"}

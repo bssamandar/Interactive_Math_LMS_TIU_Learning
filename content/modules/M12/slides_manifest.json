@@ -1,0 +1,1276 @@
+{
+  "module": "M12",
+  "source": "12-mavzu_Taqdimot_Tasvirlash_tub_sonlar_EKUB.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 59,
+  "student_pages": 36,
+  "rendered_deck_pages": 59,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n12-Mavzu: Butun sonlarni tasvirlash,\n[1mm]\ntub sonlar va EKUB\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M12-S01",
+      "segment_id": "M12-SEG-01",
+      "image": "presentations/slides/M12-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M12-S02",
+      "segment_id": "M12-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZU",
+          "label": "— OLDINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "$a=dq+r$, \\ $0\\le r<d$; \\ $a\\equiv b\\pmod m$; \\ $\\mathbf Z_m$ da arifmetika.\n[1mm]\nBugun: sonlarni kompyuter qanday saqlaydi, katta darajalarni qanday tez hisoblaydi va qaysi sonlar „bo'linmas g'ishtchalar”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Butun sonlarning $b$ asosdagi yoyilmasi\n• Ikkilik arifmetika algoritmlari\n• Modulli darajaga ko'tarish\n• Tub sonlar va arifmetikaning asosiy teoremasi\n• Eratosfen g'alviri, tub sonlar haqidagi farazlar\n• EKUB, EKUK va Yevklid algoritmi\n• Bezu ayniyati va uning natijalari\n$a=dq+r$, \\ $0\\le r<d$; \\ $a\\equiv b\\pmod m$; \\ $\\mathbf Z_m$ da arifmetika.\n[1mm]\nBugun: sonlarni kompyuter qanday saqlaydi, katta darajalarni qanday tez hisoblaydi va qaysi sonlar „bo'linmas g'ishtchalar”.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M12-S03",
+      "segment_id": "M12-SEG-01",
+      "image": "presentations/slides/M12-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun bu muhim?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• rang kodi \\#34B1C9 — uchta o'n oltilik son: $(34)_{16}$, $(B1)_{16}$, $(C9)_{16}$;\n• Linux huquqlari chmod 755 — sakkizlik yozuv;\n• HTTPS, bank kartalari: RSA — $b^n\\md m$ va 600+ xonali tub sonlar;\n• kasrni qisqartirish — EKUB."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$3^{644}\\md 645$ ni qanday hisoblaysiz?\n• $3^{644}$ — 308 xonali son!\n• 643 marta ko'paytirish — sekin.\nTezkor algoritm: atigi 20 ta ko'paytirish va har gal $\\md 645$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• rang kodi \\#34B1C9 — uchta o'n oltilik son: $(34)_{16}$, $(B1)_{16}$, $(C9)_{16}$;\n• Linux huquqlari chmod 755 — sakkizlik yozuv;\n• HTTPS, bank kartalari: RSA — $b^n\\md m$ va 600+ xonali tub sonlar;\n• kasrni qisqartirish — EKUB.\n$3^{644}\\md 645$ ni qanday hisoblaysiz?\n• $3^{644}$ — 308 xonali son!\n• 643 marta ko'paytirish — sekin.\nTezkor algoritm: atigi 20 ta ko'paytirish va har gal $\\md 645$.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M12-S04",
+      "segment_id": "M12-SEG-01",
+      "image": "presentations/slides/M12-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Butun sonlarni tasvirlash",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Butun sonlarni tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nButun sonlarni tasvirlash",
+      "id": "M12-S05",
+      "segment_id": "M12-SEG-02",
+      "image": "presentations/slides/M12-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$b$ asosdagi yoyilma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Butun sonlarni tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-TEOREMA",
+          "label": "— 1-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$b>1$ butun son bo'lsin. U holda har bir musbat butun $n$ sonni yagona usulda\n\\[\nn=a_kb^k+a_k-1b^k-1++a_1b+a_0\n\\]\nko'rinishida yozish mumkin, bu yerda $0\\le a_i<b$, \\ $a_k\\ne0$. Yozuv: $n=(a_ka_{k-1}\\dots a_1a_0)_b$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 1-MISOL",
+          "label": "— 1-MISOL",
+          "appears_at_step": 1,
+          "text": "$(1\\,0101\\,1111)_2$\n$=2^8+2^6+2^4+2^3+2^2+2+1$\n$=\\hl{351}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 2-MISOL",
+          "label": "— 2-MISOL",
+          "appears_at_step": 1,
+          "text": "$(7016)_8$\n$=7\\cdot8^3+1\\cdot8+6$\n$=\\hl{3598}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 3-MISOL",
+          "label": "— 3-MISOL",
+          "appears_at_step": 1,
+          "text": "$(2AE0B)_{16}$\n$=2\\cdot16^4+10\\cdot16^3+14\\cdot16^2+11$\n$=\\hl{175627}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "O'n oltilik raqamlar: $0,\\dots,9,\\ A=10,\\ B=11,\\ C=12,\\ D=13,\\ E=14,\\ F=15$. \\ Ikkilik raqam — bit."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$b>1$ butun son bo'lsin. U holda har bir musbat butun $n$ sonni yagona usulda\n\\[\nn=a_kb^k+a_k-1b^k-1++a_1b+a_0\n\\]\nko'rinishida yozish mumkin, bu yerda $0\\le a_i<b$, \\ $a_k\\ne0$. Yozuv: $n=(a_ka_{k-1}\\dots a_1a_0)_b$.\n$(1\\,0101\\,1111)_2$\n$=2^8+2^6+2^4+2^3+2^2+2+1$\n$=\\hl{351}$.\n$(7016)_8$\n$=7\\cdot8^3+1\\cdot8+6$\n$=\\hl{3598}$.\n$(2AE0B)_{16}$\n$=2\\cdot16^4+10\\cdot16^3+14\\cdot16^2+11$\n$=\\hl{175627}$.\nO'n oltilik raqamlar: $0,\\dots,9,\\ A=10,\\ B=11,\\ C=12,\\ D=13,\\ E=14,\\ F=15$. \\ Ikkilik raqam — bit.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M12-S06",
+      "segment_id": "M12-SEG-02",
+      "image": "presentations/slides/M12-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "O'nlik sondan $b$ asosga o'tish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Butun sonlarni tasvirlash"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qoldiqlar pastdan yuqoriga o'qiladi: birinchi qoldiq — eng kichik raqam $a_0$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 4-MISOL",
+          "label": "— 4-MISOL",
+          "appears_at_step": 1,
+          "text": "$(12345)_{10}$ ni sakkizlik asosga o'tkazing."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "$(12345)_{10}=\\hl{(30071)_8}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure yoyilma($n,b$: musbat butun, $b>1$)\n$q:=n$; \\ $k:=0$\nwhile $q\\ne0$\n$a_k:=q\\md b$\n$q:=q\\dv b$\n$k:=k+1$\nreturn $(a_{k-1}\\dots a_1a_0)$\nQoldiqlar pastdan yuqoriga o'qiladi: birinchi qoldiq — eng kichik raqam $a_0$.\n$(12345)_{10}$ ni sakkizlik asosga o'tkazing.\n$12345$ | $=$ | $8\\cdot1543+\\onslide<2->{\\hm{1}}$\n$1543$ | $=$ | $8\\cdot192+\\onslide<2->{\\hm{7}}$\n$192$ | $=$ | $8\\cdot24+\\onslide<2->{\\hm{0}}$\n$24$ | $=$ | $8\\cdot3+\\onslide<2->{\\hm{0}}$\n$3$ | $=$ | $8\\cdot0+\\onslide<2->{\\hm{3}}$\n$(12345)_{10}=\\hl{(30071)_8}$.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M12-S07",
+      "segment_id": "M12-SEG-03",
+      "image": "presentations/slides/M12-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikkilik, sakkizlik va o'n oltilik: guruhlash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Butun sonlarni tasvirlash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "$16=2^4$: har bir o'n oltilik raqam — 4 bit; \\ $8=2^3$: har bir sakkizlik raqam — 3 bit."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 6-MISOL VA DAVOMI",
+          "label": "— 6-MISOL VA DAVOMI",
+          "appears_at_step": 1,
+          "text": "$241=(1111\\,0001)_2=\\hl{(F1)_{16}}$;\n[1mm]\n$(11\\,1110\\,1011\\,1100)_2=(3EBC)_{16}$;\n[1mm]\n$(11\\,111\\,010\\,111\\,100)_2=(37274)_8$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Rang \\#34B1C9: qizil $=3\\cdot16+4=52$, yashil $=177$, ko'k $=201$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "10 | 16 | 2 | 10 | 16 | 2\n0 | 0 | 0000 | 8 | 8 | 1000\n1 | 1 | 0001 | 9 | 9 | 1001\n2 | 2 | 0010 | 10 | A | 1010\n3 | 3 | 0011 | 11 | B | 1011\n4 | 4 | 0100 | 12 | C | 1100\n5 | 5 | 0101 | 13 | D | 1101\n6 | 6 | 0110 | 14 | E | 1110\n7 | 7 | 0111 | 15 | F | 1111\n$16=2^4$: har bir o'n oltilik raqam — 4 bit; \\ $8=2^3$: har bir sakkizlik raqam — 3 bit.\n$241=(1111\\,0001)_2=\\hl{(F1)_{16}}$;\n[1mm]\n$(11\\,1110\\,1011\\,1100)_2=(3EBC)_{16}$;\n[1mm]\n$(11\\,111\\,010\\,111\\,100)_2=(37274)_8$.\nRang \\#34B1C9: qizil $=3\\cdot16+4=52$, yashil $=177$, ko'k $=201$.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M12-S08",
+      "segment_id": "M12-SEG-04",
+      "image": "presentations/slides/M12-S08.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Ikkilik arifmetika",
+      "video_frame": 9,
+      "student_frame": 8,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikkilik arifmetika"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nIkkilik arifmetika",
+      "id": "M12-S09",
+      "segment_id": "M12-SEG-05",
+      "image": "presentations/slides/M12-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikkilik sonlarni qo'shish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikkilik arifmetika"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Har bir bit uchun o'zgarmas sondagi amal: jami O(n) bit amali."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 8-MISOL",
+          "label": "— 8-MISOL",
+          "appears_at_step": 1,
+          "text": "$(1110)_2+(1011)_2$ = ?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$j=0$: $0+1=1$; \\ $j=1$: $1+1=10$ (yozamiz 0, elda 1); \\ $j=2$: $1+0+1=10$; \\ $j=3$: $1+1+1=11$.\nJavob: (11001)_2=25 \\ ($14+11=25$ )."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure add($a,b$: $n$ bitli sonlar)\n$c:=0$\nfor $j:=0$ to $n-1$\n$d:=\\lfloor(a_j+b_j+c)/2\\rfloor$\n$s_j:=a_j+b_j+c-2d$\n$c:=d$\n$s_n:=c$\nreturn $(s_n\\dots s_1s_0)_2$\nHar bir bit uchun o'zgarmas sondagi amal: jami O(n) bit amali.\n$(1110)_2+(1011)_2$ = ?\n$\\begin{array}{r}\n{\\color{videoc}1\\,1\\,1\\phantom{\\,0\\,0}}\\\\\n1\\,1\\,1\\,0\\\\\n+\\ 1\\,0\\,1\\,1\\\\ \\hline\n\\onslide<2->{1\\,1\\,0\\,0\\,1}\n\\end{array}$\n$j=0$: $0+1=1$; \\ $j=1$: $1+1=10$ (yozamiz 0, elda 1); \\ $j=2$: $1+0+1=10$; \\ $j=3$: $1+1+1=11$.\nJavob: (11001)_2=25 \\ ($14+11=25$ ).",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M12-S10",
+      "segment_id": "M12-SEG-05",
+      "image": "presentations/slides/M12-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikkilik sonlarni ko'paytirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikkilik arifmetika"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Surishlar: $0+1+\\dots+(n-1)=O(n^2)$; qo'shishlar: $n$ ta $O(n)$ — jami O(n^2). Karatsuba algoritmi: $O(n^{1{,}585})$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 10-MISOL",
+          "label": "— 10-MISOL",
+          "appears_at_step": 1,
+          "text": "$(110)_2\\cdot(101)_2$ = ?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$c_0=110$, $c_1=0000$, $c_2=11000$; \\ $110+11000=\\hl{(11110)_2}=30$ \\ ($6\\cdot5=30$ )."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure multiply($a,b$: $n$ bitli)\nfor $j:=0$ to $n-1$\nif $b_j=1$ then $c_j:=a$ ni $j$ ta chapga surish\nelse $c_j:=0$\n$p:=0$\nfor $j:=0$ to $n-1$: \\ $p:=add(p,c_j)$\nreturn $p$\nSurishlar: $0+1+\\dots+(n-1)=O(n^2)$; qo'shishlar: $n$ ta $O(n)$ — jami O(n^2). Karatsuba algoritmi: $O(n^{1{,}585})$.\n$(110)_2\\cdot(101)_2$ = ?\n$\\begin{array}{r}\n1\\,1\\,0\\\\\n\\times\\ 1\\,0\\,1\\\\ \\hline\n1\\,1\\,0\\\\\n0\\,0\\,0\\phantom{\\,0}\\\\\n1\\,1\\,0\\phantom{\\,0\\,0}\\\\ \\hline\n\\onslide<2->{1\\,1\\,1\\,1\\,0}\n\\end{array}$\n$c_0=110$, $c_1=0000$, $c_2=11000$; \\ $110+11000=\\hl{(11110)_2}=30$ \\ ($6\\cdot5=30$ ).",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M12-S11",
+      "segment_id": "M12-SEG-06",
+      "image": "presentations/slides/M12-S11.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Modulli darajaga ko'tarish",
+      "video_frame": 12,
+      "student_frame": 11,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Modulli darajaga ko'tarish"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nModulli darajaga ko'tarish",
+      "id": "M12-S12",
+      "segment_id": "M12-SEG-07",
+      "image": "presentations/slides/M12-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tezkor modulli darajaga ko'tarish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Modulli darajaga ko'tarish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — G'OYA",
+          "label": "— G'OYA",
+          "appears_at_step": 1,
+          "text": "$n=(a_{k-1}\\dots a_1a_0)_2$ bo'lsa, $b^n=\\prod_{a_j=1} b^{2^j}$.\n$b,\\ b^2,\\ b^4,\\ b^8,\\dots$ ketma-ket kvadratga ko'tarish bilan olinadi. Har qadamda $\\md m$!"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 12-MISOL",
+          "label": "— 12-MISOL",
+          "appears_at_step": 1,
+          "text": "$3^{644}\\md 645$; \\ $644=(1010000100)_2$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n=(a_{k-1}\\dots a_1a_0)_2$ bo'lsa, $b^n=\\prod_{a_j=1} b^{2^j}$.\n$b,\\ b^2,\\ b^4,\\ b^8,\\dots$ ketma-ket kvadratga ko'tarish bilan olinadi. Har qadamda $\\md m$!\nprocedure modexp($b$, $n=(a_{k-1}\\dots a_0)_2$, $m$)\n$x:=1$; \\ $power:=b\\md m$\nfor $i:=0$ to $k-1$\nif $a_i=1$ then $x:=(x\\cdot power)\\md m$\n$power:=(power\\cdot power)\\md m$\nreturn $x$\n$3^{644}\\md 645$; \\ $644=(1010000100)_2$.\n$i$ | $a_i$ | $power=3^{2^i}\\md645$ | $x$\n0 | 0 | 3 | 1\n1 | 0 | 9 | 1\n2 | 1 | 81 | 81\n3 | 0 | 111 | 81\n4 | 0 | 66 | 81\n5 | 0 | 486 | 81\n6 | 0 | 126 | 81\n7 | 1 | 396 | 471\n8 | 0 | 81 | 471\n9 | 1 | 111 | 36\n[1mm]\n$x_{\\text{yangi}}=x\\cdot power\\md645$; \\ $471\\cdot111\\md645=36$.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M12-S13",
+      "segment_id": "M12-SEG-07",
+      "image": "presentations/slides/M12-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Tasvirlash va algoritmlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Modulli darajaga ko'tarish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 14,
+      "student_frame": null,
+      "id": "M12-S14",
+      "segment_id": "M12-SEG-08",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Modulli darajaga ko'tarish"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 15,
+      "student_frame": null,
+      "id": "M12-S15",
+      "segment_id": "M12-SEG-08",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Tub sonlar",
+      "video_frame": 16,
+      "student_frame": 13,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nTub sonlar",
+      "id": "M12-S16",
+      "segment_id": "M12-SEG-09",
+      "image": "presentations/slides/M12-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tub va murakkab sonlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — 1-TA'RIF",
+          "label": "— 1-TA'RIF",
+          "appears_at_step": 1,
+          "text": "$p>1$ butun son faqat $1$ va $p$ musbat bo'luvchilarga ega bo'lsa, u tub son deyiladi. Tub bo'lmagan $n>1$ son — murakkab son. \\ ($1$ — na tub, na murakkab!)"
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-TEOREMA (ARIFMETIKANING ASOSIY TEOREMASI)",
+          "label": "— 1-TEOREMA (ARIFMETIKANING ASOSIY TEOREMASI)",
+          "appears_at_step": 1,
+          "text": "Har bir $n>1$ butun son yoki tub, yoki tub sonlar ko'paytmasi sifatida yagona usulda (ko'paytuvchilar tartibigacha) yoziladi:\n\\ $n=p_1^{e_1}p_2^{e_2}\\cdots p_s^{e_s}$ \\ (kanonik yoyilma)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 2-MISOL",
+          "label": "— 2-MISOL",
+          "appears_at_step": 1,
+          "text": "$100=2^2\\cdot5^2$, $641=641$ (tub), $999=3^3\\cdot37$, $1024=2^{10}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$p>1$ butun son faqat $1$ va $p$ musbat bo'luvchilarga ega bo'lsa, u tub son deyiladi. Tub bo'lmagan $n>1$ son — murakkab son. \\ ($1$ — na tub, na murakkab!)\nHar bir $n>1$ butun son yoki tub, yoki tub sonlar ko'paytmasi sifatida yagona usulda (ko'paytuvchilar tartibigacha) yoziladi:\n\\ $n=p_1^{e_1}p_2^{e_2}\\cdots p_s^{e_s}$ \\ (kanonik yoyilma).\n$100=2^2\\cdot5^2$, $641=641$ (tub), $999=3^3\\cdot37$, $1024=2^{10}$.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M12-S17",
+      "segment_id": "M12-SEG-09",
+      "image": "presentations/slides/M12-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Sinov bo'lishi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 2-TEOREMA",
+          "label": "— 2-TEOREMA",
+          "appears_at_step": 1,
+          "text": "Agar $n$ murakkab bo'lsa, u $\\sqrt n$ dan oshmaydigan tub bo'luvchiga ega."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM — ISBOT G'OYASI",
+          "label": "— ISBOT G'OYASI",
+          "appears_at_step": 1,
+          "text": "$n=ab$, $1<a\\le b$. Agar $a>\\sqrt n$ bo'lsa, $ab>\\sqrt n\\cdot\\sqrt n=n$ — ziddiyat. Demak $a\\le\\sqrt n$, va $a$ ning istalgan tub bo'luvchisi ham $\\le\\sqrt n$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Tublikni tekshirish uchun faqat $p\\le\\sqrt n$ tub sonlarga bo'lib ko'rish yetarli."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 3-MISOL",
+          "label": "— 3-MISOL",
+          "appears_at_step": 1,
+          "text": "101 tubmi? \\ $\\sqrt{101}<11$: \\ $2,3,5,7\\nmid101$ $\\Rightarrow$ tub."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 4-MISOL",
+          "label": "— 4-MISOL",
+          "appears_at_step": 1,
+          "text": "$7007$ ning kanonik yoyilmasi:\n$7007=7\\cdot1001$, \\ $1001=7\\cdot143$, \\ $143=11\\cdot13$\n$\\Rightarrow$ \\ $7007=\\hl{7^2\\cdot11\\cdot13}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Agar $n$ murakkab bo'lsa, u $\\sqrt n$ dan oshmaydigan tub bo'luvchiga ega.\n$n=ab$, $1<a\\le b$. Agar $a>\\sqrt n$ bo'lsa, $ab>\\sqrt n\\cdot\\sqrt n=n$ — ziddiyat. Demak $a\\le\\sqrt n$, va $a$ ning istalgan tub bo'luvchisi ham $\\le\\sqrt n$.\nTublikni tekshirish uchun faqat $p\\le\\sqrt n$ tub sonlarga bo'lib ko'rish yetarli.\n101 tubmi? \\ $\\sqrt{101}<11$: \\ $2,3,5,7\\nmid101$ $\\Rightarrow$ tub.\n$7007$ ning kanonik yoyilmasi:\n$7007=7\\cdot1001$, \\ $1001=7\\cdot143$, \\ $143=11\\cdot13$\n$\\Rightarrow$ \\ $7007=\\hl{7^2\\cdot11\\cdot13}$.",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M12-S18",
+      "segment_id": "M12-SEG-10",
+      "image": "presentations/slides/M12-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Eratosfen g'alviri",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n[1mm]\n1–50 orasidagi 15 ta tub son (rangli)\n1. $2,\\dots,n$ ni yozing.\n2. Eng kichik o'chirilmagan $p$ — tub.\n3. $p$ ning $p^2$ dan boshlab barcha karralilarini o'chiring.\n4. $p^2>n$ bo'lguncha takrorlang.\n[portret: Eratosfen\n(rasm)]\nEratosfen (mil. avv. 276–194)",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M12-S19",
+      "segment_id": "M12-SEG-11",
+      "image": "presentations/slides/M12-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tub sonlar cheksiz ko'p",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 3-TEOREMA (YEVKLID)",
+          "label": "— 3-TEOREMA (YEVKLID)",
+          "appears_at_step": 1,
+          "text": "Tub sonlar cheksiz ko'p."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM — ISBOT",
+          "label": "— ISBOT",
+          "appears_at_step": 1,
+          "text": "Faraz: faqat $p_1,\\dots,p_n$ tub sonlar bor. $Q=p_1p_2\\cdots p_n+1$ ni qaraymiz. $Q$ ning tub bo'luvchisi $p_j$ bo'lsa, $p_j\\mid Q-p_1\\cdots p_n=1$ — ziddiyat. $\\square$"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$Q$ ning o'zi tub bo'lishi shart emas: $2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13+1=30031=59\\cdot509$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — MERSENN SONLARI $2^p-1$",
+          "label": "— MERSENN SONLARI $2^p-1$",
+          "appears_at_step": 1,
+          "text": "$2^2-1=3$, $2^3-1=7$, $2^5-1=31$, $2^7-1=127$ — tub;\n$2^{11}-1=2047=23\\cdot89$ — murakkab."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Eng katta ma'lum tub sonlar — Mersenn sonlari (GIMPS loyihasi, o'n millionlab xonali)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Tub sonlar cheksiz ko'p.\nFaraz: faqat $p_1,\\dots,p_n$ tub sonlar bor. $Q=p_1p_2\\cdots p_n+1$ ni qaraymiz. $Q$ ning tub bo'luvchisi $p_j$ bo'lsa, $p_j\\mid Q-p_1\\cdots p_n=1$ — ziddiyat. $\\square$\n$Q$ ning o'zi tub bo'lishi shart emas: $2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13+1=30031=59\\cdot509$.\n$2^2-1=3$, $2^3-1=7$, $2^5-1=31$, $2^7-1=127$ — tub;\n$2^{11}-1=2047=23\\cdot89$ — murakkab.\n[portret: M. Mersenn\n(rasm)]\nMarin Mersenn (1588–1648)\nEng katta ma'lum tub sonlar — Mersenn sonlari (GIMPS loyihasi, o'n millionlab xonali).",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M12-S20",
+      "segment_id": "M12-SEG-12",
+      "image": "presentations/slides/M12-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tub sonlarning taqsimlanishi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 4-TEOREMA (TUB SONLAR HAQIDAGI TEOREMA)",
+          "label": "— 4-TEOREMA (TUB SONLAR HAQIDAGI TEOREMA)",
+          "appears_at_step": 1,
+          "text": "$\\pi(x)$ — $x$ dan oshmaydigan tub sonlar soni. U holda $\\displaystyle\\lim_{x\\to\\infty}\\frac{\\pi(x)}{x/\\ln x}=1$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "1896-yilda Adamar va de la Valle-Pussen isbotlagan.\nNatija: $n$ atrofidagi tasodifiy son taxminan $1/\\ln n$ ehtimol bilan tub. 300 xonali tub sonni topish uchun o'rtacha $\\approx 700$ ta sonni tekshirish yetarli."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\pi(x)$ — $x$ dan oshmaydigan tub sonlar soni. U holda $\\displaystyle\\lim_{x\\to\\infty}\\frac{\\pi(x)}{x/\\ln x}=1$.\n$x$ | $\\pi(x)$ | $x/\\ln x$ | nisbat\n$10^3$ | 168 | 144,8 | 1,161\n$10^6$ | 78\\,498 | 72\\,382,4 | 1,084\n$10^{10}$ | 455\\,052\\,512 | 434\\,294\\,481,9 | 1,048\n1896-yilda Adamar va de la Valle-Pussen isbotlagan.\nNatija: $n$ atrofidagi tasodifiy son taxminan $1/\\ln n$ ehtimol bilan tub. 300 xonali tub sonni topish uchun o'rtacha $\\approx 700$ ta sonni tekshirish yetarli.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M12-S21",
+      "segment_id": "M12-SEG-13",
+      "image": "presentations/slides/M12-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Farazlar va ochiq muammolar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 6-MISOL",
+          "label": "— 6-MISOL",
+          "appears_at_step": 1,
+          "text": "$f(n)=n^2-n+41$: \\ $f(1)=41$, $f(2)=43$, , $f(40)=1601$ — hammasi tub!\nLekin $f(41)=41^2=1681$ — murakkab. Bir nechta misol faraz isboti emas!"
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — GOLDBAX FARAZI (1742)",
+          "label": "— GOLDBAX FARAZI (1742)",
+          "appears_at_step": 1,
+          "text": "Har bir juft $n>2$ — ikki tub son yig'indisi: $4=2+2$, $10=7+3$, $28=23+5$. \\ $4\\cdot10^{18}$ gacha tekshirilgan, isbot yo'q."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — EGIZAK TUB SONLAR FARAZI",
+          "label": "— EGIZAK TUB SONLAR FARAZI",
+          "appears_at_step": 1,
+          "text": "$p$ va $p+2$ ikkalasi tub bo'lgan juftliklar ($3,5$; $11,13$; $17,19$) cheksiz ko'pmi? Chjan (2013): orasi $<7\\cdot10^7$ bo'lgan juftliklar cheksiz ko'p; hozir — $\\le246$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$n^2+1$ ko'rinishidagi tub sonlar cheksiz ko'pmi? Bu ham ochiq muammo. Tao va Grin (2004): tub sonlar orasida istalgan uzunlikdagi arifmetik progressiyalar bor."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f(n)=n^2-n+41$: \\ $f(1)=41$, $f(2)=43$, , $f(40)=1601$ — hammasi tub!\nLekin $f(41)=41^2=1681$ — murakkab. Bir nechta misol faraz isboti emas!\nHar bir juft $n>2$ — ikki tub son yig'indisi: $4=2+2$, $10=7+3$, $28=23+5$. \\ $4\\cdot10^{18}$ gacha tekshirilgan, isbot yo'q.\n$p$ va $p+2$ ikkalasi tub bo'lgan juftliklar ($3,5$; $11,13$; $17,19$) cheksiz ko'pmi? Chjan (2013): orasi $<7\\cdot10^7$ bo'lgan juftliklar cheksiz ko'p; hozir — $\\le246$.\n[portret: K. Goldbax]\n[portret: Y. Chjan]\n[portret: T. Tao]\n[0.5mm]\nGoldbax Chjan Tao\n$n^2+1$ ko'rinishidagi tub sonlar cheksiz ko'pmi? Bu ham ochiq muammo. Tao va Grin (2004): tub sonlar orasida istalgan uzunlikdagi arifmetik progressiyalar bor.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M12-S22",
+      "segment_id": "M12-SEG-14",
+      "image": "presentations/slides/M12-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Tub sonlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M12-S23",
+      "segment_id": "M12-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Tub sonlar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 24,
+      "student_frame": null,
+      "id": "M12-S24",
+      "segment_id": "M12-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. EKUB, EKUK va Yevklid algoritmi",
+      "video_frame": 25,
+      "student_frame": 20,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nEKUB, EKUK va Yevklid algoritmi",
+      "id": "M12-S25",
+      "segment_id": "M12-SEG-16",
+      "image": "presentations/slides/M12-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Eng katta umumiy bo'luvchi va eng kichik umumiy karrali",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — 2–5-TA'RIFLAR",
+          "label": "— 2–5-TA'RIFLAR",
+          "appears_at_step": 1,
+          "text": "$\\gcd(a,b)=\\gcdd(a,b)$ — $a$ va $b$ ni bo'ladigan eng katta butun son. \\ $\\gcd(a,b)=1$ bo'lsa, $a$ va $b$ o'zaro tub.\n$\\operatorname{lcm}(a,b)=\\lcmm(a,b)$ — $a$ ga ham, $b$ ga ham bo'linadigan eng kichik musbat butun son."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KANONIK YOYILMA ORQALI",
+          "label": "— KANONIK YOYILMA ORQALI",
+          "appears_at_step": 1,
+          "text": "$a=\\prod p_i^{a_i}$, $b=\\prod p_i^{b_i}$ bo'lsa:\n$\\gcd(a,b)=\\prod p_i^{\\min(a_i,b_i)}$, $\\operatorname{lcm}(a,b)=\\prod p_i^{\\max(a_i,b_i)}$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 5-TEOREMA",
+          "label": "— 5-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$ab=\\gcd(a,b)\\cdot\\operatorname{lcm}(a,b)$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 14-, 15-MISOLLAR",
+          "label": "— 14-, 15-MISOLLAR",
+          "appears_at_step": 1,
+          "text": "$120=2^3\\cdot3\\cdot5$, \\ $500=2^2\\cdot5^3$:\n$\\gcd=2^2\\cdot3^0\\cdot5^1=\\hl{20}$.\n[1mm]\n$\\operatorname{lcm}(2^33^57^2,\\ 2^43^3)=\\hl{2^4\\,3^5\\,7^2}$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Katta sonlarni tub ko'paytuvchilarga ajratish juda qiyin — shuning uchun bizga Yevklid algoritmi kerak."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\gcd(a,b)=\\gcdd(a,b)$ — $a$ va $b$ ni bo'ladigan eng katta butun son. \\ $\\gcd(a,b)=1$ bo'lsa, $a$ va $b$ o'zaro tub.\n$\\operatorname{lcm}(a,b)=\\lcmm(a,b)$ — $a$ ga ham, $b$ ga ham bo'linadigan eng kichik musbat butun son.\n$a=\\prod p_i^{a_i}$, $b=\\prod p_i^{b_i}$ bo'lsa:\n$\\gcd(a,b)=\\prod p_i^{\\min(a_i,b_i)}$, $\\operatorname{lcm}(a,b)=\\prod p_i^{\\max(a_i,b_i)}$.\n$ab=\\gcd(a,b)\\cdot\\operatorname{lcm}(a,b)$.\n$120=2^3\\cdot3\\cdot5$, \\ $500=2^2\\cdot5^3$:\n$\\gcd=2^2\\cdot3^0\\cdot5^1=\\hl{20}$.\n[1mm]\n$\\operatorname{lcm}(2^33^57^2,\\ 2^43^3)=\\hl{2^4\\,3^5\\,7^2}$.\nKatta sonlarni tub ko'paytuvchilarga ajratish juda qiyin — shuning uchun bizga Yevklid algoritmi kerak.",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M12-S26",
+      "segment_id": "M12-SEG-16",
+      "image": "presentations/slides/M12-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Yevklid algoritmi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-LEMMA",
+          "label": "— 1-LEMMA",
+          "appears_at_step": 1,
+          "text": "$a=bq+r$ bo'lsa, $\\gcd(a,b)=\\gcd(b,r)$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Lame teoremasi: bo'lishlar soni $O(\\log b)$. Eng yomon hol — qo'shni Fibonachchi sonlari."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 16-MISOL",
+          "label": "— 16-MISOL",
+          "appears_at_step": 1,
+          "text": "$\\gcd(414,\\,662)$ = ?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "Oxirgi noldan farqli qoldiq: \\ $\\gcd(414,662)=\\hl{2}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a=bq+r$ bo'lsa, $\\gcd(a,b)=\\gcd(b,r)$.\nprocedure gcd($a,b$: musbat butun)\n$x:=a$; \\ $y:=b$\nwhile $y\\ne0$\n$r:=x\\md y$; \\ $x:=y$; \\ $y:=r$\nreturn $x$\nLame teoremasi: bo'lishlar soni $O(\\log b)$. Eng yomon hol — qo'shni Fibonachchi sonlari.\n[portret: Yevklid]\nYevklid\n(mil. avv. 325–265)\n$\\gcd(414,\\,662)$ = ?\n662 | =4141+248\n414 | =2481+166\n248 | =1661+82\n166 | =822+2\n82 | =241+0\nOxirgi noldan farqli qoldiq: \\ $\\gcd(414,662)=\\hl{2}$.",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M12-S27",
+      "segment_id": "M12-SEG-17",
+      "image": "presentations/slides/M12-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bezu ayniyati",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 6-TEOREMA (BEZU)",
+          "label": "— 6-TEOREMA (BEZU)",
+          "appears_at_step": 1,
+          "text": "$a$, $b$ musbat butun sonlar bo'lsa, shunday $s,t\\in\\mathbf Z$ mavjudki, \\ $\\gcd(a,b)=sa+tb$. \\ $s$, $t$ — Bezu koeffitsiyentlari."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 17-MISOL: ORQAGA HISOBLASH",
+          "label": "— 17-MISOL: ORQAGA HISOBLASH",
+          "appears_at_step": 1,
+          "text": "$252=1\\cdot198+54$; \\ $198=3\\cdot54+36$;\n$54=1\\cdot36+18$; \\ $36=2\\cdot18$.\n[1mm]\n$18=54-36=54-(198-3\\cdot54)$\n$18$$=4\\cdot54-198=4(252-198)-198$\n$18$$=\\hl{4\\cdot252-5\\cdot198}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 18-MISOL: KENGAYTIRILGAN ALGORITM",
+          "label": "— 18-MISOL: KENGAYTIRILGAN ALGORITM",
+          "appears_at_step": 1,
+          "text": "$s_j=s_{j-2}-q_{j-1}s_{j-1}$, \\ $t_j=t_{j-2}-q_{j-1}t_{j-1}$.\n[1mm]\n$j$ | $r_j$ | $q_{j+1}$ | $s_j$ | $t_j$\n0 | 252 | 1 | 1 | 0\n1 | 198 | 3 | 0 | 1\n2 | 54 | 1 | 1 | $-1$\n3 | 36 | 2 | $-3$ | 4\n4 | 18 | | 4 | -5"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a$, $b$ musbat butun sonlar bo'lsa, shunday $s,t\\in\\mathbf Z$ mavjudki, \\ $\\gcd(a,b)=sa+tb$. \\ $s$, $t$ — Bezu koeffitsiyentlari.\n[portret: E. Bezu]\n[-0.5mm]\nE. Bezu (1730–1783)\n$252=1\\cdot198+54$; \\ $198=3\\cdot54+36$;\n$54=1\\cdot36+18$; \\ $36=2\\cdot18$.\n[1mm]\n$18=54-36=54-(198-3\\cdot54)$\n$18$$=4\\cdot54-198=4(252-198)-198$\n$18$$=\\hl{4\\cdot252-5\\cdot198}$.\n$s_j=s_{j-2}-q_{j-1}s_{j-1}$, \\ $t_j=t_{j-2}-q_{j-1}t_{j-1}$.\n[1mm]\n$j$ | $r_j$ | $q_{j+1}$ | $s_j$ | $t_j$\n0 | 252 | 1 | 1 | 0\n1 | 198 | 3 | 0 | 1\n2 | 54 | 1 | 1 | $-1$\n3 | 36 | 2 | $-3$ | 4\n4 | 18 | | 4 | -5",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M12-S28",
+      "segment_id": "M12-SEG-18",
+      "image": "presentations/slides/M12-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bezu ayniyatining natijalari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 2-LEMMA",
+          "label": "— 2-LEMMA",
+          "appears_at_step": 1,
+          "text": "$\\gcd(a,b)=1$ va $a\\mid bc$ bo'lsa, $a\\mid c$."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM — ISBOT",
+          "label": "— ISBOT",
+          "appears_at_step": 1,
+          "text": "$1=sa+tb$ $\\Rightarrow$ $c=sac+tbc$. \\ $a\\mid sac$ va $a\\mid tbc$ $\\Rightarrow$ $a\\mid c$. $\\square$"
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 3-LEMMA",
+          "label": "— 3-LEMMA",
+          "appears_at_step": 1,
+          "text": "$p$ tub va $p\\mid a_1a_2\\cdots a_n$ bo'lsa, qaysidir $i$ uchun $p\\mid a_i$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "3-lemmadan — kanonik yoyilmaning yagonaligi kelib chiqadi."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 7-TEOREMA",
+          "label": "— 7-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$ac\\equiv bc\\pmod m$ va $\\gcd(c,m)=1$ bo'lsa, $a\\equiv b\\pmod m$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 19-MISOL",
+          "label": "— 19-MISOL",
+          "appears_at_step": 1,
+          "text": "$14\\equiv8\\pmod6$, lekin $7\\not\\equiv4\\pmod6$ — chunki $\\gcd(2,6)=2\\ne1$.\n[1mm]\n$21\\equiv 6\\pmod5$ va $\\gcd(3,5)=1$ $\\Rightarrow$ $7\\equiv2\\pmod5$"
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Endi 11-mavzudagi „bo'lish taqiqi”ning aniq chegarasi ma'lum: modul bilan o'zaro tub songa bo'lish mumkin."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\gcd(a,b)=1$ va $a\\mid bc$ bo'lsa, $a\\mid c$.\n$1=sa+tb$ $\\Rightarrow$ $c=sac+tbc$. \\ $a\\mid sac$ va $a\\mid tbc$ $\\Rightarrow$ $a\\mid c$. $\\square$\n$p$ tub va $p\\mid a_1a_2\\cdots a_n$ bo'lsa, qaysidir $i$ uchun $p\\mid a_i$.\n3-lemmadan — kanonik yoyilmaning yagonaligi kelib chiqadi.\n$ac\\equiv bc\\pmod m$ va $\\gcd(c,m)=1$ bo'lsa, $a\\equiv b\\pmod m$.\n$14\\equiv8\\pmod6$, lekin $7\\not\\equiv4\\pmod6$ — chunki $\\gcd(2,6)=2\\ne1$.\n[1mm]\n$21\\equiv 6\\pmod5$ va $\\gcd(3,5)=1$ $\\Rightarrow$ $7\\equiv2\\pmod5$\nEndi 11-mavzudagi „bo'lish taqiqi”ning aniq chegarasi ma'lum: modul bilan o'zaro tub songa bo'lish mumkin.",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M12-S29",
+      "segment_id": "M12-SEG-19",
+      "image": "presentations/slides/M12-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. EKUB, EKUK va Bezu",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 30,
+      "student_frame": null,
+      "id": "M12-S30",
+      "segment_id": "M12-SEG-20",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "EKUB, EKUK va Yevklid algoritmi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 31,
+      "student_frame": null,
+      "id": "M12-S31",
+      "segment_id": "M12-SEG-20",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "6-QISM. Xulosa",
+      "video_frame": 32,
+      "student_frame": 25,
+      "video_only": false,
+      "section": {
+        "number": 6,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "6-QISM\nXulosa",
+      "id": "M12-S32",
+      "segment_id": "M12-SEG-21",
+      "image": "presentations/slides/M12-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• $n=(a_k\\dots a_0)_b$; o'tkazish — ketma-ket $\\md b$, $\\dv b$;\n• qo'shish $O(n)$, ko'paytirish $O(n^2)$ bit amali;\n• $b^n\\md m$ — kvadratga ko'tarish va har qadamda $\\md m$;\n• kanonik yoyilma yagona; sinov bo'lishi $\\le\\sqrt n$;\n• $\\gcd(a,b)=\\gcd(b,a\\md b)$; \\ $ab=\\gcd\\cdot\\operatorname{lcm}$;\n• Bezu: $\\gcd(a,b)=sa+tb$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZU",
+          "label": "— KEYINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Chiziqli taqqoslamalarni yechish, modul bo'yicha teskari element, Xitoy qoldiqlar teoremasi, Ferma kichik teoremasi va RSA."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'YLAB KO'RING",
+          "label": "— O'YLAB KO'RING",
+          "appears_at_step": 1,
+          "text": "Nima uchun $\\gcd(a,m)=1$ bo'lsa, Bezu ayniyatidagi $s$ soni $a$ ning $m$ modul bo'yicha teskarisi bo'ladi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $n=(a_k\\dots a_0)_b$; o'tkazish — ketma-ket $\\md b$, $\\dv b$;\n• qo'shish $O(n)$, ko'paytirish $O(n^2)$ bit amali;\n• $b^n\\md m$ — kvadratga ko'tarish va har qadamda $\\md m$;\n• kanonik yoyilma yagona; sinov bo'lishi $\\le\\sqrt n$;\n• $\\gcd(a,b)=\\gcd(b,a\\md b)$; \\ $ab=\\gcd\\cdot\\operatorname{lcm}$;\n• Bezu: $\\gcd(a,b)=sa+tb$.\nChiziqli taqqoslamalarni yechish, modul bo'yicha teskari element, Xitoy qoldiqlar teoremasi, Ferma kichik teoremasi va RSA.\nNima uchun $\\gcd(a,m)=1$ bo'lsa, Bezu ayniyatidagi $s$ soni $a$ ning $m$ modul bo'yicha teskarisi bo'ladi?",
+      "video_frame": 33,
+      "student_frame": 26,
+      "id": "M12-S33",
+      "segment_id": "M12-SEG-21",
+      "image": "presentations/slides/M12-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $(1\\,1011)_2$, $(ABBA)_{16}$, $(7777)_8$ ni o'nlik asosda yozing.\n• $1001$ ni ikkilik, sakkizlik va o'n oltilik asoslarda yozing.\n• $7^{644}\\md 645$ ni 5-algoritm bilan hisoblang.\n• $899$, $1001$, $9973$ tubmi?\nenumi4\n• $10!$ ning kanonik yoyilmasini toping.\n• $\\gcd(1529,14039)$ ni Yevklid algoritmi bilan toping.\n• $\\gcd(1001,100001)$ ni $s\\cdot1001+t\\cdot100001$ ko'rinishida yozing.\n• $\\gcd(a,b)=1$ bo'lsa, $\\gcd(a+b,a-b)\\in\\{1,2\\}$ ekanini isbotlang.",
+      "video_frame": 34,
+      "student_frame": 27,
+      "id": "M12-S34",
+      "segment_id": "M12-SEG-21",
+      "image": "presentations/slides/M12-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 35,
+      "student_frame": null,
+      "id": "M12-S35",
+      "segment_id": "M12-SEG-21",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": []
+}
