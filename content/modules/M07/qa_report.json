@@ -1,6 +1,6 @@
 {
   "module": "M07",
-  "generated": "2026-12-12T04:28:18+00:00",
+  "generated": "2026-12-12T06:35:38+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
@@ -1244,10 +1244,6 @@
     "M07-ML-28: no lecture text for this segment (slide-only content)"
   ],
   "missing_content": [
-    {
-      "what": "lecture_pdf",
-      "impact": ""
-    },
     {
       "what": "slides_pdf",
       "impact": "slayd rasmlari (presentations/slides) yaratilmadi; mikrodarsda slayd matni ko'rsatiladi"

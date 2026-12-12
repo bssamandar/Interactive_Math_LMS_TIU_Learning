@@ -13,7 +13,7 @@ dialect: logic              # formula items use propositional logic; numbers and
 
 sources:
   lecture_tex: "7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.tex"
-  lecture_pdf: null
+  lecture_pdf: "7-mavzu_Isbotlash_usullari_va_induksiya_tahrirlangan.pdf"   # received 2026-12-12 (47 pages)
   slides_tex: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.tex"
   slides_text: "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf.txt"   # text layer of the video PDF (45 frames)
   slides_pdf: null          # NOT RECEIVED — slide images pending (math_notes M07-GAP-01)
