@@ -236,6 +236,10 @@
         const parts = [table('nb', ['j', 'x', '=', 'y · q + r'], E.rows.map((r, j) => ({ cls: r.r === 0 ? 'last' : '', cells: [j, r.x, '=', td(`${r.y} · ${r.q} + ${r.r}`, r.r === 0 ? '' : 'hl')] }))),
           h('div', { class: 'verdict ok' }, `gcd(${a}, ${b}) = ${E.value} — oxirgi noldan farqli qoldiq; ${E.divisions} ta bo‘lish.`),
           h('div', { class: 'hint' }, 'Har qadamda gcd(x, y) = gcd(y, x mod y) (1-lemma). Lame teoremasi: bo‘lishlar soni O(log b), eng yomon hol — qo‘shni Fibonachchi sonlari.')];
+        if (cfg.lame) {
+          const lo = Math.min(Math.abs(a), Math.abs(b)), k = String(lo).length;
+          if (lo > 0) parts.push(h('div', { class: 'verdict ok' }, `Lame teoremasi (13-mavzu): kichik son ${lo} — ${k} xonali, demak bo‘lishlar soni ≤ 5 · ${k} = ${5 * k}; aslida ${E.divisions} ta.`));
+        }
         if (ext) {
           const Z = N.bezout(aIn.value, bIn.value);
           parts.push(table('nb', ['j', 'rⱼ', 'qⱼ₊₁', 'sⱼ', 'tⱼ'], Z.rows.map((r) => ({ cells: [r.j, r.r, r.q == null ? '' : r.q, neg(r.s), neg(r.t)] }))),

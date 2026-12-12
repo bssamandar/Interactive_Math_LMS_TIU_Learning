@@ -18,9 +18,10 @@ from . import algos as AL
 from . import growth as GR
 from . import modarith as MA
 from . import ntheory as NT
+from . import recursion as RC
 
-# mod*/nt* check kinds: the same shapes, dispatched to modarith (module 11) or ntheory (module 12)
-_RUN = {"mod": MA.run, "nt": NT.run}
+# mod*/nt*/rc* check kinds: the same shapes, dispatched to modarith (module 11), ntheory (module 12) or recursion (module 13)
+_RUN = {"mod": MA.run, "nt": NT.run, "rc": RC.run}
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -186,7 +187,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                         chk = {**chk, "list": list(range(1, int(chk["list_range"]) + 1))}
                     v = AL.run(chk["algo"], chk)[chk["field"]]
                     val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
-                elif chk["kind"] in ("mod", "nt"):
+                elif chk["kind"] in ("mod", "nt", "rc"):
                     # chk: fn (divmod|trunc|…, see modarith.run; to_base|modexp|gcd|…, see ntheory.run), its inputs, field
                     v = _RUN[chk["kind"]](chk["fn"], chk)[chk.get("field", "value")]
                     if isinstance(v, bool):
@@ -241,7 +242,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = AL.run(chk["algo"], chk)[chk["field"]] == chk["equals"]
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine {chk['field']} = {AL.run(chk['algo'], chk)[chk['field']]}")
-            elif chk and chk["kind"] in ("mod_claim", "nt_claim"):
+            elif chk and chk["kind"] in ("mod_claim", "nt_claim", "rc_claim"):
                 v = _RUN[chk["kind"][:-6]](chk["fn"], chk)[chk.get("field", "value")]
                 got = (v == chk["equals"]) if "equals" in chk else bool(v)
                 if got != bool(ex["answer"]):
@@ -273,6 +274,15 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     want = cats[0] if _num_claim(it["claim"], {**chk, **{k: it[k] for k in ("env", "var", "from", "to") if k in it}}) else cats[1]
                     if it["answer"] != want:
                         errs.append(f"classify: engine says {want!r} for {it['claim']}")
+            elif chk and chk["kind"] == "rc_items":
+                # items carry the inputs of chk.fn (recursion.run; e.g. text for wff); categories [true, false]
+                for it in ex["items"]:
+                    c = {**chk, **{k: v for k, v in it.items() if k not in ("text", "answer")}}
+                    v = RC.run(chk["fn"], c)[chk.get("field", "value")]
+                    got = (v == chk["equals"]) if "equals" in chk else bool(v)
+                    want = cats[0] if got else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it.get('formula', it)}")
             elif chk and chk["kind"] == "set_claims":
                 for it in ex["items"]:
                     got = ST.value(it["claim"], it.get("env", chk.get("env")))
@@ -383,13 +393,56 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             if "answer" in ex and ex["answer"].replace(" ", "").replace("*", "·") != f["text"]:
                 errs.append(f"factor_input: authored {ex['answer']} != engine {f['text']}")
             key = {"n": int(ex["n"]), "factors": f["factors"], "answer": f["text"]}
+        elif t == "list_input":
+            # a list of integers typed as "1, 2, 3" (order matters); a check (kind rc|nt|mod) must agree
+            want = [int(x) for x in ex["answer"]]
+            chk = ex.get("check")
+            if chk and chk["kind"] == "rec_seq":
+                # terms a_from … a_to of a recurrence (rule in p = a(n−1), q = a(n−2), n; funcs.sequence)
+                st = int(chk.get("start", 0))
+                seq = FN.sequence(chk["rule"], chk["init"], st, int(chk["to"]) - st + 1)
+                got = [int(x) if x.denominator == 1 else str(x) for x in seq[int(chk["from"]) - st:]]
+                if got != want:
+                    errs.append(f"list_input: authored {want} != engine {got}")
+            elif chk:
+                got = _RUN[chk["kind"]](chk["fn"], chk)[chk.get("field", "value")]
+                if "slice" in chk:
+                    got = got[int(chk["slice"][0]):int(chk["slice"][1])]
+                if got != want:
+                    errs.append(f"list_input: authored {want} != engine {got}")
+            key = {"answer": want}
+        elif t == "tree_input":
+            # a full binary tree typed as "." / "(T1 T2)"; it must have the properties in ex.require
+            # (n, h, leaves, internal); ex.example is an authored solution checked by the engine
+            req = {k: int(v) for k, v in ex["require"].items()}
+            if not req or set(req) - {"n", "h", "leaves", "internal"}:
+                errs.append("tree_input: require uses n, h, leaves, internal")
+            got = RC.tree(ex["example"])
+            if any(got[k] != v for k, v in req.items()):
+                errs.append(f"tree_input: example {ex['example']} gives {got}, required {req}")
+            key = {"require": req, "example": ex["example"]}
+        elif t == "wff_input":
+            # a well-formed formula (kind prop|arith) with the properties in ex.require
+            # (steps, depth, left, uses: symbols that must occur); ex.example is checked by the engine
+            kind = ex.get("kind", "prop")
+            req = dict(ex["require"])
+            got = RC.wff(ex["example"], kind)
+            if not got["wff"]:
+                errs.append(f"wff_input: example {ex['example']} is not well formed: {got['error']}")
+            for k, v in req.items():
+                if k == "uses":
+                    if any(u not in ex["example"] for u in v):
+                        errs.append(f"wff_input: example lacks {v}")
+                elif got.get(k) != v:
+                    errs.append(f"wff_input: example {k} = {got.get(k)}, required {v}")
+            key = {"require": req, "kind": kind, "example": ex["example"]}
         elif t == "control_code":
             key = {"answer": ex["answer"]}
         elif t == "project":
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, NT.NTError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, NT.NTError, RC.RecError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -465,7 +518,7 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if o.get("value") == got]
         if truth != correct:
             errs.append(f"algo_options: engine {chk['field']} = {got}, keyed {correct}")
-    elif k in ("mod_options", "nt_options"):
+    elif k in ("mod_options", "nt_options", "rc_options"):
         # options carry `value` (number, list or bool); keyed = those equal to the engine's field.
         # With chk.per_option, each option carries its own inputs (merged over chk) and `value`.
         def _mget(c):

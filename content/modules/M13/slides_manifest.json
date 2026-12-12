@@ -1,0 +1,1506 @@
+{
+  "module": "M13",
+  "source": "13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 72,
+  "student_pages": 49,
+  "rendered_deck_pages": 72,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n13-Mavzu: Rekursiv ta'riflar\n[1mm]\nva rekursiv algoritmlar\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M13-S01",
+      "segment_id": "M13-SEG-01",
+      "image": "presentations/slides/M13-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M13-S02",
+      "segment_id": "M13-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "Matematik va kuchli induksiya; rekurrent munosabatlar; Yevklid algoritmi; $b^n\\md m$.\n[1mm]\nBugun: obyektni o'zi orqali ta'riflash va masalani o'zining kichikroq nusxasiga keltirib yechish."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Rekursiv ta'riflangan funksiyalar\n• Fibonachchi sonlari va Lame teoremasi\n• Rekursiv ta'riflangan to'plamlar: satrlar, formulalar, daraxtlar\n• Strukturaviy va umumlashgan induksiya\n• Rekursiv algoritmlar va ularning to'g'riligi\n• Rekursiya va iteratsiya\n• Qo'shib saralash (merge sort)\nMatematik va kuchli induksiya; rekurrent munosabatlar; Yevklid algoritmi; $b^n\\md m$.\n[1mm]\nBugun: obyektni o'zi orqali ta'riflash va masalani o'zining kichikroq nusxasiga keltirib yechish.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M13-S03",
+      "segment_id": "M13-SEG-01",
+      "image": "presentations/slides/M13-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun bu muhim?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• papkalar daraxti: papka ichida papka — rekursiv struktura;\n• JSON/XML hujjatlar, HTML DOM daraxti;\n• kompilyator ifodalarni to'g'ri tuzilgan formulalar grammatikasi bo'yicha tahlil qiladi;\n• Python sorted() va Java sort — qo'shib saralash g'oyasiga asoslangan."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qo'shnilaringizga „qatordagi o'rningiz qaysi?” degan savolni berish orqali auditoriyadagi o'z qatoringiz raqamini qanday bilasiz?\n[1mm]\nIshora: oldingi qatordagi odamdan so'rang"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• papkalar daraxti: papka ichida papka — rekursiv struktura;\n• JSON/XML hujjatlar, HTML DOM daraxti;\n• kompilyator ifodalarni to'g'ri tuzilgan formulalar grammatikasi bo'yicha tahlil qiladi;\n• Python sorted() va Java sort — qo'shib saralash g'oyasiga asoslangan.\nQo'shnilaringizga „qatordagi o'rningiz qaysi?” degan savolni berish orqali auditoriyadagi o'z qatoringiz raqamini qanday bilasiz?\n[1mm]\nIshora: oldingi qatordagi odamdan so'rang",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M13-S04",
+      "segment_id": "M13-SEG-01",
+      "image": "presentations/slides/M13-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Rekursiv ta'riflar",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nRekursiv ta'riflar",
+      "id": "M13-S05",
+      "segment_id": "M13-SEG-02",
+      "image": "presentations/slides/M13-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiya nima?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Obyektni o'zi orqali ta'riflash jarayoni rekursiya deyiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Obyektni o'zi orqali ta'riflash jarayoni rekursiya deyiladi.\nKetma-ketlik: $a_n=2^n$ oshkora, yoki rekursiv:\n$$a_0=1,\\qquad a_{n+1}=2a_n.$$\nRasm ham rekursiv qurilishi mumkin: asl rasm ustiga uning kichraytirilgan nusxalari qayta-qayta qo'yiladi.\n[width=0.85]13_1.png\nRekursiv ta'riflangan rasm",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M13-S06",
+      "segment_id": "M13-SEG-02",
+      "image": "presentations/slides/M13-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv ta'riflangan funksiyalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — REKURSIV (INDUKTIV) TA'RIF",
+          "label": "— REKURSIV (INDUKTIV) TA'RIF",
+          "appears_at_step": 1,
+          "text": "$f:\\mathbf N\\to\\R$ funksiya ikki qadamda ta'riflanadi:\n$f(0)$ qiymati beriladi;\n$f(n+1)$ ni $f(0),\\dots,f(n)$ orqali topish qoidasi beriladi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$f(0)=3$, \\ $f(n+1)=2f(n)+3$. $f(1),\\dots,f(4)$ ?\n[1mm]\n$f(1)=2\\cdot3+3=\\hm{9}$, \\ $f(2)=2\\cdot9+3=\\hm{21}$, \\ $f(3)=\\hm{45}$, \\ $f(4)=\\hm{93}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Rekursiv ta'riflangan funksiya yaxshi aniqlangan: har bir $n$ uchun qiymat yagona (induksiya prinsipi)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f:\\mathbf N\\to\\R$ funksiya ikki qadamda ta'riflanadi:\n$f(0)$ qiymati beriladi;\n$f(n+1)$ ni $f(0),\\dots,f(n)$ orqali topish qoidasi beriladi.\n$f(0)=3$, \\ $f(n+1)=2f(n)+3$. $f(1),\\dots,f(4)$ ?\n[1mm]\n$f(1)=2\\cdot3+3=\\hm{9}$, \\ $f(2)=2\\cdot9+3=\\hm{21}$, \\ $f(3)=\\hm{45}$, \\ $f(4)=\\hm{93}$.\nRekursiv ta'riflangan funksiya yaxshi aniqlangan: har bir $n$ uchun qiymat yagona (induksiya prinsipi).",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M13-S07",
+      "segment_id": "M13-SEG-02",
+      "image": "presentations/slides/M13-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Daraja va yig'indining rekursiv ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2 — $a^n$",
+          "label": "2 — $a^n$",
+          "appears_at_step": 1,
+          "text": "$a^0=1$;\n$a^{n+1}=a\\cdot a^n$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 3 — $\\sum$",
+          "label": "3 — $\\sum$",
+          "appears_at_step": 1,
+          "text": "$\\displaystyle\\sum_{k=0}^{0}a_k=a_0$;\n$\\displaystyle\\sum_{k=0}^{n+1}a_k=\\Big(\\sum_{k=0}^{n}a_k\\Big)+a_{n+1}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ba'zi ta'riflarda dastlabki $k$ ta qiymat beriladi, keyingisi oldingi $k$ tasi orqali topiladi. Bunday ta'rifning to'g'riligi kuchli induksiyadan kelib chiqadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a^0=1$;\n$a^{n+1}=a\\cdot a^n$.\n$\\displaystyle\\sum_{k=0}^{0}a_k=a_0$;\n$\\displaystyle\\sum_{k=0}^{n+1}a_k=\\Big(\\sum_{k=0}^{n}a_k\\Big)+a_{n+1}$.\nBa'zi ta'riflarda dastlabki $k$ ta qiymat beriladi, keyingisi oldingi $k$ tasi orqali topiladi. Bunday ta'rifning to'g'riligi kuchli induksiyadan kelib chiqadi.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M13-S08",
+      "segment_id": "M13-SEG-03",
+      "image": "presentations/slides/M13-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Fibonachchi sonlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f_0=0$, $f_1=1$, $f_n=f_{n-1}+f_{n-2}$ \\ ($n\\ge2$)."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Pizalik Leonardo (Fibonachchi) Liber Abaci kitobida Yevropani arab raqamlari bilan tanishtirgan; quyonlar masalasi ham shu kitobda."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f_0=0$, $f_1=1$, $f_n=f_{n-1}+f_{n-2}$ \\ ($n\\ge2$).\n$n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10\n$f_n$ | 0 | 1 | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55\nPizalik Leonardo (Fibonachchi) Liber Abaci kitobida Yevropani arab raqamlari bilan tanishtirgan; quyonlar masalasi ham shu kitobda.\n[portret: Fibonachchi]\nFibonachchi\n(1170–1250)",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M13-S09",
+      "segment_id": "M13-SEG-04",
+      "image": "presentations/slides/M13-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Fibonachchi sonlarining o'sishi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$n\\ge3$ uchun $f_n>\\alpha^{n-2}$, \\ $\\alpha=\\dfrac{1+\\sqrt5}{2}\\approx1{,}618$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Induktiv qadam $k\\ge4$ uchun ishlaydi — shuning uchun bazisda ikkita holat ($n=3$ va $n=4$) tekshiriladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n\\ge3$ uchun $f_n>\\alpha^{n-2}$, \\ $\\alpha=\\dfrac{1+\\sqrt5}{2}\\approx1{,}618$.\nIsbot (kuchli induksiya).\n$\\alpha<2=f_3$, \\ $\\alpha^2=\\frac{3+\\sqrt5}{2}<3=f_4$.\n[1mm]\n$\\alpha^2=\\alpha+1$ ($x^2-x-1=0$ ildizi), shuning uchun\n$$\\alpha^{k-1}=\\alpha^{k-2}+\\alpha^{k-3}<f_k+f_{k-1}=f_{k+1}.$$\nInduktiv qadam $k\\ge4$ uchun ishlaydi — shuning uchun bazisda ikkita holat ($n=3$ va $n=4$) tekshiriladi.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M13-S10",
+      "segment_id": "M13-SEG-04",
+      "image": "presentations/slides/M13-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Lame teoremasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 1 — LAME",
+          "label": "1 — LAME",
+          "appears_at_step": 1,
+          "text": "$a\\ge b>0$ bo'lsa, Yevklid algoritmi $\\gcd(a,b)$ ni topishda bajaradigan bo'lishlar soni $b$ ning o'nlik raqamlari sonining besh baravaridan oshmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a\\ge b>0$ bo'lsa, Yevklid algoritmi $\\gcd(a,b)$ ni topishda bajaradigan bo'lishlar soni $b$ ning o'nlik raqamlari sonining besh baravaridan oshmaydi.\nG'oya: $n$ ta bo'lish bajarilsa, $r_n\\ge f_2$, $r_{n-1}\\ge f_3$, , \\ $b\\ge f_{n+1}>\\alpha^{n-1}$.\n$\\log_{10}\\alpha\\approx0{,}209>1/5$ $\\Rightarrow$ $n-1<5\\log_{10}b<5k$ $\\Rightarrow$ $n\\le5k$.\n[1mm]\nNatija: bo'lishlar soni $\\le5(\\log_{10}b+1)=O(\\log b)$.\n[portret: Lame]\nGabriel Lame\n(1795–1870)",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M13-S11",
+      "segment_id": "M13-SEG-05",
+      "image": "presentations/slides/M13-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Rekursiv funksiyalar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 12,
+      "student_frame": null,
+      "id": "M13-S12",
+      "segment_id": "M13-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 13,
+      "student_frame": null,
+      "id": "M13-S13",
+      "segment_id": "M13-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv ta'riflangan to'plamlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "boshlang'ich elementlar ko'rsatiladi.\nmavjud elementlardan yangilarini hosil qilish qoidalari beriladi.\nIstisno qoidasi: to'plamda shu ikki qadam bilan hosil bo'lmagan element yo'q."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "$3\\in S$. $x,y\\in S\\Rightarrow x+y\\in S$.\n[1mm]\nElementlar: $3$; \\ $6$; \\ $9,\\ 12$; \\ Keyinroq isbotlaymiz: $S=\\{3,6,9,\\dots\\}$ — 3 ga karrali musbat sonlar."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "boshlang'ich elementlar ko'rsatiladi.\nmavjud elementlardan yangilarini hosil qilish qoidalari beriladi.\nIstisno qoidasi: to'plamda shu ikki qadam bilan hosil bo'lmagan element yo'q.\n$3\\in S$. $x,y\\in S\\Rightarrow x+y\\in S$.\n[1mm]\nElementlar: $3$; \\ $6$; \\ $9,\\ 12$; \\ Keyinroq isbotlaymiz: $S=\\{3,6,9,\\dots\\}$ — 3 ga karrali musbat sonlar.",
+      "video_frame": 14,
+      "student_frame": 11,
+      "id": "M13-S14",
+      "segment_id": "M13-SEG-07",
+      "image": "presentations/slides/M13-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Satrlar: $\\Sigma^*$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1 — SATRLAR",
+          "label": "1 — SATRLAR",
+          "appears_at_step": 1,
+          "text": "$\\lambda\\in\\Sigma^*$ (bo'sh satr).\n$w\\in\\Sigma^*$, $x\\in\\Sigma$ $\\Rightarrow$ $wx\\in\\Sigma^*$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 6",
+          "label": "6",
+          "appears_at_step": 1,
+          "text": "$\\Sigma=\\{0,1\\}$: \\ $\\lambda$; \\ $0,1$; \\ $00,01,10,11$;"
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 2 — KONKATENATSIYA",
+          "label": "2 — KONKATENATSIYA",
+          "appears_at_step": 1,
+          "text": "$w\\cdot\\lambda=w$.\n$w_1\\cdot(w_2x)=(w_1\\cdot w_2)x$.\nMasalan: $abra\\cdot cadabra=abracadabra$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 7 — UZUNLIK",
+          "label": "7 — UZUNLIK",
+          "appears_at_step": 1,
+          "text": "$l(\\lambda)=0$, $l(wx)=l(w)+1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\lambda\\in\\Sigma^*$ (bo'sh satr).\n$w\\in\\Sigma^*$, $x\\in\\Sigma$ $\\Rightarrow$ $wx\\in\\Sigma^*$.\n$\\Sigma=\\{0,1\\}$: \\ $\\lambda$; \\ $0,1$; \\ $00,01,10,11$;\n$w\\cdot\\lambda=w$.\n$w_1\\cdot(w_2x)=(w_1\\cdot w_2)x$.\nMasalan: $abra\\cdot cadabra=abracadabra$.\n$l(\\lambda)=0$, $l(wx)=l(w)+1$.",
+      "video_frame": 15,
+      "student_frame": 12,
+      "id": "M13-S15",
+      "segment_id": "M13-SEG-08",
+      "image": "presentations/slides/M13-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'g'ri tuzilgan formulalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 8 — MULOHAZALAR MANTIQI",
+          "label": "8 — MULOHAZALAR MANTIQI",
+          "appears_at_step": 1,
+          "text": "$\\mathbf T$, $\\mathbf F$, mulohaza o'zgaruvchilari.\n$E,F$ formulalar bo'lsa: $(\\neg E)$, $(E\\land F)$, $(E\\lor F)$, $(E\\to F)$, $(E\\leftrightarrow F)$.\n[1mm]\n$((p\\lor q)\\to(q\\land\\mathbf F))$\n$\\times$ $p\\neg\\land q$, \\ $pq\\land$"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 9 — ARIFMETIK IFODALAR",
+          "label": "9 — ARIFMETIK IFODALAR",
+          "appears_at_step": 1,
+          "text": "raqam yoki o'zgaruvchi.\n$(F+G)$, $(F-G)$, $(F*G)$, $(F/G)$, $(F\\uparrow G)$.\n[1mm]\n$(x-(3*y))$, \\ $(3/0)$ — sintaksis to'g'ri!\n$\\times$ $x\\,3\\,+$, \\ $*x/y$"
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Kompilyatorlarning sintaktik tahlilchisi aynan shunday rekursiv grammatikalarga tayanadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\mathbf T$, $\\mathbf F$, mulohaza o'zgaruvchilari.\n$E,F$ formulalar bo'lsa: $(\\neg E)$, $(E\\land F)$, $(E\\lor F)$, $(E\\to F)$, $(E\\leftrightarrow F)$.\n[1mm]\n$((p\\lor q)\\to(q\\land\\mathbf F))$\n$\\times$ $p\\neg\\land q$, \\ $pq\\land$\nraqam yoki o'zgaruvchi.\n$(F+G)$, $(F-G)$, $(F*G)$, $(F/G)$, $(F\\uparrow G)$.\n[1mm]\n$(x-(3*y))$, \\ $(3/0)$ — sintaksis to'g'ri!\n$\\times$ $x\\,3\\,+$, \\ $*x/y$\nKompilyatorlarning sintaktik tahlilchisi aynan shunday rekursiv grammatikalarga tayanadi.",
+      "video_frame": 16,
+      "student_frame": 13,
+      "id": "M13-S16",
+      "segment_id": "M13-SEG-09",
+      "image": "presentations/slides/M13-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ildizli daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "bitta $r$ uch — ildizli daraxt.\n$T_1,\\dots,T_n$ (ildizlari $r_1,\\dots,r_n$) kesishmaydigan ildizli daraxtlar bo'lsa, yangi $r$ ildizni har bir $r_i$ ga qirra bilan bog'lasak, yana ildizli daraxt hosil bo'ladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "bitta $r$ uch — ildizli daraxt.\n$T_1,\\dots,T_n$ (ildizlari $r_1,\\dots,r_n$) kesishmaydigan ildizli daraxtlar bo'lsa, yangi $r$ ildizni har bir $r_i$ ga qirra bilan bog'lasak, yana ildizli daraxt hosil bo'ladi.\n13_2u.png0.80.9446/Bazis,0.7618/1-qadam,0.441/2-qadam",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M13-S17",
+      "segment_id": "M13-SEG-10",
+      "image": "presentations/slides/M13-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kengaytirilgan binar daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "bo'sh to'plam — kengaytirilgan binar daraxt.\n$T_1,T_2$ kengaytirilgan binar daraxtlar bo'lsa, $r$ ildiz, chap qism-daraxt $T_1$ va o'ng qism-daraxt $T_2$ dan iborat $T_1\\cdot T_2$ ham shunday daraxt."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "bo'sh to'plam — kengaytirilgan binar daraxt.\n$T_1,T_2$ kengaytirilgan binar daraxtlar bo'lsa, $r$ ildiz, chap qism-daraxt $T_1$ va o'ng qism-daraxt $T_2$ dan iborat $T_1\\cdot T_2$ ham shunday daraxt.\nQism-daraxtlar bo'sh bo'lishi mumkin.\n13_3u.png0.9726/Bazis,0.8521/1-qadam,0.7317/2-qadam,0.5579/3-qadam",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M13-S18",
+      "segment_id": "M13-SEG-10",
+      "image": "presentations/slides/M13-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'la binar daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Rekursiv ta'riflar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "bitta $r$ uchdan iborat daraxt.\n$T_1,T_2$ to'la binar daraxtlar bo'lsa, $T_1\\cdot T_2$ ham to'la binar daraxt (qism-daraxtlar bo'sh emas)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "bitta $r$ uchdan iborat daraxt.\n$T_1,T_2$ to'la binar daraxtlar bo'lsa, $T_1\\cdot T_2$ ham to'la binar daraxt (qism-daraxtlar bo'sh emas).\n13_4u.png0.80.951/Bazis,0.7679/1-qadam,0.4402/2-qadam",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M13-S19",
+      "segment_id": "M13-SEG-10",
+      "image": "presentations/slides/M13-S19.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Strukturaviy induksiya",
+      "video_frame": 20,
+      "student_frame": 17,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nStrukturaviy induksiya",
+      "id": "M13-S20",
+      "segment_id": "M13-SEG-11",
+      "image": "presentations/slides/M13-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Strukturaviy induksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — PRINSIP",
+          "label": "— PRINSIP",
+          "appears_at_step": 1,
+          "text": "Rekursiv ta'riflangan to'plamning barcha elementlari uchun $P$ xossani isbotlash:\n$P$ bazis qadamidagi barcha elementlar uchun o'rinli;\n$P$ rekursiv qadamda ishlatilgan elementlar uchun o'rinli bo'lsa, yangi hosil bo'lgan element uchun ham o'rinli."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — NIMA UCHUN TO'G'RI?",
+          "label": "— NIMA UCHUN TO'G'RI?",
+          "appears_at_step": 2,
+          "text": "$Q(n)$: „rekursiv qadamni $\\le n$ marta qo'llab hosil bo'lgan barcha elementlar uchun $P$ o'rinli”. Bazis $\\Rightarrow Q(0)$, rekursiv qadam $\\Rightarrow Q(k)\\to Q(k+1)$. Oddiy induksiya!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Rekursiv ta'riflangan to'plamning barcha elementlari uchun $P$ xossani isbotlash:\n$P$ bazis qadamidagi barcha elementlar uchun o'rinli;\n$P$ rekursiv qadamda ishlatilgan elementlar uchun o'rinli bo'lsa, yangi hosil bo'lgan element uchun ham o'rinli.\n$Q(n)$: „rekursiv qadamni $\\le n$ marta qo'llab hosil bo'lgan barcha elementlar uchun $P$ o'rinli”. Bazis $\\Rightarrow Q(0)$, rekursiv qadam $\\Rightarrow Q(k)\\to Q(k+1)$. Oddiy induksiya!",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M13-S21",
+      "segment_id": "M13-SEG-11",
+      "image": "presentations/slides/M13-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol: $S$ = 3 ga karrali sonlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$3\\in S$; \\ $x,y\\in S\\Rightarrow x+y\\in S$. Isbot: $S=A=\\{3n\\mid n\\ge1\\}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$3\\in S$; \\ $x,y\\in S\\Rightarrow x+y\\in S$. Isbot: $S=A=\\{3n\\mid n\\ge1\\}$.\n$A\\subseteq S$ (oddiy induksiya):\n$3\\cdot1\\in S$; \\ $3k\\in S$ va $3\\in S$ $\\Rightarrow$ $3k+3=3(k+1)\\in S$.\n$S\\subseteq A$ (strukturaviy):\n$3\\in A$; \\ $3\\mid x$, $3\\mid y$ $\\Rightarrow$ $3\\mid x+y$.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M13-S22",
+      "segment_id": "M13-SEG-11",
+      "image": "presentations/slides/M13-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol: qavslar muvozanati",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 11",
+          "label": "11",
+          "appears_at_step": 1,
+          "text": "Mulohazalar mantiqidagi har bir to'g'ri tuzilgan formulada chap va o'ng qavslar soni teng."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Mulohazalar mantiqidagi har bir to'g'ri tuzilgan formulada chap va o'ng qavslar soni teng.\n$l(\\cdot)$ — chap, $r(\\cdot)$ — o'ng qavslar soni.\n[1mm]\n$\\mathbf T$, $\\mathbf F$, $s$ — qavs yo'q: \\ $0=0$.\n[1mm]\n$l_p=r_p$, $l_q=r_q$ bo'lsin.\n• $(\\neg p)$: \\ $l_p+1=r_p+1$;\n• $(p\\ast q)$, $\\ast\\in\\{\\land,\\lor,\\to,\\leftrightarrow\\}$: \\ $l_p+l_q+1=r_p+r_q+1$.",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M13-S23",
+      "segment_id": "M13-SEG-12",
+      "image": "presentations/slides/M13-S23.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misol: satr uzunligi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 12",
+          "label": "12",
+          "appears_at_step": 1,
+          "text": "$x,y\\in\\Sigma^*$ uchun $l(xy)=l(x)+l(y)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x,y\\in\\Sigma^*$ uchun $l(xy)=l(x)+l(y)$.\n$P(y)$: „barcha $x$ uchun $l(xy)=l(x)+l(y)$”. \\ $y$ bo'yicha strukturaviy induksiya.\n[2mm]\n$l(x\\lambda)=l(x)=l(x)+0=l(x)+l(\\lambda)$.\n[1mm]\n$P(y)$ o'rinli, $a\\in\\Sigma$:\n$$l(x(ya))=l((xy)a)=l(xy)+1=l(x)+l(y)+1=l(x)+l(ya).$$",
+      "video_frame": 24,
+      "student_frame": 21,
+      "id": "M13-S24",
+      "segment_id": "M13-SEG-12",
+      "image": "presentations/slides/M13-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'la binar daraxt: balandlik va uchlar soni",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 6 — BALANDLIK",
+          "label": "6 — BALANDLIK",
+          "appears_at_step": 1,
+          "text": "$h(\\bullet)=0$;\n$h(T_1\\cdot T_2)=1+\\max(h(T_1),h(T_2))$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — UCHLAR SONI",
+          "label": "— UCHLAR SONI",
+          "appears_at_step": 1,
+          "text": "$n(\\bullet)=1$;\n$n(T_1\\cdot T_2)=1+n(T_1)+n(T_2)$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$T$ to'la binar daraxt bo'lsa, $n(T)\\le2^{h(T)+1}-1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$h(\\bullet)=0$;\n$h(T_1\\cdot T_2)=1+\\max(h(T_1),h(T_2))$.\n$n(\\bullet)=1$;\n$n(T_1\\cdot T_2)=1+n(T_1)+n(T_2)$.\n$T$ to'la binar daraxt bo'lsa, $n(T)\\le2^{h(T)+1}-1$.\n$1\\le2^1-1$.\n$n(T)\\le1+(2^{h_1+1}-1)+(2^{h_2+1}-1)\\le2\\cdot2^{\\max(h_1,h_2)+1}-1=2^{h(T)+1}-1.$",
+      "video_frame": 25,
+      "student_frame": 22,
+      "id": "M13-S25",
+      "segment_id": "M13-SEG-13",
+      "image": "presentations/slides/M13-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Umumlashgan induksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — LEKSIKOGRAFIK TARTIB",
+          "label": "— LEKSIKOGRAFIK TARTIB",
+          "appears_at_step": 1,
+          "text": "$\\mathbf N\\times\\mathbf N$ da: $(x_1,y_1)<(x_2,y_2)$, agar $x_1<x_2$ yoki ($x_1=x_2$ va $y_1<y_2$). Har bir bo'sh bo'lmagan qism-to'plamda eng kichik element bor."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 13",
+          "label": "13",
+          "appears_at_step": 1,
+          "text": "$a_{0,0}=0$; \\ $a_{m,0}=a_{m-1,0}+1$ ($m>0$); \\ $a_{m,n}=a_{m,n-1}+n$ ($n>0$).\nIsbot: $a_{m,n}=m+\\dfrac{n(n+1)}{2}$.\n[1mm]\n$n=0$: $a_{m,0}=(m-1)+1=m$. $n>0$: $a_{m,n}=m+\\frac{(n-1)n}{2}+n=m+\\frac{n(n+1)}{2}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\mathbf N\\times\\mathbf N$ da: $(x_1,y_1)<(x_2,y_2)$, agar $x_1<x_2$ yoki ($x_1=x_2$ va $y_1<y_2$). Har bir bo'sh bo'lmagan qism-to'plamda eng kichik element bor.\n$a_{0,0}=0$; \\ $a_{m,0}=a_{m-1,0}+1$ ($m>0$); \\ $a_{m,n}=a_{m,n-1}+n$ ($n>0$).\nIsbot: $a_{m,n}=m+\\dfrac{n(n+1)}{2}$.\n[1mm]\n$n=0$: $a_{m,0}=(m-1)+1=m$. $n>0$: $a_{m,n}=m+\\frac{(n-1)n}{2}+n=m+\\frac{n(n+1)}{2}$.",
+      "video_frame": 26,
+      "student_frame": 23,
+      "id": "M13-S26",
+      "segment_id": "M13-SEG-14",
+      "image": "presentations/slides/M13-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. To'plamlar va strukturaviy induksiya",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 27,
+      "student_frame": null,
+      "id": "M13-S27",
+      "segment_id": "M13-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Strukturaviy induksiya"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 28,
+      "student_frame": null,
+      "id": "M13-S28",
+      "segment_id": "M13-SEG-15",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Rekursiv algoritmlar",
+      "video_frame": 29,
+      "student_frame": 24,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nRekursiv algoritmlar",
+      "id": "M13-S29",
+      "segment_id": "M13-SEG-16",
+      "image": "presentations/slides/M13-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv algoritm",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 7",
+          "label": "7",
+          "appears_at_step": 1,
+          "text": "Masalani xuddi shu masalaning kichikroq kiritish qiymatli holatiga keltirib yechuvchi algoritm rekursiv algoritm deyiladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Masalani xuddi shu masalaning kichikroq kiritish qiymatli holatiga keltirib yechuvchi algoritm rekursiv algoritm deyiladi.\nprocedure factorial($n$)\nif $n=0$ then return $1$\nelse return $n\\cdot\\textit{factorial}(n-1)$\nprocedure power($a,n$)\nif $n=0$ then return $1$\nelse return $a\\cdot\\textit{power}(a,n-1)$\n$4!=4\\cdot3!=4\\cdot3\\cdot2!=\\dots=4\\cdot3\\cdot2\\cdot1\\cdot0!=24$ — avval pastga (chaqiruvlar), keyin yuqoriga (qiymatlar).",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M13-S30",
+      "segment_id": "M13-SEG-16",
+      "image": "presentations/slides/M13-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv EKUB",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$\\gcd(5,8)=\\gcd(3,5)=\\gcd(2,3)$\n$=\\gcd(1,2)=\\gcd(0,1)=\\hm{1}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Asos: $\\gcd(a,b)=\\gcd(b\\md a,\\,a)$ va $\\gcd(0,b)=b$. Bu Yevklid algoritmining rekursiv shakli; Lame teoremasiga ko'ra chaqiruvlar soni $O(\\log b)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure gcd($a,b$)\nif $a=0$ then return $b$\nelse return gcd($b\\md a,\\ a$)\n$\\gcd(5,8)=\\gcd(3,5)=\\gcd(2,3)$\n$=\\gcd(1,2)=\\gcd(0,1)=\\hm{1}$.\nAsos: $\\gcd(a,b)=\\gcd(b\\md a,\\,a)$ va $\\gcd(0,b)=b$. Bu Yevklid algoritmining rekursiv shakli; Lame teoremasiga ko'ra chaqiruvlar soni $O(\\log b)$.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M13-S31",
+      "segment_id": "M13-SEG-17",
+      "image": "presentations/slides/M13-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv modulli daraja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$mpower(2,5,3)$:\n$5\\to2\\to1\\to0$ (pastga),\n$1\\to2\\to1\\to2$ (yuqoriga).\nNatija: $2^5\\md3=\\hm{2}$ \\ ($32=3\\cdot10+2$)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Har chaqiruvda $n$ ikki baravar kamayadi $\\Rightarrow$ $O(\\log n)$ ta chaqiruv."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure mpower($b,n,m$)\nif $n=0$ then return $1$\nelse if $n$ juft then\nreturn $mpower(b,n/2,m)^2\\md m$\nelse return $(mpower(b,\\lfloor n/2\\rfloor,m)^2\\md m$\n$\\cdot\\, b\\md m)\\md m$\n$mpower(2,5,3)$:\n$5\\to2\\to1\\to0$ (pastga),\n$1\\to2\\to1\\to2$ (yuqoriga).\nNatija: $2^5\\md3=\\hm{2}$ \\ ($32=3\\cdot10+2$).\nHar chaqiruvda $n$ ikki baravar kamayadi $\\Rightarrow$ $O(\\log n)$ ta chaqiruv.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M13-S32",
+      "segment_id": "M13-SEG-17",
+      "image": "presentations/slides/M13-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv qidirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure search($i,j,x$)\nif $a_i=x$ then return $i$\nelse if $i=j$ then return $0$\nelse return search($i+1,j,x$)\nBoshlang'ich chaqiruv: $search(1,n,x)$.\nprocedure bsearch($i,j,x$)\n$m:=\\lfloor(i+j)/2\\rfloor$\nif $x=a_m$ then return $m$\nelse if $x<a_m$ va $i<m$ then\nreturn bsearch($i,m-1,x$)\nelse if $x>a_m$ va $j>m$ then\nreturn bsearch($m+1,j,x$)\nelse return $0$",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M13-S33",
+      "segment_id": "M13-SEG-18",
+      "image": "presentations/slides/M13-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiv algoritmlarning to'g'riligi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 7 — power",
+          "label": "7 — power",
+          "appears_at_step": 1,
+          "text": "Induksiya $n$ bo'yicha.\n$power(a,0)=1=a^0$.\n$power(a,k)=a^k$ bo'lsa,\n$power(a,k+1)=a\\cdot a^k=a^{k+1}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 8 — mpower",
+          "label": "8 — mpower",
+          "appears_at_step": 1,
+          "text": "Kuchli induksiya $n$ bo'yicha.\n$k$ juft: $(b^{k/2}\\md m)^2\\md m=b^k\\md m$.\n$k$ toq: $2\\lfloor k/2\\rfloor+1=k$, shuning uchun natija $b^{k}\\md m$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Rekursiv algoritm $\\leftrightarrow$ induktiv isbot: bazis holat = bazis qadam, rekursiv chaqiruv = induktiv faraz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Induksiya $n$ bo'yicha.\n$power(a,0)=1=a^0$.\n$power(a,k)=a^k$ bo'lsa,\n$power(a,k+1)=a\\cdot a^k=a^{k+1}$.\nKuchli induksiya $n$ bo'yicha.\n$k$ juft: $(b^{k/2}\\md m)^2\\md m=b^k\\md m$.\n$k$ toq: $2\\lfloor k/2\\rfloor+1=k$, shuning uchun natija $b^{k}\\md m$.\nRekursiv algoritm $\\leftrightarrow$ induktiv isbot: bazis holat = bazis qadam, rekursiv chaqiruv = induktiv faraz.",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M13-S34",
+      "segment_id": "M13-SEG-19",
+      "image": "presentations/slides/M13-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekursiya va iteratsiya: Fibonachchi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Rekursiv algoritmlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Rekursiv: $f_{n+1}-1$ ta qo'shish (eksponensial)!\nIterativ: atigi $n-1$ ta."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure fibonacci($n$)\nif $n=0$ then return $0$\nelse if $n=1$ then return $1$\nelse return $fib(n-1)+fib(n-2)$\nif $n=0$ then return $0$\n$x:=0$; \\ $y:=1$\nfor $i:=1$ to $n-1$: \\ $z:=x+y$; $x:=y$; $y:=z$\nreturn $y$\n[width=0.75]13_5.png\n$f_4$ ni rekursiv hisoblash daraxti\n[1mm]\nRekursiv: $f_{n+1}-1$ ta qo'shish (eksponensial)!\nIterativ: atigi $n-1$ ta.",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M13-S35",
+      "segment_id": "M13-SEG-20",
+      "image": "presentations/slides/M13-S35.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Qo'shib saralash",
+      "video_frame": 36,
+      "student_frame": 31,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nQo'shib saralash",
+      "id": "M13-S36",
+      "segment_id": "M13-SEG-21",
+      "image": "presentations/slides/M13-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qo'shib saralash (merge sort)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure mergesort($L$)\nif $n>1$ then\n$m:=\\lfloor n/2\\rfloor$\n$L_1:=a_1..a_m$; \\ $L_2:=a_{m+1}..a_n$\n$L:=merge(ms(L_1),ms(L_2))$\nBo'lish: yuqori qism.\nQo'shish: pastki qism.\n[width=]13_6.png\n$8,2,4,6,9,7,10,1,5,3$ ni qo'shib saralash",
+      "video_frame": 37,
+      "student_frame": 32,
+      "id": "M13-S37",
+      "segment_id": "M13-SEG-21",
+      "image": "presentations/slides/M13-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikki tartiblangan ro'yxatni qo'shish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$2,3,5,6$ va $1,4$:\n1-ro'yxat | 2-ro'yxat | Natija | Taqq.\n2 3 5 6 | 1 4 | | $1<2$\n2 3 5 6 | 4 | 1 | $2<4$\n3 5 6 | 4 | 1 2 | $3<4$\n5 6 | 4 | 1 2 3 | $4<5$\n5 6 | | 1 2 3 4 |\n| | 1 2 3 4 5 6 |"
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — 1-LEMMA",
+          "label": "— 1-LEMMA",
+          "appears_at_step": 1,
+          "text": "$m$ va $n$ elementli tartiblangan ro'yxatlar ko'pi bilan $m+n-1$ ta taqqoslash bilan qo'shiladi."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$n$ elementli ro'yxatni qo'shib saralash uchun $O(n\\log n)$ taqqoslash yetarli."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$2,3,5,6$ va $1,4$:\n1-ro'yxat | 2-ro'yxat | Natija | Taqq.\n2 3 5 6 | 1 4 | | $1<2$\n2 3 5 6 | 4 | 1 | $2<4$\n3 5 6 | 4 | 1 2 | $3<4$\n5 6 | 4 | 1 2 3 | $4<5$\n5 6 | | 1 2 3 4 |\n| | 1 2 3 4 5 6 |\n$m$ va $n$ elementli tartiblangan ro'yxatlar ko'pi bilan $m+n-1$ ta taqqoslash bilan qo'shiladi.\n$n$ elementli ro'yxatni qo'shib saralash uchun $O(n\\log n)$ taqqoslash yetarli.",
+      "video_frame": 38,
+      "student_frame": 33,
+      "id": "M13-S38",
+      "segment_id": "M13-SEG-21",
+      "image": "presentations/slides/M13-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "3-teorema isboti ($n=2^m$)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$n=8$: \\ $4\\cdot1+2\\cdot3+1\\cdot7=17=8\\cdot3-8+1$. $n=10^6$: $\\approx2\\cdot10^7$ taqqoslash, pufakcha saralashda esa $\\approx5\\cdot10^{11}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$k$-bosqichda $2^{k-1}$ elementli $n/2^{k-1}$ ta ro'yxat juft-juft qo'shiladi; har bir qo'shish $\\le2^k-1$ taqqoslash.\n$$\\sum_{k=1}^{m}\\frac{n}{2^k}\\,(2^k-1)=mn-n\\Big(1-\\frac1{2^m}\\Big)=n\\log_2n-n+1\\le n\\log_2n.$$\n$n=8$: \\ $4\\cdot1+2\\cdot3+1\\cdot7=17=8\\cdot3-8+1$. $n=10^6$: $\\approx2\\cdot10^7$ taqqoslash, pufakcha saralashda esa $\\approx5\\cdot10^{11}$.",
+      "video_frame": 39,
+      "student_frame": 34,
+      "id": "M13-S39",
+      "segment_id": "M13-SEG-22",
+      "image": "presentations/slides/M13-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Rekursiv algoritmlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 40,
+      "student_frame": null,
+      "id": "M13-S40",
+      "segment_id": "M13-SEG-23",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Qo'shib saralash"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 41,
+      "student_frame": null,
+      "id": "M13-S41",
+      "segment_id": "M13-SEG-23",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Xulosa",
+      "video_frame": 42,
+      "student_frame": 35,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nXulosa",
+      "id": "M13-S42",
+      "segment_id": "M13-SEG-24",
+      "image": "presentations/slides/M13-S42.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• rekursiv ta'rif = bazis + rekursiv qadam (+ istisno qoidasi);\n• $f_n>\\alpha^{n-2}$; Lame: Yevklid algoritmi $O(\\log b)$;\n• strukturaviy induksiya — rekursiv to'plamlar uchun;\n• to'la binar daraxt: $n(T)\\le2^{h(T)+1}-1$;\n• rekursiv algoritm to'g'riligi — induksiya bilan;\n• merge sort: $O(n\\log n)$ taqqoslash."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZU",
+          "label": "— KEYINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Binar munosabatlar, ularning xossalari va ekvivalentlik munosabatlari."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'YLAB KO'RING",
+          "label": "— O'YLAB KO'RING",
+          "appears_at_step": 1,
+          "text": "Rekursiv Fibonachchini qanday qilib eslab qolish (memoizatsiya) bilan $O(n)$ ga tezlashtirish mumkin?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• rekursiv ta'rif = bazis + rekursiv qadam (+ istisno qoidasi);\n• $f_n>\\alpha^{n-2}$; Lame: Yevklid algoritmi $O(\\log b)$;\n• strukturaviy induksiya — rekursiv to'plamlar uchun;\n• to'la binar daraxt: $n(T)\\le2^{h(T)+1}-1$;\n• rekursiv algoritm to'g'riligi — induksiya bilan;\n• merge sort: $O(n\\log n)$ taqqoslash.\nBinar munosabatlar, ularning xossalari va ekvivalentlik munosabatlari.\nRekursiv Fibonachchini qanday qilib eslab qolish (memoizatsiya) bilan $O(n)$ ga tezlashtirish mumkin?",
+      "video_frame": 43,
+      "student_frame": 36,
+      "id": "M13-S43",
+      "segment_id": "M13-SEG-24",
+      "image": "presentations/slides/M13-S43.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $f(0)=1$, $f(n+1)=f(n)^2+f(n)+1$: $f(1),\\dots,f(4)$.\n• $f_1^2+\\dots+f_n^2=f_nf_{n+1}$ ni isbotlang.\n• Satr teskarisi $w^R$ ni rekursiv ta'riflang.\n• To'la binar daraxtda barglar soni ichki uchlar sonidan bitta ko'p ekanini isbotlang.\nenumi4\n• $nx$ ni faqat qo'shish bilan hisoblovchi rekursiv algoritm tuzing.\n• $3^7\\md11$ ni 4-algoritm bilan hisoblang.\n• $5,1,4,2,3$ ni qo'shib saralang, taqqoslashlarni sanang.\n• 7-algoritm $f_{n+1}-1$ ta qo'shish bajarishini isbotlang.",
+      "video_frame": 44,
+      "student_frame": 37,
+      "id": "M13-S44",
+      "segment_id": "M13-SEG-24",
+      "image": "presentations/slides/M13-S44.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 45,
+      "student_frame": null,
+      "id": "M13-S45",
+      "segment_id": "M13-SEG-24",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M13-S07",
+      "box": "MISOL 1",
+      "lecture": "M13-L-EX-13.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M13-S10",
+      "box": "MISOL 4",
+      "lecture": "M13-L-EX-13.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M13-S14",
+      "box": "MISOL 5",
+      "lecture": "M13-L-EX-13.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M13-S15",
+      "box": "MISOL 6",
+      "lecture": "M13-L-EX-13.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M13-S22",
+      "box": "MISOL 10",
+      "lecture": "M13-L-EX-13.1-10",
+      "exists": true
+    },
+    {
+      "slide": "M13-S23",
+      "box": "MISOL 11",
+      "lecture": "M13-L-EX-13.1-11",
+      "exists": true
+    },
+    {
+      "slide": "M13-S24",
+      "box": "MISOL 12",
+      "lecture": "M13-L-EX-13.1-12",
+      "exists": true
+    },
+    {
+      "slide": "M13-S26",
+      "box": "MISOL 13",
+      "lecture": "M13-L-EX-13.1-13",
+      "exists": true
+    },
+    {
+      "slide": "M13-S31",
+      "box": "MISOL 3",
+      "lecture": "M13-L-EX-13.2-03",
+      "exists": true
+    },
+    {
+      "slide": "M13-S32",
+      "box": "MISOL 4",
+      "lecture": "M13-L-EX-13.2-04",
+      "exists": true
+    },
+    {
+      "slide": "M13-S38",
+      "box": "MISOL 10",
+      "lecture": "M13-L-EX-13.2-10",
+      "exists": true
+    }
+  ]
+}

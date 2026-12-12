@@ -1,0 +1,269 @@
+{
+  "module": "M13",
+  "terms": [
+    {
+      "id": "M13-G01",
+      "term": "rekursiya",
+      "en": "recursion",
+      "definition": "Obyektni o'zi orqali ta'riflash jarayoni.",
+      "refs": [
+        "M13-L-13.1.1",
+        "M13-S06"
+      ],
+      "first_segment": "M13-SEG-01"
+    },
+    {
+      "id": "M13-G02",
+      "term": "rekursiv (induktiv) ta'rif",
+      "en": "recursive (inductive) definition",
+      "definition": "Bazis qadami (boshlang'ich qiymat yoki elementlar) va rekursiv qadamdan (yangisini oldingilari orqali topish qoidasi) iborat ta'rif.",
+      "refs": [
+        "M13-L-13.1.2",
+        "M13-S07"
+      ],
+      "first_segment": "M13-SEG-02"
+    },
+    {
+      "id": "M13-G03",
+      "term": "bazis qadami",
+      "en": "basis step",
+      "definition": "Rekursiv ta'rifning boshlang'ich qismi: f(0) qiymati yoki to'plamning boshlang'ich elementlari.",
+      "refs": [
+        "M13-L-13.1.2",
+        "M13-S07"
+      ],
+      "first_segment": "M13-SEG-02"
+    },
+    {
+      "id": "M13-G04",
+      "term": "rekursiv qadam",
+      "en": "recursive step",
+      "definition": "Yangi qiymat yoki elementni kichikroq argumentlardagi qiymatlar yoki mavjud elementlar orqali hosil qilish qoidasi.",
+      "refs": [
+        "M13-L-13.1.2",
+        "M13-S07"
+      ],
+      "first_segment": "M13-SEG-02"
+    },
+    {
+      "id": "M13-G05",
+      "term": "yaxshi aniqlangan funksiya",
+      "en": "well-defined function",
+      "definition": "Har bir argumentda qiymati bir qiymatli aniqlangan funksiya; rekursiv ta'riflangan funksiyalar shunday (induksiya prinsipi).",
+      "refs": [
+        "M13-L-13.1.2"
+      ],
+      "first_segment": "M13-SEG-02"
+    },
+    {
+      "id": "M13-G06",
+      "term": "Fibonachchi sonlari",
+      "en": "Fibonacci numbers",
+      "definition": "f_0 = 0, f_1 = 1, f_n = f_{n−1} + f_{n−2} (n ≥ 2).",
+      "refs": [
+        "M13-L-13.1.2",
+        "M13-S09"
+      ],
+      "first_segment": "M13-SEG-04"
+    },
+    {
+      "id": "M13-G07",
+      "term": "Lame teoremasi",
+      "en": "Lamé's theorem",
+      "definition": "a ≥ b > 0 bo'lsa, Yevklid algoritmidagi bo'lishlar soni b ning o'nlik raqamlari sonining besh baravaridan oshmaydi; demak O(log b).",
+      "refs": [
+        "M13-L-13.1.2",
+        "M13-S11"
+      ],
+      "first_segment": "M13-SEG-05"
+    },
+    {
+      "id": "M13-G08",
+      "term": "istisno qoidasi",
+      "en": "exclusion rule",
+      "definition": "Rekursiv ta'riflangan to'plamda bazis va rekursiv qadam bilan hosil bo'lgan elementlardan boshqa element yo'q.",
+      "refs": [
+        "M13-L-13.1.3",
+        "M13-S14"
+      ],
+      "first_segment": "M13-SEG-07"
+    },
+    {
+      "id": "M13-G09",
+      "term": "satr, Σ*",
+      "en": "string, Σ*",
+      "definition": "Σ alifbo belgilaridan iborat chekli ketma-ketlik; Σ* — barcha satrlar: λ ∈ Σ*, w ∈ Σ* va x ∈ Σ ⇒ wx ∈ Σ*.",
+      "refs": [
+        "M13-L-DEF-01",
+        "M13-S15"
+      ],
+      "first_segment": "M13-SEG-08"
+    },
+    {
+      "id": "M13-G10",
+      "term": "bo'sh satr λ",
+      "en": "empty string",
+      "definition": "Hech qanday belgisi yo'q satr; l(λ) = 0.",
+      "refs": [
+        "M13-L-DEF-01",
+        "M13-S15"
+      ],
+      "first_segment": "M13-SEG-08"
+    },
+    {
+      "id": "M13-G11",
+      "term": "konkatenatsiya",
+      "en": "concatenation",
+      "definition": "w · λ = w, w₁ · (w₂x) = (w₁ · w₂)x; w₁w₂ — w₁ belgilaridan keyin w₂ belgilari.",
+      "refs": [
+        "M13-L-DEF-02",
+        "M13-S15"
+      ],
+      "first_segment": "M13-SEG-08"
+    },
+    {
+      "id": "M13-G12",
+      "term": "satr uzunligi",
+      "en": "length of a string",
+      "definition": "l(λ) = 0, l(wx) = l(w) + 1.",
+      "refs": [
+        "M13-L-EX-13.1-07",
+        "M13-S15"
+      ],
+      "first_segment": "M13-SEG-08"
+    },
+    {
+      "id": "M13-G13",
+      "term": "to'g'ri tuzilgan formula",
+      "en": "well-formed formula",
+      "definition": "Bazis elementlaridan (T, F, o'zgaruvchilar yoki raqamlar) rekursiv qadam qoidalari bilan — (¬E), (E ∧ F), (F + G), … — quriladigan satr.",
+      "refs": [
+        "M13-L-EX-13.1-08",
+        "M13-L-EX-13.1-09",
+        "M13-S16"
+      ],
+      "first_segment": "M13-SEG-09"
+    },
+    {
+      "id": "M13-G14",
+      "term": "ildizli daraxt",
+      "en": "rooted tree",
+      "definition": "Ildiz deb ataluvchi ajratilgan uchli graf; bitta uch — daraxt, kesishmaydigan daraxtlar ildizlarini yangi ildizga bog'lash — yana daraxt.",
+      "refs": [
+        "M13-L-DEF-03",
+        "M13-S17"
+      ],
+      "first_segment": "M13-SEG-10"
+    },
+    {
+      "id": "M13-G15",
+      "term": "kengaytirilgan binar daraxt",
+      "en": "extended binary tree",
+      "definition": "Bazis — bo'sh to'plam; T₁ · T₂ — ildiz, chap qism-daraxt T₁ va o'ng qism-daraxt T₂ (bo'sh bo'lishi mumkin).",
+      "refs": [
+        "M13-L-DEF-04",
+        "M13-S18"
+      ],
+      "first_segment": "M13-SEG-10"
+    },
+    {
+      "id": "M13-G16",
+      "term": "to'la binar daraxt",
+      "en": "full binary tree",
+      "definition": "Bazis — bitta uch; T₁ · T₂ — ildiz va ikkita bo'sh bo'lmagan to'la binar qism-daraxt.",
+      "refs": [
+        "M13-L-DEF-05",
+        "M13-S19"
+      ],
+      "first_segment": "M13-SEG-10"
+    },
+    {
+      "id": "M13-G17",
+      "term": "strukturaviy induksiya",
+      "en": "structural induction",
+      "definition": "Natija bazis elementlari uchun o'rinli va rekursiv qadamda ishlatilgan elementlardan yangi elementga o'tadi ⇒ natija to'plamning barcha elementlari uchun o'rinli.",
+      "refs": [
+        "M13-L-13.1.4",
+        "M13-S21"
+      ],
+      "first_segment": "M13-SEG-11"
+    },
+    {
+      "id": "M13-G18",
+      "term": "daraxt balandligi h(T)",
+      "en": "height of a tree",
+      "definition": "h(•) = 0, h(T₁ · T₂) = 1 + max(h(T₁), h(T₂)).",
+      "refs": [
+        "M13-L-DEF-06",
+        "M13-S25"
+      ],
+      "first_segment": "M13-SEG-13"
+    },
+    {
+      "id": "M13-G19",
+      "term": "leksikografik tartib",
+      "en": "lexicographic ordering",
+      "definition": "(x₁, y₁) < (x₂, y₂), agar x₁ < x₂ yoki x₁ = x₂ va y₁ < y₂.",
+      "refs": [
+        "M13-L-13.1.5",
+        "M13-S26"
+      ],
+      "first_segment": "M13-SEG-14"
+    },
+    {
+      "id": "M13-G20",
+      "term": "umumlashgan induksiya",
+      "en": "generalized induction",
+      "definition": "To'la tartiblangan to'plamda (masalan, leksikografik tartibdagi N × N) o'tkaziladigan induksiya.",
+      "refs": [
+        "M13-L-13.1.5",
+        "M13-S26"
+      ],
+      "first_segment": "M13-SEG-14"
+    },
+    {
+      "id": "M13-G21",
+      "term": "rekursiv algoritm",
+      "en": "recursive algorithm",
+      "definition": "Masalani xuddi shu masalaning kichikroq kiritish qiymatli holatiga keltirib yechadigan algoritm.",
+      "refs": [
+        "M13-L-DEF-07",
+        "M13-S30"
+      ],
+      "first_segment": "M13-SEG-16"
+    },
+    {
+      "id": "M13-G22",
+      "term": "iterativ protsedura",
+      "en": "iterative procedure",
+      "definition": "Bazis holatlaridan boshlab rekursiv ta'rifni ketma-ket qo'llab kattaroq argumentlardagi qiymatlarni topish.",
+      "refs": [
+        "M13-L-13.2.3",
+        "M13-S35"
+      ],
+      "first_segment": "M13-SEG-20"
+    },
+    {
+      "id": "M13-G23",
+      "term": "qo'shib saralash (merge sort)",
+      "en": "merge sort",
+      "definition": "Ro'yxatni ikkiga bo'lib, har bir qismni rekursiv saralab, so'ng ikki tartiblangan ro'yxatni qo'shuvchi algoritm; O(n log n) taqqoslash.",
+      "refs": [
+        "M13-L-13.2.4",
+        "M13-S37"
+      ],
+      "first_segment": "M13-SEG-21"
+    },
+    {
+      "id": "M13-G24",
+      "term": "qo'shish (merge)",
+      "en": "merge",
+      "definition": "Ikki tartiblangan ro'yxatning birinchi elementlaridan kichigini ketma-ket natijaga o'tkazish; ko'pi bilan m + n − 1 taqqoslash (1-lemma).",
+      "refs": [
+        "M13-L-13.2.4",
+        "M13-S38"
+      ],
+      "first_segment": "M13-SEG-21"
+    }
+  ]
+}

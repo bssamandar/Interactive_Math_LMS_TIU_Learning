@@ -1,0 +1,1422 @@
+{
+  "module": "M13",
+  "segments": [
+    {
+      "segment_id": "M13-SEG-01",
+      "lesson_id": "M13-ML-01",
+      "title": "Kirish: rekursiya nima uchun kerak",
+      "slides": [
+        "M13-S01",
+        "M13-S02",
+        "M13-S03",
+        "M13-S04"
+      ],
+      "lecture_refs": [
+        "M13-L-CH13",
+        "M13-L-13.1",
+        "M13-L-13.1.1",
+        "M13-L-FIG-13.1.1"
+      ],
+      "concepts": [
+        "recursion_intro"
+      ],
+      "learning_outcomes": [
+        "M13-LO1",
+        "M13-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-01-E1",
+        "M13-ML-01-E2",
+        "M13-ML-01-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-02",
+      "lesson_id": "M13-ML-02",
+      "title": "Rekursiv ta'riflangan funksiyalar",
+      "slides": [
+        "M13-S05",
+        "M13-S06",
+        "M13-S07"
+      ],
+      "lecture_refs": [
+        "M13-L-13.1.2",
+        "M13-L-EX-13.1-01"
+      ],
+      "concepts": [
+        "recursive_function",
+        "well_defined"
+      ],
+      "learning_outcomes": [
+        "M13-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S07",
+          "box": "MISOL 1",
+          "lecture": "M13-L-EX-13.1-01",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-02-E1",
+        "M13-ML-02-E2",
+        "M13-ML-02-E3",
+        "M13-ML-02-E4"
+      ],
+      "components": [
+        "M13-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-03",
+      "lesson_id": "M13-ML-03",
+      "title": "Daraja va yig'indining rekursiv ta'rifi",
+      "slides": [
+        "M13-S08"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.1-02",
+        "M13-L-EX-13.1-03"
+      ],
+      "concepts": [
+        "recursive_power_sum"
+      ],
+      "learning_outcomes": [
+        "M13-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-03-E1",
+        "M13-ML-03-E2",
+        "M13-ML-03-E3",
+        "M13-ML-03-E4"
+      ],
+      "components": [
+        "M13-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-04",
+      "lesson_id": "M13-ML-04",
+      "title": "Fibonachchi sonlari va ularning o'sishi",
+      "slides": [
+        "M13-S09",
+        "M13-S10"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.1-04"
+      ],
+      "concepts": [
+        "fibonacci_growth"
+      ],
+      "learning_outcomes": [
+        "M13-LO1"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S10",
+          "box": "MISOL 4",
+          "lecture": "M13-L-EX-13.1-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-04-E1",
+        "M13-ML-04-E2",
+        "M13-ML-04-E3",
+        "M13-ML-04-E4"
+      ],
+      "components": [
+        "M13-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-05",
+      "lesson_id": "M13-ML-05",
+      "title": "Lame teoremasi",
+      "slides": [
+        "M13-S11"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "lame_theorem"
+      ],
+      "learning_outcomes": [
+        "M13-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-05-E1",
+        "M13-ML-05-E2",
+        "M13-ML-05-E3",
+        "M13-ML-05-E4"
+      ],
+      "components": [
+        "M13-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-06",
+      "lesson_id": "M13-ML-06",
+      "title": "V-1. Rekursiv funksiyalar (faqat video)",
+      "slides": [
+        "M13-S12",
+        "M13-S13"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M13-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M13-SEG-07",
+      "lesson_id": "M13-ML-07",
+      "title": "Rekursiv ta'riflangan to'plamlar",
+      "slides": [
+        "M13-S14"
+      ],
+      "lecture_refs": [
+        "M13-L-13.1.3",
+        "M13-L-EX-13.1-05"
+      ],
+      "concepts": [
+        "recursive_set"
+      ],
+      "learning_outcomes": [
+        "M13-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S14",
+          "box": "MISOL 5",
+          "lecture": "M13-L-EX-13.1-05",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-07-E1",
+        "M13-ML-07-E2",
+        "M13-ML-07-E3",
+        "M13-ML-07-E4"
+      ],
+      "components": [
+        "M13-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-08",
+      "lesson_id": "M13-ML-08",
+      "title": "Satrlar: Σ*, konkatenatsiya, uzunlik",
+      "slides": [
+        "M13-S15"
+      ],
+      "lecture_refs": [
+        "M13-L-DEF-01",
+        "M13-L-EX-13.1-06",
+        "M13-L-DEF-02",
+        "M13-L-EX-13.1-07"
+      ],
+      "concepts": [
+        "strings_def",
+        "concatenation_length"
+      ],
+      "learning_outcomes": [
+        "M13-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S15",
+          "box": "MISOL 6",
+          "lecture": "M13-L-EX-13.1-06",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-08-E1",
+        "M13-ML-08-E2",
+        "M13-ML-08-E3",
+        "M13-ML-08-E4"
+      ],
+      "components": [
+        "M13-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-09",
+      "lesson_id": "M13-ML-09",
+      "title": "To'g'ri tuzilgan formulalar",
+      "slides": [
+        "M13-S16"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.1-08",
+        "M13-L-EX-13.1-09"
+      ],
+      "concepts": [
+        "wff"
+      ],
+      "learning_outcomes": [
+        "M13-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-09-E1",
+        "M13-ML-09-E2",
+        "M13-ML-09-E3",
+        "M13-ML-09-E4"
+      ],
+      "components": [
+        "M13-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-10",
+      "lesson_id": "M13-ML-10",
+      "title": "Ildizli va binar daraxtlar",
+      "slides": [
+        "M13-S17",
+        "M13-S18",
+        "M13-S19"
+      ],
+      "lecture_refs": [
+        "M13-L-DEF-03",
+        "M13-L-FIG-13.1.2",
+        "M13-L-DEF-04",
+        "M13-L-FIG-13.1.3",
+        "M13-L-DEF-05",
+        "M13-L-FIG-13.1.4"
+      ],
+      "concepts": [
+        "rooted_tree",
+        "binary_trees"
+      ],
+      "learning_outcomes": [
+        "M13-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-10-E1",
+        "M13-ML-10-E2",
+        "M13-ML-10-E3",
+        "M13-ML-10-E4"
+      ],
+      "components": [
+        "M13-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-11",
+      "lesson_id": "M13-ML-11",
+      "title": "Strukturaviy induksiya",
+      "slides": [
+        "M13-S20",
+        "M13-S21",
+        "M13-S22"
+      ],
+      "lecture_refs": [
+        "M13-L-13.1.4",
+        "M13-L-EX-13.1-10"
+      ],
+      "concepts": [
+        "sets_by_induction",
+        "structural_induction"
+      ],
+      "learning_outcomes": [
+        "M13-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S22",
+          "box": "MISOL 10",
+          "lecture": "M13-L-EX-13.1-10",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-11-E1",
+        "M13-ML-11-E2",
+        "M13-ML-11-E3",
+        "M13-ML-11-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-12",
+      "lesson_id": "M13-ML-12",
+      "title": "Qavslar muvozanati va satr uzunligi",
+      "slides": [
+        "M13-S23",
+        "M13-S24"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.1-11",
+        "M13-L-EX-13.1-12"
+      ],
+      "concepts": [
+        "paren_balance",
+        "string_length_proof"
+      ],
+      "learning_outcomes": [
+        "M13-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S23",
+          "box": "MISOL 11",
+          "lecture": "M13-L-EX-13.1-11",
+          "exists": true
+        },
+        {
+          "slide": "M13-S24",
+          "box": "MISOL 12",
+          "lecture": "M13-L-EX-13.1-12",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-12-E1",
+        "M13-ML-12-E2",
+        "M13-ML-12-E3",
+        "M13-ML-12-E4"
+      ],
+      "components": [
+        "M13-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-13",
+      "lesson_id": "M13-ML-13",
+      "title": "To'la binar daraxtning balandligi va uchlari",
+      "slides": [
+        "M13-S25"
+      ],
+      "lecture_refs": [
+        "M13-L-DEF-06"
+      ],
+      "concepts": [
+        "tree_height_nodes"
+      ],
+      "learning_outcomes": [
+        "M13-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-13-E1",
+        "M13-ML-13-E2",
+        "M13-ML-13-E3",
+        "M13-ML-13-E4"
+      ],
+      "components": [
+        "M13-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-14",
+      "lesson_id": "M13-ML-14",
+      "title": "Umumlashgan induksiya",
+      "slides": [
+        "M13-S26"
+      ],
+      "lecture_refs": [
+        "M13-L-13.1.5",
+        "M13-L-EX-13.1-13"
+      ],
+      "concepts": [
+        "generalized_induction"
+      ],
+      "learning_outcomes": [
+        "M13-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S26",
+          "box": "MISOL 13",
+          "lecture": "M13-L-EX-13.1-13",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-14-E1",
+        "M13-ML-14-E2",
+        "M13-ML-14-E3",
+        "M13-ML-14-E4"
+      ],
+      "components": [
+        "M13-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-15",
+      "lesson_id": "M13-ML-15",
+      "title": "V-2. To'plamlar va strukturaviy induksiya (faqat video)",
+      "slides": [
+        "M13-S27",
+        "M13-S28"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M13-LO2",
+        "M13-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M13-SEG-16",
+      "lesson_id": "M13-ML-16",
+      "title": "Rekursiv algoritm: faktorial va daraja",
+      "slides": [
+        "M13-S29",
+        "M13-S30"
+      ],
+      "lecture_refs": [
+        "M13-L-13.2",
+        "M13-L-13.2.1",
+        "M13-L-DEF-07",
+        "M13-L-EX-13.2-01",
+        "M13-L-EX-13.2-02"
+      ],
+      "concepts": [
+        "recursive_algorithm"
+      ],
+      "learning_outcomes": [
+        "M13-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-16-E1",
+        "M13-ML-16-E2",
+        "M13-ML-16-E3",
+        "M13-ML-16-E4"
+      ],
+      "components": [
+        "M13-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-17",
+      "lesson_id": "M13-ML-17",
+      "title": "Rekursiv EKUB va modulli daraja",
+      "slides": [
+        "M13-S31",
+        "M13-S32"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.2-03",
+        "M13-L-EX-13.2-04"
+      ],
+      "concepts": [
+        "recursive_gcd_modexp"
+      ],
+      "learning_outcomes": [
+        "M13-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S31",
+          "box": "MISOL 3",
+          "lecture": "M13-L-EX-13.2-03",
+          "exists": true
+        },
+        {
+          "slide": "M13-S32",
+          "box": "MISOL 4",
+          "lecture": "M13-L-EX-13.2-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-17-E1",
+        "M13-ML-17-E2",
+        "M13-ML-17-E3",
+        "M13-ML-17-E4"
+      ],
+      "components": [
+        "M13-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-18",
+      "lesson_id": "M13-ML-18",
+      "title": "Rekursiv qidirish",
+      "slides": [
+        "M13-S33"
+      ],
+      "lecture_refs": [
+        "M13-L-EX-13.2-05",
+        "M13-L-EX-13.2-06"
+      ],
+      "concepts": [
+        "recursive_search"
+      ],
+      "learning_outcomes": [
+        "M13-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-18-E1",
+        "M13-ML-18-E2",
+        "M13-ML-18-E3",
+        "M13-ML-18-E4"
+      ],
+      "components": [
+        "M13-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-19",
+      "lesson_id": "M13-ML-19",
+      "title": "Rekursiv algoritmlarning to'g'riligi",
+      "slides": [
+        "M13-S34"
+      ],
+      "lecture_refs": [
+        "M13-L-13.2.2",
+        "M13-L-EX-13.2-07",
+        "M13-L-EX-13.2-08"
+      ],
+      "concepts": [
+        "algorithm_correctness"
+      ],
+      "learning_outcomes": [
+        "M13-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-19-E1",
+        "M13-ML-19-E2",
+        "M13-ML-19-E3",
+        "M13-ML-19-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-20",
+      "lesson_id": "M13-ML-20",
+      "title": "Rekursiya va iteratsiya: Fibonachchi",
+      "slides": [
+        "M13-S35"
+      ],
+      "lecture_refs": [
+        "M13-L-13.2.3",
+        "M13-L-FIG-13.2.1"
+      ],
+      "concepts": [
+        "recursion_vs_iteration"
+      ],
+      "learning_outcomes": [
+        "M13-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-20-E1",
+        "M13-ML-20-E2",
+        "M13-ML-20-E3",
+        "M13-ML-20-E4"
+      ],
+      "components": [
+        "M13-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-21",
+      "lesson_id": "M13-ML-21",
+      "title": "Qo'shib saralash va ro'yxatlarni qo'shish",
+      "slides": [
+        "M13-S36",
+        "M13-S37",
+        "M13-S38"
+      ],
+      "lecture_refs": [
+        "M13-L-13.2.4",
+        "M13-L-EX-13.2-09",
+        "M13-L-FIG-13.2.2",
+        "M13-L-EX-13.2-10",
+        "M13-L-TAB-13.2.1"
+      ],
+      "concepts": [
+        "merge_sort",
+        "merge_lists"
+      ],
+      "learning_outcomes": [
+        "M13-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M13-S38",
+          "box": "MISOL 10",
+          "lecture": "M13-L-EX-13.2-10",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M13-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-21-E1",
+        "M13-ML-21-E2",
+        "M13-ML-21-E3",
+        "M13-ML-21-E4"
+      ],
+      "components": [
+        "M13-IC-09"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-22",
+      "lesson_id": "M13-ML-22",
+      "title": "Qo'shib saralashning murakkabligi",
+      "slides": [
+        "M13-S39"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "merge_sort_complexity"
+      ],
+      "learning_outcomes": [
+        "M13-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-22-E1",
+        "M13-ML-22-E2",
+        "M13-ML-22-E3",
+        "M13-ML-22-E4"
+      ],
+      "components": [
+        "M13-IC-09"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M13-SEG-23",
+      "lesson_id": "M13-ML-23",
+      "title": "V-3. Rekursiv algoritmlar (faqat video)",
+      "slides": [
+        "M13-S40",
+        "M13-S41"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M13-LO4",
+        "M13-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-23",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M13-SEG-24",
+      "lesson_id": "M13-ML-24",
+      "title": "Xulosa va mustaqil ish",
+      "slides": [
+        "M13-S42",
+        "M13-S43",
+        "M13-S44",
+        "M13-S45"
+      ],
+      "lecture_refs": [
+        "M13-L-13.1.6",
+        "M13-L-13.2.5"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M13-LO1",
+        "M13-LO2",
+        "M13-LO3",
+        "M13-LO4",
+        "M13-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M13-VID-24",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M13-ML-24-E1",
+        "M13-ML-24-E2",
+        "M13-ML-24-E3",
+        "M13-ML-24-E4"
+      ],
+      "components": [
+        "M13-IC-07",
+        "M13-IC-09"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M13-L-13.1",
+        "label": "13.1-§",
+        "title": "Rekursiv ta'riflar va strukturaviy induksiya",
+        "level": 2
+      },
+      {
+        "id": "M13-L-13.1.1",
+        "label": "13.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.1.2",
+        "label": "13.1.2",
+        "title": "Rekursiv ta'riflangan funksiyalar",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.1.3",
+        "label": "13.1.3",
+        "title": "Rekursiv ta'riflangan to'plamlar va strukturalar",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.1.4",
+        "label": "13.1.4",
+        "title": "Strukturaviy induksiya",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.1.5",
+        "label": "13.1.5",
+        "title": "Umumlashgan induksiya",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.1.6",
+        "label": "13.1.6",
+        "title": "Mashqlar",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.2",
+        "label": "13.2-§",
+        "title": "Rekursiv algoritmlar",
+        "level": 2
+      },
+      {
+        "id": "M13-L-13.2.1",
+        "label": "13.2.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.2.2",
+        "label": "13.2.2",
+        "title": "Rekursiv algoritmlarning to'g'riligini isbotlash",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.2.3",
+        "label": "13.2.3",
+        "title": "Rekursiya va iteratsiya",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.2.4",
+        "label": "13.2.4",
+        "title": "Qo'shib saralash (merge sort)",
+        "level": 3
+      },
+      {
+        "id": "M13-L-13.2.5",
+        "label": "13.2.5",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M13-L-DEF-01",
+        "number": "1",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "$\\Sigma$ alifbo ustidagi satrlar to'plami $\\Sigma^*$ quyidagicha rekursiv ta'riflanadi: $\\lambda \\in \\Sigma^*$ ($\\lambda$ — hech qanday belgisiz bo'sh satr). Agar $w \\in \\Sigma^*$ va $x \\in \\Sigma$ bo'lsa, $wx \\in \\Sigma^*$."
+      },
+      {
+        "id": "M13-L-DEF-02",
+        "number": "2",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Ikki satrning konkatenatsiyasi ($\\cdot$) quyidagicha rekursiv ta'riflanadi: Agar $w \\in \\Sigma^*$ bo'lsa, $w \\cdot \\lambda = w$. Agar $w_1, w_2 \\in \\Sigma^*$ va $x \\in \\Sigma$ bo'lsa, $w_1 \\cdot (w_2x) = (w_1 \\cdot w_2)x$."
+      },
+      {
+        "id": "M13-L-DEF-03",
+        "number": "3",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Ildizli daraxtlar to'plami (ildizli daraxt — ildiz deb ataluvchi ajratilgan uchli uchlar va ularni bog'lovchi qirralar to'plami): Yagona $r$ uch — ildizli daraxt. $T_1, T_2, \\dots, T_n$ — mos ravishda $r_1, \\dots, r_n$ ildizli, o'zaro kesishmaydigan ildizli daraxtlar bo'lsin. Ularning hech biriga tegishli bo'lmagan $r$ ildizni olib, $r$ dan har bir $r_1, \\dots, r_n$ ga qirra o'tkazsak, hosil bo'lgan graf ham ildizli daraxt."
+      },
+      {
+        "id": "M13-L-DEF-04",
+        "number": "4",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Kengaytirilgan binar daraxtlar to'plami: Bo'sh to'plam — kengaytirilgan binar daraxt. Agar $T_1$ va $T_2$ o'zaro kesishmaydigan kengaytirilgan binar daraxtlar bo'lsa, $r$ ildizdan hamda (bo'sh bo'lmaganda) $r$ ni chap qism-daraxt $T_1$ va o'ng qism-daraxt $T_2$ ildizlariga bog'lovchi qirralardan iborat $T_1 \\cdot T_2$ daraxt ham kengaytirilgan binar daraxt."
+      },
+      {
+        "id": "M13-L-DEF-05",
+        "number": "5",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "To'la binar daraxtlar to'plami: Bitta $r$ uchdan iborat daraxt — to'la binar daraxt. Agar $T_1$ va $T_2$ o'zaro kesishmaydigan to'la binar daraxtlar bo'lsa, $r$ ildizdan va $r$ ni chap qism-daraxt $T_1$ hamda o'ng qism-daraxt $T_2$ ildizlariga bog'lovchi qirralardan iborat $T_1 \\cdot T_2$ daraxt ham to'la binar daraxt."
+      },
+      {
+        "id": "M13-L-DEF-06",
+        "number": "6",
+        "section": "13.1",
+        "subsection": "13.1.4",
+        "text": "To'la binar daraxt $T$ ning balandligi $h(T)$: Faqat $r$ ildizdan iborat $T$ uchun $h(T) = 0$. $T = T_1 \\cdot T_2$ uchun $h(T) = 1 + \\max(h(T_1), h(T_2))$."
+      },
+      {
+        "id": "M13-L-DEF-07",
+        "number": "7",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "Agar algoritm masalani xuddi shu masalaning kichikroq kiritish qiymatli holatiga keltirish orqali yechsa, u rekursiv algoritm deb ataladi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M13-L-EX-13.1-01",
+        "number": "1",
+        "section": "13.1",
+        "subsection": "13.1.2",
+        "text": "$f$ funksiya quyidagicha rekursiv ta'riflangan bo'lsin: $$f(0) = 3, \\qquad f(n + 1) = 2f(n) + 3.$$ $f(1), f(2), f(3)$ va $f(4)$ ni toping. Rekursiv ta'rifdan: f(1) | = 2f(0) + 3 = 2 3 + 3 = 9, f(2) | = 2f(1) + 3 = 2 9 + 3 = 21, f(3) | = 2f(2) + 3 = 2 21 + 3 = 45, f(4) | = 2f(3) + 3 = 2 45 + 3 = 93. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-02",
+        "number": "2",
+        "section": "13.1",
+        "subsection": "13.1.2",
+        "text": "$a$ noldan farqli haqiqiy son, $n$ manfiymas butun son bo'lsa, $a^n$ ning rekursiv ta'rifini bering. Ta'rif ikki qismdan iborat: $a^0 = 1$ va $n = 0, 1, 2, \\dots$ uchun $a^{n+1} = a \\cdot a^n$. Bu ikki tenglik barcha manfiymas $n$ uchun $a^n$ ni yagona aniqlaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-03",
+        "number": "3",
+        "section": "13.1",
+        "subsection": "13.1.2",
+        "text": "$\\displaystyle\\sum_{k=0}^{n} a_k$ yig'indining rekursiv ta'rifini bering. Birinchi qism: $\\displaystyle\\sum_{k=0}^{0} a_k = a_0$. \\ Ikkinchi qism: $\\displaystyle\\sum_{k=0}^{n+1} a_k = \\Big( \\sum_{k=0}^{n} a_k \\Big) + a_{n+1}$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-04",
+        "number": "4",
+        "section": "13.1",
+        "subsection": "13.1.2",
+        "text": "$n \\ge 3$ bo'lganda $f_n > \\alpha^{n-2}$ ekanligini ko'rsating, bu yerda $\\alpha = (1 + \\sqrt{5})/2$. Kuchli induksiyadan foydalanamiz. $P(n)$ — „$f_n > \\alpha^{n-2}$” mulohazasi. $\\alpha < 2 = f_3$ va $\\alpha^2 = (3 + \\sqrt{5})/2 < 3 = f_4$, shuning uchun $P(3)$ va $P(4)$ o'rinli. Barcha $3 \\le j \\le k$ ($k \\ge 4$) uchun $P(j)$ o'rinli bo'lsin. $P(k+1)$, ya'ni $f_{k+1} > \\alpha^{k-1}$ ni ko'rsatamiz. $\\alpha$ soni $x^2 - x - 1 = 0$ tenglamaning ildizi, shuning uchun $\\alpha^2 = \\alpha + 1$ va $$\\alpha^{k-1} = \\alpha^2 \\cdot \\alpha^{k-3} = (\\alpha + 1)\\alpha^{k-3} = \\alpha^{k-2} + \\alpha^{k-3}.$$ Induktiv farazga ko'ra $f_{k-1} > \\alpha^{k-3}$ va $f_k > \\alpha^{k-2}$, demak $$f_{k+1} = f_k + f_{k-1} > \\alpha^{k-2} + \\alpha^{k-3} = \\alpha^{k-1}.$$ Demak, $P(k+1)$ o'rinli. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-05",
+        "number": "5",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Butun sonlar to'plamining quyidagicha ta'riflangan $S$ qism-to'plamini qaraylik: $3 \\in S$. Agar $x \\in S$ va $y \\in S$ bo'lsa, $x + y \\in S$. $S$ ga tegishli elementlar: bazis qadamidan $3$; rekursiv qadamning birinchi qo'llanilishidan $3 + 3 = 6$; ikkinchisidan $3 + 6 = 6 + 3 = 9$ va $6 + 6 = 12$; va hokazo. 10-misolda $S$ aynan 3 ga karrali barcha musbat sonlar to'plami ekanini ko'rsatamiz. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-06",
+        "number": "6",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "$\\Sigma = \\{0, 1\\}$ bo'lsa, $\\Sigma^*$ — barcha bit satrlar to'plami: bazis qadamidan $\\lambda$; birinchi qo'llanilishdan $0$ va $1$; ikkinchisidan $00, 01, 10, 11$; va hokazo. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-07",
+        "number": "7",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Satr uzunligi. \\ $w$ satrning uzunligi $l(w)$ ning rekursiv ta'rifini bering. $l(\\lambda) = 0$; $l(wx) = l(w) + 1$, agar $w \\in \\Sigma^*$ va $x \\in \\Sigma$ bo'lsa. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-08",
+        "number": "8",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Mulohazalar mantiqidagi to'g'ri tuzilgan formulalar. \\ $\\mathbf{T}$, $\\mathbf{F}$, mulohaza o'zgaruvchilari va $\\{\\neg, \\land, \\lor, \\rightarrow, \\leftrightarrow\\}$ amallaridan tuzilgan formulalar: $\\mathbf{T}$, $\\mathbf{F}$ va har bir mulohaza o'zgaruvchisi $s$ — to'g'ri tuzilgan formula. Agar $E$ va $F$ to'g'ri tuzilgan formulalar bo'lsa, $(\\neg E)$, $(E \\land F)$, $(E \\lor F)$, $(E \\rightarrow F)$ va $(E \\leftrightarrow F)$ ham to'g'ri tuzilgan formulalar. Masalan, $\\mathbf{T}, \\mathbf{F}, p, q$ — formulalar; birinchi qo'llanilishdan $(p \\lor q)$, $(p \\rightarrow \\mathbf{F})$, $(\\mathbf{F} \\rightarrow q)$, $(q \\land \\mathbf{F})$; ikkinchisidan $((p \\lor q) \\rightarrow (q \\land \\mathbf{F}))$, $(q \\lor (p \\lor q))$, $((p \\rightarrow \\mathbf{F}) \\rightarrow \\mathbf{T})$. Ammo $p \\neg \\land q$, $pq \\land$ va $\\neg \\land pq$ to'g'ri tuzilgan formula emas — ularni ta'rif qoidalari bilan hosil qilib bo'lmaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-09",
+        "number": "9",
+        "section": "13.1",
+        "subsection": "13.1.3",
+        "text": "Operatorlar va operandlarning to'g'ri tuzilgan formulalari. \\ O'zgaruvchilar, raqamlar va $\\{+, -, *, /, \\uparrow\\}$ amallaridan ($*$ — ko'paytirish, $\\uparrow$ — darajaga ko'tarish) iborat formulalar: Agar $x$ raqam yoki o'zgaruvchi bo'lsa, $x$ — to'g'ri tuzilgan formula. Agar $F$ va $G$ to'g'ri tuzilgan formulalar bo'lsa, $(F + G)$, $(F - G)$, $(F * G)$, $(F / G)$ va $(F \\uparrow G)$ ham to'g'ri tuzilgan formulalar. Masalan, $x, y, 0, 3$ — formulalar; bir marta qo'llab $(x + 3)$, $(3 + y)$, $(x - y)$, $(3 - 0)$, $(x * 3)$, $(3 / 0)$, $(3 \\uparrow x)$ kabilar, ikki marta qo'llab $((x + 3) + 3)$ va $(x - (3 * y))$ hosil bo'ladi. ($(3/0)$ ham formula hisoblanadi, chunki bu yerda faqat sintaksis muhim.) $x\\,3\\,+$, \\ $y * + x$ va $*x/y$ esa to'g'ri tuzilgan formula emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-10",
+        "number": "10",
+        "section": "13.1",
+        "subsection": "13.1.4",
+        "text": "5-misoldagi $S$ to'plam ($3 \\in S$; $x, y \\in S \\Rightarrow x + y \\in S$) 3 ga karrali barcha musbat butun sonlar to'plami ekanini ko'rsating. $A$ — 3 ga bo'linadigan barcha musbat butun sonlar to'plami bo'lsin. $A = S$ uchun $A \\subseteq S$ va $S \\subseteq A$ ni ko'rsatamiz. $A \\subseteq S$: matematik induksiya bilan. $P(n)$ — „$3n \\in S$”. Bazis: $3 \\cdot 1 = 3 \\in S$ (ta'rifning birinchi qismi). Induktiv qadam: $3k \\in S$ bo'lsin; $3 \\in S$ bo'lgani uchun ta'rifning ikkinchi qismiga ko'ra $3k + 3 = 3(k + 1) \\in S$. $S \\subseteq A$: bazis qadamidagi element $3 = 3 \\cdot 1$ — 3 ga bo'linadi, ya'ni $A$ da. Rekursiv qadamda $x, y \\in S$ va $x, y \\in A$ deb faraz qilsak, $3 \\mid x$ va $3 \\mid y$, demak (11-mavzudagi 1-teoremaga ko'ra) $3 \\mid (x + y)$, ya'ni $x+y\\in A$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-11",
+        "number": "11",
+        "section": "13.1",
+        "subsection": "13.1.4",
+        "text": "8-misoldagi har bir to'g'ri tuzilgan formulada chap va o'ng qavslar soni teng ekanini ko'rsating. $\\mathbf{T}$, $\\mathbf{F}$ va $s$ da qavs yo'q — chap va o'ng qavslar soni teng (nol). $p$ va $q$ formulalarda $l_p = r_p$ va $l_q = r_q$ bo'lsin ($l$ — chap, $r$ — o'ng qavslar soni). $(\\neg p)$ da chap qavslar $l_p + 1$, o'ng qavslar $r_p + 1$ ta; qolgan to'rt formulaning har birida chap qavslar $l_p + l_q + 1$, o'ng qavslar $r_p + r_q + 1$ ta. Demak, har birida chap va o'ng qavslar soni teng. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.1-12",
+        "number": "12",
+        "section": "13.1",
+        "subsection": "13.1.4",
+        "text": "$x, y \\in \\Sigma^*$ bo'lganda $l(xy) = l(x) + l(y)$ ekanini strukturaviy induksiya bilan isbotlang. 1-ta'rif va 7-misoldagi $l(\\lambda) = 0$, $l(wx) = l(w) + 1$ ga tayanamiz. $P(y)$ — „har qanday $x \\in \\Sigma^*$ uchun $l(xy) = l(x) + l(y)$”. $l(x\\lambda) = l(x) = l(x) + 0 = l(x) + l(\\lambda)$ — $P(\\lambda)$ o'rinli. $P(y)$ o'rinli bo'lsin; $a \\in \\Sigma$ uchun $P(ya)$ ni ko'rsatamiz. Ta'rifga ko'ra $l(xya) = l(xy) + 1$ va $l(ya) = l(y) + 1$, induktiv farazga ko'ra $l(xy) = l(x) + l(y)$. Demak, $$l(xya) = l(x) + l(y) + 1 = l(x) + l(ya). \\eqno{\\textcolor{ocre}{\\blacktriangleleft}}$$"
+      },
+      {
+        "id": "M13-L-EX-13.1-13",
+        "number": "13",
+        "section": "13.1",
+        "subsection": "13.1.5",
+        "text": "$a_{0,0} = 0$ va $$a_{m,n} = \\begin{cases} a_{m-1,n} + 1, & \\text{agar } n = 0 \\text{ va } m > 0, \\\\ a_{m,n-1} + n, & \\text{agar } n > 0 \\end{cases}$$ bo'lsin. Barcha $(m, n) \\in \\mathbf{N} \\times \\mathbf{N}$ uchun $a_{m,n} = m + n(n + 1)/2$ ekanini ko'rsating. Umumlashgan induksiyadan foydalanamiz. $(m,n) = (0,0)$: $a_{0,0} = 0 = 0 + 0 \\cdot 1/2$. Leksikografik tartibda $(m,n)$ dan kichik barcha $(m',n')$ uchun formula o'rinli bo'lsin. Agar $n = 0$ bo'lsa, $a_{m,0} = a_{m-1,0} + 1 = (m - 1) + 1 = m$. Agar $n > 0$ bo'lsa, $(m, n-1)$ kichikroq juftlik, shuning uchun $$a_{m,n} = a_{m,n-1} + n = m + \\frac{(n-1)n}{2} + n = m + \\frac{n(n+1)}{2}. \\eqno{\\textcolor{ocre}{\\blacktriangleleft}}$$"
+      },
+      {
+        "id": "M13-L-EX-13.2-01",
+        "number": "1",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "Manfiymas butun $n$ uchun $n!$ ni hisoblovchi rekursiv algoritm tuzing. $n!$ ning rekursiv ta'rifiga tayanamiz: $0! = 1$ va $n \\ge 1$ uchun $n! = n \\cdot (n-1)!$. Masalan, $4! = 4 \\cdot 3!$, $3! = 3 \\cdot 2!$, $2! = 2 \\cdot 1!$, $1! = 1 \\cdot 0!$; $0! = 1$ ni qo'yib orqaga qaytsak, $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-02",
+        "number": "2",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "$a \\ne 0$ haqiqiy son, $n$ manfiymas butun son bo'lsa, $a^n$ ni hisoblovchi rekursiv algoritm tuzing. Ta'rif: $a^0 = 1$, $a^{n+1} = a \\cdot a^n$. Daraja ko'rsatkichi nolga tushguncha rekursiv qadamni qo'llaymiz (2-algoritm). $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-03",
+        "number": "3",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "$a < b$ bo'lgan manfiymas butun sonlar uchun $\\gcd(a, b)$ ni hisoblovchi rekursiv algoritm tuzing. $\\gcd(a, b) = \\gcd(b \\textbf{ mod } a, a)$ va $b > 0$ da $\\gcd(0, b) = b$ ga tayanamiz (3-algoritm — Yevklid algoritmining rekursiv shakli). $a = 5$, $b = 8$ uchun: $$\\gcd(5, 8) = \\gcd(3, 5) = \\gcd(2, 3) = \\gcd(1, 2) = \\gcd(0, 1) = 1. \\eqno{\\textcolor{ocre}{\\blacktriangleleft}}$$"
+      },
+      {
+        "id": "M13-L-EX-13.2-04",
+        "number": "4",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "$m \\ge 2$, $n \\ge 0$, $1 \\le b < m$ bo'lganda $b^n \\textbf{ mod } m$ ni hisoblovchi rekursiv algoritm tuzing. Oddiy yondashuv: $b^n \\textbf{ mod } m = (b \\cdot (b^{n-1} \\textbf{ mod } m)) \\textbf{ mod } m$ (11-mavzudagi 2-xulosa), $b^0 \\textbf{ mod } m = 1$. Ancha samaraliroq algoritm quyidagi kuzatishga asoslanadi: $n$ juft bo'lsa: \\ $b^n \\textbf{ mod } m = (b^{n/2} \\textbf{ mod } m)^2 \\textbf{ mod } m$; $n$ toq bo'lsa: $$b^n \\textbf{ mod } m = \\big((b^{\\lfloor n/2 \\rfloor} \\textbf{ mod } m)^2 \\textbf{ mod } m \\cdot b \\textbf{ mod } m\\big) \\textbf{ mod } m.$$ $b = 2$, $n = 5$, $m = 3$ uchun: $n = 5$ toq, $mpower(2,5,3)$ $mpower(2,2,3)$ ga, u $mpower(2,1,3)$ ga, u esa $mpower(2,0,3) = 1$ ga keltiriladi. Orqaga: $mpower(2,1,3) = (1 \\cdot 2) \\textbf{ mod } 3 = 2$; $mpower(2,2,3) = 2^2 \\textbf{ mod } 3 = 1$; $mpower(2,5,3) = (1 \\cdot 2) \\textbf{ mod } 3 = 2$. Haqiqatan, $2^5 = 32 \\equiv 2 \\pmod 3$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-05",
+        "number": "5",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "Chiziqli qidirishni rekursiv protsedura sifatida ifodalang. $a_1, \\dots, a_n$ da $x$ ning birinchi uchrashini qidirishda $i$-qadamda $x$ va $a_i$ taqqoslanadi. Teng bo'lsa, $i$ qaytariladi; aks holda qidirish bitta hadga qisqa ketma-ketlik $a_{i+1}, \\dots, a_n$ ga keltiriladi. $x$ topilmasa, 0 qaytariladi. $search(i, j, x)$ — $a_i, \\dots, a_j$ da qidiruvchi protsedura; boshlang'ich kiritish $(1, n, x)$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-06",
+        "number": "6",
+        "section": "13.2",
+        "subsection": "13.2.1",
+        "text": "Binar qidirishning rekursiv shaklini tuzing. O'sish tartibidagi $a_1, \\dots, a_n$ da $x$ ni qidiramiz. $x$ ni o'rta had $a_m$, $m = \\lfloor (i+j)/2 \\rfloor$, bilan taqqoslaymiz. Teng bo'lsa, $m$ qaytariladi; aks holda qidirish $x < a_m$ bo'lsa birinchi yarimga, aks holda ikkinchi yarimga keltiriladi. Masala ko'pi bilan yarim uzunlikdagi xuddi shu masalaga keltirildi. $x$ topilmasa, 0 qaytariladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-07",
+        "number": "7",
+        "section": "13.2",
+        "subsection": "13.2.2",
+        "text": "Darajani hisoblovchi 2-algoritm to'g'ri ekanini isbotlang. $n$ bo'yicha matematik induksiya. $n = 0$: algoritm $power(a, 0) = 1$ beradi; bu to'g'ri, chunki $a \\ne 0$ uchun $a^0 = 1$. Ixtiyoriy manfiymas $k$ va barcha $a \\ne 0$ uchun $power(a, k) = a^k$ bo'lsin. $k + 1 > 0$ bo'lgani uchun algoritm $power(a, k + 1) = a \\cdot power(a, k) = a \\cdot a^k = a^{k+1}$ ni beradi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-08",
+        "number": "8",
+        "section": "13.2",
+        "subsection": "13.2.2",
+        "text": "Modulli darajani hisoblovchi 4-algoritm to'g'ri ekanini isbotlang. $n$ bo'yicha kuchli induksiya. $n = 0$: algoritm 1 beradi, bu to'g'ri, chunki $b^0 \\textbf{ mod } m = 1$. Barcha $0 \\le j < k$ uchun $mpower(b, j, m) = b^j \\textbf{ mod } m$ bo'lsin. Agar $k$ juft bo'lsa, $$mpower(b, k, m) = (b^{k/2} \\textbf{ mod } m)^2 \\textbf{ mod } m = b^k \\textbf{ mod } m.$$ Agar $k$ toq bo'lsa, $2\\lfloor k/2 \\rfloor + 1 = k$ va 11-mavzudagi 2-xulosaga ko'ra | mpower(b, k, m) | = ((b^ k/2 mod m)^2 mod m b mod m) mod m | = b^2 k/2 + 1 mod m = b^k mod m. Kuchli induksiyaga ko'ra 4-algoritm to'g'ri. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-09",
+        "number": "9",
+        "section": "13.2",
+        "subsection": "13.2.4",
+        "text": "$8, 2, 4, 6, 9, 7, 10, 1, 5, 3$ ro'yxatini qo'shib saralash bilan o'sish tartibiga keltiring. Qo'shib saralash ro'yxatni ketma-ket ikkiga bo'lib, alohida elementlarga ajratadi; bu bo'linishlar R13_6-rasmning yuqori qismida 4 balandlikdagi muvozanatlashgan binar daraxt ko'rinishida ko'rsatilgan. So'ngra ro'yxatlar juft-juft qo'shiladi: avval alohida elementlar 2 uzunlikdagi tartiblangan ro'yxatlarga, so'ng ular kattaroq ro'yxatlarga, butun ro'yxat tartiblanguncha. Bu qo'shishlar rasmning pastki qismida („teskari” daraxt ko'rinishida) ko'rsatilgan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M13-L-EX-13.2-10",
+        "number": "10",
+        "section": "13.2",
+        "subsection": "13.2.4",
+        "text": "$2, 3, 5, 6$ va $1, 4$ ro'yxatlarini qo'shing. Har qadamda ikki ro'yxatning eng kichik (birinchi) elementlarini taqqoslaymiz, kichigini qo'shilgan ro'yxat oxiriga o'tkazamiz (J13_1-jadval). Ikkinchi ro'yxat bo'shagach, birinchi ro'yxatning qolgan elementlari o'z tartibida qo'shiladi: $1, 2, 3, 4, 5, 6$. $\\blacktriangleleft$"
+      }
+    ],
+    "tables": [
+      {
+        "id": "M13-L-TAB-13.2.1",
+        "number": "13.2.1",
+        "caption": "$2, 3, 5, 6$ va $1, 4$ ro'yxatlarini qo'shish."
+      }
+    ],
+    "figures": [
+      {
+        "id": "M13-L-FIG-13.1.1",
+        "number": "13.1.1",
+        "caption": "Rekursiv ta'riflangan rasm.",
+        "illustration": "illustrations/M13-L-FIG-13.1.1.svg"
+      },
+      {
+        "id": "M13-L-FIG-13.1.2",
+        "number": "13.1.2",
+        "caption": "Ildizli daraxtlarni qurish.",
+        "illustration": "illustrations/M13-L-FIG-13.1.2.svg"
+      },
+      {
+        "id": "M13-L-FIG-13.1.3",
+        "number": "13.1.3",
+        "caption": "Kengaytirilgan binar daraxtlarni qurish.",
+        "illustration": "illustrations/M13-L-FIG-13.1.3.svg"
+      },
+      {
+        "id": "M13-L-FIG-13.1.4",
+        "number": "13.1.4",
+        "caption": "To'la binar daraxtlarni qurish.",
+        "illustration": "illustrations/M13-L-FIG-13.1.4.svg"
+      },
+      {
+        "id": "M13-L-FIG-13.2.1",
+        "number": "13.2.1",
+        "caption": "$f_4$ ni rekursiv hisoblash.",
+        "illustration": "illustrations/M13-L-FIG-13.2.1.svg"
+      },
+      {
+        "id": "M13-L-FIG-13.2.2",
+        "number": "13.2.2",
+        "caption": "$8, 2, 4, 6, 9, 7, 10, 1, 5, 3$ ni qo'shib saralash.",
+        "illustration": "illustrations/M13-L-FIG-13.2.2.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "13_1.png",
+      "1.png",
+      "2.png",
+      "13_5.png",
+      "13_6.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M13-S07",
+      "box": "MISOL 1",
+      "lecture": "M13-L-EX-13.1-01",
+      "exists": true
+    },
+    {
+      "slide": "M13-S10",
+      "box": "MISOL 4",
+      "lecture": "M13-L-EX-13.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M13-S14",
+      "box": "MISOL 5",
+      "lecture": "M13-L-EX-13.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M13-S15",
+      "box": "MISOL 6",
+      "lecture": "M13-L-EX-13.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M13-S22",
+      "box": "MISOL 10",
+      "lecture": "M13-L-EX-13.1-10",
+      "exists": true
+    },
+    {
+      "slide": "M13-S23",
+      "box": "MISOL 11",
+      "lecture": "M13-L-EX-13.1-11",
+      "exists": true
+    },
+    {
+      "slide": "M13-S24",
+      "box": "MISOL 12",
+      "lecture": "M13-L-EX-13.1-12",
+      "exists": true
+    },
+    {
+      "slide": "M13-S26",
+      "box": "MISOL 13",
+      "lecture": "M13-L-EX-13.1-13",
+      "exists": true
+    },
+    {
+      "slide": "M13-S31",
+      "box": "MISOL 3",
+      "lecture": "M13-L-EX-13.2-03",
+      "exists": true
+    },
+    {
+      "slide": "M13-S32",
+      "box": "MISOL 4",
+      "lecture": "M13-L-EX-13.2-04",
+      "exists": true
+    },
+    {
+      "slide": "M13-S38",
+      "box": "MISOL 10",
+      "lecture": "M13-L-EX-13.2-10",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M13-SEG-01",
+      "note": "S03 (reja) va S04 (papkalar daraxti, JSON/XML va HTML DOM, kompilyator grammatikasi, sorted() va qo'shib saralash, „qatordagi o'rningiz” savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda. Ma'ruzadagi 13.1.1-rasm (rekursiv rasm) fayli ma'ruza manbasida yo'q; xuddi shu rasm S06 da bor."
+    },
+    {
+      "segment": "M13-SEG-02",
+      "note": "S07 dagi misol ($f(0) = 3$, $f(n+1) = 2f(n) + 3$) ma'ruzaning 1-misoli bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-03",
+      "note": "S08 dagi ta'riflar ma'ruzaning 2- va 3-misollari bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-04",
+      "note": "S09 dagi jadval $f_0, \\dots, f_{10}$ va Fibonachchi haqidagi ma'lumot; S10 — 4-misolning isboti. Fibonachchi portreti faqat slaydda (ma'ruza manbasida rasm fayli yo'q)."
+    },
+    {
+      "segment": "M13-SEG-05",
+      "note": "S11 — teorema va isbot g'oyasi ($r_n \\ge f_2$, …, $b \\ge f_{n+1} > \\alpha^{n-1}$). Ma'ruzadagi Lame portreti fayli manbada yo'q."
+    },
+    {
+      "segment": "M13-SEG-07",
+      "note": "S14 dagi misol ($3 \\in S$; $x, y \\in S \\Rightarrow x + y \\in S$) ma'ruzaning 5-misoli bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-08",
+      "note": "S15 dagi ta'riflar va misollar ($\\Sigma = \\{0, 1\\}$, $abra \\cdot cadabra$) ma'ruzaning 1-, 2-ta'riflari va 6-, 7-misollari bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-09",
+      "note": "S16 dagi misollar ma'ruzaning 8- va 9-misollari bilan bir xil; slayd qo'shimcha ravishda kompilyatorlar ifodalarni shu grammatika bo'yicha tahlil qilishini eslatadi."
+    },
+    {
+      "segment": "M13-SEG-10",
+      "note": "S17–S19 dagi rasmlar (bazis, 1-, 2-, 3-qadam) ma'ruzaning 13.1.2–13.1.4-rasmlariga mos; ma'ruzadagi TikZ chizmalar slayd rasmlarida ko'rinadi."
+    },
+    {
+      "segment": "M13-SEG-11",
+      "note": "S21 — strukturaviy induksiya sxemasi va uning asosi; S22 — 10-misol (ma'ruza bilan bir xil)."
+    },
+    {
+      "segment": "M13-SEG-12",
+      "note": "S23 (qavslar muvozanati) va S24 (satr uzunligi) ma'ruzaning 11- va 12-misollari bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-13",
+      "note": "S25 dagi ta'riflar va 2-teoremaning isboti ma'ruza bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-14",
+      "note": "S26 dagi ta'rif va misol ma'ruzaning 13-misoli bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-16",
+      "note": "S30 dagi ikki protsedura va $4! = 4 \\cdot 3! = \\dots = 24$ kuzatuvi ma'ruzaning 1-, 2-algoritmlari va 1-misoli bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-17",
+      "note": "S31 ($\\gcd(5, 8)$) va S32 ($mpower(2, 5, 3)$) dagi kuzatuvlar ma'ruzaning 3- va 4-misollari bilan bir xil; S32 qo'shimcha ravishda $O(\\log n)$ chaqiruvni eslatadi."
+    },
+    {
+      "segment": "M13-SEG-18",
+      "note": "S33 dagi ikki protsedura ma'ruzaning 5- va 6-algoritmlari bilan bir xil."
+    },
+    {
+      "segment": "M13-SEG-19",
+      "note": "S34 dagi ikki isbot ma'ruzaning 7- va 8-misollari bilan bir xil; slayd „bazis holat = bazis qadam, rekursiv chaqiruv = induktiv faraz” moslikni ta'kidlaydi."
+    },
+    {
+      "segment": "M13-SEG-20",
+      "note": "S35 dagi ikki protsedura va $f_4$ ning rekursiv hisoblash daraxti (13.2.1-rasm) ma'ruza bilan bir xil; rasm faqat slaydda ko'rinadi, M13-IC-08 uni chizib beradi."
+    },
+    {
+      "segment": "M13-SEG-21",
+      "note": "S37 (13.2.2-rasm, $8, 2, 4, 6, 9, 7, 10, 1, 5, 3$) va S38 (13.2.1-jadval, 1-lemma, 3-teorema) ma'ruza bilan bir xil; 13.2.2-rasm faqat slaydda, M13-IC-09 bosqichlarni ko'rsatadi."
+    },
+    {
+      "segment": "M13-SEG-22",
+      "note": "S39 — 3-teoremaning isboti va qo'shimcha misollar: $n = 8$ da $4 \\cdot 1 + 2 \\cdot 3 + 1 \\cdot 7 = 17$; $n = 10^6$ da qo'shib saralash taxminan $2 \\cdot 10^7$, pufakcha saralash esa $5 \\cdot 10^{11}$ taqqoslash."
+    },
+    {
+      "segment": "M13-SEG-24",
+      "note": "S43 (xulosa, keyingi mavzu — binar munosabatlar, memoizatsiya savoli) va S44 (mustaqil ish) — slayd asosida. S45 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 13.1.6 va 13.2.5 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

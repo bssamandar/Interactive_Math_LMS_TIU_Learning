@@ -1,0 +1,36 @@
+# Findings about the ORIGINAL M13 sources (they are not edited; the owner decides).
+# Engine re-checks (tools/lmslib/recursion.py, tools/lmslib/funcs.py, tools/lmslib/ntheory.py): 13.1 MISOL 1–3,
+# 5–9, 13 (a_{m,n} = m + n(n+1)/2 for m, n ≤ 5), S07–S09, S14–S16, S25, S26; 13.2 MISOL 1, 3, 4, 9, 10,
+# 13.2.1-jadval, S30–S32, S35 (f_{n+1} − 1 qo'shish), S38, S39 (n = 8: 17 = 8·3 − 8 + 1), V-1…V-3 solutions —
+# no wrong numerical result found. Proofs of 13.1 MISOL 4, 1-teorema (Lame), 2-teorema, 13.2 MISOL 7, 8,
+# 1-lemma, 3-teorema were read line by line: no logical gap found.
+- id: M13-CONS-01
+  category: consistency
+  severity: low
+  location: {lecture: [M13-L-13.2.5]}
+  finding: "13.2.5 dagi 12-mashq: „$a^n \\textbf{ mod } m$ ni $b^n \\textbf{ mod } m = (b \\cdot (b^{n-1} \\textbf{ mod } m)) \\textbf{ mod } m$ ga asoslanib hisoblovchi rekursiv algoritm tuzing” — bitta jumlada asos goh $a$, goh $b$ deb belgilangan."
+  suggested_fix: "Ikkala joyda ham $b^n \\textbf{ mod } m$ deb yozish (4-algoritmdagi belgilash)."
+- id: M13-CONS-02
+  category: consistency
+  severity: low
+  location: {lecture: [M13-L-13.1.2]}
+  finding: "Lame teoremasining isbotida „4-misolga ko'ra $n > 2$ uchun $f_{n+1} > \\alpha^{n-1}$” deyilgan. 4-misol $f_{n+1} > \\alpha^{n-1}$ ni $n + 1 \\ge 3$, ya'ni $n \\ge 2$ uchun beradi; $n \\le 2$ hollar ($n \\le 5k$ o'z-o'zidan bajariladi) isbotda alohida aytilmagan. Xulosa to'g'ri."
+  suggested_fix: "„$n \\ge 2$ uchun” deb yozish va $n = 1$ holini bir jumla bilan izohlash."
+- id: M13-CONS-03
+  category: consistency
+  severity: low
+  location: {lecture: [M13-L-13.2.4]}
+  finding: "3-teorema isbotida $n = 2^m$ deb olingan; shu bo'limdagi 1-lemmada esa $m$ — birinchi ro'yxatdagi elementlar soni. Bitta harf ikki ma'noda ishlatilgan."
+  suggested_fix: "3-teorema isbotida $n = 2^k$ yoki $n = 2^r$ deb belgilash."
+- id: M13-GAP-01
+  category: content_gap
+  severity: low
+  location: {lecture: [M13-L-FIG-13.1.1, M13-L-13.1.2, M13-L-FIG-13.2.1, M13-L-FIG-13.2.2], slides: [M13-S06, M13-S09, M13-S11, M13-S35, M13-S37]}
+  finding: "Ma'ruza .tex manbasidagi rasm fayllari (13_1.png — rekursiv rasm, 13_5.png — $f_4$ daraxti, 13_6.png — qo'shib saralash sxemasi, 1.png va 2.png — Fibonachchi va Lame portretlari) yuklanmagan. Ular taqdimot PDF ida mavjud (S06, S09, S11, S35, S37), shuning uchun LMS darslari shu slaydlarga havola qiladi; $f_4$ daraxti va qo'shib saralash bosqichlarini M13-IC-08 va M13-IC-09 interaktiv chizadi."
+  suggested_fix: "Ma'ruza uchun rasm fayllarini (yoki ularning manbasini) berish."
+- id: M13-TEST-01
+  category: assessment_integrity
+  severity: medium
+  location: {slides: [M13-S09, M13-S16, M13-S30], lecture: [M13-L-EX-13.1-08, M13-L-13.2.5]}
+  finding: "Video-slaydlardagi (V-1…V-3) ayrim savollar ochiq slaydlarda, ma'ruza misollarida yoki mashqlarida yechimi bilan (yoki bir xil tuzilishda) uchraydi, shuning uchun yakuniy test savollari kamroq farqlovchi bo'ladi. Bunday misollar LMS darslarida alohida misol yoki mashq sifatida ishlatilmadi. Savollar ro'yxati faqat yopiq papkadagi hisobotda (restricted/authoring/M13/assessment_notes.md)."
+  suggested_fix: "V-slaydlardagi sonlarni o'zgartirish yoki mos misol va mashqlarni boshqasiga almashtirish."

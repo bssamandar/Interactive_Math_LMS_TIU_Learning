@@ -113,8 +113,11 @@
     {
       "id": "M13",
       "week": 13,
-      "title": "13-mavzu",
-      "status": "in_preparation"
+      "title": "Rekursiv ta'riflar va rekursiv algoritmlar",
+      "status": "ready",
+      "lessons": 24,
+      "exercises": 83,
+      "qa": null
     },
     {
       "id": "M14",
