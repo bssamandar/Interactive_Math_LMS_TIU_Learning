@@ -1,0 +1,29 @@
+{
+  "id": "M05-IC-06",
+  "type": "quine-mccluskey",
+  "title": "Quine–McCluskey qadamma-qadam",
+  "purpose": "Formulani kiriting: mintermlar 1 lar soni bo'yicha guruhlanadi, birlashtirish jadvallari, asosiy implikantlar va qoplash jadvali ko'rsatiladi (9–10-misollar).",
+  "config": {
+    "dialect": "boolean",
+    "variables": [
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "initial": "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z",
+    "presets": [
+      "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z",
+      "xyz + xy'z + x'yz + x'y'z + x'y'z'",
+      "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz"
+    ]
+  },
+  "source_refs": [
+    "M05-L-EX-3.4-09",
+    "M05-L-EX-3.4-10",
+    "M05-L-TAB-3.4.1",
+    "M05-L-TAB-3.4.5",
+    "M05-L-TAB-3.4.6",
+    "M05-L-TAB-3.4.7"
+  ]
+}

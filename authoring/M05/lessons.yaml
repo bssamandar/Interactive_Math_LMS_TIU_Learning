@@ -1,0 +1,825 @@
+# Micro-lessons of module M05 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Boolean dialect: x' (komplement), xy (ko'paytma), x + y (yig'indi), 0/1.
+# `minimal: true` on formula_input = the engine (Quine–McCluskey + exact cover) computes the least number of
+# literals; the student's answer must be a sum of products, take the same values (outside d-cells) and reach that minimum.
+# Public exercises never reuse the functions/questions of the video-only V-slides (final-test source).
+
+M05-SEG-01:
+  objective: "Mavzuning maqsadini bilish: DNSh dan eng kam literalli ko'paytmalar yig'indisiga o'tish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.1::Kombinatsion sxemaning samaradorligi"
+      - "M05-L-3.4.1::Har doim sxemani amalga oshirish uchun"
+  slides_note: "Reja (S03) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [dnf, minterm]
+      prompt: "$F(x,y,z)$ ning DNSh ida 5 ta minterm bor. DNSh bo'yicha qurilgan sxemada nechta uch kirishli AND elementi bo'ladi?"
+      options:
+        - {text: "5 ta — har bir minterm uchun bittadan", correct: true}
+        - {text: "3 ta — har bir o'zgaruvchi uchun bittadan"}
+        - {text: "8 ta — jadvalning har bir satri uchun"}
+        - {text: "1 ta"}
+      feedback:
+        correct: "To'g'ri: DNSh har doim ishlaydi, lekin u ko'pincha keragidan ko'p element beradi — shuning uchun minimallashtiramiz."
+        incorrect: "DNSh ning har bir hadi (minterm) alohida AND elementi bilan quriladi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [dnf, literal]
+      prompt: "3 o'zgaruvchili funksiyaning DNSh ida 4 ta minterm bor. DNSh da jami nechta literal qatnashadi?"
+      answer: 12
+      feedback:
+        correct: "To'g'ri: har bir mintermda 3 ta literal, $4\\cdot 3 = 12$. Minimallashtirish shu sonni kamaytiradi."
+        incorrect: "Mintermda har bir o'zgaruvchi (yoki uning komplementi) bir martadan qatnashadi."
+  summary: "DNSh har qanday funksiyani beradi, lekin hadlar soni keragidan ko'p bo'lishi mumkin. Bu mavzuda ikki usul: Karnaugh xaritalari (qo'lda) va Quine–McCluskey (mexanik)."
+
+M05-SEG-02:
+  objective: "Bitta o'zgaruvchida farq qiladigan ikki hadni birlashtirish va uning sxemadagi foydasini ko'rish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.1::Agar ikki had faqat bitta o‘zgaruvchi"
+      - "M05-L-3.4.1::Chiqish faqat quyidagi hollarda"
+      - "M05-L-3.4.1::Demak, $xz$ — sxemani ifodalovchi"
+    blocks: [M05-L-FIG-3.4.1]
+  formulas:
+    - {latex: "xyz+x\\overline{y}z=(y+\\overline{y})xz=xz", label: "Birlashtirish (S05)", check: {a: "xyz + xy'z", b: "xz"}}
+  components: [M05-IC-01]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [combining_terms]
+      prompt: "Qaysi ikki hadni bitta hadga birlashtirish mumkin?"
+      options:
+        - {text: "$x\\overline{y}z$ va $x\\overline{y}\\,\\overline{z}$", correct: true}
+        - {text: "$xyz$ va $\\overline{x}\\,\\overline{y}z$"}
+        - {text: "$x\\overline{y}$ va $\\overline{x}y$"}
+        - {text: "$xyz$ va $\\overline{x}\\,\\overline{y}\\,\\overline{z}$"}
+      feedback:
+        correct: "To'g'ri: ular faqat $z$ da farq qiladi: $x\\overline{y}z + x\\overline{y}\\,\\overline{z} = x\\overline{y}$."
+        incorrect: "Hadlar aynan bitta o'zgaruvchida farq qilishi kerak (birida o'zi, birida komplementi)."
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [combining_terms]
+      prompt: "$\\overline{x}y\\overline{z} + \\overline{x}\\,\\overline{y}\\,\\overline{z}$ ni bitta hadga birlashtiring."
+      variables: [x, y, z]
+      formula: "x'yz' + x'y'z'"
+      answer: "x'z'"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $(y + \\overline{y})\\overline{x}\\,\\overline{z} = \\overline{x}\\,\\overline{z}$."
+        incorrect: "Qaysi o'zgaruvchi birida o'zi, birida komplementi bilan? Uni qavsdan chiqaring. Masalan: x'z'"
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [combining_terms]
+      prompt: "Talaba: „$xy\\overline{z} + \\overline{x}yz$ ni $y$ ga birlashtirish mumkin, chunki ikkalasida ham $y$ bor.” To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: hadlar ikki o'zgaruvchida ($x$ va $z$) farq qiladi; $xy\\overline{z} + \\overline{x}yz \\neq y$ (masalan, $x = y = z = 1$ da chap tomon 0)."
+        incorrect: "Hadlar nechta o'zgaruvchida farq qiladi? $x = y = z = 1$ holatini tekshiring."
+  summary: "Ikki had aynan bitta o'zgaruvchida farq qilsa: $Ay + A\\overline{y} = A$. Bu sxemadan bitta elementni va bir nechta kirishni olib tashlaydi."
+
+M05-SEG-03:
+  objective: "Minimallashtirish ta'rifini, uning foydasini va murakkabligini bilish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.1::Har ikkala usulning maqsadi"
+      - "M05-L-3.4.1::Chipdagi mantiqiy elementlar sonini kamaytirish"
+      - "M05-L-3.4.1::Afsuski, ko‘p o‘zgaruvchili Bul funksiyalarini"
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: multi
+      requires: [minimization]
+      prompt: "Minimallashtirishning foydalari qaysilar? (Barchasini belgilang.)"
+      options:
+        - {text: "Chipda kamroq element — arzonroq", correct: true}
+        - {text: "Elementlarga kamroq kirish — tezroq hisoblash", correct: true}
+        - {text: "Sxemaning ishonchliligi oshadi", correct: true}
+        - {text: "Funksiyaning qiymatlari o'zgaradi"}
+      feedback:
+        correct: "To'g'ri. Minimallashtirish funksiyani o'zgartirmaydi — faqat uni arzonroq amalga oshiradi."
+        incorrect: "S06 ga qarang. Minimal ifoda boshlang'ich funksiyaga teng bo'lishi shart."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [minimization_complexity]
+      prompt: "Nega katta sxemalar uchun evristik usullar ishlatiladi?"
+      options:
+        - {text: "Minimallashtirish NP-to'liq: aniq usullar o'zgaruvchilar ko'payganda juda sekinlashadi", correct: true}
+        - {text: "Evristik usullar har doim aniq minimumni beradi"}
+        - {text: "Quine–McCluskey 4 tadan ortiq o'zgaruvchida ishlamaydi"}
+        - {text: "K-xaritalar ko'p o'zgaruvchida tezroq"}
+      feedback:
+        correct: "To'g'ri: evristikalar tez, lekin har doim ham mutlaq minimal ifodani bermaydi (S07)."
+        incorrect: "S07: minimallashtirish murakkabligi haqida nima deyilgan?"
+  summary: "Minimallashtirish — teng kuchli ko'paytmalar yig'indilari orasidan literallar soni eng kamini topish. Masala NP-to'liq: aniq usullar ~25 o'zgaruvchigacha, kattaroq sxemalar uchun evristikalar."
+
+M05-SEG-04:
+  objective: "Ikki o'zgaruvchili K-xaritani tuzish va qo'shni kataklarni aniqlash."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::Sxemani ifodalovchi Bul ifodasidagi"
+      - "M05-L-3.4.2::$x$ va $y$ o‘zgaruvchilariga bog‘liq"
+      - "M05-L-3.4.2::Agar ikkita minterm faqat bitta literal"
+    blocks: [M05-L-FIG-3.4.2]
+  worked_example: M05-L-EX-3.4-01
+  components: [M05-IC-02]
+  exercises:
+    - id: E1
+      level: identify
+      type: numeric
+      requires: [kmap]
+      prompt: "$x\\overline{y} + \\overline{x}y + xy$ ning K-xaritasida nechta katakda 1 turadi?"
+      answer: 3
+      check: {kind: count_true, formula: "xy' + x'y + xy"}
+      feedback:
+        correct: "To'g'ri: har bir minterm — bitta katak."
+        incorrect: "Ifodada nechta turli minterm bor?"
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [kmap, adjacency]
+      prompt: "Ikki o'zgaruvchili K-xaritada $x\\overline{y}$ katagi qaysi kataklar bilan qo'shni?"
+      options:
+        - {text: "$xy$ va $\\overline{x}\\,\\overline{y}$", correct: true}
+        - {text: "Faqat $\\overline{x}y$"}
+        - {text: "$\\overline{x}y$ va $xy$"}
+        - {text: "Barcha uchta katak bilan"}
+      feedback:
+        correct: "To'g'ri: ular $x\\overline{y}$ dan bitta literal bilan farq qiladi; $\\overline{x}y$ esa diagonalda (ikki literal farq)."
+        incorrect: "Qo'shni — mintermlar aynan bitta literalda farq qiladi."
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [kmap]
+      prompt: "K-xaritada $1$ lar faqat $xy$ va $\\overline{x}\\,\\overline{y}$ kataklarida. Funksiyani mintermlar yig'indisi ko'rinishida yozing."
+      variables: [x, y]
+      answer: "xy + x'y'"
+      form: minterm_sum
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: har bir $1$ li katak — bitta minterm."
+        incorrect: "Har bir $1$ li katakning mintermini yozib, ularni qo'shing. Masalan: xy + x'y'"
+  summary: "2 o'zgaruvchili K-xarita — 4 katak, har biri bitta minterm. Ikki katak qo'shni, agar mintermlari bitta literalda farq qilsa (diagonal kataklar qo'shni emas)."
+
+M05-SEG-05:
+  objective: "Qo'shni $1$ larni bloklarga birlashtirib, minimal ifodani topish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::K-xaritadan birlashtirilishi mumkin"
+      - "M05-L-3.4.2::K-xaritada birlashtirilishi mumkin bo‘lgan mintermlarga"
+    blocks: [M05-L-FIG-3.4.4]
+  worked_example: M05-L-EX-3.4-02
+  formulas:
+    - {latex: "\\overline{x}y+\\overline{x}\\,\\overline{y}+x\\overline{y}=\\overline{x}+\\overline{y}", label: "2-misol (c)", check: {a: "x'y + x'y' + xy'", b: "x' + y'"}}
+  components: [M05-IC-02]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [kmap_grouping]
+      prompt: "K-xarita yordamida soddalashtiring: $xy + x\\overline{y}$."
+      variables: [x, y]
+      formula: "xy + xy'"
+      answer: "x"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $x$ qatoridagi ikki katak bitta blok — $x$."
+        incorrect: "Ikkala $1$ qaysi qatorda? Blok qaysi literalni beradi?"
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [kmap_grouping]
+      prompt: "S46: $\\overline{x}\\,\\overline{y} + \\overline{x}y + xy$ ni minimallashtiring."
+      variables: [x, y]
+      formula: "x'y' + x'y + xy"
+      answer: "x' + y"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $\\overline{x}$ qatori va $y$ ustuni — ikki blok, $xy$/$\\overline{x}y$ katagi ikkalasida (bloklar ustma-ust tushishi mumkin)."
+        incorrect: "Uchta $1$ ni ikkita ikki katakli blok bilan qoplang. Masalan: x' + y"
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [kmap_grouping, adjacency]
+      prompt: "Talaba $x\\overline{y} + \\overline{x}y$ ning K-xaritasida ikki $1$ ni bitta blokka olib, $1$ deb yozdi. Xatosi nimada?"
+      options:
+        - {text: "Kataklar diagonalda — qo'shni emas; ifodani soddalashtirib bo'lmaydi", correct: true}
+        - {text: "To'g'ri javob $x + y$"}
+        - {text: "To'g'ri javob $x$"}
+        - {text: "Xato yo'q"}
+      feedback:
+        correct: "To'g'ri: $x\\overline{y} + \\overline{x}y = x\\oplus y$ — minimal ko'rinish shu ikki had (S12)."
+        incorrect: "Ikki katak bitta literalda farq qiladimi? Blokda faqat qo'shni kataklar bo'ladi."
+  summary: "Qo'shni $1$ lar bloklarga birlashadi: blok qancha katta bo'lsa, had shuncha qisqa. Bloklar imkon qadar katta va kam bo'lsin, har bir $1$ kamida bitta blokda; bloklar ustma-ust tushishi mumkin."
+
+M05-SEG-06:
+  video_only: true
+  objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-1 topshirig'i ikki o'zgaruvchili K-xaritalar va birlashtirishga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M05-SEG-07:
+  objective: "Uch o'zgaruvchili K-xaritani tuzish, o'ralishni (chap va o'ng ustunlar qo'shni) hisobga olish va blok o'lchamidan literallar sonini topish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::Uch o‘zgaruvchili K-xarita sakkizta katakka"
+      - "M05-L-3.4.2::Uch o‘zgaruvchili K-xaritani tuzish usullaridan biri"
+      - "M05-L-3.4.2::Uch o‘zgaruvchili kengaytmani soddalashtirish"
+    blocks: [M05-L-FIG-3.4.5, M05-L-FIG-3.4.6]
+  formulas:
+    - {latex: "2^k\\ \\text{katakli blok}\\ \\to\\ n-k\\ \\text{literal}", label: "Blok o'lchami va literallar (S18)"}
+  components: [M05-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [kmap3, adjacency]
+      prompt: "Uch o'zgaruvchili K-xaritada (ustunlar $yz,\\ y\\overline{z},\\ \\overline{y}\\,\\overline{z},\\ \\overline{y}z$) $x\\,yz$ katagi bilan qaysi katak **qo'shni emas**?"
+      options:
+        - {text: "$x\\overline{y}\\,\\overline{z}$", correct: true}
+        - {text: "$x\\overline{y}z$ (o'ralish bo'yicha)"}
+        - {text: "$\\overline{x}yz$"}
+        - {text: "$xy\\overline{z}$"}
+      feedback:
+        correct: "To'g'ri: $xyz$ va $x\\overline{y}\\,\\overline{z}$ ikki literalda farq qiladi. $x\\overline{y}z$ esa eng o'ng ustunda — silindrda $yz$ ustuni bilan yonma-yon."
+        incorrect: "Har bir variantni $xyz$ bilan solishtiring: nechta literal farq qiladi?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [block_literals]
+      prompt: "Uch o'zgaruvchili K-xaritada 4 katakli blok ($1\\times 4$ yoki $2\\times 2$) nechta literalli ko'paytmaga mos keladi?"
+      answer: 1
+      feedback:
+        correct: "To'g'ri: $4 = 2^2$, demak $3 - 2 = 1$ literal (masalan, $\\overline{z}$)."
+        incorrect: "$2^k$ katakli blok $n - k$ literal beradi; bu yerda $n = 3$."
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [kmap3, kmap_grouping]
+      prompt: "S46: $xy\\overline{z} + x\\overline{y}\\,\\overline{z} + \\overline{x}y\\overline{z} + \\overline{x}\\,\\overline{y}\\,\\overline{z}$ qaysi bitta literalga teng?"
+      variables: [x, y, z]
+      formula: "xyz' + xy'z' + x'yz' + x'y'z'"
+      answer: "z'"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $y\\overline{z}$ va $\\overline{y}\\,\\overline{z}$ ustunlari — $2\\times 2$ blok, $\\overline{z}$."
+        incorrect: "To'rtta $1$ qaysi ustunlarda? Ularning umumiy literali qaysi?"
+    - id: E4
+      level: transfer
+      type: formula_input
+      requires: [kmap3, kmap_grouping]
+      prompt: "O'ralishdan foydalanib minimallashtiring: $xyz + x\\overline{y}z$ (ular xaritaning eng chap va eng o'ng ustunlarida)."
+      variables: [x, y, z]
+      formula: "xyz + xy'z"
+      answer: "xz"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $yz$ va $\\overline{y}z$ ustunlari silindrda qo'shni, blok $xz$."
+        incorrect: "Chap va o'ng chetdagi kataklar qo'shni. Ularning umumiy literallari qaysi?"
+  summary: "3 o'zgaruvchili K-xarita — $2\\times 4$; ustunlar $yz,\\ y\\overline{z},\\ \\overline{y}\\,\\overline{z},\\ \\overline{y}z$ (Gray tartibi), chap va o'ng chetlar ham qo'shni. Blok: 2 katak → 2 literal, 4 katak → 1 literal, 8 katak → 1 (doimiy)."
+
+M05-SEG-08:
+  objective: "Implikant, asosiy implikant va zaruriy asosiy implikantni farqlash."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::Faqat $1$ lardan iborat blokka mos"
+      - "M05-L-3.4.2::Maqsad — xaritada imkon qadar eng katta"
+      - "M05-L-3.4.2::Xaritadagi barcha $1$ larni asosiy implikantlarga"
+  components: [M05-IC-03]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [implicant, prime_implicant]
+      prompt: "$F = xy + \\overline{x}\\,\\overline{y}\\,\\overline{z}$ (3 o'zgaruvchi). Har bir ko'paytma $F$ uchun nima?"
+      categories: ["asosiy implikant", "implikant, lekin asosiy emas", "implikant emas"]
+      items:
+        - {text: "$xy$", answer: "asosiy implikant"}
+        - {text: "$xyz$", answer: "implikant, lekin asosiy emas"}
+        - {text: "$\\overline{x}\\,\\overline{y}\\,\\overline{z}$", answer: "asosiy implikant"}
+        - {text: "$x$", answer: "implikant emas"}
+      feedback:
+        correct: "To'g'ri: $xyz$ bloki kattaroq $xy$ bloki ichida; $x$ bloki $x\\overline{y}$ kataklarini ham oladi, u yerda $F = 0$."
+        incorrect: "Implikant — bloki faqat $1$ lardan iborat. Asosiy — undan kattaroq $1$ lar blokiga kirmaydi."
+    - id: E2
+      level: apply
+      type: multi
+      requires: [prime_implicant]
+      prompt: "$F(x,y,z) = x\\overline{y} + \\overline{x}z + y\\overline{z}$ ning asosiy implikantlarini belgilang. (K-xaritani chizing.)"
+      options:
+        - {text: "$x\\overline{y}$", formula: "xy'", correct: true}
+        - {text: "$\\overline{x}z$", formula: "x'z", correct: true}
+        - {text: "$y\\overline{z}$", formula: "yz'", correct: true}
+        - {text: "$x\\overline{z}$", formula: "xz'", correct: true}
+        - {text: "$\\overline{y}z$", formula: "y'z", correct: true}
+        - {text: "$\\overline{x}y$", formula: "x'y", correct: true}
+        - {text: "$xyz$", formula: "xyz"}
+      check: {kind: prime_options, formula: "xy' + x'z + yz'", variables: [x, y, z]}
+      feedback:
+        correct: "To'g'ri: 6 ta $1$ xaritada „halqa” hosil qiladi va 6 ta ikki katakli asosiy implikant bor; $xyz$ katagida esa $F = 0$."
+        incorrect: "Xaritada $F = 0$ bo'lgan kataklar faqat $xyz$ va $\\overline{x}\\,\\overline{y}\\,\\overline{z}$. Qolgan har bir juft qo'shni $1$ ni tekshiring."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [essential_prime]
+      prompt: "Oldingi mashqdagi $F = x\\overline{y} + \\overline{x}z + y\\overline{z}$ ning nechta **zaruriy** asosiy implikanti bor?"
+      answer: 0
+      check: {kind: essential_count, formula: "xy' + x'z + yz'", variables: [x, y, z]}
+      feedback:
+        correct: "To'g'ri: har bir $1$ ikkita asosiy implikant bilan qoplanadi — zaruriylari yo'q, minimal qoplama ikki xil ($x\\overline{y} + \\overline{x}z + y\\overline{z}$ yoki $x\\overline{z} + \\overline{y}z + \\overline{x}y$)."
+        incorrect: "Zaruriy — biror $1$ ni faqat u qamrab oladi. Har bir $1$ li katakni nechta blok qamraydi?"
+  summary: "Implikant — faqat $1$ lardan iborat blok. Asosiy implikant — kattaroq $1$ lar blokiga kirmaydi. Zaruriy — biror $1$ ni yolg'iz qamrab oladi va albatta javobga kiradi. Minimal qoplama bir nechta bo'lishi mumkin."
+
+M05-SEG-09:
+  objective: "Uch o'zgaruvchili funksiyani K-xaritada minimallashtirish: avval zaruriy implikantlar, keyin qolgan $1$ lar."
+  theory: {}
+  worked_example: M05-L-EX-3.4-03
+  formulas:
+    - {latex: "\\text{(d)}\\ xy\\overline z+x\\overline y\\,\\overline z+\\overline x\\,\\overline yz+\\overline x\\,\\overline y\\,\\overline z=x\\overline z+\\overline x\\,\\overline y", label: "3-misol (d)", check: {a: "xyz' + xy'z' + x'y'z + x'y'z'", b: "xz' + x'y'"}}
+  components: [M05-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [kmap3, kmap_grouping, essential_prime]
+      prompt: "K-xarita yordamida minimallashtiring: $xyz + x\\overline{y}z + xy\\overline{z} + \\overline{x}\\,\\overline{y}z$."
+      variables: [x, y, z]
+      formula: "xyz + xy'z + xyz' + x'y'z"
+      answer: "xy + y'z"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $xy$ va $\\overline{y}z$ — ikkala blok ham zaruriy. ($xz$ ham asosiy implikant, lekin ortiqcha.)"
+        incorrect: "$1$ larni xaritaga qo'ying; $xy\\overline{z}$ va $\\overline{x}\\,\\overline{y}z$ kataklarini qamraydigan eng katta bloklarni toping."
+    - id: E2
+      level: solve
+      type: mcq
+      requires: [kmap3, essential_prime, prime_implicant]
+      prompt: "3-misol (d) da $\\overline{y}\\,\\overline{z}$ ham asosiy implikant. Nega u javobga kirmaydi?"
+      options:
+        - {text: "Uning kataklari zaruriy $x\\overline{z}$ va $\\overline{x}\\,\\overline{y}$ bilan allaqachon qoplangan", correct: true}
+        - {text: "U implikant emas"}
+        - {text: "U uch literalli"}
+        - {text: "O'ralish ishlatilgani uchun"}
+      feedback:
+        correct: "To'g'ri: uni qo'shish literallar sonini kamaytirmaydi, faqat oshiradi (S21)."
+        incorrect: "S21 dagi punktir blokka qarang: uning kataklari yana qaysi bloklarda bor?"
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [kmap3, kmap_grouping]
+      prompt: "$x\\overline{y}z + x\\overline{y}\\,\\overline{z} + \\overline{x}yz + \\overline{x}\\,\\overline{y}z + \\overline{x}\\,\\overline{y}\\,\\overline{z}$ (3-misol, b) uchun qaysi javob minimal?"
+      options:
+        - {text: "$\\overline{y} + \\overline{x}z$", formula: "y' + x'z", correct: true}
+        - {text: "$x\\overline{y} + \\overline{x}\\,\\overline{y} + \\overline{x}z$", formula: "xy' + x'y' + x'z"}
+        - {text: "$\\overline{y} + \\overline{x}yz$", formula: "y' + x'yz"}
+        - {text: "$\\overline{y} + z$", formula: "y' + z"}
+      check: {kind: minimal_options, formula: "xy'z + xy'z' + x'yz + x'y'z + x'y'z'", variables: [x, y, z]}
+      feedback:
+        correct: "To'g'ri: $\\overline{y}$ — 4 katakli blok, $\\overline{x}z$ — o'ralishsiz ikki katak; 3 literal."
+        incorrect: "Ikkinchi variant to'g'ri, lekin bloklar kichik; uchinchisida $\\overline{x}yz$ ni kattaroq blokka olish mumkin; to'rtinchisi $xyz$ da xato."
+  summary: "Algoritm: $1$ larni qo'ying → eng katta bloklarni (asosiy implikantlarni) toping → zaruriylarini oling → qolgan $1$ larni eng kam literalli implikantlar bilan qoplang."
+
+M05-SEG-10:
+  video_only: true
+  objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-2 topshirig'i uch o'zgaruvchili K-xaritada asosiy va zaruriy implikantlarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M05-SEG-11:
+  objective: "To'rt o'zgaruvchili K-xaritani tuzish va undagi qo'shnilikni (tor sirt) tushunish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::To‘rt o‘zgaruvchili K-xarita 16 ta katakka"
+      - "M05-L-3.4.2::Ikki katak qo‘shni deyiladi faqat va faqat"
+    blocks: [M05-L-FIG-3.4.8, M05-L-FIG-3.4.9]
+  components: [M05-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [kmap4]
+      prompt: "To'rt o'zgaruvchili K-xaritada qatorlar $wx,\\ w\\overline{x},\\ \\overline{w}\\,\\overline{x},\\ \\overline{w}x$. Qaysi ikki qator qo'shni **emas**?"
+      options:
+        - {text: "$wx$ va $\\overline{w}\\,\\overline{x}$", correct: true}
+        - {text: "$wx$ va $\\overline{w}x$ (yuqori va pastki)"}
+        - {text: "$w\\overline{x}$ va $\\overline{w}\\,\\overline{x}$"}
+        - {text: "$wx$ va $w\\overline{x}$"}
+      feedback:
+        correct: "To'g'ri: $wx$ va $\\overline{w}\\,\\overline{x}$ ikki literalda farq qiladi; yuqori va pastki qatorlar esa qo'shni (tor)."
+        incorrect: "Qatorlarni Gray kodida yozing: $11, 10, 00, 01$. Qaysi juftlik ikki bitda farq qiladi?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [kmap4, block_literals]
+      prompt: "S46: to'rt o'zgaruvchili K-xaritada 4 katakli blok nechta literal beradi?"
+      answer: 2
+      feedback:
+        correct: "To'g'ri: $4 = 2^2$, $4 - 2 = 2$ literal."
+        incorrect: "$2^k$ katakli blok $n - k$ literal beradi; $n = 4$."
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [kmap4, kmap_grouping]
+      prompt: "To'rt o'zgaruvchili xaritada $1$ lar faqat $w\\overline{x}\\,\\overline{y}\\,\\overline{z}$, $w\\overline{x}y\\overline{z}$, $\\overline{w}\\,\\overline{x}\\,\\overline{y}\\,\\overline{z}$, $\\overline{w}\\,\\overline{x}y\\overline{z}$ kataklarida. Minimal ifodani yozing."
+      variables: [w, x, y, z]
+      formula: "wx'y'z' + wx'yz' + w'x'y'z' + w'x'yz'"
+      answer: "x'z'"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: ikki o'rta qator ($w\\overline{x}$, $\\overline{w}\\,\\overline{x}$) va chetki ustunlar emas — $y\\overline{z}$, $\\overline{y}\\,\\overline{z}$ ustunlari: $2\\times 2$ blok $\\overline{x}\\,\\overline{z}$."
+        incorrect: "To'rtta katakning umumiy literallari qaysi? $w$ va $y$ o'zgaradi."
+  summary: "4 o'zgaruvchili K-xarita — $4\\times 4$, qator va ustunlar Gray tartibida ($11, 10, 00, 01$). Har bir katak 4 ta qo'shniga ega; yuqori–pastki qatorlar va chap–o'ng ustunlar ham qo'shni (tor). Bloklar: 2, 4, 8, 16 katak."
+
+M05-SEG-12:
+  objective: "To'rt o'zgaruvchili funksiyalarni K-xarita bilan minimallashtirish."
+  theory: {}
+  worked_example: M05-L-EX-3.4-04
+  formulas:
+    - {latex: "\\text{(c)}\\ \\overline z+\\overline wx+w\\overline xy", label: "4-misol (c) javobi", check: {a: "wxyz' + wxy'z' + wx'yz + wx'yz' + wx'y'z' + w'xyz + w'xyz' + w'xy'z' + w'xy'z + w'x'yz' + w'x'y'z'", b: "z' + w'x + wx'y"}}
+  components: [M05-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [kmap4, kmap_grouping]
+      prompt: "Minimallashtiring: $wxyz + wx\\overline{y}z + w\\overline{x}yz + w\\overline{x}\\,\\overline{y}z$."
+      variables: [w, x, y, z]
+      formula: "wxyz + wxy'z + wx'yz + wx'y'z"
+      answer: "wz"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $w$ qatorlari va $z$ ustunlari — $2\\times 2$ blok."
+        incorrect: "To'rtta mintermda qaysi literallar o'zgarmaydi?"
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [kmap4, kmap_grouping, essential_prime]
+      prompt: "Minimallashtiring: $F = \\overline{w}\\,\\overline{x}\\,\\overline{y}\\,\\overline{z} + \\overline{w}\\,\\overline{x}y\\overline{z} + w\\overline{x}\\,\\overline{y}\\,\\overline{z} + w\\overline{x}y\\overline{z} + \\overline{w}xyz + wxyz$."
+      variables: [w, x, y, z]
+      formula: "w'x'y'z' + w'x'yz' + wx'y'z' + wx'yz' + w'xyz + wxyz"
+      answer: "x'z' + xyz"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $\\overline{x}\\,\\overline{z}$ — o'rta qatorlar va chetki emas, $\\overline{z}$ ustunlari; $xyz$ — yuqori va pastki qatorlarning $yz$ ustuni (o'ralish)."
+        incorrect: "Ikkita blok yetarli: biri 4 katakli, biri yuqori va pastki qatorlar orqali o'ralgan 2 katakli."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [kmap4, prime_implicant]
+      prompt: "4-misol (b): $wx\\overline y\\,\\overline z + w\\overline xyz + w\\overline xy\\overline z + w\\overline x\\,\\overline y\\,\\overline z + \\overline wx\\overline y\\, \\overline z +\\overline w\\, \\overline xy\\overline z+ \\overline w\\, \\overline x\\,\\overline y\\,\\overline z$. Qaysi javob minimal?"
+      options:
+        - {text: "$\\overline y\\,\\overline z + w\\overline xy + \\overline x\\,\\overline z$", formula: "y'z' + wx'y + x'z'", correct: true}
+        - {text: "$\\overline y\\,\\overline z + w\\overline xyz + \\overline x\\,\\overline z$", formula: "y'z' + wx'yz + x'z'"}
+        - {text: "$\\overline z + w\\overline xy$", formula: "z' + wx'y"}
+        - {text: "$\\overline y\\,\\overline z + w\\overline xy + \\overline w\\,\\overline x\\,y\\overline z$", formula: "y'z' + wx'y + w'x'yz'"}
+      check: {kind: minimal_options, formula: "wxy'z' + wx'yz + wx'yz' + wx'y'z' + w'xy'z' + w'x'yz' + w'x'y'z'", variables: [w, x, y, z]}
+      feedback:
+        correct: "To'g'ri (S28). Ikkinchi va to'rtinchi variantlar teng kuchli, lekin bloklar kichik; uchinchisi $wxy\\overline{z}$ da xato."
+        incorrect: "Har bir variantni xarita bilan tekshiring: qiymatlar to'g'rimi va bloklar eng kattami?"
+  summary: "To'rt o'zgaruvchida ham avval eng katta bloklar, keyin zaruriylar. O'ralishni unutmang: chetki qator/ustunlar va to'rt burchak ham blok bo'ladi."
+
+M05-SEG-13:
+  objective: "n o'zgaruvchili K-xarita o'lchamini va Gray kodi bilan qator/ustunlarni belgilashni bilish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.2::Shu kabi usulda to‘rtdan ortiq"
+      - "M05-L-3.4.2::Qatorlar va ustunlar shunday joylashtirilishi"
+      - "M05-L-3.4.2::$n$ o‘zgaruvchili Bul funksiyasini K-xarita yordamida"
+  worked_example: M05-L-EX-3.4-06
+  components: []
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [gray_code]
+      prompt: "Gray kodidagi qo'shni kodlar qanday farq qiladi?"
+      options:
+        - {text: "Aynan bitta bitda", correct: true}
+        - {text: "Bittaga katta son"}
+        - {text: "Ikki bitda"}
+        - {text: "Teskari tartibda"}
+      feedback:
+        correct: "To'g'ri: shuning uchun qo'shni kataklarning mintermlari bitta literalda farq qiladi."
+        incorrect: "$11, 10, 00, 01$ ketma-ketligidagi qo'shni juftlarni solishtiring."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [gray_code]
+      prompt: "S46: 5 o'zgaruvchili K-xaritada nechta katak bor?"
+      answer: 32
+      feedback:
+        correct: "To'g'ri: $2^5 = 32$; $2^{\\lfloor 5/2\\rfloor} = 4$ qator va $2^{\\lceil 5/2\\rceil} = 8$ ustun."
+        incorrect: "$n$ o'zgaruvchili K-xaritada $2^n$ katak."
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [gray_code]
+      prompt: "5 o'zgaruvchili xaritada ustun Gray kodi $101$ ($x_3x_4x_5$) va qator kodi $01$ ($x_1x_2$). Shu katakning mintermini yozing ($x_1, \\dots, x_5$)."
+      variables: [x1, x2, x3, x4, x5]
+      answer: "x1'x2x3x4'x5"
+      form: minterm
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $1 \\to x_i$, $0 \\to \\overline{x}_i$: $\\overline{x}_1x_2x_3\\overline{x}_4x_5$."
+        incorrect: "Avval qator ($x_1x_2 = 01$), keyin ustun ($x_3x_4x_5 = 101$) bitlarini literallarga aylantiring. Masalan: x1'x2x3x4'x5"
+  summary: "n o'zgaruvchili K-xarita: $2^{\\lfloor n/2\\rfloor}$ qator × $2^{\\lceil n/2\\rceil}$ ustun. Qator/ustunlar Gray kodida; 5–6 o'zgaruvchida qo'shimcha qo'shnilik qoidalari kerak, undan ko'pida K-xarita noqulay."
+
+M05-SEG-14:
+  objective: "Ahamiyatsiz shartlardan (d) foydalanib bloklarni kattalashtirish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.3::Ba’zi mantiqiy sxemalarda biz faqat"
+    blocks: [M05-L-TAB-3.4.1, M05-L-FIG-3.4.11]
+  worked_example: M05-L-EX-3.4-08
+  formulas:
+    - {latex: "F(w,x,y,z)=w+xy+xz", label: "BCD: raqam ≥ 5 (d-kataklar bilan)"}
+  components: [M05-IC-05]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [dont_care]
+      prompt: "K-xaritadagi $d$ katakni qanday ishlatamiz?"
+      options:
+        - {text: "Blokni kattalashtirsa $1$, aks holda $0$ deb olamiz", correct: true}
+        - {text: "Har doim $1$ deb olamiz"}
+        - {text: "Har doim $0$ deb olamiz"}
+        - {text: "Uni albatta biror blok bilan qoplashimiz kerak"}
+      feedback:
+        correct: "To'g'ri: tanlov bizniki; faqat $d$ lardan iborat blok qo'shish ortiqcha."
+        incorrect: "S31: $d$ — „ahamiyatsiz”: bu kombinatsiya hech qachon yuz bermaydi."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [bcd, dont_care]
+      prompt: "BCD da bitta o'nlik raqam 4 bit bilan kodlanadi. 16 kombinatsiyadan nechtasi ahamiyatsiz ($d$)?"
+      answer: 6
+      feedback:
+        correct: "To'g'ri: faqat 10 ta raqam bor, $1010$–$1111$ — 6 ta kod ishlatilmaydi."
+        incorrect: "16 dan nechta raqam kodini ayirish kerak?"
+    - id: E3
+      level: solve
+      type: formula_input
+      requires: [bcd, dont_care, kmap4]
+      prompt: "BCD raqam **juft** bo'lsa $F = 1$ ($0, 2, 4, 6, 8$), toq bo'lsa $0$; $1010$–$1111$ — $d$. $d$ lardan foydalanib minimal $F(w,x,y,z)$ ni toping."
+      variables: [w, x, y, z]
+      formula: "z'"
+      dont_care: [10, 11, 12, 13, 14, 15]
+      answer: "z'"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: juft raqam — oxirgi bit $z = 0$. $d$ lar bilan butun $\\overline{z}$ ustunlari bitta 8 katakli blok."
+        incorrect: "Juft sonning ikkilik yozuvida qaysi bit 0 ga teng?"
+    - id: E4
+      level: transfer
+      type: formula_input
+      requires: [bcd, dont_care, kmap4]
+      prompt: "BCD raqam $\\ge 8$ bo'lsa $F = 1$, aks holda $0$; $1010$–$1111$ — $d$. Minimal $F$ ni yozing."
+      variables: [w, x, y, z]
+      formula: "wx'y'"
+      dont_care: [10, 11, 12, 13, 14, 15]
+      answer: "w"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $8 = 1000$, $9 = 1001$ va barcha $d$ lar — $w = 1$ ning 8 katagi."
+        incorrect: "8 va 9 ning kodlari $1000$, $1001$. $d$ larni $1$ deb olsangiz, qaysi katta blok hosil bo'ladi?"
+  summary: "Ahamiyatsiz kombinatsiyalar ($d$) uchun chiqish ixtiyoriy: blokni kattalashtirsa $1$ deb olamiz. BCD misolida $d$ siz 9 literal, $d$ bilan $F = w + xy + xz$ (5 literal)."
+
+M05-SEG-15:
+  objective: "Quine–McCluskey usulining birinchi bosqichi: mintermlarni bitlar satri bilan yozib, ketma-ket birlashtirish va asosiy implikantlarni topish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.4::K-xaritalardan ko‘paytmalar yig‘indisi"
+      - "M05-L-3.4.4::*Yechilishi:* Kengaytmadagi mintermlarni"
+      - "M05-L-3.4.4::Birlashtirilishi mumkin bo‘lgan mintermlar faqat"
+      - "M05-L-3.4.4::Keyingi qadamda ikki literalli"
+    blocks: [M05-L-TAB-3.4.2, M05-L-TAB-3.4.3]
+  components: [M05-IC-06]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [quine_mccluskey]
+      prompt: "$\\overline{x}y\\overline{z}$ mintermining bitlar satri qaysi?"
+      options:
+        - {text: "$010$", correct: true}
+        - {text: "$101$"}
+        - {text: "$011$"}
+        - {text: "$110$"}
+      feedback:
+        correct: "To'g'ri: o'zgaruvchining o'zi — 1, komplementi — 0."
+        incorrect: "$x \\to$ 1-bit, $y \\to$ 2-bit, $z \\to$ 3-bit; komplement — 0."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [quine_mccluskey]
+      prompt: "Qaysi ikki satrni birlashtirish mumkin va natija qanday?"
+      options:
+        - {text: "$1-0$ va $1-1$ → $1--$", correct: true}
+        - {text: "$10-$ va $1-1$ → $1--$"}
+        - {text: "$110$ va $011$ → $-1-$"}
+        - {text: "$001$ va $010$ → $0--$"}
+      feedback:
+        correct: "To'g'ri: tirelar bir joyda va faqat bitta pozitsiyada farq."
+        incorrect: "Birlashtirish uchun tirelar bir xil pozitsiyada va qolgan bitlardan aynan bittasi farq qilishi kerak."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [quine_mccluskey, prime_implicant]
+      prompt: "S46: $\\overline{x}\\,\\overline{y}\\,\\overline{z} + \\overline{x}\\,\\overline{y}z + x\\overline{y}z$ uchun Quine–McCluskey birinchi bosqichini bajaring. Nechta asosiy implikant hosil bo'ladi?"
+      answer: 2
+      check: {kind: prime_count, formula: "x'y'z' + x'y'z + xy'z", variables: [x, y, z]}
+      feedback:
+        correct: "To'g'ri: $000$+$001$ → $00-$ ($\\overline{x}\\,\\overline{y}$), $001$+$101$ → $-01$ ($\\overline{y}z$); ular boshqa birlashmaydi."
+        incorrect: "Uchta satr: $000$, $001$, $101$. Qaysi juftlar bitta bitda farq qiladi?"
+  summary: "Quine–McCluskey: mintermlar — bitlar satri; $1$ lar soni bo'yicha guruhlanadi; bitta pozitsiyada farq qiladiganlar „$-$” bilan birlashadi; tirelari bir joyda bo'lganlar yana birlashadi. Ishlatilmay qolganlar — asosiy implikantlar."
+
+M05-SEG-16:
+  objective: "Qoplash jadvali yordamida zaruriy implikantlarni va minimal ifodani tanlash."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.4::Kamroq literalli ko‘paytma hosil qilishda ishlatilmagan hadlar"
+    blocks: [M05-L-TAB-3.4.4]
+  components: [M05-IC-06]
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [qm_cover, essential_prime]
+      prompt: "Qoplash jadvalida qaysi qator albatta tanlanadi?"
+      options:
+        - {text: "Biror ustunda yagona X turgan qator", correct: true}
+        - {text: "Eng ko'p X li qator"}
+        - {text: "Eng kam literalli qator"}
+        - {text: "Birinchi qator"}
+      feedback:
+        correct: "To'g'ri: shu mintermni boshqa hech bir implikant qoplamaydi — u zaruriy."
+        incorrect: "Zaruriy implikant ta'rifini eslang."
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [qm_cover, quine_mccluskey]
+      prompt: "S46: Quine–McCluskey bilan $\\overline{x}\\,\\overline{y}\\,\\overline{z} + \\overline{x}\\,\\overline{y}z + x\\overline{y}z$ ni minimallashtiring."
+      variables: [x, y, z]
+      formula: "x'y'z' + x'y'z + xy'z"
+      answer: "x'y' + y'z"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: ikkala asosiy implikant ham zaruriy ($000$ ni faqat $\\overline{x}\\,\\overline{y}$, $101$ ni faqat $\\overline{y}z$ qoplaydi)."
+        incorrect: "Qoplash jadvalini tuzing: $000$ va $101$ ustunlarida nechtadan X bor?"
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [qm_cover, prime_implicant]
+      prompt: "Talaba: „Quine–McCluskey da barcha asosiy implikantlarni yig'sak, minimal ifoda chiqadi.” To'g'rimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: barcha asosiy implikantlar yig'indisi funksiyaga teng, lekin minimal bo'lmasligi mumkin — 10-misolda 4 ta asosiy implikantdan 3 tasi yetarli."
+        incorrect: "Ikkinchi bosqich (qoplash jadvali) nima uchun kerak? 10-misolni eslang."
+  summary: "Qoplash jadvali: qatorlar — asosiy implikantlar, ustunlar — mintermlar. Avval zaruriylar (yagona X), keyin jadvalni qisqartirish va kerak bo'lsa orqaga qaytish (backtracking)."
+
+M05-SEG-17:
+  objective: "To'rt o'zgaruvchili funksiyani Quine–McCluskey bilan to'liq minimallashtirish."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.4::9-misolda ko‘rsatilganidek, Quine–McCluskey"
+    blocks: [M05-L-TAB-3.4.5, M05-L-TAB-3.4.6, M05-L-TAB-3.4.7]
+  worked_example: M05-L-EX-3.4-10
+  components: [M05-IC-06]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [quine_mccluskey, prime_implicant]
+      prompt: "$F(w,x,y,z) = \\overline{w}\\,\\overline{x}\\,\\overline{y}z + \\overline{w}\\,\\overline{x}yz + \\overline{w}x\\overline{y}z + w\\overline{x}\\,\\overline{y}z + wxyz$. Quine–McCluskey birinchi bosqichida nechta asosiy implikant chiqadi?"
+      answer: 4
+      check: {kind: prime_count, formula: "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz", variables: [w, x, y, z]}
+      feedback:
+        correct: "To'g'ri: $0001$ uchta satr bilan birlashadi — $\\overline{w}\\,\\overline{x}z$, $\\overline{w}\\,\\overline{y}z$, $\\overline{x}\\,\\overline{y}z$; $1111$ esa hech bir satr bilan birlashmaydi, shuning uchun $wxyz$ ham asosiy implikant. Jami 4 ta."
+        incorrect: "Satrlar: $0001, 0011, 0101, 1001, 1111$. Birlashadigan juftlarni toping va $1111$ bilan bitta bitda farq qiladigan satr bormi, tekshiring."
+    - id: E2
+      level: solve
+      type: formula_input
+      requires: [quine_mccluskey, qm_cover]
+      prompt: "Shu funksiyani minimallashtiring."
+      variables: [w, x, y, z]
+      formula: "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz"
+      answer: "w'x'z + w'y'z + x'y'z + wxyz"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: barcha asosiy implikantlar zaruriy."
+        incorrect: "Qoplash jadvalida har bir ustunni tekshiring."
+  summary: "10-misol: 7 ta minterm → 4 ta asosiy implikant → 2 tasi zaruriy → qolgan bitta mintermni ikki xil yo'l bilan qoplash mumkin: minimal javob yagona bo'lmasligi mumkin."
+
+M05-SEG-18:
+  video_only: true
+  objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  components: []
+  exercises: []
+  summary: "V-3 topshirig'i to'rt o'zgaruvchili K-xarita va d-kataklarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
+
+M05-SEG-19:
+  objective: "Amaliy shartdan K-xaritaga o'tib, formula allaqachon minimal ekanini asoslash."
+  theory:
+    paragraphs:
+      - "M05-L-3.4.5::Hovli chirog‘i ($F$) uchta datchikka"
+    blocks: [M05-L-FIG-3.4.12]
+  formulas:
+    - {latex: "F=xy+yz+xz", label: "Aqlli hovli (= ko'pchilik ovozi)"}
+  components: [M05-IC-07]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [smart_yard, essential_prime]
+      prompt: "$F = xy + yz + xz$ ning nechta zaruriy asosiy implikanti bor?"
+      answer: 3
+      check: {kind: essential_count, formula: "xy + yz + xz", variables: [x, y, z]}
+      feedback:
+        correct: "To'g'ri: har bir blokda faqat o'zi qoplaydigan katak bor — formula allaqachon minimal."
+        incorrect: "$xy\\overline{z}$, $\\overline{x}yz$, $x\\overline{y}z$ kataklarini nechta blok qoplaydi?"
+    - id: E2
+      level: transfer
+      type: formula_input
+      requires: [smart_yard, kmap3, kmap_grouping]
+      prompt: "Talab o'zgardi: chiroq avvalgi to'rt holatda ($xy\\overline{z}$, $x\\overline{y}z$, $\\overline{x}yz$, $xyz$) va qo'shimcha ravishda $\\overline{x}y\\overline{z}$ holatida (tun, boshqa signal yo'q) ham yonsin. Yangi funksiyaning minimal ko'rinishini toping."
+      variables: [x, y, z]
+      formula: "xy'z + xyz' + xyz + x'yz + x'yz'"
+      answer: "y + xz"
+      minimal: true
+      match: equivalent
+      feedback:
+        correct: "To'g'ri: $y$ — 4 katakli blok, $xz$ — o'ralgan ikki katak."
+        incorrect: "Beshta $1$ ni xaritaga qo'ying: $y = 1$ ning barcha kataklari bitta blok."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [smart_yard]
+      prompt: "S44: „Chiroq faqat tunda ishlasin” deb $F' = y(x + z)$ yozildi. U $F = xy + yz + xz$ ga teng kuchlimi?"
+      answer: false
+      feedback:
+        correct: "To'g'ri: $F(1,0,1) = 1$ (kunduz, harakat + pult), $F'(1,0,1) = 0$ — bu boshqa talab."
+        incorrect: "$x = 1,\\ y = 0,\\ z = 1$ holatini ikkala formulaga qo'yib ko'ring."
+  summary: "Aqlli hovli: $F = xy + yz + xz$ — uchala blok zaruriy, formula minimal. DNSh dagi 4 ta uch kirishli AND o'rniga 3 ta ikki kirishli AND va OR."
+
+M05-SEG-20:
+  objective: "Mavzuni xulosalash va o'zini tekshirish savollarini yechish."
+  theory: {}
+  slides_note: "Xulosa va „O'zingizni tekshiring” (S45–S46) slaydda. S47 (test oldidan nazorat ro'yxati) — faqat videoda."
+  components: [M05-IC-04]
+  exercises:
+    - id: E1
+      level: solve
+      type: multi
+      requires: [kmap, prime_implicant, essential_prime, dont_care, quine_mccluskey, block_literals]
+      prompt: "Qaysi tasdiqlar to'g'ri? (Barchasini belgilang.)"
+      options:
+        - {text: "$2^k$ katakli blok $n - k$ literalli ko'paytma beradi", correct: true}
+        - {text: "Zaruriy asosiy implikant albatta minimal ifodaga kiradi", correct: true}
+        - {text: "Quine–McCluskey ni kompyuter dasturi qilib yozish mumkin", correct: true}
+        - {text: "$d$ kataklarni albatta biror blok bilan qoplash kerak"}
+        - {text: "Minimal ifoda har doim yagona"}
+      feedback:
+        correct: "To'g'ri. $d$ kataklar ixtiyoriy; minimal ifoda bir nechta bo'lishi mumkin (10-misol)."
+        incorrect: "S45 dagi xulosani qayta o'qing."
+    - id: E2
+      level: transfer
+      type: project
+      requires: [kmap4, dont_care, quine_mccluskey, qm_cover]
+      prompt: "**Mustaqil ish:** 1) S46 dagi beshta savolni yeching; 2) BCD raqam 3 ga bo'linsa ($0, 3, 6, 9$) $F = 1$ bo'ladigan sxemani loyihalang: jadval, $d$ li K-xarita, minimal $F$, sxema; 3) shu funksiyani Quine–McCluskey bilan ham minimallashtiring ($d$ larni minterm sifatida qo'shib) va natijalarni solishtiring."
+      rubric:
+        - "S46 javoblari asoslangan (2 ball)"
+        - "Jadval va d li K-xarita to'g'ri (2 ball)"
+        - "Bloklar va minimal F (literallar soni bilan) (3 ball)"
+        - "Quine–McCluskey: birlashtirish va qoplash jadvallari (3 ball)"
+      feedback:
+        correct: "Ishingiz o'qituvchiga yuboriladi."
+        incorrect: "Ishingiz o'qituvchiga yuboriladi."
+  summary: "Minimallashtirish — eng kam literalli ko'paytmalar yig'indisi. K-xarita: qo'shni kataklar, o'ralish, $2^k$ katak → $n - k$ literal; asosiy va zaruriy implikantlar; $d$-kataklar. Quine–McCluskey — mexanik usul. Keyingi mavzu: predikatlar va kvantorlar."

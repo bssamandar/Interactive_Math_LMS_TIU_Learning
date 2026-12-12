@@ -41,8 +41,11 @@
     {
       "id": "M05",
       "week": 5,
-      "title": "5-mavzu",
-      "status": "in_preparation"
+      "title": "Sxemalarni minimallashtirish: Karnaugh xaritalari va Quine–McCluskey usuli",
+      "status": "ready",
+      "lessons": 20,
+      "exercises": 49,
+      "qa": null
     },
     {
       "id": "M06",

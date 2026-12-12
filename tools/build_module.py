@@ -233,6 +233,20 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     L.parse(fml, c["config"].get("dialect", dialect))
                 except L.LogicSyntaxError as err:
                     qa["errors"].append(f"component {cid}: preset {fml!r}: {err}")
+        if c["type"] in ("karnaugh-map", "quine-mccluskey"):
+            cfg = c["config"]
+            for fml in [cfg.get("initial")] if cfg.get("initial") else []:
+                try:
+                    extra = set(L.variables(L.parse(fml, "boolean"))) - set(cfg["variables"])
+                    if extra:
+                        qa["errors"].append(f"component {cid}: initial uses variables {sorted(extra)} not in config")
+                except L.LogicSyntaxError as err:
+                    qa["errors"].append(f"component {cid}: initial {fml!r}: {err}")
+            n = len(cfg["variables"])
+            if c["type"] == "karnaugh-map" and not 2 <= n <= 4:
+                qa["errors"].append(f"component {cid}: karnaugh-map supports 2–4 variables")
+            if any(not 0 <= m < 2 ** n for m in cfg.get("dont_care", [])):
+                qa["errors"].append(f"component {cid}: dont_care minterm out of range")
         if c["type"] == "circuit-sim":
             cfg = c["config"]
             for o in (cfg.get("outputs") or [{"id": cfg["output"], "expected_formula": cfg.get("expected_formula", "")}]):
@@ -271,7 +285,7 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                 except KeyError as e:
                     qa["errors"].append(f"{lid}: {e}")
         if not video_only:
-            if not theory_items:
+            if not theory_items and not src.get("worked_example"):
                 qa["warnings"].append(f"{lid}: no lecture text for this segment (slide-only content)")
             parts.append({"kind": "theory", "items": theory_items})
         slides_part = []

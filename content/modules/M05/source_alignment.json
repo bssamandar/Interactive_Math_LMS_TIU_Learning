@@ -1,0 +1,999 @@
+{
+  "module": "M05",
+  "segments": [
+    {
+      "segment_id": "M05-SEG-01",
+      "lesson_id": "M05-ML-01",
+      "title": "Kirish: DNSh dan eng qisqa ifodaga",
+      "slides": [
+        "M05-S01",
+        "M05-S02",
+        "M05-S03"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1"
+      ],
+      "concepts": [],
+      "learning_outcomes": [],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-01-E1",
+        "M05-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-02",
+      "lesson_id": "M05-ML-02",
+      "title": "Bir xil ish — turli narx",
+      "slides": [
+        "M05-S04",
+        "M05-S05"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1",
+        "M05-L-FIG-3.4.1"
+      ],
+      "concepts": [
+        "combining_terms"
+      ],
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-02-E1",
+        "M05-ML-02-E2",
+        "M05-ML-02-E3"
+      ],
+      "components": [
+        "M05-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-03",
+      "lesson_id": "M05-ML-03",
+      "title": "Minimallashtirish nima va qanchalik qiyin?",
+      "slides": [
+        "M05-S06",
+        "M05-S07"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.1"
+      ],
+      "concepts": [
+        "minimization",
+        "minimization_complexity"
+      ],
+      "learning_outcomes": [
+        "M05-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-03-E1",
+        "M05-ML-03-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-04",
+      "lesson_id": "M05-ML-04",
+      "title": "Ikki o'zgaruvchili K-xarita",
+      "slides": [
+        "M05-S08",
+        "M05-S09",
+        "M05-S10"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.2",
+        "M05-L-EX-3.4-01",
+        "M05-L-FIG-3.4.3"
+      ],
+      "concepts": [
+        "kmap",
+        "adjacency"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S10",
+          "box": "MISOL 1",
+          "lecture": "M05-L-EX-3.4-01",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-04-E1",
+        "M05-ML-04-E2",
+        "M05-ML-04-E3"
+      ],
+      "components": [
+        "M05-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-05",
+      "lesson_id": "M05-ML-05",
+      "title": "Birlashtirish qoidasi: 2-misol",
+      "slides": [
+        "M05-S11",
+        "M05-S12",
+        "M05-S13"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-EX-3.4-02",
+        "M05-L-FIG-3.4.4"
+      ],
+      "concepts": [
+        "kmap_grouping"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S12",
+          "box": "MISOL 2",
+          "lecture": "M05-L-EX-3.4-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-05-E1",
+        "M05-ML-05-E2",
+        "M05-ML-05-E3"
+      ],
+      "components": [
+        "M05-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-06",
+      "lesson_id": "M05-ML-06",
+      "title": "V-1. Ikki o'zgaruvchili K-xarita (faqat video)",
+      "slides": [
+        "M05-S14",
+        "M05-S15"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO1",
+        "M05-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M05-SEG-07",
+      "lesson_id": "M05-ML-07",
+      "title": "Uch o'zgaruvchili K-xarita va bloklar",
+      "slides": [
+        "M05-S16",
+        "M05-S17",
+        "M05-S18"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.5",
+        "M05-L-FIG-3.4.6"
+      ],
+      "concepts": [
+        "kmap3",
+        "block_literals"
+      ],
+      "learning_outcomes": [
+        "M05-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-07-E1",
+        "M05-ML-07-E2",
+        "M05-ML-07-E3",
+        "M05-ML-07-E4"
+      ],
+      "components": [
+        "M05-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-08",
+      "lesson_id": "M05-ML-08",
+      "title": "Implikant, asosiy va zaruriy implikant",
+      "slides": [
+        "M05-S19"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2"
+      ],
+      "concepts": [
+        "implicant",
+        "prime_implicant",
+        "essential_prime"
+      ],
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-08-E1",
+        "M05-ML-08-E2",
+        "M05-ML-08-E3"
+      ],
+      "components": [
+        "M05-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-09",
+      "lesson_id": "M05-ML-09",
+      "title": "3-misol: uch o'zgaruvchili minimallashtirish",
+      "slides": [
+        "M05-S20",
+        "M05-S21"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-03",
+        "M05-L-FIG-3.4.7"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S20",
+          "box": "MISOL 3",
+          "lecture": "M05-L-EX-3.4-03",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-09-E1",
+        "M05-ML-09-E2",
+        "M05-ML-09-E3"
+      ],
+      "components": [
+        "M05-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-10",
+      "lesson_id": "M05-ML-10",
+      "title": "V-2. Uch o'zgaruvchili K-xarita (faqat video)",
+      "slides": [
+        "M05-S22",
+        "M05-S23"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M05-SEG-11",
+      "lesson_id": "M05-ML-11",
+      "title": "To'rt o'zgaruvchili K-xarita",
+      "slides": [
+        "M05-S24",
+        "M05-S25",
+        "M05-S26"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-FIG-3.4.8",
+        "M05-L-FIG-3.4.9"
+      ],
+      "concepts": [
+        "kmap4"
+      ],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-11-E1",
+        "M05-ML-11-E2",
+        "M05-ML-11-E3"
+      ],
+      "components": [
+        "M05-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-12",
+      "lesson_id": "M05-ML-12",
+      "title": "4-misol: to'rt o'zgaruvchili minimallashtirish",
+      "slides": [
+        "M05-S27",
+        "M05-S28"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-04",
+        "M05-L-FIG-3.4.10"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S27",
+          "box": "MISOL 4",
+          "lecture": "M05-L-EX-3.4-04",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-12-E1",
+        "M05-ML-12-E2",
+        "M05-ML-12-E3"
+      ],
+      "components": [
+        "M05-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-13",
+      "lesson_id": "M05-ML-13",
+      "title": "n o'zgaruvchi: Gray kodi",
+      "slides": [
+        "M05-S29"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.2",
+        "M05-L-EX-3.4-05",
+        "M05-L-EX-3.4-06",
+        "M05-L-EX-3.4-07"
+      ],
+      "concepts": [
+        "gray_code"
+      ],
+      "learning_outcomes": [
+        "M05-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-13-E1",
+        "M05-ML-13-E2",
+        "M05-ML-13-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-14",
+      "lesson_id": "M05-ML-14",
+      "title": "Ahamiyatsiz shartlar: BCD misoli",
+      "slides": [
+        "M05-S30",
+        "M05-S31",
+        "M05-S32"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.3",
+        "M05-L-EX-3.4-08",
+        "M05-L-TAB-3.4.1",
+        "M05-L-FIG-3.4.11"
+      ],
+      "concepts": [
+        "dont_care",
+        "bcd"
+      ],
+      "learning_outcomes": [
+        "M05-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-14-E1",
+        "M05-ML-14-E2",
+        "M05-ML-14-E3",
+        "M05-ML-14-E4"
+      ],
+      "components": [
+        "M05-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-15",
+      "lesson_id": "M05-ML-15",
+      "title": "Quine–McCluskey: birlashtirish bosqichi",
+      "slides": [
+        "M05-S33",
+        "M05-S34",
+        "M05-S35"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.4",
+        "M05-L-EX-3.4-09",
+        "M05-L-TAB-3.4.2",
+        "M05-L-TAB-3.4.3"
+      ],
+      "concepts": [
+        "quine_mccluskey"
+      ],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S35",
+          "box": "MISOL 9",
+          "lecture": "M05-L-EX-3.4-09",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-15-E1",
+        "M05-ML-15-E2",
+        "M05-ML-15-E3"
+      ],
+      "components": [
+        "M05-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-16",
+      "lesson_id": "M05-ML-16",
+      "title": "Qoplash jadvali va algoritm",
+      "slides": [
+        "M05-S36",
+        "M05-S37"
+      ],
+      "lecture_refs": [
+        "M05-L-TAB-3.4.4",
+        "M05-L-3.4.4"
+      ],
+      "concepts": [
+        "qm_cover"
+      ],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-16-E1",
+        "M05-ML-16-E2",
+        "M05-ML-16-E3"
+      ],
+      "components": [
+        "M05-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-17",
+      "lesson_id": "M05-ML-17",
+      "title": "10-misol: to'rt o'zgaruvchi",
+      "slides": [
+        "M05-S38",
+        "M05-S39"
+      ],
+      "lecture_refs": [
+        "M05-L-EX-3.4-10",
+        "M05-L-TAB-3.4.5",
+        "M05-L-TAB-3.4.6",
+        "M05-L-TAB-3.4.7"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M05-S38",
+          "box": "MISOL 10",
+          "lecture": "M05-L-EX-3.4-10",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M05-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-17-E1",
+        "M05-ML-17-E2"
+      ],
+      "components": [
+        "M05-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-18",
+      "lesson_id": "M05-ML-18",
+      "title": "V-3. To'rt o'zgaruvchili K-xarita va d-kataklar (faqat video)",
+      "slides": [
+        "M05-S40",
+        "M05-S41"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO4",
+        "M05-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M05-SEG-19",
+      "lesson_id": "M05-ML-19",
+      "title": "Amaliy keys: aqlli hovli",
+      "slides": [
+        "M05-S42",
+        "M05-S43",
+        "M05-S44"
+      ],
+      "lecture_refs": [
+        "M05-L-3.4.5",
+        "M05-L-FIG-3.4.12"
+      ],
+      "concepts": [
+        "smart_yard"
+      ],
+      "learning_outcomes": [
+        "M05-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-19-E1",
+        "M05-ML-19-E2",
+        "M05-ML-19-E3"
+      ],
+      "components": [
+        "M05-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M05-SEG-20",
+      "lesson_id": "M05-ML-20",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "slides": [
+        "M05-S45",
+        "M05-S46",
+        "M05-S47",
+        "M05-S48"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M05-LO2",
+        "M05-LO3",
+        "M05-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M05-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M05-ML-20-E1",
+        "M05-ML-20-E2"
+      ],
+      "components": [
+        "M05-IC-04"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M05-L-3.4",
+        "label": "3.4-§",
+        "title": "Sxemalarni minimallashtirish",
+        "level": 2
+      },
+      {
+        "id": "M05-L-3.4.1",
+        "label": "3.4.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M05-L-3.4.2",
+        "label": "3.4.2",
+        "title": "Karnaugh xaritalari",
+        "level": 3
+      },
+      {
+        "id": "M05-L-3.4.3",
+        "label": "3.4.3",
+        "title": "Ahamiyatsiz shartlar (don't care)",
+        "level": 3
+      },
+      {
+        "id": "M05-L-3.4.4",
+        "label": "3.4.4",
+        "title": "Quine–McCluskey usuli",
+        "level": 3
+      },
+      {
+        "id": "M05-L-3.4.5",
+        "label": "3.4.5",
+        "title": "Amaliy keys: „aqlli hovli” yoritish tizimi",
+        "level": 3
+      }
+    ],
+    "definitions": [],
+    "examples": [
+      {
+        "id": "M05-L-EX-3.4-01",
+        "number": "1",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "Quyidagi Bul ifodalari uchun K-xaritalarni tuzing: (a) $xy + \\overline{x}y$; (b) $x\\overline{y} + \\overline{x}y$; (c) $\\overline{x}y + \\overline{x}\\,\\overline{y} + x\\overline{y}$. Yechilishi: Agar katak ifodalagan minterm kengaytmada mavjud bo‘lsa, shu katakka $1$ yoziladi. Uchta K-xarita F5.3-rasmda ko‘rsatilgan."
+      },
+      {
+        "id": "M05-L-EX-3.4-02",
+        "number": "2",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "1-misoldagi ko‘paytmalar yig‘indilarini soddalashtiring. Yechilishi: Mintermlarni K-xarita yordamida guruhlash F5.4-rasmda ko‘rsatilgan. Minimal kengaytmalar: (a) $y$; \\ (b) $x\\overline{y}+\\overline{x}y$; \\ (c) $\\overline{x}+\\overline{y}$."
+      },
+      {
+        "id": "M05-L-EX-3.4-03",
+        "number": "3",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "Quyidagi ko‘paytmalar yig‘indilarini K-xaritalar yordamida minimallashtiring: • $xy\\overline z + x\\overline y\\,\\overline z + \\overline x yz + \\overline x\\, \\overline y\\,\\overline z$; • $x \\overline y z + x\\overline y\\, \\overline z +\\overline x yz + \\overline x\\, \\overline yz + \\overline x\\,\\overline y\\, \\overline z$; • $xyz + x y \\overline z+x\\overline y z + x\\overline y\\,\\overline z + \\overline x yz + \\overline x\\, \\overline y z + \\overline x\\,\\overline y\\, \\overline z$; • $xy\\overline z + x\\overline y\\,\\overline z + \\overline x\\,\\overline y z +\\overline x\\,\\overline y\\,\\overline z$. Yechilishi: K-xaritalar F5.7-rasmda ko‘rsatilgan. Kataklarni guruhlash natijasida quyidagi minimal ifodalar hosil bo‘ladi: \\[ (a) x z + y\\, z + x y z; (b) y + x z; (c) x + y + z; (d) x z + x\\, y . \\] (d) bandda $x\\overline z$ va $\\overline x\\, \\overline y$ zaruriy asosiy implikantlardir. $\\overline y\\, \\overline z$ ham asosiy implikant, lekin zaruriy emas: u qamrab olgan kataklar qolgan ikki asosiy implikant tomonidan ham qamrab olingan (rasmda punktir bilan ko‘rsatilgan)."
+      },
+      {
+        "id": "M05-L-EX-3.4-04",
+        "number": "4",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "Quyidagi ko‘paytmalar yig‘indilarini K-xaritalar yordamida soddalashtiring: • $wxyz + wxy\\overline z + wx\\overline y\\,\\overline z + w\\overline x yz + w\\overline x\\,\\overline y z + w\\overline x\\,\\overline y\\,\\overline z + \\overline w x \\overline yz + \\overline w\\, \\overline xy z + \\overline w\\, \\overline x y\\overline z$; • $wx\\overline y\\,\\overline z + w\\overline x yz + w\\overline x y\\overline z + w \\overline x\\, \\overline y\\,\\overline z + \\overline w x\\overline y\\, \\overline z +\\overline w\\, \\overline xy\\overline z+ \\overline w\\, \\overline x\\,\\overline y\\,\\overline z$; • $wx y\\overline z + wx\\overline y\\,\\overline z + w\\overline x y z + w\\overline x y\\overline z + w\\overline x\\,\\overline y\\, \\overline z + \\overline w xyz + \\overline w x y \\overline z + \\overline w x\\overline y\\,\\overline z +\\overline w x\\overline yz+\\overline w\\, \\overline x y\\overline z+\\overline w\\, \\overline x\\, \\overline y\\,\\overline z$. Yechilishi: K-xaritalar F5.10-rasmda ko‘rsatilgan. Rasmdagi bloklardan foydalanib quyidagilarni olamiz: (a) wyz + wx z + w x\\, y + w\\, xy + w x y z; (b) y\\, z + w x y + x\\, z; (c) z + wx + w x y. O‘quvchi har bir bandda boshqa blok tanlovlari ham mavjud yoki yo‘qligini mustaqil tekshirishi mumkin; bunday tanlovlar shu funksiyalarni ifodalovchi boshqa ko‘paytmalar yig‘indilariga olib kelishi mumkin."
+      },
+      {
+        "id": "M05-L-EX-3.4-05",
+        "number": "5",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "To‘rt o‘zgaruvchili Bul funksiyalarini minimallashtirish uchun ishlatiladigan K-xaritalar to‘rtta qator va to‘rtta ustundan iborat. Qatorlar ham, ustunlar ham Gray kodi $11,10,00,01$ tartibida joylashtiriladi. Qatorlar mos ravishda $wx,\\ w\\overline{x},\\ \\overline{w}\\,\\overline{x},\\ \\overline{w}x$ ko‘paytmalarni, ustunlar esa $yz,\\ y\\overline{z},\\ \\overline{y}\\,\\overline{z},\\ \\overline{y}z$ ko‘paytmalarni ifodalaydi. Gray kodlaridan foydalanib hamda birinchi va oxirgi qatorlar, birinchi va oxirgi ustunlardagi kataklarni qo‘shni deb hisoblab, faqat bitta o‘zgaruvchi bilan farq qiladigan mintermlar har doim qo‘shni bo‘lishini ta’minlaymiz."
+      },
+      {
+        "id": "M05-L-EX-3.4-06",
+        "number": "6",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "Besh o‘zgaruvchili Bul funksiyalari uchun $2^2 = 4$ ta qator va $2^3 = 8$ ta ustunli K-xaritalardan foydalanamiz. To‘rtta qator Gray kodi $11,10,00,01$ yordamida belgilanadi va ular $x_1x_2,\\ x_1\\overline{x}_2,\\ \\overline{x}_1\\overline{x}_2,\\ \\overline{x}_1x_2$ ko‘paytmalarga mos keladi. Sakkizta ustun Gray kodi $111,110,100,101,001,000,010,011$ yordamida belgilanadi va ular x_3x_4x_5,\\ x_3x_4x_5,\\ x_3x_4x_5,\\ x_3x_4x_5, x_3x_4x_5,\\ x_3x_4x_5,\\ x_3x_4x_5,\\ x_3x_4x_5 ko‘paytmalarga mos keladi. Gray kodlari qo‘shni kataklar ifodalaydigan mintermlar faqat bitta o‘zgaruvchi bilan farq qilishini ta’minlaydi. Biroq bitta literal bilan farq qiladigan barcha kataklar qo‘shni bo‘lishi uchun qo‘shimcha qo‘shnichilik qoidalari kiritiladi: yuqori va pastki qatorlar qo‘shni, shuningdek birinchi va sakkizinchi, birinchi va to‘rtinchi, ikkinchi va yettinchi, uchinchi va oltinchi hamda beshinchi va sakkizinchi ustunlar ham qo‘shni (buni o‘quvchi mustaqil tekshirishi mumkin)."
+      },
+      {
+        "id": "M05-L-EX-3.4-07",
+        "number": "7",
+        "section": "3.4",
+        "subsection": "3.4.2",
+        "text": "Besh o‘zgaruvchili Bul funksiyasi uchun K-xaritadagi sakkiz katakli blok (ikki literalli ko‘paytmani ifodalaydi) faqat $1$ lardan iborat 16 katakli kattaroq blok (u bitta literalni ifodalaydi) ichiga kirmasa, asosiy implikant hisoblanadi."
+      },
+      {
+        "id": "M05-L-EX-3.4-08",
+        "number": "8",
+        "section": "3.4",
+        "subsection": "3.4.3",
+        "text": "O‘nlik sonlarni bitlar yordamida kodlashning bir usuli — o‘nlik yozuvdagi har bir raqam uchun uning ikkilik ko‘rinishidagi to‘rtta bitdan foydalanish. Masalan, \\[ 873 = 1000\\;0111\\;0011 . \\] Bunday kodlash ikkilik-kodlangan o‘nlik yozuv (binary coded decimal, BCD) deb ataladi. To‘rt bitning 16 ta kombinatsiyasi bor, o‘nlik raqamlar esa faqat 10 ta, shuning uchun 6 ta kombinatsiya raqamlarni kodlash uchun ishlatilmaydi. Shunday sxema quringki, o‘nlik raqam $5$ yoki undan katta bo‘lsa chiqishda $1$, $5$ dan kichik bo‘lsa $0$ hosil qilsin. Bu sxemani faqat OR, AND va NOT elementlari yordamida qanday qurish mumkin? Yechilishi: $F(w,x,y,z)$ sxemaning chiqishi bo‘lsin, bu yerda $wxyz$ — o‘nlik raqamning ikkilik yozuvi. $F$ ning qiymatlari T5.1-jadvalda keltirilgan. $F$ ning K-xaritasi va undagi ahamiyatsiz kataklar F5.11(a)-rasmda ko‘rsatilgan ($1010$–$1111$ kodlari ishlatilmaydi). Bloklarni hosil qilishda $d$ bilan belgilangan kataklarni blokka qo‘shishimiz ham, qo‘shmasligimiz ham mumkin. Bu bloklarni tanlash uchun ko‘plab imkoniyatlar beradi. Masalan, $d$ kataklarning birortasini ham ishlatmasdan (F5.11(b)-rasm) \\[ wx\\,y + wxy + wxz \\] ifodasi hosil bo‘ladi. $d$ kataklarning ayrimlarini qo‘shsak (F5.11(c)-rasm), \\[ wx + wxy + xyz \\] hosil bo‘ladi. Nihoyat, barcha $d$ kataklarni ishlatib, F5.11(d)-rasmdagi bloklardan foydalansak, eng sodda ko‘paytmalar yig‘indisi hosil bo‘ladi: \\[ F(w,x,y,z) = w + xy + xz. \\] Bu ifodani bitta uch kirishli OR va ikkita AND elementi bilan amalga oshirish mumkin."
+      },
+      {
+        "id": "M05-L-EX-3.4-09",
+        "number": "9",
+        "section": "3.4",
+        "subsection": "3.4.4",
+        "text": "Quine–McCluskey usuli yordamida \\[ xyz + xyz + xyz + x\\,yz + x\\,y\\,z \\] ifodaga ekvivalent minimal kengaytmani toping. Yechilishi: Kengaytmadagi mintermlarni bitlar satrlari bilan tasvirlaymiz: birinchi bit $x$ ga, ikkinchisi $y$ ga, uchinchisi $z$ ga mos keladi; o‘zgaruvchining o‘zi qatnashsa $1$, inkori qatnashsa $0$ yoziladi. So‘ngra hadlarni bitlar satridagi $1$ lar soniga qarab guruhlaymiz (T5.2-jadval). Birlashtirilishi mumkin bo‘lgan mintermlar faqat bitta literalda farq qilishi kerak. Shuning uchun ikki hadni birlashtirish uchun ularning bitlar satrlaridagi $1$ lar soni aynan bittaga farq qilishi kerak. Ikki minterm birlashtirilganda hosil bo‘lgan ko‘paytmada ikki literal bo‘ladi; qatnashmaydigan o‘zgaruvchi o‘rniga bitlar satrida tire ($-$) qo‘yiladi. Masalan, $x\\overline{y}z$ ($101$) va $\\overline{x}\\,\\overline{y}z$ ($001$) mintermlari birlashtirilganda $-01$ satr hosil bo‘ladi, u $\\overline{y}z$ ni bildiradi. Birlashtirilishi mumkin bo‘lgan barcha minterm juftlari va ulardan hosil bo‘lgan hadlar T5.3-jadvalning „1-qadam” ustunida ko‘rsatilgan. Keyingi qadamda ikki literalli ko‘paytmalar juftlari tekshiriladi va mumkin bo‘lsa bitta literalga birlashtiriladi. Ikki ko‘paytmani birlashtirish uchun ular bir xil ikki o‘zgaruvchining literallarini o‘z ichiga olishi va faqat bittasida farq qilishi kerak. Bitlar satrlari tilida: tirelar bir xil joyda turishi va qolgan ikki pozitsiyadan faqat bittasida farq bo‘lishi kerak. Masalan, $yz$ ($-11$) va $\\overline{y}z$ ($-01$) birlashtirilib $z$ ($--1$) hosil bo‘ladi. Shu tarzda hosil bo‘ladigan barcha kombinatsiyalar T5.3-jadvalning „2-qadam” ustunida keltirilgan. Jadvalda qaysi hadlar kamroq literalli ko‘paytma hosil qilishda ishlatilgani ham ko‘rsatilgan; bu hadlar minimal kengaytmada kerak bo‘lmaydi. Kamroq literalli ko‘paytma hosil qilishda ishlatilmagan hadlar — $z$ va $\\overline{x}\\,\\overline{y}$ (asosiy implikantlar). Keyingi qadam — funksiyani ifodalash uchun zarur bo‘lgan minimal ko‘paytmalar to‘plamini aniqlash. Buning uchun T5.4-jadval tuziladi: har bir qator nomzod ko‘paytmaga, har bir ustun boshlang‘ich mintermga mos keladi; nomzod ko‘paytma shu mintermni hosil qilishda ishlatilgan bo‘lsa, katakka X qo‘yiladi — bu holda ko‘paytma mintermni qoplaydi deyiladi. Har bir boshlang‘ich mintermni qoplaydigan kamida bitta ko‘paytma tanlanishi kerak. Ustunda faqat bitta X bo‘lsa, shu qatorga mos ko‘paytma albatta tanlanadi. T5.4-jadvaldan $z$ ham, $\\overline{x}\\,\\overline{y}$ ham zarurligi ko‘rinadi. Shuning uchun yakuniy minimal ifoda \\[ z + x\\,y. \\]"
+      },
+      {
+        "id": "M05-L-EX-3.4-10",
+        "number": "10",
+        "section": "3.4",
+        "subsection": "3.4.4",
+        "text": "Quine–McCluskey usuli yordamida quyidagi ko‘paytmalar yig‘indisini soddalashtiring: wxyz + wxyz + wxyz + wxyz + wxyz + w\\,xyz + w\\,x\\,yz . Yechilishi: Avvalo mintermlarni bitlar satrlari bilan ifodalaymiz va ularni $1$ lar soniga qarab guruhlaymiz (T5.5-jadval). Mintermlarni birlashtirish orqali hosil qilinishi mumkin bo‘lgan barcha Bul ko‘paytmalar T5.6-jadvalda keltirilgan. Kamroq o‘zgaruvchili ko‘paytma hosil qilishda ishlatilmagan ko‘paytmalar \\[ wz, wyz, wxy, xyz . \\] T5.7-jadvalda ular qaysi mintermlarni qoplashi ko‘rsatilgan. $\\overline{w}z$ va $wy\\overline{z}$ ni albatta olishimiz kerak, chunki ular mos ravishda $\\overline{w}xyz$ va $wxy\\overline{z}$ mintermlarini qoplaydigan yagona ko‘paytmalardir. Bu ikki ko‘paytma kiritilgandan so‘ng faqat $w\\overline{x}yz$ qoplanmay qoladi; uni qolgan ikki ko‘paytmaning istalgani qoplaydi. Shuning uchun yakuniy javob sifatida quyidagi ifodalarning istalganini olish mumkin: \\[ wz + wyz + wxy yoki wz + wyz + xyz. \\]"
+      }
+    ],
+    "tables": [
+      {
+        "id": "M05-L-TAB-3.4.1",
+        "number": "3.4.1",
+        "caption": "O‘nlik raqam uchun $F(w,x,y,z)$ qiymatlari"
+      },
+      {
+        "id": "M05-L-TAB-3.4.2",
+        "number": "3.4.2",
+        "caption": "9-misol: mintermlar va ularning bitlar satrlari"
+      },
+      {
+        "id": "M05-L-TAB-3.4.3",
+        "number": "3.4.3",
+        "caption": "9-misol: hadlarni birlashtirish"
+      },
+      {
+        "id": "M05-L-TAB-3.4.4",
+        "number": "3.4.4",
+        "caption": "9-misol: qoplash jadvali"
+      },
+      {
+        "id": "M05-L-TAB-3.4.5",
+        "number": "3.4.5",
+        "caption": "10-misol: mintermlar va bitlar satrlari"
+      },
+      {
+        "id": "M05-L-TAB-3.4.6",
+        "number": "3.4.6",
+        "caption": "10-misol: hadlarni birlashtirish"
+      },
+      {
+        "id": "M05-L-TAB-3.4.7",
+        "number": "3.4.7",
+        "caption": "10-misol: qoplash jadvali"
+      }
+    ],
+    "figures": [
+      {
+        "id": "M05-L-FIG-3.4.1",
+        "number": "3.4.1",
+        "caption": "Bir xil chiqishga ega ikki sxema: (a) DNSh bo‘yicha qurilgan, (b) minimallashtirilgan.",
+        "illustration": "illustrations/M05-L-FIG-3.4.1.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.2",
+        "number": "3.4.2",
+        "caption": "Ikki o‘zgaruvchili K-xarita.",
+        "illustration": "illustrations/M05-L-FIG-3.4.2.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.3",
+        "number": "3.4.3",
+        "caption": "1-misoldagi ko‘paytmalar yig‘indilari uchun K-xaritalar.",
+        "illustration": "illustrations/M05-L-FIG-3.4.3.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.4",
+        "number": "3.4.4",
+        "caption": "1-misoldagi kengaytmalarni K-xarita yordamida guruhlash.",
+        "illustration": "illustrations/M05-L-FIG-3.4.4.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.5",
+        "number": "3.4.5",
+        "caption": "Uch o‘zgaruvchili K-xarita: (a) tekis ko‘rinish, (b) silindr modeli.",
+        "illustration": "illustrations/M05-L-FIG-3.4.5.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.6",
+        "number": "3.4.6",
+        "caption": "Uch o‘zgaruvchili K-xaritadagi bloklar.",
+        "illustration": "illustrations/M05-L-FIG-3.4.6.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.7",
+        "number": "3.4.7",
+        "caption": "3-misoldagi uch o‘zgaruvchili K-xaritalar.",
+        "illustration": "illustrations/M05-L-FIG-3.4.7.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.8",
+        "number": "3.4.8",
+        "caption": "To‘rt o‘zgaruvchili K-xarita.",
+        "illustration": "illustrations/M05-L-FIG-3.4.8.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.9",
+        "number": "3.4.9",
+        "caption": "To‘rt o‘zgaruvchili K-xaritadagi bloklar: (a) uch literalli, (b) ikki literalli, (c) bitta literalli ko‘paytmalar.",
+        "illustration": "illustrations/M05-L-FIG-3.4.9.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.10",
+        "number": "3.4.10",
+        "caption": "4-misoldagi to‘rt o‘zgaruvchili K-xaritalar.",
+        "illustration": "illustrations/M05-L-FIG-3.4.10.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.11",
+        "number": "3.4.11",
+        "caption": "$F$ ning K-xaritasi: (a) ahamiyatsiz kataklar, (b)–(d) bloklarning turli tanlovlari.",
+        "illustration": "illustrations/M05-L-FIG-3.4.11.svg"
+      },
+      {
+        "id": "M05-L-FIG-3.4.12",
+        "number": "3.4.12",
+        "caption": "„Aqlli hovli” funksiyasi $F=xy+yz+xz$ ning K-xaritasi va sxemasi.",
+        "illustration": "illustrations/M05-L-FIG-3.4.12.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "Courtesy_of_Maurice_Karnaugh.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M05-S10",
+      "box": "MISOL 1",
+      "lecture": "M05-L-EX-3.4-01",
+      "exists": true
+    },
+    {
+      "slide": "M05-S12",
+      "box": "MISOL 2",
+      "lecture": "M05-L-EX-3.4-02",
+      "exists": true
+    },
+    {
+      "slide": "M05-S20",
+      "box": "MISOL 3",
+      "lecture": "M05-L-EX-3.4-03",
+      "exists": true
+    },
+    {
+      "slide": "M05-S27",
+      "box": "MISOL 4",
+      "lecture": "M05-L-EX-3.4-04",
+      "exists": true
+    },
+    {
+      "slide": "M05-S35",
+      "box": "MISOL 9",
+      "lecture": "M05-L-EX-3.4-09",
+      "exists": true
+    },
+    {
+      "slide": "M05-S38",
+      "box": "MISOL 10",
+      "lecture": "M05-L-EX-3.4-10",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M05-SEG-01",
+      "note": "Reja (S03) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M05-SEG-20",
+      "note": "Xulosa va „O'zingizni tekshiring” (S45–S46) slaydda. S47 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

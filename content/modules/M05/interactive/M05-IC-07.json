@@ -1,0 +1,24 @@
+{
+  "id": "M05-IC-07",
+  "type": "karnaugh-map",
+  "title": "Aqlli hovli: F = xy + yz + xz",
+  "purpose": "Harakat (x), tun (y) va pult (z). Xaritada uchta blokning har biri faqat o'zi qoplaydigan katakka ega — shuning uchun formula allaqachon minimal.",
+  "config": {
+    "dialect": "boolean",
+    "variables": [
+      "x",
+      "y",
+      "z"
+    ],
+    "initial": "xy + yz + xz",
+    "presets": [
+      "xy + yz + xz",
+      "xyz + xyz' + xy'z + x'yz + x'yz'"
+    ]
+  },
+  "source_refs": [
+    "M05-L-FIG-3.4.12",
+    "M05-S43",
+    "M05-S44"
+  ]
+}

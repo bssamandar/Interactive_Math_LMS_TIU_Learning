@@ -1,0 +1,18 @@
+# Findings about the ORIGINAL M05 sources (they are not edited; the owner decides).
+# Engine re-checks (no wrong result found): FIG 3.4.1 (xyz + xȳz = xz), 2-misol (a) y, (b) xȳ + x̄y,
+# (c) x̄ + ȳ; 3-misol (a)–(d) incl. the essential/non-essential primes of (d); 4-misol (a)–(c);
+# 8-misol BCD with d: w + xy + xz (and w x̄ȳ + w̄xy + w̄xz without d); 9-misol z + x̄ȳ;
+# 10-misol primes w̄z, wyz̄, wx̄y, x̄yz and both minimal covers; 3.4.5 (aqlli hovli) — 3 essential primes;
+# S46 answers; V-1…V-3 solutions.
+- id: M05-GAP-01
+  category: content_gap
+  severity: low
+  location: {lecture: [M05-L-3.4.2], slides: [M05-S13]}
+  finding: "Maurice Karnaugh portreti (Courtesy_of_Maurice_Karnaugh.png) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, S13 slaydida esa uning o'rniga bo'sh ramka chiqadi."
+  suggested_fix: "Litsenziyasi aniq portret faylini berish (yoki ramkani olib tashlash)."
+- id: M05-LING-01
+  category: linguistic
+  severity: low
+  location: {lecture: [M05-L-3.4.1, M05-L-3.4.2, M05-L-3.4.3, M05-L-EX-3.4-05]}
+  finding: "Ma'ruzada asosan ‘ (U+2018) ishlatilgan, lekin 7 ta joyda tutuq belgisi ’ (U+2019): „ya’ni”, „ta’minlaydi”, „Ba’zi” va h.k. Ekranda bir xil ko'rinsa-da, qidiruv va matn solishtirishda farq qiladi."
+  suggested_fix: "Butun ma'ruzada bitta belgini ishlatish."
