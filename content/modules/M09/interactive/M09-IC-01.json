@@ -1,8 +1,8 @@
 {
   "id": "M09-IC-01",
   "type": "function-mapper",
-  "title": "Strelkali diagramma: funksiya, o'zgarish sohasi, inyeksiya, syuryeksiya",
-  "purpose": "A dagi elementni, keyin B dagi elementni bosib strelka qo'ying. Diagramma funksiya ekanini, o'zgarish sohasini, inyektiv / syuryektiv / biyektivligini (sababi bilan) darhol ko'rsatadi.",
+  "title": "Strelkali diagramma: funksiya, o'zgarish sohasi, inyeksiya, sur'eksiya",
+  "purpose": "A dagi elementni, keyin B dagi elementni bosib strelka qo'ying. Diagramma funksiya ekanini, o'zgarish sohasini, inyektiv / sur'ektiv / biyektivligini (sababi bilan) darhol ko'rsatadi.",
   "config": {
     "A": [
       "Adams",

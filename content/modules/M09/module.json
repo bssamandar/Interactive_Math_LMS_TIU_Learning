@@ -21,7 +21,7 @@
     },
     {
       "id": "M09-LO2",
-      "text": "Funksiyaning inyektiv, syuryektiv yoki biyektiv ekanini aniqlaydi va isbotlaydi (yoki kontrmisol bilan rad etadi)."
+      "text": "Funksiyaning inyektiv, sur'ektiv yoki biyektiv ekanini aniqlaydi va isbotlaydi (yoki kontrmisol bilan rad etadi)."
     },
     {
       "id": "M09-LO3",
@@ -50,11 +50,11 @@
     "image_of_subset": "Qism to'plamning tasviri f(S)",
     "injective": "Birga-bir (inyektiv) funksiya",
     "monotone": "O'suvchi va kamayuvchi funksiyalar",
-    "surjective": "Ustiga (syuryektiv) funksiya",
+    "surjective": "Ustiga (sur'ektiv) funksiya",
     "bijection": "Biyeksiya (o'zaro bir qiymatli moslik)",
     "identity_function": "Ayniyat funksiyasi",
-    "finite_inj_surj": "Chekli A da f: A → A uchun inyektiv ⇔ syuryektiv",
-    "inj_surj_proofs": "Inyektiv/syuryektiv ekanini isbotlash yo'riqnomasi",
+    "finite_inj_surj": "Chekli A da f: A → A uchun inyektiv ⇔ sur'ektiv",
+    "inj_surj_proofs": "Inyektiv/sur'ektiv ekanini isbotlash yo'riqnomasi",
     "inverse": "Teskari funksiya",
     "restriction": "Sohani toraytirib teskarilanuvchi funksiya hosil qilish",
     "composition": "Funksiyalar kompozitsiyasi f ∘ g",
@@ -114,7 +114,7 @@
     },
     {
       "id": "M09-ML-07",
-      "title": "Ustiga funksiya (syuryeksiya)",
+      "title": "Ustiga funksiya (sur'eksiya)",
       "video_only": false
     },
     {
@@ -124,12 +124,12 @@
     },
     {
       "id": "M09-ML-09",
-      "title": "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi",
+      "title": "Inyektiv va sur'ektivlikni isbotlash yo'riqnomasi",
       "video_only": false
     },
     {
       "id": "M09-ML-10",
-      "title": "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)",
+      "title": "V-1. Funksiya, inyeksiya, sur'eksiya (faqat video)",
       "video_only": true
     },
     {
@@ -247,7 +247,7 @@
       },
       {
         "latex": "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)",
-        "label": "Syuryektivlik (7-ta'rif)",
+        "label": "Sur'ektivlik (7-ta'rif)",
         "origin": "authored_from_source",
         "engine_verified": false
       },

@@ -7,8 +7,8 @@
 - {term: "qism to'plam tasviri", symbol: "f(S)", en: "image of a subset", definition: "f(S) = {f(s) | s ∈ S} — to'plam, bitta qiymat emas.", refs: [M09-L-DEF-9.1-04, M09-S09], first_segment: M09-SEG-05}
 - {term: "birga-bir funksiya (inyeksiya)", en: "one-to-one, injective function", definition: "f(a) = f(b) ⇒ a = b; turli argumentlar turli qiymatlarga o'tadi.", refs: [M09-L-DEF-9.1-05, M09-S11], first_segment: M09-SEG-06}
 - {term: "qat'iy o'suvchi funksiya", en: "strictly increasing function", definition: "x < y ⇒ f(x) < f(y); bunday funksiya inyektiv.", refs: [M09-L-DEF-9.1-06, M09-S11], first_segment: M09-SEG-06}
-- {term: "ustiga funksiya (syuryeksiya)", en: "onto, surjective function", definition: "Har bir b ∈ B uchun f(a) = b bo'ladigan a ∈ A mavjud; o'zgarish sohasi = qiymatlar sohasi.", refs: [M09-L-DEF-9.1-07, M09-S12], first_segment: M09-SEG-07}
-- {term: "biyeksiya", en: "bijection, one-to-one correspondence", definition: "Ham inyektiv, ham syuryektiv funksiya (o'zaro bir qiymatli moslik).", refs: [M09-L-DEF-9.1-08, M09-S13], first_segment: M09-SEG-08}
+- {term: "ustiga funksiya (sur'eksiya)", en: "onto, surjective function", definition: "Har bir b ∈ B uchun f(a) = b bo'ladigan a ∈ A mavjud; o'zgarish sohasi = qiymatlar sohasi.", refs: [M09-L-DEF-9.1-07, M09-S12], first_segment: M09-SEG-07}
+- {term: "biyeksiya", en: "bijection, one-to-one correspondence", definition: "Ham inyektiv, ham sur'ektiv funksiya (o'zaro bir qiymatli moslik).", refs: [M09-L-DEF-9.1-08, M09-S13], first_segment: M09-SEG-08}
 - {term: "ayniyat funksiyasi", symbol: "ι_A", en: "identity function", definition: "ι_A(x) = x; har bir elementni o'ziga o'tkazadi, biyeksiya.", refs: [M09-L-EX-9.1-18, M09-S13], first_segment: M09-SEG-08}
 - {term: "teskari funksiya", symbol: "f⁻¹", en: "inverse function", definition: "Biyeksiya f : A → B uchun f⁻¹ : B → A, f⁻¹(b) = a ⇔ f(a) = b. f⁻¹ ≠ 1/f.", refs: [M09-L-DEF-9.1-09, M09-S18], first_segment: M09-SEG-11}
 - {term: "teskarilanuvchi funksiya", en: "invertible function", definition: "Teskarisi mavjud funksiya — aynan biyeksiyalar.", refs: [M09-L-9.1.3, M09-S18], first_segment: M09-SEG-11}

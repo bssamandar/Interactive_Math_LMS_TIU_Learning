@@ -690,7 +690,7 @@
       ],
       "feedback": {
         "correct": "To'g'ri: ixtiyoriy $m, n$ uchun $f(m) = f(n)$ dan $m = n$ chiqadi.",
-        "incorrect": "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa syuryektivlik haqida (va u noto'g'ri)."
+        "incorrect": "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa sur'ektivlik haqida (va u noto'g'ri)."
       },
       "id": "M09-ML-06-E3",
       "lesson_id": "M09-ML-06",
@@ -720,7 +720,7 @@
       "requires": [
         "surjective"
       ],
-      "prompt": "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U syuryektiv.",
+      "prompt": "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U sur'ektiv.",
       "answer": false,
       "feedback": {
         "correct": "To'g'ri: 4 ga strelka kelmaydi. Qiymatlar sohasi $\\{1, 2, 3\\}$ bo'lsa, xuddi shu moslik ustiga bo'lardi (S12).",
@@ -795,7 +795,7 @@
       "prompt": "11/16-misol: ishchilarga ishlar taqsimlanadi. „Har bir ish kimgadir berilgan” sharti funksiyaning qaysi xossasi?",
       "options": [
         {
-          "text": "Syuryektivlik (ishlar to'plami — qiymatlar sohasi)",
+          "text": "Sur'ektivlik (ishlar to'plami — qiymatlar sohasi)",
           "correct": true
         },
         {
@@ -839,7 +839,7 @@
       "prompt": "$f(a) = 2, f(b) = 4, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\} \\to \\{1, 2, 3, 4\\}$. Qaysi xossalarga ega?",
       "options": [
         {
-          "text": "inyektiv, syuryektiv — biyeksiya",
+          "text": "inyektiv, sur'ektiv — biyeksiya",
           "props": [
             "injective",
             "surjective",
@@ -854,7 +854,7 @@
           ]
         },
         {
-          "text": "faqat syuryektiv",
+          "text": "faqat sur'ektiv",
           "props": [
             "surjective"
           ]
@@ -895,14 +895,14 @@
       "prompt": "$A$ — 7 elementli to'plam, $f : A \\to A$ inyektiv. Unda $f$ ...",
       "options": [
         {
-          "text": "albatta syuryektiv, demak biyeksiya",
+          "text": "albatta sur'ektiv, demak biyeksiya",
           "correct": true
         },
         {
-          "text": "syuryektiv bo'lmasligi mumkin"
+          "text": "sur'ektiv bo'lmasligi mumkin"
         },
         {
-          "text": "hech qachon syuryektiv emas"
+          "text": "hech qachon sur'ektiv emas"
         },
         {
           "text": "ayniyat funksiyasi bo'lishi shart"
@@ -910,7 +910,7 @@
       ],
       "feedback": {
         "correct": "To'g'ri: 7 ta turli qiymat 7 elementli to'plamni to'liq qoplaydi.",
-        "incorrect": "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv."
+        "incorrect": "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ sur'ektiv."
       },
       "id": "M09-ML-08-E2",
       "lesson_id": "M09-ML-08",
@@ -939,7 +939,7 @@
       "prompt": "$f : \\mathbf N \\to \\mathbf N$, $f(n) = n + 1$. Qaysi tasdiq to'g'ri?",
       "options": [
         {
-          "text": "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ syuryektiv” buziladi",
+          "text": "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ sur'ektiv” buziladi",
           "correct": true
         },
         {
@@ -983,8 +983,8 @@
       "categories": [
         "inyektivni isbotlash",
         "inyektivni rad etish",
-        "syuryektivni isbotlash",
-        "syuryektivni rad etish"
+        "sur'ektivni isbotlash",
+        "sur'ektivni rad etish"
       ],
       "items": [
         {
@@ -997,11 +997,11 @@
         },
         {
           "text": "ixtiyoriy $y \\in B$ uchun $f(x) = y$ ni yechib, $x \\in A$ ekanini tekshirish",
-          "answer": "syuryektivni isbotlash"
+          "answer": "sur'ektivni isbotlash"
         },
         {
           "text": "hech qanday $x$ ga mos kelmaydigan bitta $y$ topish",
-          "answer": "syuryektivni rad etish"
+          "answer": "sur'ektivni rad etish"
         }
       ],
       "feedback": {
@@ -1014,8 +1014,8 @@
         "answers": [
           "inyektivni isbotlash",
           "inyektivni rad etish",
-          "syuryektivni isbotlash",
-          "syuryektivni rad etish"
+          "sur'ektivni isbotlash",
+          "sur'ektivni rad etish"
         ]
       },
       "origin": "authored",
@@ -1031,7 +1031,7 @@
         "inj_surj_proofs",
         "surjective"
       ],
-      "prompt": "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning syuryektivligini isbotlash qadamlarini tartiblang.",
+      "prompt": "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning sur'ektivligini isbotlash qadamlarini tartiblang.",
       "steps": [
         {
           "text": "Ixtiyoriy $y \\in \\mathbf R$ ni olamiz."
