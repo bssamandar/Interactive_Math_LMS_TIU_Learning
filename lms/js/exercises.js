@@ -38,7 +38,7 @@
     const name = 'q-' + ex.id;
     const inputs = ex.options.map((o, i) => h('input', { type: multi ? 'checkbox' : 'radio', name, value: i }));
     // display order is shuffled deterministically per exercise; values keep the original index
-    const order = ex.shuffle === false ? ex.options.map((_, i) => i) : shuffle(ex.options.map((_, i) => i), seedOf(ex.id));
+    const order = ex.shuffle === false ? ex.options.map((_, i) => i) : shuffle(ex.options.map((_, i) => i), seedOf(ex.id) + (ex.seed || 0));
     const el = h('div', { class: 'opts' }, order.map((i) => h('label', { class: 'opt' }, inputs[i], h('span', { class: 'md' }, ex.options[i].text))));
     return {
       el,
@@ -251,7 +251,7 @@
   };
 
   B.order_steps = function (ex) {
-    let order = shuffle(ex.steps.map((_, i) => i), seedOf(ex.id));
+    let order = shuffle(ex.steps.map((_, i) => i), seedOf(ex.id) + (ex.seed || 0));
     const list = h('ol', { class: 'order' });
     const draw = () => {
       list.replaceChildren(...order.map((si, pos) => h('li', { 'data-si': si },
@@ -297,6 +297,15 @@
 
   const LEVELS = { identify: 'Aniqlash', apply: 'Qo\'llash', solve: 'Yechish', error_analysis: 'Xatoni tahlil qilish', transfer: 'Ko\'chirish' };
 
+  // what the student entered, for the proctoring report (values only, no key)
+  function rawAnswer(card) {
+    return [...card.querySelectorAll('input,select,textarea,button[data-v]')].map((x) => {
+      if (x.tagName === 'BUTTON') return x.textContent;
+      if (x.type === 'radio' || x.type === 'checkbox') return x.checked ? (x.closest('label') || x).textContent.trim() : null;
+      return x.value;
+    }).filter((v) => v !== null && v !== '');
+  }
+
   function render(el, ex, ctx) {
     const builder = B[ex.type];
     const head = h('div', { class: 'ex-head' }, h('span', { class: 'badge lvl-' + ex.level }, LEVELS[ex.level] || ex.level), h('span', { class: 'ex-id' }, ex.id));
@@ -305,10 +314,20 @@
     if (!builder) { el.append(h('div', { class: 'card ex' }, head, prompt, h('div', { class: 'msg warn' }, `"${ex.type}" turi uchun vidjet yo'q.`))); return; }
     const w = builder(ex, ctx);
     const fb = h('div', { class: 'feedback' });
-    const btn = h('button', { type: 'button' }, 'Tekshirish');
+    const btn = h('button', { type: 'button' }, ctx.exam ? 'Javobni saqlash' : 'Tekshirish');
     btn.onclick = () => {
       const r = w.check();
       if (!r) { fb.className = 'feedback warn'; fb.textContent = 'Avval javobni to\'liq kiriting.'; return; }
+      if (ctx.exam) {
+        // exam mode: never reveal correctness; keep the raw answer for the teacher's report
+        card.querySelectorAll('.should,.bad').forEach((x) => x.classList.remove('should', 'bad'));
+        fb.className = 'feedback info';
+        fb.replaceChildren(h('div', {}, 'Javob saqlandi. Testni topshirgunga qadar o\'zgartirishingiz mumkin.'));
+        if (r.msg && /^Sintaksis/.test(r.msg)) fb.append(h('div', { class: 'detail' }, r.msg));
+        card.classList.add('saved');
+        if (ctx.onResult) ctx.onResult(ex.id, r.manual ? null : r.ok, rawAnswer(card));
+        return;
+      }
       fb.className = 'feedback ' + (r.manual ? 'info' : r.ok ? 'ok' : 'bad');
       fb.replaceChildren(h('div', { class: 'md' }, r.manual ? 'Loyiha o\'qituvchi tomonidan baholanadi.' : r.ok ? ex.feedback.correct : ex.feedback.incorrect));
       if (r.msg) fb.append(h('div', { class: 'detail' }, r.msg));
