@@ -1,0 +1,91 @@
+{
+  "id": "M09-IC-05",
+  "type": "sum-lab",
+  "title": "Σ laboratoriyasi: yig'indini yoyish va formula bilan solishtirish",
+  "purpose": "Hadni va chegaralarni o'zgartiring: yig'indi had-ma-had yoyiladi va hisoblanadi. Yopiq formulani (n — yuqori, m — quyi chegara) yozsangiz, natija solishtiriladi.",
+  "config": {
+    "var": "k",
+    "body": "k^2",
+    "from": 1,
+    "to": 5,
+    "closed": "n(n + 1)(2n + 1)/6",
+    "presets": [
+      {
+        "label": "Σ k², 1..5 (18-misol)",
+        "body": "k^2",
+        "from": 1,
+        "to": 5,
+        "closed": "n(n + 1)(2n + 1)/6",
+        "expect": 55,
+        "expect_closed": true
+      },
+      {
+        "label": "Σ (−1)ᵏ, 4..8 (19-misol)",
+        "body": "(-1)^k",
+        "from": 4,
+        "to": 8,
+        "expect": 1
+      },
+      {
+        "label": "Σ k, 1..100 (Gauss)",
+        "body": "k",
+        "from": 1,
+        "to": 100,
+        "closed": "n(n + 1)/2",
+        "expect": 5050,
+        "expect_closed": true
+      },
+      {
+        "label": "Σ k³, 1..10",
+        "body": "k^3",
+        "from": 1,
+        "to": 10,
+        "closed": "n^2 (n + 1)^2/4",
+        "expect": 3025,
+        "expect_closed": true
+      },
+      {
+        "label": "Σ 5·2ᵏ, 0..6 (1-teorema)",
+        "body": "5*2^k",
+        "from": 0,
+        "to": 6,
+        "closed": "(5*2^(n + 1) - 5)/(2 - 1)",
+        "expect": 635,
+        "expect_closed": true
+      },
+      {
+        "label": "Σ k², 20..40 = ayirma",
+        "body": "k^2",
+        "from": 20,
+        "to": 40,
+        "closed": "n(n + 1)(2n + 1)/6 - (m - 1)m(2m - 1)/6",
+        "expect": 19670,
+        "expect_closed": true
+      },
+      {
+        "label": "xato: Σ k², 20..40 dan 20 ni ham ayirish",
+        "body": "k^2",
+        "from": 20,
+        "to": 40,
+        "closed": "n(n + 1)(2n + 1)/6 - m(m + 1)(2m + 1)/6",
+        "expect_closed": false
+      },
+      {
+        "label": "Ikki karrali: Σₖ Σⱼ k·j (21-misol)",
+        "body": "sum(j, 1, 3, k*j)",
+        "from": 1,
+        "to": 4,
+        "expect": 60
+      }
+    ]
+  },
+  "source_refs": [
+    "M09-S32",
+    "M09-S33",
+    "M09-S34",
+    "M09-L-9.2.5",
+    "M09-L-EX-9.2-18",
+    "M09-L-EX-9.2-19",
+    "M09-L-EX-9.2-21"
+  ]
+}

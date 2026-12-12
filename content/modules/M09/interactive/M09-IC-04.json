@@ -1,0 +1,137 @@
+{
+  "id": "M09-IC-04",
+  "type": "sequence-lab",
+  "title": "Rekurrent munosabat laboratoriyasi",
+  "purpose": "Qoidani p = aₙ₋₁ va q = aₙ₋₂ orqali yozing, boshlang'ich hadlarni bering — dastur hadlarni hisoblaydi. Yopiq formulani taxmin qilib yozsangiz, u har bir had bilan solishtiriladi.",
+  "config": {
+    "rule": "p + 4",
+    "init": [
+      "1"
+    ],
+    "start": 0,
+    "count": 10,
+    "closed": "1 + 4n",
+    "presets": [
+      {
+        "label": "aₙ = aₙ₋₁ + 4, a₀ = 1",
+        "rule": "p + 4",
+        "init": [
+          "1"
+        ],
+        "start": 0,
+        "count": 10,
+        "closed": "1 + 4n",
+        "expect_terms": [
+          1,
+          5,
+          9,
+          13
+        ],
+        "expect_closed": true
+      },
+      {
+        "label": "xato taxmin: 1 + 4(n − 1)",
+        "rule": "p + 4",
+        "init": [
+          "1"
+        ],
+        "start": 0,
+        "count": 10,
+        "closed": "1 + 4(n - 1)",
+        "expect_closed": false
+      },
+      {
+        "label": "aₙ = aₙ₋₁ − aₙ₋₂ (6-misol)",
+        "rule": "p - q",
+        "init": [
+          "3",
+          "5"
+        ],
+        "start": 0,
+        "count": 12,
+        "expect_terms": [
+          3,
+          5,
+          2,
+          -3,
+          -5,
+          -2
+        ]
+      },
+      {
+        "label": "aₙ = 2aₙ₋₁, a₀ = 3",
+        "rule": "2p",
+        "init": [
+          "3"
+        ],
+        "start": 0,
+        "count": 10,
+        "closed": "3*2^n",
+        "expect_closed": true
+      },
+      {
+        "label": "aₙ = 3aₙ₋₁ + 2, a₀ = 1",
+        "rule": "3p + 2",
+        "init": [
+          "1"
+        ],
+        "start": 0,
+        "count": 10,
+        "closed": "2*3^n - 1",
+        "expect_closed": true
+      },
+      {
+        "label": "aₙ = aₙ₋₁ + n, a₀ = 0",
+        "rule": "p + n",
+        "init": [
+          "0"
+        ],
+        "start": 0,
+        "count": 12,
+        "closed": "n(n + 1)/2",
+        "expect_closed": true
+      },
+      {
+        "label": "Lyuka sonlari",
+        "rule": "p + q",
+        "init": [
+          "1",
+          "3"
+        ],
+        "start": 1,
+        "count": 12,
+        "expect_terms": [
+          1,
+          3,
+          4,
+          7,
+          11,
+          18,
+          29
+        ]
+      },
+      {
+        "label": "Murakkab foiz 11% (11-misol)",
+        "rule": "1.11p",
+        "init": [
+          "10000"
+        ],
+        "start": 0,
+        "count": 6,
+        "closed": "10000*1.11^n",
+        "expect_closed": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M09-S27",
+    "M09-S28",
+    "M09-S29",
+    "M09-S30",
+    "M09-S31",
+    "M09-L-DEF-9.2-04",
+    "M09-L-EX-9.2-06",
+    "M09-L-EX-9.2-11",
+    "M09-L-EX-9.2-15"
+  ]
+}

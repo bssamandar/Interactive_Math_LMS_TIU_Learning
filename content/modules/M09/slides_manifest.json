@@ -1,0 +1,1497 @@
+{
+  "module": "M09",
+  "source": "9-mavzu_Taqdimot_Funksiyalar_ketma-ketliklar.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 80,
+  "student_pages": 57,
+  "rendered_deck_pages": 80,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n9-Mavzu: Funksiyalar,\n[1mm]\nketma-ketliklar va yig'indilar\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M09-S01",
+      "segment_id": "M09-SEG-01",
+      "image": "presentations/slides/M09-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M09-S02",
+      "segment_id": "M09-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZU",
+          "label": "— OLDINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "To'plamlar, Dekart ko'paytma $A\\times B$ va munosabat $R\\subseteq A\\times B$.\n[1mm]\nBugun: funksiya — har bir $a$ ga aynan bitta $b$ mos qo'yuvchi maxsus munosabat."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Funksiya, aniqlanish va qiymatlar sohasi, tasvir\n• Inyeksiya, syuryeksiya, biyeksiya\n• Teskari funksiya, kompozitsiya, quyi va yuqori butun qism\n• Ketma-ketliklar, rekurrent munosabatlar va yig'indilar\nTo'plamlar, Dekart ko'paytma $A\\times B$ va munosabat $R\\subseteq A\\times B$.\n[1mm]\nBugun: funksiya — har bir $a$ ga aynan bitta $b$ mos qo'yuvchi maxsus munosabat.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M09-S03",
+      "segment_id": "M09-SEG-01",
+      "image": "presentations/slides/M09-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksiyalar hamma joyda",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• talaba $\\mapsto$ ID raqami;\n• fayl $\\mapsto$ uning hajmi (baytlarda);\n• parol $\\mapsto$ uning SHA-256 xeshi;\n• omonat $\\mapsto$ $n$ yildan keyingi summa."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURLASHDA",
+          "label": "— DASTURLASHDA",
+          "appears_at_step": 1,
+          "text": "int floor(float x) — aniqlanish sohasi float, qiymatlar sohasi int.\n[1mm]\ndict (lug'at) — har bir kalitga aynan bitta qiymat: funksiya."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ketma-ketlik ham funksiya: $n\\mapsto a_n$. Algoritmning ishlash vaqti ham funksiya: $n\\mapsto T(n)$ (10-mavzu)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• talaba $\\mapsto$ ID raqami;\n• fayl $\\mapsto$ uning hajmi (baytlarda);\n• parol $\\mapsto$ uning SHA-256 xeshi;\n• omonat $\\mapsto$ $n$ yildan keyingi summa.\nint floor(float x) — aniqlanish sohasi float, qiymatlar sohasi int.\n[1mm]\ndict (lug'at) — har bir kalitga aynan bitta qiymat: funksiya.\nKetma-ketlik ham funksiya: $n\\mapsto a_n$. Algoritmning ishlash vaqti ham funksiya: $n\\mapsto T(n)$ (10-mavzu).",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M09-S04",
+      "segment_id": "M09-SEG-01",
+      "image": "presentations/slides/M09-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Funksiya va uning sohalari",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Funksiya va uning sohalari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nFunksiya va uning sohalari",
+      "id": "M09-S05",
+      "segment_id": "M09-SEG-02",
+      "image": "presentations/slides/M09-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksiya ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Funksiya va uning sohalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — FUNKSIYA",
+          "label": "— FUNKSIYA",
+          "appears_at_step": 1,
+          "text": "$A,B$ bo'sh bo'lmagan to'plamlar. $f:A\\to B$ — $A$ ning har bir elementiga $B$ ning aynan bitta elementini mos qo'yish: $f(a)=b$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Boshqa nomlari: akslantirish (mapping), almashtirish. Funksiya — har bir $a\\in A$ uchun bitta $(a,b)$ juftligi bor munosabat $R\\subseteq A\\times B$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — FUNKSIYA EMAS",
+          "label": "— FUNKSIYA EMAS",
+          "appears_at_step": 2,
+          "text": "Bitta elementdan ikkita strelka chiqsa yoki biror element strelkasiz qolsa — funksiya emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A,B$ bo'sh bo'lmagan to'plamlar. $f:A\\to B$ — $A$ ning har bir elementiga $B$ ning aynan bitta elementini mos qo'yish: $f(a)=b$.\nBoshqa nomlari: akslantirish (mapping), almashtirish. Funksiya — har bir $a\\in A$ uchun bitta $(a,b)$ juftligi bor munosabat $R\\subseteq A\\times B$.\n[rasm]\n[1mm]\nBaholarni qo'yish funksiyasi $G$\nBitta elementdan ikkita strelka chiqsa yoki biror element strelkasiz qolsa — funksiya emas.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M09-S06",
+      "segment_id": "M09-SEG-02",
+      "image": "presentations/slides/M09-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Aniqlanish sohasi, qiymatlar sohasi, o'zgarish sohasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Funksiya va uning sohalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ATAMALAR",
+          "label": "— ATAMALAR",
+          "appears_at_step": 1,
+          "text": "$f:A\\to B$, \\ $f(a)=b$:\n• $A$ — aniqlanish sohasi (domain);\n• $B$ — qiymatlar sohasi (codomain);\n• $b$ — $a$ ning tasviri, $a$ — $b$ ning asli;\n• $f(A)$ — o'zgarish sohasi (range)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — BAHOLAR ($G$)",
+          "label": "— BAHOLAR ($G$)",
+          "appears_at_step": 1,
+          "text": "Aniqlanish sohasi: 5 talaba;\nqiymatlar sohasi: $\\{a,b,c,d,f\\}$;\no'zgarish sohasi: \\a,b,c,f\\ — $d$ hech kimga qo'yilmagan."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "O'zgarish sohasi $\\subseteq$ qiymatlar sohasi, lekin ular teng bo'lishi shart emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f:A\\to B$, \\ $f(a)=b$:\n• $A$ — aniqlanish sohasi (domain);\n• $B$ — qiymatlar sohasi (codomain);\n• $b$ — $a$ ning tasviri, $a$ — $b$ ning asli;\n• $f(A)$ — o'zgarish sohasi (range).\nAniqlanish sohasi: 5 talaba;\nqiymatlar sohasi: $\\{a,b,c,d,f\\}$;\no'zgarish sohasi: \\a,b,c,f\\ — $d$ hech kimga qo'yilmagan.\nO'zgarish sohasi $\\subseteq$ qiymatlar sohasi, lekin ular teng bo'lishi shart emas.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M09-S07",
+      "segment_id": "M09-SEG-03",
+      "image": "presentations/slides/M09-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Misollar: sohalarni aniqlaymiz",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Funksiya va uning sohalari"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — BIT SATRLARI",
+          "label": "— BIT SATRLARI",
+          "appears_at_step": 1,
+          "text": "$f$: satrga uning oxirgi ikki bitini mos qo'yadi; $f(11010)=10$.\nAniqlanish sohasi: uzunligi $\\ge2$ bo'lgan satrlar;\nqiymatlar va o'zgarish sohasi: $\\{00,01,10,11\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $f:\\mathbf Z\\to\\mathbf Z$, \\ $f(x)=x^2$",
+          "label": "— $f:\\mathbf Z\\to\\mathbf Z$, \\ $f(x)=x^2$",
+          "appears_at_step": 1,
+          "text": "O'zgarish sohasi: $\\{0,1,4,9,\\dots\\}$ — to'la kvadratlar."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — YIG'INDI VA KO'PAYTMA",
+          "label": "— YIG'INDI VA KO'PAYTMA",
+          "appears_at_step": 1,
+          "text": "$(f_1+f_2)(x)=f_1(x)+f_2(x)$,\n$(f_1f_2)(x)=f_1(x)f_2(x)$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — HISOBLANG",
+          "label": "— HISOBLANG",
+          "appears_at_step": 1,
+          "text": "$f_1(x)=x^2$, \\ $f_2(x)=x-x^2$:\n$f_1+f_2=$ x, $f_1f_2=$ x^3-x^4"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f$: satrga uning oxirgi ikki bitini mos qo'yadi; $f(11010)=10$.\nAniqlanish sohasi: uzunligi $\\ge2$ bo'lgan satrlar;\nqiymatlar va o'zgarish sohasi: $\\{00,01,10,11\\}$.\nO'zgarish sohasi: $\\{0,1,4,9,\\dots\\}$ — to'la kvadratlar.\n$(f_1+f_2)(x)=f_1(x)+f_2(x)$,\n$(f_1f_2)(x)=f_1(x)f_2(x)$.\n$f_1(x)=x^2$, \\ $f_2(x)=x-x^2$:\n$f_1+f_2=$ x, $f_1f_2=$ x^3-x^4",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M09-S08",
+      "segment_id": "M09-SEG-04",
+      "image": "presentations/slides/M09-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qism to'plamning tasviri",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Funksiya va uning sohalari"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — $f(S)$",
+          "label": "— $f(S)$",
+          "appears_at_step": 1,
+          "text": "$S\\subseteq A$ uchun\nf(S) | =\\f(s) s S\\\n| =\\t s S\\ (t=f(s))\\."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f(S)$ — to'plam, „$f$ ning $S$ dagi qiymati” emas."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3,4\\}$;\n$f(a)=2$, $f(b)=1$, $f(c)=4$, $f(d)=1$, $f(e)=1$.\n[1mm]\n$S=\\{b,c,d\\}$: \\ $f(S)=$ \\1,4\\\n[1mm]\n$f(A)=$ \\1,2,4\\ \\ ($3$ ga hech narsa o'tmaydi)"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$S\\subseteq A$ uchun\nf(S) | =\\f(s) s S\\\n| =\\t s S\\ (t=f(s))\\.\n$f(S)$ — to'plam, „$f$ ning $S$ dagi qiymati” emas.\n$A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3,4\\}$;\n$f(a)=2$, $f(b)=1$, $f(c)=4$, $f(d)=1$, $f(e)=1$.\n[1mm]\n$S=\\{b,c,d\\}$: \\ $f(S)=$ \\1,4\\\n[1mm]\n$f(A)=$ \\1,2,4\\ \\ ($3$ ga hech narsa o'tmaydi)",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M09-S09",
+      "segment_id": "M09-SEG-05",
+      "image": "presentations/slides/M09-S09.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Inyeksiya, syuryeksiya, biyeksiya",
+      "video_frame": 10,
+      "student_frame": 9,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nInyeksiya, syuryeksiya, biyeksiya",
+      "id": "M09-S10",
+      "segment_id": "M09-SEG-06",
+      "image": "presentations/slides/M09-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Birga-bir funksiya (inyeksiya)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — INYEKSIYA",
+          "label": "— INYEKSIYA",
+          "appears_at_step": 1,
+          "text": "$f$ birga-bir (inyektiv), agar\n\\[\na\\, b\\ (f(a)=f(b) a=b),\n\\]\nya'ni $a\\ne b\\ \\Rightarrow\\ f(a)\\ne f(b)$ (kontrapozitsiya)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f(x)=x+1$ ($\\mathbf R\\to\\mathbf R$): $x+1=y+1\\Rightarrow x=y$ — inyektiv.\n$f(x)=x^2$ ($\\mathbf Z\\to\\mathbf Z$): $f(1)=f(-1)$ — inyektiv emas."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qat'iy o'suvchi yoki qat'iy kamayuvchi funksiya — inyektiv."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f$ birga-bir (inyektiv), agar\n\\[\na\\, b\\ (f(a)=f(b) a=b),\n\\]\nya'ni $a\\ne b\\ \\Rightarrow\\ f(a)\\ne f(b)$ (kontrapozitsiya).\n$f(x)=x+1$ ($\\mathbf R\\to\\mathbf R$): $x+1=y+1\\Rightarrow x=y$ — inyektiv.\n$f(x)=x^2$ ($\\mathbf Z\\to\\mathbf Z$): $f(1)=f(-1)$ — inyektiv emas.\n[rasm]\nHar bir $b$ ga ko'pi bilan bitta strelka\nQat'iy o'suvchi yoki qat'iy kamayuvchi funksiya — inyektiv.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M09-S11",
+      "segment_id": "M09-SEG-06",
+      "image": "presentations/slides/M09-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ustiga funksiya (syuryeksiya)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — SYURYEKSIYA",
+          "label": "— SYURYEKSIYA",
+          "appears_at_step": 1,
+          "text": "$f:A\\to B$ ustiga (syuryektiv), agar\n\\[\nb B\\ a A\\ \\ (f(a)=b),\n\\]\nya'ni o'zgarish sohasi $=$ qiymatlar sohasi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f(x)=x+1$ ($\\mathbf Z\\to\\mathbf Z$): $y$ uchun $x=y-1\\in\\mathbf Z$ — ustiga.\n$f(x)=x^2$ ($\\mathbf Z\\to\\mathbf Z$): $x^2=-1$ yechimsiz — ustiga emas."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qiymatlar sohasini $\\{1,2,3,4\\}$ desak, xuddi shu moslik ustiga bo'lmay qoladi: funksiya qiymatlar sohasi bilan birga beriladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f:A\\to B$ ustiga (syuryektiv), agar\n\\[\nb B\\ a A\\ \\ (f(a)=b),\n\\]\nya'ni o'zgarish sohasi $=$ qiymatlar sohasi.\n$f(x)=x+1$ ($\\mathbf Z\\to\\mathbf Z$): $y$ uchun $x=y-1\\in\\mathbf Z$ — ustiga.\n$f(x)=x^2$ ($\\mathbf Z\\to\\mathbf Z$): $x^2=-1$ yechimsiz — ustiga emas.\n[rasm]\nHar bir $b$ ga kamida bitta strelka\nQiymatlar sohasini $\\{1,2,3,4\\}$ desak, xuddi shu moslik ustiga bo'lmay qoladi: funksiya qiymatlar sohasi bilan birga beriladi.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M09-S12",
+      "segment_id": "M09-SEG-07",
+      "image": "presentations/slides/M09-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Biyeksiya va to'rt holat",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BIYEKSIYA",
+          "label": "— BIYEKSIYA",
+          "appears_at_step": 1,
+          "text": "Ham inyektiv, ham syuryektiv funksiya — biyeksiya (o'zaro bir qiymatli moslik). Masalan, ayniyat funksiyasi $\\iota_A(x)=x$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$A$ chekli va $f:A\\to A$ bo'lsa: \\ inyektiv $\\iff$ syuryektiv. Cheksiz to'plamda bu buziladi: $\\mathbf N\\to\\mathbf N$, $n\\mapsto n+1$ inyektiv, lekin ustiga emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ham inyektiv, ham syuryektiv funksiya — biyeksiya (o'zaro bir qiymatli moslik). Masalan, ayniyat funksiyasi $\\iota_A(x)=x$.\n[rasm]\n$A$ chekli va $f:A\\to A$ bo'lsa: \\ inyektiv $\\iff$ syuryektiv. Cheksiz to'plamda bu buziladi: $\\mathbf N\\to\\mathbf N$, $n\\mapsto n+1$ inyektiv, lekin ustiga emas.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M09-S13",
+      "segment_id": "M09-SEG-08",
+      "image": "presentations/slides/M09-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qanday isbotlanadi? — yo'riqnoma",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — INYEKTIVLIK",
+          "label": "— INYEKTIVLIK",
+          "appears_at_step": 1,
+          "text": "Ha: ixtiyoriy $x,y$ uchun $f(x)=f(y)$ dan $x=y$ ni keltirib chiqaring.\n[1mm]\nYo'q: $x\\ne y$, lekin $f(x)=f(y)$ bo'lgan bitta juftlik toping."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — SYURYEKTIVLIK",
+          "label": "— SYURYEKTIVLIK",
+          "appears_at_step": 1,
+          "text": "Ha: ixtiyoriy $y\\in B$ uchun $f(x)=y$ ni $x$ ga nisbatan yeching va $x\\in A$ ekanini tekshiring.\n[1mm]\nYo'q: hech qanday $x$ ga mos kelmaydigan bitta $y$ toping."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — KEYS: TALABA $\\mapsto$ ?",
+          "label": "— KEYS: TALABA $\\mapsto$ ?",
+          "appears_at_step": 1,
+          "text": "Qachon inyektiv?\n• talaba guvohnomasi raqami — har doim;\n• mobil raqam — ikki talaba bitta raqamdan foydalanmasa;\n• yakuniy baho — deyarli hech qachon (baholar 5 ta, talabalar ko'p)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ha: ixtiyoriy $x,y$ uchun $f(x)=f(y)$ dan $x=y$ ni keltirib chiqaring.\n[1mm]\nYo'q: $x\\ne y$, lekin $f(x)=f(y)$ bo'lgan bitta juftlik toping.\nHa: ixtiyoriy $y\\in B$ uchun $f(x)=y$ ni $x$ ga nisbatan yeching va $x\\in A$ ekanini tekshiring.\n[1mm]\nYo'q: hech qanday $x$ ga mos kelmaydigan bitta $y$ toping.\nQachon inyektiv?\n• talaba guvohnomasi raqami — har doim;\n• mobil raqam — ikki talaba bitta raqamdan foydalanmasa;\n• yakuniy baho — deyarli hech qachon (baholar 5 ta, talabalar ko'p).",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M09-S14",
+      "segment_id": "M09-SEG-09",
+      "image": "presentations/slides/M09-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Funksiya, inyeksiya, syuryeksiya",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 15,
+      "student_frame": null,
+      "id": "M09-S15",
+      "segment_id": "M09-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Inyeksiya, syuryeksiya, biyeksiya"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 16,
+      "student_frame": null,
+      "id": "M09-S16",
+      "segment_id": "M09-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Teskari funksiya, kompozitsiya, butun qism",
+      "video_frame": 17,
+      "student_frame": 14,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nTeskari funksiya, kompozitsiya, butun qism",
+      "id": "M09-S17",
+      "segment_id": "M09-SEG-11",
+      "image": "presentations/slides/M09-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Teskari funksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TESKARI FUNKSIYA",
+          "label": "— TESKARI FUNKSIYA",
+          "appears_at_step": 1,
+          "text": "$f:A\\to B$ biyeksiya bo'lsa, $f^{-1}:B\\to A$:\n\\[\nf^-1(b)=a f(a)=b .\n\\]\nBiyeksiya — teskarilanuvchi; boshqa funksiyalarning teskarisi yo'q."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f^{-1}(x)\\ne\\dfrac1{f(x)}$! \\ $1/f$ — butunlay boshqa funksiya."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f(x)=x+1$ ($\\mathbf Z\\to\\mathbf Z$): $y=x+1\\Rightarrow x=y-1$, \\ $f^{-1}(y)=\\hm{y-1}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $f(x)=x^2$",
+          "label": "— $f(x)=x^2$",
+          "appears_at_step": 1,
+          "text": "$\\mathbf R\\to\\mathbf R$: $f(-2)=f(2)$ — teskarisi yo'q.\n$[0,\\infty)\\to[0,\\infty)$: biyeksiya, \\ $f^{-1}(y)=\\hm{\\sqrt y}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Sohalarni toraytirib, teskarilanuvchi funksiya hosil qilish mumkin ($\\arcsin$, $\\sqrt{\\ }$, $\\log$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f:A\\to B$ biyeksiya bo'lsa, $f^{-1}:B\\to A$:\n\\[\nf^-1(b)=a f(a)=b .\n\\]\nBiyeksiya — teskarilanuvchi; boshqa funksiyalarning teskarisi yo'q.\n$f^{-1}(x)\\ne\\dfrac1{f(x)}$! \\ $1/f$ — butunlay boshqa funksiya.\n$f(x)=x+1$ ($\\mathbf Z\\to\\mathbf Z$): $y=x+1\\Rightarrow x=y-1$, \\ $f^{-1}(y)=\\hm{y-1}$.\n$\\mathbf R\\to\\mathbf R$: $f(-2)=f(2)$ — teskarisi yo'q.\n$[0,\\infty)\\to[0,\\infty)$: biyeksiya, \\ $f^{-1}(y)=\\hm{\\sqrt y}$.\nSohalarni toraytirib, teskarilanuvchi funksiya hosil qilish mumkin ($\\arcsin$, $\\sqrt{\\ }$, $\\log$).",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M09-S18",
+      "segment_id": "M09-SEG-11",
+      "image": "presentations/slides/M09-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksiyalar kompozitsiyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KOMPOZITSIYA",
+          "label": "— KOMPOZITSIYA",
+          "appears_at_step": 1,
+          "text": "$g:A\\to B$, $f:B\\to C$: $(f\\circ g)(a)=f(g(a))$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f(x)=2x+3$, $g(x)=3x+2$:\n$(f\\circ g)(x)=2(3x+2)+3=\\hm{6x+7}$,\n$(g\\circ f)(x)=3(2x+3)+2=\\hm{6x+11}$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KOMMUTATIV EMAS",
+          "label": "— KOMMUTATIV EMAS",
+          "appears_at_step": 1,
+          "text": "Umuman olganda $f\\circ g\\ne g\\circ f$. Ba'zan bittasi aniqlanmagan ham bo'ladi."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f^{-1}\\circ f=\\iota_A$, $f\\circ f^{-1}=\\iota_B$, $(f^{-1})^{-1}=f$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURDA",
+          "label": "— DASTURDA",
+          "appears_at_step": 1,
+          "text": "len(str(x)) — avval str, keyin len: \\ $\\mathrm{len}\\circ\\mathrm{str}$. Unix'da cat f | sort | uniq — kompozitsiya zanjiri."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$g:A\\to B$, $f:B\\to C$: $(f\\circ g)(a)=f(g(a))$.\n[rasm]\n$f(x)=2x+3$, $g(x)=3x+2$:\n$(f\\circ g)(x)=2(3x+2)+3=\\hm{6x+7}$,\n$(g\\circ f)(x)=3(2x+3)+2=\\hm{6x+11}$.\nUmuman olganda $f\\circ g\\ne g\\circ f$. Ba'zan bittasi aniqlanmagan ham bo'ladi.\n$f^{-1}\\circ f=\\iota_A$, $f\\circ f^{-1}=\\iota_B$, $(f^{-1})^{-1}=f$.\nlen(str(x)) — avval str, keyin len: \\ $\\mathrm{len}\\circ\\mathrm{str}$. Unix'da cat f | sort | uniq — kompozitsiya zanjiri.",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M09-S19",
+      "segment_id": "M09-SEG-12",
+      "image": "presentations/slides/M09-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Quyi va yuqori butun qism (floor, ceiling)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\lfloor x\\rfloor$ — $x$ dan oshmaydigan eng katta butun son;\n$\\lceil x\\rceil$ — $x$ dan kichik bo'lmagan eng kichik butun son."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — HISOBLANG",
+          "label": "— HISOBLANG",
+          "appears_at_step": 1,
+          "text": "$\\lfloor 3.1\\rfloor$ | 3 | $\\lceil 3.1\\rceil$ | 4\n$\\lfloor -\\tfrac12\\rfloor$ | -1 | $\\lceil -\\tfrac12\\rceil$ | 0\n$\\lfloor 7\\rfloor$ | 7 | $\\lceil 7\\rceil$ | 7"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\lfloor -0.5\\rfloor=-1$, $0$ emas: manfiy sonlarda „kasrini tashlab yuborish” noto'g'ri."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\lfloor x\\rfloor$ — $x$ dan oshmaydigan eng katta butun son;\n$\\lceil x\\rceil$ — $x$ dan kichik bo'lmagan eng kichik butun son.\n$\\lfloor 3.1\\rfloor$ | 3 | $\\lceil 3.1\\rceil$ | 4\n$\\lfloor -\\tfrac12\\rfloor$ | -1 | $\\lceil -\\tfrac12\\rceil$ | 0\n$\\lfloor 7\\rfloor$ | 7 | $\\lceil 7\\rceil$ | 7\n[rasm]\n$y=\\lfloor x\\rfloor$ — „zinapoya”\n$\\lfloor -0.5\\rfloor=-1$, $0$ emas: manfiy sonlarda „kasrini tashlab yuborish” noto'g'ri.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M09-S20",
+      "segment_id": "M09-SEG-13",
+      "image": "presentations/slides/M09-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Floor va ceiling xossalari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY XOSSALAR ($n\\in\\mathbf Z$)",
+          "label": "— ASOSIY XOSSALAR ($n\\in\\mathbf Z$)",
+          "appears_at_step": 1,
+          "text": "(1a) | $\\lfloor x\\rfloor=n\\iff n\\le x<n+1$\n(1b) | $\\lceil x\\rceil=n\\iff n-1<x\\le n$\n(2) | $x-1<\\lfloor x\\rfloor\\le x\\le\\lceil x\\rceil<x+1$\n(3) | $\\lfloor -x\\rfloor=-\\lceil x\\rceil$, \\ $\\lceil -x\\rceil=-\\lfloor x\\rfloor$\n(4) | $\\lfloor x+n\\rfloor=\\lfloor x\\rfloor+n$, \\ $\\lceil x+n\\rceil=\\lceil x\\rceil+n$"
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — USUL: $x=n+\\varepsilon$",
+          "label": "— USUL: $x=n+\\varepsilon$",
+          "appears_at_step": 1,
+          "text": "$\\lfloor 2x\\rfloor=\\lfloor x\\rfloor+\\lfloor x+\\tfrac12\\rfloor$: \\ $x=n+\\varepsilon$, $0\\le\\varepsilon<1$ deb, $\\varepsilon<\\tfrac12$ va $\\varepsilon\\ge\\tfrac12$ hollarni qarash kifoya."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — AYNIYAT EMAS",
+          "label": "— AYNIYAT EMAS",
+          "appears_at_step": 1,
+          "text": "$\\lceil x+y\\rceil\\ne\\lceil x\\rceil+\\lceil y\\rceil$: \\ $x=y=\\tfrac12$ da $1\\ne2$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "(1a) | $\\lfloor x\\rfloor=n\\iff n\\le x<n+1$\n(1b) | $\\lceil x\\rceil=n\\iff n-1<x\\le n$\n(2) | $x-1<\\lfloor x\\rfloor\\le x\\le\\lceil x\\rceil<x+1$\n(3) | $\\lfloor -x\\rfloor=-\\lceil x\\rceil$, \\ $\\lceil -x\\rceil=-\\lfloor x\\rfloor$\n(4) | $\\lfloor x+n\\rfloor=\\lfloor x\\rfloor+n$, \\ $\\lceil x+n\\rceil=\\lceil x\\rceil+n$\n$\\lfloor 2x\\rfloor=\\lfloor x\\rfloor+\\lfloor x+\\tfrac12\\rfloor$: \\ $x=n+\\varepsilon$, $0\\le\\varepsilon<1$ deb, $\\varepsilon<\\tfrac12$ va $\\varepsilon\\ge\\tfrac12$ hollarni qarash kifoya.\n$\\lceil x+y\\rceil\\ne\\lceil x\\rceil+\\lceil y\\rceil$: \\ $x=y=\\tfrac12$ da $1\\ne2$.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M09-S21",
+      "segment_id": "M09-SEG-14",
+      "image": "presentations/slides/M09-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: baytlar, paketlar va tarmoq",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — BAYTLAR",
+          "label": "— BAYTLAR",
+          "appears_at_step": 1,
+          "text": "100 bitni saqlash uchun nechta bayt?\n$\\lceil 100/8\\rceil=\\lceil 12.5\\rceil=\\hk{13}$ \\ — „ortib qolgan” bitlarga ham bayt kerak $\\Rightarrow$ ceiling."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — ATM YACHEYKALARI",
+          "label": "— ATM YACHEYKALARI",
+          "appears_at_step": 1,
+          "text": "53 bayt $=424$ bit; 500 kbit/s; 1 daqiqa:\n$\\lfloor 30\\,000\\,000/424\\rfloor=\\hk{70\\,754}$ \\ — to'liq yacheykalar soni $\\Rightarrow$ floor."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "„Hammasini joylash uchun nechta idish kerak?” $\\to$ $\\lceil\\ \\rceil$.\n[1mm]\n„Nechta to'liq idish chiqadi?” $\\to$ $\\lfloor\\ \\rfloor$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — SINAB KO'RING",
+          "label": "— SINAB KO'RING",
+          "appears_at_step": 1,
+          "text": "250 talaba, avtobusga 45 kishi sig'adi. Nechta avtobus kerak? \\ $\\lceil 250/45\\rceil=\\hm{6}$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "100 bitni saqlash uchun nechta bayt?\n$\\lceil 100/8\\rceil=\\lceil 12.5\\rceil=\\hk{13}$ \\ — „ortib qolgan” bitlarga ham bayt kerak $\\Rightarrow$ ceiling.\n53 bayt $=424$ bit; 500 kbit/s; 1 daqiqa:\n$\\lfloor 30\\,000\\,000/424\\rfloor=\\hk{70\\,754}$ \\ — to'liq yacheykalar soni $\\Rightarrow$ floor.\n„Hammasini joylash uchun nechta idish kerak?” $\\to$ $\\lceil\\ \\rceil$.\n[1mm]\n„Nechta to'liq idish chiqadi?” $\\to$ $\\lfloor\\ \\rfloor$.\n250 talaba, avtobusga 45 kishi sig'adi. Nechta avtobus kerak? \\ $\\lceil 250/45\\rceil=\\hm{6}$",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M09-S22",
+      "segment_id": "M09-SEG-15",
+      "image": "presentations/slides/M09-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Faktorial va Stirling formulasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — STIRLING FORMULASI",
+          "label": "— STIRLING FORMULASI",
+          "appears_at_step": 1,
+          "text": "\\[\nn!2 n( ne)^n, _nn!2 n(n/e)^n=1 .\n\\]"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Shotland matematigi; Methodus Differentialis (1730) asarida formula keltirilgan. Keyinchalik konchilik kompaniyasini boshqargan va Klayd daryosini kema qatnoviga moslashtirishda qatnashgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: J.\nStirling]\n[1mm]\nJeyms Stirling\n(1692–1770)\n$f:\\mathbf N\\to\\mathbf Z^+$, \\ $f(n)=n!=1\\cdot2\\cdots n$, \\ $0!=1$.\n[1mm]\n$6!=720$, $20!=2\\,432\\,902\\,008\\,176\\,640\\,000$.\n\\[\nn!2 n( ne)^n, _nn!2 n(n/e)^n=1 .\n\\]\nShotland matematigi; Methodus Differentialis (1730) asarida formula keltirilgan. Keyinchalik konchilik kompaniyasini boshqargan va Klayd daryosini kema qatnoviga moslashtirishda qatnashgan.",
+      "video_frame": 23,
+      "student_frame": 20,
+      "id": "M09-S23",
+      "segment_id": "M09-SEG-16",
+      "image": "presentations/slides/M09-S23.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Teskari funksiya, kompozitsiya, butun qism",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 24,
+      "student_frame": null,
+      "id": "M09-S24",
+      "segment_id": "M09-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Teskari funksiya, kompozitsiya, butun qism"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 25,
+      "student_frame": null,
+      "id": "M09-S25",
+      "segment_id": "M09-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Ketma-ketliklar va yig'indilar",
+      "video_frame": 26,
+      "student_frame": 21,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nKetma-ketliklar va yig'indilar",
+      "id": "M09-S26",
+      "segment_id": "M09-SEG-18",
+      "image": "presentations/slides/M09-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ketma-ketlik — butun sonlarda aniqlangan funksiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KETMA-KETLIK",
+          "label": "— KETMA-KETLIK",
+          "appears_at_step": 1,
+          "text": "$\\{0,1,2,\\dots\\}$ (yoki $\\{1,2,\\dots\\}$) dan $S$ ga funksiya; $a_n$ — $n$-had."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — PROGRESSIYALAR",
+          "label": "— PROGRESSIYALAR",
+          "appears_at_step": 1,
+          "text": "Arifmetik: $a,\\ a+d,\\ a+2d,\\dots$ \\ ($f(x)=dx+a$ ning diskret analogi);\nGeometrik: $a,\\ ar,\\ ar^2,\\dots$ \\ ($f(x)=ar^x$ ning diskret analogi)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$b_n=(-1)^n$: \\ $1,-1,1,-1,\\dots$\n$c_n=2\\cdot5^n$: \\ $2,10,50,250,\\dots$\n$s_n=-1+4n$: \\ $-1,3,7,11,\\dots$"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — SATRLAR",
+          "label": "— SATRLAR",
+          "appears_at_step": 1,
+          "text": "Chekli ketma-ketlik $a_1a_2\\dots a_n$ — satr; uzunligi $n$. Bo'sh satr $\\lambda$, uzunligi $0$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\{0,1,2,\\dots\\}$ (yoki $\\{1,2,\\dots\\}$) dan $S$ ga funksiya; $a_n$ — $n$-had.\nArifmetik: $a,\\ a+d,\\ a+2d,\\dots$ \\ ($f(x)=dx+a$ ning diskret analogi);\nGeometrik: $a,\\ ar,\\ ar^2,\\dots$ \\ ($f(x)=ar^x$ ning diskret analogi).\n$b_n=(-1)^n$: \\ $1,-1,1,-1,\\dots$\n$c_n=2\\cdot5^n$: \\ $2,10,50,250,\\dots$\n$s_n=-1+4n$: \\ $-1,3,7,11,\\dots$\nChekli ketma-ketlik $a_1a_2\\dots a_n$ — satr; uzunligi $n$. Bo'sh satr $\\lambda$, uzunligi $0$.",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M09-S27",
+      "segment_id": "M09-SEG-18",
+      "image": "presentations/slides/M09-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Rekurrent munosabatlar va iteratsiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Rekurrent munosabat: $a_n$ ni oldingi hadlar orqali ifodalaydi. Boshlang'ich shartlar bilan birga ketma-ketlikni yagona aniqlaydi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $a_n=a_{n-1}+3$, \\ $a_0=2$",
+          "label": "— $a_n=a_{n-1}+3$, \\ $a_0=2$",
+          "appears_at_step": 1,
+          "text": "$a_1=5$, \\ $a_2=8$, \\ $a_3=11$."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — ITERATSIYA (TESKARI O'RNIGA QO'YISH)",
+          "label": "— ITERATSIYA (TESKARI O'RNIGA QO'YISH)",
+          "appears_at_step": 1,
+          "text": "a_n | =a_n-1+3\n| =a_n-2+32\n| \\ \\\n| =a_0+3n=2+3n."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Iteratsiya formulani taxmin qiladi; qat'iy isboti — matematik induksiya (7-mavzu)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Rekurrent munosabat: $a_n$ ni oldingi hadlar orqali ifodalaydi. Boshlang'ich shartlar bilan birga ketma-ketlikni yagona aniqlaydi.\n$a_1=5$, \\ $a_2=8$, \\ $a_3=11$.\na_n | =a_n-1+3\n| =a_n-2+32\n| \\ \\\n| =a_0+3n=2+3n.\nIteratsiya formulani taxmin qiladi; qat'iy isboti — matematik induksiya (7-mavzu).",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M09-S28",
+      "segment_id": "M09-SEG-19",
+      "image": "presentations/slides/M09-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Fibonachchi sonlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f_0=0$, \\ $f_1=1$, $f_n=f_{n-1}+f_{n-2}$ \\ ($n\\ge2$)."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — DAVOM ETTIRING",
+          "label": "— DAVOM ETTIRING",
+          "appears_at_step": 1,
+          "text": "$0,\\ 1,\\ 1,\\ 2,\\ 3,\\ 5,\\ 8,\\ $13,\\ 21,\\ 34,\\ 55"
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — TABIATDA VA INFORMATIKADA",
+          "label": "— TABIATDA VA INFORMATIKADA",
+          "appears_at_step": 1,
+          "text": "Kungaboqar urug'larining spirallari, nautilus chig'anog'i; Fibonachchi uyumi (heap), Evklid algoritmining eng „yomon” kirishlari."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Liber Abaci (1202) asari orqali Yevropaga hind-arab raqamlarini — al-Xorazmiy an'anasini — olib kirgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: L.\nFibonachchi]\n[1mm]\nLeonardo Fibonachchi\n(taxm.\\ 1170–1250)\n$f_0=0$, \\ $f_1=1$, $f_n=f_{n-1}+f_{n-2}$ \\ ($n\\ge2$).\n$0,\\ 1,\\ 1,\\ 2,\\ 3,\\ 5,\\ 8,\\ $13,\\ 21,\\ 34,\\ 55\nKungaboqar urug'larining spirallari, nautilus chig'anog'i; Fibonachchi uyumi (heap), Evklid algoritmining eng „yomon” kirishlari.\nLiber Abaci (1202) asari orqali Yevropaga hind-arab raqamlarini — al-Xorazmiy an'anasini — olib kirgan.",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M09-S29",
+      "segment_id": "M09-SEG-20",
+      "image": "presentations/slides/M09-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: murakkab foiz",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — OMONAT",
+          "label": "— OMONAT",
+          "appears_at_step": 1,
+          "text": "\\$10\\,000, yillik 11\\%, har yili foiz qo'shiladi.\n\\begin{itemize}\\small\n\\item<2-> Rekurrent: $P_n=P_n-1+0.11P_n-1=1.11\\,P_n-1$;\n\\item<3-> iteratsiya: $P_n=(1.11)^nP_0$;\n\\item<4-> 30 yil: $P_30=10\\,0001.11^30\\$228\\,923}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "„72 qoidasi”: $r\\%$ foizda summa taxminan $72/r$ yilda ikki baravar bo'ladi ($11\\%$ da $\\approx6.5$ yil)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\$10\\,000, yillik 11\\%, har yili foiz qo'shiladi.\n\\begin{itemize}\\small\n\\item<2-> Rekurrent: $P_n=P_n-1+0.11P_n-1=1.11\\,P_n-1$;\n\\item<3-> iteratsiya: $P_n=(1.11)^nP_0$;\n\\item<4-> 30 yil: $P_30=10\\,0001.11^30\\$228\\,923}$.\n[rasm]\n$P_n$ geometrik progressiya kabi o'sadi\n„72 qoidasi”: $r\\%$ foizda summa taxminan $72/r$ yilda ikki baravar bo'ladi ($11\\%$ da $\\approx6.5$ yil).",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M09-S30",
+      "segment_id": "M09-SEG-21",
+      "image": "presentations/slides/M09-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ketma-ketlikni „taxmin qilish” va OEIS",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — QOIDANI TOPING",
+          "label": "— QOIDANI TOPING",
+          "appears_at_step": 1,
+          "text": "$1,\\tfrac12,\\tfrac14,\\tfrac18,\\dots$ | a_n=1/2^n\n$5,11,17,23,29,\\dots$ | a_n=6n-1\n$1,3,4,7,11,18,29,\\dots$ | L_n=L_n-1+L_n-2 (Lyuka)\n$1,7,25,79,241,\\dots$ | a_n=3^n-2"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OEIS",
+          "label": "— OEIS",
+          "appears_at_step": 1,
+          "text": "On-Line Encyclopedia of Integer Sequences — 1964-yilda N.\\,Sloun asos solgan, 250\\,000 dan ortiq ketma-ketlik. Dastlabki hadlarni kiritsangiz, mos ketma-ketlikni topadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: N.\nSloun]\n[1mm]\nNil Sloun\n(1939-yilda tug'ilgan)\n$1,\\tfrac12,\\tfrac14,\\tfrac18,\\dots$ | a_n=1/2^n\n$5,11,17,23,29,\\dots$ | a_n=6n-1\n$1,3,4,7,11,18,29,\\dots$ | L_n=L_n-1+L_n-2 (Lyuka)\n$1,7,25,79,241,\\dots$ | a_n=3^n-2\nOn-Line Encyclopedia of Integer Sequences — 1964-yilda N.\\,Sloun asos solgan, 250\\,000 dan ortiq ketma-ketlik. Dastlabki hadlarni kiritsangiz, mos ketma-ketlikni topadi.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M09-S31",
+      "segment_id": "M09-SEG-22",
+      "image": "presentations/slides/M09-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Yig'indi belgisi $\\sum$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — CHIZIQLILIK",
+          "label": "— CHIZIQLILIK",
+          "appears_at_step": 1,
+          "text": "$\\sum(ax_j+by_j)=a\\sum x_j+b\\sum y_j$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — INDEKSNI SURISH",
+          "label": "— INDEKSNI SURISH",
+          "appears_at_step": 1,
+          "text": "$\\sum_{j=1}^{5}j^2=\\sum_{k=0}^{4}(k+1)^2$ \\ ($k=j-1$)."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — HISOBLANG",
+          "label": "— HISOBLANG",
+          "appears_at_step": 1,
+          "text": "$\\sum_{j=1}^{5}j^2=$ $1+4+9+16+25=\\hm{55}$\n[1mm]\n$\\sum_{k=4}^{8}(-1)^k=$ $1-1+1-1+1=\\hm{1}$\n[1mm]\n$\\sum_{s\\in\\{0,2,4\\}}s=$ 6"
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURDA",
+          "label": "— DASTURDA",
+          "appears_at_step": 1,
+          "text": "sum(j*j for j in range(1,6)) — $\\sum$ ning aynan o'zi; for sikl = yig'indi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n_j=m^na_j=a_m+a_m+1++a_n\n\\]\n$j$ — yig'indi indeksi, $m$ — quyi, $n$ — yuqori chegara.\n$\\sum(ax_j+by_j)=a\\sum x_j+b\\sum y_j$.\n$\\sum_{j=1}^{5}j^2=\\sum_{k=0}^{4}(k+1)^2$ \\ ($k=j-1$).\n$\\sum_{j=1}^{5}j^2=$ $1+4+9+16+25=\\hm{55}$\n[1mm]\n$\\sum_{k=4}^{8}(-1)^k=$ $1-1+1-1+1=\\hm{1}$\n[1mm]\n$\\sum_{s\\in\\{0,2,4\\}}s=$ 6\nsum(j*j for j in range(1,6)) — $\\sum$ ning aynan o'zi; for sikl = yig'indi.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M09-S32",
+      "segment_id": "M09-SEG-23",
+      "image": "presentations/slides/M09-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Geometrik progressiya yig'indisi (1-teorema)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$r\\ne0$:\n$\\displaystyle\\sum_{j=0}^{n}ar^j=\\begin{cases}\\dfrac{ar^{n+1}-a}{r-1}, & r\\ne1,\\\\[2mm](n+1)a, & r=1.\\end{cases}$"
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — ISBOT G'OYASI",
+          "label": "— ISBOT G'OYASI",
+          "appears_at_step": 1,
+          "text": "$rS_n=\\sum_{k=1}^{n+1}ar^k=S_n+(ar^{n+1}-a)$ \\ $\\Rightarrow$ \\ $(r-1)S_n=ar^{n+1}-a$."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — FOYDALI FORMULALAR",
+          "label": "— FOYDALI FORMULALAR",
+          "appears_at_step": 1,
+          "text": "$\\sum_{k=1}^{n}k$ | $\\frac{n(n+1)}2$\n$\\sum_{k=1}^{n}k^2$ | $\\frac{n(n+1)(2n+1)}6$\n$\\sum_{k=1}^{n}k^3$ | $\\frac{n^2(n+1)^2}4$\n$\\sum_{k=0}^{\\infty}x^k$, $|x|<1$ | $\\frac1{1-x}$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$r\\ne0$:\n$\\displaystyle\\sum_{j=0}^{n}ar^j=\\begin{cases}\\dfrac{ar^{n+1}-a}{r-1}, & r\\ne1,\\\\[2mm](n+1)a, & r=1.\\end{cases}$\n$rS_n=\\sum_{k=1}^{n+1}ar^k=S_n+(ar^{n+1}-a)$ \\ $\\Rightarrow$ \\ $(r-1)S_n=ar^{n+1}-a$.\n$\\sum_{k=1}^{n}k$ | $\\frac{n(n+1)}2$\n$\\sum_{k=1}^{n}k^2$ | $\\frac{n(n+1)(2n+1)}6$\n$\\sum_{k=1}^{n}k^3$ | $\\frac{n^2(n+1)^2}4$\n$\\sum_{k=0}^{\\infty}x^k$, $|x|<1$ | $\\frac1{1-x}$",
+      "video_frame": 33,
+      "student_frame": 28,
+      "id": "M09-S33",
+      "segment_id": "M09-SEG-24",
+      "image": "presentations/slides/M09-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Formulalardan foydalanish va ikki karrali yig'indi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — $\\sum_{k=50}^{100}k^2$",
+          "label": "— $\\sum_{k=50}^{100}k^2$",
+          "appears_at_step": 1,
+          "text": "\\[\n_k=1^100k^2-_k=1^49k^2\n\\]\n\\[\n=1001012016-4950996\n\\]\n\\[\n=338\\,350-40\\,425=297\\,925.\n\\]"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — ICHMA-ICH SIKL",
+          "label": "— ICHMA-ICH SIKL",
+          "appears_at_step": 1,
+          "text": "\\[\n_i=1^4_j=1^3ij=_i=1^46i=610=60.\n\\]"
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikki karrali yig'indi — ikki ichma-ich for sikl. Ichkisini birinchi hisoblaymiz. Bu algoritm murakkabligini baholashning asosi (10-mavzu)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "\\[\n_k=1^100k^2-_k=1^49k^2\n\\]\n\\[\n=1001012016-4950996\n\\]\n\\[\n=338\\,350-40\\,425=297\\,925.\n\\]\n\\[\n_i=1^4_j=1^3ij=_i=1^46i=610=60.\n\\]\nIkki karrali yig'indi — ikki ichma-ich for sikl. Ichkisini birinchi hisoblaymiz. Bu algoritm murakkabligini baholashning asosi (10-mavzu).",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M09-S34",
+      "segment_id": "M09-SEG-25",
+      "image": "presentations/slides/M09-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Ketma-ketliklar va yig'indilar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 35,
+      "student_frame": null,
+      "id": "M09-S35",
+      "segment_id": "M09-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 36,
+      "student_frame": null,
+      "id": "M09-S36",
+      "segment_id": "M09-SEG-26",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Tushuncha | Ta'rif / formula | Esda tuting\nFunksiya | har bir $a$ ga aynan bitta $b$ | qiymatlar sohasi bilan birga beriladi\nInyeksiya | $f(a)=f(b)\\Rightarrow a=b$ | rad etish: bitta juftlik\nSyuryeksiya | $\\forall b\\ \\exists a:\\ f(a)=b$ | o'zgarish sohasi $=B$\nBiyeksiya | inyektiv + syuryektiv | faqat u teskarilanuvchi\nKompozitsiya | $(f\\circ g)(x)=f(g(x))$ | avval $g$; kommutativ emas\nFloor/ceiling | $\\lfloor x\\rfloor$, \\ $\\lceil x\\rceil$ | $\\lfloor-0.5\\rfloor=-1$\nRekurrent | $a_n$ oldingi hadlar orqali | + boshlang'ich shartlar\nGeometrik yig'indi | $\\frac{ar^{n+1}-a}{r-1}$ | $r=1$ da $(n+1)a$",
+      "video_frame": 37,
+      "student_frame": 30,
+      "id": "M09-S37",
+      "segment_id": "M09-SEG-27",
+      "image": "presentations/slides/M09-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "O'zingizni tekshiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• $f:\\{1,2,3\\}\\to\\{a,b\\}$ inyektiv bo'la oladimi?\n• $f(x)=x^3$ ($\\mathbf R\\to\\mathbf R$) biyeksiyami? Teskarisi?\n• $\\lceil 2.01\\rceil+\\lfloor -2.01\\rfloor$ = ?\n• $a_n=2a_{n-1}$, $a_0=3$ uchun yopiq formula?\n• $\\sum_{k=1}^{10}k^3$ = ?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $f:\\{1,2,3\\}\\to\\{a,b\\}$ inyektiv bo'la oladimi?\n• $f(x)=x^3$ ($\\mathbf R\\to\\mathbf R$) biyeksiyami? Teskarisi?\n• $\\lceil 2.01\\rceil+\\lfloor -2.01\\rfloor$ = ?\n• $a_n=2a_{n-1}$, $a_0=3$ uchun yopiq formula?\n• $\\sum_{k=1}^{10}k^3$ = ?\nJavoblar: 1) yo'q — 3 ta element 2 ta joyga; \\ 2) ha, $f^{-1}(x)=\\sqrt[3]{x}$; \\ 3) $3+(-3)=0$; \\ 4) $a_n=3\\cdot2^n$; \\ 5) $55^2=3025$.",
+      "video_frame": 38,
+      "student_frame": 31,
+      "id": "M09-S38",
+      "segment_id": "M09-SEG-27",
+      "image": "presentations/slides/M09-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 39,
+      "student_frame": null,
+      "id": "M09-S39",
+      "segment_id": "M09-SEG-27",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Ketma-ketliklar va yig'indilar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 40,
+      "student_frame": 32,
+      "id": "M09-S40",
+      "segment_id": "M09-SEG-27",
+      "image": "presentations/slides/M09-S40.png"
+    }
+  ],
+  "slide_lecture_links": []
+}

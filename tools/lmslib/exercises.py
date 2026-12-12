@@ -13,6 +13,7 @@ from . import logic as L
 from . import predlogic as P
 from . import numexpr as NX
 from . import sets as ST
+from . import funcs as FN
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -163,6 +164,15 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 elif chk["kind"] == "set_card":
                     v = ST.value(chk["expr"], chk.get("env"))
                     val = v if isinstance(v, int) and not isinstance(v, bool) else f"{chk['expr']} is not a number"
+                elif chk["kind"] == "rec_term":
+                    v = FN.term(chk["rule"], chk["init"], int(chk["k"]), int(chk.get("start", 0)))
+                    val = v.numerator if v.denominator == 1 else f"a_{chk['k']} = {v} is not an integer"
+                elif chk["kind"] == "fn_count":
+                    # number of functions A → B with a property, by brute force over all |B|^|A| maps
+                    import itertools
+                    A_, B_ = chk["A"], chk["B"]
+                    val = sum(1 for vs in itertools.product(B_, repeat=len(A_))
+                              if FN.props(A_, B_, dict(zip(A_, vs)))[chk.get("prop", "function")])
                 elif chk["kind"] == "num_count_true":
                     val = sum(NX.holds_range(chk["claim"], chk.get("var", "n"), chk["from"], chk["to"]))
                 elif chk["kind"] == "symmetric_count":
@@ -194,6 +204,10 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = ST.value(chk["claim"], chk.get("env"))
                 if got is not bool(ex["answer"]):
                     errs.append(f"true_false: engine says {ST.show(got)} for {chk['claim']}")
+            elif chk and chk["kind"] == "fn_prop":
+                got = FN.props(chk["A"], chk["B"], chk["map"])[chk["prop"]]
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine says {chk['prop']} is {got}")
             elif chk and chk["kind"] == "set_identity":
                 got = ST.identical(chk["a"], chk["b"])
                 if got != bool(ex["answer"]):
@@ -227,6 +241,13 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     want = cats[0] if got is True else cats[1]
                     if it["answer"] != want:
                         errs.append(f"classify: engine says {want!r} for {it['claim']}")
+            elif chk and chk["kind"] == "fn_props":
+                # items carry `prop` and optionally `fn` (a key of chk.fns, default "f"); categories [true, false]
+                for it in ex["items"]:
+                    fd = chk["fns"][it.get("fn", "f")]
+                    want = cats[0] if FN.props(fd["A"], fd["B"], fd["map"])[it["prop"]] else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it.get('fn', 'f')} {it['prop']}")
             elif chk and chk["kind"] == "set_identity_pairs":
                 for it in ex["items"]:
                     want = cats[0] if ST.identical(it["a"], it["b"]) else cats[1]
@@ -281,8 +302,12 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             env = ex.get("env") or {}
             want = ST.value(ex["answer"], env)
             chk = ex.get("check")
-            if chk and chk["kind"] == "set_value":
-                got = ST.value(chk["expr"], chk.get("env", env))
+            if chk and chk["kind"] in ("set_value", "fn_image"):
+                if chk["kind"] == "fn_image":
+                    got = ST.value("{" + ", ".join(FN.image(chk["map"], chk.get("S"))) + "}")
+                    chk = {**chk, "expr": f"f({chk.get('S', 'A')})"}
+                else:
+                    got = ST.value(chk["expr"], chk.get("env", env))
                 if got != want:
                     errs.append(f"set_input: authored {ST.show(want)} != engine {ST.show(got)} ({chk['expr']})")
             key = {"answer": ST.show(want), "env": env, "allow_expr": bool(ex.get("allow_expr", False))}
@@ -292,7 +317,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -348,6 +373,18 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if NX.identical(o["expr"], chk["target"], chk.get("vars"))]
         if truth != correct:
             errs.append(f"num_identity_options: engine says {truth} (= {chk['target']}), keyed {correct}")
+    elif k == "rec_closed_options":
+        truth = [i for i, o in enumerate(ex["options"]) if FN.closed_matches(chk["rule"], chk["init"], o["closed"], int(chk.get("start", 0)))]
+        if truth != correct:
+            errs.append(f"rec_closed_options: engine says {truth}, keyed {correct}")
+    elif k == "fn_prop_options":
+        # options carry `props`: exactly the properties claimed (subset of injective/surjective/bijective),
+        # or the single entry "not_function"
+        pr = FN.props(chk["A"], chk["B"], chk["map"])
+        actual = {"not_function"} if not pr["function"] else {n for n in ("injective", "surjective", "bijective") if pr[n]}
+        truth = [i for i, o in enumerate(ex["options"]) if set(o["props"]) == actual]
+        if truth != correct:
+            errs.append(f"fn_prop_options: engine says {truth} ({sorted(actual)}), keyed {correct}")
     elif k == "set_identity_options":
         truth = [i for i, o in enumerate(ex["options"]) if ST.identical(o["expr"], chk["target"])]
         if truth != correct:
