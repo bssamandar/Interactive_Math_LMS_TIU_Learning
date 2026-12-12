@@ -1,0 +1,84 @@
+{
+  "id": "M14-IC-05",
+  "type": "congruence-classes",
+  "title": "m modul bo'yicha taqqoslash sinflari",
+  "purpose": "m va oraliqni tanlang: jadval [0]ₘ, [1]ₘ, …, [m − 1]ₘ sinflarining shu oraliqdagi elementlarini ko'rsatadi. a sonini kiritsangiz, u qaysi sinfga tegishli ekanligi (a mod m) belgilanadi.",
+  "config": {
+    "m": 4,
+    "lo": -8,
+    "hi": 11,
+    "presets": [
+      {
+        "label": "9- va 14-misollar: m = 4",
+        "m": 4,
+        "lo": -8,
+        "hi": 11,
+        "expect": {
+          "classes": [
+            [
+              -8,
+              -4,
+              0,
+              4,
+              8
+            ],
+            [
+              -7,
+              -3,
+              1,
+              5,
+              9
+            ],
+            [
+              -6,
+              -2,
+              2,
+              6,
+              10
+            ],
+            [
+              -5,
+              -1,
+              3,
+              7,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "label": "37-mashq: m = 6",
+        "m": 6,
+        "lo": -12,
+        "hi": 17
+      },
+      {
+        "label": "m = 10, a = −13",
+        "m": 10,
+        "lo": -20,
+        "hi": 19,
+        "a": -13,
+        "expect": {
+          "rep": 7
+        }
+      },
+      {
+        "label": "m = 8, a = 20",
+        "m": 8,
+        "lo": -8,
+        "hi": 23,
+        "a": 20,
+        "expect": {
+          "rep": 4
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M14-S26",
+    "M14-S29",
+    "M14-S32",
+    "M14-L-EX-14.2-09",
+    "M14-L-EX-14.2-14"
+  ]
+}

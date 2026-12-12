@@ -357,6 +357,9 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     # ("10 \qquad 12 13" -> "10 13"); "\qquad{}" does not
     s = re.sub(r"\\begin\{center\}[^$]*?\\end\{center\}",
                lambda m_: re.sub(r"\\(q?quad)(?![A-Za-z{])", r"\\\1{}", m_.group(0)), s)
+    # a display row that starts with "[": "\\begin{align*}[0]_4" / "\\\\ [1]" read as an optional argument
+    # (pandoc drops "[0]"); "{}" in front keeps it
+    s = re.sub(r"(\\begin\{(?:align|aligned|gather|eqnarray)\*?\})(\s*)\[", r"\1\2{}[", s)
     md = _pandoc(s)
     md = _post(md, index)
     _number_exercises(md, index, module_id)

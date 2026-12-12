@@ -1,0 +1,2644 @@
+{
+  "module": "M14",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "relations_motivation"
+      ],
+      "prompt": "S04: ijtimoiy tarmoqdagi qaysi munosabat simmetrik (a b bilan bog'langan bo'lsa, b ham a bilan bog'langan)?",
+      "options": [
+        {
+          "text": "„a va b do'st”",
+          "correct": true
+        },
+        {
+          "text": "„a b ga obuna bo'lgan”"
+        },
+        {
+          "text": "„a b ning postini ulashgan”"
+        },
+        {
+          "text": "„a b ni bloklagan”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: do'stlik ikki tomonlama. Obuna esa bir tomonlama bo'lishi mumkin — bu munosabat simmetrik emas.",
+        "incorrect": "Qaysi munosabatda „a → b” bo'lsa, albatta „b → a” ham bo'ladi? S04 dagi misolga qarang."
+      },
+      "id": "M14-ML-01-E1",
+      "lesson_id": "M14-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S01",
+        "M14-S02",
+        "M14-S03",
+        "M14-S04",
+        "M14-L-CH14",
+        "M14-L-14.1",
+        "M14-L-14.1.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "relations_motivation"
+      ],
+      "prompt": "S04: „talaba — kurs” jadvali (qaysi talaba qaysi kursga yozilgan) matematik nuqtai nazardan nima?",
+      "options": [
+        {
+          "text": "Talabalar to'plami va kurslar to'plami Dekart ko'paytmasining qism to'plami — binar munosabat",
+          "correct": true
+        },
+        {
+          "text": "Talabalardan kurslarga funksiya: har bir talaba aynan bitta kursga yoziladi"
+        },
+        {
+          "text": "Bitta son"
+        },
+        {
+          "text": "Kurslar to'plamining bo'linishi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: jadvalning har bir qatori — (talaba, kurs) juftligi. Bir talaba bir nechta kursga yozilishi mumkin, shuning uchun bu funksiya emas, munosabat.",
+        "incorrect": "Jadval qatorlari (talaba, kurs) tartiblangan juftliklari. Bunday juftliklar to'plami nima deb ataladi?"
+      },
+      "id": "M14-ML-01-E2",
+      "lesson_id": "M14-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S01",
+        "M14-S02",
+        "M14-S03",
+        "M14-S04",
+        "M14-L-CH14",
+        "M14-L-14.1",
+        "M14-L-14.1.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "binary_relation"
+      ],
+      "prompt": "1-mashq b): $A = \\{0, 1, 2, 3, 4\\}$ dan $B = \\{0, 1, 2, 3\\}$ ga $(a, b) \\in R \\iff a + b = 4$ munosabatidagi barcha juftliklarni yozing (masalan: {(1, 2), (2, 3)}).",
+      "answer": "{(1, 3), (2, 2), (3, 1), (4, 0)}",
+      "feedback": {
+        "correct": "To'g'ri: $1 + 3 = 2 + 2 = 3 + 1 = 4 + 0 = 4$. $(0, 4)$ kirmaydi, chunki $4 \\notin B$.",
+        "incorrect": "Har bir $a \\in A$ uchun $b = 4 - a$ ni toping va $b \\in B$ ekanini tekshiring."
+      },
+      "id": "M14-ML-02-E1",
+      "lesson_id": "M14-ML-02",
+      "key": {
+        "answer": "{(1, 3), (2, 2), (3, 1), (4, 0)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S05",
+        "M14-S06",
+        "M14-S07",
+        "M14-L-DEF-14.1-01",
+        "M14-L-EX-14.1-01",
+        "M14-L-EX-14.1-02",
+        "M14-L-EX-14.1-03",
+        "M14-L-FIG-14.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "binary_relation",
+        "relation_representation"
+      ],
+      "prompt": "3-misol: $A = \\{0, 1, 2\\}$, $B = \\{a, b\\}$, $R = \\{(0, a), (0, b), (1, a), (2, b)\\}$. Qaysi tasdiqlar to'g'ri?",
+      "options": [
+        {
+          "text": "$0Ra$",
+          "correct": true
+        },
+        {
+          "text": "$2Rb$",
+          "correct": true
+        },
+        {
+          "text": "$1Rb$"
+        },
+        {
+          "text": "$aR0$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(0, a)$ va $(2, b)$ juftliklari $R$ da bor; $(1, b)$ yo'q, $(a, 0)$ esa $A \\times B$ ga umuman tegishli emas (tartib muhim).",
+        "incorrect": "$xRy$ — $(x, y) \\in R$ degani. Juftlikning birinchi elementi $A$ dan, ikkinchisi $B$ dan."
+      },
+      "id": "M14-ML-02-E2",
+      "lesson_id": "M14-ML-02",
+      "key": {
+        "correct": [
+          0,
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S05",
+        "M14-S06",
+        "M14-S07",
+        "M14-L-DEF-14.1-01",
+        "M14-L-EX-14.1-01",
+        "M14-L-EX-14.1-02",
+        "M14-L-EX-14.1-03",
+        "M14-L-FIG-14.1.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "binary_relation"
+      ],
+      "prompt": "25-mashq: 3 elementli to'plamdan 2 elementli to'plamga nechta turli munosabat bor?",
+      "answer": 64,
+      "feedback": {
+        "correct": "To'g'ri: $|A \\times B| = 3 \\cdot 2 = 6$, munosabat — uning istalgan qism to'plami: $2^6 = 64$. Umuman, $2^{mn}$.",
+        "incorrect": "Munosabat $A \\times B$ ning qism to'plami. $A \\times B$ da nechta element bor va $k$ elementli to'plamning nechta qism to'plami bor?"
+      },
+      "id": "M14-ML-02-E3",
+      "lesson_id": "M14-ML-02",
+      "key": {
+        "answer": 64
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S05",
+        "M14-S06",
+        "M14-S07",
+        "M14-L-DEF-14.1-01",
+        "M14-L-EX-14.1-01",
+        "M14-L-EX-14.1-02",
+        "M14-L-EX-14.1-03",
+        "M14-L-FIG-14.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "functions_as_relations"
+      ],
+      "prompt": "$A = \\{1, 2, 3\\}$ dan $B = \\{x, y\\}$ ga qaysi munosabat biror funksiyaning grafigi?",
+      "options": [
+        {
+          "text": "$\\{(1, x), (2, x), (3, y)\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{(1, x), (1, y), (2, x), (3, y)\\}$"
+        },
+        {
+          "text": "$\\{(1, x), (3, y)\\}$"
+        },
+        {
+          "text": "$\\{(x, 1), (y, 2), (x, 3)\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $A$ ning har bir elementi aynan bitta juftlikda birinchi element. Ikki element bitta qiymatga o'tishi mumkin.",
+        "incorrect": "Funksiya grafigida $A$ ning har bir elementi aynan bitta juftlikda birinchi bo'ladi: hech biri tushib qolmasin va hech biri ikki marta kelmasin."
+      },
+      "id": "M14-ML-03-E1",
+      "lesson_id": "M14-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S08",
+        "M14-L-14.1.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "functions_as_relations"
+      ],
+      "prompt": "Har qanday funksiyaning grafigi munosabat, lekin har qanday munosabat funksiyaning grafigi emas.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: munosabat „birdan-ko'pga” bog'lanishni ham ifodalaydi (2-misol: bir shahar nomi — bir necha shtat).",
+        "incorrect": "Munosabatda bitta element bir nechta element bilan bog'lanishi mumkin; funksiyada esa yo'q."
+      },
+      "id": "M14-ML-03-E2",
+      "lesson_id": "M14-ML-03",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S08",
+        "M14-L-14.1.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "functions_as_relations"
+      ],
+      "prompt": "29-mashq: $f: A \\to B$ biyeksiya va $R = \\{(a, f(a)) \\mid a \\in A\\}$. $R^{-1} = \\{(b, a) \\mid (a, b) \\in R\\}$ nima?",
+      "options": [
+        {
+          "text": "teskari funksiya $f^{-1}$ ning grafigi",
+          "correct": true
+        },
+        {
+          "text": "$f$ ning o'zining grafigi"
+        },
+        {
+          "text": "bo'sh munosabat"
+        },
+        {
+          "text": "$A \\times B$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(b, a) \\in R^{-1} \\iff b = f(a) \\iff a = f^{-1}(b)$.",
+        "incorrect": "Juftliklarni almashtiring: $(f(a), a)$. Qaysi funksiya $f(a)$ ni $a$ ga o'tkazadi?"
+      },
+      "id": "M14-ML-03-E3",
+      "lesson_id": "M14-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S08",
+        "M14-L-14.1.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "relation_on_set"
+      ],
+      "prompt": "2-mashq a) ga o'xshash: $\\{1, 2, 3, 4, 5, 6\\}$ to'plamida $R = \\{(a, b) \\mid a \\mid b\\}$ munosabatidagi, $a \\ne b$ bo'lgan barcha juftliklarni yozing.",
+      "answer": "{(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 4), (2, 6), (3, 6)}",
+      "feedback": {
+        "correct": "To'g'ri: 8 ta juftlik; ularga $(1, 1), \\dots, (6, 6)$ qo'shilsa, $R$ ning o'zi (14 ta juftlik) chiqadi.",
+        "incorrect": "Har bir $a$ uchun $b \\le 6$ dagi karralilarini yozing: 1 ning karralilari 2, …, 6; 2 niki 4, 6; 3 niki 6."
+      },
+      "id": "M14-ML-04-E1",
+      "lesson_id": "M14-ML-04",
+      "key": {
+        "answer": "{(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 4), (2, 6), (3, 6)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S09",
+        "M14-S10",
+        "M14-L-14.1.3",
+        "M14-L-DEF-14.1-02",
+        "M14-L-EX-14.1-04",
+        "M14-L-FIG-14.1.2",
+        "M14-L-EX-14.1-05",
+        "M14-L-EX-14.1-06"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "relation_on_set"
+      ],
+      "prompt": "5-misoldagi munosabatlar: $R_1: a \\le b$, $R_2: a > b$, $R_3: a = \\pm b$, $R_4: a = b$, $R_5: a = b + 1$, $R_6: a + b \\le 3$. $(3, 2)$ juftligi qaysilariga tegishli?",
+      "options": [
+        {
+          "text": "$R_2$",
+          "correct": true
+        },
+        {
+          "text": "$R_5$",
+          "correct": true
+        },
+        {
+          "text": "$R_1$"
+        },
+        {
+          "text": "$R_6$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $3 > 2$ va $3 = 2 + 1$. $3 \\le 2$ emas, $3 + 2 = 5 > 3$, $3 \\ne \\pm 2$.",
+        "incorrect": "Har bir shartga $a = 3$, $b = 2$ ni qo'yib tekshiring."
+      },
+      "id": "M14-ML-04-E2",
+      "lesson_id": "M14-ML-04",
+      "key": {
+        "correct": [
+          0,
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S09",
+        "M14-S10",
+        "M14-L-14.1.3",
+        "M14-L-DEF-14.1-02",
+        "M14-L-EX-14.1-04",
+        "M14-L-FIG-14.1.2",
+        "M14-L-EX-14.1-05",
+        "M14-L-EX-14.1-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "relation_count"
+      ],
+      "prompt": "47-mashq a): $\\{a, b, c, d\\}$ to'plamida nechta munosabat bor?",
+      "answer": 65536,
+      "feedback": {
+        "correct": "To'g'ri: $|A \\times A| = 16$, demak $2^{16} = 65536$ ta munosabat.",
+        "incorrect": "6-misol: $n$ elementli to'plamda $2^{n^2}$ ta munosabat."
+      },
+      "id": "M14-ML-04-E3",
+      "lesson_id": "M14-ML-04",
+      "key": {
+        "answer": 65536
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S09",
+        "M14-S10",
+        "M14-L-14.1.3",
+        "M14-L-DEF-14.1-02",
+        "M14-L-EX-14.1-04",
+        "M14-L-FIG-14.1.2",
+        "M14-L-EX-14.1-05",
+        "M14-L-EX-14.1-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "relation_count"
+      ],
+      "prompt": "45-mashq: $\\{0, 1\\}$ to'plamidagi 16 ta munosabatning nechtasida $(0, 1)$ juftligi bor?",
+      "answer": 8,
+      "feedback": {
+        "correct": "To'g'ri: $(0, 1)$ majburiy, qolgan 3 ta juftlik ($(0,0), (1,0), (1,1)$) ixtiyoriy: $2^3 = 8$ — munosabatlarning yarmi.",
+        "incorrect": "$(0, 1)$ ni qo'shib qo'ying; qolgan juftliklarning har biri munosabatda bo'lishi yoki bo'lmasligi mumkin."
+      },
+      "id": "M14-ML-04-E4",
+      "lesson_id": "M14-ML-04",
+      "key": {
+        "answer": 8
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S09",
+        "M14-S10",
+        "M14-L-14.1.3",
+        "M14-L-DEF-14.1-02",
+        "M14-L-EX-14.1-04",
+        "M14-L-FIG-14.1.2",
+        "M14-L-EX-14.1-05",
+        "M14-L-EX-14.1-06"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "reflexive"
+      ],
+      "prompt": "3-mashq: $\\{1, 2, 3, 4\\}$ dagi munosabatlarning qaysilari refleksiv?",
+      "categories": [
+        "refleksiv",
+        "refleksiv emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)\\}$",
+          "R": "{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}",
+          "answer": "refleksiv emas"
+        },
+        {
+          "text": "$\\{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "refleksiv"
+        },
+        {
+          "text": "$\\{(2, 4), (4, 2)\\}$",
+          "R": "{(2, 4), (4, 2)}",
+          "answer": "refleksiv emas"
+        },
+        {
+          "text": "$\\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "refleksiv"
+        },
+        {
+          "text": "$\\{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)\\}$",
+          "R": "{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}",
+          "answer": "refleksiv emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: faqat to'rtta $(a, a)$ juftligining hammasi bor munosabatlar refleksiv. Birinchisida $(1, 1)$ yo'q.",
+        "incorrect": "Har biri uchun $(1, 1), (2, 2), (3, 3), (4, 4)$ juftliklarining barchasi bormi — tekshiring (M14-IC-01 da diagonal)."
+      },
+      "id": "M14-ML-05-E1",
+      "lesson_id": "M14-ML-05",
+      "key": {
+        "answers": [
+          "refleksiv emas",
+          "refleksiv",
+          "refleksiv emas",
+          "refleksiv",
+          "refleksiv emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S11",
+        "M14-L-14.1.4",
+        "M14-L-DEF-14.1-03",
+        "M14-L-EX-14.1-07",
+        "M14-L-EX-14.1-08",
+        "M14-L-EX-14.1-09",
+        "M14-L-EX-14.1-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "reflexive_count"
+      ],
+      "prompt": "16-misol: 4 elementli to'plamda nechta refleksiv munosabat bor?",
+      "answer": 4096,
+      "feedback": {
+        "correct": "To'g'ri: 4 ta diagonal juftlik majburiy, qolgan $16 - 4 = 12$ tasi ixtiyoriy: $2^{12} = 4096$.",
+        "incorrect": "Diagonal juftliklar $(a, a)$ albatta kiradi; qolgan $n(n-1)$ ta juftlikning har biri kirishi yoki kirmasligi mumkin."
+      },
+      "id": "M14-ML-05-E2",
+      "lesson_id": "M14-ML-05",
+      "key": {
+        "answer": 4096
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S11",
+        "M14-L-14.1.4",
+        "M14-L-DEF-14.1-03",
+        "M14-L-EX-14.1-07",
+        "M14-L-EX-14.1-08",
+        "M14-L-EX-14.1-09",
+        "M14-L-EX-14.1-16"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "reflexive"
+      ],
+      "prompt": "9-misol izohi: barcha butun sonlar to'plamida „$a \\mid b$” munosabati refleksiv.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $0 \\nmid 0$ (bo'luvchi noldan farqli bo'lishi kerak), shuning uchun $(0, 0) \\notin R$. Musbat butun sonlarda esa refleksiv.",
+        "incorrect": "Refleksivlik har bir element uchun bajarilishi kerak. $a = 0$ da $a \\mid a$ to'g'rimi?"
+      },
+      "id": "M14-ML-05-E3",
+      "lesson_id": "M14-ML-05",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S11",
+        "M14-L-14.1.4",
+        "M14-L-DEF-14.1-03",
+        "M14-L-EX-14.1-07",
+        "M14-L-EX-14.1-08",
+        "M14-L-EX-14.1-09",
+        "M14-L-EX-14.1-16"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "reflexive"
+      ],
+      "prompt": "Refleksivlikning kvantorli yozuvi qaysi (muloqot olami — $A$)?",
+      "options": [
+        {
+          "text": "$\\forall a\\, ((a, a) \\in R)$",
+          "correct": true
+        },
+        {
+          "text": "$\\exists a\\, ((a, a) \\in R)$"
+        },
+        {
+          "text": "$\\forall a \\forall b\\, ((a, b) \\in R \\to (b, a) \\in R)$"
+        },
+        {
+          "text": "$\\forall a\\, ((a, a) \\notin R)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. $\\exists$ — „kamida bitta element o'ziga bog'langan” degani, bu yetarli emas; oxirgisi — irrefleksivlik.",
+        "incorrect": "Refleksivlik: HAR BIR element o'ziga bog'langan."
+      },
+      "id": "M14-ML-05-E4",
+      "lesson_id": "M14-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S11",
+        "M14-L-14.1.4",
+        "M14-L-DEF-14.1-03",
+        "M14-L-EX-14.1-07",
+        "M14-L-EX-14.1-08",
+        "M14-L-EX-14.1-09",
+        "M14-L-EX-14.1-16"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "symmetric"
+      ],
+      "prompt": "3-mashq: $\\{1, 2, 3, 4\\}$ dagi munosabatlarning qaysilari simmetrik?",
+      "categories": [
+        "simmetrik",
+        "simmetrik emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)\\}$",
+          "R": "{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}",
+          "answer": "simmetrik emas"
+        },
+        {
+          "text": "$\\{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "simmetrik"
+        },
+        {
+          "text": "$\\{(2, 4), (4, 2)\\}$",
+          "R": "{(2, 4), (4, 2)}",
+          "answer": "simmetrik"
+        },
+        {
+          "text": "$\\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "simmetrik"
+        },
+        {
+          "text": "$\\{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)\\}$",
+          "R": "{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}",
+          "answer": "simmetrik emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: birinchisida $(2, 4)$ bor, $(4, 2)$ yo'q; oxirgisida $(1, 4)$ bor, $(4, 1)$ yo'q.",
+        "incorrect": "Har bir $(a, b)$ uchun $(b, a)$ ham bormi? Bitta „juftsiz” juftlik simmetriklikni buzadi."
+      },
+      "id": "M14-ML-06-E1",
+      "lesson_id": "M14-ML-06",
+      "key": {
+        "answers": [
+          "simmetrik emas",
+          "simmetrik",
+          "simmetrik",
+          "simmetrik",
+          "simmetrik emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S12",
+        "M14-L-DEF-14.1-04",
+        "M14-L-EX-14.1-10",
+        "M14-L-EX-14.1-11",
+        "M14-L-EX-14.1-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "antisymmetric"
+      ],
+      "prompt": "Xuddi shu munosabatlarning qaysilari antisimmetrik?",
+      "categories": [
+        "antisimmetrik",
+        "antisimmetrik emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)\\}$",
+          "R": "{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}",
+          "answer": "antisimmetrik emas"
+        },
+        {
+          "text": "$\\{(2, 4), (4, 2)\\}$",
+          "R": "{(2, 4), (4, 2)}",
+          "answer": "antisimmetrik emas"
+        },
+        {
+          "text": "$\\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "antisimmetrik"
+        },
+        {
+          "text": "$\\{(1, 2), (1, 3), (4, 3), (2, 2)\\}$",
+          "R": "{(1, 2), (1, 3), (4, 3), (2, 2)}",
+          "answer": "antisimmetrik"
+        },
+        {
+          "text": "$\\{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)\\}$",
+          "R": "{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}",
+          "answer": "antisimmetrik emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: antisimmetriklikni $a \\ne b$ uchun ham $(a, b)$, ham $(b, a)$ bo'lgan juftlik buzadi: $(2,3),(3,2)$; $(2,4),(4,2)$; $(1,3),(3,1)$.",
+        "incorrect": "Turli $a \\ne b$ uchun ikkala yo'nalish ham bor juftlikni qidiring. Sirtmoqlar $(a, a)$ antisimmetriklikka xalaqit bermaydi."
+      },
+      "id": "M14-ML-06-E2",
+      "lesson_id": "M14-ML-06",
+      "key": {
+        "answers": [
+          "antisimmetrik emas",
+          "antisimmetrik emas",
+          "antisimmetrik",
+          "antisimmetrik",
+          "antisimmetrik emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S12",
+        "M14-L-DEF-14.1-04",
+        "M14-L-EX-14.1-10",
+        "M14-L-EX-14.1-11",
+        "M14-L-EX-14.1-12"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "symmetric",
+        "antisymmetric"
+      ],
+      "prompt": "S12: qaysi tasdiq to'g'ri?",
+      "options": [
+        {
+          "text": "Munosabat bir vaqtda simmetrik va antisimmetrik bo'lishi mumkin (masalan, „$a = b$”)",
+          "correct": true
+        },
+        {
+          "text": "Simmetrik bo'lmagan har qanday munosabat antisimmetrik"
+        },
+        {
+          "text": "Antisimmetrik munosabat refleksiv bo'la olmaydi"
+        },
+        {
+          "text": "Har qanday munosabat simmetrik yoki antisimmetrik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: tenglik munosabatida $a \\ne b$ juftlik yo'q — antisimmetrik, va har bir $(a, a)$ o'ziga juft — simmetrik. $\\{(1,2),(2,1),(1,3)\\}$ esa hech biri emas.",
+        "incorrect": "„Antisimmetrik” — „simmetrik emas” degani emas. $\\{(1,2),(2,1),(1,3)\\}$ va „$a = b$” misollarini tekshiring."
+      },
+      "id": "M14-ML-06-E3",
+      "lesson_id": "M14-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S12",
+        "M14-L-DEF-14.1-04",
+        "M14-L-EX-14.1-10",
+        "M14-L-EX-14.1-11",
+        "M14-L-EX-14.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "antisymmetric"
+      ],
+      "prompt": "12-misol: musbat butun sonlarda „$a \\mid b$” munosabati antisimmetrik.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $a \\mid b$ va $b \\mid a$ bo'lsa, $a \\le b \\le a$, demak $a = b$. Lekin u simmetrik emas: $1 \\mid 2$, $2 \\nmid 1$.",
+        "incorrect": "$a \\mid b$ va $b \\mid a$ musbat sonlar uchun nimani anglatadi?"
+      },
+      "id": "M14-ML-06-E4",
+      "lesson_id": "M14-ML-06",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S12",
+        "M14-L-DEF-14.1-04",
+        "M14-L-EX-14.1-10",
+        "M14-L-EX-14.1-11",
+        "M14-L-EX-14.1-12"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "transitive"
+      ],
+      "prompt": "3-mashq: $\\{1, 2, 3, 4\\}$ dagi munosabatlarning qaysilari tranzitiv?",
+      "categories": [
+        "tranzitiv",
+        "tranzitiv emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)\\}$",
+          "R": "{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}",
+          "answer": "tranzitiv"
+        },
+        {
+          "text": "$\\{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "tranzitiv"
+        },
+        {
+          "text": "$\\{(2, 4), (4, 2)\\}$",
+          "R": "{(2, 4), (4, 2)}",
+          "answer": "tranzitiv emas"
+        },
+        {
+          "text": "$\\{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)\\}$",
+          "R": "{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}",
+          "answer": "tranzitiv emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(2, 4), (4, 2)$ bor, lekin $(2, 2)$ yo'q; oxirgisida $(1, 3), (3, 1)$ bor, $(1, 1)$ yo'q.",
+        "incorrect": "Har bir „zanjir” $(a, b), (b, c)$ uchun $(a, c)$ ni qidiring — $a = c$ bo'lganda $(a, a)$ kerak bo'ladi!"
+      },
+      "id": "M14-ML-07-E1",
+      "lesson_id": "M14-ML-07",
+      "key": {
+        "answers": [
+          "tranzitiv",
+          "tranzitiv",
+          "tranzitiv emas",
+          "tranzitiv emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S13",
+        "M14-L-DEF-14.1-05",
+        "M14-L-EX-14.1-13",
+        "M14-L-EX-14.1-14",
+        "M14-L-EX-14.1-15"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "transitive"
+      ],
+      "prompt": "14-misol: butun sonlarda $R_5: a = b + 1$ tranzitiv emasligini qaysi qarshi misol ko'rsatadi?",
+      "options": [
+        {
+          "text": "$(2, 1) \\in R_5$, $(1, 0) \\in R_5$, lekin $(2, 0) \\notin R_5$",
+          "correct": true
+        },
+        {
+          "text": "$(1, 1) \\notin R_5$"
+        },
+        {
+          "text": "$(2, 1) \\in R_5$, lekin $(1, 2) \\notin R_5$"
+        },
+        {
+          "text": "$(3, 2) \\in R_5$ va $(2, 1) \\in R_5$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: tranzitivlikning qarshi misoli — uchta element: ikki juftlik bor, „to'g'ri yo'l” $(a, c)$ yo'q.",
+        "incorrect": "Ikkinchi va uchinchi variant refleksivlik va simmetriklik haqida. Tranzitivlik $(a, b), (b, c) \\Rightarrow (a, c)$ haqida."
+      },
+      "id": "M14-ML-07-E2",
+      "lesson_id": "M14-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S13",
+        "M14-L-DEF-14.1-05",
+        "M14-L-EX-14.1-13",
+        "M14-L-EX-14.1-14",
+        "M14-L-EX-14.1-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "transitive"
+      ],
+      "prompt": "5-misol: $\\{0, 1, 2, 3\\}$ to'plamida $a + b \\le 3$ munosabati tranzitiv.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: $(1, 0)$ va $(0, 3)$ bor ($1 + 0 \\le 3$, $0 + 3 \\le 3$), lekin $(1, 3)$ yo'q ($1 + 3 = 4$). Ma'ruzadagi qarshi misol: $(2, 1), (1, 2)$, lekin $(2, 2) \\notin R_6$.",
+        "incorrect": "Uchta son tanlang: $a + b \\le 3$ va $b + c \\le 3$ bo'lsa ham $a + c$ katta bo'lishi mumkin (masalan $b = 0$)."
+      },
+      "id": "M14-ML-07-E3",
+      "lesson_id": "M14-ML-07",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S13",
+        "M14-L-DEF-14.1-05",
+        "M14-L-EX-14.1-13",
+        "M14-L-EX-14.1-14",
+        "M14-L-EX-14.1-15"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "transitive"
+      ],
+      "prompt": "Qaysi munosabat tranzitiv?",
+      "options": [
+        {
+          "text": "musbat butun sonlarda „$a \\mid b$”",
+          "correct": true
+        },
+        {
+          "text": "butun sonlarda „$a = b + 1$”"
+        },
+        {
+          "text": "butun sonlarda „$a \\ne b$”"
+        },
+        {
+          "text": "odamlarda „$a$ — $b$ ning ota-onasi”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (15-misol): $b = ak$, $c = bl$ bo'lsa, $c = a(kl)$. „$a \\ne b$” tranzitiv emas: $1 \\ne 2$, $2 \\ne 1$, lekin $1 = 1$.",
+        "incorrect": "Har bir variant uchun qarshi misol qidiring: $a \\to b \\to c$ bor, $a \\to c$ yo'q."
+      },
+      "id": "M14-ML-07-E4",
+      "lesson_id": "M14-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S13",
+        "M14-L-DEF-14.1-05",
+        "M14-L-EX-14.1-13",
+        "M14-L-EX-14.1-14",
+        "M14-L-EX-14.1-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "matrix_properties"
+      ],
+      "prompt": "14.2.5, 24-mashq: $\\{1, 2, 3, 4\\}$ dagi munosabatlarning matritsalari berilgan. Qaysilari tranzitiv?",
+      "categories": [
+        "tranzitiv",
+        "tranzitiv emas"
+      ],
+      "items": [
+        {
+          "text": "qatorlar: 1010 / 0101 / 1010 / 0101",
+          "matrix": "1010/0101/1010/0101",
+          "answer": "tranzitiv"
+        },
+        {
+          "text": "qatorlar: 1110 / 1110 / 1110 / 0001",
+          "matrix": "1110/1110/1110/0001",
+          "answer": "tranzitiv"
+        },
+        {
+          "text": "qatorlar: 1110 / 1101 / 1011 / 0111",
+          "matrix": "1110/1101/1011/0111",
+          "answer": "tranzitiv emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: uchinchisida $m_{12} = m_{24} = 1$, lekin $m_{14} = 0$. Birinchi ikkitasi — ekvivalentlik munosabatlari.",
+        "incorrect": "$m_{ij} = 1$ va $m_{jk} = 1$ bo'lgan har bir juftlik uchun $m_{ik} = 1$ ekanini tekshiring (M14-IC-01 ga matritsani kiriting)."
+      },
+      "id": "M14-ML-08-E1",
+      "lesson_id": "M14-ML-08",
+      "key": {
+        "answers": [
+          "tranzitiv",
+          "tranzitiv",
+          "tranzitiv emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S14",
+        "M14-S15"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "irreflexive_asymmetric"
+      ],
+      "prompt": "11-mashq: 3-mashqdagi qaysi munosabatlar irrefleksiv ($(a, a)$ juftligi umuman yo'q)?",
+      "categories": [
+        "irrefleksiv",
+        "irrefleksiv emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)\\}$",
+          "R": "{(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}",
+          "answer": "irrefleksiv emas"
+        },
+        {
+          "text": "$\\{(2, 4), (4, 2)\\}$",
+          "R": "{(2, 4), (4, 2)}",
+          "answer": "irrefleksiv"
+        },
+        {
+          "text": "$\\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$",
+          "R": "{(1, 1), (2, 2), (3, 3), (4, 4)}",
+          "answer": "irrefleksiv emas"
+        },
+        {
+          "text": "$\\{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)\\}$",
+          "R": "{(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}",
+          "answer": "irrefleksiv"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: irrefleksiv — diagonal to'liq 0. „Refleksiv emas” bilan adashtirmang: birinchi munosabat ikkalasi ham emas.",
+        "incorrect": "Diagonalda bitta ham 1 bo'lmasligi kerak. Birinchi munosabatda $(2, 2)$ bor."
+      },
+      "id": "M14-ML-08-E2",
+      "lesson_id": "M14-ML-08",
+      "key": {
+        "answers": [
+          "irrefleksiv emas",
+          "irrefleksiv",
+          "irrefleksiv emas",
+          "irrefleksiv"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S14",
+        "M14-S15"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "irreflexive_asymmetric",
+        "antisymmetric"
+      ],
+      "prompt": "22-mashq: asimmetriklik va antisimmetriklik haqida qaysi tasdiq to'g'ri?",
+      "options": [
+        {
+          "text": "Har qanday asimmetrik munosabat antisimmetrik, lekin aksi har doim emas",
+          "correct": true
+        },
+        {
+          "text": "Har qanday antisimmetrik munosabat asimmetrik"
+        },
+        {
+          "text": "Bu ikki xossa bir xil"
+        },
+        {
+          "text": "Asimmetrik munosabat simmetrik bo'lishi mumkin, agar u bo'sh bo'lmasa"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: asimmetrikda $(a, b)$ va $(b, a)$ hech qachon birga yo'q, demak antisimmetriklik shartining „agar” qismi bajarilmaydi. „$a \\le b$” esa antisimmetrik, lekin $(1, 1)$ tufayli asimmetrik emas.",
+        "incorrect": "Asimmetrik munosabatda $(a, a)$ ham bo'lishi mumkin emas. „$a \\le b$” misolini ikkala ta'rif bilan tekshiring."
+      },
+      "id": "M14-ML-08-E3",
+      "lesson_id": "M14-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S14",
+        "M14-S15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "matrix_properties"
+      ],
+      "prompt": "S14 jadvali: 7-misoldagi $R_4 = \\{(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)\\}$ qaysi xossalarga ega?",
+      "options": [
+        {
+          "text": "antisimmetrik va tranzitiv (refleksiv ham, simmetrik ham emas)",
+          "correct": true,
+          "value": "AS,T"
+        },
+        {
+          "text": "faqat tranzitiv",
+          "value": "T"
+        },
+        {
+          "text": "refleksiv, antisimmetrik va tranzitiv",
+          "value": "R,AS,T"
+        },
+        {
+          "text": "simmetrik va tranzitiv",
+          "value": "S,T"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $R_4$ — „$a > b$” munosabati $\\{1, 2, 3, 4\\}$ da.",
+        "incorrect": "$R_4$ ni „$a > b$” deb tanib oling va to'rt xossani alohida tekshiring."
+      },
+      "id": "M14-ML-08-E4",
+      "lesson_id": "M14-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S14",
+        "M14-S15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "relation_set_ops"
+      ],
+      "prompt": "$\\{1, 2, 3\\}$ da $R_1 = \\{(1, 1), (1, 3), (2, 2), (3, 1)\\}$, $R_2 = \\{(1, 3), (2, 1), (3, 3)\\}$. $R_1 \\oplus R_2$ ni toping.",
+      "answer": "{(1, 1), (2, 1), (2, 2), (3, 1), (3, 3)}",
+      "feedback": {
+        "correct": "To'g'ri: $(1, 3)$ ikkalasida ham bor, qolganlari faqat bittasida.",
+        "incorrect": "Simmetrik ayirma — aynan bitta munosabatga tegishli juftliklar: $(R_1 - R_2) \\cup (R_2 - R_1)$."
+      },
+      "id": "M14-ML-10-E1",
+      "lesson_id": "M14-ML-10",
+      "key": {
+        "answer": "{(1, 1), (2, 1), (2, 2), (3, 1), (3, 3)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S18",
+        "M14-L-14.1.5",
+        "M14-L-EX-14.1-17",
+        "M14-L-EX-14.1-18",
+        "M14-L-EX-14.1-19"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "inverse_complement"
+      ],
+      "prompt": "$R = \\{(1, 2), (1, 3), (2, 3), (2, 4), (3, 1)\\}$ uchun $R^{-1}$ ni toping.",
+      "answer": "{(1, 3), (2, 1), (3, 1), (3, 2), (4, 2)}",
+      "feedback": {
+        "correct": "To'g'ri: har bir juftlikning elementlari o'rnini almashtirdik.",
+        "incorrect": "$(a, b) \\in R \\iff (b, a) \\in R^{-1}$: har bir juftlikni teskari yozing."
+      },
+      "id": "M14-ML-10-E2",
+      "lesson_id": "M14-ML-10",
+      "key": {
+        "answer": "{(1, 3), (2, 1), (3, 1), (3, 2), (4, 2)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S18",
+        "M14-L-14.1.5",
+        "M14-L-EX-14.1-17",
+        "M14-L-EX-14.1-18",
+        "M14-L-EX-14.1-19"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "inverse_complement"
+      ],
+      "prompt": "26-mashq: butun sonlarda $R = \\{(a, b) \\mid a < b\\}$. $R^{-1}$ va $\\overline{R}$ nima?",
+      "options": [
+        {
+          "text": "$R^{-1}$: $a > b$;  $\\overline{R}$: $a \\ge b$",
+          "correct": true
+        },
+        {
+          "text": "$R^{-1}$: $a > b$;  $\\overline{R}$: $a > b$"
+        },
+        {
+          "text": "$R^{-1}$: $a \\ge b$;  $\\overline{R}$: $a > b$"
+        },
+        {
+          "text": "$R^{-1}$: $a \\le b$;  $\\overline{R}$: $a \\ge b$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(a, b) \\in R^{-1} \\iff b < a$; $(a, b) \\in \\overline{R} \\iff \\neg(a < b) \\iff a \\ge b$.",
+        "incorrect": "Teskari munosabatda juftlik tartibi almashadi; to'ldiruvchida esa shart inkor qilinadi ($a < b$ ning inkori $a \\ge b$)."
+      },
+      "id": "M14-ML-10-E3",
+      "lesson_id": "M14-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S18",
+        "M14-L-14.1.5",
+        "M14-L-EX-14.1-17",
+        "M14-L-EX-14.1-18",
+        "M14-L-EX-14.1-19"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "relation_set_ops"
+      ],
+      "prompt": "34-mashq: haqiqiy sonlarda $R_1$: $a > b$, $R_2$: $a \\ge b$. $R_2 - R_1$ nima?",
+      "options": [
+        {
+          "text": "„$a = b$” munosabati",
+          "correct": true
+        },
+        {
+          "text": "bo'sh munosabat"
+        },
+        {
+          "text": "„$a \\ne b$”"
+        },
+        {
+          "text": "„$a \\ge b$”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a \\ge b$ bo'lib $a > b$ bo'lmagan juftliklar — aynan $a = b$. Aksincha, $R_1 - R_2 = \\varnothing$.",
+        "incorrect": "$R_2$ ning qaysi juftliklari $R_1$ da yo'q?"
+      },
+      "id": "M14-ML-10-E4",
+      "lesson_id": "M14-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S18",
+        "M14-L-14.1.5",
+        "M14-L-EX-14.1-17",
+        "M14-L-EX-14.1-18",
+        "M14-L-EX-14.1-19"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "relation_composition"
+      ],
+      "prompt": "32-mashq: $R = \\{(1, 2), (1, 3), (2, 3), (2, 4), (3, 1)\\}$, $S = \\{(2, 1), (3, 1), (3, 2), (4, 2)\\}$. $S \\circ R$ ni toping.",
+      "answer": "{(1, 1), (1, 2), (2, 1), (2, 2)}",
+      "feedback": {
+        "correct": "To'g'ri: $1 \\to 2 \\to 1$, $1 \\to 3 \\to 1$, $1 \\to 3 \\to 2$, $2 \\to 3 \\to 1$, $2 \\to 3 \\to 2$, $2 \\to 4 \\to 2$; $3 \\to 1$ dan keyin $S$ da davom yo'q.",
+        "incorrect": "Har bir $(a, b) \\in R$ uchun $S$ da $b$ dan chiqadigan $(b, c)$ larni toping va $(a, c)$ ni yozing."
+      },
+      "id": "M14-ML-11-E1",
+      "lesson_id": "M14-ML-11",
+      "key": {
+        "answer": "{(1, 1), (1, 2), (2, 1), (2, 2)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S19",
+        "M14-L-DEF-14.1-06",
+        "M14-L-EX-14.1-20",
+        "M14-L-FIG-14.1.3"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "relation_composition"
+      ],
+      "prompt": "Xuddi shu $R$ va $S$ uchun $R \\circ S$ da nechta juftlik bor?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: $R \\circ S = \\{(2,2), (2,3), (3,2), (3,3), (3,4), (4,3), (4,4)\\}$ — 7 ta; $S \\circ R$ da esa 4 ta. Kompozitsiya kommutativ emas.",
+        "incorrect": "Endi avval $S$, keyin $R$: $(a, b) \\in S$, $(b, c) \\in R$."
+      },
+      "id": "M14-ML-11-E2",
+      "lesson_id": "M14-ML-11",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S19",
+        "M14-L-DEF-14.1-06",
+        "M14-L-EX-14.1-20",
+        "M14-L-FIG-14.1.3"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "relation_composition"
+      ],
+      "prompt": "33-mashq: $R$: „$a$ — $b$ ning ota-onasi”, $S$: „$a$ va $b$ aka-uka yoki opa-singil”. $(a, c) \\in R \\circ S$ nimani anglatadi?",
+      "options": [
+        {
+          "text": "$a$ — $c$ ning ota-onasining aka-ukasi yoki opa-singlisi (amaki, tog'a, amma yoki xola)",
+          "correct": true
+        },
+        {
+          "text": "$a$ — $c$ ning bobosi yoki buvisi"
+        },
+        {
+          "text": "$a$ va $c$ aka-uka"
+        },
+        {
+          "text": "$a$ — $c$ ning farzandi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $R \\circ S$ da avval $S$ ($a$ va $b$ — aka-uka/opa-singil), keyin $R$ ($b$ — $c$ ning ota-onasi).",
+        "incorrect": "$R \\circ S$: avval $S$ qo'llanadi, keyin $R$. Shunday $b$ bor: $(a, b) \\in S$ va $(b, c) \\in R$."
+      },
+      "id": "M14-ML-11-E3",
+      "lesson_id": "M14-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S19",
+        "M14-L-DEF-14.1-06",
+        "M14-L-EX-14.1-20",
+        "M14-L-FIG-14.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "relation_powers"
+      ],
+      "prompt": "$\\{1, 2, 3\\}$ da $R = \\{(1, 2), (2, 1), (2, 3)\\}$. $R^2$ ni toping.",
+      "answer": "{(1, 1), (1, 3), (2, 2)}",
+      "feedback": {
+        "correct": "To'g'ri: $1 \\to 2 \\to 1$, $1 \\to 2 \\to 3$, $2 \\to 1 \\to 2$; $(2, 3)$ dan keyin davom yo'q.",
+        "incorrect": "$R^2 = R \\circ R$: ikki qadamli yo'llar $a \\to b \\to c$ ni toping."
+      },
+      "id": "M14-ML-12-E1",
+      "lesson_id": "M14-ML-12",
+      "key": {
+        "answer": "{(1, 1), (1, 3), (2, 2)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S20",
+        "M14-S21",
+        "M14-L-EX-14.1-21",
+        "M14-L-DEF-14.1-07",
+        "M14-L-EX-14.1-22"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "relation_powers"
+      ],
+      "prompt": "58-mashq a): $\\{1, 2, 3, 4, 5\\}$ da $R = \\{(1,1), (1,2), (1,3), (2,3), (2,4), (3,1), (3,4), (3,5), (4,2), (4,5), (5,1), (5,2), (5,4)\\}$. $R^2$ da nechta juftlik bor?",
+      "answer": 23,
+      "feedback": {
+        "correct": "To'g'ri: 25 ta juftlikdan faqat $(2, 3)$ va $(4, 5)$ $R^2$ da yo'q. M14-IC-02 da tekshiring.",
+        "incorrect": "Har bir $a$ uchun ikki qadamda yetib boriladigan elementlarni toping (masalan, M14-IC-02 ning „darajalar” rejimida)."
+      },
+      "id": "M14-ML-12-E2",
+      "lesson_id": "M14-ML-12",
+      "key": {
+        "answer": 23
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S20",
+        "M14-S21",
+        "M14-L-EX-14.1-21",
+        "M14-L-DEF-14.1-07",
+        "M14-L-EX-14.1-22"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "relation_powers"
+      ],
+      "prompt": "40-mashq: $R$ — „$a$ — $b$ ning ota-onasi”. $(a, b) \\in R^3$ qachon?",
+      "options": [
+        {
+          "text": "$a$ — $b$ ning katta bobosi yoki katta buvisi (ota-onasining bobosi/buvisi)",
+          "correct": true
+        },
+        {
+          "text": "$a$ — $b$ ning bobosi yoki buvisi"
+        },
+        {
+          "text": "$a$ — $b$ ning ota-onasi"
+        },
+        {
+          "text": "$a$ va $b$ uchta umumiy qarindoshga ega"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $R^3$ — uch qadam „ota-ona” bo'ylab: $a \\to x \\to y \\to b$. $R^2$ esa bobo-buvi (21-misol).",
+        "incorrect": "$(a, b) \\in R^n$ — $R$ bo'ylab $n$ qadamli yo'l bor. 21-misolda $R^2$ nima edi?"
+      },
+      "id": "M14-ML-12-E3",
+      "lesson_id": "M14-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S20",
+        "M14-S21",
+        "M14-L-EX-14.1-21",
+        "M14-L-DEF-14.1-07",
+        "M14-L-EX-14.1-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "transitive_powers"
+      ],
+      "prompt": "1-teorema isboti: agar $R^2 \\subseteq R$ bo'lsa, $R$ tranzitiv.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $(a, b), (b, c) \\in R$ bo'lsa $(a, c) \\in R^2 \\subseteq R$. Aksincha, tranzitiv $R$ uchun barcha $n$ da $R^n \\subseteq R$ (induksiya).",
+        "incorrect": "$(a, b) \\in R$, $(b, c) \\in R$ dan kompozitsiya ta'rifiga ko'ra nima kelib chiqadi?"
+      },
+      "id": "M14-ML-12-E4",
+      "lesson_id": "M14-ML-12",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S20",
+        "M14-S21",
+        "M14-L-EX-14.1-21",
+        "M14-L-DEF-14.1-07",
+        "M14-L-EX-14.1-22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "equivalence_relation"
+      ],
+      "prompt": "14.2.5, 1-mashq: $\\{0, 1, 2, 3\\}$ dagi munosabatlarning qaysilari ekvivalentlik?",
+      "categories": [
+        "ekvivalentlik",
+        "ekvivalentlik emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{(0, 0), (1, 1), (2, 2), (3, 3)\\}$",
+          "R": "{(0, 0), (1, 1), (2, 2), (3, 3)}",
+          "answer": "ekvivalentlik"
+        },
+        {
+          "text": "$\\{(0, 0), (0, 2), (2, 0), (2, 2), (2, 3), (3, 2), (3, 3)\\}$",
+          "R": "{(0, 0), (0, 2), (2, 0), (2, 2), (2, 3), (3, 2), (3, 3)}",
+          "answer": "ekvivalentlik emas"
+        },
+        {
+          "text": "$\\{(0, 0), (1, 1), (1, 2), (2, 1), (2, 2), (3, 3)\\}$",
+          "R": "{(0, 0), (1, 1), (1, 2), (2, 1), (2, 2), (3, 3)}",
+          "answer": "ekvivalentlik"
+        },
+        {
+          "text": "$\\{(0, 0), (1, 1), (1, 3), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)\\}$",
+          "R": "{(0, 0), (1, 1), (1, 3), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)}",
+          "answer": "ekvivalentlik emas"
+        },
+        {
+          "text": "$\\{(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 3)\\}$",
+          "R": "{(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 3)}",
+          "answer": "ekvivalentlik emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 2-sida $(1, 1)$ yo'q (refleksiv emas); 4-sida $(1, 3), (3, 2)$, lekin $(1, 2)$ yo'q (tranzitiv emas); 5-sida $(1, 2)$ bor, $(2, 1)$ yo'q (simmetrik emas).",
+        "incorrect": "Uchta xossani alohida tekshiring (M14-IC-03 yoki M14-IC-01 ga kiritib ko'ring)."
+      },
+      "id": "M14-ML-14-E1",
+      "lesson_id": "M14-ML-14",
+      "key": {
+        "answers": [
+          "ekvivalentlik",
+          "ekvivalentlik emas",
+          "ekvivalentlik",
+          "ekvivalentlik emas",
+          "ekvivalentlik emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S24",
+        "M14-S25",
+        "M14-L-14.2",
+        "M14-L-14.2.1",
+        "M14-L-14.2.2",
+        "M14-L-DEF-14.2-01",
+        "M14-L-DEF-14.2-02",
+        "M14-L-EX-14.2-01",
+        "M14-L-EX-14.2-02",
+        "M14-L-EX-14.2-04"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "equivalence_relation"
+      ],
+      "prompt": "14.2.5, 2-mashq: odamlar to'plamidagi qaysi munosabat ekvivalentlik EMAS?",
+      "options": [
+        {
+          "text": "„$a$ va $b$ uchrashgan”",
+          "correct": true
+        },
+        {
+          "text": "„$a$ va $b$ bir xil yoshda”"
+        },
+        {
+          "text": "„$a$ va $b$ bir xil ota-onaga ega”"
+        },
+        {
+          "text": "„$a$ va $b$ bir kunda tug'ilgan”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „uchrashgan” tranzitiv emas — $a$ $b$ bilan, $b$ $c$ bilan uchrashgan bo'lsa ham, $a$ va $c$ uchrashmagan bo'lishi mumkin.",
+        "incorrect": "„Qandaydir belgi bo'yicha bir xil” ko'rinishidagi munosabatlar ekvivalentlik. Qaysi variant bunday emas?"
+      },
+      "id": "M14-ML-14-E2",
+      "lesson_id": "M14-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S24",
+        "M14-S25",
+        "M14-L-14.2",
+        "M14-L-14.2.1",
+        "M14-L-14.2.2",
+        "M14-L-DEF-14.2-01",
+        "M14-L-DEF-14.2-02",
+        "M14-L-EX-14.2-01",
+        "M14-L-EX-14.2-02",
+        "M14-L-EX-14.2-04"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "equivalence_relation"
+      ],
+      "prompt": "14.2.5, 3-mashq: $\\mathbb Z \\to \\mathbb Z$ funksiyalar to'plamidagi qaysi munosabatlar ekvivalentlik?",
+      "options": [
+        {
+          "text": "$f(1) = g(1)$",
+          "correct": true
+        },
+        {
+          "text": "qandaydir $C \\in \\mathbb Z$ uchun barcha $x$ da $f(x) - g(x) = C$",
+          "correct": true
+        },
+        {
+          "text": "$f(0) = g(0)$ yoki $f(1) = g(1)$"
+        },
+        {
+          "text": "barcha $x$ uchun $f(x) - g(x) = 1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri. „yoki” bilan berilgan munosabat tranzitiv emas; „$f - g = 1$” esa refleksiv ham, simmetrik ham emas.",
+        "incorrect": "„yoki”li variant uchun $f(0) = g(0)$, $g(1) = h(1)$ bo'lgan, lekin $f$ va $h$ bog'lanmagan misol tuzing; „$f - g = 1$” da $f$ o'zi bilan bog'langanmi?"
+      },
+      "id": "M14-ML-14-E3",
+      "lesson_id": "M14-ML-14",
+      "key": {
+        "correct": [
+          0,
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S24",
+        "M14-S25",
+        "M14-L-14.2",
+        "M14-L-14.2.1",
+        "M14-L-14.2.2",
+        "M14-L-DEF-14.2-01",
+        "M14-L-DEF-14.2-02",
+        "M14-L-EX-14.2-01",
+        "M14-L-EX-14.2-02",
+        "M14-L-EX-14.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "equivalence_relation"
+      ],
+      "prompt": "2-misol: haqiqiy sonlarda $aRb \\iff a - b \\in \\mathbb Z$. Tranzitivlik qaysi tenglikdan kelib chiqadi?",
+      "options": [
+        {
+          "text": "$a - c = (a - b) + (b - c)$",
+          "correct": true
+        },
+        {
+          "text": "$a - a = 0$"
+        },
+        {
+          "text": "$b - a = -(a - b)$"
+        },
+        {
+          "text": "$a - b = b - a$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikki butun sonning yig'indisi butun. $a - a = 0$ refleksivlikni, $b - a = -(a - b)$ simmetriklikni beradi.",
+        "incorrect": "Tranzitivlik: $aRb$ va $bRc$ dan $aRc$. $a - c$ ni $a - b$ va $b - c$ orqali ifodalang."
+      },
+      "id": "M14-ML-14-E4",
+      "lesson_id": "M14-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S24",
+        "M14-S25",
+        "M14-L-14.2",
+        "M14-L-14.2.1",
+        "M14-L-14.2.2",
+        "M14-L-DEF-14.2-01",
+        "M14-L-DEF-14.2-02",
+        "M14-L-EX-14.2-01",
+        "M14-L-EX-14.2-02",
+        "M14-L-EX-14.2-04"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "congruence_equivalence"
+      ],
+      "prompt": "3-misol: $a \\equiv b \\pmod m$ dan $b \\equiv a \\pmod m$ qanday kelib chiqadi?",
+      "options": [
+        {
+          "text": "$a - b = km$ bo'lsa, $b - a = (-k)m$",
+          "correct": true
+        },
+        {
+          "text": "$a - a = 0 \\cdot m$"
+        },
+        {
+          "text": "$a - c = (k + l)m$"
+        },
+        {
+          "text": "$a = b$ bo'lgani uchun"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu simmetriklik. $0 = 0 \\cdot m$ — refleksivlik, $(k + l)m$ — tranzitivlik.",
+        "incorrect": "Simmetriklik: $m \\mid a - b$ dan $m \\mid b - a$ ni chiqarish kerak."
+      },
+      "id": "M14-ML-15-E1",
+      "lesson_id": "M14-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S26",
+        "M14-L-EX-14.2-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "congruence_equivalence"
+      ],
+      "prompt": "$13 \\equiv -8 \\pmod 7$.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $13 - (-8) = 21 = 3 \\cdot 7$. Ikkala son ham $[6]_7$ sinfida.",
+        "incorrect": "$a \\equiv b \\pmod m \\iff m \\mid a - b$. $13 - (-8)$ ni hisoblang."
+      },
+      "id": "M14-ML-15-E2",
+      "lesson_id": "M14-ML-15",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S26",
+        "M14-L-EX-14.2-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "congruence_equivalence"
+      ],
+      "prompt": "$\\{0, 1, \\dots, 11\\}$ to'plamida $a \\equiv b \\pmod 3$ munosabati ekvivalentlik munosabati.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: 3-misol barcha butun sonlar uchun isbotlangan, demak har qanday qism to'plamda ham o'rinli. Sinflar: $\\{0,3,6,9\\}$, $\\{1,4,7,10\\}$, $\\{2,5,8,11\\}$.",
+        "incorrect": "3-misoldagi isbot qaysi $a, b, c$ uchun ishlaydi?"
+      },
+      "id": "M14-ML-15-E3",
+      "lesson_id": "M14-ML-15",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S26",
+        "M14-L-EX-14.2-03"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "congruence_equivalence"
+      ],
+      "prompt": "9 modul bo'yicha taqqoslanish butun sonlarni nechta sinfga ajratadi?",
+      "answer": 9,
+      "feedback": {
+        "correct": "To'g'ri: 9 ga bo'lgandagi qoldiqlar $0, 1, \\dots, 8$ — 9 ta sinf.",
+        "incorrect": "Har bir sinf bitta qoldiqqa mos keladi. 9 ga bo'lganda qanday qoldiqlar bo'lishi mumkin?"
+      },
+      "id": "M14-ML-15-E4",
+      "lesson_id": "M14-ML-15",
+      "key": {
+        "answer": 9
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S26",
+        "M14-L-EX-14.2-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "prefix_equivalence"
+      ],
+      "prompt": "$R_3$ bo'yicha (bitli satrlar) qaysi juftliklar ekvivalent?",
+      "categories": [
+        "ekvivalent",
+        "ekvivalent emas"
+      ],
+      "items": [
+        {
+          "text": "1101 va 11000",
+          "answer": "ekvivalent"
+        },
+        {
+          "text": "10 va 101",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "111 va 1110",
+          "answer": "ekvivalent"
+        },
+        {
+          "text": "0010 va 0100",
+          "answer": "ekvivalent emas"
+        },
+        {
+          "text": "00 va 00",
+          "answer": "ekvivalent"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: uzunligi $\\ge 3$ satrlar dastlabki 3 biti bo'yicha solishtiriladi; qisqa satr faqat o'ziga ekvivalent ($s = t$).",
+        "incorrect": "Avval uzunlikni tekshiring: 3 dan qisqa satr faqat o'ziga teng satrga ekvivalent. Aks holda dastlabki uchta bitni solishtiring."
+      },
+      "id": "M14-ML-16-E1",
+      "lesson_id": "M14-ML-16",
+      "key": {
+        "answers": [
+          "ekvivalent",
+          "ekvivalent emas",
+          "ekvivalent",
+          "ekvivalent emas",
+          "ekvivalent"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S27",
+        "M14-L-EX-14.2-05"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "prefix_equivalence"
+      ],
+      "prompt": "11-misol: Standart C ($R_{31}$) da 25 belgili Number_of_tropical_storms identifikatorining ekvivalentlik sinfi qanday?",
+      "options": [
+        {
+          "text": "faqat o'zidan iborat",
+          "correct": true
+        },
+        {
+          "text": "Number_of bilan boshlanuvchi barcha identifikatorlar"
+        },
+        {
+          "text": "25 belgili barcha identifikatorlar"
+        },
+        {
+          "text": "barcha identifikatorlar"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 31 belgidan qisqa identifikator faqat o'ziga ekvivalent.",
+        "incorrect": "$R_{31}$ da satr kamida 31 belgili bo'lmasa, $s R_{31} t$ faqat $s = t$ bo'lganda."
+      },
+      "id": "M14-ML-16-E2",
+      "lesson_id": "M14-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S27",
+        "M14-L-EX-14.2-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "prefix_equivalence"
+      ],
+      "prompt": "S32 dagi hisobga o'xshab: barcha bitli satrlar to'plamida $R_2$ nechta ekvivalentlik sinfiga ega?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: uzunligi 2 dan kichik satrlar ($\\lambda$, 0, 1) — har biri alohida sinf (3 ta), qolganlari dastlabki ikki biti bo'yicha 4 ta sinf: $3 + 4 = 7$.",
+        "incorrect": "Qisqa satrlar (uzunligi $< 2$) har biri o'z sinfi; uzun satrlar dastlabki 2 bit bo'yicha guruhlanadi ($2^2$ ta variant)."
+      },
+      "id": "M14-ML-16-E3",
+      "lesson_id": "M14-ML-16",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S27",
+        "M14-L-EX-14.2-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "non_equivalence"
+      ],
+      "prompt": "6-misol: musbat butun sonlarda „$a \\mid b$” ekvivalentlik emas, chunki u …",
+      "options": [
+        {
+          "text": "simmetrik emas",
+          "correct": true
+        },
+        {
+          "text": "refleksiv emas"
+        },
+        {
+          "text": "tranzitiv emas"
+        },
+        {
+          "text": "antisimmetrik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $2 \\mid 4$, lekin $4 \\nmid 2$. Refleksiv va tranzitiv xossalari bor. Antisimmetriklik ekvivalentlik ta'rifiga kirmaydi.",
+        "incorrect": "Ekvivalentlik uchun uchta xossa kerak: refleksiv, simmetrik, tranzitiv. Qaysi biri bajarilmaydi?"
+      },
+      "id": "M14-ML-17-E1",
+      "lesson_id": "M14-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S28",
+        "M14-L-EX-14.2-06",
+        "M14-L-EX-14.2-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "non_equivalence"
+      ],
+      "prompt": "7-misol: $xRy \\iff |x - y| < 1$. Qaysi uchlik tranzitivlikning qarshi misoli?",
+      "options": [
+        {
+          "text": "$x = 0$, $y = 0{,}6$, $z = 1{,}2$",
+          "correct": true
+        },
+        {
+          "text": "$x = 0$, $y = 0{,}3$, $z = 0{,}6$"
+        },
+        {
+          "text": "$x = 1$, $y = 1$, $z = 1$"
+        },
+        {
+          "text": "$x = 0$, $y = 2$, $z = 4$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $|0 - 0{,}6| < 1$, $|0{,}6 - 1{,}2| < 1$, lekin $|0 - 1{,}2| = 1{,}2 \\ge 1$.",
+        "incorrect": "Qarshi misolda $xRy$ va $yRz$ bajarilib, $xRz$ bajarilmasligi kerak."
+      },
+      "id": "M14-ML-17-E2",
+      "lesson_id": "M14-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S28",
+        "M14-L-EX-14.2-06",
+        "M14-L-EX-14.2-07"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "non_equivalence"
+      ],
+      "prompt": "51-mashq: „simmetrik va tranzitiv munosabat refleksiv” degan „isbot”da qanday xato bor? („$a \\in A$ olaylik, $(a, b) \\in R$ bo'lgan $b$ ni olaylik; simmetriklik va tranzitivlikdan $(a, a) \\in R$.”)",
+      "options": [
+        {
+          "text": "$(a, b) \\in R$ bo'lgan $b$ mavjudligi kafolatlanmagan",
+          "correct": true
+        },
+        {
+          "text": "simmetriklik noto'g'ri qo'llangan"
+        },
+        {
+          "text": "tranzitivlik noto'g'ri qo'llangan"
+        },
+        {
+          "text": "xato yo'q, tasdiq to'g'ri"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: masalan, $\\{1, 2\\}$ da $R = \\{(1, 1)\\}$ simmetrik va tranzitiv, lekin 2 hech kim bilan bog'lanmagan, shuning uchun $(2, 2) \\notin R$.",
+        "incorrect": "Biror element hech qaysi element bilan bog'lanmagan bo'lsa nima bo'ladi? $\\{1, 2\\}$ dagi $\\{(1, 1)\\}$ ni tekshiring."
+      },
+      "id": "M14-ML-17-E3",
+      "lesson_id": "M14-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S28",
+        "M14-L-EX-14.2-06",
+        "M14-L-EX-14.2-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "equivalence_class"
+      ],
+      "prompt": "$\\{0, 1, 2, 3\\}$ da $R = \\{(0, 0), (1, 1), (1, 2), (2, 1), (2, 2), (3, 3)\\}$ (1-mashq c). Ekvivalentlik sinflarini yozing (masalan: {{0, 1}, {2, 3}}).",
+      "answer": "{{0}, {1, 2}, {3}}",
+      "feedback": {
+        "correct": "To'g'ri: $[0] = \\{0\\}$, $[1] = [2] = \\{1, 2\\}$, $[3] = \\{3\\}$.",
+        "incorrect": "Har bir $a$ uchun $(a, s) \\in R$ bo'lgan barcha $s$ larni yozing; bir xil sinflarni bir marta yozing."
+      },
+      "id": "M14-ML-18-E1",
+      "lesson_id": "M14-ML-18",
+      "key": {
+        "answer": "{{0}, {3}, {1, 2}}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S29",
+        "M14-L-14.2.3",
+        "M14-L-DEF-14.2-03",
+        "M14-L-EX-14.2-08",
+        "M14-L-EX-14.2-09",
+        "M14-L-EX-14.2-10",
+        "M14-L-EX-14.2-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "equivalence_class"
+      ],
+      "prompt": "36-mashq: $[4]_3$ qaysi?",
+      "options": [
+        {
+          "text": "$\\{\\dots, -5, -2, 1, 4, 7, \\dots\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{\\dots, -4, -1, 2, 5, 8, \\dots\\}$"
+        },
+        {
+          "text": "$\\{\\dots, -6, -3, 0, 3, 6, \\dots\\}$"
+        },
+        {
+          "text": "$\\{4\\}$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $4 = 3 \\cdot 1 + 1$, demak $[4]_3 = [1]_3 = \\{1 + 3k\\}$.",
+        "incorrect": "$[a]_m = \\{a + km \\mid k \\in \\mathbb Z\\}$: 4 dan boshlab 3 qo'shing va ayiring."
+      },
+      "id": "M14-ML-18-E2",
+      "lesson_id": "M14-ML-18",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S29",
+        "M14-L-14.2.3",
+        "M14-L-DEF-14.2-03",
+        "M14-L-EX-14.2-08",
+        "M14-L-EX-14.2-09",
+        "M14-L-EX-14.2-10",
+        "M14-L-EX-14.2-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "equivalence_class"
+      ],
+      "prompt": "1-misoldagi munosabat ($a = \\pm b$) $\\{-4, \\dots, 4\\}$ da. $[3]$ ni yozing.",
+      "answer": "{-3, 3}",
+      "feedback": {
+        "correct": "To'g'ri (8-misol): $[a] = \\{-a, a\\}$; faqat $[0] = \\{0\\}$ bitta elementli.",
+        "incorrect": "3 ga ekvivalent sonlar: $s = 3$ yoki $s = -3$."
+      },
+      "id": "M14-ML-18-E3",
+      "lesson_id": "M14-ML-18",
+      "key": {
+        "answer": "{-3, 3}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S29",
+        "M14-L-14.2.3",
+        "M14-L-DEF-14.2-03",
+        "M14-L-EX-14.2-08",
+        "M14-L-EX-14.2-09",
+        "M14-L-EX-14.2-10",
+        "M14-L-EX-14.2-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "equivalence_class"
+      ],
+      "prompt": "Ekvivalentlik sinfining istalgan elementi uning vakili bo'la oladi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $b \\in [a]$ bo'lsa $[b] = [a]$ — vakil tanlashning ahamiyati yo'q.",
+        "incorrect": "Ta'rifdan keyingi izohni o'qing: sinf vakili sifatida tanlangan elementning alohida ustunligi yo'q."
+      },
+      "id": "M14-ML-18-E4",
+      "lesson_id": "M14-ML-18",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S29",
+        "M14-L-14.2.3",
+        "M14-L-DEF-14.2-03",
+        "M14-L-EX-14.2-08",
+        "M14-L-EX-14.2-09",
+        "M14-L-EX-14.2-10",
+        "M14-L-EX-14.2-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "classes_disjoint"
+      ],
+      "prompt": "2-teorema: $R$ ekvivalentlik va $[a] \\cap [b] \\ne \\varnothing$. Bundan nima kelib chiqadi?",
+      "options": [
+        {
+          "text": "$[a] = [b]$",
+          "correct": true
+        },
+        {
+          "text": "$[a] \\subsetneq [b]$"
+        },
+        {
+          "text": "$a = b$"
+        },
+        {
+          "text": "hech narsa kelib chiqmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bitta umumiy element $c$ bo'lsa, $aRc$ va $cRb$, demak $aRb$ va $[a] = [b]$. Lekin $a = b$ shart emas.",
+        "incorrect": "Isbotning (iii) ⇒ (i) qismiga qarang: umumiy element ikki sinfni birlashtiradi."
+      },
+      "id": "M14-ML-19-E1",
+      "lesson_id": "M14-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S30",
+        "M14-L-14.2.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "classes_disjoint"
+      ],
+      "prompt": "Ekvivalentlik munosabatining ikki sinfi aynan bitta umumiy elementga ega bo'lib, qolgan elementlari har xil bo'lishi mumkin.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: sinflar qisman kesisha olmaydi — yo butunlay ustma-ust tushadi, yo umuman kesishmaydi.",
+        "incorrect": "2-teoremaga ko'ra $[a] \\cap [b] \\ne \\varnothing$ bo'lsa, $[a] = [b]$."
+      },
+      "id": "M14-ML-19-E2",
+      "lesson_id": "M14-ML-19",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S30",
+        "M14-L-14.2.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "classes_disjoint"
+      ],
+      "prompt": "Isbotda $[a] \\ne \\varnothing$ ekani qaysi xossadan kelib chiqadi?",
+      "options": [
+        {
+          "text": "refleksivlik: $a \\in [a]$",
+          "correct": true
+        },
+        {
+          "text": "simmetriklik"
+        },
+        {
+          "text": "tranzitivlik"
+        },
+        {
+          "text": "antisimmetriklik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(a, a) \\in R$, shuning uchun har bir sinfda kamida uning vakili bor.",
+        "incorrect": "Qaysi xossa $(a, a) \\in R$ ni kafolatlaydi?"
+      },
+      "id": "M14-ML-19-E3",
+      "lesson_id": "M14-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S30",
+        "M14-L-14.2.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "partition"
+      ],
+      "prompt": "41–42-mashqlar: qaysi kolleksiyalar berilgan to'plamning bo'linishi?",
+      "categories": [
+        "bo'linish",
+        "bo'linish emas"
+      ],
+      "items": [
+        {
+          "text": "$\\{1, \\dots, 6\\}$: $\\{1\\}, \\{2, 3, 6\\}, \\{4\\}, \\{5\\}$",
+          "S": "1..6",
+          "blocks": "{1}, {2, 3, 6}, {4}, {5}",
+          "answer": "bo'linish"
+        },
+        {
+          "text": "$\\{1, \\dots, 6\\}$: $\\{2, 4, 6\\}, \\{1, 3, 5\\}$",
+          "S": "1..6",
+          "blocks": "{2, 4, 6}, {1, 3, 5}",
+          "answer": "bo'linish"
+        },
+        {
+          "text": "$\\{1, \\dots, 6\\}$: $\\{1, 4, 5\\}, \\{2, 6\\}$",
+          "S": "1..6",
+          "blocks": "{1, 4, 5}, {2, 6}",
+          "answer": "bo'linish emas"
+        },
+        {
+          "text": "$\\{-3, \\dots, 3\\}$: $\\{-3, -1, 1, 3\\}, \\{-2, 0, 2\\}$",
+          "S": "-3..3",
+          "blocks": "{-3, -1, 1, 3}, {-2, 0, 2}",
+          "answer": "bo'linish"
+        },
+        {
+          "text": "$\\{-3, \\dots, 3\\}$: $\\{-3, -2, -1, 0\\}, \\{0, 1, 2, 3\\}$",
+          "S": "-3..3",
+          "blocks": "{-3, -2, -1, 0}, {0, 1, 2, 3}",
+          "answer": "bo'linish emas"
+        },
+        {
+          "text": "$\\{-3, \\dots, 3\\}$: $\\{-3, -2, 2, 3\\}, \\{-1, 1\\}$",
+          "S": "-3..3",
+          "blocks": "{-3, -2, 2, 3}, {-1, 1}",
+          "answer": "bo'linish emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\{1, 4, 5\\}, \\{2, 6\\}$ da 3 yo'q; ikkinchi to'plamda 0 ikki marta; oxirgisida 0 yo'q.",
+        "incorrect": "Uch shartni tekshiring: har bir qism to'plam bo'sh emas, ular kesishmaydi, birlashmasi butun to'plam (M14-IC-04)."
+      },
+      "id": "M14-ML-20-E1",
+      "lesson_id": "M14-ML-20",
+      "key": {
+        "answers": [
+          "bo'linish",
+          "bo'linish",
+          "bo'linish emas",
+          "bo'linish",
+          "bo'linish emas",
+          "bo'linish emas"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S31",
+        "M14-S32",
+        "M14-L-FIG-14.2.1",
+        "M14-L-EX-14.2-12",
+        "M14-L-EX-14.2-13",
+        "M14-L-EX-14.2-14",
+        "M14-L-EX-14.2-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "partition_correspondence"
+      ],
+      "prompt": "47-mashq c): $\\{0, 1, 2, 3, 4, 5\\}$ ning $\\{0, 1, 2\\}, \\{3, 4, 5\\}$ bo'linishiga mos ekvivalentlik munosabatida nechta juftlik bor?",
+      "answer": 18,
+      "feedback": {
+        "correct": "To'g'ri: har bir sinf $A_i$ dan $|A_i|^2$ ta juftlik: $9 + 9 = 18$.",
+        "incorrect": "Bir sinf ichidagi istalgan ikki element (o'zi bilan ham) bog'langan: $|A_i| \\times |A_i|$ ta juftlik."
+      },
+      "id": "M14-ML-20-E2",
+      "lesson_id": "M14-ML-20",
+      "key": {
+        "answer": 18
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S31",
+        "M14-S32",
+        "M14-L-FIG-14.2.1",
+        "M14-L-EX-14.2-12",
+        "M14-L-EX-14.2-13",
+        "M14-L-EX-14.2-14",
+        "M14-L-EX-14.2-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "set_input",
+      "requires": [
+        "partition_correspondence"
+      ],
+      "prompt": "$\\{a, b, c\\}$ ning $\\{a, b\\}, \\{c\\}$ bo'linishidan hosil bo'lgan ekvivalentlik munosabatini juftliklar bilan yozing.",
+      "answer": "{(a, a), (a, b), (b, a), (b, b), (c, c)}",
+      "feedback": {
+        "correct": "To'g'ri (13-misoldagi kabi): $\\{a, b\\}^2$ dan 4 ta va $(c, c)$.",
+        "incorrect": "$(x, y) \\in R \\iff x$ va $y$ bitta qism to'plamda. $(a, a)$ va $(c, c)$ ni unutmang."
+      },
+      "id": "M14-ML-20-E3",
+      "lesson_id": "M14-ML-20",
+      "key": {
+        "answer": "{(a, a), (a, b), (b, a), (b, b), (c, c)}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S31",
+        "M14-S32",
+        "M14-L-FIG-14.2.1",
+        "M14-L-EX-14.2-12",
+        "M14-L-EX-14.2-13",
+        "M14-L-EX-14.2-14",
+        "M14-L-EX-14.2-15"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "partition"
+      ],
+      "prompt": "44-mashq: butun sonlarning qaysi kolleksiyasi bo'linish?",
+      "options": [
+        {
+          "text": "3 ga bo'linadiganlar, 3 ga bo'lganda 1 qoldiq qoladiganlar, 2 qoldiq qoladiganlar",
+          "correct": true
+        },
+        {
+          "text": "musbat butun sonlar va manfiy butun sonlar"
+        },
+        {
+          "text": "100 dan kichiklar, moduli 100 dan oshmaydiganlar, 100 dan kattalar"
+        },
+        {
+          "text": "3 ga bo'linmaydiganlar, juftlar, 6 ga bo'lganda 3 qoldiq qoladiganlar"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu $[0]_3, [1]_3, [2]_3$. Ikkinchisida 0 yo'q; uchinchisida, masalan, 5 ikki to'plamda; to'rtinchisida 2 ham 3 ga bo'linmaydi, ham juft.",
+        "incorrect": "Har bir butun son aynan bitta to'plamga tegishli bo'lishi kerak: 0, 5, 2 kabi sonlarni tekshiring."
+      },
+      "id": "M14-ML-20-E4",
+      "lesson_id": "M14-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M14-S31",
+        "M14-S32",
+        "M14-L-FIG-14.2.1",
+        "M14-L-EX-14.2-12",
+        "M14-L-EX-14.2-13",
+        "M14-L-EX-14.2-14",
+        "M14-L-EX-14.2-15"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "antisymmetric",
+        "relation_count"
+      ],
+      "prompt": "S37: 3 elementli to'plamda nechta antisimmetrik munosabat bor?",
+      "answer": 216,
+      "feedback": {
+        "correct": "To'g'ri: 3 ta diagonal juftlik ixtiyoriy ($2^3$); har bir $\\{i, j\\}$ ($i \\ne j$, 3 ta) uchun 3 imkoniyat: faqat $(i, j)$, faqat $(j, i)$ yoki hech biri ($3^3$). $8 \\cdot 27 = 216$.",
+        "incorrect": "Diagonal juftliklarni va har bir $\\{i, j\\}$ juftlikni alohida sanang: $(i, j)$ va $(j, i)$ birga bo'la olmaydi."
+      },
+      "id": "M14-ML-22-E1",
+      "lesson_id": "M14-ML-22",
+      "key": {
+        "answer": 216
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S35",
+        "M14-S36",
+        "M14-S37",
+        "M14-S38",
+        "M14-L-14.1.6",
+        "M14-L-14.2.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "partition_correspondence"
+      ],
+      "prompt": "S37: $\\{0, \\dots, 5\\}$ ning $\\{0\\}, \\{1, 2\\}, \\{3, 4, 5\\}$ bo'linishiga mos ekvivalentlik munosabatida nechta juftlik bor?",
+      "answer": 14,
+      "feedback": {
+        "correct": "To'g'ri: $1 + 4 + 9 = 14$.",
+        "incorrect": "$\\sum |A_i|^2$ ni hisoblang."
+      },
+      "id": "M14-ML-22-E2",
+      "lesson_id": "M14-ML-22",
+      "key": {
+        "answer": 14
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S35",
+        "M14-S36",
+        "M14-S37",
+        "M14-S38",
+        "M14-L-14.1.6",
+        "M14-L-14.2.5"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "set_input",
+      "requires": [
+        "equivalence_class",
+        "partition_correspondence"
+      ],
+      "prompt": "55-mashqqa o'xshash: $\\{a, b, c, d, e\\}$ da $\\{(a, c), (c, e), (b, d)\\}$ ni o'z ichiga olgan eng kichik ekvivalentlik munosabatining sinflarini yozing (masalan: {{a}, {b, c, d, e}}).",
+      "answer": "{{a, c, e}, {b, d}}",
+      "feedback": {
+        "correct": "To'g'ri: $a \\sim c$, $c \\sim e$ ⇒ $a \\sim e$ (tranzitivlik); $b \\sim d$. Munosabatda $9 + 4 = 13$ ta juftlik.",
+        "incorrect": "Bog'langan elementlarni bitta sinfga yig'ing: zanjir $a - c - e$ va juftlik $b - d$."
+      },
+      "id": "M14-ML-22-E3",
+      "lesson_id": "M14-ML-22",
+      "key": {
+        "answer": "{{b, d}, {a, c, e}}",
+        "env": {},
+        "allow_expr": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S35",
+        "M14-S36",
+        "M14-S37",
+        "M14-S38",
+        "M14-L-14.1.6",
+        "M14-L-14.2.5"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "transitive"
+      ],
+      "prompt": "50-mashq b): 2 elementli to'plamda nechta tranzitiv munosabat bor?",
+      "answer": 13,
+      "feedback": {
+        "correct": "To'g'ri: 16 ta munosabatdan faqat 3 tasi tranzitiv emas: $\\{(0,1), (1,0)\\}$, $\\{(0,1), (1,0), (0,0)\\}$, $\\{(0,1), (1,0), (1,1)\\}$.",
+        "incorrect": "$\\{0, 1\\}$ dagi 16 ta munosabatni ko'rib chiqing: qachon $(0, 1)$ va $(1, 0)$ bor, lekin diagonaldan biror juftlik yo'q?"
+      },
+      "id": "M14-ML-22-E4",
+      "lesson_id": "M14-ML-22",
+      "key": {
+        "answer": 13
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M14-S35",
+        "M14-S36",
+        "M14-S37",
+        "M14-S38",
+        "M14-L-14.1.6",
+        "M14-L-14.2.5"
+      ]
+    }
+  ]
+}

@@ -188,3 +188,17 @@ svg.rtree circle.node.leaf { fill: #dbeafe; }
 svg.rtree circle.node.inner { fill: #fff; }
 svg.rtree text.nlabel { font-size: 11px; fill: #1f2937; font-family: inherit; }
 table.tt td.dim { color: #b6bcc8; }
+/* module 14: relations */
+.relrow { display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-start; margin: .4em 0; }
+svg.rgraph { display: block; max-width: 100%; height: auto; background: #fbfcfe; border: 1px solid #e3e7ee; border-radius: 6px; }
+svg.rgraph circle.vtx { fill: #fff; stroke: #1e5aa8; stroke-width: 2; }
+svg.rgraph circle.loop { fill: none; stroke: #8a94a6; stroke-width: 1.6; }
+svg.rgraph line.arc { stroke: #8a94a6; stroke-width: 1.6; }
+svg.rgraph path.ahead { fill: #8a94a6; }
+svg.rgraph text.vlabel { font-size: 12px; fill: #1f2937; font-family: inherit; }
+table.rmatrix td.mcell { text-align: center; min-width: 1.8em; font-family: monospace; color: #9aa3b2; }
+table.rmatrix td.mcell.on { color: #111827; font-weight: 600; background: #eef4ff; }
+table.rmatrix td.mcell.diag { box-shadow: inset 0 0 0 1px #c7d2fe; }
+table.rmatrix td.mcell.click { cursor: pointer; }
+.classes { display: flex; flex-wrap: wrap; gap: .4em; margin: .4em 0; }
+.classes .cls { padding: .15em .5em; border-radius: 4px; font-family: monospace; border: 1px solid #d1d5db; }

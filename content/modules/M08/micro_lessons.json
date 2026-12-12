@@ -331,7 +331,7 @@
             {
               "ref": "M08-L-8.1.1",
               "origin": "lecture_verbatim",
-              "markdown": "Hisob (matematik analiz) va boshqa fanlarda o’rganiladigan to’plamlar orasida $a$ va $b$ sonlari orasidagi barcha haqiqiy sonlar to’plami bo’lgan, $a$ va $b$ ni o’z ichiga oladigan yoki olmaydigan **oraliqlar** mavjud. Agar $a$ va $b$ haqiqiy sonlar va $a \\leq b$ bo’lsa, biz bu oraliqlarni quyidagicha belgilaymiz: $$\\begin{aligned}\n&= \\{x \\mid a \\leq x \\leq b\\} \\\\\n    [a, b) &= \\{x \\mid a \\leq x < b\\} \\\\\n    (a, b] &= \\{x \\mid a < x \\leq b\\} \\\\\n    (a, b) &= \\{x \\mid a < x < b\\}\n\\end{aligned}$$"
+              "markdown": "Hisob (matematik analiz) va boshqa fanlarda o’rganiladigan to’plamlar orasida $a$ va $b$ sonlari orasidagi barcha haqiqiy sonlar to’plami bo’lgan, $a$ va $b$ ni o’z ichiga oladigan yoki olmaydigan **oraliqlar** mavjud. Agar $a$ va $b$ haqiqiy sonlar va $a \\leq b$ bo’lsa, biz bu oraliqlarni quyidagicha belgilaymiz: $$\\begin{aligned}\n    {}[a, b] &= \\{x \\mid a \\leq x \\leq b\\} \\\\\n    [a, b) &= \\{x \\mid a \\leq x < b\\} \\\\\n    (a, b] &= \\{x \\mid a < x \\leq b\\} \\\\\n    (a, b) &= \\{x \\mid a < x < b\\}\n\\end{aligned}$$"
             },
             {
               "ref": "M08-L-8.1.1",
