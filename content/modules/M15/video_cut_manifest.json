@@ -1,0 +1,680 @@
+{
+  "module": "M15",
+  "original_video": {
+    "id": "M15-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M15-SEG-01",
+      "video_id": "M15-VID-01",
+      "title": "Kirish: graflar nima uchun kerak",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S01",
+        "M15-S02",
+        "M15-S03",
+        "M15-S04"
+      ],
+      "lecture_refs": [
+        "M15-L-CH15"
+      ],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-01.vtt",
+      "exercise_ids": [
+        "M15-ML-01-E1",
+        "M15-ML-01-E2"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-02",
+      "video_id": "M15-VID-02",
+      "title": "Graf ta'rifi",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S05",
+        "M15-S06"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1",
+        "M15-L-15.1.1",
+        "M15-L-DEF-15.1-01",
+        "M15-L-FIG-15.1.1"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-02.vtt",
+      "exercise_ids": [
+        "M15-ML-02-E1",
+        "M15-ML-02-E2",
+        "M15-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-03",
+      "video_id": "M15-VID-03",
+      "title": "Oddiy graf, multigraf, psevdograf",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S07"
+      ],
+      "lecture_refs": [
+        "M15-L-FIG-15.1.2",
+        "M15-L-FIG-15.1.3"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-03.vtt",
+      "exercise_ids": [
+        "M15-ML-03-E1",
+        "M15-ML-03-E2",
+        "M15-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-04",
+      "video_id": "M15-VID-04",
+      "title": "Yo'naltirilgan graflar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S08"
+      ],
+      "lecture_refs": [
+        "M15-L-DEF-15.1-02",
+        "M15-L-FIG-15.1.4"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-04.vtt",
+      "exercise_ids": [
+        "M15-ML-04-E1",
+        "M15-ML-04-E2",
+        "M15-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-05",
+      "video_id": "M15-VID-05",
+      "title": "Graflar terminologiyasi va model qurish",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S09"
+      ],
+      "lecture_refs": [
+        "M15-L-TAB-15.1.1",
+        "M15-L-15.1.2"
+      ],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-05.vtt",
+      "exercise_ids": [
+        "M15-ML-05-E1",
+        "M15-ML-05-E2",
+        "M15-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-06",
+      "video_id": "M15-VID-06",
+      "title": "Ijtimoiy tarmoqlar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S10"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.3",
+        "M15-L-EX-15.1-01",
+        "M15-L-EX-15.1-02",
+        "M15-L-EX-15.1-03",
+        "M15-L-FIG-15.1.5"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-06.vtt",
+      "exercise_ids": [
+        "M15-ML-06-E1",
+        "M15-ML-06-E2",
+        "M15-ML-06-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-07",
+      "video_id": "M15-VID-07",
+      "title": "Aloqa va axborot tarmoqlari",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S11"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.4",
+        "M15-L-EX-15.1-04",
+        "M15-L-EX-15.1-05",
+        "M15-L-EX-15.1-06",
+        "M15-L-FIG-15.1.6"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-07.vtt",
+      "exercise_ids": [
+        "M15-ML-07-E1",
+        "M15-ML-07-E2",
+        "M15-ML-07-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-08",
+      "video_id": "M15-VID-08",
+      "title": "Dasturiy ta'minot: ustuvorlik grafi",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S12"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.5",
+        "M15-L-EX-15.1-07",
+        "M15-L-EX-15.1-08",
+        "M15-L-FIG-15.1.7"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-08.vtt",
+      "exercise_ids": [
+        "M15-ML-08-E1",
+        "M15-ML-08-E2",
+        "M15-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-09",
+      "video_id": "M15-VID-09",
+      "title": "Transport, biologiya, turnirlar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S13"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.6",
+        "M15-L-EX-15.1-09",
+        "M15-L-EX-15.1-10",
+        "M15-L-15.1.7",
+        "M15-L-EX-15.1-11",
+        "M15-L-EX-15.1-12",
+        "M15-L-FIG-15.1.8",
+        "M15-L-15.1.8",
+        "M15-L-EX-15.1-13",
+        "M15-L-EX-15.1-14"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-09.vtt",
+      "exercise_ids": [
+        "M15-ML-09-E1",
+        "M15-ML-09-E2",
+        "M15-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-10",
+      "video_id": "M15-VID-10",
+      "title": "V-1. Graflar va modellar (faqat video)",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S14",
+        "M15-S15"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-10.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M15-SEG-11",
+      "video_id": "M15-VID-11",
+      "title": "Daraxt va o'rmon",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S16",
+        "M15-S17"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2",
+        "M15-L-15.2.1",
+        "M15-L-FIG-15.2.1",
+        "M15-L-DEF-15.2-01",
+        "M15-L-EX-15.2-01",
+        "M15-L-FIG-15.2.2"
+      ],
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-11.vtt",
+      "exercise_ids": [
+        "M15-ML-11-E1",
+        "M15-ML-11-E2",
+        "M15-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-12",
+      "video_id": "M15-VID-12",
+      "title": "Daraxtning muqobil ta'rifi: yagona yo'l",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S18"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-12.vtt",
+      "exercise_ids": [
+        "M15-ML-12-E1",
+        "M15-ML-12-E2",
+        "M15-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-13",
+      "video_id": "M15-VID-13",
+      "title": "Ildizli daraxtlar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S19"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.2",
+        "M15-L-DEF-15.2-02",
+        "M15-L-FIG-15.2.3"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-13.vtt",
+      "exercise_ids": [
+        "M15-ML-13-E1",
+        "M15-ML-13-E2",
+        "M15-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-14",
+      "video_id": "M15-VID-14",
+      "title": "Ildizli daraxt terminologiyasi",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S20"
+      ],
+      "lecture_refs": [
+        "M15-L-EX-15.2-02",
+        "M15-L-FIG-15.2.4"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-14.vtt",
+      "exercise_ids": [
+        "M15-ML-14-E1",
+        "M15-ML-14-E2",
+        "M15-ML-14-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-15",
+      "video_id": "M15-VID-15",
+      "title": "m-ar daraxtlar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S21"
+      ],
+      "lecture_refs": [
+        "M15-L-DEF-15.2-03",
+        "M15-L-EX-15.2-03",
+        "M15-L-FIG-15.2.5"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-15.vtt",
+      "exercise_ids": [
+        "M15-ML-15-E1",
+        "M15-ML-15-E2",
+        "M15-ML-15-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-16",
+      "video_id": "M15-VID-16",
+      "title": "Daraxtlar — model sifatida",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S22"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.3",
+        "M15-L-EX-15.2-04",
+        "M15-L-EX-15.2-05",
+        "M15-L-EX-15.2-06",
+        "M15-L-EX-15.2-07"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-16.vtt",
+      "exercise_ids": [
+        "M15-ML-16-E1",
+        "M15-ML-16-E2",
+        "M15-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-17",
+      "video_id": "M15-VID-17",
+      "title": "V-2. Daraxtlar (faqat video)",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S23",
+        "M15-S24"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-17.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M15-SEG-18",
+      "video_id": "M15-VID-18",
+      "title": "Qirralar soni: n − 1 va n = mi + 1",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S25",
+        "M15-S26"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.4"
+      ],
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-18.vtt",
+      "exercise_ids": [
+        "M15-ML-18-E1",
+        "M15-ML-18-E2",
+        "M15-ML-18-E3",
+        "M15-ML-18-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-19",
+      "video_id": "M15-VID-19",
+      "title": "To'la m-ar daraxt: n, i, l",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S27"
+      ],
+      "lecture_refs": [
+        "M15-L-EX-15.2-08"
+      ],
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-19.vtt",
+      "exercise_ids": [
+        "M15-ML-19-E1",
+        "M15-ML-19-E2",
+        "M15-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-20",
+      "video_id": "M15-VID-20",
+      "title": "Balandlik va muvozanatlashgan daraxtlar",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S28"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.5",
+        "M15-L-EX-15.2-09"
+      ],
+      "learning_outcomes": [
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-20.vtt",
+      "exercise_ids": [
+        "M15-ML-20-E1",
+        "M15-ML-20-E2",
+        "M15-ML-20-E3",
+        "M15-ML-20-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M15-SEG-21",
+      "video_id": "M15-VID-21",
+      "title": "V-3. To'la m-ar daraxtlar (faqat video)",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S29",
+        "M15-S30"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-21.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M15-SEG-22",
+      "video_id": "M15-VID-22",
+      "title": "Xulosa va mustaqil ish",
+      "source_video": "M15-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M15-S31",
+        "M15-S32",
+        "M15-S33",
+        "M15-S34"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.9",
+        "M15-L-15.2.6"
+      ],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2",
+        "M15-LO3",
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M15-VID-22.vtt",
+      "exercise_ids": [
+        "M15-ML-22-E1",
+        "M15-ML-22-E2",
+        "M15-ML-22-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

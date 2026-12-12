@@ -1,0 +1,434 @@
+{
+  "id": "M15",
+  "slug": "graflar-va-daraxtlar",
+  "week": 15,
+  "title": "Graflar va daraxtlarga kirish",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "15.1",
+    "15.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M15-LO1",
+      "text": "Grafni G = (V, E) — uchlar va qirralar to'plami sifatida ta'riflaydi; oddiy graf, multigraf, psevdograf, oddiy yo'naltirilgan graf, yo'naltirilgan multigraf va aralash grafni farqlaydi va berilgan grafning turini uchta savol (yo'nalish, karrali qirralar, sirtmoqlar) bo'yicha aniqlaydi."
+    },
+    {
+      "id": "M15-LO2",
+      "text": "Ijtimoiy, aloqa, dasturiy ta'minot, transport, biologiya va turnir masalalari uchun graf modeli quradi: uch va qirra nimani anglatishini, graf turini tanlaydi; aylanma turnirdagi o'yinlar sonini n(n − 1)/2 bo'yicha topadi va ustuvorlik grafidan qaysi operatorlar oldin bajarilishi shartligini va qaysilarini parallel bajarish mumkinligini aniqlaydi."
+    },
+    {
+      "id": "M15-LO3",
+      "text": "Daraxt (bog'langan, oddiy sikllarsiz graf) va o'rmonni taniydi, grafning daraxt ekanini tekshiradi, daraxtda istalgan ikki uch orasidagi yo'l yagona ekanini (1-teorema) va n uchli daraxtda n − 1 qirra borligini (2-teorema) qo'llaydi."
+    },
+    {
+      "id": "M15-LO4",
+      "text": "Ildizli daraxtda ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch, qism-daraxt, daraja va balandlikni topadi; m-ar, to'la m-ar, binar, tartiblangan va muvozanatlashgan daraxtlarni ajratadi; daraxtlarni model sifatida (uglevodorodlar, tashkilot, fayl tizimi, protsessorlar) tushuntiradi."
+    },
+    {
+      "id": "M15-LO5",
+      "text": "To'la m-ar daraxtda n = mi + 1 va n = i + l dan foydalanib n, i, l dan biri bo'yicha qolganlarini topadi (4-teorema), balandligi h bo'lgan m-ar daraxtdagi barglar ≤ m^h va h ≥ ⌈log_m l⌉ ni qo'llaydi; zanjirli xat, „yutqazgan chiqadi” turniri va saralashdagi taqqoslashlar sonini hisoblaydi."
+    }
+  ],
+  "concepts": {
+    "graphs_motivation": "Graflar nima uchun kerak: navigator, ijtimoiy tarmoq, internet, fayl tizimi",
+    "graph_def": "Graf G = (V, E): uchlar, qirralar va ularning oxirlari; chekli va cheksiz graflar",
+    "simple_graph": "Oddiy graf: har qirra ikki turli uchni bog'laydi, karrali qirra yo'q",
+    "multigraph": "Multigraf: karrali qirralar, qirraning karraligi",
+    "pseudograph": "Psevdograf: sirtmoqlar va karrali qirralar",
+    "directed_graph": "Yo'naltirilgan graf (digraf): yoylar, yoyning boshi va oxiri",
+    "directed_types": "Oddiy yo'naltirilgan graf, yo'naltirilgan multigraf, aralash graf",
+    "graph_terminology": "Graflar terminologiyasi jadvali (15.1.1-jadval)",
+    "model_questions": "Graf modelini qurishdagi uch savol: yo'nalish, karralilik, sirtmoq",
+    "social_graphs": "Tanishlik, ta'sir va hamkorlik graflari",
+    "communication_graphs": "Qo'ng'iroqlar, veb va iqtiboslar graflari",
+    "software_graphs": "Modul bog'liqlik grafi",
+    "precedence_graph": "Ustuvorlik grafi va parallel hisoblash",
+    "transport_bio_graphs": "Aviareyslar, yo'l tarmoqlari, uya grafi, oqsillar grafi",
+    "tournament_graph": "Aylanma turnir — har juft uch orasida bitta yoy; n(n − 1)/2 o'yin",
+    "elimination_tournament": "„Yutqazgan chiqadi” turniri — daraxt",
+    "tree_def": "Daraxt: bog'langan, oddiy sikllarsiz yo'naltirilmagan graf",
+    "forest": "O'rmon: komponentlari daraxt bo'lgan graf",
+    "tree_unique_path": "Daraxt ⇔ istalgan ikki uch orasida yagona oddiy yo'l (1-teorema)",
+    "rooted_tree_def": "Ildizli daraxt: ildiz tanlanib, qirralar ildizdan uzoqlashuvchi yo'naltirilgan",
+    "tree_terminology": "Ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch, qism-daraxt",
+    "mary_tree": "m-ar daraxt, to'la m-ar daraxt, binar daraxt",
+    "ordered_tree": "Tartiblangan ildizli daraxt: chap va o'ng farzand, chap va o'ng qism-daraxt",
+    "tree_models": "Daraxtlar model sifatida: uglevodorodlar, tashkilot, fayl tizimi, parallel protsessorlar",
+    "tree_edges": "n uchli daraxtda n − 1 qirra (2-teorema)",
+    "full_mary_count": "To'la m-ar daraxtda n = mi + 1 (3-teorema)",
+    "full_mary_formulas": "n, i, l dan biri bo'yicha qolganlari (4-teorema), zanjirli xat",
+    "level_height": "Uchning darajasi va daraxt balandligi",
+    "balanced_tree": "Muvozanatlashgan daraxt: barglar h yoki h − 1 darajada",
+    "leaf_bound": "Balandligi h bo'lgan m-ar daraxtda ko'pi bilan m^h barg (5-teorema)",
+    "height_bound": "h ≥ ⌈log_m l⌉; to'la muvozanatlashgan daraxtda tenglik (1-natija)",
+    "sorting_bound": "Taqqoslab saralash: kamida ⌈log₂ n!⌉ taqqoslash"
+  },
+  "lessons": [
+    {
+      "id": "M15-ML-01",
+      "title": "Kirish: graflar nima uchun kerak",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-02",
+      "title": "Graf ta'rifi",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-03",
+      "title": "Oddiy graf, multigraf, psevdograf",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-04",
+      "title": "Yo'naltirilgan graflar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-05",
+      "title": "Graflar terminologiyasi va model qurish",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-06",
+      "title": "Ijtimoiy tarmoqlar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-07",
+      "title": "Aloqa va axborot tarmoqlari",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-08",
+      "title": "Dasturiy ta'minot: ustuvorlik grafi",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-09",
+      "title": "Transport, biologiya, turnirlar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-10",
+      "title": "V-1. Graflar va modellar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M15-ML-11",
+      "title": "Daraxt va o'rmon",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-12",
+      "title": "Daraxtning muqobil ta'rifi: yagona yo'l",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-13",
+      "title": "Ildizli daraxtlar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-14",
+      "title": "Ildizli daraxt terminologiyasi",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-15",
+      "title": "m-ar daraxtlar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-16",
+      "title": "Daraxtlar — model sifatida",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-17",
+      "title": "V-2. Daraxtlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M15-ML-18",
+      "title": "Qirralar soni: n − 1 va n = mi + 1",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-19",
+      "title": "To'la m-ar daraxt: n, i, l",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-20",
+      "title": "Balandlik va muvozanatlashgan daraxtlar",
+      "video_only": false
+    },
+    {
+      "id": "M15-ML-21",
+      "title": "V-3. To'la m-ar daraxtlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M15-ML-22",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "G = (V, E),\\qquad V \\ne \\varnothing",
+        "label": "graf: uchlar va qirralar to'plami",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "(u, v) \\ne (v, u):\\quad u \\to v \\text{ yoy } u \\text{ da boshlanib, } v \\text{ da tugaydi}",
+        "label": "yoy — tartiblangan juftlik",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "S_j \\to S_i \\iff S_j \\text{ operator } S_i \\text{ dan oldin bajarilishi shart}",
+        "label": "ustuvorlik grafi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\binom n2 = \\frac{n(n-1)}{2}",
+        "label": "aylanma turnirdagi o'yinlar (yoylar) soni; n uchli oddiy grafdagi qirralar soni ko'pi bilan",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "C_nH_{2n+2}:\\quad 3n + 2 \\text{ ta uch},\\quad \\frac{4n + (2n + 2)}{2} = 3n + 1 \\text{ ta qirra}",
+        "label": "to'yingan uglevodorod grafi — daraxt",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "|E| = n - 1 \\quad(\\text{daraxt}),\\qquad |E| = n - k \\quad(k \\text{ ta komponentli o'rmon})",
+        "label": "daraxt va o'rmondagi qirralar soni",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "n = mi + 1",
+        "label": "to'la m-ar daraxt (i — ichki uchlar soni)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "n = i + l,\\qquad i = \\frac{n-1}{m},\\quad l = \\frac{(m-1)n + 1}{m};\\qquad n = mi + 1,\\quad l = (m-1)i + 1;\\qquad n = \\frac{ml - 1}{m - 1},\\quad i = \\frac{l - 1}{m - 1}",
+        "label": "4-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "l \\le m^h,\\qquad h \\ge \\lceil \\log_m l \\rceil",
+        "label": "5-teorema va 1-natija",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\lceil \\log_2 n! \\rceil",
+        "label": "taqqoslab saralashda eng yomon holatdagi taqqoslashlar sonining quyi chegarasi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M15-ML-01-E2",
+      "M15-ML-02-E3",
+      "M15-ML-06-E3",
+      "M15-ML-08-E2",
+      "M15-ML-09-E3",
+      "M15-ML-12-E3",
+      "M15-ML-14-E3",
+      "M15-ML-18-E2",
+      "M15-ML-19-E2",
+      "M15-ML-19-E3",
+      "M15-ML-20-E2",
+      "M15-ML-20-E4",
+      "M15-ML-22-E1",
+      "M15-ML-22-E3"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M15-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "15-mavzu_Graflar_va_daraxtlarga_kirish_tahrirlangan.tex",
+      "present": true,
+      "bytes": 48194,
+      "sha256": "b4c7883304c75a73bdf1915d6594fbbdc2f1e651f78e6b1806b72056d331385d",
+      "stored": "restricted/sources/M15/15-mavzu_Graflar_va_daraxtlarga_kirish_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "15-mavzu_Taqdimot_Graflar_va_daraxtlar.tex",
+      "present": true,
+      "bytes": 59208,
+      "sha256": "c9edafaf107fbda431856c03435f07782ea80f3bfd7b09915f08f4689cd1094b",
+      "stored": "restricted/sources/M15/15-mavzu_Taqdimot_Graflar_va_daraxtlar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "15-mavzu_Taqdimot_Graflar_va_daraxtlar.pdf",
+      "present": true,
+      "bytes": 454626,
+      "sha256": "59b365e5785aa14a87b7e660759e9bfa1ea06e1b3843ce96c0014f824d7cd32f",
+      "stored": "restricted/sources/M15/15-mavzu_Taqdimot_Graflar_va_daraxtlar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 22,
+    "lessons": 22,
+    "exercises": 58,
+    "exercise_levels": {
+      "identify": 14,
+      "apply": 27,
+      "solve": 9,
+      "error_analysis": 3,
+      "transfer": 5
+    },
+    "components": 5,
+    "glossary_terms": 29,
+    "slide_frames": 34
+  }
+}

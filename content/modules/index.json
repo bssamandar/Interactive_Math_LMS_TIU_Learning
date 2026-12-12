@@ -131,8 +131,11 @@
     {
       "id": "M15",
       "week": 15,
-      "title": "15-mavzu",
-      "status": "in_preparation"
+      "title": "Graflar va daraxtlarga kirish",
+      "status": "ready",
+      "lessons": 22,
+      "exercises": 58,
+      "qa": null
     }
   ]
 }

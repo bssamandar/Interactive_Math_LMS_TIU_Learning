@@ -1,0 +1,917 @@
+# Micro-lessons of module M15 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Graphs and trees are checked by tools/lmslib/graphs.py (gr, gr_claim, gr_options, gr_items, set_input with a gr
+# check), numbers by tools/lmslib/numexpr.py.
+# Public exercises never reuse the questions of the video-only V-slides (final-test source); lecture examples and
+# exercises that coincide with a V-slide question stay in the alignment only (restricted/authoring/M15/assessment_notes.md).
+# The lecture's TikZ figures are not drawn in lecture.md, so exercises give graphs in text (V, E or "a: b c")
+# and the widgets draw them.
+
+M15-SEG-01:
+  objective: "Graf tushunchasi nima uchun kerakligini va bu mavzuda nimalar (graf turlari, graf modellari, daraxtlar va ularning xossalari) o'rganilishini bilish."
+  theory:
+    paragraphs:
+      - "M15-L-CH15::Graflar — uchlar (vertices)"
+      - "M15-L-CH15::Deyarli har qanday sohadagi masalani"
+  slides_note: "S03 (reja) va S04 (navigator, ijtimoiy tarmoq, internet, fayl tizimi; 1000 kishilik turnir savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [graphs_motivation]
+      prompt: "S04: navigatordagi yo'l xaritasini graf deb qarasak, uchlar va qirralar nima bo'ladi?"
+      options:
+        - {text: "uchlar — chorrahalar (yoki shaharlar), qirralar — ularni bog'lovchi yo'llar", correct: true}
+        - {text: "uchlar — yo'llar, qirralar — mashinalar"}
+        - {text: "uchlar — haydovchilar, qirralar — ularning tanishligi"}
+        - {text: "graf bilan ifodalab bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: obyektlar (chorrahalar) — uchlar, ular orasidagi bog'lanishlar (yo'llar) — qirralar. Eng qisqa yo'lni izlash — graf algoritmi."
+        incorrect: "Grafda uchlar — obyektlar, qirralar — obyektlar orasidagi bog'lanishlar. Xaritada nima nimani bog'laydi?"
+    - id: E2
+      level: transfer
+      type: mcq
+      requires: [graphs_motivation]
+      prompt: "S04: quyidagilardan qaysi biri tabiiy ravishda daraxt ko'rinishida tuzilgan?"
+      options:
+        - {text: "kompyuterning fayl tizimi: kataloglar ichida kataloglar va fayllar", correct: true}
+        - {text: "shahar yo'llari xaritasi (aylanma yo'llar bilan)"}
+        - {text: "ijtimoiy tarmoqdagi do'stlik munosabatlari"}
+        - {text: "veb-sahifalar va ular orasidagi havolalar"}
+      feedback:
+        correct: "To'g'ri: har bir fayl yoki katalog aynan bitta katalog ichida turadi, eng yuqorida ildiz katalog — bu daraxt. Qolganlarida sikllar bo'lishi mumkin."
+        incorrect: "Daraxtda sikl yo'q: har bir elementning „ota-onasi” yagona. Qaysi tuzilmada shunday?"
+  summary: "Graf — uchlar va ularni bog'lovchi qirralardan iborat diskret tuzilma; deyarli har qanday „obyektlar va ular orasidagi bog'lanishlar” masalasini graf bilan modellashtirish mumkin. Mavzuda graf turlari, graf modellari, daraxtlar, ildizli va m-ar daraxtlar hamda ularning xossalari o'rganiladi."
+
+M15-SEG-02:
+  objective: "Grafni bo'sh bo'lmagan uchlar to'plami va qirralar to'plami sifatida ta'riflash, qirraning oxirlarini, chekli va cheksiz graflarni farqlash."
+  theory:
+    blocks: [M15-L-DEF-15.1-01]
+    paragraphs_after:
+      - "M15-L-15.1.1::$V$ cheksiz bo'lishi ham mumkin"
+      - "M15-L-15.1.1::Faraz qilaylik, tarmoq ma'lumot markazlari"
+  formulas:
+    - {latex: "G = (V, E),\\qquad V \\ne \\varnothing", label: "graf: uchlar va qirralar to'plami"}
+  slides_note: "S06 dagi kompyuter tarmog'i ma'ruzaning 15.1.1-rasmi bilan bir xil (7 ta ma'lumot markazi)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [graph_def]
+      prompt: "S06 dagi kompyuter tarmog'ida (San Francisco, Los Angeles, Denver, Chicago, Detroit, New York, Washington) nechta aloqa liniyasi (qirra) bor?"
+      answer: 9
+      check: {kind: gr, fn: classify, V: "{SF, LA, Den, Chi, Det, NY, Wash}", E: "{SF, Den}, {SF, LA}, {LA, Den}, {Den, Chi}, {Chi, Det}, {Chi, Wash}, {Chi, NY}, {Det, NY}, {NY, Wash}", field: m}
+      feedback:
+        correct: "To'g'ri: SF–Denver, SF–LA, LA–Denver, Denver–Chicago, Chicago–Detroit, Chicago–Washington, Chicago–New York, Detroit–New York, New York–Washington — 9 ta qirra."
+        incorrect: "Har bir kesmani bir marta sanang: g'arbdagi uchburchak (3 ta), Denver–Chicago (1 ta) va sharqdagi 5 ta liniya."
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [graph_def]
+      prompt: "Ta'rif bo'yicha grafning uchlar to'plami $V$ bo'sh bo'lishi mumkin, qirralar to'plami $E$ esa bo'sh bo'lmasligi kerak."
+      answer: false
+      feedback:
+        correct: "To'g'ri: aksincha — $V$ bo'sh bo'lmagan to'plam, $E$ esa bo'sh bo'lishi mumkin (qirrasiz graf)."
+        incorrect: "1-ta'rifni qayta o'qing: „bo'sh bo'lmagan $V$ uchlar to'plami va $E$ qirralar to'plami”."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [graph_def]
+      prompt: "Ikki talaba bir xil tarmoqni chizdi: birinchisi markazlarni xaritadagi joyida, ikkinchisi aylana bo'ylab joylashtirdi, lekin ikkalasida ham bir xil markazlar bir xil liniyalar bilan bog'langan. Bu chizmalar haqida nima deyish mumkin?"
+      options:
+        - {text: "ular bitta grafni tasvirlaydi: uchlarning joylashuvi va qirralarning shakli muhim emas", correct: true}
+        - {text: "ular ikki xil graf, chunki chizmalar har xil"}
+        - {text: "faqat birinchisi graf, chunki u xaritaga mos"}
+        - {text: "qirralar kesishsa, chizma graf bo'lmaydi"}
+      feedback:
+        correct: "To'g'ri: graf faqat qaysi uchlar qirralar bilan bog'langanligi bilan aniqlanadi."
+        incorrect: "Ma'ruzada: „Grafni qanday chizish muhim emas — muhimi, qaysi uchlar qirralar bilan bog'langanligi to'g'ri ko'rsatilgan bo'lsin”."
+  summary: "$G = (V, E)$ graf — bo'sh bo'lmagan $V$ uchlar to'plami va $E$ qirralar to'plami; har bir qirra bir yoki ikkita uchga (o'z oxirlariga) biriktiriladi. Uchlar yoki qirralar to'plami cheksiz bo'lsa — cheksiz graf, aks holda chekli graf. Grafni qanday chizish muhim emas, faqat bog'lanishlar muhim."
+
+M15-SEG-03:
+  objective: "Oddiy graf, multigraf va psevdografni farqlash: karrali qirralar va sirtmoqlarni topish."
+  theory:
+    paragraphs:
+      - "M15-L-15.1.1::Bu grafda har bir qirra ikkita"
+      - "M15-L-15.1.1::Agar ikki markaz orasida bir nechta liniya"
+      - "M15-L-15.1.1::Ba'zan liniya markazni o'zi bilan"
+  components: [M15-IC-01]
+  slides_note: "S07 dagi uchta kichik graf (oddiy, multigraf, psevdograf) M15-IC-01 da preset sifatida bor; 15.1.2- va 15.1.3-rasmlardagi tarmoqlar ham."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [multigraph]
+      prompt: "$V = \\{p, q, r\\}$, qirralar: $\\{p, q\\}, \\{q, r\\}, \\{r, p\\}, \\{p, q\\}$. Graf turi qanday?"
+      options:
+        - {text: "multigraf", correct: true, value: multigraph}
+        - {text: "oddiy graf", value: simple}
+        - {text: "psevdograf", value: pseudograph}
+        - {text: "yo'naltirilgan multigraf", value: directed_multigraph}
+      check: {kind: gr_options, fn: classify, V: "{p, q, r}", E: "{p, q}, {q, r}, {r, p}, {p, q}", field: type}
+      feedback:
+        correct: "To'g'ri: $\\{p, q\\}$ qirra ikki marta — karrali qirra; sirtmoq yo'q. Demak, multigraf."
+        incorrect: "Bir juft uch ikki marta uchraydimi? $\\{x, x\\}$ ko'rinishidagi qirra bormi?"
+    - id: E2
+      level: apply
+      type: classify
+      requires: [simple_graph, multigraph, pseudograph]
+      prompt: "Qaysi graflar oddiy graf?"
+      categories: ["oddiy graf", "oddiy emas"]
+      items:
+        - {text: "$V = \\{a, b, c\\}$: $\\{a, b\\}, \\{b, c\\}, \\{c, a\\}$", V: "{a, b, c}", E: "{a, b}, {b, c}, {c, a}", answer: "oddiy graf"}
+        - {text: "$V = \\{a, b\\}$: $\\{a, b\\}, \\{b, a\\}$", V: "{a, b}", E: "{a, b}, {b, a}", answer: "oddiy emas"}
+        - {text: "$V = \\{a, b\\}$: $\\{a, a\\}, \\{a, b\\}$", V: "{a, b}", E: "{a, a}, {a, b}", answer: "oddiy emas"}
+        - {text: "$V = \\{1, 2, 3, 4\\}$: $\\{1, 2\\}, \\{3, 4\\}$", V: "{1, 2, 3, 4}", E: "{1, 2}, {3, 4}", answer: "oddiy graf"}
+      check: {kind: gr_items, fn: classify, field: type, equals: simple}
+      feedback:
+        correct: "To'g'ri: $\\{a, b\\}$ va $\\{b, a\\}$ — bir xil juftlik (yo'naltirilmagan qirra), demak karrali qirra; $\\{a, a\\}$ — sirtmoq. Bog'lanmagan graf ham oddiy bo'lishi mumkin."
+        incorrect: "Oddiy grafda har bir qirra ikki turli uchni bog'laydi va bir juftni ikki qirra bog'lamaydi. Yo'naltirilmagan qirrada $\\{a, b\\} = \\{b, a\\}$."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [multigraph, pseudograph]
+      prompt: "Talaba: „Grafda $\\{u, u\\}$ sirtmoq bor, karrali qirralar yo'q — demak, bu multigraf”. Xato qayerda?"
+      options:
+        - {text: "multigrafda sirtmoq bo'lmaydi; sirtmoqli graf — psevdograf", correct: true}
+        - {text: "xato yo'q: sirtmoq karrali qirraning xususiy holi"}
+        - {text: "sirtmoqli graf — oddiy graf"}
+        - {text: "sirtmoq bo'lsa, graf yo'naltirilgan bo'ladi"}
+      feedback:
+        correct: "To'g'ri: 15.1.1-jadval: multigrafda karrali qirralar bor, sirtmoq yo'q; sirtmoqlarga ruxsat beruvchi graf — psevdograf. S15 dagi „tipik xato” ham shu."
+        incorrect: "15.1.1-jadvalning „Sirtmoq?” ustuniga qarang: multigraf qatorida nima yozilgan?"
+  summary: "Oddiy grafda har bir qirra ikki turli uchni bog'laydi va bir juftni bitta qirra bog'laydi. Multigrafda karrali qirralar bo'lishi mumkin (juftlikka biriktirilgan qirralar soni — karraligi). Psevdografda karrali qirralar bilan birga sirtmoqlar (uchni o'zi bilan bog'lovchi qirralar) ham bo'lishi mumkin."
+
+M15-SEG-04:
+  objective: "Yo'naltirilgan grafni (yoylar, yoyning boshi va oxiri) tushunish; oddiy yo'naltirilgan graf, yo'naltirilgan multigraf va aralash grafni farqlash."
+  theory:
+    paragraphs:
+      - "M15-L-15.1.1::Shu paytgacha ko'rilgan graflar"
+    blocks: [M15-L-DEF-15.1-02]
+    paragraphs_after:
+      - "M15-L-15.1.1::Yoyning yo'nalishi strelka bilan"
+  formulas:
+    - {latex: "(u, v) \\ne (v, u):\\quad u \\to v \\text{ yoy } u \\text{ da boshlanib, } v \\text{ da tugaydi}", label: "yoy — tartiblangan juftlik"}
+  components: [M15-IC-01]
+  slides_note: "S08 dagi bir tomonlama liniyalar tarmog'i ma'ruzaning 15.1.4-rasmi; u M15-IC-01 da preset sifatida bor."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [directed_graph, directed_types]
+      prompt: "3-mashq b): $V = \\{1, 2, 3\\}$, yoylar $(1, 2), (2, 1), (2, 3)$. Graf turi qanday?"
+      options:
+        - {text: "oddiy yo'naltirilgan graf", correct: true, value: simple_digraph}
+        - {text: "yo'naltirilgan multigraf", value: directed_multigraph}
+        - {text: "multigraf", value: multigraph}
+        - {text: "aralash graf", value: mixed}
+      check: {kind: gr_options, fn: classify, V: "{1, 2, 3}", E: "(1, 2), (2, 1), (2, 3)", field: type}
+      feedback:
+        correct: "To'g'ri: $(1, 2)$ va $(2, 1)$ — qarama-qarshi yo'nalishdagi ikki xil yoy, karrali emas; sirtmoq ham yo'q."
+        incorrect: "Yoy — tartiblangan juftlik: $(1, 2) \\ne (2, 1)$. Bir xil tartiblangan juftlik ikki marta uchraydimi?"
+    - id: E2
+      level: apply
+      type: true_false
+      requires: [directed_graph]
+      prompt: "Yo'naltirilgan grafda $(u, v)$ va $(v, u)$ yoylari ($u \\ne v$) karrali yoylar hisoblanadi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: karrali yoylar — bir xil yo'nalishdagi, bir xil tartiblangan juftlikka biriktirilgan yoylar. $(u, v)$ va $(v, u)$ esa qarama-qarshi yo'nalishda."
+        incorrect: "Ma'ruzada „bir xil yo'nalishdagi karrali yoylar va qarama-qarshi yo'nalishdagi yoylar” alohida aytilgan."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [directed_types]
+      prompt: "$V = \\{a, b, c\\}$: $(a, b)$, $\\{b, c\\}$, $(c, a)$. Graf turi qanday?"
+      options:
+        - {text: "aralash graf", correct: true, value: mixed}
+        - {text: "oddiy yo'naltirilgan graf", value: simple_digraph}
+        - {text: "oddiy graf", value: simple}
+        - {text: "psevdograf", value: pseudograph}
+      check: {kind: gr_options, fn: classify, V: "{a, b, c}", E: "(a, b), {b, c}, (c, a)", field: type}
+      feedback:
+        correct: "To'g'ri: $(a, b)$ va $(c, a)$ — yoylar, $\\{b, c\\}$ — yo'naltirilmagan qirra. Ikkala turdagi qirralar bor — aralash graf."
+        incorrect: "Qavslarga qarang: $(x, y)$ — yoy, $\\{x, y\\}$ — yo'naltirilmagan qirra."
+  summary: "Yo'naltirilgan grafda (digrafda) har bir yoy tartiblangan juftlikka biriktiriladi: $(u, v)$ yoy $u$ da boshlanib $v$ da tugaydi. Sirtmoq va karrali yoylarsiz digraf — oddiy yo'naltirilgan graf, karrali yoylar bilan — yo'naltirilgan multigraf. Yo'naltirilgan va yo'naltirilmagan qirralarga ega graf — aralash graf."
+
+M15-SEG-05:
+  objective: "15.1.1-jadval bo'yicha graf turlarini umumlashtirish va graf modelini qurishda uchta savolga (yo'nalish, karrali qirralar, sirtmoqlar) javob berish."
+  theory:
+    paragraphs:
+      - "M15-L-15.1.1::15.1.1-jadvalda graflar turlari"
+    blocks: [M15-L-TAB-15.1.1]
+    paragraphs_after:
+      - "M15-L-15.1.1::Eslatma Terminologiya darsliklarda"
+      - "M15-L-15.1.2::Graf modelini qurishda grafning tuzilishi"
+      - "M15-L-15.1.2::Bu savollarga javob modellashtirilayotgan"
+  components: [M15-IC-01]
+  slides_note: "S09 dagi jadval ma'ruzaning 15.1.1-jadvali bilan bir xil; pastdagi uchta savol — 15.1.2-bo'lim."
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [model_questions, graph_terminology]
+      prompt: "1-mashq: kompyuter tarmog'i uchun qaysi turdagi graf modeli kerak, agar ko'rsatilishi kerak bo'lsa…"
+      categories: ["oddiy graf", "multigraf", "psevdograf", "yo'naltirilgan multigraf"]
+      items:
+        - {text: "a) faqat ma'lumot markazlari orasida liniya bor-yo'qligi", answer: "oddiy graf"}
+        - {text: "b) har bir juft markaz orasidagi liniyalar soni", answer: "multigraf"}
+        - {text: "c) liniyalar soni va diagnostika liniyalari (markazni o'zi bilan bog'lovchi)", answer: "psevdograf"}
+        - {text: "d) bir tomonlama liniyalar (bir juft markaz orasida bir nechta bo'lishi mumkin)", answer: "yo'naltirilgan multigraf"}
+      feedback:
+        correct: "To'g'ri: har bir holatda uchta savolga javob beramiz: yo'nalish bormi, karrali qirralar kerakmi, sirtmoqlar kerakmi."
+        incorrect: "Uchta savol: (1) liniyalar bir tomonlamami? (2) bir juft orasida bir nechta liniya bormi? (3) markazni o'zi bilan bog'lovchi liniya bormi? Javoblarni 15.1.1-jadvalga solishtiring."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [model_questions, graph_terminology]
+      prompt: "2-mashq c): aviakompaniyaning har bir reysi, shu jumladan jo'nash va qo'nish aeroporti bir xil bo'lgan aylanma ekskursiya reyslari ham ko'rsatilishi kerak. Qaysi turdagi graf kerak?"
+      options:
+        - {text: "yo'naltirilgan multigraf (karrali yoylar va sirtmoqlar bilan)", correct: true}
+        - {text: "oddiy graf"}
+        - {text: "multigraf (yo'naltirilmagan)"}
+        - {text: "oddiy yo'naltirilgan graf"}
+      feedback:
+        correct: "To'g'ri: reysning yo'nalishi bor, bir yo'nalishda bir nechta reys bo'ladi (karrali yoylar), aylanma reys — sirtmoq. 15.1.1-jadvalda yo'naltirilgan multigrafda ikkalasi ham mumkin."
+        incorrect: "Uchta savolga javob bering: reys yo'nalishga egami? Bir juft aeroport orasida bir nechta reys bormi? Aylanma reys qanday qirra bo'ladi?"
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [graph_terminology]
+      prompt: "15.1.1-jadval bo'yicha aralash grafda karrali qirralar ham, sirtmoqlar ham bo'lishi mumkin."
+      answer: true
+      feedback:
+        correct: "To'g'ri: jadvalning oxirgi qatori: qirralar — ikkalasi ham, karrali — ha, sirtmoq — ha."
+        incorrect: "Jadvalning „Aralash graf” qatoriga qarang."
+  summary: "Graf turi uchta savol bilan aniqlanadi: qirralar yo'naltirilganmi, karrali qirralar bo'lishi mumkinmi, sirtmoqlar bo'lishi mumkinmi (15.1.1-jadval). Terminologiya darsliklarda farq qiladi, shuning uchun qaysi tur nazarda tutilganini har doim aniqlashtirish kerak."
+
+M15-SEG-06:
+  objective: "Ijtimoiy tarmoqlarni (tanishlik, ta'sir, hamkorlik) graf bilan modellashtirish va graf turini asoslash."
+  theory:
+    blocks: [M15-L-EX-15.1-01, M15-L-EX-15.1-02, M15-L-EX-15.1-03]
+  slides_note: "S10 dagi tanishlik va ta'sir graflari ma'ruzaning 15.1.5-rasmi bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [social_graphs]
+      prompt: "S10 dagi ta'sir grafida (Debora → Linda, Debora → Brayan, Debora → Fred, Linda → Brayan, Brayan → Fred, Fred → Yvonne, Brayan ⇄ Yvonne) Brayanga nechta kishi ta'sir qiladi?"
+      answer: 3
+      check: {kind: gr, fn: arcs_to, V: "{Debora, Linda, Brayan, Fred, Yvonne}", E: "(Debora, Linda), (Debora, Brayan), (Debora, Fred), (Linda, Brayan), (Brayan, Fred), (Fred, Yvonne), (Brayan, Yvonne), (Yvonne, Brayan)", v: Brayan}
+      feedback:
+        correct: "To'g'ri: Brayanga Debora, Linda va Yvonne dan yoy keladi — 3 kishi."
+        incorrect: "„a b ga ta'sir qiladi” — $a \\to b$ yoy. Brayanda tugaydigan yoylarni sanang (⇄ ikki yoy)."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [social_graphs]
+      prompt: "3-misol: hamkorlik grafi (birga maqola yozgan tadqiqotchilar qirra bilan bog'langan) qanday graf?"
+      options:
+        - {text: "oddiy graf: hamkorlik ikki tomonlama, o'zi bilan hamkorlik va takror qirralar yo'q", correct: true}
+        - {text: "oddiy yo'naltirilgan graf"}
+        - {text: "multigraf, chunki ikki kishi bir nechta maqola yozishi mumkin"}
+        - {text: "psevdograf"}
+      feedback:
+        correct: "To'g'ri: modelda faqat „birga ishlagan-ishlamagan” muhim, shuning uchun bitta yo'naltirilmagan qirra yetarli."
+        incorrect: "3-misolda qirra faqat „ikki kishi birga ishlaganini” bildiradi. Yo'nalish, karralilik, sirtmoq kerakmi?"
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [social_graphs, model_questions]
+      prompt: "Ijtimoiy tarmoqda „$a$ foydalanuvchi $b$ ga obuna bo'lgan” munosabatining grafi qanday bo'ladi (o'ziga obuna bo'lish va takroriy obuna yo'q)?"
+      options:
+        - {text: "oddiy yo'naltirilgan graf", correct: true}
+        - {text: "oddiy graf"}
+        - {text: "multigraf"}
+        - {text: "aralash graf"}
+      feedback:
+        correct: "To'g'ri: obuna bir tomonlama ($a \\to b$ bo'lishi $b \\to a$ ni bildirmaydi), sirtmoq va karrali yoylar yo'q — xuddi 2-misoldagi ta'sir grafi kabi."
+        incorrect: "Obuna simmetrikmi? $a$ obuna bo'lsa, $b$ ham albatta obuna bo'ladimi?"
+  summary: "Tanishlik va hamkorlik graflari — oddiy graflar (munosabat ikki tomonlama), ta'sir grafi — oddiy yo'naltirilgan graf ($a$ $b$ ga ta'sir qilsa $a \\to b$). Gollivud grafida 2,9 milliondan ortiq uch bor."
+
+M15-SEG-07:
+  objective: "Qo'ng'iroqlar, veb va iqtiboslar graflarini qurish va ularning turini tushuntirish."
+  theory:
+    blocks: [M15-L-EX-15.1-04, M15-L-EX-15.1-05, M15-L-EX-15.1-06]
+  slides_note: "S11 dagi qo'ng'iroqlar grafi ma'ruzaning 15.1.6-rasmi; veb va iqtiboslar graflari 5- va 6-misollar."
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [communication_graphs]
+      prompt: "4-misol: nega qo'ng'iroqlar grafi yo'naltirilgan multigraf?"
+      options:
+        - {text: "qo'ng'iroqning kimdan kimga qilingani muhim va bir raqamdan ikkinchisiga bir necha marta qo'ng'iroq qilish mumkin", correct: true}
+        - {text: "telefon raqamlari juda ko'p"}
+        - {text: "har bir raqam o'ziga qo'ng'iroq qiladi"}
+        - {text: "qo'ng'iroqlar ikki tomonlama, shuning uchun yo'nalish yo'q"}
+      feedback:
+        correct: "To'g'ri: yo'nalish (kim qo'ng'iroq qilgan) va karralilik (necha marta) — yo'naltirilgan multigraf."
+        incorrect: "Uchta savolga javob bering: qo'ng'iroq yo'nalishga egami? Bir juft raqam orasida bir nechta qo'ng'iroq bo'ladimi?"
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [communication_graphs, model_questions]
+      prompt: "4-misol: agar faqat ikki raqam orasida umuman qo'ng'iroq bo'lgan-bo'lmaganligi muhim bo'lsa (kim kimga — muhim emas), qanday graf yetarli?"
+      options:
+        - {text: "oddiy (yo'naltirilmagan) graf", correct: true}
+        - {text: "yo'naltirilgan multigraf"}
+        - {text: "psevdograf"}
+        - {text: "aralash graf"}
+      feedback:
+        correct: "To'g'ri: yo'nalish va soni muhim bo'lmasa, har bir juft orasida bitta yo'naltirilmagan qirra yetarli."
+        incorrect: "Yo'nalish ham, soni ham muhim emas — qaysi turdagi graf qoladi?"
+    - id: E3
+      level: apply
+      type: true_false
+      requires: [communication_graphs]
+      prompt: "6-misol: iqtiboslar grafida sirtmoq va karrali yoylar yo'q, shuning uchun u oddiy yo'naltirilgan graf."
+      answer: true
+      feedback:
+        correct: "To'g'ri: maqola o'ziga iqtibos keltirmaydi (sirtmoq yo'q) va bir maqolaga bir marta havola qilinadi (karrali yoy yo'q)."
+        incorrect: "6-misolni qayta o'qing: maqola o'ziga iqtibos keltiradimi? Bir maqolaga necha marta havola qilinadi?"
+  summary: "Qo'ng'iroqlar grafi — yo'naltirilgan multigraf (har bir qo'ng'iroq — yoy). Veb grafida sahifa $a$ da $b$ ga havola bo'lsa $a \\to b$ yoy; iqtiboslar grafida maqola $a$ maqola $b$ ga iqtibos keltirsa $a \\to b$ yoy — bu oddiy yo'naltirilgan graf."
+
+M15-SEG-08:
+  objective: "Modul bog'liqlik va ustuvorlik graflarini qurish; ustuvorlik grafidan qaysi operatorlar oldin bajarilishi shartligini va qaysilarini parallel bajarish mumkinligini aniqlash."
+  theory:
+    blocks: [M15-L-EX-15.1-07, M15-L-EX-15.1-08]
+  formulas:
+    - {latex: "S_j \\to S_i \\iff S_j \\text{ operator } S_i \\text{ dan oldin bajarilishi shart}", label: "ustuvorlik grafi"}
+  components: [M15-IC-02]
+  slides_note: "S12 dagi dastur va ustuvorlik grafi ma'ruzaning 8-misoli va 15.1.7-rasmi bilan bir xil (rasmda „oldin bajarilishi shart” bo'lgan barcha juftliklar yoy bilan ko'rsatilgan)."
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [precedence_graph]
+      prompt: "6-mashq: 8-misoldagi dasturda ($S_1: a := 0$; $S_2: b := 1$; $S_3: c := a + 1$; $S_4: d := b + a$; $S_5: e := d + 1$; $S_6: e := c + d$) qaysi operatorlar $S_4$ dan oldin bajarilishi shart? (masalan: {S1, S3})"
+      answer: "{S1, S2}"
+      check: {kind: gr, fn: prec, P: "S1: a := 0; S2: b := 1; S3: c := a + 1; S4: d := b + a; S5: e := d + 1; S6: e := c + d", s: S4}
+      feedback:
+        correct: "To'g'ri: $S_4$ uchun $a$ ($S_1$ da) va $b$ ($S_2$ da) qiymatlari kerak. $S_1$ va $S_2$ bir-biriga bog'liq emas — ular parallel bajarilishi mumkin."
+        incorrect: "$S_4: d := b + a$ qaysi o'zgaruvchilarni o'qiydi va ularning qiymatini qaysi operatorlar beradi?"
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [precedence_graph]
+      prompt: "Dastur: $S_1: x := 2$; $S_2: y := x + 1$; $S_3: z := 5$; $S_4: w := y \\cdot z$; $S_5: v := x + w$. Bog'liq bo'lmagan operatorlar bir vaqtda (parallel) bajarilsa, dastur kamida nechta bosqichda bajariladi?"
+      answer: 4
+      check: {kind: gr, fn: prec, P: "S1: x := 2; S2: y := x + 1; S3: z := 5; S4: w := y * z; S5: v := x + w", field: steps}
+      feedback:
+        correct: "To'g'ri: 1-bosqich: $S_1, S_3$; 2-bosqich: $S_2$; 3-bosqich: $S_4$; 4-bosqich: $S_5$. Eng uzun bog'liqlik zanjiri $S_1 \\to S_2 \\to S_4 \\to S_5$."
+        incorrect: "Ustuvorlik grafida eng uzun yo'nalgan zanjirni toping: har bir bosqichda faqat oldingi bosqichlarga bog'liq operatorlar bajariladi."
+    - id: E3
+      level: apply
+      type: set_input
+      requires: [precedence_graph]
+      prompt: "Xuddi shu dasturda qaysi operatorlar $S_5$ dan oldin bajarilishi shart? (masalan: {S1, S2})"
+      answer: "{S1, S2, S3, S4}"
+      check: {kind: gr, fn: prec, P: "S1: x := 2; S2: y := x + 1; S3: z := 5; S4: w := y * z; S5: v := x + w", s: S5}
+      feedback:
+        correct: "To'g'ri: $S_5$ ga $x$ ($S_1$) va $w$ ($S_4$) kerak; $S_4$ esa $S_2$ va $S_3$ ga, $S_2$ — $S_1$ ga bog'liq."
+        incorrect: "Bevosita bog'liqliklardan boshlang va ularning bog'liqliklarini ham qo'shing (zanjir bo'ylab)."
+  summary: "Ustuvorlik grafida har bir operator — uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo'lsa, $S_j \\to S_i$ yoy. Bog'liq bo'lmagan operatorlarni parallel bajarish mumkin; ko'p yadroli protsessorlar shunday graf yordamida dasturni parallellashtiradi. Modul bog'liqlik grafida $b$ modul $a$ ga bog'liq bo'lsa $a \\to b$ yoy."
+
+M15-SEG-09:
+  objective: "Transport, biologik tarmoqlar va turnirlarni graf bilan modellashtirish; aylanma turnirdagi o'yinlar sonini topish."
+  theory:
+    blocks: [M15-L-EX-15.1-09, M15-L-EX-15.1-10, M15-L-EX-15.1-11, M15-L-EX-15.1-12, M15-L-EX-15.1-13, M15-L-EX-15.1-14]
+  formulas:
+    - {latex: "\\binom n2 = \\frac{n(n-1)}{2}", label: "aylanma turnirdagi o'yinlar (yoylar) soni; n uchli oddiy grafdagi qirralar soni ko'pi bilan"}
+  slides_note: "S13 — 9–14-misollarning qisqacha bayoni."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [tournament_graph]
+      prompt: "5-mashq: 10 jamoali aylanma turnirda nechta o'yin bo'ladi?"
+      answer: 45
+      check: {kind: gr, fn: pairs, n: 10}
+      feedback:
+        correct: "To'g'ri: har bir juft jamoa bir marta o'ynaydi: $\\binom{10}{2} = \\frac{10 \\cdot 9}{2} = 45$."
+        incorrect: "Har bir jamoa qolgan 9 jamoa bilan o'ynaydi, lekin har bir o'yin ikki marta sanaladi."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [transport_bio_graphs]
+      prompt: "10-misol: bir tomonlama va ikki tomonlama yo'llari bo'lgan shahar yo'l tarmog'i qanday graf?"
+      options:
+        - {text: "aralash graf", correct: true}
+        - {text: "oddiy graf"}
+        - {text: "oddiy yo'naltirilgan graf"}
+        - {text: "multigraf"}
+      feedback:
+        correct: "To'g'ri: bir tomonlama yo'l — yoy, ikki tomonlama yo'l — yo'naltirilmagan qirra. Ikkala tur birga — aralash graf."
+        incorrect: "Bir tomonlama va ikki tomonlama yo'llar qanday qirralar bilan ifodalanadi?"
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [tournament_graph]
+      prompt: "Aylanma turnirda jami 66 ta o'yin o'ynaldi. Turnirda nechta jamoa qatnashgan?"
+      answer: 12
+      feedback:
+        correct: "To'g'ri: $\\frac{n(n-1)}{2} = 66 \\Rightarrow n(n-1) = 132 = 12 \\cdot 11$, demak $n = 12$."
+        incorrect: "$\\frac{n(n-1)}{2} = 66$ tenglamani yeching: ketma-ket ikki sonning ko'paytmasi 132."
+  summary: "Aviareyslar — yo'naltirilgan multigraf, yo'l tarmog'i — aralash graf, uya grafi va oqsillar grafi — oddiy graflar. Aylanma turnirda har juft jamoa orasida aynan bitta yoy (g'olibdan mag'lubga) bor, o'yinlar soni $n(n-1)/2$. „Yutqazgan chiqadi” turniri — ildizi g'olib bo'lgan daraxt."
+
+M15-SEG-10:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: graf turlari, oddiy grafdagi qirralar soni, turnirlar, ustuvorlik va qo'ng'iroqlar graflari (faqat video)."
+
+M15-SEG-11:
+  objective: "Daraxt va o'rmonni ta'riflash, berilgan grafning daraxt yoki o'rmon ekanini tekshirish."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.1::Bog'langan, oddiy sikllarga ega bo'lmagan graf daraxt"
+    blocks: [M15-L-DEF-15.2-01]
+    paragraphs_after:
+      - "M15-L-15.2.1::Daraxtda oddiy sikl bo'lmagani uchun"
+      - "M15-L-15.2.1::Bog'lanmagan, lekin oddiy sikllarga"
+  worked_example: M15-L-EX-15.2-01
+  components: [M15-IC-03]
+  slides_note: "S17 dagi $G_1$–$G_4$ graflari ma'ruzaning 1-misoli va 15.2.2-rasmi bilan bir xil; ular M15-IC-03 da preset sifatida chiziladi."
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [tree_def, forest]
+      prompt: "Qaysi graflar daraxt?"
+      categories: ["daraxt", "daraxt emas"]
+      items:
+        - {text: "$V = \\{1, \\dots, 5\\}$: $\\{1, 2\\}, \\{2, 3\\}, \\{2, 4\\}, \\{4, 5\\}$", V: "1..5", E: "{1, 2}, {2, 3}, {2, 4}, {4, 5}", answer: "daraxt"}
+        - {text: "$V = \\{1, \\dots, 5\\}$: $\\{1, 2\\}, \\{2, 3\\}, \\{3, 1\\}, \\{4, 5\\}$", V: "1..5", E: "{1, 2}, {2, 3}, {3, 1}, {4, 5}", answer: "daraxt emas"}
+        - {text: "$V = \\{1, \\dots, 5\\}$: $\\{1, 2\\}, \\{3, 4\\}, \\{4, 5\\}$", V: "1..5", E: "{1, 2}, {3, 4}, {4, 5}", answer: "daraxt emas"}
+        - {text: "$V = \\{1, \\dots, 5\\}$: $\\{1, 2\\}, \\{1, 3\\}, \\{1, 4\\}, \\{1, 5\\}$", V: "1..5", E: "{1, 2}, {1, 3}, {1, 4}, {1, 5}", answer: "daraxt"}
+      check: {kind: gr_items, fn: tree, field: tree}
+      feedback:
+        correct: "To'g'ri: ikkinchisida $1, 2, 3, 1$ sikl bor; uchinchisi sikllarsiz, lekin bog'lanmagan — o'rmon (ikki daraxt)."
+        incorrect: "Ikki shartni tekshiring: graf bog'langanmi (istalgan uchdan istalganiga yetish mumkinmi) va oddiy sikl yo'qmi (M15-IC-03 da kiritib ko'ring)."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [tree_def]
+      prompt: "Nega har qanday daraxt oddiy graf?"
+      options:
+        - {text: "sirtmoq va karrali qirra sikl hosil qiladi, daraxtda esa sikl yo'q", correct: true}
+        - {text: "daraxtda qirralar soni uchlar sonidan kam"}
+        - {text: "daraxt har doim yo'naltirilgan"}
+        - {text: "daraxtda faqat bitta barg bor"}
+      feedback:
+        correct: "To'g'ri: $\\{u, u\\}$ sirtmoq — uzunligi 1 bo'lgan sikl, ikki karrali qirra — $u, v, u$ sikl."
+        incorrect: "Sirtmoq yoki ikki karrali qirra bo'lsa, grafda qanday yopiq yo'l paydo bo'ladi?"
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [forest]
+      prompt: "Oddiy sikllarga ega bo'lmagan har qanday yo'naltirilmagan graf daraxt bo'ladi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: bog'lanish sharti ham kerak. Sikllarsiz, lekin bog'lanmagan graf — o'rmon (masalan, 15.2.2-rasmdagi $G_4$)."
+        incorrect: "Daraxt ta'rifida ikki shart bor. Sikllarsiz, lekin ikki bo'lakdan iborat graf-chi?"
+  summary: "Daraxt — bog'langan, oddiy sikllarga ega bo'lmagan yo'naltirilmagan graf; unda karrali qirralar va sirtmoqlar yo'q, demak u oddiy graf. Sikllarsiz, lekin bog'lanmagan graf — o'rmon; uning har bir komponenti daraxt."
+
+M15-SEG-12:
+  objective: "Daraxt ⇔ istalgan ikki uch orasida yagona oddiy yo'l (1-teorema) ekanini tushunish va qo'llash."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.1::Daraxtlar ko'pincha"
+      - "M15-L-15.2.1::1-TEOREMA"
+    paragraphs_more:
+      - "M15-L-15.2.1::Isbot: Avval $T$ daraxt"
+      - "M15-L-15.2.1::Endi $T$ ning istalgan ikki uchi"
+  components: [M15-IC-03]
+  slides_note: "S18 dagi isbot sxemasi ma'ruzadagi 1-teorema isbotining qisqartmasi; „minimal bog'langan graf” izohi slayd asosida."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [tree_unique_path]
+      prompt: "$V = \\{1, \\dots, 5\\}$, qirralar $\\{1, 2\\}, \\{2, 3\\}, \\{3, 4\\}, \\{4, 1\\}, \\{3, 5\\}$. 1 dan 5 ga nechta oddiy yo'l bor?"
+      answer: 2
+      check: {kind: gr, fn: paths, V: "1..5", E: "{1, 2}, {2, 3}, {3, 4}, {4, 1}, {3, 5}", u: 1, v: 5}
+      feedback:
+        correct: "To'g'ri: $1, 2, 3, 5$ va $1, 4, 3, 5$. Yo'l yagona emas — demak, graf daraxt emas (unda $1, 2, 3, 4, 1$ sikl bor)."
+        incorrect: "1 dan 3 ga ikki tomondan borish mumkin. Har bir yo'lda uchlar takrorlanmasin."
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [tree_unique_path]
+      prompt: "Grafning ikki uchi orasida ikki xil oddiy yo'l bo'lsa, grafda oddiy sikl bor."
+      answer: true
+      feedback:
+        correct: "To'g'ri: birinchi yo'l bo'ylab borib, ikkinchisining teskarisi bo'ylab qaytsak, yopiq yo'l hosil bo'ladi; undan oddiy sikl ajratiladi (1-teorema isboti)."
+        incorrect: "1-teorema isbotining birinchi qismini qayta o'qing."
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [tree_unique_path]
+      prompt: "S18: daraxtga yangi qirra (ikki mavjud uch orasida) qo'shilsa nima bo'ladi?"
+      options:
+        - {text: "sikl paydo bo'ladi: bu ikki uch orasida endi ikkita yo'l bor", correct: true}
+        - {text: "graf bog'lanmagan bo'lib qoladi"}
+        - {text: "graf yana daraxt bo'lib qoladi"}
+        - {text: "barglar soni ikki baravar oshadi"}
+      feedback:
+        correct: "To'g'ri: daraxtdagi yagona yo'l va yangi qirra birgalikda sikl hosil qiladi. Daraxt — „minimal bog'langan” va „maksimal sikllarsiz” graf."
+        incorrect: "Yangi qirraning oxirlari orasida daraxtda allaqachon yo'l bor. Yangi qirra bilan ular nima hosil qiladi?"
+  summary: "Yo'naltirilmagan graf daraxt bo'lishi uchun istalgan ikki uchi orasida yagona oddiy yo'l bo'lishi zarur va yetarli (1-teorema). Daraxtdan istalgan qirrani olib tashlasak bog'lanish yo'qoladi, istalgan qirrani qo'shsak sikl paydo bo'ladi."
+
+M15-SEG-13:
+  objective: "Ildizli daraxtni ta'riflash va bir daraxtda ildizni turlicha tanlab turli ildizli daraxtlar hosil bo'lishini tushunish."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.2::Ko'p qo'llanilishlarda daraxtning bir uchi"
+    blocks: [M15-L-DEF-15.2-02]
+    paragraphs_after:
+      - "M15-L-15.2.2::Bir daraxtda ildizni turlicha tanlab"
+  components: [M15-IC-04]
+  slides_note: "S19 dagi $T$ daraxt va ildizi $a$ hamda $c$ bo'lgan ildizli daraxtlar ma'ruzaning 15.2.3-rasmi; M15-IC-04 da ikkalasi preset sifatida bor."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [rooted_tree_def]
+      prompt: "15.2.3-rasmdagi $T$ daraxt: qirralar $\\{a, b\\}, \\{a, c\\}, \\{a, d\\}, \\{c, e\\}$. Ildiz sifatida $d$ tanlansa, hosil bo'lgan ildizli daraxtning balandligi (ildizdan eng uzoq uchgacha yo'l uzunligi) qancha?"
+      answer: 3
+      check: {kind: gr, fn: rtree, V: "{a, b, c, d, e}", E: "{a, b}, {a, c}, {a, d}, {c, e}", root: d, field: height}
+      feedback:
+        correct: "To'g'ri: $d \\to a \\to c \\to e$ — uzunligi 3. Ildiz $a$ yoki $c$ bo'lganda balandlik 2 edi: ildiz tanlovi daraxt shaklini o'zgartiradi."
+        incorrect: "$d$ ni yuqoriga qo'ying va qirralarni undan uzoqlashuvchi qilib yo'naltiring. Eng uzun yo'l qaysi uchgacha?"
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [rooted_tree_def]
+      prompt: "Xuddi shu $T$ da ildiz sifatida $e$ tanlansa, qaysi uchlar farzandsiz (barg) bo'ladi? (masalan: {a, b})"
+      answer: "{b, d}"
+      check: {kind: gr, fn: rtree, V: "{a, b, c, d, e}", E: "{a, b}, {a, c}, {a, d}, {c, e}", root: e, field: leaves}
+      feedback:
+        correct: "To'g'ri: $e \\to c \\to a$, $a$ ning farzandlari $b$ va $d$; ular barglar."
+        incorrect: "Ildiz $e$ dan boshlab har bir uchning farzandlarini yozing: $e$ ning farzandi $c$, $c$ niki $a$, …"
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [rooted_tree_def]
+      prompt: "Daraxtning istalgan uchini ildiz qilib tanlash mumkin, va har bir qirrani ildizdan uzoqlashuvchi yo'nalishda yagona usulda yo'naltirish mumkin."
+      answer: true
+      feedback:
+        correct: "To'g'ri: daraxtda ildizdan har bir uchga yagona yo'l bor (1-teorema), shuning uchun yo'nalish bir qiymatli aniqlanadi."
+        incorrect: "Ildizdan har bir uchga nechta yo'l bor (1-teorema)?"
+  summary: "Ildizli daraxt — bir uchi ildiz deb ajratilgan va qirralari ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt. Bir daraxtda ildizni turlicha tanlab turli ildizli daraxtlar olinadi. Chizmada ildiz eng yuqorida, strelkalar odatda tushirib qoldiriladi."
+
+M15-SEG-14:
+  objective: "Ildizli daraxtda ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch va qism-daraxtni topish."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.2::TERMINOLOGIYA."
+      - "M15-L-15.2.2::- $v$ ning ota-onasi"
+      - "M15-L-15.2.2::- Ota-onasi bir xil uchlar"
+      - "M15-L-15.2.2::- $v$ ning ajdodlari"
+      - "M15-L-15.2.2::- Farzandi yo'q uch"
+      - "M15-L-15.2.2::- $a$ uchli qism-daraxt"
+  worked_example: M15-L-EX-15.2-02
+  components: [M15-IC-04]
+  slides_note: "S20 dagi daraxt va javoblar ma'ruzaning 2-misoli va 15.2.4-rasmi bilan bir xil; daraxt M15-IC-04 da „15.2.4-rasm” preseti sifatida chiziladi."
+  exercises:
+    - id: E1
+      level: apply
+      type: set_input
+      requires: [tree_terminology]
+      prompt: "2-mashq g): 15.2.4-rasmdagi daraxtda ($a$: $b, f, g$; $b$: $c$; $c$: $d, e$; $g$: $h, i, j$; $h$: $k$; $j$: $l, m$) $m$ ning ajdodlarini yozing (masalan: {a, b})."
+      answer: "{a, g, j}"
+      check: {kind: gr, fn: rel, T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", v: m, what: ancestors}
+      feedback:
+        correct: "To'g'ri: ildizdan $m$ gacha yo'l $a, g, j, m$; $m$ ning o'zidan tashqari uchlari — ajdodlar."
+        incorrect: "Ildiz $a$ dan $m$ gacha yagona yo'lni toping; $m$ ning o'zi ajdod emas, ildiz esa ajdod."
+    - id: E2
+      level: apply
+      type: set_input
+      requires: [tree_terminology]
+      prompt: "2-mashq d): xuddi shu daraxtda $j$ ning farzandlarini yozing."
+      answer: "{l, m}"
+      check: {kind: gr, fn: rel, T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", v: j, what: children}
+      feedback:
+        correct: "To'g'ri: $j \\to l$ va $j \\to m$ qirralar bor."
+        incorrect: "$j$ dan pastga tushuvchi qirralarni toping."
+    - id: E3
+      level: solve
+      type: mcq
+      requires: [tree_terminology]
+      prompt: "2-mashq f): xuddi shu daraxtda $k$ ning aka-ukalari kimlar?"
+      options:
+        - {text: "yo'q: $k$ — $h$ ning yagona farzandi", correct: true, value: "∅"}
+        - {text: "$l$ va $m$", value: "{l, m}"}
+        - {text: "$i$ va $j$", value: "{i, j}"}
+        - {text: "$d$ va $e$", value: "{d, e}"}
+      check: {kind: gr_options, fn: rel, T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", v: k, what: siblings}
+      feedback:
+        correct: "To'g'ri: aka-ukalar — ota-onasi bir xil uchlar; $k$ ning ota-onasi $h$, uning boshqa farzandi yo'q. $l, m$ — bir darajadagi uchlar, lekin ota-onasi boshqa ($j$)."
+        incorrect: "Aka-ukalar bir darajada turgan uchlar emas, balki ota-onasi bir xil uchlar. $k$ ning ota-onasi kim va uning yana farzandi bormi?"
+  summary: "Ildizli daraxtda $u \\to v$ qirra bo'lsa, $u$ — $v$ ning ota-onasi, $v$ — $u$ ning farzandi; ota-onasi bir xil uchlar — aka-ukalar. $v$ ning ajdodlari — ildizdan $v$ gacha yo'ldagi ($v$ dan tashqari) uchlar, avlodlari — $v$ ajdod bo'lgan uchlar. Farzandsiz uch — barg, farzandi bor uch — ichki uch; uch va uning barcha avlodlari — qism-daraxt."
+
+M15-SEG-15:
+  objective: "m-ar, to'la m-ar va binar daraxtlarni ajratish; tartiblangan daraxtda chap va o'ng farzand tushunchalarini bilish."
+  theory:
+    blocks: [M15-L-DEF-15.2-03]
+    paragraphs_after:
+      - "M15-L-15.2.2::Tartiblangan ildizli daraxtda"
+  worked_example: M15-L-EX-15.2-03
+  components: [M15-IC-04]
+  slides_note: "S21 dagi $T_1$, $T_2$, $T_4$ daraxtlari ma'ruzaning 3-misoli va 15.2.5-rasmidan; M15-IC-04 da $T_1$–$T_4$ preset sifatida bor."
+  exercises:
+    - id: E1
+      level: identify
+      type: multi
+      requires: [mary_tree]
+      prompt: "Qaysi ildizli daraxtlar to'la binar daraxt? (ildiz — $r$, yozuv „ota-ona: farzandlar”)"
+      options:
+        - {text: "$r$: $a, b$; $a$: $c, d$; $b$: $e, f$", correct: true, T: "r: a b; a: c d; b: e f", value: 2}
+        - {text: "$r$: $a, b$; $a$: $c$", T: "r: a b; a: c", value: 2}
+        - {text: "$r$: $a, b, c$", T: "r: a b c", value: 2}
+        - {text: "$r$: $a, b$; $b$: $c, d$; $d$: $e, f$", correct: true, T: "r: a b; b: c d; d: e f", value: 2}
+      check: {kind: gr_options, fn: rtree, field: full_m, per_option: true}
+      feedback:
+        correct: "To'g'ri: birinchi va to'rtinchisida har bir ichki uchning aynan 2 farzandi bor. Ikkinchisida $a$ ning bitta farzandi (binar, lekin to'la emas), uchinchisi — to'la 3-ar."
+        incorrect: "To'la binar: HAR BIR ichki uchning AYNAN 2 farzandi bor. Har bir ichki uchni tekshiring."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [mary_tree]
+      prompt: "$r$: $a, b, c, d$; $a$: $e, f$; $d$: $g, h, i$. Bu daraxt $m$-ar daraxt bo'ladigan eng kichik $m$ qaysi?"
+      answer: 4
+      check: {kind: gr, fn: rtree, T: "r: a b c d; a: e f; d: g h i", field: m_min}
+      feedback:
+        correct: "To'g'ri: ichki uchlardagi farzandlar soni 4, 2, 3; eng kattasi 4. Daraxt to'la emas."
+        incorrect: "$m$-ar: har bir ichki uchning KO'PI BILAN $m$ ta farzandi bor. Eng ko'p farzandli uchni toping."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [mary_tree]
+      prompt: "Binar daraxtda har bir ichki uchning aynan ikkita farzandi bor."
+      answer: false
+      feedback:
+        correct: "To'g'ri: binar daraxtda ko'pi bilan 2 ta farzand; aynan 2 ta bo'lsa — to'la binar daraxt."
+        incorrect: "3-ta'rif: „ko'pi bilan $m$ ta” — $m$-ar, „aynan $m$ ta” — to'la $m$-ar."
+  summary: "Har bir ichki uchi ko'pi bilan $m$ ta farzandga ega ildizli daraxt — $m$-ar daraxt, aynan $m$ ta farzandga ega bo'lsa — to'la $m$-ar daraxt; $m = 2$ — binar daraxt. Tartiblangan daraxtda farzandlar chapdan o'ngga tartiblangan: binar daraxtda chap va o'ng farzand, chap va o'ng qism-daraxtlar."
+
+M15-SEG-16:
+  objective: "Daraxtlarni model sifatida qo'llash: to'yingan uglevodorodlar, tashkilot tuzilmasi, fayl tizimi, parallel protsessorlar."
+  theory:
+    blocks: [M15-L-EX-15.2-04, M15-L-EX-15.2-05, M15-L-EX-15.2-06, M15-L-EX-15.2-07]
+    paragraphs_more:
+      - "M15-L-15.2.3::Artur Keli savdogar oilasida"
+  formulas:
+    - {latex: "C_nH_{2n+2}:\\quad 3n + 2 \\text{ ta uch},\\quad \\frac{4n + (2n + 2)}{2} = 3n + 1 \\text{ ta qirra}", label: "to'yingan uglevodorod grafi — daraxt"}
+  slides_note: "S22 — 4–7-misollar va Artur Keli haqidagi qisqa ma'lumot (slayddagi portret fayli yuklanmagan — math_notes GAP)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [tree_models]
+      prompt: "Pentan $C_5H_{12}$ molekulasining grafida nechta uch (atom) bor?"
+      answer: 17
+      check: {kind: num_value, expr: "3*5 + 2"}
+      feedback:
+        correct: "To'g'ri: 5 ta uglerod va 12 ta vodorod: $3 \\cdot 5 + 2 = 17$."
+        incorrect: "$C_nH_{2n+2}$ da $n + (2n + 2) = 3n + 2$ ta atom. $n = 5$ ni qo'ying."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [tree_models]
+      prompt: "Geksan $C_6H_{14}$ molekulasining grafida nechta qirra (kimyoviy bog') bor?"
+      answer: 19
+      check: {kind: num_value, expr: "(4*6 + 14)/2"}
+      feedback:
+        correct: "To'g'ri: darajalar yig'indisi $4 \\cdot 6 + 1 \\cdot 14 = 38$, har bir qirra ikki marta sanaladi: $38/2 = 19 = 3 \\cdot 6 + 1$. Uchlar 20 ta — qirralar bittaga kam, demak bu daraxt."
+        incorrect: "Har bir uglerod 4 ta, har bir vodorod 1 ta qo'shni bilan bog'langan; har bir bog' ikki atomda sanaladi."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [tree_models]
+      prompt: "6-misol: fayl tizimi daraxtida barglar nima?"
+      options:
+        - {text: "fayllar yoki bo'sh kataloglar", correct: true}
+        - {text: "faqat ildiz katalog /"}
+        - {text: "ichida fayl bor kataloglar"}
+        - {text: "barcha kataloglar"}
+      feedback:
+        correct: "To'g'ri: barg — farzandsiz uch: fayl yoki ichida hech narsa yo'q katalog. Ichki uchlar — ichida nimadir bor kataloglar."
+        incorrect: "Barg — farzandi yo'q uch. Fayl tizimida nimaning „ichida” hech narsa yo'q?"
+  summary: "$C_nH_{2n+2}$ molekulasi grafida $3n + 2$ uch va $3n + 1$ qirra bor — bu daraxt; $n = 4$ da ikki izomer (butan va izobutan). Tashkilot tuzilmasi va fayl tizimi — ildizli daraxtlar; $2^k - 1$ ta protsessor to'la binar daraxt ko'rinishida ulanadi. Artur Keli daraxtlarni 1857-yilda izomerlarni sanashda qo'llagan."
+
+M15-SEG-17:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: daraxt va o'rmondagi qirralar soni, ildizli daraxt terminologiyasi, balandlik, m-ar daraxt (faqat video)."
+
+M15-SEG-18:
+  objective: "n uchli daraxtda n − 1 qirra borligini (2-teorema) va to'la m-ar daraxtda n = mi + 1 ni (3-teorema) qo'llash."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.4::2-TEOREMA"
+      - "M15-L-15.2.4::Eslatma Teskari tasdiq ham"
+      - "M15-L-15.2.4::3-TEOREMA"
+      - "M15-L-15.2.4::Isbot: Ildizdan tashqari har bir uch"
+    paragraphs_more:
+      - "M15-L-15.2.4::Isbot: $n$ bo'yicha matematik induksiya"
+  formulas:
+    - {latex: "|E| = n - 1 \\quad(\\text{daraxt}),\\qquad |E| = n - k \\quad(k \\text{ ta komponentli o'rmon})", label: "daraxt va o'rmondagi qirralar soni"}
+    - {latex: "n = mi + 1", label: "to'la m-ar daraxt (i — ichki uchlar soni)"}
+  components: [M15-IC-03]
+  slides_note: "S26 dagi 2- va 3-teoremalar isbotlari ma'ruzadagi isbotlarning qisqartmasi."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [tree_edges]
+      prompt: "6-mashq a): 10 000 ta uchli daraxtda nechta qirra bor?"
+      answer: 9999
+      check: {kind: num_value, expr: "10000 - 1"}
+      feedback:
+        correct: "To'g'ri: 2-teorema: $n - 1 = 9999$."
+        incorrect: "2-teorema: $n$ uchli daraxtda nechta qirra bor?"
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [tree_edges, forest]
+      prompt: "12 ta uchli o'rmon 3 ta daraxtdan (komponentdan) iborat. O'rmonda nechta qirra bor?"
+      answer: 9
+      check: {kind: num_value, expr: "12 - 3"}
+      feedback:
+        correct: "To'g'ri: har bir komponent — daraxt: $(n_1 - 1) + (n_2 - 1) + (n_3 - 1) = 12 - 3 = 9$."
+        incorrect: "2-teoremani har bir daraxtga alohida qo'llang va yig'ing. Har bir komponent bitta „$-1$” beradi."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [tree_edges]
+      prompt: "1-mashq: qaysi graf albatta daraxt?"
+      options:
+        - {text: "4 uchli, 3 qirrali, bog'langan graf", correct: true}
+        - {text: "5 uchli, 5 qirrali graf"}
+        - {text: "6 uchli, 4 qirrali, sikllarsiz graf"}
+        - {text: "6 uchli, 5 qirrali graf (bog'lanishi noma'lum)"}
+      feedback:
+        correct: "To'g'ri: $n$ uchli bog'langan grafda $n - 1$ qirra bo'lsa, u daraxt (2-teoremadan keyingi eslatma). 5 uch, 5 qirra — daraxtda 4 qirra bo'lishi kerak; 6 uch, 4 qirra, sikllarsiz — 2 komponentli o'rmon; 6 uch, 5 qirra — bog'lanmagan bo'lsa sikl bor."
+        incorrect: "Daraxtda aynan $n - 1$ qirra bor, va aksincha: bog'langan (yoki sikllarsiz) grafda $n - 1$ qirra bo'lsa, u daraxt."
+    - id: E4
+      level: apply
+      type: numeric
+      requires: [full_mary_count]
+      prompt: "7 ta ichki uchli to'la 3-ar daraxtda nechta uch bor?"
+      answer: 22
+      check: {kind: gr, fn: mary, m: 3, i: 7, field: n}
+      feedback:
+        correct: "To'g'ri: 3-teorema: $n = mi + 1 = 3 \\cdot 7 + 1 = 22$."
+        incorrect: "Ildizdan boshqa har bir uch — biror ichki uchning farzandi; har bir ichki uchda 3 farzand."
+  summary: "$n$ uchli daraxtda aynan $n - 1$ qirra bor (2-teorema, induksiya bilan); aksincha, $n - 1$ qirrali bog'langan (yoki sikllarsiz) $n$ uchli graf — daraxt. $k$ komponentli o'rmonda $n - k$ qirra. $i$ ta ichki uchli to'la $m$-ar daraxtda $n = mi + 1$ uch (3-teorema)."
+
+M15-SEG-19:
+  objective: "To'la m-ar daraxtda n, i, l dan biri berilganda qolgan ikkitasini topish (4-teorema) va bunday daraxt mavjudligini tekshirish."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.4::$n$ ta uchli to'la $m$-ar daraxtda barglar soni"
+      - "M15-L-15.2.4::4-TEOREMA"
+    paragraphs_more:
+      - "M15-L-15.2.4::Isbot ((i) uchun)"
+  worked_example: M15-L-EX-15.2-08
+  formulas:
+    - {latex: "n = i + l,\\qquad i = \\frac{n-1}{m},\\quad l = \\frac{(m-1)n + 1}{m};\\qquad n = mi + 1,\\quad l = (m-1)i + 1;\\qquad n = \\frac{ml - 1}{m - 1},\\quad i = \\frac{l - 1}{m - 1}", label: "4-teorema"}
+  components: [M15-IC-05]
+  slides_note: "S27 dagi jadval va zanjirli xat misoli ma'ruzaning 4-teoremasi va 8-misoli bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [full_mary_formulas]
+      prompt: "7-mashq: 100 ta ichki uchli to'la 5-ar daraxtda nechta uch bor?"
+      answer: 501
+      check: {kind: gr, fn: mary, m: 5, i: 100, field: n}
+      feedback:
+        correct: "To'g'ri: $n = mi + 1 = 5 \\cdot 100 + 1 = 501$; barglar $l = (m - 1)i + 1 = 401$."
+        incorrect: "4-teorema (ii): $i$ berilganda $n = mi + 1$."
+    - id: E2
+      level: solve
+      type: true_false
+      requires: [full_mary_formulas]
+      prompt: "9-mashq: 76 ta bargli to'la 3-ar daraxt mavjud."
+      answer: false
+      check: {kind: gr_claim, fn: mary, m: 3, l: 76, field: valid}
+      feedback:
+        correct: "To'g'ri: $i = \\frac{l - 1}{m - 1} = \\frac{75}{2}$ — butun emas, demak bunday daraxt yo'q."
+        incorrect: "4-teorema (iii): $i = (l - 1)/(m - 1)$ butun son bo'lishi kerak."
+    - id: E3
+      level: solve
+      type: numeric
+      requires: [full_mary_formulas]
+      prompt: "11-mashq: zanjirli xatni har bir kishi 10 kishiga yuboradi yoki umuman yubormaydi; hech kim xatni ikki marta olmaydi. 10 000 kishi xatni yuborgan bo'lsa, necha kishi xatni olib, uni yubormagan?"
+      answer: 90001
+      check: {kind: gr, fn: mary, m: 10, i: 10000, field: l}
+      feedback:
+        correct: "To'g'ri: zanjir — to'la 10-ar daraxt, yuborganlar — ichki uchlar ($i = 10\\,000$), yubormaganlar — barglar: $l = (m - 1)i + 1 = 9 \\cdot 10\\,000 + 1 = 90\\,001$. Xatni ko'rganlar $n = 100\\,001$."
+        incorrect: "Kim ichki uch, kim barg? Xatni yuborgan — farzandli (ichki), yubormagan — barg. 4-teorema (ii)."
+  summary: "To'la $m$-ar daraxtda $n = mi + 1$ va $n = i + l$; shulardan $n$, $i$, $l$ ning istalgan biri qolgan ikkitasini aniqlaydi (4-teorema). Formulalar butun son bermasa, bunday daraxt mavjud emas. Zanjirli xat — to'la $m$-ar daraxt: yuborganlar — ichki uchlar, yubormaganlar — barglar."
+
+M15-SEG-20:
+  objective: "Uch darajasi, daraxt balandligi va muvozanatlashgan daraxtni aniqlash; barglar ≤ m^h va h ≥ ⌈log_m l⌉ baholarini qo'llash."
+  theory:
+    paragraphs:
+      - "M15-L-15.2.5::Ildizli daraxtda $v$ uchning darajasi"
+    blocks: [M15-L-EX-15.2-09]
+    paragraphs_after:
+      - "M15-L-15.2.5::Balandligi $h$ bo'lgan $m$-ar daraxtning barcha barglari"
+      - "M15-L-15.2.5::5-TEOREMA"
+      - "M15-L-15.2.5::1-NATIJA"
+      - "M15-L-15.2.5::Qo'llanilishi Bu natija"
+    paragraphs_more:
+      - "M15-L-15.2.5::Isbot: $h$ bo'yicha induksiya"
+      - "M15-L-15.2.5::Isbot: 5-teoremadan"
+  formulas:
+    - {latex: "l \\le m^h,\\qquad h \\ge \\lceil \\log_m l \\rceil", label: "5-teorema va 1-natija"}
+    - {latex: "\\lceil \\log_2 n! \\rceil", label: "taqqoslab saralashda eng yomon holatdagi taqqoslashlar sonining quyi chegarasi"}
+  components: [M15-IC-05]
+  slides_note: "S28 — darajalar, balandlik, 5-teorema, 1-natija va saralash haqidagi qo'llanish; ma'ruzaning 15.2.5-bo'limi bilan bir xil."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [leaf_bound]
+      prompt: "12-mashq: balandligi 4 bo'lgan binar daraxtda ko'pi bilan nechta barg bor?"
+      answer: 16
+      check: {kind: gr, fn: leaf_bound, m: 2, h: 4}
+      feedback:
+        correct: "To'g'ri: 5-teorema: $l \\le m^h = 2^4 = 16$ (barcha barglar 4-darajada bo'lganda)."
+        incorrect: "Har bir darajada uchlar soni ko'pi bilan $m$ marta oshadi: $1, 2, 4, 8, 16$."
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [height_bound]
+      prompt: "12-mashq: 100 bargli binar daraxtning balandligi kamida qancha?"
+      answer: 7
+      check: {kind: gr, fn: min_height, m: 2, l: 100}
+      feedback:
+        correct: "To'g'ri: $h \\ge \\lceil \\log_2 100 \\rceil = 7$, chunki $2^6 = 64 < 100 \\le 128 = 2^7$."
+        incorrect: "1-natija: $h \\ge \\lceil \\log_m l \\rceil$. $2^h \\ge 100$ bo'ladigan eng kichik $h$ ni toping (yuqoriga yaxlitlang!)."
+    - id: E3
+      level: apply
+      type: true_false
+      requires: [balanced_tree, level_height]
+      prompt: "15.2.4-rasmdagi daraxt ($a$: $b, f, g$; $b$: $c$; $c$: $d, e$; $g$: $h, i, j$; $h$: $k$; $j$: $l, m$) muvozanatlashgan."
+      answer: false
+      check: {kind: gr_claim, fn: rtree, T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", field: balanced}
+      feedback:
+        correct: "To'g'ri: balandlik $h = 3$, lekin $f$ barg 1-darajada; muvozanatlashgan daraxtda barglar faqat $h = 3$ yoki $h - 1 = 2$ darajada bo'ladi."
+        incorrect: "9-misoldagi darajalarni oling: barglar qaysi darajalarda? Hammasi 2 yoki 3 darajadami?"
+    - id: E4
+      level: transfer
+      type: numeric
+      requires: [sorting_bound]
+      prompt: "5 ta sonni taqqoslashlar yordamida saralovchi istalgan algoritm eng yomon holatda kamida nechta taqqoslash bajaradi?"
+      answer: 7
+      check: {kind: gr, fn: sort_bound, n: 5}
+      feedback:
+        correct: "To'g'ri: qarorlar daraxtida kamida $5! = 120$ barg, binar daraxt balandligi $\\ge \\lceil \\log_2 120 \\rceil = 7$ ($2^6 = 64 < 120 \\le 128$)."
+        incorrect: "Qarorlar daraxti — binar, har bir tartiblash — barg, barglar soni $n!$. 1-natijani qo'llang."
+  summary: "Uch darajasi — ildizdan unga yo'l uzunligi, balandlik — eng katta daraja. Barcha barglari $h$ yoki $h - 1$ darajada bo'lgan daraxt — muvozanatlashgan. Balandligi $h$ bo'lgan $m$-ar daraxtda ko'pi bilan $m^h$ barg bor, demak $h \\ge \\lceil \\log_m l \\rceil$; to'la muvozanatlashgan daraxtda tenglik. Taqqoslab saralash eng yomon holatda kamida $\\lceil \\log_2 n! \\rceil$ taqqoslash talab qiladi."
+
+M15-SEG-21:
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: to'la m-ar daraxt formulalari, zanjirli xat, barglar va balandlik chegaralari, turnir (faqat video)."
+
+M15-SEG-22:
+  objective: "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari."
+  theory: {}
+  slides_note: "S32 (xulosa, keyingi mavzu — graf terminologiyasi, Eyler va Gamilton yo'llari, eng qisqa yo'l; fayl tizimi balandligi savoli) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 15.1.9 va 15.2.6 mashqlari — mustaqil ish uchun."
+  components: [M15-IC-01, M15-IC-03, M15-IC-05]
+  exercises:
+    - id: E1
+      level: solve
+      type: numeric
+      requires: [elimination_tournament, full_mary_formulas]
+      prompt: "S33 / 10-mashq: 1000 kishilik shaxmat turnirida har bir o'yinda yutqazgan chiqib ketadi (durang yo'q). G'olibni aniqlash uchun nechta o'yin o'ynaladi?"
+      answer: 999
+      check: {kind: gr, fn: mary, m: 2, l: 1000, field: i}
+      feedback:
+        correct: "To'g'ri: har bir o'yin aynan bitta kishini chiqaradi, 999 kishi chiqishi kerak. Daraxt tilida: to'la binar daraxt, $l = 1000$ barg, $i = l - 1 = 999$ ichki uch (o'yin)."
+        incorrect: "Har bir o'yindan keyin nechta kishi chiqadi? Oxirida nechta kishi qoladi?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [tree_def]
+      prompt: "5-mashq c): 5 ta uchli nechta turli (izomorf bo'lmagan) daraxt bor?"
+      answer: 3
+      check: {kind: gr, fn: tree_count, n: 5}
+      feedback:
+        correct: "To'g'ri: zanjir (yo'l) $P_5$, yulduz $K_{1,4}$ va bitta uchi uchta qo'shniga ega „T” shaklidagi daraxt. 3 uchli — 1 ta, 4 uchli — 2 ta."
+        incorrect: "Eng katta darajali uchga qarab sanang: darajasi 4 (yulduz), 3 yoki faqat 2 (zanjir)."
+    - id: E3
+      level: solve
+      type: true_false
+      requires: [full_mary_formulas]
+      prompt: "S33 / 9-mashq: 85 ta bargli to'la 3-ar daraxt mavjud."
+      answer: true
+      check: {kind: gr_claim, fn: mary, m: 3, l: 85, field: valid}
+      feedback:
+        correct: "To'g'ri: $i = \\frac{85 - 1}{2} = 42$ — butun, $n = 3 \\cdot 42 + 1 = 127$."
+        incorrect: "$i = (l - 1)/(m - 1)$ butun bo'ladimi?"
+  summary: "Graf turlari: oddiy graf, multigraf, psevdograf, oddiy yo'naltirilgan graf, yo'naltirilgan multigraf, aralash graf; model qurishda uch savol — yo'nalish, karralilik, sirtmoq. Daraxt: bog'langan + sikllarsiz ⇔ yagona yo'l; $n$ uchli daraxtda $n - 1$ qirra. To'la $m$-ar daraxtda $n = mi + 1$, $l = (m - 1)i + 1$; barglar $\\le m^h$, $h \\ge \\lceil \\log_m l \\rceil$."

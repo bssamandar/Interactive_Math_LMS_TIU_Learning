@@ -1,0 +1,29 @@
+# Findings about the ORIGINAL M15 sources (they are not edited; the owner decides).
+# Engine re-checks (tools/lmslib/graphs.py): 15.1 MISOL 8 (15.1.7-rasm: 10 yoy), 13 (15 yoy); 15.2 MISOL 1 (G₁–G₄),
+# 2, 3 (T₁–T₄), 4 (3n + 2, 3n + 1), 8 (133, 33), 9 (darajalar, h = 3); 15.2.6-mashqlar 1, 3, 5–12; S13, S20, S26–S28;
+# V-1…V-3 solutions — no wrong numerical result found. Proofs of theorems 1–5 and corollary 1 were read line by line:
+# no logical gap found.
+- id: M15-CONS-01
+  category: consistency
+  severity: medium
+  location: {lecture: [M15-L-EX-15.1-08, M15-L-FIG-15.1.7, M15-L-15.1.9], slides: [M15-S12]}
+  finding: "8-misolda yoy „$S_j$ operator $S_i$ dan oldin bajarilishi shart” deb ta'riflangan, lekin 15.1.7-rasmdagi graf faqat o'qilgan qiymatlar bo'yicha bog'liqlikni ko'rsatadi. $S_5: e := d + 1$ va $S_6: e := c + d$ ikkalasi ham $e$ ga yozadi: agar $S_5$ $S_6$ dan keyin bajarilsa, $e$ ning oxirgi qiymati dastur matnidagidan farq qiladi ($d + 1$), demak ketma-ket bajarish ma'nosida $S_5 \\to S_6$ yoy ham kerak. 15.1.9 dagi 7-mashqda ham ($x$ uch marta, $y$ va $z$ ikki martadan yoziladi) javob qaysi bog'liqliklar hisobga olinishiga bog'liq."
+  suggested_fix: "Ta'rifga „faqat qiymat o'qish bog'liqligi hisobga olinadi” deb aniqlik kiritish yoki rasmga $S_5 \\to S_6$ yoyini qo'shish; 7-mashqda qaysi bog'liqliklar nazarda tutilganini aytish. LMS dagi M15-IC-02 ikkala rejimni ham ko'rsatadi."
+- id: M15-CONS-02
+  category: consistency
+  severity: low
+  location: {lecture: [M15-L-TAB-15.1.1, M15-L-15.1.9], slides: [M15-S09]}
+  finding: "15.1.1-jadvalda sirtmoqli, lekin karrali yoysiz yo'naltirilgan graf uchun qator yo'q (oddiy yo'naltirilgan grafda sirtmoq yo'q, yo'naltirilgan multigrafda karrali yoy bor). 15.1.9 dagi 3-mashq esa javob variantlari orasida alohida „digraf” turini sanaydi."
+  suggested_fix: "Jadvalga „Yo'naltirilgan graf | yo'naltirilgan | yo'q | ha” qatorini qo'shish."
+- id: M15-GAP-01
+  category: content_gap
+  severity: low
+  location: {lecture: [M15-L-15.2.3], slides: [M15-S22]}
+  finding: "Artur Keli portreti fayli (1.png) yuklanmagan; S22 dagi „[portret: Keli]” ramkasi bo'sh. Ma'ruzaning TikZ chizmalari (15.1.1–15.1.8, 15.2.1–15.2.5-rasmlar) lecture.md da chizilmaydi: darslar ularning uchlari va qirralarini matnda beradi, 15.1.2–15.1.4 va 15.2.2–15.2.5-rasmlarni M15-IC-01, M15-IC-03 va M15-IC-04 interaktiv chizadi; 15.1.1, 15.1.5, 15.1.7, 15.2.3, 15.2.4-rasmlar slaydlarda ham bor."
+  suggested_fix: "Litsenziyasi aniq portret faylini berish (yoki ramkani olib tashlash)."
+- id: M15-TEST-01
+  category: assessment_integrity
+  severity: medium
+  location: {slides: [M15-S11, M15-S12, M15-S04, M15-S33], lecture: [M15-L-15.1.9, M15-L-15.2.6, M15-L-FIG-15.1.6, M15-L-FIG-15.1.7]}
+  finding: "Video-slaydlardagi (V-1…V-3) ayrim savollar ma'ruza mashqlarida aynan takrorlanadi yoki javobi ochiq slayd va rasmlardan o'qiladi, shuning uchun yakuniy test savollari kamroq farqlovchi bo'ladi. Bunday mashq va misollar LMS darslarida alohida mashq yoki preset sifatida ishlatilmadi. Ro'yxat faqat yopiq papkadagi hisobotda (restricted/authoring/M15/assessment_notes.md)."
+  suggested_fix: "V-slaydlardagi sonlarni yoki graflarni o'zgartirish yoki mos mashqlarni boshqasiga almashtirish."

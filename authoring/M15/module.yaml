@@ -1,0 +1,99 @@
+# Authoring source of truth for module M15 (same standard as M01–M14).
+id: M15
+slug: graflar-va-daraxtlar
+week: 15
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Graflar va daraxtlarga kirish"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["15.1", "15.2"]   # numbering of the lecture .tex itself (15-BOB)
+dialect: logic              # graphs and trees: tools/lmslib/graphs.py; numbers: tools/lmslib/numexpr.py
+
+sources:
+  lecture_tex: "15-mavzu_Graflar_va_daraxtlarga_kirish_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "15-mavzu_Taqdimot_Graflar_va_daraxtlar.tex"
+  slides_text: null
+  slides_pdf: "15-mavzu_Taqdimot_Graflar_va_daraxtlar.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–14 that module 15 builds on.
+prior_concepts: [set_element, cardinality, ordered_tuple, relation_on_set, relation_representation, induction_principle,
+                 rooted_tree, binary_trees, tree_height_nodes, floor_properties, merge_sort_complexity]
+
+learning_outcomes:
+  - id: M15-LO1
+    text: "Grafni G = (V, E) — uchlar va qirralar to'plami sifatida ta'riflaydi; oddiy graf, multigraf, psevdograf, oddiy yo'naltirilgan graf, yo'naltirilgan multigraf va aralash grafni farqlaydi va berilgan grafning turini uchta savol (yo'nalish, karrali qirralar, sirtmoqlar) bo'yicha aniqlaydi."
+  - id: M15-LO2
+    text: "Ijtimoiy, aloqa, dasturiy ta'minot, transport, biologiya va turnir masalalari uchun graf modeli quradi: uch va qirra nimani anglatishini, graf turini tanlaydi; aylanma turnirdagi o'yinlar sonini n(n − 1)/2 bo'yicha topadi va ustuvorlik grafidan qaysi operatorlar oldin bajarilishi shartligini va qaysilarini parallel bajarish mumkinligini aniqlaydi."
+  - id: M15-LO3
+    text: "Daraxt (bog'langan, oddiy sikllarsiz graf) va o'rmonni taniydi, grafning daraxt ekanini tekshiradi, daraxtda istalgan ikki uch orasidagi yo'l yagona ekanini (1-teorema) va n uchli daraxtda n − 1 qirra borligini (2-teorema) qo'llaydi."
+  - id: M15-LO4
+    text: "Ildizli daraxtda ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch, qism-daraxt, daraja va balandlikni topadi; m-ar, to'la m-ar, binar, tartiblangan va muvozanatlashgan daraxtlarni ajratadi; daraxtlarni model sifatida (uglevodorodlar, tashkilot, fayl tizimi, protsessorlar) tushuntiradi."
+  - id: M15-LO5
+    text: "To'la m-ar daraxtda n = mi + 1 va n = i + l dan foydalanib n, i, l dan biri bo'yicha qolganlarini topadi (4-teorema), balandligi h bo'lgan m-ar daraxtdagi barglar ≤ m^h va h ≥ ⌈log_m l⌉ ni qo'llaydi; zanjirli xat, „yutqazgan chiqadi” turniri va saralashdagi taqqoslashlar sonini hisoblaydi."
+
+concepts:
+  graphs_motivation: "Graflar nima uchun kerak: navigator, ijtimoiy tarmoq, internet, fayl tizimi"
+  graph_def: "Graf G = (V, E): uchlar, qirralar va ularning oxirlari; chekli va cheksiz graflar"
+  simple_graph: "Oddiy graf: har qirra ikki turli uchni bog'laydi, karrali qirra yo'q"
+  multigraph: "Multigraf: karrali qirralar, qirraning karraligi"
+  pseudograph: "Psevdograf: sirtmoqlar va karrali qirralar"
+  directed_graph: "Yo'naltirilgan graf (digraf): yoylar, yoyning boshi va oxiri"
+  directed_types: "Oddiy yo'naltirilgan graf, yo'naltirilgan multigraf, aralash graf"
+  graph_terminology: "Graflar terminologiyasi jadvali (15.1.1-jadval)"
+  model_questions: "Graf modelini qurishdagi uch savol: yo'nalish, karralilik, sirtmoq"
+  social_graphs: "Tanishlik, ta'sir va hamkorlik graflari"
+  communication_graphs: "Qo'ng'iroqlar, veb va iqtiboslar graflari"
+  software_graphs: "Modul bog'liqlik grafi"
+  precedence_graph: "Ustuvorlik grafi va parallel hisoblash"
+  transport_bio_graphs: "Aviareyslar, yo'l tarmoqlari, uya grafi, oqsillar grafi"
+  tournament_graph: "Aylanma turnir — har juft uch orasida bitta yoy; n(n − 1)/2 o'yin"
+  elimination_tournament: "„Yutqazgan chiqadi” turniri — daraxt"
+  tree_def: "Daraxt: bog'langan, oddiy sikllarsiz yo'naltirilmagan graf"
+  forest: "O'rmon: komponentlari daraxt bo'lgan graf"
+  tree_unique_path: "Daraxt ⇔ istalgan ikki uch orasida yagona oddiy yo'l (1-teorema)"
+  rooted_tree_def: "Ildizli daraxt: ildiz tanlanib, qirralar ildizdan uzoqlashuvchi yo'naltirilgan"
+  tree_terminology: "Ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch, qism-daraxt"
+  mary_tree: "m-ar daraxt, to'la m-ar daraxt, binar daraxt"
+  ordered_tree: "Tartiblangan ildizli daraxt: chap va o'ng farzand, chap va o'ng qism-daraxt"
+  tree_models: "Daraxtlar model sifatida: uglevodorodlar, tashkilot, fayl tizimi, parallel protsessorlar"
+  tree_edges: "n uchli daraxtda n − 1 qirra (2-teorema)"
+  full_mary_count: "To'la m-ar daraxtda n = mi + 1 (3-teorema)"
+  full_mary_formulas: "n, i, l dan biri bo'yicha qolganlari (4-teorema), zanjirli xat"
+  level_height: "Uchning darajasi va daraxt balandligi"
+  balanced_tree: "Muvozanatlashgan daraxt: barglar h yoki h − 1 darajada"
+  leaf_bound: "Balandligi h bo'lgan m-ar daraxtda ko'pi bilan m^h barg (5-teorema)"
+  height_bound: "h ≥ ⌈log_m l⌉; to'la muvozanatlashgan daraxtda tenglik (1-natija)"
+  sorting_bound: "Taqqoslab saralash: kamida ⌈log₂ n!⌉ taqqoslash"
+
+segments:
+  - {id: M15-SEG-01, title: "Kirish: graflar nima uchun kerak", frames: [1, 4], teaches: [graphs_motivation], lecture: [M15-L-CH15], objectives: [M15-LO1, M15-LO2]}
+  - {id: M15-SEG-02, title: "Graf ta'rifi", frames: [5, 6], teaches: [graph_def], lecture: [M15-L-15.1, M15-L-15.1.1, M15-L-DEF-15.1-01, M15-L-FIG-15.1.1], objectives: [M15-LO1]}
+  - {id: M15-SEG-03, title: "Oddiy graf, multigraf, psevdograf", frames: [7, 7], teaches: [simple_graph, multigraph, pseudograph], lecture: [M15-L-FIG-15.1.2, M15-L-FIG-15.1.3], objectives: [M15-LO1]}
+  - {id: M15-SEG-04, title: "Yo'naltirilgan graflar", frames: [8, 8], teaches: [directed_graph, directed_types], lecture: [M15-L-DEF-15.1-02, M15-L-FIG-15.1.4], objectives: [M15-LO1]}
+  - {id: M15-SEG-05, title: "Graflar terminologiyasi va model qurish", frames: [9, 9], teaches: [graph_terminology, model_questions], lecture: [M15-L-TAB-15.1.1, M15-L-15.1.2], objectives: [M15-LO1, M15-LO2]}
+  - {id: M15-SEG-06, title: "Ijtimoiy tarmoqlar", frames: [10, 10], teaches: [social_graphs], lecture: [M15-L-15.1.3, M15-L-EX-15.1-01, M15-L-EX-15.1-02, M15-L-EX-15.1-03, M15-L-FIG-15.1.5], objectives: [M15-LO2]}
+  - {id: M15-SEG-07, title: "Aloqa va axborot tarmoqlari", frames: [11, 11], teaches: [communication_graphs], lecture: [M15-L-15.1.4, M15-L-EX-15.1-04, M15-L-EX-15.1-05, M15-L-EX-15.1-06, M15-L-FIG-15.1.6], objectives: [M15-LO2]}
+  - {id: M15-SEG-08, title: "Dasturiy ta'minot: ustuvorlik grafi", frames: [12, 12], teaches: [software_graphs, precedence_graph], lecture: [M15-L-15.1.5, M15-L-EX-15.1-07, M15-L-EX-15.1-08, M15-L-FIG-15.1.7], objectives: [M15-LO2]}
+  - {id: M15-SEG-09, title: "Transport, biologiya, turnirlar", frames: [13, 13], teaches: [transport_bio_graphs, tournament_graph, elimination_tournament], lecture: [M15-L-15.1.6, M15-L-EX-15.1-09, M15-L-EX-15.1-10, M15-L-15.1.7, M15-L-EX-15.1-11, M15-L-EX-15.1-12, M15-L-FIG-15.1.8, M15-L-15.1.8, M15-L-EX-15.1-13, M15-L-EX-15.1-14], objectives: [M15-LO2]}
+  - {id: M15-SEG-10, title: "V-1. Graflar va modellar (faqat video)", frames: [14, 15], teaches: [], video_only: true, lecture: [], objectives: [M15-LO1, M15-LO2]}
+  - {id: M15-SEG-11, title: "Daraxt va o'rmon", frames: [16, 17], teaches: [tree_def, forest], lecture: [M15-L-15.2, M15-L-15.2.1, M15-L-FIG-15.2.1, M15-L-DEF-15.2-01, M15-L-EX-15.2-01, M15-L-FIG-15.2.2], objectives: [M15-LO3]}
+  - {id: M15-SEG-12, title: "Daraxtning muqobil ta'rifi: yagona yo'l", frames: [18, 18], teaches: [tree_unique_path], lecture: [], objectives: [M15-LO3]}
+  - {id: M15-SEG-13, title: "Ildizli daraxtlar", frames: [19, 19], teaches: [rooted_tree_def], lecture: [M15-L-15.2.2, M15-L-DEF-15.2-02, M15-L-FIG-15.2.3], objectives: [M15-LO4]}
+  - {id: M15-SEG-14, title: "Ildizli daraxt terminologiyasi", frames: [20, 20], teaches: [tree_terminology], lecture: [M15-L-EX-15.2-02, M15-L-FIG-15.2.4], objectives: [M15-LO4]}
+  - {id: M15-SEG-15, title: "m-ar daraxtlar", frames: [21, 21], teaches: [mary_tree, ordered_tree], lecture: [M15-L-DEF-15.2-03, M15-L-EX-15.2-03, M15-L-FIG-15.2.5], objectives: [M15-LO4]}
+  - {id: M15-SEG-16, title: "Daraxtlar — model sifatida", frames: [22, 22], teaches: [tree_models], lecture: [M15-L-15.2.3, M15-L-EX-15.2-04, M15-L-EX-15.2-05, M15-L-EX-15.2-06, M15-L-EX-15.2-07], objectives: [M15-LO4]}
+  - {id: M15-SEG-17, title: "V-2. Daraxtlar (faqat video)", frames: [23, 24], teaches: [], video_only: true, lecture: [], objectives: [M15-LO3, M15-LO4]}
+  - {id: M15-SEG-18, title: "Qirralar soni: n − 1 va n = mi + 1", frames: [25, 26], teaches: [tree_edges, full_mary_count], lecture: [M15-L-15.2.4], objectives: [M15-LO3, M15-LO5]}
+  - {id: M15-SEG-19, title: "To'la m-ar daraxt: n, i, l", frames: [27, 27], teaches: [full_mary_formulas], lecture: [M15-L-EX-15.2-08], objectives: [M15-LO5]}
+  - {id: M15-SEG-20, title: "Balandlik va muvozanatlashgan daraxtlar", frames: [28, 28], teaches: [level_height, balanced_tree, leaf_bound, height_bound, sorting_bound], lecture: [M15-L-15.2.5, M15-L-EX-15.2-09], objectives: [M15-LO4, M15-LO5]}
+  - {id: M15-SEG-21, title: "V-3. To'la m-ar daraxtlar (faqat video)", frames: [29, 30], teaches: [], video_only: true, lecture: [], objectives: [M15-LO5]}
+  - {id: M15-SEG-22, title: "Xulosa va mustaqil ish", frames: [31, 34], teaches: [], lecture: [M15-L-15.1.9, M15-L-15.2.6], objectives: [M15-LO1, M15-LO2, M15-LO3, M15-LO4, M15-LO5]}
+
+# The slide part 1 follows §15.1 of the lecture, parts 2 and 3 follow §15.2.
+slide_example_map: {"1": "15.1", "2": "15.2", "3": "15.2"}

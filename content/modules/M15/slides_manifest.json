@@ -1,0 +1,1093 @@
+{
+  "module": "M15",
+  "source": "15-mavzu_Taqdimot_Graflar_va_daraxtlar.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 52,
+  "student_pages": 28,
+  "rendered_deck_pages": 52,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n15-Mavzu: Graflar\n[1mm]\nva daraxtlarga kirish\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M15-S01",
+      "segment_id": "M15-SEG-01",
+      "image": "presentations/slides/M15-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M15-S02",
+      "segment_id": "M15-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "14-mavzu: munosabatni yo'naltirilgan graf bilan tasvirlagan edik. 13-mavzu: daraxtlarning rekursiv ta'rifi.\n[1mm]\nBugun: graf — mustaqil va universal model."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Graf ta'rifi; oddiy graf, multigraf, psevdograf\n• Yo'naltirilgan graflar; terminologiya jadvali\n• Graf modellari: ijtimoiy, aloqa, dasturiy, transport, biologik, turnirlar\n• Daraxtlar va o'rmonlar\n• Ildizli daraxtlar, $m$-ar daraxtlar\n• Daraxtlarning xossalari: $n-1$, $mi+1$, $m^h$\n14-mavzu: munosabatni yo'naltirilgan graf bilan tasvirlagan edik. 13-mavzu: daraxtlarning rekursiv ta'rifi.\n[1mm]\nBugun: graf — mustaqil va universal model.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M15-S03",
+      "segment_id": "M15-SEG-01",
+      "image": "presentations/slides/M15-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun bu muhim?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• navigator: yo'l xaritasi — graf, eng qisqa yo'l — graf algoritmi;\n• ijtimoiy tarmoq: do'stlar tavsiyasi grafga asoslanadi;\n• internet: veb-sahifalar va havolalar grafi;\n• fayl tizimi, HTML, qarorlar daraxti — daraxtlar."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "1000 kishilik shaxmat turnirida har o'yinda yutqazgan chiqib ketadi. G'olibni aniqlash uchun nechta o'yin kerak?\n[1mm]\nIshora: har o'yin aynan bitta kishini chiqaradi"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• navigator: yo'l xaritasi — graf, eng qisqa yo'l — graf algoritmi;\n• ijtimoiy tarmoq: do'stlar tavsiyasi grafga asoslanadi;\n• internet: veb-sahifalar va havolalar grafi;\n• fayl tizimi, HTML, qarorlar daraxti — daraxtlar.\n1000 kishilik shaxmat turnirida har o'yinda yutqazgan chiqib ketadi. G'olibni aniqlash uchun nechta o'yin kerak?\n[1mm]\nIshora: har o'yin aynan bitta kishini chiqaradi",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M15-S04",
+      "segment_id": "M15-SEG-01",
+      "image": "presentations/slides/M15-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Graflar va graf modellari",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nGraflar va graf modellari",
+      "id": "M15-S05",
+      "segment_id": "M15-SEG-02",
+      "image": "presentations/slides/M15-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Graf ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$G=(V,E)$ graf: bo'sh bo'lmagan $V$ uchlar to'plami va $E$ qirralar to'plami. Har bir qirra bir yoki ikkita uchga — o'z oxirlariga biriktiriladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$G=(V,E)$ graf: bo'sh bo'lmagan $V$ uchlar to'plami va $E$ qirralar to'plami. Har bir qirra bir yoki ikkita uchga — o'z oxirlariga biriktiriladi.\n0.66!\n[rasm]\nKompyuter tarmog'i: uchlar — ma'lumot markazlari, qirralar — aloqa liniyalari. Bu oddiy graf.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M15-S06",
+      "segment_id": "M15-SEG-02",
+      "image": "presentations/slides/M15-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Oddiy graf, multigraf, psevdograf",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikki markaz orasida bir nechta liniya — multigraf; diagnostika uchun markazni o'zi bilan bog'lovchi liniya — sirtmoq, psevdograf."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Oddiy graf: har qirra ikki turli uchni bog'laydi, bir juftni bir nechta qirra bog'lamaydi.\n• Multigraf: karrali qirralar bo'lishi mumkin.\n• Psevdograf: karrali qirralar va sirtmoqlar bo'lishi mumkin.\n[rasm]\nIkki markaz orasida bir nechta liniya — multigraf; diagnostika uchun markazni o'zi bilan bog'lovchi liniya — sirtmoq, psevdograf.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M15-S07",
+      "segment_id": "M15-SEG-03",
+      "image": "presentations/slides/M15-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Yo'naltirilgan graflar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "Yo'naltirilgan graf (digraf): $V$ uchlar va $E$ yoylar to'plami; $(u,v)$ juftlikka biriktirilgan yoy $u$ da boshlanib, $v$ da tugaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Yo'naltirilgan graf (digraf): $V$ uchlar va $E$ yoylar to'plami; $(u,v)$ juftlikka biriktirilgan yoy $u$ da boshlanib, $v$ da tugaydi.\n• sirtmoq va karrali yoylarsiz — oddiy digraf;\n• karrali yoylar bilan — yo'naltirilgan multigraf;\n• ikkala turdagi qirralar — aralash graf.\n!\n[rasm]\nbir tomonlama liniyalar",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M15-S08",
+      "segment_id": "M15-SEG-04",
+      "image": "presentations/slides/M15-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Graflar terminologiyasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — MODEL QURISHDA 3 SAVOL",
+          "label": "— MODEL QURISHDA 3 SAVOL",
+          "appears_at_step": 1,
+          "text": "(1) Qirralar yo'naltirilganmi? \\ (2) Karrali qirralar bo'lishi mumkinmi? \\ (3) Sirtmoqlar bo'lishi mumkinmi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Turi | Qirralar | Karrali? | Sirtmoq?\nOddiy graf | yo'naltirilmagan | yo'q | yo'q\nMultigraf | yo'naltirilmagan | ha | yo'q\nPsevdograf | yo'naltirilmagan | ha | ha\nOddiy digraf | yo'naltirilgan | yo'q | yo'q\nYo'naltirilgan multigraf | yo'naltirilgan | ha | ha\nAralash graf | ikkalasi | ha | ha\n(1) Qirralar yo'naltirilganmi? \\ (2) Karrali qirralar bo'lishi mumkinmi? \\ (3) Sirtmoqlar bo'lishi mumkinmi?",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M15-S09",
+      "segment_id": "M15-SEG-05",
+      "image": "presentations/slides/M15-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ijtimoiy tarmoqlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Hamkorlik grafi: Gollivud grafida 2,9 mln dan ortiq aktyor."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "0.95!\n[rasm]\nTanishlik grafi — oddiy graf\n[rasm]\nTa'sir grafi — oddiy digraf\nHamkorlik grafi: Gollivud grafida 2,9 mln dan ortiq aktyor.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M15-S10",
+      "segment_id": "M15-SEG-06",
+      "image": "presentations/slides/M15-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Aloqa va axborot tarmoqlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4 — QO'NG'IROQLAR",
+          "label": "4 — QO'NG'IROQLAR",
+          "appears_at_step": 1,
+          "text": "Raqamlar — uchlar, har bir qo'ng'iroq — yoy. 1234 dan 9876 ga 3 ta, teskarisiga 2 ta qo'ng'iroq."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 5, 6 — VEB VA IQTIBOSLAR",
+          "label": "5, 6 — VEB VA IQTIBOSLAR",
+          "appears_at_step": 1,
+          "text": "Veb-sahifa $a$ da $b$ ga havola $\\Rightarrow$ $(a,b)$ yoy. Maqola $a$ maqola $b$ ga iqtibos keltirsa $\\Rightarrow$ $(a,b)$ yoy. Ikkalasi ham oddiy digraf."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\nQo'ng'iroqlar grafi — yo'naltirilgan multigraf\nRaqamlar — uchlar, har bir qo'ng'iroq — yoy. 1234 dan 9876 ga 3 ta, teskarisiga 2 ta qo'ng'iroq.\nVeb-sahifa $a$ da $b$ ga havola $\\Rightarrow$ $(a,b)$ yoy. Maqola $a$ maqola $b$ ga iqtibos keltirsa $\\Rightarrow$ $(a,b)$ yoy. Ikkalasi ham oddiy digraf.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M15-S11",
+      "segment_id": "M15-SEG-07",
+      "image": "presentations/slides/M15-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Dasturiy ta'minot: ustuvorlik grafi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 8",
+          "label": "8",
+          "appears_at_step": 1,
+          "text": "$S_1: a:=0$; \\ $S_2: b:=1$; \\ $S_3: c:=a+1$;\n$S_4: d:=b+a$; \\ $S_5: e:=d+1$; \\ $S_6: e:=c+d$.\n[1mm]\n$S_j\\to S_i$ yoy: $S_j$ oldin bajarilishi shart.\n$S_5$ dan oldin: $S_1,S_2,S_4$.\n$S_1$ va $S_2$ — parallel bajarilishi mumkin."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ko'p yadroli protsessorlar aynan shunday grafdan foydalanib operatorlarni parallellashtiradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$S_1: a:=0$; \\ $S_2: b:=1$; \\ $S_3: c:=a+1$;\n$S_4: d:=b+a$; \\ $S_5: e:=d+1$; \\ $S_6: e:=c+d$.\n[1mm]\n$S_j\\to S_i$ yoy: $S_j$ oldin bajarilishi shart.\n$S_5$ dan oldin: $S_1,S_2,S_4$.\n$S_1$ va $S_2$ — parallel bajarilishi mumkin.\nKo'p yadroli protsessorlar aynan shunday grafdan foydalanib operatorlarni parallellashtiradi.\n[rasm]",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M15-S12",
+      "segment_id": "M15-SEG-08",
+      "image": "presentations/slides/M15-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Transport, biologiya, turnirlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 9, 10",
+          "label": "9, 10",
+          "appears_at_step": 1,
+          "text": "Aviareyslar: yo'naltirilgan multigraf. Yo'llar: bir tomonlama — yoy, ikki tomonlama — qirra: aralash graf."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 11, 12",
+          "label": "11, 12",
+          "appears_at_step": 1,
+          "text": "Uya grafi: raqobatlashuvchi turlar qirra bilan. Oqsillar grafi: o'zaro ta'sirlashuvchi oqsillar."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 13 — AYLANMA TURNIR",
+          "label": "13 — AYLANMA TURNIR",
+          "appears_at_step": 1,
+          "text": "Har jamoa har biri bilan bir marta o'ynaydi; $a$ yutsa $(a,b)$ yoy. $n$ jamoada $\\binom n2=\\frac{n(n-1)}2$ ta yoy."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 14 — YAKKALIKDAN CHIQARISH",
+          "label": "14 — YAKKALIKDAN CHIQARISH",
+          "appears_at_step": 1,
+          "text": "Yutqazgan chiqadi — turnir daraxt ko'rinishida, ildizi — g'olib."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Aviareyslar: yo'naltirilgan multigraf. Yo'llar: bir tomonlama — yoy, ikki tomonlama — qirra: aralash graf.\nUya grafi: raqobatlashuvchi turlar qirra bilan. Oqsillar grafi: o'zaro ta'sirlashuvchi oqsillar.\nHar jamoa har biri bilan bir marta o'ynaydi; $a$ yutsa $(a,b)$ yoy. $n$ jamoada $\\binom n2=\\frac{n(n-1)}2$ ta yoy.\nYutqazgan chiqadi — turnir daraxt ko'rinishida, ildizi — g'olib.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M15-S13",
+      "segment_id": "M15-SEG-09",
+      "image": "presentations/slides/M15-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Graflar va modellar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 14,
+      "student_frame": null,
+      "id": "M15-S14",
+      "segment_id": "M15-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Graflar va graf modellari"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 15,
+      "student_frame": null,
+      "id": "M15-S15",
+      "segment_id": "M15-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Daraxtlarga kirish",
+      "video_frame": 16,
+      "student_frame": 13,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nDaraxtlarga kirish",
+      "id": "M15-S16",
+      "segment_id": "M15-SEG-11",
+      "image": "presentations/slides/M15-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Daraxt va o'rmon",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Daraxt — oddiy sikllarga ega bo'lmagan bog'langan yo'naltirilmagan graf. Sikllarsiz, lekin bog'lanmagan graf — o'rmon."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Daraxtda karrali qirra va sirtmoq yo'q (ular sikl hosil qiladi) — har qanday daraxt oddiy graf."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Daraxt — oddiy sikllarga ega bo'lmagan bog'langan yo'naltirilmagan graf. Sikllarsiz, lekin bog'lanmagan graf — o'rmon.\n0.85!\n[rasm]\nDaraxtda karrali qirra va sirtmoq yo'q (ular sikl hosil qiladi) — har qanday daraxt oddiy graf.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M15-S17",
+      "segment_id": "M15-SEG-11",
+      "image": "presentations/slides/M15-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Daraxtning muqobil ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Yo'naltirilmagan graf daraxt $\\iff$ istalgan ikki uchi orasida yagona oddiy yo'l bor."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Daraxt — „minimal bog'langan” graf: istalgan qirrani olib tashlasak, bog'lanish yo'qoladi; istalgan qirra qo'shsak, sikl paydo bo'ladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Yo'naltirilmagan graf daraxt $\\iff$ istalgan ikki uchi orasida yagona oddiy yo'l bor.\n„$\\Rightarrow$”: ikki turli yo'l bo'lsa, ular birgalikda sikl hosil qiladi — ziddiyat.\n[1mm]\n„$\\Leftarrow$”: graf bog'langan; $x_0,x_1,\\dots,x_{n-1},x_0$ sikl bo'lsa, $x_0$ dan $x_1$ ga ikki yo'l bo'lar edi: $x_0,x_1$ va $x_0,x_{n-1},\\dots,x_1$.\nDaraxt — „minimal bog'langan” graf: istalgan qirrani olib tashlasak, bog'lanish yo'qoladi; istalgan qirra qo'shsak, sikl paydo bo'ladi.",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M15-S18",
+      "segment_id": "M15-SEG-12",
+      "image": "presentations/slides/M15-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ildizli daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "Ildizli daraxt — bir uchi ildiz deb ajratilgan va qirralari ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ildizli daraxt — bir uchi ildiz deb ajratilgan va qirralari ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt.\n[rasm]\nIldizni turlicha tanlab turli ildizli daraxtlar hosil bo'ladi",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M15-S19",
+      "segment_id": "M15-SEG-13",
+      "image": "presentations/slides/M15-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Terminologiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$c$ ning ota-onasi — $b$; $g$ ning farzandlari — $h,i,j$; $e$ ning ajdodlari — $c,b,a$; $b$ ning avlodlari — $c,d,e$; ichki uchlar — $a,b,c,g,h,j$; barglar — $d,e,f,i,k,l,m$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• ota-ona va farzand: $u\\to v$ qirra;\n• aka-uka: ota-onasi bir xil uchlar;\n• ajdodlar: ildizdan $v$ gacha yo'ldagi uchlar;\n• avlodlar: $v$ ajdod bo'lgan uchlar;\n• barg: farzandi yo'q; ichki uch: farzandi bor;\n• qism-daraxt: uch va uning barcha avlodlari.\n[rasm]\n$c$ ning ota-onasi — $b$; $g$ ning farzandlari — $h,i,j$; $e$ ning ajdodlari — $c,b,a$; $b$ ning avlodlari — $c,d,e$; ichki uchlar — $a,b,c,g,h,j$; barglar — $d,e,f,i,k,l,m$.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M15-S20",
+      "segment_id": "M15-SEG-14",
+      "image": "presentations/slides/M15-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$m$-ar daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "Har bir ichki uch ko'pi bilan $m$ ta farzandga ega — $m$-ar daraxt; aynan $m$ ta — to'la $m$-ar daraxt. $m=2$: binar daraxt."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Tartiblangan daraxtda farzandlar chapdan o'ngga tartiblangan: binar daraxtda chap va o'ng farzand, chap va o'ng qism-daraxtlar."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Har bir ichki uch ko'pi bilan $m$ ta farzandga ega — $m$-ar daraxt; aynan $m$ ta — to'la $m$-ar daraxt. $m=2$: binar daraxt.\n[rasm]\nTartiblangan daraxtda farzandlar chapdan o'ngga tartiblangan: binar daraxtda chap va o'ng farzand, chap va o'ng qism-daraxtlar.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M15-S21",
+      "segment_id": "M15-SEG-15",
+      "image": "presentations/slides/M15-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Daraxtlar — model sifatida",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4 — UGLEVODORODLAR",
+          "label": "4 — UGLEVODORODLAR",
+          "appears_at_step": 1,
+          "text": "$C_nH_{2n+2}$: $3n+2$ atom, $3n+1$ bog' $\\Rightarrow$ molekula grafi — daraxt. $n=4$: ikki izomer — butan va izobutan."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 5–7",
+          "label": "5–7",
+          "appears_at_step": 1,
+          "text": "Tashkilot tuzilmasi; fayl tizimi (ildiz — /, barglar — fayllar); parallel protsessorlar ($2^k-1$ protsessor to'la binar daraxt ko'rinishida)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$C_nH_{2n+2}$: $3n+2$ atom, $3n+1$ bog' $\\Rightarrow$ molekula grafi — daraxt. $n=4$: ikki izomer — butan va izobutan.\nTashkilot tuzilmasi; fayl tizimi (ildiz — /, barglar — fayllar); parallel protsessorlar ($2^k-1$ protsessor to'la binar daraxt ko'rinishida).\n[portret: Keli]\nArtur Keli\n(1821–1895)\n[1mm]\nDaraxtlarni 1857-yilda izomerlarni sanashda qo'llagan",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M15-S22",
+      "segment_id": "M15-SEG-16",
+      "image": "presentations/slides/M15-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Daraxtlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M15-S23",
+      "segment_id": "M15-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Daraxtlarga kirish"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 24,
+      "student_frame": null,
+      "id": "M15-S24",
+      "segment_id": "M15-SEG-17",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Daraxtlarning xossalari",
+      "video_frame": 25,
+      "student_frame": 20,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nDaraxtlarning xossalari",
+      "id": "M15-S25",
+      "segment_id": "M15-SEG-18",
+      "image": "presentations/slides/M15-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qirralar soni",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$n$ ta uchli daraxt aynan $n-1$ ta qirraga ega."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$i$ ta ichki uchli to'la $m$-ar daraxtda $n=mi+1$ ta uch bor."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n$ ta uchli daraxt aynan $n-1$ ta qirraga ega.\nIsbot (induksiya): $n=1$: qirra yo'q. \\ $k+1$ uchli daraxtning bargi $v$ ni ota-onasiga tutashtiruvchi qirra bilan olib tashlasak, $k$ uchli daraxt qoladi: $k-1$ qirra $\\Rightarrow$ asl daraxtda $k$ qirra.\n$i$ ta ichki uchli to'la $m$-ar daraxtda $n=mi+1$ ta uch bor.\nIsbot: ildizdan boshqa har bir uch — biror ichki uchning farzandi; har ichki uchda $m$ farzand $\\Rightarrow$ $mi$ ta, ildiz bilan $mi+1$.",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M15-S26",
+      "segment_id": "M15-SEG-18",
+      "image": "presentations/slides/M15-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'la $m$-ar daraxt: $n$, $i$, $l$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "To'la $m$-ar daraxtda ($n=i+l$):\nberilgan $n$: | $i=\\dfrac{n-1}{m}$, $l=\\dfrac{(m-1)n+1}{m}$\nberilgan $i$: | $n=mi+1$, $l=(m-1)i+1$\nberilgan $l$: | $n=\\dfrac{ml-1}{m-1}$, $i=\\dfrac{l-1}{m-1}$"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 8 — ZANJIRLI XAT",
+          "label": "8 — ZANJIRLI XAT",
+          "appears_at_step": 1,
+          "text": "Har kim xatni 4 kishiga yuboradi yoki yubormaydi; 100 kishi yubormagan ($l=100$, $m=4$): \\ $n=\\frac{400-1}{3}=\\hm{133}$ kishi ko'rgan, $i=\\frac{99}{3}=\\hm{33}$ kishi yuborgan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "To'la $m$-ar daraxtda ($n=i+l$):\nberilgan $n$: | $i=\\dfrac{n-1}{m}$, $l=\\dfrac{(m-1)n+1}{m}$\nberilgan $i$: | $n=mi+1$, $l=(m-1)i+1$\nberilgan $l$: | $n=\\dfrac{ml-1}{m-1}$, $i=\\dfrac{l-1}{m-1}$\nHar kim xatni 4 kishiga yuboradi yoki yubormaydi; 100 kishi yubormagan ($l=100$, $m=4$): \\ $n=\\frac{400-1}{3}=\\hm{133}$ kishi ko'rgan, $i=\\frac{99}{3}=\\hm{33}$ kishi yuborgan.",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M15-S27",
+      "segment_id": "M15-SEG-19",
+      "image": "presentations/slides/M15-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Balandlik va muvozanatlashgan daraxtlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Uchning darajasi — ildizdan unga yo'l uzunligi; balandlik $h$ — eng katta daraja. Barcha barglar $h$ yoki $h-1$ darajada bo'lsa — muvozanatlashgan."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "Balandligi $h$ bo'lgan $m$-ar daraxtda ko'pi bilan $m^h$ ta barg bor."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-NATIJA",
+          "label": "— 1-NATIJA",
+          "appears_at_step": 1,
+          "text": "$l$ ta barg bo'lsa $h\\ge\\lceil\\log_m l\\rceil$; to'la va muvozanatlashgan daraxtda $h=\\lceil\\log_m l\\rceil$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$n$ elementni taqqoslab saralash: qarorlar daraxtida $\\ge n!$ barg $\\Rightarrow$ eng yomon holatda $\\ge\\lceil\\log_2 n!\\rceil$ taqqoslash."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Uchning darajasi — ildizdan unga yo'l uzunligi; balandlik $h$ — eng katta daraja. Barcha barglar $h$ yoki $h-1$ darajada bo'lsa — muvozanatlashgan.\nBalandligi $h$ bo'lgan $m$-ar daraxtda ko'pi bilan $m^h$ ta barg bor.\n$l$ ta barg bo'lsa $h\\ge\\lceil\\log_m l\\rceil$; to'la va muvozanatlashgan daraxtda $h=\\lceil\\log_m l\\rceil$.\n$n$ elementni taqqoslab saralash: qarorlar daraxtida $\\ge n!$ barg $\\Rightarrow$ eng yomon holatda $\\ge\\lceil\\log_2 n!\\rceil$ taqqoslash.",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M15-S28",
+      "segment_id": "M15-SEG-20",
+      "image": "presentations/slides/M15-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. To'la $m$-ar daraxtlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 29,
+      "student_frame": null,
+      "id": "M15-S29",
+      "segment_id": "M15-SEG-21",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Daraxtlarning xossalari"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 30,
+      "student_frame": null,
+      "id": "M15-S30",
+      "segment_id": "M15-SEG-21",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Xulosa",
+      "video_frame": 31,
+      "student_frame": 24,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nXulosa",
+      "id": "M15-S31",
+      "segment_id": "M15-SEG-22",
+      "image": "presentations/slides/M15-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• graf turlari: oddiy, multi-, psevdo-, digraf, aralash;\n• model qurishda 3 savol: yo'nalish, karralilik, sirtmoq;\n• daraxt: bog'langan + sikllarsiz $\\iff$ yagona yo'l;\n• $n$ uchli daraxtda $n-1$ qirra;\n• to'la $m$-ar: $n=mi+1$, \\ $l=(m-1)i+1$;\n• barglar $\\le m^h$, \\ $h\\ge\\lceil\\log_m l\\rceil$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZULAR",
+          "label": "— KEYINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "Graf terminologiyasi, darajalar, bog'lanish, Eyler va Gamilton yo'llari, eng qisqa yo'l."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'YLAB KO'RING",
+          "label": "— O'YLAB KO'RING",
+          "appears_at_step": 1,
+          "text": "Kompyuteringizdagi fayl tizimi daraxtining balandligi qancha bo'lishi mumkin?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• graf turlari: oddiy, multi-, psevdo-, digraf, aralash;\n• model qurishda 3 savol: yo'nalish, karralilik, sirtmoq;\n• daraxt: bog'langan + sikllarsiz $\\iff$ yagona yo'l;\n• $n$ uchli daraxtda $n-1$ qirra;\n• to'la $m$-ar: $n=mi+1$, \\ $l=(m-1)i+1$;\n• barglar $\\le m^h$, \\ $h\\ge\\lceil\\log_m l\\rceil$.\nGraf terminologiyasi, darajalar, bog'lanish, Eyler va Gamilton yo'llari, eng qisqa yo'l.\nKompyuteringizdagi fayl tizimi daraxtining balandligi qancha bo'lishi mumkin?",
+      "video_frame": 32,
+      "student_frame": 25,
+      "id": "M15-S32",
+      "segment_id": "M15-SEG-22",
+      "image": "presentations/slides/M15-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• 10 jamoali aylanma turnirda nechta o'yin bor?\n• 7 ta operatorli dastur uchun ustuvorlik grafini quring.\n• 3, 4 va 5 uchli izomorf bo'lmagan daraxtlarni chizing.\n• 10\\,000 uchli daraxtda nechta qirra bor?\nenumi4\n• 100 ichki uchli to'la 5-ar daraxtda $n$ va $l$ ni toping.\n• 76 bargli to'la 3-ar daraxt mavjudmi? 85 bargli-chi?\n• 1000 kishilik „yutqazgan chiqadi” turnirida nechta o'yin?\n• 100 bargli binar daraxtning minimal balandligi.",
+      "video_frame": 33,
+      "student_frame": 26,
+      "id": "M15-S33",
+      "segment_id": "M15-SEG-22",
+      "image": "presentations/slides/M15-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 34,
+      "student_frame": null,
+      "id": "M15-S34",
+      "segment_id": "M15-SEG-22",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M15-S12",
+      "box": "MISOL 8",
+      "lecture": "M15-L-EX-15.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M15-S20",
+      "box": "MISOL 2",
+      "lecture": "M15-L-EX-15.2-02",
+      "exists": true
+    }
+  ]
+}

@@ -20,10 +20,11 @@ from . import modarith as MA
 from . import ntheory as NT
 from . import recursion as RC
 from . import relations as RL
+from . import graphs as GH
 
 # mod*/nt*/rc*/rl* check kinds: the same shapes, dispatched to modarith (module 11), ntheory (module 12),
-# recursion (module 13) or relations (module 14)
-_RUN = {"mod": MA.run, "nt": NT.run, "rc": RC.run, "rl": RL.run}
+# recursion (module 13), relations (module 14) or graphs (module 15)
+_RUN = {"mod": MA.run, "nt": NT.run, "rc": RC.run, "rl": RL.run, "gr": GH.run}
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -189,7 +190,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                         chk = {**chk, "list": list(range(1, int(chk["list_range"]) + 1))}
                     v = AL.run(chk["algo"], chk)[chk["field"]]
                     val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
-                elif chk["kind"] in ("mod", "nt", "rc", "rl"):
+                elif chk["kind"] in ("mod", "nt", "rc", "rl", "gr"):
                     # chk: fn (divmod|trunc|…, see modarith.run; to_base|modexp|gcd|…, see ntheory.run), its inputs, field
                     v = _RUN[chk["kind"]](chk["fn"], chk)[chk.get("field", "value")]
                     if isinstance(v, bool):
@@ -244,7 +245,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = AL.run(chk["algo"], chk)[chk["field"]] == chk["equals"]
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine {chk['field']} = {AL.run(chk['algo'], chk)[chk['field']]}")
-            elif chk and chk["kind"] in ("mod_claim", "nt_claim", "rc_claim", "rl_claim"):
+            elif chk and chk["kind"] in ("mod_claim", "nt_claim", "rc_claim", "rl_claim", "gr_claim"):
                 v = _RUN[chk["kind"][:-6]](chk["fn"], chk)[chk.get("field", "value")]
                 got = (v == chk["equals"]) if "equals" in chk else bool(v)
                 if got != bool(ex["answer"]):
@@ -276,7 +277,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     want = cats[0] if _num_claim(it["claim"], {**chk, **{k: it[k] for k in ("env", "var", "from", "to") if k in it}}) else cats[1]
                     if it["answer"] != want:
                         errs.append(f"classify: engine says {want!r} for {it['claim']}")
-            elif chk and chk["kind"] in ("rc_items", "rl_items"):
+            elif chk and chk["kind"] in ("rc_items", "rl_items", "gr_items"):
                 # items carry the inputs of chk.fn (recursion.run / relations.run; e.g. text for wff, R for props);
                 # categories [true, false]
                 for it in ex["items"]:
@@ -370,10 +371,15 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             env = ex.get("env") or {}
             want = ST.value(ex["answer"], env)
             chk = ex.get("check")
-            if chk and chk["kind"] in ("set_value", "fn_image", "rl"):
+            if chk and chk["kind"] in ("set_value", "fn_image", "rl", "gr"):
                 if chk["kind"] == "fn_image":
                     got = ST.value("{" + ", ".join(FN.image(chk["map"], chk.get("S"))) + "}")
                     chk = {**chk, "expr": f"f({chk.get('S', 'A')})"}
+                elif chk["kind"] == "gr":
+                    # a set of vertices / statements computed by graphs.run (e.g. ancestors, leaves, before)
+                    r = GH.run(chk["fn"], chk)[chk.get("field", "value")]
+                    got = ST.value(r)
+                    chk = {**chk, "expr": f"{chk['fn']} → {r}"}
                 elif chk["kind"] == "rl":
                     # a relation (or a partition: field classes/value of classes) computed by relations.run
                     r = RL.run(chk["fn"], chk)[chk.get("field", "value")]
@@ -450,7 +456,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, NT.NTError, RC.RecError, RL.RelError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, MA.ModError, NT.NTError, RC.RecError, RL.RelError, GH.GraphError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -526,7 +532,7 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if o.get("value") == got]
         if truth != correct:
             errs.append(f"algo_options: engine {chk['field']} = {got}, keyed {correct}")
-    elif k in ("mod_options", "nt_options", "rc_options", "rl_options"):
+    elif k in ("mod_options", "nt_options", "rc_options", "rl_options", "gr_options"):
         # options carry `value` (number, list or bool); keyed = those equal to the engine's field.
         # With chk.per_option, each option carries its own inputs (merged over chk) and `value`.
         def _mget(c):
