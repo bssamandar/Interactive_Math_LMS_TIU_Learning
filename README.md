@@ -43,6 +43,10 @@ python3 tools/build_all.py --only M01
 
 To'liq video va egasi bergan taymkodlar bo'lsa: `register_videos.py M01 --timecodes tc.csv`, keyin `cut_video.py M01`. Taymkodsiz segment kesilmaydi.
 
+## Test nazorati (proktoring)
+
+Mavzuviy nazorat to'liq ekran, tab/oyna almashtirish, nusxa olish, veb-kamera (brauzer ichida yuz aniqlash) va vaqt nazorati bilan o'tadi; o'qituvchi talaba hisobotlarini `#/proctor` sahifasida tekshiradi. Batafsil: [docs/PROCTORING.md](docs/PROCTORING.md).
+
 ## Maxfiylik
 
 Repo ochiq. Shuning uchun asl TeX/PDF, faqat videoda ko'rsatiladigan V-slaydlar mazmuni va yakuniy nazorat kalitlari repoga qo'yilmaydi; ular faqat loyiha papkasida saqlanadi. Build har safar ochiq paketda bunday ma'lumot yo'qligini tekshiradi.
