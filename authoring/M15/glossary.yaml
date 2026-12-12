@@ -1,0 +1,30 @@
+# Terms as used in the lecture and slides (term text = source wording).
+- {term: "graf", en: "graph", definition: "G = (V, E): bo'sh bo'lmagan V uchlar to'plami va E qirralar to'plami; har bir qirra bir yoki ikkita uchga (oxirlariga) biriktiriladi.", refs: [M15-L-DEF-15.1-01, M15-S06], first_segment: M15-SEG-02}
+- {term: "uch", en: "vertex", definition: "Grafning V to'plami elementi (tugun).", refs: [M15-L-DEF-15.1-01, M15-S06], first_segment: M15-SEG-02}
+- {term: "qirra", en: "edge", definition: "Bir yoki ikkita uchni (o'z oxirlarini) bog'lovchi element; yo'naltirilmagan qirra {u, v} deb yoziladi.", refs: [M15-L-DEF-15.1-01, M15-S06], first_segment: M15-SEG-02}
+- {term: "oddiy graf", en: "simple graph", definition: "Har bir qirrasi ikki turli uchni bog'laydigan va bir juft uchni bir nechta qirra bog'lamaydigan graf.", refs: [M15-L-15.1.1, M15-S07], first_segment: M15-SEG-03}
+- {term: "multigraf", en: "multigraph", definition: "Karrali qirralarga ruxsat beruvchi (sirtmoqsiz) yo'naltirilmagan graf.", refs: [M15-L-15.1.1, M15-S07], first_segment: M15-SEG-03}
+- {term: "karrali qirralar", en: "multiple edges", definition: "Bir juft uchga biriktirilgan bir nechta qirra; ular soni — qirraning karraligi.", refs: [M15-L-15.1.1, M15-S07], first_segment: M15-SEG-03}
+- {term: "sirtmoq", en: "loop", definition: "Uchni o'zi bilan bog'lovchi qirra.", refs: [M15-L-15.1.1, M15-S07], first_segment: M15-SEG-03}
+- {term: "psevdograf", en: "pseudograph", definition: "Sirtmoqlar va karrali qirralarga ruxsat beruvchi yo'naltirilmagan graf.", refs: [M15-L-15.1.1, M15-S07], first_segment: M15-SEG-03}
+- {term: "yo'naltirilgan graf (digraf)", en: "directed graph", definition: "Uchlar va yoylar to'plami; (u, v) juftlikka biriktirilgan yoy u da boshlanib v da tugaydi.", refs: [M15-L-DEF-15.1-02, M15-S08], first_segment: M15-SEG-04}
+- {term: "oddiy yo'naltirilgan graf", en: "simple directed graph", definition: "Sirtmoq va karrali yoylari bo'lmagan yo'naltirilgan graf.", refs: [M15-L-15.1.1, M15-S08], first_segment: M15-SEG-04}
+- {term: "yo'naltirilgan multigraf", en: "directed multigraph", definition: "Karrali yoylarga ruxsat beruvchi yo'naltirilgan graf.", refs: [M15-L-15.1.1, M15-S08], first_segment: M15-SEG-04}
+- {term: "aralash graf", en: "mixed graph", definition: "Ham yo'naltirilgan, ham yo'naltirilmagan qirralarga ega graf.", refs: [M15-L-15.1.1, M15-S08], first_segment: M15-SEG-04}
+- {term: "ustuvorlik grafi", en: "precedence graph", definition: "Operatorlar — uchlar; S_j operator S_i dan oldin bajarilishi shart bo'lsa S_j → S_i yoy.", refs: [M15-L-EX-15.1-08, M15-S12], first_segment: M15-SEG-08}
+- {term: "aylanma turnir", en: "round-robin tournament", definition: "Har bir jamoa boshqa har biri bilan aynan bir marta o'ynaydigan turnir; grafida har juft uch orasida aynan bitta yoy.", refs: [M15-L-EX-15.1-13, M15-S13], first_segment: M15-SEG-09}
+- {term: "daraxt", en: "tree", definition: "Oddiy sikllarga ega bo'lmagan bog'langan yo'naltirilmagan graf.", refs: [M15-L-DEF-15.2-01, M15-S17], first_segment: M15-SEG-11}
+- {term: "o'rmon", en: "forest", definition: "Oddiy sikllarga ega bo'lmagan, bog'lanmagan graf; har bir komponenti daraxt.", refs: [M15-L-15.2.1, M15-S17], first_segment: M15-SEG-11}
+- {term: "ildizli daraxt", en: "rooted tree", definition: "Bir uchi ildiz deb ajratilgan va har bir qirrasi ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt.", refs: [M15-L-DEF-15.2-02, M15-S19], first_segment: M15-SEG-13}
+- {term: "ota-ona va farzand", en: "parent and child", definition: "Ildizli daraxtda u → v qirra bo'lsa, u — v ning ota-onasi, v — u ning farzandi.", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "aka-uka", en: "siblings", definition: "Ota-onasi bir xil uchlar.", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "ajdodlar va avlodlar", en: "ancestors and descendants", definition: "v ning ajdodlari — ildizdan v gacha yo'ldagi (v dan tashqari) uchlar; avlodlari — v ajdod bo'lgan uchlar.", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "barg", en: "leaf", definition: "Farzandi yo'q uch.", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "ichki uch", en: "internal vertex", definition: "Farzandi bor uch (farzandi bo'lsa, ildiz ham).", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "qism-daraxt", en: "subtree", definition: "Uch, uning barcha avlodlari va ularga tushuvchi qirralardan iborat daraxt.", refs: [M15-L-15.2.2, M15-S20], first_segment: M15-SEG-14}
+- {term: "m-ar daraxt", en: "m-ary tree", definition: "Har bir ichki uchi ko'pi bilan m ta farzandga ega ildizli daraxt; m = 2 — binar daraxt.", refs: [M15-L-DEF-15.2-03, M15-S21], first_segment: M15-SEG-15}
+- {term: "to'la m-ar daraxt", en: "full m-ary tree", definition: "Har bir ichki uchi aynan m ta farzandga ega ildizli daraxt.", refs: [M15-L-DEF-15.2-03, M15-S21], first_segment: M15-SEG-15}
+- {term: "tartiblangan ildizli daraxt", en: "ordered rooted tree", definition: "Har bir ichki uchning farzandlari tartiblangan (chapdan o'ngga) ildizli daraxt; binar daraxtda chap va o'ng farzand.", refs: [M15-L-15.2.2, M15-S21], first_segment: M15-SEG-15}
+- {term: "uch darajasi", en: "level of a vertex", definition: "Ildizdan uchgacha yagona yo'lning uzunligi; ildizning darajasi 0.", refs: [M15-L-15.2.5, M15-S28], first_segment: M15-SEG-20}
+- {term: "balandlik", en: "height", definition: "Ildizli daraxtdagi uchlar darajalarining eng kattasi.", refs: [M15-L-15.2.5, M15-S28], first_segment: M15-SEG-20}
+- {term: "muvozanatlashgan daraxt", en: "balanced tree", definition: "Balandligi h bo'lgan m-ar daraxt, barcha barglari h yoki h − 1 darajada.", refs: [M15-L-15.2.5, M15-S28], first_segment: M15-SEG-20}

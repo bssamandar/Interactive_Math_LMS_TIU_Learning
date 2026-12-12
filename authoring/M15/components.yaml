@@ -1,0 +1,84 @@
+# Interactive components of M15. Every preset is recomputed by the build (tools/lmslib/graphs.py,
+# mirrored by lms/js/graphs.js). No preset reuses a video-only (V) slide problem, and no preset shows the
+# answer of an exercise of a lesson the component is attached to.
+M15-IC-01:
+  type: graph-types
+  title: "Graf turini aniqlovchi"
+  purpose: "Uchlarni va qirralarni kiriting: {x, y} — yo'naltirilmagan qirra, (x, y) — yoy, takrorlangan qirra — karrali, {x, x} — sirtmoq. Dastur grafni chizadi, model qurishdagi uchta savolga (yo'nalish, karrali qirralar, sirtmoqlar) javob beradi va 15.1.1-jadval bo'yicha graf turini aytadi."
+  config:
+    V: "{a, b, c}"
+    E: "{a, b}, {b, c}, {a, c}"
+    presets:
+      - {label: "S07: oddiy graf", V: "{a, b, c}", E: "{a, b}, {b, c}, {a, c}", expect: {type: simple, m: 3}}
+      - {label: "S07: multigraf", V: "{a, b, c}", E: "{a, b}, {a, b}, {b, c}, {a, c}", expect: {type: multigraph, multiple: true, loops: false}}
+      - {label: "S07: psevdograf", V: "{a, b, c}", E: "{a, b}, {a, b}, {b, c}, {a, c}, {c, c}", expect: {type: pseudograph, loops: true}}
+      - {label: "15.1.2-rasm: liniyalar soni bilan", V: "{SF, LA, Den, Chi, Det, NY, Wash}", E: "{Den, Chi}, {Den, Chi}, {SF, Den}, {SF, LA}, {LA, Den}, {LA, Den}, {Chi, Det}, {Chi, Wash}, {Chi, NY}, {Chi, NY}, {Det, NY}, {NY, Wash}, {NY, Wash}", expect: {type: multigraph, loops: false}}
+      - {label: "15.1.3-rasm: diagnostika liniyalari", V: "{SF, LA, Den, Chi, Det, NY, Wash}", E: "{SF, SF}, {Den, Den}, {Det, Det}, {Wash, Wash}, {SF, Den}, {SF, LA}, {LA, Den}, {LA, Den}, {Den, Chi}, {Den, Chi}, {Chi, Det}, {Chi, Wash}, {Chi, NY}, {Det, NY}, {NY, Wash}, {NY, Wash}", expect: {type: pseudograph, loops: true}}
+      - {label: "15.1.4-rasm: bir tomonlama liniyalar", V: "{SF, LA, Den, Chi, Det, NY, Wash}", E: "(SF, Den), (LA, SF), (Chi, Det), (Wash, Chi), (NY, Chi), (Det, NY), (NY, Wash), (LA, Den), (Den, LA), (Chi, Den), (Den, Chi)", expect: {type: simple_digraph, directed: true}}
+      - {label: "yo'naltirilgan multigraf", V: "{x, y, z}", E: "(x, y), (x, y), (y, z), (z, x), (z, z)", expect: {type: directed_multigraph}}
+      - {label: "yoy va qirralar birga", V: "{1, 2, 3, 4}", E: "{1, 2}, {2, 3}, (3, 4), (4, 1), {4, 4}", expect: {type: mixed}}
+  source_refs: [M15-S07, M15-S08, M15-S09, M15-L-FIG-15.1.2, M15-L-FIG-15.1.3, M15-L-FIG-15.1.4, M15-L-TAB-15.1.1]
+
+M15-IC-02:
+  type: precedence-graph
+  title: "Ustuvorlik grafi"
+  purpose: "Dastur operatorlarini (har qatorda bitta o'zlashtirish: S1: x := ifoda) kiriting: dastur har bir operator qaysi operatorlardan keyin bajarilishi shartligini topadi, ustuvorlik grafini qatlamlarga ajratib chizadi va parallel bajarish uchun nechta bosqich yetarli ekanini ko'rsatadi."
+  config:
+    P: "S1: a := 4; S2: b := 7; S3: c := a + b; S4: d := a - 1; S5: e := c * d; S6: f := b + 1"
+    presets:
+      - {label: "6 ta operator", P: "S1: a := 4; S2: b := 7; S3: c := a + b; S4: d := a - 1; S5: e := c * d; S6: f := b + 1", s: S5, expect: {steps: 3, value: "{S1, S2, S3, S4}"}}
+      - {label: "kvadrat tenglama ildizlari", P: "S1: D := b*b - 4*a*c; S2: s := sqrt(D); S3: x1 := (-b + s)/(2*a); S4: x2 := (-b - s)/(2*a)", expect: {steps: 3, arc_count: 5}}
+      - {label: "7-mashq: faqat o'qilgan qiymatlar", P: "S1: x := 0; S2: x := x + 1; S3: y := 2; S4: z := y; S5: x := x + 2; S6: y := x + z; S7: z := 4", mode: flow, expect: {steps: 4}}
+      - {label: "7-mashq: qayta yozish tartibi bilan", P: "S1: x := 0; S2: x := x + 1; S3: y := 2; S4: z := y; S5: x := x + 2; S6: y := x + z; S7: z := 4", mode: full, s: S7, expect: {steps: 5, value: "{S1, S2, S3, S4, S5, S6}"}}
+  source_refs: [M15-S12, M15-L-EX-15.1-08, M15-L-FIG-15.1.7, M15-L-15.1.9]
+
+M15-IC-03:
+  type: tree-checker
+  title: "Daraxtmi yoki yo'q?"
+  purpose: "Yo'naltirilmagan grafni kiriting: dastur bog'lanishni va oddiy sikl yo'qligini tekshiradi, sikl bo'lsa uni qizil rangda ko'rsatadi, qirralar sonini n − 1 bilan solishtiradi. Ikki uchni kiritsangiz, ular orasidagi barcha oddiy yo'llar chiqadi (daraxtda yo'l yagona — 1-teorema)."
+  config:
+    V: "{a, b, c, d, e, f}"
+    E: "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}"
+    presets:
+      - {label: "1-misol: G₁", V: "{a, b, c, d, e, f}", E: "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}", expect: {tree: true, m: 5}}
+      - {label: "1-misol: G₂", V: "{a, b, c, d, e, f}", E: "{a, b}, {a, d}, {b, c}, {b, e}, {e, f}", u: a, v: f, expect: {tree: true, paths: 1}}
+      - {label: "1-misol: G₃ (sikl bor)", V: "{a, b, c, d, e, f}", E: "{a, b}, {a, d}, {b, e}, {b, f}, {c, f}, {d, e}", u: a, v: e, expect: {tree: false, connected: true, cycle: "a, b, e, d, a", paths: 2}}
+      - {label: "1-misol: G₄ (o'rmon)", V: "{a, b, c, d, e, f}", E: "{a, c}, {a, f}, {b, e}, {b, d}", expect: {tree: false, forest: true, count: 2}}
+      - {label: "G₁ ga {d, f} qirrani qo'shsak", V: "{a, b, c, d, e, f}", E: "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}, {d, f}", expect: {tree: false, acyclic: false}}
+      - {label: "karrali qirra — sikl", V: "{p, q, r}", E: "{p, q}, {p, q}, {q, r}", expect: {tree: false, cycle: "p, q, p"}}
+  source_refs: [M15-S17, M15-S18, M15-L-EX-15.2-01, M15-L-FIG-15.2.2, M15-L-DEF-15.2-01]
+
+M15-IC-04:
+  type: rooted-tree
+  title: "Ildizli daraxt terminologiyasi"
+  purpose: "Ildizli daraxtni „ota-ona: farzandlar” ko'rinishida (a: b c; b: d) yoki daraxt va ildiz bilan bering. Dastur daraxtni darajalar bo'yicha chizadi; uchni bossangiz, uning ota-onasi, farzandlari, aka-ukalari, ajdodlari va avlodlari ranglar bilan ajratiladi. Barglar, ichki uchlar, balandlik, m-arlik va muvozanat ham ko'rsatiladi."
+  config:
+    T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m"
+    presets:
+      - {label: "15.2.4-rasm (2-misol)", T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", expect: {height: 3, leaves: "{d, e, f, i, k, l, m}", internal: "{a, b, c, g, h, j}"}}
+      - {label: "15.2.4-rasm: g uchi", T: "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m", v: g, expect: {children: "{h, i, j}", parent: a}}
+      - {label: "15.2.3-rasm: ildiz a", V: "{a, b, c, d, e}", E: "{a, b}, {a, c}, {a, d}, {c, e}", root: a, expect: {height: 2, leaves: "{b, d, e}"}}
+      - {label: "15.2.3-rasm: ildiz c", V: "{a, b, c, d, e}", E: "{a, b}, {a, c}, {a, d}, {c, e}", root: c, expect: {height: 2, leaves: "{b, d, e}"}}
+      - {label: "15.2.5-rasm: T₁", T: "r: a b; a: c d", expect: {full: true, full_m: 2}}
+      - {label: "15.2.5-rasm: T₂", T: "r: a b c; b: d e f", expect: {full: true, full_m: 3}}
+      - {label: "15.2.5-rasm: T₃", T: "r: a b c d e", expect: {full: true, full_m: 5}}
+      - {label: "15.2.5-rasm: T₄", T: "r: a b; a: c d e; b: f g", expect: {full: false, m_min: 3}}
+  source_refs: [M15-S19, M15-S20, M15-S21, M15-L-EX-15.2-02, M15-L-FIG-15.2.3, M15-L-FIG-15.2.4, M15-L-EX-15.2-03, M15-L-FIG-15.2.5]
+
+M15-IC-05:
+  type: mary-tree
+  title: "To'la m-ar daraxt kalkulyatori"
+  purpose: "„To'la m-ar” rejimida m ni va n (uchlar), i (ichki uchlar) yoki l (barglar) dan bittasini kiriting: qolgan ikkitasi 4-teorema formulalari bilan, qadamma-qadam hisoblanadi; bunday daraxt mavjud bo'lmasa, sababi aytiladi. „Balandlik” rejimida m^h (barglar soni chegarasi) va ⌈log_m l⌉ (eng kichik balandlik) hisoblanadi."
+  config:
+    mode: mary
+    m: 4
+    l: 100
+    presets:
+      - {label: "8-misol: zanjirli xat, m = 4, l = 100", mode: mary, m: 4, l: 100, expect: {n: 133, i: 33}}
+      - {label: "to'la binar, i = 6", mode: mary, m: 2, i: 6, expect: {n: 13, l: 7}}
+      - {label: "to'la 3-ar, n = 13", mode: mary, m: 3, n: 13, expect: {i: 4, l: 9}}
+      - {label: "to'la 5-ar, n = 21", mode: mary, m: 5, n: 21, expect: {i: 4, l: 17}}
+      - {label: "to'la 3-ar, l = 8 — mavjud emas", mode: mary, m: 3, l: 8, expect: {valid: false}}
+      - {label: "balandlik: m = 3, h = 3, l = 20", mode: bound, m: 3, h: 3, l: 20, expect: {max_leaves: 27, min_height: 3}}
+      - {label: "balandlik: m = 10, h = 2, l = 1000", mode: bound, m: 10, h: 2, l: 1000, expect: {max_leaves: 100, min_height: 3}}
+  source_refs: [M15-S26, M15-S27, M15-S28, M15-L-EX-15.2-08, M15-L-15.2.4, M15-L-15.2.5]

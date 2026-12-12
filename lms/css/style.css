@@ -202,3 +202,13 @@ table.rmatrix td.mcell.diag { box-shadow: inset 0 0 0 1px #c7d2fe; }
 table.rmatrix td.mcell.click { cursor: pointer; }
 .classes { display: flex; flex-wrap: wrap; gap: .4em; margin: .4em 0; }
 .classes .cls { padding: .15em .5em; border-radius: 4px; font-family: monospace; border: 1px solid #d1d5db; }
+/* module 15: graphs and trees */
+svg.rgraph path.arc { stroke: #8a94a6; stroke-width: 1.6; fill: none; }
+svg.rgraph .arc.hot, svg.rgraph circle.loop.hot { stroke: #c0392b; stroke-width: 2.6; }
+svg.rgraph circle.vtx.sel { fill: #fde68a; }
+svg.rgraph circle.vtx.anc { fill: #dbeafe; }
+svg.rgraph circle.vtx.desc { fill: #dcfce7; }
+svg.rgraph circle.vtx.sib { fill: #fce7f3; }
+svg.rgraph .click { cursor: pointer; }
+svg.rgraph text.lvl { font-size: 10px; fill: #9aa3b2; }
+.steps { margin: .4em 0; line-height: 1.6; }

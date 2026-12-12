@@ -40,6 +40,7 @@ from lmslib import modarith as MA  # noqa: E402
 from lmslib import ntheory as NT  # noqa: E402
 from lmslib import recursion as RC  # noqa: E402
 from lmslib import relations as RL  # noqa: E402
+from lmslib import graphs as GH  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -202,6 +203,37 @@ def _rel_widget_values(typ: str, p: dict) -> dict:
         out = {"classes": [RL.cong(r, m, p.get("lo", -8), p.get("hi", 11))["list"] for r in range(m)]}
         if p.get("a") is not None:
             out["rep"] = RL.cong(p["a"], m)["rep"]
+        return out
+    raise KeyError(typ)
+
+
+GR_WIDGETS = ("graph-types", "precedence-graph", "tree-checker", "rooted-tree", "mary-tree")
+
+
+def _gr_widget_values(typ: str, p: dict) -> dict:
+    """What a module-15 widget shows for the inputs p (presets are self-contained)."""
+    if typ == "graph-types":
+        r = GH.run("classify", p)
+        return {**r, "pairs": r["n"] * (r["n"] - 1) // 2}
+    if typ == "precedence-graph":
+        return GH.run("prec", p)
+    if typ == "tree-checker":
+        r = GH.run("tree", p)
+        if p.get("u") is not None and p.get("v") is not None:
+            r = {**r, "paths": GH.run("paths", p)["value"]}
+        return r
+    if typ == "rooted-tree":
+        r = GH.run("rtree", p)
+        if p.get("v") is not None:
+            for w in ("children", "siblings", "ancestors", "descendants", "level") + (() if p["v"] == r["root"] else ("parent",)):
+                r = {**r, w: GH.run("rel", {**p, "what": w})["value"]}
+        return r
+    if typ == "mary-tree":
+        if p.get("mode", "mary") == "mary":
+            return GH.run("mary", {k: v for k, v in p.items() if k in ("m", "n", "i", "l")})
+        out = {"max_leaves": GH.run("leaf_bound", p)["value"]}
+        if int(p["m"]) >= 2:
+            out["min_height"] = GH.run("min_height", p)["value"]
         return out
     raise KeyError(typ)
 
@@ -584,6 +616,16 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     for k, v in (p_.get("expect") or {}).items():
                         check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
                 except (RL.RelError, KeyError, TypeError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in GR_WIDGETS:
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {k: v for k, v in p_.items() if k not in ("presets", "label", "expect", "extra")}
+                try:
+                    got = _gr_widget_values(c["type"], inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                except (GH.GraphError, KeyError, TypeError, ValueError) as err:
                     qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]

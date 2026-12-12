@@ -1,0 +1,91 @@
+{
+  "id": "M15-IC-04",
+  "type": "rooted-tree",
+  "title": "Ildizli daraxt terminologiyasi",
+  "purpose": "Ildizli daraxtni „ota-ona: farzandlar” ko'rinishida (a: b c; b: d) yoki daraxt va ildiz bilan bering. Dastur daraxtni darajalar bo'yicha chizadi; uchni bossangiz, uning ota-onasi, farzandlari, aka-ukalari, ajdodlari va avlodlari ranglar bilan ajratiladi. Barglar, ichki uchlar, balandlik, m-arlik va muvozanat ham ko'rsatiladi.",
+  "config": {
+    "T": "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m",
+    "presets": [
+      {
+        "label": "15.2.4-rasm (2-misol)",
+        "T": "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m",
+        "expect": {
+          "height": 3,
+          "leaves": "{d, e, f, i, k, l, m}",
+          "internal": "{a, b, c, g, h, j}"
+        }
+      },
+      {
+        "label": "15.2.4-rasm: g uchi",
+        "T": "a: b f g; b: c; c: d e; g: h i j; h: k; j: l m",
+        "v": "g",
+        "expect": {
+          "children": "{h, i, j}",
+          "parent": "a"
+        }
+      },
+      {
+        "label": "15.2.3-rasm: ildiz a",
+        "V": "{a, b, c, d, e}",
+        "E": "{a, b}, {a, c}, {a, d}, {c, e}",
+        "root": "a",
+        "expect": {
+          "height": 2,
+          "leaves": "{b, d, e}"
+        }
+      },
+      {
+        "label": "15.2.3-rasm: ildiz c",
+        "V": "{a, b, c, d, e}",
+        "E": "{a, b}, {a, c}, {a, d}, {c, e}",
+        "root": "c",
+        "expect": {
+          "height": 2,
+          "leaves": "{b, d, e}"
+        }
+      },
+      {
+        "label": "15.2.5-rasm: T₁",
+        "T": "r: a b; a: c d",
+        "expect": {
+          "full": true,
+          "full_m": 2
+        }
+      },
+      {
+        "label": "15.2.5-rasm: T₂",
+        "T": "r: a b c; b: d e f",
+        "expect": {
+          "full": true,
+          "full_m": 3
+        }
+      },
+      {
+        "label": "15.2.5-rasm: T₃",
+        "T": "r: a b c d e",
+        "expect": {
+          "full": true,
+          "full_m": 5
+        }
+      },
+      {
+        "label": "15.2.5-rasm: T₄",
+        "T": "r: a b; a: c d e; b: f g",
+        "expect": {
+          "full": false,
+          "m_min": 3
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M15-S19",
+    "M15-S20",
+    "M15-S21",
+    "M15-L-EX-15.2-02",
+    "M15-L-FIG-15.2.3",
+    "M15-L-FIG-15.2.4",
+    "M15-L-EX-15.2-03",
+    "M15-L-FIG-15.2.5"
+  ]
+}

@@ -1,0 +1,1949 @@
+{
+  "module": "M15",
+  "lessons": [
+    {
+      "id": "M15-ML-01",
+      "segment_id": "M15-SEG-01",
+      "order": 1,
+      "title": "Kirish: graflar nima uchun kerak",
+      "video_only": false,
+      "objective": "Graf tushunchasi nima uchun kerakligini va bu mavzuda nimalar (graf turlari, graf modellari, daraxtlar va ularning xossalari) o'rganilishini bilish.",
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "concepts": [
+        "graphs_motivation"
+      ],
+      "slide_range": [
+        "M15-S01",
+        "M15-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-CH15",
+              "origin": "lecture_verbatim",
+              "markdown": "**G**raflar — uchlar (vertices) va ularni bog’lovchi qirralardan (edges) iborat diskret tuzilmalar. Qirralarning yo’nalishi bor-yo’qligi, bir juft uchni bir nechta qirra bog’lashi va sirtmoqlarga ruxsat berilishiga qarab graflarning turli xillari mavjud."
+            },
+            {
+              "ref": "M15-L-CH15",
+              "origin": "lecture_verbatim",
+              "markdown": "Deyarli har qanday sohadagi masalani graf modeli yordamida ifodalash mumkin: odamlar o’rtasidagi tanishlik, tadqiqotchilar hamkorligi, telefon qo’ng’iroqlari, veb-sahifalar havolalari, dastur modullari orasidagi bog’liqlik, yo’l xaritalari, ekologik raqobat va turnir natijalari. Mavzuning ikkinchi qismida graflarning eng muhim turi — **daraxtlar** o’rganiladi: ildizli daraxtlar, $m$-ar daraxtlar, ularning qo’llanilishi (molekulalar, tashkilotlar, fayl tizimlari) va asosiy xossalari."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M15-S01.png"
+            },
+            {
+              "id": "M15-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M15-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M15-S03.png"
+            },
+            {
+              "id": "M15-S04",
+              "title": "Nima uchun bu muhim?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M15-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-01-E1",
+            "M15-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Graf — uchlar va ularni bog'lovchi qirralardan iborat diskret tuzilma; deyarli har qanday „obyektlar va ular orasidagi bog'lanishlar” masalasini graf bilan modellashtirish mumkin. Mavzuda graf turlari, graf modellari, daraxtlar, ildizli va m-ar daraxtlar hamda ularning xossalari o'rganiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S03 (reja) va S04 (navigator, ijtimoiy tarmoq, internet, fayl tizimi; 1000 kishilik turnir savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M15-ML-02",
+      "segment_id": "M15-SEG-02",
+      "order": 2,
+      "title": "Graf ta'rifi",
+      "video_only": false,
+      "objective": "Grafni bo'sh bo'lmagan uchlar to'plami va qirralar to'plami sifatida ta'riflash, qirraning oxirlarini, chekli va cheksiz graflarni farqlash.",
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "concepts": [
+        "graph_def"
+      ],
+      "slide_range": [
+        "M15-S05",
+        "M15-S06"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-DEF-15.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> $G=(V,E)$ *graf* bo’sh bo’lmagan $V$ *uchlar* (tugunlar) to’plami va $E$ *qirralar* to’plamidan iborat. Har bir qirra bir yoki ikkita uchga biriktiriladi; ular qirraning **oxirlari** deyiladi. Qirra o’z oxirlarini **bog’laydi**.\n>"
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "$V$ cheksiz bo’lishi ham mumkin; cheksiz uchlar yoki qirralar to’plamiga ega graf **cheksiz graf**, aks holda **chekli graf** deyiladi. Biz asosan chekli graflarni o’rganamiz."
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, tarmoq ma’lumot markazlari va ular orasidagi aloqa liniyalaridan iborat. Har bir markazni nuqta, har bir liniyani kesma bilan tasvirlasak, 15.1.1-rasmdagi graf hosil bo’ladi. Grafni qanday chizish muhim emas — muhimi, qaysi uchlar qirralar bilan bog’langanligi to’g’ri ko’rsatilgan bo’lsin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S05",
+              "title": "1-QISM. Graflar va graf modellari",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M15-S05.png"
+            },
+            {
+              "id": "M15-S06",
+              "title": "Graf ta'rifi",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M15-S06.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "G = (V, E),\\qquad V \\ne \\varnothing",
+              "label": "graf: uchlar va qirralar to'plami",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-02-E1",
+            "M15-ML-02-E2",
+            "M15-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$G = (V, E)$ graf — bo'sh bo'lmagan $V$ uchlar to'plami va $E$ qirralar to'plami; har bir qirra bir yoki ikkita uchga (o'z oxirlariga) biriktiriladi. Uchlar yoki qirralar to'plami cheksiz bo'lsa — cheksiz graf, aks holda chekli graf. Grafni qanday chizish muhim emas, faqat bog'lanishlar muhim."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "S06 dagi kompyuter tarmog'i ma'ruzaning 15.1.1-rasmi bilan bir xil (7 ta ma'lumot markazi)."
+    },
+    {
+      "id": "M15-ML-03",
+      "segment_id": "M15-SEG-03",
+      "order": 3,
+      "title": "Oddiy graf, multigraf, psevdograf",
+      "video_only": false,
+      "objective": "Oddiy graf, multigraf va psevdografni farqlash: karrali qirralar va sirtmoqlarni topish.",
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "concepts": [
+        "simple_graph",
+        "multigraph",
+        "pseudograph"
+      ],
+      "slide_range": [
+        "M15-S07",
+        "M15-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu grafda har bir qirra ikkita **turli** uchni bog’laydi va hech qanday ikki qirra bir xil juftlikni bog’lamaydi. Bunday graf **oddiy graf** deyiladi. Oddiy grafda $\\{u,v\\}$ juftlikka biriktirilgan qirrani shunchaki $\\{u,v\\}$ deb yozamiz."
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar ikki markaz orasida bir nechta liniya bo’lsa (15.1.2-rasm), bir juft uchni bir nechta qirra bog’laydi. Bunday **karrali qirralarga** ruxsat beruvchi graflar **multigraflar** deyiladi. $\\{u,v\\}$ juftlikka $m$ ta turli qirra biriktirilgan bo’lsa, $\\{u,v\\}$ — **karraligi** $m$ bo’lgan qirra deyiladi."
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zan liniya markazni o’zi bilan bog’laydi (masalan, diagnostika uchun qayta aloqa liniyasi). Uchni o’zi bilan bog’lovchi qirra **sirtmoq** (loop) deyiladi. Sirtmoqlar va karrali qirralarga ruxsat beruvchi graflar **psevdograflar** deyiladi (15.1.3-rasm)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S07",
+              "title": "Oddiy graf, multigraf, psevdograf",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M15-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-03-E1",
+            "M15-ML-03-E2",
+            "M15-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Oddiy grafda har bir qirra ikki turli uchni bog'laydi va bir juftni bitta qirra bog'laydi. Multigrafda karrali qirralar bo'lishi mumkin (juftlikka biriktirilgan qirralar soni — karraligi). Psevdografda karrali qirralar bilan birga sirtmoqlar (uchni o'zi bilan bog'lovchi qirralar) ham bo'lishi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-04"
+        }
+      ],
+      "notes_for_reviewers": "S07 dagi uchta kichik graf (oddiy, multigraf, psevdograf) M15-IC-01 da preset sifatida bor; 15.1.2- va 15.1.3-rasmlardagi tarmoqlar ham."
+    },
+    {
+      "id": "M15-ML-04",
+      "segment_id": "M15-SEG-04",
+      "order": 4,
+      "title": "Yo'naltirilgan graflar",
+      "video_only": false,
+      "objective": "Yo'naltirilgan grafni (yoylar, yoyning boshi va oxiri) tushunish; oddiy yo'naltirilgan graf, yo'naltirilgan multigraf va aralash grafni farqlash.",
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "concepts": [
+        "directed_graph",
+        "directed_types"
+      ],
+      "slide_range": [
+        "M15-S08",
+        "M15-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Shu paytgacha ko’rilgan graflar **yo’naltirilmagan** edi. Biroq ba’zi liniyalar faqat bir yo’nalishda ishlashi mumkin (15.1.4-rasm). Bunday tarmoqni modellashtirish uchun yo’naltirilgan graflardan foydalanamiz."
+            },
+            {
+              "ref": "M15-L-DEF-15.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> *Yo’naltirilgan graf* (digraf) $(V,E)$ bo’sh bo’lmagan $V$ uchlar to’plami va $E$ *yo’naltirilgan qirralar* (yoylar) to’plamidan iborat. Har bir yoy tartiblangan juftlikka biriktiriladi: $(u,v)$ juftlikka biriktirilgan yoy $u$ da **boshlanib**, $v$ da **tugaydi**.\n>"
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Yoyning yo’nalishi strelka bilan ko’rsatiladi. Yo’naltirilgan grafda sirtmoqlar, bir xil yo’nalishdagi karrali yoylar va qarama-qarshi yo’nalishdagi yoylar bo’lishi mumkin. Sirtmoq va karrali yoylarsiz digraf **oddiy yo’naltirilgan graf** deyiladi; unda $(u,v)$ juftlikka biriktirilgan yoyni $(u,v)$ deb yozamiz. Karrali yoylarga ruxsat beruvchi digraflar **yo’naltirilgan multigraflar** deyiladi. Ham yo’naltirilgan, ham yo’naltirilmagan qirralarga ega graf **aralash graf** deyiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S08",
+              "title": "Yo'naltirilgan graflar",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M15-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(u, v) \\ne (v, u):\\quad u \\to v \\text{ yoy } u \\text{ da boshlanib, } v \\text{ da tugaydi}",
+              "label": "yoy — tartiblangan juftlik",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-04-E1",
+            "M15-ML-04-E2",
+            "M15-ML-04-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Yo'naltirilgan grafda (digrafda) har bir yoy tartiblangan juftlikka biriktiriladi: $(u, v)$ yoy $u$ da boshlanib $v$ da tugaydi. Sirtmoq va karrali yoylarsiz digraf — oddiy yo'naltirilgan graf, karrali yoylar bilan — yo'naltirilgan multigraf. Yo'naltirilgan va yo'naltirilmagan qirralarga ega graf — aralash graf."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-05"
+        }
+      ],
+      "notes_for_reviewers": "S08 dagi bir tomonlama liniyalar tarmog'i ma'ruzaning 15.1.4-rasmi; u M15-IC-01 da preset sifatida bor."
+    },
+    {
+      "id": "M15-ML-05",
+      "segment_id": "M15-SEG-05",
+      "order": 5,
+      "title": "Graflar terminologiyasi va model qurish",
+      "video_only": false,
+      "objective": "15.1.1-jadval bo'yicha graf turlarini umumlashtirish va graf modelini qurishda uchta savolga (yo'nalish, karrali qirralar, sirtmoqlar) javob berish.",
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "concepts": [
+        "graph_terminology",
+        "model_questions"
+      ],
+      "slide_range": [
+        "M15-S09",
+        "M15-S09"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "15.1.1-jadvalda graflar turlari umumlashtirilgan."
+            },
+            {
+              "ref": "M15-L-TAB-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Jadval 15.1.1: Graflar terminologiyasi.*"
+            },
+            {
+              "ref": "M15-L-15.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Eslatma Terminologiya darsliklarda bir xil emas: ba’zi mualliflar ,,graf” deganda faqat oddiy grafni, boshqalari esa psevdografni tushunadi. Shuning uchun har doim qaysi tur nazarda tutilganini aniqlashtirish kerak."
+            },
+            {
+              "ref": "M15-L-15.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Graf modelini qurishda grafning tuzilishi haqidagi uchta savolga javob berish kerak:"
+            },
+            {
+              "ref": "M15-L-15.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu savollarga javob modellashtirilayotgan jarayonni tushunishni talab qiladi. Keyingi misollar graf modellarining turli sohalarda qo’llanilishini ko’rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S09",
+              "title": "Graflar terminologiyasi",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M15-S09.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-05-E1",
+            "M15-ML-05-E2",
+            "M15-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Graf turi uchta savol bilan aniqlanadi: qirralar yo'naltirilganmi, karrali qirralar bo'lishi mumkinmi, sirtmoqlar bo'lishi mumkinmi (15.1.1-jadval). Terminologiya darsliklarda farq qiladi, shuning uchun qaysi tur nazarda tutilganini har doim aniqlashtirish kerak."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-06"
+        }
+      ],
+      "notes_for_reviewers": "S09 dagi jadval ma'ruzaning 15.1.1-jadvali bilan bir xil; pastdagi uchta savol — 15.1.2-bo'lim."
+    },
+    {
+      "id": "M15-ML-06",
+      "segment_id": "M15-SEG-06",
+      "order": 6,
+      "title": "Ijtimoiy tarmoqlar",
+      "video_only": false,
+      "objective": "Ijtimoiy tarmoqlarni (tanishlik, ta'sir, hamkorlik) graf bilan modellashtirish va graf turini asoslash.",
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "concepts": [
+        "social_graphs"
+      ],
+      "slide_range": [
+        "M15-S10",
+        "M15-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-EX-15.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\n**Tanishlik va do’stlik graflari.** Odamlar uchlar bilan ifodalanadi; ikki kishi bir-birini tanisa (yoki ijtimoiy tarmoqda do’st bo’lsa), ular yo’naltirilmagan qirra bilan bog’lanadi. Karrali qirralar va sirtmoqlar ishlatilmaydi — bu **oddiy graf** (15.1.5-rasm, chapda). Dunyodagi barcha odamlarning tanishlik grafi milliardlab uch va ehtimol trillionlab qirraga ega."
+            },
+            {
+              "ref": "M15-L-EX-15.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 2**\n\n**Ta’sir graflari.** Guruhdagi ba’zi odamlar boshqalarning fikriga ta’sir qiladi. Har bir kishi uch bilan, $a$ kishi $b$ ga ta’sir qilsa — $a$ dan $b$ ga yoy bilan ifodalanadi. Sirtmoq va karrali yoylar yo’q — bu **oddiy yo’naltirilgan graf** (15.1.5-rasm, o’ngda). Unda Debora Brayan, Fred va Lindaga ta’sir qiladi, lekin unga hech kim ta’sir qilmaydi; Yvonne va Brayan bir-biriga ta’sir qiladi."
+            },
+            {
+              "ref": "M15-L-EX-15.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\n**Hamkorlik graflari.** Ikki kishi birga ishlagan bo’lsa (masalan, birgalikda maqola yozgan yoki bitta filmda o’ynagan), ular yo’naltirilmagan qirra bilan bog’lanadi. Bu ham oddiy graf. **Gollivud grafida** aktyorlar uchlar, birga suratga tushganlar qirra bilan bog’langan; unda 2,9 milliondan ortiq uch bor. Matematiklar hamkorlik grafida 2004-yilda 400 000 dan ortiq uch va 675 000 qirra bo’lgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S10",
+              "title": "Ijtimoiy tarmoqlar",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M15-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-06-E1",
+            "M15-ML-06-E2",
+            "M15-ML-06-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Tanishlik va hamkorlik graflari — oddiy graflar (munosabat ikki tomonlama), ta'sir grafi — oddiy yo'naltirilgan graf ($a$ $b$ ga ta'sir qilsa $a \\to b$). Gollivud grafida 2,9 milliondan ortiq uch bor."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-07"
+        }
+      ],
+      "notes_for_reviewers": "S10 dagi tanishlik va ta'sir graflari ma'ruzaning 15.1.5-rasmi bilan bir xil."
+    },
+    {
+      "id": "M15-ML-07",
+      "segment_id": "M15-SEG-07",
+      "order": 7,
+      "title": "Aloqa va axborot tarmoqlari",
+      "video_only": false,
+      "objective": "Qo'ng'iroqlar, veb va iqtiboslar graflarini qurish va ularning turini tushuntirish.",
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "concepts": [
+        "communication_graphs"
+      ],
+      "slide_range": [
+        "M15-S11",
+        "M15-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-EX-15.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\n**Qo’ng’iroqlar graflari.** Telefon raqamlari uchlar, $a$ raqamdan $b$ raqamga qilingan har bir qo’ng’iroq — $a$ dan $b$ ga yoy. Bir raqamdan ikkinchisiga bir necha marta qo’ng’iroq qilinishi mumkin, shuning uchun bu **yo’naltirilgan multigraf** (15.1.6-rasm). Unda 1234 dan 9876 ga uch marta, teskari yo’nalishda ikki marta qo’ng’iroq qilingan. Agar faqat qo’ng’iroq bo’lgan-bo’lmaganligi muhim bo’lsa, oddiy yo’naltirilmagan graf yetarli. AT&T da 20 kunlik qo’ng’iroqlar grafi taxminan 290 million uch va 4 milliard qirraga ega bo’lgan."
+            },
+            {
+              "ref": "M15-L-EX-15.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\n**Veb grafi.** Har bir veb-sahifa uch; $a$ sahifada $b$ ga havola bo’lsa, $a$ dan $b$ ga yoy. Veb grafi deyarli uzluksiz o’zgaradi; qidiruv tizimlarining kroulerlari aynan shu graf bo’ylab harakatlanib sahifalarni indekslaydi."
+            },
+            {
+              "ref": "M15-L-EX-15.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n**Iqtiboslar graflari.** Har bir maqola uch; $a$ maqola $b$ maqolaga iqtibos keltirsa, $a$ dan $b$ ga yoy. Maqola o’ziga iqtibos keltirmaydi va bir maqolaga bir marta havola qilinadi, shuning uchun bu oddiy yo’naltirilgan graf."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S11",
+              "title": "Aloqa va axborot tarmoqlari",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M15-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-07-E1",
+            "M15-ML-07-E2",
+            "M15-ML-07-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Qo'ng'iroqlar grafi — yo'naltirilgan multigraf (har bir qo'ng'iroq — yoy). Veb grafida sahifa $a$ da $b$ ga havola bo'lsa $a \\to b$ yoy; iqtiboslar grafida maqola $a$ maqola $b$ ga iqtibos keltirsa $a \\to b$ yoy — bu oddiy yo'naltirilgan graf."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-08"
+        }
+      ],
+      "notes_for_reviewers": "S11 dagi qo'ng'iroqlar grafi ma'ruzaning 15.1.6-rasmi; veb va iqtiboslar graflari 5- va 6-misollar."
+    },
+    {
+      "id": "M15-ML-08",
+      "segment_id": "M15-SEG-08",
+      "order": 8,
+      "title": "Dasturiy ta'minot: ustuvorlik grafi",
+      "video_only": false,
+      "objective": "Modul bog'liqlik va ustuvorlik graflarini qurish; ustuvorlik grafidan qaysi operatorlar oldin bajarilishi shartligini va qaysilarini parallel bajarish mumkinligini aniqlash.",
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "concepts": [
+        "software_graphs",
+        "precedence_graph"
+      ],
+      "slide_range": [
+        "M15-S12",
+        "M15-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-EX-15.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\n**Modul bog’liqlik graflari.** Dastur modullari uchlar; $b$ modul $a$ modulga bog’liq bo’lsa, $a$ dan $b$ ga yoy. 15.1.7-rasmda veb-brauzer modullarining bog’liqlik grafi ko’rsatilgan."
+            },
+            {
+              "ref": "M15-L-EX-15.1-08",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 8**\n\n**Ustuvorlik graflari va parallel hisoblash.** Kompyuter dasturidagi ba’zi operatorlarni faqat boshqalari bajarilgandan keyin bajarish mumkin. Har bir operator uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo’lsa, $S_j$ dan $S_i$ ga yoy. Bunday graf **ustuvorlik grafi** deyiladi. Masalan, $$\\begin{gathered}S_1: a:=0;\\quad S_2: b:=1;\\quad S_3: c:=a+1;\\\\ S_4: d:=b+a;\\quad S_5: e:=d+1;\\quad S_6: e:=c+d\\end{gathered}$$ dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (15.1.7-rasm, o’ngda). Bog’liq bo’lmagan operatorlarni parallel bajarish mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S12",
+              "title": "Dasturiy ta'minot: ustuvorlik grafi",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M15-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "S_j \\to S_i \\iff S_j \\text{ operator } S_i \\text{ dan oldin bajarilishi shart}",
+              "label": "ustuvorlik grafi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-08-E1",
+            "M15-ML-08-E2",
+            "M15-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ustuvorlik grafida har bir operator — uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo'lsa, $S_j \\to S_i$ yoy. Bog'liq bo'lmagan operatorlarni parallel bajarish mumkin; ko'p yadroli protsessorlar shunday graf yordamida dasturni parallellashtiradi. Modul bog'liqlik grafida $b$ modul $a$ ga bog'liq bo'lsa $a \\to b$ yoy."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-09"
+        }
+      ],
+      "notes_for_reviewers": "S12 dagi dastur va ustuvorlik grafi ma'ruzaning 8-misoli va 15.1.7-rasmi bilan bir xil (rasmda „oldin bajarilishi shart” bo'lgan barcha juftliklar yoy bilan ko'rsatilgan)."
+    },
+    {
+      "id": "M15-ML-09",
+      "segment_id": "M15-SEG-09",
+      "order": 9,
+      "title": "Transport, biologiya, turnirlar",
+      "video_only": false,
+      "objective": "Transport, biologik tarmoqlar va turnirlarni graf bilan modellashtirish; aylanma turnirdagi o'yinlar sonini topish.",
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "concepts": [
+        "transport_bio_graphs",
+        "tournament_graph",
+        "elimination_tournament"
+      ],
+      "slide_range": [
+        "M15-S13",
+        "M15-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-EX-15.1-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n**Aviakompaniya yo’nalishlari.** Aeroportlar uchlar; har bir reys — jo’nash aeroportidan qo’nish aeroportiga yoy. Bir kunda bir yo’nalishda bir nechta reys bo’lishi mumkin, shuning uchun bu yo’naltirilgan multigraf."
+            },
+            {
+              "ref": "M15-L-EX-15.1-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n**Yo’l tarmoqlari.** Chorrahalar uchlar, yo’llar qirralar. Ikki tomonlama yo’llar yo’naltirilmagan, bir tomonlama yo’llar yo’naltirilgan qirralar bilan ifodalanadi — natijada **aralash graf** hosil bo’ladi. Chorrahalar orasida bir nechta yo’l va aylanma yo’llar (sirtmoqlar) bo’lishi mumkin."
+            },
+            {
+              "ref": "M15-L-EX-15.1-11",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 11**\n\n**Ekologik uya ustma-ust tushish grafi.** Turlar uchlar; ikki tur bir xil oziq manbalari uchun raqobatlashsa, ular yo’naltirilmagan qirra bilan bog’lanadi (15.1.8-rasm, chapda). Masalan, sichqon va yer qazuvchi (shrew) raqobatlashadi, qarg’a va yer qazuvchi esa yo’q."
+            },
+            {
+              "ref": "M15-L-EX-15.1-12",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 12**\n\n**Oqsillarning o’zaro ta’sir graflari.** Hujayradagi oqsillar uchlar; ikki oqsil o’zaro ta’sirlashsa, qirra bilan bog’lanadi (15.1.8-rasm, o’ngda). Inson hujayrasidagi barcha oqsillar grafi juda katta bo’lib, ma’lum funksiyalar uchun javobgar oqsillar guruhlarini aniqlashda graf algoritmlari qo’llaniladi."
+            },
+            {
+              "ref": "M15-L-EX-15.1-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\n**Aylanma turnirlar.** Har bir jamoa boshqa har bir jamoa bilan aynan bir marta o’ynaydigan turnir **aylanma** (round-robin) turnir deyiladi. Jamoalar uchlar; $a$ jamoa $b$ ni yutsa, $a$ dan $b$ ga yoy. Bu oddiy yo’naltirilgan graf bo’lib, har bir juft turli uch orasida aynan bitta yoy bor. Masalan, 6 jamoali turnirda $\\binom62=15$ ta yoy bo’ladi."
+            },
+            {
+              "ref": "M15-L-EX-15.1-14",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 14**\n\n**Yakkalikdan chiqarish turnirlari.** Har bir o’yindan keyin yutqazgan jamoa chiqib ketadi. Bunday turnir ildizi g’olib bo’lgan daraxt ko’rinishida tasvirlanadi (daraxtlar 15.2-bo’limda o’rganiladi)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S13",
+              "title": "Transport, biologiya, turnirlar",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M15-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\binom n2 = \\frac{n(n-1)}{2}",
+              "label": "aylanma turnirdagi o'yinlar (yoylar) soni; n uchli oddiy grafdagi qirralar soni ko'pi bilan",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-09-E1",
+            "M15-ML-09-E2",
+            "M15-ML-09-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Aviareyslar — yo'naltirilgan multigraf, yo'l tarmog'i — aralash graf, uya grafi va oqsillar grafi — oddiy graflar. Aylanma turnirda har juft jamoa orasida aynan bitta yoy (g'olibdan mag'lubga) bor, o'yinlar soni $n(n-1)/2$. „Yutqazgan chiqadi” turniri — ildizi g'olib bo'lgan daraxt."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-10"
+        }
+      ],
+      "notes_for_reviewers": "S13 — 9–14-misollarning qisqacha bayoni."
+    },
+    {
+      "id": "M15-ML-10",
+      "segment_id": "M15-SEG-10",
+      "order": 10,
+      "title": "V-1. Graflar va modellar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M15-S14",
+        "M15-S15"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S14",
+              "title": "V-1. Graflar va modellar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M15-S15",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: graf turlari, oddiy grafdagi qirralar soni, turnirlar, ustuvorlik va qo'ng'iroqlar graflari (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M15-ML-11",
+      "segment_id": "M15-SEG-11",
+      "order": 11,
+      "title": "Daraxt va o'rmon",
+      "video_only": false,
+      "objective": "Daraxt va o'rmonni ta'riflash, berilgan grafning daraxt yoki o'rmon ekanini tekshirish.",
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "concepts": [
+        "tree_def",
+        "forest"
+      ],
+      "slide_range": [
+        "M15-S16",
+        "M15-S17"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bog’langan, oddiy sikllarga ega bo’lmagan graf **daraxt** deyiladi. Daraxtlar 1857-yilda ingliz matematigi Artur Keli tomonidan ma’lum kimyoviy birikmalarni sanashda qo’llanilgan. Shundan beri ular ko’plab sohalarda ishlatiladi: shajaralar (15.2.1-rasm), qidirish va saralash algoritmlari, ma’lumotlarni siqish, fayl tizimlari va boshqalar."
+            },
+            {
+              "ref": "M15-L-DEF-15.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> *Daraxt* — oddiy sikllarga ega bo’lmagan bog’langan yo’naltirilmagan graf.\n>"
+            },
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Daraxtda oddiy sikl bo’lmagani uchun unda karrali qirralar va sirtmoqlar ham yo’q (ular sikl hosil qilar edi). Demak, har qanday daraxt — **oddiy graf**."
+            },
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Bog’lanmagan, lekin oddiy sikllarga ega bo’lmagan graf **o’rmon** deyiladi; uning har bir bog’langan komponenti daraxt. Masalan, 15.2.2-rasmdagi $G_4$ — ikki daraxtdan iborat o’rmon."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S16",
+              "title": "2-QISM. Daraxtlarga kirish",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M15-S16.png"
+            },
+            {
+              "id": "M15-S17",
+              "title": "Daraxt va o'rmon",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M15-S17.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M15-L-EX-15.2-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\n15.2.2-rasmdagi graflarning qaysilari daraxt?\n\n***Yechim:*** $G_1$ va $G_2$ — daraxt: ular bog’langan va oddiy siklga ega emas. $G_3$ daraxt emas, chunki unda $e,b,a,d,e$ oddiy sikl bor. $G_4$ daraxt emas, chunki u bog’lanmagan.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-11-E1",
+            "M15-ML-11-E2",
+            "M15-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Daraxt — bog'langan, oddiy sikllarga ega bo'lmagan yo'naltirilmagan graf; unda karrali qirralar va sirtmoqlar yo'q, demak u oddiy graf. Sikllarsiz, lekin bog'lanmagan graf — o'rmon; uning har bir komponenti daraxt."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-12"
+        }
+      ],
+      "notes_for_reviewers": "S17 dagi $G_1$–$G_4$ graflari ma'ruzaning 1-misoli va 15.2.2-rasmi bilan bir xil; ular M15-IC-03 da preset sifatida chiziladi."
+    },
+    {
+      "id": "M15-ML-12",
+      "segment_id": "M15-SEG-12",
+      "order": 12,
+      "title": "Daraxtning muqobil ta'rifi: yagona yo'l",
+      "video_only": false,
+      "objective": "Daraxt ⇔ istalgan ikki uch orasida yagona oddiy yo'l (1-teorema) ekanini tushunish va qo'llash.",
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "concepts": [
+        "tree_unique_path"
+      ],
+      "slide_range": [
+        "M15-S18",
+        "M15-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Daraxtlar ko’pincha ,,istalgan ikki uchi orasida yagona oddiy yo’l bo’lgan graf” sifatida ham ta’riflanadi. 1-teorema bu ta’riflarning teng kuchliligini ko’rsatadi."
+            },
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA** Yo’naltirilmagan graf daraxt bo’lishi uchun uning istalgan ikki uchi orasida yagona oddiy yo’l mavjud bo’lishi zarur va yetarli."
+            },
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Avval $T$ daraxt bo’lsin. $T$ bog’langan, shuning uchun istalgan $x$ va $y$ uchlar orasida oddiy yo’l bor. Agar ikkita turli oddiy yo’l bo’lsa, birinchi yo’l bo’ylab $x$ dan $y$ ga, so’ng ikkinchi yo’lning teskarisi bo’ylab $y$ dan $x$ ga borib sikl hosil qilamiz; undan oddiy sikl ajratish mumkin — bu ziddiyat. Demak, yo’l yagona."
+            },
+            {
+              "ref": "M15-L-15.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Endi $T$ ning istalgan ikki uchi orasida yagona oddiy yo’l bo’lsin. U holda $T$ bog’langan. Agar $T$ da $x_0,x_1,\\dots,x_{n-1},x_0$ oddiy sikl bo’lsa, $x_0$ dan $x_1$ ga ikkita oddiy yo’l bo’lar edi: $x_0,x_1$ va $x_0,x_{n-1},\\dots,x_1$. Bu yagonalikka zid. Demak, $T$ daraxt."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S18",
+              "title": "Daraxtning muqobil ta'rifi",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M15-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-12-E1",
+            "M15-ML-12-E2",
+            "M15-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Yo'naltirilmagan graf daraxt bo'lishi uchun istalgan ikki uchi orasida yagona oddiy yo'l bo'lishi zarur va yetarli (1-teorema). Daraxtdan istalgan qirrani olib tashlasak bog'lanish yo'qoladi, istalgan qirrani qo'shsak sikl paydo bo'ladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "S18 dagi isbot sxemasi ma'ruzadagi 1-teorema isbotining qisqartmasi; „minimal bog'langan graf” izohi slayd asosida."
+    },
+    {
+      "id": "M15-ML-13",
+      "segment_id": "M15-SEG-13",
+      "order": 13,
+      "title": "Ildizli daraxtlar",
+      "video_only": false,
+      "objective": "Ildizli daraxtni ta'riflash va bir daraxtda ildizni turlicha tanlab turli ildizli daraxtlar hosil bo'lishini tushunish.",
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "concepts": [
+        "rooted_tree_def"
+      ],
+      "slide_range": [
+        "M15-S19",
+        "M15-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ko’p qo’llanilishlarda daraxtning bir uchi **ildiz** sifatida ajratiladi. Daraxtda istalgan ikki uch orasida yagona yo’l bo’lgani uchun, ildiz tanlangach, har bir qirrani ildizdan uzoqlashuvchi yo’nalishda yo’naltirish mumkin."
+            },
+            {
+              "ref": "M15-L-DEF-15.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> *Ildizli daraxt* — bir uchi ildiz sifatida ajratilgan va har bir qirrasi ildizdan uzoqlashuvchi yo’nalishda yo’naltirilgan daraxt.\n>"
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Bir daraxtda ildizni turlicha tanlab turli ildizli daraxtlar hosil qilish mumkin (15.2.3-rasm). Ildizli daraxtni chizishda ildiz eng yuqoriga qo’yiladi va strelkalar odatda tushirib qoldiriladi. Ildizli daraxtlarni rekursiv ta’riflash ham mumkin (13-mavzudagi 3-ta’rifga qarang)."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S19",
+              "title": "Ildizli daraxtlar",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M15-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-13-E1",
+            "M15-ML-13-E2",
+            "M15-ML-13-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ildizli daraxt — bir uchi ildiz deb ajratilgan va qirralari ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt. Bir daraxtda ildizni turlicha tanlab turli ildizli daraxtlar olinadi. Chizmada ildiz eng yuqorida, strelkalar odatda tushirib qoldiriladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "S19 dagi $T$ daraxt va ildizi $a$ hamda $c$ bo'lgan ildizli daraxtlar ma'ruzaning 15.2.3-rasmi; M15-IC-04 da ikkalasi preset sifatida bor."
+    },
+    {
+      "id": "M15-ML-14",
+      "segment_id": "M15-SEG-14",
+      "order": 14,
+      "title": "Ildizli daraxt terminologiyasi",
+      "video_only": false,
+      "objective": "Ildizli daraxtda ota-ona, farzand, aka-uka, ajdod, avlod, barg, ichki uch va qism-daraxtni topish.",
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "concepts": [
+        "tree_terminology"
+      ],
+      "slide_range": [
+        "M15-S20",
+        "M15-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**TERMINOLOGIYA.** $T$ ildizli daraxt, $v$ — ildizdan farqli uch bo’lsin."
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- $v$ ning **ota-onasi** — $u$ dan $v$ ga qirra bo’lgan yagona $u$ uch; bunda $v$ — $u$ ning **farzandi**."
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- Ota-onasi bir xil uchlar **aka-uka** (siblings) deyiladi."
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- $v$ ning **ajdodlari** — ildizdan $v$ gacha yo’ldagi ($v$ dan tashqari) uchlar; $v$ ning **avlodlari** — $v$ ajdod bo’lgan uchlar."
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- Farzandi yo’q uch **barg** deyiladi; farzandi bor uch — **ichki uch**. Ildiz, agar farzandi bo’lsa, ichki uch hisoblanadi."
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "- $a$ uchli **qism-daraxt** — $a$, uning barcha avlodlari va ularga tushuvchi qirralardan iborat daraxt."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S20",
+              "title": "Terminologiya",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M15-S20.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M15-L-EX-15.2-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n15.2.4-rasmdagi ildizi $a$ bo’lgan $T$ daraxtda: $c$ ning ota-onasi; $g$ ning farzandlari; $h$ ning aka-ukalari; $e$ ning ajdodlari; $b$ ning avlodlari; barglar va ichki uchlarni toping.\n\n***Yechim:*** $c$ ning ota-onasi — $b$. $g$ ning farzandlari — $h$, $i$, $j$. $h$ ning aka-ukalari — $i$ va $j$. $e$ ning ajdodlari — $c$, $b$, $a$. $b$ ning avlodlari — $c$, $d$, $e$. Ichki uchlar: $a,b,c,g,h,j$. Barglar: $d,e,f,i,k,l,m$.",
+          "slides": [
+            "M15-S20"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-14-E1",
+            "M15-ML-14-E2",
+            "M15-ML-14-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ildizli daraxtda $u \\to v$ qirra bo'lsa, $u$ — $v$ ning ota-onasi, $v$ — $u$ ning farzandi; ota-onasi bir xil uchlar — aka-ukalar. $v$ ning ajdodlari — ildizdan $v$ gacha yo'ldagi ($v$ dan tashqari) uchlar, avlodlari — $v$ ajdod bo'lgan uchlar. Farzandsiz uch — barg, farzandi bor uch — ichki uch; uch va uning barcha avlodlari — qism-daraxt."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "S20 dagi daraxt va javoblar ma'ruzaning 2-misoli va 15.2.4-rasmi bilan bir xil; daraxt M15-IC-04 da „15.2.4-rasm” preseti sifatida chiziladi."
+    },
+    {
+      "id": "M15-ML-15",
+      "segment_id": "M15-SEG-15",
+      "order": 15,
+      "title": "m-ar daraxtlar",
+      "video_only": false,
+      "objective": "m-ar, to'la m-ar va binar daraxtlarni ajratish; tartiblangan daraxtda chap va o'ng farzand tushunchalarini bilish.",
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "concepts": [
+        "mary_tree",
+        "ordered_tree"
+      ],
+      "slide_range": [
+        "M15-S21",
+        "M15-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-DEF-15.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> Ildizli daraxtning har bir ichki uchi ko’pi bilan $m$ ta farzandga ega bo’lsa, u *$m$-ar daraxt* deyiladi. Har bir ichki uch aynan $m$ ta farzandga ega bo’lsa, daraxt *to’la $m$-ar daraxt* deyiladi. $m=2$ bo’lgan $m$-ar daraxt *binar daraxt* deyiladi.\n>"
+            },
+            {
+              "ref": "M15-L-15.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**Tartiblangan ildizli daraxtda** har bir ichki uchning farzandlari tartiblangan (chizmada chapdan o’ngga). Tartiblangan binar daraxtda ichki uchning birinchi farzandi **chap farzand**, ikkinchisi **o’ng farzand** deyiladi; ular ildiz bo’lgan qism-daraxtlar — **chap** va **o’ng qism-daraxtlar**. Binar daraxtlarni rekursiv ta’riflash 13-mavzuda ko’rilgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S21",
+              "title": "$m$-ar daraxtlar",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M15-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M15-L-EX-15.2-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\n15.2.5-rasmdagi ildizli daraxtlar to’la $m$-ar daraxtmi?\n\n***Yechim:*** $T_1$ — to’la binar daraxt (har bir ichki uchning 2 farzandi bor). $T_2$ — to’la 3-ar daraxt. $T_3$ — to’la 5-ar daraxt. $T_4$ to’la $m$-ar emas: ichki uchlarning ba’zilarida 2, ba’zilarida 3 farzand bor.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-15-E1",
+            "M15-ML-15-E2",
+            "M15-ML-15-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Har bir ichki uchi ko'pi bilan $m$ ta farzandga ega ildizli daraxt — $m$-ar daraxt, aynan $m$ ta farzandga ega bo'lsa — to'la $m$-ar daraxt; $m = 2$ — binar daraxt. Tartiblangan daraxtda farzandlar chapdan o'ngga tartiblangan: binar daraxtda chap va o'ng farzand, chap va o'ng qism-daraxtlar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-16"
+        }
+      ],
+      "notes_for_reviewers": "S21 dagi $T_1$, $T_2$, $T_4$ daraxtlari ma'ruzaning 3-misoli va 15.2.5-rasmidan; M15-IC-04 da $T_1$–$T_4$ preset sifatida bor."
+    },
+    {
+      "id": "M15-ML-16",
+      "segment_id": "M15-SEG-16",
+      "order": 16,
+      "title": "Daraxtlar — model sifatida",
+      "video_only": false,
+      "objective": "Daraxtlarni model sifatida qo'llash: to'yingan uglevodorodlar, tashkilot tuzilmasi, fayl tizimi, parallel protsessorlar.",
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "concepts": [
+        "tree_models"
+      ],
+      "slide_range": [
+        "M15-S22",
+        "M15-S22"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-EX-15.2-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\n**To’yingan uglevodorodlar.** Molekulada atomlar uchlar, kimyoviy bog’lar qirralar. Keli daraxtlarni $C_nH_{2n+2}$ ko’rinishidagi *to’yingan uglevodorodlarning* izomerlarini sanashda kashf etgan. Har bir uglerod atomi 4 ta, har bir vodorod atomi 1 ta qo’shni bilan bog’langan. Grafda $3n+2$ ta uch va $(4n+2n+2)/2=3n+1$ ta qirra bor. Graf bog’langan va qirralar soni uchlar sonidan bittaga kam — demak, u daraxt (2-teoremaning teskarisi). $n=4$ da bunday daraxtlar ikkita: butan va izobutan — $C_4H_{10}$ ning ikki izomeri."
+            },
+            {
+              "ref": "M15-L-EX-15.2-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\n**Tashkilot tuzilmasi.** Yirik tashkilotni ildizli daraxt bilan ifodalash mumkin: har bir uch — lavozim, $u$ dan $v$ ga qirra — $u$ lavozimdagi shaxs $v$ ning bevosita rahbari. Ildiz — tashkilot rahbari."
+            },
+            {
+              "ref": "M15-L-EX-15.2-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\n**Kompyuter fayl tizimlari.** Fayllar kataloglarga, kataloglar esa ichki kataloglarga joylashtiriladi. Fayl tizimi ildizli daraxt: ildiz — `/` (ildiz katalog), ichki uchlar — kataloglar, barglar — fayllar yoki bo’sh kataloglar."
+            },
+            {
+              "ref": "M15-L-EX-15.2-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\n**Daraxt orqali bog’langan parallel protsessorlar.** $n=2^k-1$ ta protsessor barcha barglari bir xil darajada bo’lgan to’la binar daraxt ko’rinishida ulanadi. Ichki protsessor ota-onasi va ikki farzandi bilan, ildiz — ikki farzandi bilan, barg — faqat ota-onasi bilan bog’langan. Masalan, 8 ta sonni qo’shish uchun barglardagi 4 protsessor juft-juft qo’shadi, keyingi bosqichda 2 protsessor, oxirida ildiz — jami 3 qadamda."
+            },
+            {
+              "ref": "M15-L-15.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Artur Keli savdogar oilasida tug’ilgan va yoshligidanoq hisoblashda hayratlanarli qobiliyat ko’rsatgan. 17 yoshida Kembrijdagi Triniti kollejiga o’qishga kirgan, uni a’lo baholar bilan tugatib, kollej a’zosi va o’qituvchisi etib saylangan. Shu davrda $n$-o’lchovli geometriyani o’rganishni boshlagan; Shveytsariyada alpinizm bilan shug’ullangan. Matematik sifatida munosib lavozim topilmagani uchun huquqshunoslikka o’tgan va 1849-yilda advokat bo’lgan. Yuridik faoliyati davomida ham 300 dan ortiq matematik maqola yozgan. 1863-yilda Kembrij universiteti unga matematika professori lavozimini taklif qilgan va u maoshi kamroq bo’lishiga qaramay bu taklifni qabul qilgan. Keli matritsalar nazariyasi, invariantlar va graflar nazariyasining asoschilaridan biri hisoblanadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S22",
+              "title": "Daraxtlar — model sifatida",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M15-S22.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "C_nH_{2n+2}:\\quad 3n + 2 \\text{ ta uch},\\quad \\frac{4n + (2n + 2)}{2} = 3n + 1 \\text{ ta qirra}",
+              "label": "to'yingan uglevodorod grafi — daraxt",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-16-E1",
+            "M15-ML-16-E2",
+            "M15-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$C_nH_{2n+2}$ molekulasi grafida $3n + 2$ uch va $3n + 1$ qirra bor — bu daraxt; $n = 4$ da ikki izomer (butan va izobutan). Tashkilot tuzilmasi va fayl tizimi — ildizli daraxtlar; $2^k - 1$ ta protsessor to'la binar daraxt ko'rinishida ulanadi. Artur Keli daraxtlarni 1857-yilda izomerlarni sanashda qo'llagan."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-17"
+        }
+      ],
+      "notes_for_reviewers": "S22 — 4–7-misollar va Artur Keli haqidagi qisqa ma'lumot (slayddagi portret fayli yuklanmagan — math_notes GAP)."
+    },
+    {
+      "id": "M15-ML-17",
+      "segment_id": "M15-SEG-17",
+      "order": 17,
+      "title": "V-2. Daraxtlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M15-S23",
+        "M15-S24"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S23",
+              "title": "V-2. Daraxtlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M15-S24",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: daraxt va o'rmondagi qirralar soni, ildizli daraxt terminologiyasi, balandlik, m-ar daraxt (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-18"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M15-ML-18",
+      "segment_id": "M15-SEG-18",
+      "order": 18,
+      "title": "Qirralar soni: n − 1 va n = mi + 1",
+      "video_only": false,
+      "objective": "n uchli daraxtda n − 1 qirra borligini (2-teorema) va to'la m-ar daraxtda n = mi + 1 ni (3-teorema) qo'llash.",
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO5"
+      ],
+      "concepts": [
+        "tree_edges",
+        "full_mary_count"
+      ],
+      "slide_range": [
+        "M15-S25",
+        "M15-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-TEOREMA** $n$ ta uchli daraxt aynan $n-1$ ta qirraga ega."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Eslatma Teskari tasdiq ham o’rinli: $n$ uchli bog’langan grafda $n-1$ qirra bo’lsa, u daraxt. Shuningdek, $n$ uchli sikllarsiz grafda $n-1$ qirra bo’lsa, u ham daraxt."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-TEOREMA** $i$ ta ichki uchli to’la $m$-ar daraxt $n=mi+1$ ta uchga ega."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Ildizdan tashqari har bir uch — biror ichki uchning farzandi. Har bir ichki uchning $m$ ta farzandi bor, shuning uchun ildizdan tashqari $mi$ ta uch bor; ildiz bilan $n=mi+1$."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* $n$ bo’yicha matematik induksiya. *Bazis:* $n=1$ da daraxtda qirra yo’q. *Induktiv qadam:* $k$ uchli har bir daraxtda $k-1$ qirra bo’lsin; $T$ — $k+1$ uchli daraxt, $v$ — uning bargi (ildiz tanlab, eng uzun yo’lning oxirini olish mumkin), $w$ — $v$ ning ota-onasi. $T$ dan $v$ va $\\{w,v\\}$ qirrani olib tashlasak, $k$ uchli daraxt $T'$ hosil bo’ladi (u bog’langan va sikllarsiz). Induktiv farazga ko’ra $T'$ da $k-1$ qirra, demak $T$ da $k$ qirra bor."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S25",
+              "title": "3-QISM. Daraxtlarning xossalari",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M15-S25.png"
+            },
+            {
+              "id": "M15-S26",
+              "title": "Qirralar soni",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M15-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|E| = n - 1 \\quad(\\text{daraxt}),\\qquad |E| = n - k \\quad(k \\text{ ta komponentli o'rmon})",
+              "label": "daraxt va o'rmondagi qirralar soni",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "n = mi + 1",
+              "label": "to'la m-ar daraxt (i — ichki uchlar soni)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-18-E1",
+            "M15-ML-18-E2",
+            "M15-ML-18-E3",
+            "M15-ML-18-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$n$ uchli daraxtda aynan $n - 1$ qirra bor (2-teorema, induksiya bilan); aksincha, $n - 1$ qirrali bog'langan (yoki sikllarsiz) $n$ uchli graf — daraxt. $k$ komponentli o'rmonda $n - k$ qirra. $i$ ta ichki uchli to'la $m$-ar daraxtda $n = mi + 1$ uch (3-teorema)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-19"
+        }
+      ],
+      "notes_for_reviewers": "S26 dagi 2- va 3-teoremalar isbotlari ma'ruzadagi isbotlarning qisqartmasi."
+    },
+    {
+      "id": "M15-ML-19",
+      "segment_id": "M15-SEG-19",
+      "order": 19,
+      "title": "To'la m-ar daraxt: n, i, l",
+      "video_only": false,
+      "objective": "To'la m-ar daraxtda n, i, l dan biri berilganda qolgan ikkitasini topish (4-teorema) va bunday daraxt mavjudligini tekshirish.",
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "concepts": [
+        "full_mary_formulas"
+      ],
+      "slide_range": [
+        "M15-S27",
+        "M15-S27"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$n$ ta uchli to’la $m$-ar daraxtda barglar soni $l$ va ichki uchlar soni $i$ uchun $n=i+l$. Bu va 3-teoremadan quyidagi kelib chiqadi."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**4-TEOREMA** To’la $m$-ar daraxtda:  \n(i) $n$ ta uch bo’lsa:  $i=(n-1)/m$ ta ichki uch va $l=[(m-1)n+1]/m$ ta barg;  \n(ii) $i$ ta ichki uch bo’lsa:  $n=mi+1$ ta uch va $l=(m-1)i+1$ ta barg;  \n(iii) $l$ ta barg bo’lsa:  $n=(ml-1)/(m-1)$ ta uch va $i=(l-1)/(m-1)$ ta ichki uch."
+            },
+            {
+              "ref": "M15-L-15.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot ((i) uchun):* $n=mi+1$ dan $i=(n-1)/m$; uni $n=l+i$ ga qo’yib, $l=n-(n-1)/m=[(m-1)n+1]/m$. (ii) va (iii) xuddi shunday isbotlanadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S27",
+              "title": "To'la $m$-ar daraxt: $n$, $i$, $l$",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M15-S27.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "n = i + l,\\qquad i = \\frac{n-1}{m},\\quad l = \\frac{(m-1)n + 1}{m};\\qquad n = mi + 1,\\quad l = (m-1)i + 1;\\qquad n = \\frac{ml - 1}{m - 1},\\quad i = \\frac{l - 1}{m - 1}",
+              "label": "4-teorema",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M15-L-EX-15.2-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\nKimdir zanjirli xat boshladi. Xatni olgan har bir kishi uni yana 4 kishiga yuboradi yoki umuman yubormaydi. Hech kim xatni ikki marta olmaydi. Xatni olib, uni yubormaganlar 100 kishi bo’lsa, xatni necha kishi ko’rgan (boshlagan kishi bilan)? Necha kishi xatni yuborgan?\n\n***Yechim:*** Zanjir — to’la 4-ar daraxt: ichki uchlar — xat yuborganlar, barglar — yubormaganlar. $l=100$, $m=4$ bo’lgani uchun 4-teoremaning (iii) qismiga ko’ra $n=(4\\cdot100-1)/3=133$ kishi xatni ko’rgan, $i=(100-1)/3=33$ kishi xatni yuborgan.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-19-E1",
+            "M15-ML-19-E2",
+            "M15-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'la $m$-ar daraxtda $n = mi + 1$ va $n = i + l$; shulardan $n$, $i$, $l$ ning istalgan biri qolgan ikkitasini aniqlaydi (4-teorema). Formulalar butun son bermasa, bunday daraxt mavjud emas. Zanjirli xat — to'la $m$-ar daraxt: yuborganlar — ichki uchlar, yubormaganlar — barglar."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "S27 dagi jadval va zanjirli xat misoli ma'ruzaning 4-teoremasi va 8-misoli bilan bir xil."
+    },
+    {
+      "id": "M15-ML-20",
+      "segment_id": "M15-SEG-20",
+      "order": 20,
+      "title": "Balandlik va muvozanatlashgan daraxtlar",
+      "video_only": false,
+      "objective": "Uch darajasi, daraxt balandligi va muvozanatlashgan daraxtni aniqlash; barglar ≤ m^h va h ≥ ⌈log_m l⌉ baholarini qo'llash.",
+      "learning_outcomes": [
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "concepts": [
+        "level_height",
+        "balanced_tree",
+        "leaf_bound",
+        "height_bound",
+        "sorting_bound"
+      ],
+      "slide_range": [
+        "M15-S28",
+        "M15-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ildizli daraxtda $v$ uchning **darajasi** (level) — ildizdan $v$ gacha yagona yo’lning uzunligi; ildizning darajasi 0. Daraxtning **balandligi** — uchlar darajalarining eng kattasi, ya’ni ildizdan biror uchgacha eng uzun yo’lning uzunligi."
+            },
+            {
+              "ref": "M15-L-EX-15.2-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n15.2.4-rasmdagi daraxtda: $a$ ning darajasi 0; $b,f,g$ ning darajasi 1; $c,h,i,j$ ning darajasi 2; $d,e,k,l,m$ ning darajasi 3. Daraxtning balandligi 3."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Balandligi $h$ bo’lgan $m$-ar daraxtning barcha barglari $h$ yoki $h-1$ darajada bo’lsa, daraxt **muvozanatlashgan** deyiladi."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**5-TEOREMA** Balandligi $h$ bo’lgan $m$-ar daraxtda ko’pi bilan $m^h$ ta barg bor."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-NATIJA** Balandligi $h$ bo’lgan $m$-ar daraxtda $l$ ta barg bo’lsa, $h\\ge\\lceil\\log_m l\\rceil$. Agar daraxt to’la va muvozanatlashgan bo’lsa, $h=\\lceil\\log_m l\\rceil$."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Qo’llanilishi Bu natija qidiruv va saralash algoritmlarining murakkabligini baholashda ishlatiladi: masalan, $n$ elementni taqqoslashlar orqali saralovchi algoritmning qarorlar daraxtida kamida $n!$ barg bo’lgani uchun uning balandligi (eng yomon holatdagi taqqoslashlar soni) kamida $\\lceil\\log_2 n!\\rceil$."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* $h$ bo’yicha induksiya. $h=1$: daraxt ildiz va ko’pi bilan $m$ ta farzanddan iborat, barglar $\\le m=m^1$. Balandligi $k$ dan oshmaydigan barcha $m$-ar daraxtlar uchun tasdiq to’g’ri bo’lsin; $T$ — balandligi $k+1$. Ildizni olib tashlasak, ko’pi bilan $m$ ta, balandligi $\\le k$ bo’lgan qism-daraxt qoladi; ularning har birida ko’pi bilan $m^k$ barg. Demak, $T$ da ko’pi bilan $m\\cdot m^k=m^{k+1}$ barg."
+            },
+            {
+              "ref": "M15-L-15.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* 5-teoremadan $l\\le m^h$, ya’ni $\\log_m l\\le h$; $h$ butun bo’lgani uchun $h\\ge\\lceil\\log_m l\\rceil$. Muvozanatlashgan to’la daraxtda barglar $h$ va $h-1$ darajalarda, $h>0$, shuning uchun $m^{h-1}<l\\le m^h$, ya’ni $h=\\lceil\\log_m l\\rceil$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S28",
+              "title": "Balandlik va muvozanatlashgan daraxtlar",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M15-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "l \\le m^h,\\qquad h \\ge \\lceil \\log_m l \\rceil",
+              "label": "5-teorema va 1-natija",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "\\lceil \\log_2 n! \\rceil",
+              "label": "taqqoslab saralashda eng yomon holatdagi taqqoslashlar sonining quyi chegarasi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-20-E1",
+            "M15-ML-20-E2",
+            "M15-ML-20-E3",
+            "M15-ML-20-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Uch darajasi — ildizdan unga yo'l uzunligi, balandlik — eng katta daraja. Barcha barglari $h$ yoki $h - 1$ darajada bo'lgan daraxt — muvozanatlashgan. Balandligi $h$ bo'lgan $m$-ar daraxtda ko'pi bilan $m^h$ barg bor, demak $h \\ge \\lceil \\log_m l \\rceil$; to'la muvozanatlashgan daraxtda tenglik. Taqqoslab saralash eng yomon holatda kamida $\\lceil \\log_2 n! \\rceil$ taqqoslash talab qiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-21"
+        }
+      ],
+      "notes_for_reviewers": "S28 — darajalar, balandlik, 5-teorema, 1-natija va saralash haqidagi qo'llanish; ma'ruzaning 15.2.5-bo'limi bilan bir xil."
+    },
+    {
+      "id": "M15-ML-21",
+      "segment_id": "M15-SEG-21",
+      "order": 21,
+      "title": "V-3. To'la m-ar daraxtlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M15-S29",
+        "M15-S30"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S29",
+              "title": "V-3. To'la $m$-ar daraxtlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M15-S30",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: to'la m-ar daraxt formulalari, zanjirli xat, barglar va balandlik chegaralari, turnir (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M15-ML-22"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M15-ML-22",
+      "segment_id": "M15-SEG-22",
+      "order": 22,
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari.",
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2",
+        "M15-LO3",
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M15-S31",
+        "M15-S34"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M15-S31",
+              "title": "4-QISM. Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M15-S31.png"
+            },
+            {
+              "id": "M15-S32",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M15-S32.png"
+            },
+            {
+              "id": "M15-S33",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M15-S33.png"
+            },
+            {
+              "id": "M15-S34",
+              "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M15-VID-22",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M15-IC-01",
+            "M15-IC-03",
+            "M15-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M15-ML-22-E1",
+            "M15-ML-22-E2",
+            "M15-ML-22-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Graf turlari: oddiy graf, multigraf, psevdograf, oddiy yo'naltirilgan graf, yo'naltirilgan multigraf, aralash graf; model qurishda uch savol — yo'nalish, karralilik, sirtmoq. Daraxt: bog'langan + sikllarsiz ⇔ yagona yo'l; $n$ uchli daraxtda $n - 1$ qirra. To'la $m$-ar daraxtda $n = mi + 1$, $l = (m - 1)i + 1$; barglar $\\le m^h$, $h \\ge \\lceil \\log_m l \\rceil$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "S32 (xulosa, keyingi mavzu — graf terminologiyasi, Eyler va Gamilton yo'llari, eng qisqa yo'l; fayl tizimi balandligi savoli) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 15.1.9 va 15.2.6 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

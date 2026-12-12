@@ -1,0 +1,80 @@
+{
+  "id": "M15-IC-03",
+  "type": "tree-checker",
+  "title": "Daraxtmi yoki yo'q?",
+  "purpose": "Yo'naltirilmagan grafni kiriting: dastur bog'lanishni va oddiy sikl yo'qligini tekshiradi, sikl bo'lsa uni qizil rangda ko'rsatadi, qirralar sonini n − 1 bilan solishtiradi. Ikki uchni kiritsangiz, ular orasidagi barcha oddiy yo'llar chiqadi (daraxtda yo'l yagona — 1-teorema).",
+  "config": {
+    "V": "{a, b, c, d, e, f}",
+    "E": "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}",
+    "presets": [
+      {
+        "label": "1-misol: G₁",
+        "V": "{a, b, c, d, e, f}",
+        "E": "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}",
+        "expect": {
+          "tree": true,
+          "m": 5
+        }
+      },
+      {
+        "label": "1-misol: G₂",
+        "V": "{a, b, c, d, e, f}",
+        "E": "{a, b}, {a, d}, {b, c}, {b, e}, {e, f}",
+        "u": "a",
+        "v": "f",
+        "expect": {
+          "tree": true,
+          "paths": 1
+        }
+      },
+      {
+        "label": "1-misol: G₃ (sikl bor)",
+        "V": "{a, b, c, d, e, f}",
+        "E": "{a, b}, {a, d}, {b, e}, {b, f}, {c, f}, {d, e}",
+        "u": "a",
+        "v": "e",
+        "expect": {
+          "tree": false,
+          "connected": true,
+          "cycle": "a, b, e, d, a",
+          "paths": 2
+        }
+      },
+      {
+        "label": "1-misol: G₄ (o'rmon)",
+        "V": "{a, b, c, d, e, f}",
+        "E": "{a, c}, {a, f}, {b, e}, {b, d}",
+        "expect": {
+          "tree": false,
+          "forest": true,
+          "count": 2
+        }
+      },
+      {
+        "label": "G₁ ga {d, f} qirrani qo'shsak",
+        "V": "{a, b, c, d, e, f}",
+        "E": "{a, c}, {b, c}, {c, d}, {c, e}, {e, f}, {d, f}",
+        "expect": {
+          "tree": false,
+          "acyclic": false
+        }
+      },
+      {
+        "label": "karrali qirra — sikl",
+        "V": "{p, q, r}",
+        "E": "{p, q}, {p, q}, {q, r}",
+        "expect": {
+          "tree": false,
+          "cycle": "p, q, p"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M15-S17",
+    "M15-S18",
+    "M15-L-EX-15.2-01",
+    "M15-L-FIG-15.2.2",
+    "M15-L-DEF-15.2-01"
+  ]
+}

@@ -1,0 +1,1271 @@
+{
+  "module": "M15",
+  "segments": [
+    {
+      "segment_id": "M15-SEG-01",
+      "lesson_id": "M15-ML-01",
+      "title": "Kirish: graflar nima uchun kerak",
+      "slides": [
+        "M15-S01",
+        "M15-S02",
+        "M15-S03",
+        "M15-S04"
+      ],
+      "lecture_refs": [
+        "M15-L-CH15"
+      ],
+      "concepts": [
+        "graphs_motivation"
+      ],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-01-E1",
+        "M15-ML-01-E2"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-02",
+      "lesson_id": "M15-ML-02",
+      "title": "Graf ta'rifi",
+      "slides": [
+        "M15-S05",
+        "M15-S06"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1",
+        "M15-L-15.1.1",
+        "M15-L-DEF-15.1-01",
+        "M15-L-FIG-15.1.1"
+      ],
+      "concepts": [
+        "graph_def"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-02-E1",
+        "M15-ML-02-E2",
+        "M15-ML-02-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-03",
+      "lesson_id": "M15-ML-03",
+      "title": "Oddiy graf, multigraf, psevdograf",
+      "slides": [
+        "M15-S07"
+      ],
+      "lecture_refs": [
+        "M15-L-FIG-15.1.2",
+        "M15-L-FIG-15.1.3"
+      ],
+      "concepts": [
+        "simple_graph",
+        "multigraph",
+        "pseudograph"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-03-E1",
+        "M15-ML-03-E2",
+        "M15-ML-03-E3"
+      ],
+      "components": [
+        "M15-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-04",
+      "lesson_id": "M15-ML-04",
+      "title": "Yo'naltirilgan graflar",
+      "slides": [
+        "M15-S08"
+      ],
+      "lecture_refs": [
+        "M15-L-DEF-15.1-02",
+        "M15-L-FIG-15.1.4"
+      ],
+      "concepts": [
+        "directed_graph",
+        "directed_types"
+      ],
+      "learning_outcomes": [
+        "M15-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-04-E1",
+        "M15-ML-04-E2",
+        "M15-ML-04-E3"
+      ],
+      "components": [
+        "M15-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-05",
+      "lesson_id": "M15-ML-05",
+      "title": "Graflar terminologiyasi va model qurish",
+      "slides": [
+        "M15-S09"
+      ],
+      "lecture_refs": [
+        "M15-L-TAB-15.1.1",
+        "M15-L-15.1.2"
+      ],
+      "concepts": [
+        "graph_terminology",
+        "model_questions"
+      ],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-05-E1",
+        "M15-ML-05-E2",
+        "M15-ML-05-E3"
+      ],
+      "components": [
+        "M15-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-06",
+      "lesson_id": "M15-ML-06",
+      "title": "Ijtimoiy tarmoqlar",
+      "slides": [
+        "M15-S10"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.3",
+        "M15-L-EX-15.1-01",
+        "M15-L-EX-15.1-02",
+        "M15-L-EX-15.1-03",
+        "M15-L-FIG-15.1.5"
+      ],
+      "concepts": [
+        "social_graphs"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-06-E1",
+        "M15-ML-06-E2",
+        "M15-ML-06-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-07",
+      "lesson_id": "M15-ML-07",
+      "title": "Aloqa va axborot tarmoqlari",
+      "slides": [
+        "M15-S11"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.4",
+        "M15-L-EX-15.1-04",
+        "M15-L-EX-15.1-05",
+        "M15-L-EX-15.1-06",
+        "M15-L-FIG-15.1.6"
+      ],
+      "concepts": [
+        "communication_graphs"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-07-E1",
+        "M15-ML-07-E2",
+        "M15-ML-07-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-08",
+      "lesson_id": "M15-ML-08",
+      "title": "Dasturiy ta'minot: ustuvorlik grafi",
+      "slides": [
+        "M15-S12"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.5",
+        "M15-L-EX-15.1-07",
+        "M15-L-EX-15.1-08",
+        "M15-L-FIG-15.1.7"
+      ],
+      "concepts": [
+        "software_graphs",
+        "precedence_graph"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "examples": [
+        {
+          "slide": "M15-S12",
+          "box": "MISOL 8",
+          "lecture": "M15-L-EX-15.1-08",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M15-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-08-E1",
+        "M15-ML-08-E2",
+        "M15-ML-08-E3"
+      ],
+      "components": [
+        "M15-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-09",
+      "lesson_id": "M15-ML-09",
+      "title": "Transport, biologiya, turnirlar",
+      "slides": [
+        "M15-S13"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.6",
+        "M15-L-EX-15.1-09",
+        "M15-L-EX-15.1-10",
+        "M15-L-15.1.7",
+        "M15-L-EX-15.1-11",
+        "M15-L-EX-15.1-12",
+        "M15-L-FIG-15.1.8",
+        "M15-L-15.1.8",
+        "M15-L-EX-15.1-13",
+        "M15-L-EX-15.1-14"
+      ],
+      "concepts": [
+        "transport_bio_graphs",
+        "tournament_graph",
+        "elimination_tournament"
+      ],
+      "learning_outcomes": [
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-09-E1",
+        "M15-ML-09-E2",
+        "M15-ML-09-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-10",
+      "lesson_id": "M15-ML-10",
+      "title": "V-1. Graflar va modellar (faqat video)",
+      "slides": [
+        "M15-S14",
+        "M15-S15"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M15-SEG-11",
+      "lesson_id": "M15-ML-11",
+      "title": "Daraxt va o'rmon",
+      "slides": [
+        "M15-S16",
+        "M15-S17"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2",
+        "M15-L-15.2.1",
+        "M15-L-FIG-15.2.1",
+        "M15-L-DEF-15.2-01",
+        "M15-L-EX-15.2-01",
+        "M15-L-FIG-15.2.2"
+      ],
+      "concepts": [
+        "tree_def",
+        "forest"
+      ],
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-11-E1",
+        "M15-ML-11-E2",
+        "M15-ML-11-E3"
+      ],
+      "components": [
+        "M15-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-12",
+      "lesson_id": "M15-ML-12",
+      "title": "Daraxtning muqobil ta'rifi: yagona yo'l",
+      "slides": [
+        "M15-S18"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "tree_unique_path"
+      ],
+      "learning_outcomes": [
+        "M15-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-12-E1",
+        "M15-ML-12-E2",
+        "M15-ML-12-E3"
+      ],
+      "components": [
+        "M15-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-13",
+      "lesson_id": "M15-ML-13",
+      "title": "Ildizli daraxtlar",
+      "slides": [
+        "M15-S19"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.2",
+        "M15-L-DEF-15.2-02",
+        "M15-L-FIG-15.2.3"
+      ],
+      "concepts": [
+        "rooted_tree_def"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-13-E1",
+        "M15-ML-13-E2",
+        "M15-ML-13-E3"
+      ],
+      "components": [
+        "M15-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-14",
+      "lesson_id": "M15-ML-14",
+      "title": "Ildizli daraxt terminologiyasi",
+      "slides": [
+        "M15-S20"
+      ],
+      "lecture_refs": [
+        "M15-L-EX-15.2-02",
+        "M15-L-FIG-15.2.4"
+      ],
+      "concepts": [
+        "tree_terminology"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "examples": [
+        {
+          "slide": "M15-S20",
+          "box": "MISOL 2",
+          "lecture": "M15-L-EX-15.2-02",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M15-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-14-E1",
+        "M15-ML-14-E2",
+        "M15-ML-14-E3"
+      ],
+      "components": [
+        "M15-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-15",
+      "lesson_id": "M15-ML-15",
+      "title": "m-ar daraxtlar",
+      "slides": [
+        "M15-S21"
+      ],
+      "lecture_refs": [
+        "M15-L-DEF-15.2-03",
+        "M15-L-EX-15.2-03",
+        "M15-L-FIG-15.2.5"
+      ],
+      "concepts": [
+        "mary_tree",
+        "ordered_tree"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-15-E1",
+        "M15-ML-15-E2",
+        "M15-ML-15-E3"
+      ],
+      "components": [
+        "M15-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-16",
+      "lesson_id": "M15-ML-16",
+      "title": "Daraxtlar — model sifatida",
+      "slides": [
+        "M15-S22"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.3",
+        "M15-L-EX-15.2-04",
+        "M15-L-EX-15.2-05",
+        "M15-L-EX-15.2-06",
+        "M15-L-EX-15.2-07"
+      ],
+      "concepts": [
+        "tree_models"
+      ],
+      "learning_outcomes": [
+        "M15-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-16-E1",
+        "M15-ML-16-E2",
+        "M15-ML-16-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-17",
+      "lesson_id": "M15-ML-17",
+      "title": "V-2. Daraxtlar (faqat video)",
+      "slides": [
+        "M15-S23",
+        "M15-S24"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M15-SEG-18",
+      "lesson_id": "M15-ML-18",
+      "title": "Qirralar soni: n − 1 va n = mi + 1",
+      "slides": [
+        "M15-S25",
+        "M15-S26"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.4"
+      ],
+      "concepts": [
+        "tree_edges",
+        "full_mary_count"
+      ],
+      "learning_outcomes": [
+        "M15-LO3",
+        "M15-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-18-E1",
+        "M15-ML-18-E2",
+        "M15-ML-18-E3",
+        "M15-ML-18-E4"
+      ],
+      "components": [
+        "M15-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-19",
+      "lesson_id": "M15-ML-19",
+      "title": "To'la m-ar daraxt: n, i, l",
+      "slides": [
+        "M15-S27"
+      ],
+      "lecture_refs": [
+        "M15-L-EX-15.2-08"
+      ],
+      "concepts": [
+        "full_mary_formulas"
+      ],
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-19-E1",
+        "M15-ML-19-E2",
+        "M15-ML-19-E3"
+      ],
+      "components": [
+        "M15-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-20",
+      "lesson_id": "M15-ML-20",
+      "title": "Balandlik va muvozanatlashgan daraxtlar",
+      "slides": [
+        "M15-S28"
+      ],
+      "lecture_refs": [
+        "M15-L-15.2.5",
+        "M15-L-EX-15.2-09"
+      ],
+      "concepts": [
+        "level_height",
+        "balanced_tree",
+        "leaf_bound",
+        "height_bound",
+        "sorting_bound"
+      ],
+      "learning_outcomes": [
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-20-E1",
+        "M15-ML-20-E2",
+        "M15-ML-20-E3",
+        "M15-ML-20-E4"
+      ],
+      "components": [
+        "M15-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M15-SEG-21",
+      "lesson_id": "M15-ML-21",
+      "title": "V-3. To'la m-ar daraxtlar (faqat video)",
+      "slides": [
+        "M15-S29",
+        "M15-S30"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M15-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M15-SEG-22",
+      "lesson_id": "M15-ML-22",
+      "title": "Xulosa va mustaqil ish",
+      "slides": [
+        "M15-S31",
+        "M15-S32",
+        "M15-S33",
+        "M15-S34"
+      ],
+      "lecture_refs": [
+        "M15-L-15.1.9",
+        "M15-L-15.2.6"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M15-LO1",
+        "M15-LO2",
+        "M15-LO3",
+        "M15-LO4",
+        "M15-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M15-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M15-ML-22-E1",
+        "M15-ML-22-E2",
+        "M15-ML-22-E3"
+      ],
+      "components": [
+        "M15-IC-01",
+        "M15-IC-03",
+        "M15-IC-05"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M15-L-15.1",
+        "label": "15.1-§",
+        "title": "Graflar va graf modellari",
+        "level": 2
+      },
+      {
+        "id": "M15-L-15.1.1",
+        "label": "15.1.1",
+        "title": "Graf tushunchasi",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.2",
+        "label": "15.1.2",
+        "title": "Graf modelini qurish",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.3",
+        "label": "15.1.3",
+        "title": "Ijtimoiy tarmoqlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.4",
+        "label": "15.1.4",
+        "title": "Aloqa va axborot tarmoqlari",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.5",
+        "label": "15.1.5",
+        "title": "Dasturiy ta'minotni loyihalash",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.6",
+        "label": "15.1.6",
+        "title": "Transport tarmoqlari",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.7",
+        "label": "15.1.7",
+        "title": "Biologik tarmoqlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.8",
+        "label": "15.1.8",
+        "title": "Turnirlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.1.9",
+        "label": "15.1.9",
+        "title": "Mashqlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2",
+        "label": "15.2-§",
+        "title": "Daraxtlarga kirish",
+        "level": 2
+      },
+      {
+        "id": "M15-L-15.2.1",
+        "label": "15.2.1",
+        "title": "Daraxtlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2.2",
+        "label": "15.2.2",
+        "title": "Ildizli daraxtlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2.3",
+        "label": "15.2.3",
+        "title": "Daraxtlar — model sifatida",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2.4",
+        "label": "15.2.4",
+        "title": "Daraxtlarning xossalari",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2.5",
+        "label": "15.2.5",
+        "title": "Balandlik va muvozanatlashgan daraxtlar",
+        "level": 3
+      },
+      {
+        "id": "M15-L-15.2.6",
+        "label": "15.2.6",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M15-L-DEF-15.1-01",
+        "number": "1",
+        "section": "15.1",
+        "subsection": "15.1.1",
+        "text": "$G=(V,E)$ graf bo'sh bo'lmagan $V$ uchlar (tugunlar) to'plami va $E$ qirralar to'plamidan iborat. Har bir qirra bir yoki ikkita uchga biriktiriladi; ular qirraning oxirlari deyiladi. Qirra o'z oxirlarini bog'laydi."
+      },
+      {
+        "id": "M15-L-DEF-15.1-02",
+        "number": "2",
+        "section": "15.1",
+        "subsection": "15.1.1",
+        "text": "Yo'naltirilgan graf (digraf) $(V,E)$ bo'sh bo'lmagan $V$ uchlar to'plami va $E$ yo'naltirilgan qirralar (yoylar) to'plamidan iborat. Har bir yoy tartiblangan juftlikka biriktiriladi: $(u,v)$ juftlikka biriktirilgan yoy $u$ da boshlanib, $v$ da tugaydi."
+      },
+      {
+        "id": "M15-L-DEF-15.2-01",
+        "number": "1",
+        "section": "15.2",
+        "subsection": "15.2.1",
+        "text": "Daraxt — oddiy sikllarga ega bo'lmagan bog'langan yo'naltirilmagan graf."
+      },
+      {
+        "id": "M15-L-DEF-15.2-02",
+        "number": "2",
+        "section": "15.2",
+        "subsection": "15.2.2",
+        "text": "Ildizli daraxt — bir uchi ildiz sifatida ajratilgan va har bir qirrasi ildizdan uzoqlashuvchi yo'nalishda yo'naltirilgan daraxt."
+      },
+      {
+        "id": "M15-L-DEF-15.2-03",
+        "number": "3",
+        "section": "15.2",
+        "subsection": "15.2.2",
+        "text": "Ildizli daraxtning har bir ichki uchi ko'pi bilan $m$ ta farzandga ega bo'lsa, u $m$-ar daraxt deyiladi. Har bir ichki uch aynan $m$ ta farzandga ega bo'lsa, daraxt to'la $m$-ar daraxt deyiladi. $m=2$ bo'lgan $m$-ar daraxt binar daraxt deyiladi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M15-L-EX-15.1-01",
+        "number": "1",
+        "section": "15.1",
+        "subsection": "15.1.3",
+        "text": "Tanishlik va do'stlik graflari. Odamlar uchlar bilan ifodalanadi; ikki kishi bir-birini tanisa (yoki ijtimoiy tarmoqda do'st bo'lsa), ular yo'naltirilmagan qirra bilan bog'lanadi. Karrali qirralar va sirtmoqlar ishlatilmaydi — bu oddiy graf (R15_5-rasm, chapda). Dunyodagi barcha odamlarning tanishlik grafi milliardlab uch va ehtimol trillionlab qirraga ega."
+      },
+      {
+        "id": "M15-L-EX-15.1-02",
+        "number": "2",
+        "section": "15.1",
+        "subsection": "15.1.3",
+        "text": "Ta'sir graflari. Guruhdagi ba'zi odamlar boshqalarning fikriga ta'sir qiladi. Har bir kishi uch bilan, $a$ kishi $b$ ga ta'sir qilsa — $a$ dan $b$ ga yoy bilan ifodalanadi. Sirtmoq va karrali yoylar yo'q — bu oddiy yo'naltirilgan graf (R15_5-rasm, o'ngda). Unda Debora Brayan, Fred va Lindaga ta'sir qiladi, lekin unga hech kim ta'sir qilmaydi; Yvonne va Brayan bir-biriga ta'sir qiladi."
+      },
+      {
+        "id": "M15-L-EX-15.1-03",
+        "number": "3",
+        "section": "15.1",
+        "subsection": "15.1.3",
+        "text": "Hamkorlik graflari. Ikki kishi birga ishlagan bo'lsa (masalan, birgalikda maqola yozgan yoki bitta filmda o'ynagan), ular yo'naltirilmagan qirra bilan bog'lanadi. Bu ham oddiy graf. Gollivud grafida aktyorlar uchlar, birga suratga tushganlar qirra bilan bog'langan; unda 2,9 milliondan ortiq uch bor. Matematiklar hamkorlik grafida 2004-yilda 400\\,000 dan ortiq uch va 675\\,000 qirra bo'lgan."
+      },
+      {
+        "id": "M15-L-EX-15.1-04",
+        "number": "4",
+        "section": "15.1",
+        "subsection": "15.1.4",
+        "text": "Qo'ng'iroqlar graflari. Telefon raqamlari uchlar, $a$ raqamdan $b$ raqamga qilingan har bir qo'ng'iroq — $a$ dan $b$ ga yoy. Bir raqamdan ikkinchisiga bir necha marta qo'ng'iroq qilinishi mumkin, shuning uchun bu yo'naltirilgan multigraf (R15_6-rasm). Unda 1234 dan 9876 ga uch marta, teskari yo'nalishda ikki marta qo'ng'iroq qilingan. Agar faqat qo'ng'iroq bo'lgan-bo'lmaganligi muhim bo'lsa, oddiy yo'naltirilmagan graf yetarli. AT\\ | T da 20 kunlik qo'ng'iroqlar grafi taxminan 290 million uch va 4 milliard qirraga ega bo'lgan."
+      },
+      {
+        "id": "M15-L-EX-15.1-05",
+        "number": "5",
+        "section": "15.1",
+        "subsection": "15.1.4",
+        "text": "Veb grafi. Har bir veb-sahifa uch; $a$ sahifada $b$ ga havola bo'lsa, $a$ dan $b$ ga yoy. Veb grafi deyarli uzluksiz o'zgaradi; qidiruv tizimlarining kroulerlari aynan shu graf bo'ylab harakatlanib sahifalarni indekslaydi."
+      },
+      {
+        "id": "M15-L-EX-15.1-06",
+        "number": "6",
+        "section": "15.1",
+        "subsection": "15.1.4",
+        "text": "Iqtiboslar graflari. Har bir maqola uch; $a$ maqola $b$ maqolaga iqtibos keltirsa, $a$ dan $b$ ga yoy. Maqola o'ziga iqtibos keltirmaydi va bir maqolaga bir marta havola qilinadi, shuning uchun bu oddiy yo'naltirilgan graf."
+      },
+      {
+        "id": "M15-L-EX-15.1-07",
+        "number": "7",
+        "section": "15.1",
+        "subsection": "15.1.5",
+        "text": "Modul bog'liqlik graflari. Dastur modullari uchlar; $b$ modul $a$ modulga bog'liq bo'lsa, $a$ dan $b$ ga yoy. R15_7-rasmda veb-brauzer modullarining bog'liqlik grafi ko'rsatilgan."
+      },
+      {
+        "id": "M15-L-EX-15.1-08",
+        "number": "8",
+        "section": "15.1",
+        "subsection": "15.1.5",
+        "text": "Ustuvorlik graflari va parallel hisoblash. Kompyuter dasturidagi ba'zi operatorlarni faqat boshqalari bajarilgandan keyin bajarish mumkin. Har bir operator uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo'lsa, $S_j$ dan $S_i$ ga yoy. Bunday graf ustuvorlik grafi deyiladi. Masalan, $$\\begin{gathered}S_1: a:=0;\\quad S_2: b:=1;\\quad S_3: c:=a+1;\\\\ S_4: d:=b+a;\\quad S_5: e:=d+1;\\quad S_6: e:=c+d\\end{gathered}$$ dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (R15_7-rasm, o'ngda). Bog'liq bo'lmagan operatorlarni parallel bajarish mumkin."
+      },
+      {
+        "id": "M15-L-EX-15.1-09",
+        "number": "9",
+        "section": "15.1",
+        "subsection": "15.1.6",
+        "text": "Aviakompaniya yo'nalishlari. Aeroportlar uchlar; har bir reys — jo'nash aeroportidan qo'nish aeroportiga yoy. Bir kunda bir yo'nalishda bir nechta reys bo'lishi mumkin, shuning uchun bu yo'naltirilgan multigraf."
+      },
+      {
+        "id": "M15-L-EX-15.1-10",
+        "number": "10",
+        "section": "15.1",
+        "subsection": "15.1.6",
+        "text": "Yo'l tarmoqlari. Chorrahalar uchlar, yo'llar qirralar. Ikki tomonlama yo'llar yo'naltirilmagan, bir tomonlama yo'llar yo'naltirilgan qirralar bilan ifodalanadi — natijada aralash graf hosil bo'ladi. Chorrahalar orasida bir nechta yo'l va aylanma yo'llar (sirtmoqlar) bo'lishi mumkin."
+      },
+      {
+        "id": "M15-L-EX-15.1-11",
+        "number": "11",
+        "section": "15.1",
+        "subsection": "15.1.7",
+        "text": "Ekologik uya ustma-ust tushish grafi. Turlar uchlar; ikki tur bir xil oziq manbalari uchun raqobatlashsa, ular yo'naltirilmagan qirra bilan bog'lanadi (R15_8-rasm, chapda). Masalan, sichqon va yer qazuvchi (shrew) raqobatlashadi, qarg'a va yer qazuvchi esa yo'q."
+      },
+      {
+        "id": "M15-L-EX-15.1-12",
+        "number": "12",
+        "section": "15.1",
+        "subsection": "15.1.7",
+        "text": "Oqsillarning o'zaro ta'sir graflari. Hujayradagi oqsillar uchlar; ikki oqsil o'zaro ta'sirlashsa, qirra bilan bog'lanadi (R15_8-rasm, o'ngda). Inson hujayrasidagi barcha oqsillar grafi juda katta bo'lib, ma'lum funksiyalar uchun javobgar oqsillar guruhlarini aniqlashda graf algoritmlari qo'llaniladi."
+      },
+      {
+        "id": "M15-L-EX-15.1-13",
+        "number": "13",
+        "section": "15.1",
+        "subsection": "15.1.8",
+        "text": "Aylanma turnirlar. Har bir jamoa boshqa har bir jamoa bilan aynan bir marta o'ynaydigan turnir aylanma (round-robin) turnir deyiladi. Jamoalar uchlar; $a$ jamoa $b$ ni yutsa, $a$ dan $b$ ga yoy. Bu oddiy yo'naltirilgan graf bo'lib, har bir juft turli uch orasida aynan bitta yoy bor. Masalan, 6 jamoali turnirda $\\binom62=15$ ta yoy bo'ladi."
+      },
+      {
+        "id": "M15-L-EX-15.1-14",
+        "number": "14",
+        "section": "15.1",
+        "subsection": "15.1.8",
+        "text": "Yakkalikdan chiqarish turnirlari. Har bir o'yindan keyin yutqazgan jamoa chiqib ketadi. Bunday turnir ildizi g'olib bo'lgan daraxt ko'rinishida tasvirlanadi (daraxtlar 15.2-bo'limda o'rganiladi)."
+      },
+      {
+        "id": "M15-L-EX-15.2-01",
+        "number": "1",
+        "section": "15.2",
+        "subsection": "15.2.1",
+        "text": "R15_10-rasmdagi graflarning qaysilari daraxt? $G_1$ va $G_2$ — daraxt: ular bog'langan va oddiy siklga ega emas. $G_3$ daraxt emas, chunki unda $e,b,a,d,e$ oddiy sikl bor. $G_4$ daraxt emas, chunki u bog'lanmagan."
+      },
+      {
+        "id": "M15-L-EX-15.2-02",
+        "number": "2",
+        "section": "15.2",
+        "subsection": "15.2.2",
+        "text": "R15_12-rasmdagi ildizi $a$ bo'lgan $T$ daraxtda: $c$ ning ota-onasi; $g$ ning farzandlari; $h$ ning aka-ukalari; $e$ ning ajdodlari; $b$ ning avlodlari; barglar va ichki uchlarni toping. $c$ ning ota-onasi — $b$. $g$ ning farzandlari — $h$, $i$, $j$. $h$ ning aka-ukalari — $i$ va $j$. $e$ ning ajdodlari — $c$, $b$, $a$. $b$ ning avlodlari — $c$, $d$, $e$. Ichki uchlar: $a,b,c,g,h,j$. Barglar: $d,e,f,i,k,l,m$."
+      },
+      {
+        "id": "M15-L-EX-15.2-03",
+        "number": "3",
+        "section": "15.2",
+        "subsection": "15.2.2",
+        "text": "R15_13-rasmdagi ildizli daraxtlar to'la $m$-ar daraxtmi? $T_1$ — to'la binar daraxt (har bir ichki uchning 2 farzandi bor). $T_2$ — to'la 3-ar daraxt. $T_3$ — to'la 5-ar daraxt. $T_4$ to'la $m$-ar emas: ichki uchlarning ba'zilarida 2, ba'zilarida 3 farzand bor."
+      },
+      {
+        "id": "M15-L-EX-15.2-04",
+        "number": "4",
+        "section": "15.2",
+        "subsection": "15.2.3",
+        "text": "To'yingan uglevodorodlar. Molekulada atomlar uchlar, kimyoviy bog'lar qirralar. Keli daraxtlarni $C_nH_{2n+2}$ ko'rinishidagi to'yingan uglevodorodlarning izomerlarini sanashda kashf etgan. Har bir uglerod atomi 4 ta, har bir vodorod atomi 1 ta qo'shni bilan bog'langan. Grafda $3n+2$ ta uch va $(4n+2n+2)/2=3n+1$ ta qirra bor. Graf bog'langan va qirralar soni uchlar sonidan bittaga kam — demak, u daraxt (2-teoremaning teskarisi). $n=4$ da bunday daraxtlar ikkita: butan va izobutan — $C_4H_{10}$ ning ikki izomeri."
+      },
+      {
+        "id": "M15-L-EX-15.2-05",
+        "number": "5",
+        "section": "15.2",
+        "subsection": "15.2.3",
+        "text": "Tashkilot tuzilmasi. Yirik tashkilotni ildizli daraxt bilan ifodalash mumkin: har bir uch — lavozim, $u$ dan $v$ ga qirra — $u$ lavozimdagi shaxs $v$ ning bevosita rahbari. Ildiz — tashkilot rahbari."
+      },
+      {
+        "id": "M15-L-EX-15.2-06",
+        "number": "6",
+        "section": "15.2",
+        "subsection": "15.2.3",
+        "text": "Kompyuter fayl tizimlari. Fayllar kataloglarga, kataloglar esa ichki kataloglarga joylashtiriladi. Fayl tizimi ildizli daraxt: ildiz — / (ildiz katalog), ichki uchlar — kataloglar, barglar — fayllar yoki bo'sh kataloglar."
+      },
+      {
+        "id": "M15-L-EX-15.2-07",
+        "number": "7",
+        "section": "15.2",
+        "subsection": "15.2.3",
+        "text": "Daraxt orqali bog'langan parallel protsessorlar. $n=2^k-1$ ta protsessor barcha barglari bir xil darajada bo'lgan to'la binar daraxt ko'rinishida ulanadi. Ichki protsessor ota-onasi va ikki farzandi bilan, ildiz — ikki farzandi bilan, barg — faqat ota-onasi bilan bog'langan. Masalan, 8 ta sonni qo'shish uchun barglardagi 4 protsessor juft-juft qo'shadi, keyingi bosqichda 2 protsessor, oxirida ildiz — jami 3 qadamda."
+      },
+      {
+        "id": "M15-L-EX-15.2-08",
+        "number": "8",
+        "section": "15.2",
+        "subsection": "15.2.4",
+        "text": "Kimdir zanjirli xat boshladi. Xatni olgan har bir kishi uni yana 4 kishiga yuboradi yoki umuman yubormaydi. Hech kim xatni ikki marta olmaydi. Xatni olib, uni yubormaganlar 100 kishi bo'lsa, xatni necha kishi ko'rgan (boshlagan kishi bilan)? Necha kishi xatni yuborgan? Zanjir — to'la 4-ar daraxt: ichki uchlar — xat yuborganlar, barglar — yubormaganlar. $l=100$, $m=4$ bo'lgani uchun 4-teoremaning (iii) qismiga ko'ra $n=(4\\cdot100-1)/3=133$ kishi xatni ko'rgan, $i=(100-1)/3=33$ kishi xatni yuborgan."
+      },
+      {
+        "id": "M15-L-EX-15.2-09",
+        "number": "9",
+        "section": "15.2",
+        "subsection": "15.2.5",
+        "text": "R15_12-rasmdagi daraxtda: $a$ ning darajasi 0; $b,f,g$ ning darajasi 1; $c,h,i,j$ ning darajasi 2; $d,e,k,l,m$ ning darajasi 3. Daraxtning balandligi 3."
+      }
+    ],
+    "tables": [
+      {
+        "id": "M15-L-TAB-15.1.1",
+        "number": "15.1.1",
+        "caption": "Graflar terminologiyasi."
+      }
+    ],
+    "figures": [
+      {
+        "id": "M15-L-FIG-15.1.1",
+        "number": "15.1.1",
+        "caption": "Kompyuter tarmog'i — oddiy graf.",
+        "illustration": "illustrations/M15-L-FIG-15.1.1.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.2",
+        "number": "15.1.2",
+        "caption": "Markazlar orasida bir nechta liniyaga ega tarmoq — multigraf.",
+        "illustration": "illustrations/M15-L-FIG-15.1.2.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.3",
+        "number": "15.1.3",
+        "caption": "Diagnostika liniyalariga (sirtmoqlarga) ega tarmoq — psevdograf.",
+        "illustration": "illustrations/M15-L-FIG-15.1.3.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.4",
+        "number": "15.1.4",
+        "caption": "Bir tomonlama liniyalarga ega tarmoq — yo'naltirilgan graf.",
+        "illustration": "illustrations/M15-L-FIG-15.1.4.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.5",
+        "number": "15.1.5",
+        "caption": "Tanishlik grafi (chapda) va ta'sir grafi (o'ngda).",
+        "illustration": "illustrations/M15-L-FIG-15.1.5.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.6",
+        "number": "15.1.6",
+        "caption": "Qo'ng'iroqlar grafi — yo'naltirilgan multigraf.",
+        "illustration": "illustrations/M15-L-FIG-15.1.6.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.7",
+        "number": "15.1.7",
+        "caption": "Modul bog'liqlik grafi (chapda) va ustuvorlik grafi (o'ngda).",
+        "illustration": "illustrations/M15-L-FIG-15.1.7.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.1.8",
+        "number": "15.1.8",
+        "caption": "Uya ustma-ust tushish grafi (chapda) va oqsillar o'zaro ta'sir grafi (o'ngda).",
+        "illustration": "illustrations/M15-L-FIG-15.1.8.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.2.1",
+        "number": "15.2.1",
+        "caption": "Matematiklar Bernulli oilasining shajarasi.",
+        "illustration": "illustrations/M15-L-FIG-15.2.1.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.2.2",
+        "number": "15.2.2",
+        "caption": "Daraxtlar ($G_1$, $G_2$) va daraxt bo'lmagan graflar ($G_3$, $G_4$).",
+        "illustration": "illustrations/M15-L-FIG-15.2.2.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.2.3",
+        "number": "15.2.3",
+        "caption": "$T$ daraxt va undan ildizni turlicha tanlab hosil qilingan ildizli daraxtlar.",
+        "illustration": "illustrations/M15-L-FIG-15.2.3.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.2.4",
+        "number": "15.2.4",
+        "caption": "Ildizli daraxt $T$.",
+        "illustration": "illustrations/M15-L-FIG-15.2.4.svg"
+      },
+      {
+        "id": "M15-L-FIG-15.2.5",
+        "number": "15.2.5",
+        "caption": "To'la $m$-ar daraxtlar ($T_1$, $T_2$, $T_3$) va to'la bo'lmagan daraxt ($T_4$).",
+        "illustration": "illustrations/M15-L-FIG-15.2.5.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "1.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M15-S12",
+      "box": "MISOL 8",
+      "lecture": "M15-L-EX-15.1-08",
+      "exists": true
+    },
+    {
+      "slide": "M15-S20",
+      "box": "MISOL 2",
+      "lecture": "M15-L-EX-15.2-02",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M15-SEG-01",
+      "note": "S03 (reja) va S04 (navigator, ijtimoiy tarmoq, internet, fayl tizimi; 1000 kishilik turnir savoli) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M15-SEG-02",
+      "note": "S06 dagi kompyuter tarmog'i ma'ruzaning 15.1.1-rasmi bilan bir xil (7 ta ma'lumot markazi)."
+    },
+    {
+      "segment": "M15-SEG-03",
+      "note": "S07 dagi uchta kichik graf (oddiy, multigraf, psevdograf) M15-IC-01 da preset sifatida bor; 15.1.2- va 15.1.3-rasmlardagi tarmoqlar ham."
+    },
+    {
+      "segment": "M15-SEG-04",
+      "note": "S08 dagi bir tomonlama liniyalar tarmog'i ma'ruzaning 15.1.4-rasmi; u M15-IC-01 da preset sifatida bor."
+    },
+    {
+      "segment": "M15-SEG-05",
+      "note": "S09 dagi jadval ma'ruzaning 15.1.1-jadvali bilan bir xil; pastdagi uchta savol — 15.1.2-bo'lim."
+    },
+    {
+      "segment": "M15-SEG-06",
+      "note": "S10 dagi tanishlik va ta'sir graflari ma'ruzaning 15.1.5-rasmi bilan bir xil."
+    },
+    {
+      "segment": "M15-SEG-07",
+      "note": "S11 dagi qo'ng'iroqlar grafi ma'ruzaning 15.1.6-rasmi; veb va iqtiboslar graflari 5- va 6-misollar."
+    },
+    {
+      "segment": "M15-SEG-08",
+      "note": "S12 dagi dastur va ustuvorlik grafi ma'ruzaning 8-misoli va 15.1.7-rasmi bilan bir xil (rasmda „oldin bajarilishi shart” bo'lgan barcha juftliklar yoy bilan ko'rsatilgan)."
+    },
+    {
+      "segment": "M15-SEG-09",
+      "note": "S13 — 9–14-misollarning qisqacha bayoni."
+    },
+    {
+      "segment": "M15-SEG-11",
+      "note": "S17 dagi $G_1$–$G_4$ graflari ma'ruzaning 1-misoli va 15.2.2-rasmi bilan bir xil; ular M15-IC-03 da preset sifatida chiziladi."
+    },
+    {
+      "segment": "M15-SEG-12",
+      "note": "S18 dagi isbot sxemasi ma'ruzadagi 1-teorema isbotining qisqartmasi; „minimal bog'langan graf” izohi slayd asosida."
+    },
+    {
+      "segment": "M15-SEG-13",
+      "note": "S19 dagi $T$ daraxt va ildizi $a$ hamda $c$ bo'lgan ildizli daraxtlar ma'ruzaning 15.2.3-rasmi; M15-IC-04 da ikkalasi preset sifatida bor."
+    },
+    {
+      "segment": "M15-SEG-14",
+      "note": "S20 dagi daraxt va javoblar ma'ruzaning 2-misoli va 15.2.4-rasmi bilan bir xil; daraxt M15-IC-04 da „15.2.4-rasm” preseti sifatida chiziladi."
+    },
+    {
+      "segment": "M15-SEG-15",
+      "note": "S21 dagi $T_1$, $T_2$, $T_4$ daraxtlari ma'ruzaning 3-misoli va 15.2.5-rasmidan; M15-IC-04 da $T_1$–$T_4$ preset sifatida bor."
+    },
+    {
+      "segment": "M15-SEG-16",
+      "note": "S22 — 4–7-misollar va Artur Keli haqidagi qisqa ma'lumot (slayddagi portret fayli yuklanmagan — math_notes GAP)."
+    },
+    {
+      "segment": "M15-SEG-18",
+      "note": "S26 dagi 2- va 3-teoremalar isbotlari ma'ruzadagi isbotlarning qisqartmasi."
+    },
+    {
+      "segment": "M15-SEG-19",
+      "note": "S27 dagi jadval va zanjirli xat misoli ma'ruzaning 4-teoremasi va 8-misoli bilan bir xil."
+    },
+    {
+      "segment": "M15-SEG-20",
+      "note": "S28 — darajalar, balandlik, 5-teorema, 1-natija va saralash haqidagi qo'llanish; ma'ruzaning 15.2.5-bo'limi bilan bir xil."
+    },
+    {
+      "segment": "M15-SEG-22",
+      "note": "S32 (xulosa, keyingi mavzu — graf terminologiyasi, Eyler va Gamilton yo'llari, eng qisqa yo'l; fayl tizimi balandligi savoli) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 15.1.9 va 15.2.6 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}
