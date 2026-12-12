@@ -1,0 +1,1715 @@
+{
+  "module": "M10",
+  "source": "10-mavzu_Taqdimot_Algoritmlar_va_osish.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 72,
+  "student_pages": 49,
+  "rendered_deck_pages": 72,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n10-Mavzu: Algoritmlar\n[1mm]\nva funksiyalarning o'sishi\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M10-S01",
+      "segment_id": "M10-SEG-01",
+      "image": "presentations/slides/M10-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M10-S02",
+      "segment_id": "M10-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZU",
+          "label": "— OLDINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Funksiya, ketma-ketlik va yig'indilar; $\\sum_{k=1}^n k=\\frac{n(n+1)}{2}$.\n[1mm]\nBugun: algoritmning ishlash vaqti ham funksiya — $n\\mapsto T(n)$. Uni qanday o'lchaymiz va taqqoslaymiz?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Algoritm tushunchasi va xususiyatlari\n• Qidiruv algoritmlari: chiziqli va binar\n• Saralash: pufakchali va kiritish saralashi\n• Satrlarni moslashtirish, ochko'z algoritmlar, to'xtash muammosi\n• Katta-$O$ belgisi\n• Katta-$\\Omega$ va katta-$\\Theta$ belgilari\nFunksiya, ketma-ketlik va yig'indilar; $\\sum_{k=1}^n k=\\frac{n(n+1)}{2}$.\n[1mm]\nBugun: algoritmning ishlash vaqti ham funksiya — $n\\mapsto T(n)$. Uni qanday o'lchaymiz va taqqoslaymiz?",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M10-S03",
+      "segment_id": "M10-SEG-01",
+      "image": "presentations/slides/M10-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Algoritmlar hamma joyda",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• navigator — ikki nuqta orasidagi eng qisqa yo'l;\n• telefon kontaktlari — alifbo bo'yicha saralash va qidiruv;\n• antivirus — fayl ichidan „imzo” satrini izlash;\n• kassa — qaytimni eng kam tanga bilan berish."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ro'yxatda $10^6$ ta nom bor. Kerakli nomni topish uchun eng yomon holatda nechta taqqoslash kerak?\n• tartibsiz ro'yxat: 10^6\n• saralangan ro'yxat: 20"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "Farq — ming emas, ellik ming marta! Algoritmni tanlash kompyuterni almashtirishdan muhimroq."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• navigator — ikki nuqta orasidagi eng qisqa yo'l;\n• telefon kontaktlari — alifbo bo'yicha saralash va qidiruv;\n• antivirus — fayl ichidan „imzo” satrini izlash;\n• kassa — qaytimni eng kam tanga bilan berish.\nRo'yxatda $10^6$ ta nom bor. Kerakli nomni topish uchun eng yomon holatda nechta taqqoslash kerak?\n• tartibsiz ro'yxat: 10^6\n• saralangan ro'yxat: 20\nFarq — ming emas, ellik ming marta! Algoritmni tanlash kompyuterni almashtirishdan muhimroq.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M10-S04",
+      "segment_id": "M10-SEG-01",
+      "image": "presentations/slides/M10-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Algoritm tushunchasi",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Algoritm tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nAlgoritm tushunchasi",
+      "id": "M10-S05",
+      "segment_id": "M10-SEG-02",
+      "image": "presentations/slides/M10-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Algoritm nima?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Algoritm tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ALGORITM",
+          "label": "— ALGORITM",
+          "appears_at_step": 1,
+          "text": "Algoritm — hisoblashni bajarish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — NOM KELIB CHIQISHI",
+          "label": "— NOM KELIB CHIQISHI",
+          "appears_at_step": 1,
+          "text": "„Algoritm” so'zi IX asr olimi Muhammad ibn Muso al-Xorazmiy nomining lotincha talaffuzi Algoritmi dan kelib chiqqan. Uning hind raqamlari haqidagi kitobi Yevropaga o'nlik sanoq sistemasini olib kirgan; „al-jabr” so'zi esa algebra atamasiga asos bo'lgan."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Algoritmni oddiy tilda, psevdokodda yoki dasturlash tilida yozish mumkin. Biz psevdokoddan foydalanamiz: u tilga bog'liq emas, lekin aniq."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Algoritm — hisoblashni bajarish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligi.\n„Algoritm” so'zi IX asr olimi Muhammad ibn Muso al-Xorazmiy nomining lotincha talaffuzi Algoritmi dan kelib chiqqan. Uning hind raqamlari haqidagi kitobi Yevropaga o'nlik sanoq sistemasini olib kirgan; „al-jabr” so'zi esa algebra atamasiga asos bo'lgan.\nAlgoritmni oddiy tilda, psevdokodda yoki dasturlash tilida yozish mumkin. Biz psevdokoddan foydalanamiz: u tilga bog'liq emas, lekin aniq.\n[portret: Muhammad\nal-Xorazmiy]\n[1mm]\nal-Xorazmiy\n(taxm. 780–850)\nXorazm — Bag'dod,\n„Bayt ul-Hikma”",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M10-S06",
+      "segment_id": "M10-SEG-02",
+      "image": "presentations/slides/M10-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Birinchi algoritm: eng katta elementni topish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Algoritm tushunchasi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Oddiy tilda: vaqtincha maksimumni birinchi hadga tenglaymiz; har bir keyingi hadni u bilan solishtiramiz va kattarog'ini saqlaymiz."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 5, 2, 9, 4, 11, 7",
+          "label": "— 5, 2, 9, 4, 11, 7",
+          "appears_at_step": 1,
+          "text": "$i$ | – | 2 | 3 | 4 | 5 | 6\n$a_i$ | 5 | 2 | 9 | 4 | 11 | 7\n$\\mathit{max}$ | 5 | 5 | 9 | 9 | 11 | 11\n[1mm]\nJavob: $\\mathit{max}=11$; \\ maksimum 2 marta yangilandi, $n-1=5$ ta taqqoslash."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure max$(a_1,\\dots,a_n$: butun sonlar$)$\n$\\mathit{max}:=a_1$\nfor $i:=2$ to $n$\nif $\\mathit{max}<a_i$ then $\\mathit{max}:=a_i$\nreturn $\\mathit{max}$\nOddiy tilda: vaqtincha maksimumni birinchi hadga tenglaymiz; har bir keyingi hadni u bilan solishtiramiz va kattarog'ini saqlaymiz.\n$i$ | – | 2 | 3 | 4 | 5 | 6\n$a_i$ | 5 | 2 | 9 | 4 | 11 | 7\n$\\mathit{max}$ | 5 | 5 | 9 | 9 | 11 | 11\n[1mm]\nJavob: $\\mathit{max}=11$; \\ maksimum 2 marta yangilandi, $n-1=5$ ta taqqoslash.",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M10-S07",
+      "segment_id": "M10-SEG-03",
+      "image": "presentations/slides/M10-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Algoritmlarning xususiyatlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Algoritm tushunchasi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — ALGORITM EMAS",
+          "label": "— ALGORITM EMAS",
+          "appears_at_step": 2,
+          "text": "while $n>0$: $n:=2n$ \\ — cheklilik yo'q (hech qachon tugamaydi).\n$x:=a$ yoki $b$ \\ — aniqlik yo'q (qaysi biri?)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Kiritish — ma'lum to'plamdan kiruvchi qiymatlar;\n• Chiqish — har bir kiritishga mos natija;\n• Aniqlik — har bir qadam aniq belgilangan;\n• To'g'rilik — har bir kiritish uchun to'g'ri natija;\n• Cheklilik — chekli qadamdan so'ng tugaydi;\n• Samaradorlik — har bir qadam chekli vaqtda bajariladi;\n• Umumiylik — bitta misol emas, butun sinf muammolarini hal qiladi.\nwhile $n>0$: $n:=2n$ \\ — cheklilik yo'q (hech qachon tugamaydi).\n$x:=a$ yoki $b$ \\ — aniqlik yo'q (qaysi biri?).",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M10-S08",
+      "segment_id": "M10-SEG-04",
+      "image": "presentations/slides/M10-S08.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Qidiruv algoritmlari",
+      "video_frame": 9,
+      "student_frame": 8,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qidiruv algoritmlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nQidiruv algoritmlari",
+      "id": "M10-S09",
+      "segment_id": "M10-SEG-05",
+      "image": "presentations/slides/M10-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qidiruv muammosi va chiziqli qidiruv",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qidiruv algoritmlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — QIDIRUV MUAMMOSI",
+          "label": "— QIDIRUV MUAMMOSI",
+          "appears_at_step": 1,
+          "text": "Turli $a_1,\\dots,a_n$ ro'yxatida $x$ ni toping: $x=a_i$ bo'lsa $i$ ni, aks holda $0$ ni qaytaring."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 7, 3, 12, 5, 9 da $x=5$",
+          "label": "— 7, 3, 12, 5, 9 da $x=5$",
+          "appears_at_step": 1,
+          "text": "$x$ ketma-ket $7,3,12,5$ bilan solishtiriladi: 4-hadda topiladi, $\\mathit{location}=\\hm{4}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Chiziqli qidiruv ro'yxatning tartibiga bog'liq emas. Eng yomon holatda $n$ ta element bilan solishtiriladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Turli $a_1,\\dots,a_n$ ro'yxatida $x$ ni toping: $x=a_i$ bo'lsa $i$ ni, aks holda $0$ ni qaytaring.\nprocedure linear search$(x; a_1,\\dots,a_n)$\n$i:=1$\nwhile $(i\\le n$ and $x\\ne a_i)$\\ \\ $i:=i+1$\nif $i\\le n$ then $\\mathit{location}:=i$\nelse $\\mathit{location}:=0$\nreturn $\\mathit{location}$\n$x$ ketma-ket $7,3,12,5$ bilan solishtiriladi: 4-hadda topiladi, $\\mathit{location}=\\hm{4}$.\nChiziqli qidiruv ro'yxatning tartibiga bog'liq emas. Eng yomon holatda $n$ ta element bilan solishtiriladi.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M10-S10",
+      "segment_id": "M10-SEG-05",
+      "image": "presentations/slides/M10-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Binar qidiruv",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qidiruv algoritmlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ro'yxat o'sish tartibida saralangan bo'lsa, $x$ ni o'rtadagi had bilan solishtirib, qidiruvni yarmiga qisqartiramiz."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Har qadamda oraliq taxminan 2 marta kichrayadi: $n\\to n/2\\to n/4\\to\\dots\\to1$. Qadamlar soni $\\approx\\log_2 n$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure binary search$(x; a_1<a_2<\\dots<a_n)$\n$i:=1$ \\ \\chap chegara\\ $j:=n$ \\ \\o'ng chegara\\\nwhile $i<j$\n$m:=\\lfloor (i+j)/2\\rfloor$\nif $x>a_m$ then $i:=m+1$ else $j:=m$\nif $x=a_i$ then $\\mathit{location}:=i$ else $\\mathit{location}:=0$\nreturn $\\mathit{location}$\nRo'yxat o'sish tartibida saralangan bo'lsa, $x$ ni o'rtadagi had bilan solishtirib, qidiruvni yarmiga qisqartiramiz.\nHar qadamda oraliq taxminan 2 marta kichrayadi: $n\\to n/2\\to n/4\\to\\dots\\to1$. Qadamlar soni $\\approx\\log_2 n$.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M10-S11",
+      "segment_id": "M10-SEG-06",
+      "image": "presentations/slides/M10-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Binar qidiruv: 19 ni qidiramiz",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Qidiruv algoritmlari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — NATIJA",
+          "label": "— NATIJA",
+          "appears_at_step": 2,
+          "text": "4 ta bo'linishdan so'ng $\\mathit{location}=\\hm{14}$. Chiziqli qidiruv 14 ta taqqoslash qilgan bo'lardi; $n=10^6$ da farq $10^6$ ga qarshi $\\approx 20$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ro'yxat: \\ $1\\ 2\\ 3\\ 5\\ 6\\ 7\\ 8\\ 10\\ 12\\ 13\\ 15\\ 16\\ 18\\ 19\\ 20\\ 22$ \\ ($n=16$)\n[rasm]\n4 ta bo'linishdan so'ng $\\mathit{location}=\\hm{14}$. Chiziqli qidiruv 14 ta taqqoslash qilgan bo'lardi; $n=10^6$ da farq $10^6$ ga qarshi $\\approx 20$.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M10-S12",
+      "segment_id": "M10-SEG-06",
+      "image": "presentations/slides/M10-S12.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Saralash",
+      "video_frame": 13,
+      "student_frame": 12,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Saralash"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nSaralash",
+      "id": "M10-S13",
+      "segment_id": "M10-SEG-07",
+      "image": "presentations/slides/M10-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Saralash va pufakchali saralash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Saralash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — SARALASH",
+          "label": "— SARALASH",
+          "appears_at_step": 1,
+          "text": "Elementlari orasida tartib berilgan ro'yxatni o'sish tartibida joylashtirish.\n$7,2,1,4,5,9\\ \\mapsto\\ 1,2,4,5,7,9$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Qo'shni juftlarni solishtiramiz va noto'g'ri tartibdagilarni almashtiramiz. Har bir o'tishda eng katta element „pufakcha” kabi oxirga suzib chiqadi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — TAQQOSLASHLAR SONI",
+          "label": "— TAQQOSLASHLAR SONI",
+          "appears_at_step": 1,
+          "text": "$i$-o'tishda $n-i$ ta taqqoslash: \\ $(n-1)+(n-2)+\\dots+1=\\dfrac{n(n-1)}{2}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Elementlari orasida tartib berilgan ro'yxatni o'sish tartibida joylashtirish.\n$7,2,1,4,5,9\\ \\mapsto\\ 1,2,4,5,7,9$.\nprocedure bubblesort$(a_1,\\dots,a_n)$\nfor $i:=1$ to $n-1$\nfor $j:=1$ to $n-i$\nif $a_j>a_{j+1}$ then $a_j \\leftrightarrow a_{j+1}$\n\\$a_1,\\dots,a_n$ o'sish tartibida\\\nQo'shni juftlarni solishtiramiz va noto'g'ri tartibdagilarni almashtiramiz. Har bir o'tishda eng katta element „pufakcha” kabi oxirga suzib chiqadi.\n$i$-o'tishda $n-i$ ta taqqoslash: \\ $(n-1)+(n-2)+\\dots+1=\\dfrac{n(n-1)}{2}$.",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M10-S14",
+      "segment_id": "M10-SEG-07",
+      "image": "presentations/slides/M10-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Pufakchali saralash: $3,2,4,1,5$",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Saralash"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "1-o'tish: $(3,2)$ va $(4,1)$ almashadi $\\Rightarrow$ 5 oxirida.\n2-o'tish: $(3,1)$ almashadi; \\ 3-o'tish: $(2,1)$ almashadi.\nJami: $4+3+2+1=10$ taqqoslash, 4 ta almashtirish."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "Almashtirishlar soni = ro'yxatdagi inversiyalar soni (noto'g'ri tartibdagi juftlar): $(3,2),(3,1),(2,1),(4,1)$ — 4 ta."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n1-o'tish: $(3,2)$ va $(4,1)$ almashadi $\\Rightarrow$ 5 oxirida.\n2-o'tish: $(3,1)$ almashadi; \\ 3-o'tish: $(2,1)$ almashadi.\nJami: $4+3+2+1=10$ taqqoslash, 4 ta almashtirish.\nAlmashtirishlar soni = ro'yxatdagi inversiyalar soni (noto'g'ri tartibdagi juftlar): $(3,2),(3,1),(2,1),(4,1)$ — 4 ta.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M10-S15",
+      "segment_id": "M10-SEG-07",
+      "image": "presentations/slides/M10-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kiritish saralashi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Saralash"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Karta o'yinchisi kabi: qo'ldagi saralangan qismga navbatdagi kartani to'g'ri joyiga qo'yamiz."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $3,2,4,1,5$",
+          "label": "— $3,2,4,1,5$",
+          "appears_at_step": 1,
+          "text": "$j$ | ro'yxat \\ (saralangan qism)\n– | $\\hm{3},2,4,1,5$\n2 | $\\hm{2,3},4,1,5$\n3 | $\\hm{2,3,4},1,5$\n4 | $\\hm{1,2,3,4},5$\n5 | $\\hm{1,2,3,4,5}$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure insertion sort$(a_1,\\dots,a_n)$\nfor $j:=2$ to $n$\n$i:=1$\nwhile $a_j>a_i$ $i:=i+1$\n$m:=a_j$\nfor $k:=0$ to $j-i-1$ $a_{j-k}:=a_{j-k-1}$\n$a_i:=m$\nKarta o'yinchisi kabi: qo'ldagi saralangan qismga navbatdagi kartani to'g'ri joyiga qo'yamiz.\n$j$ | ro'yxat \\ (saralangan qism)\n– | $\\hm{3},2,4,1,5$\n2 | $\\hm{2,3},4,1,5$\n3 | $\\hm{2,3,4},1,5$\n4 | $\\hm{1,2,3,4},5$\n5 | $\\hm{1,2,3,4,5}$",
+      "video_frame": 16,
+      "student_frame": 15,
+      "id": "M10-S16",
+      "segment_id": "M10-SEG-08",
+      "image": "presentations/slides/M10-S16.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. Satrlar, ochko'z algoritmlar, to'xtash muammosi",
+      "video_frame": 17,
+      "student_frame": 16,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nSatrlar, ochko'z algoritmlar, to'xtash muammosi",
+      "id": "M10-S17",
+      "segment_id": "M10-SEG-09",
+      "image": "presentations/slides/M10-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Satrlarni moslashtirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — SILJISH",
+          "label": "— SILJISH",
+          "appears_at_step": 1,
+          "text": "$P=p_1\\dots p_m$ andoza $T=t_1\\dots t_n$ matnda $s$ siljish bilan uchraydi, agar $t_{s+1}=p_1,\\dots,t_{s+m}=p_m$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — $P=eye$, \\ $T=eceyeye$",
+          "label": "— $P=eye$, \\ $T=eceyeye$",
+          "appears_at_step": 1,
+          "text": "$s=0$: | $e\\,c$ — 2-belgida mos emas\n$s=1$: | $c\\ne e$\n$s=2$: | $eye$\n$s=3$: | $y\\ne e$\n$s=4$: | $eye$\n[1mm]\nTo'g'ri siljishlar: $s=2$ va $s=4$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Matn muharriri (Ctrl+F), antivirus, DNK ketma-ketliklarida gen qidirish."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$P=p_1\\dots p_m$ andoza $T=t_1\\dots t_n$ matnda $s$ siljish bilan uchraydi, agar $t_{s+1}=p_1,\\dots,t_{s+m}=p_m$.\nfor $s:=0$ to $n-m$\n$j:=1$\nwhile $(j\\le m$ and $t_{s+j}=p_j)$\\ \\ $j:=j+1$\nif $j>m$ then print „$s$ — to'g'ri siljish”\n$s=0$: | $e\\,c$ — 2-belgida mos emas\n$s=1$: | $c\\ne e$\n$s=2$: | $eye$\n$s=3$: | $y\\ne e$\n$s=4$: | $eye$\n[1mm]\nTo'g'ri siljishlar: $s=2$ va $s=4$.\nMatn muharriri (Ctrl+F), antivirus, DNK ketma-ketliklarida gen qidirish.",
+      "video_frame": 18,
+      "student_frame": 17,
+      "id": "M10-S18",
+      "segment_id": "M10-SEG-09",
+      "image": "presentations/slides/M10-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ochko'z algoritmlar: kassir algoritmi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — OCHKO'Z ALGORITM",
+          "label": "— OCHKO'Z ALGORITM",
+          "appears_at_step": 1,
+          "text": "Har qadamda shu lahzadagi eng yaxshi tanlovni qiladigan algoritm. U doim ham global optimumni bermaydi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 67 SENT; 25, 10, 5, 1",
+          "label": "— 67 SENT; 25, 10, 5, 1",
+          "appears_at_step": 1,
+          "text": "$67-25-25=17$, \\ $17-10=7$, \\ $7-5=2$, \\ $2-1-1=0$.\n$25+25+10+5+1+1$: \\ 6 ta tanga."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 1",
+          "label": "1",
+          "appears_at_step": 2,
+          "text": "25, 10, 5, 1 sentlik tangalarda kassir algoritmi har doim eng kam tanga beradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Har qadamda shu lahzadagi eng yaxshi tanlovni qiladigan algoritm. U doim ham global optimumni bermaydi.\nprocedure change$(c_1>c_2>\\dots>c_r;\\ n)$\nfor $i:=1$ to $r$\n$d_i:=0$\nwhile $n\\ge c_i$\n$d_i:=d_i+1$; $n:=n-c_i$\n$67-25-25=17$, \\ $17-10=7$, \\ $7-5=2$, \\ $2-1-1=0$.\n$25+25+10+5+1+1$: \\ 6 ta tanga.\n25, 10, 5, 1 sentlik tangalarda kassir algoritmi har doim eng kam tanga beradi.",
+      "video_frame": 19,
+      "student_frame": 18,
+      "id": "M10-S19",
+      "segment_id": "M10-SEG-10",
+      "image": "presentations/slides/M10-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ochko'zlik har doim ham optimal emas",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KONTRMISOL",
+          "label": "— KONTRMISOL",
+          "appears_at_step": 1,
+          "text": "Tangalar: 25, 10, 1 (5 sentlik yo'q). \\ $n=30$:\n• ochko'z: $25+1+1+1+1+1$ — 6 ta;\n• optimal: $10+10+10$ — 3 ta."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ISBOT G'OYASI (TEOREMA 1)",
+          "label": "— ISBOT G'OYASI (TEOREMA 1)",
+          "appears_at_step": 1,
+          "text": "Optimal to'plamda ko'pi bilan 2 ta 10 lik, 1 ta 5 lik, 4 ta 1 lik bo'ladi, ya'ni 25 likdan boshqalari jami $\\le 24$ sent. Demak, 25 liklar soni ham ochko'zniki bilan bir xil."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — MA'RUZALARNI REJALASHTIRISH",
+          "label": "— MA'RUZALARNI REJALASHTIRISH",
+          "appears_at_step": 1,
+          "text": "Bitta zalda eng ko'p ma'ruza o'tkazish uchun ochko'z tanlov:\n• eng erta boshlanuvchi — xato;\n• eng qisqa — xato;\n• eng erta tugaydigan — optimal."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ochko'z algoritm optimal ekanini isbotlash yoki kontrmisol topish kerak."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Tangalar: 25, 10, 1 (5 sentlik yo'q). \\ $n=30$:\n• ochko'z: $25+1+1+1+1+1$ — 6 ta;\n• optimal: $10+10+10$ — 3 ta.\nOptimal to'plamda ko'pi bilan 2 ta 10 lik, 1 ta 5 lik, 4 ta 1 lik bo'ladi, ya'ni 25 likdan boshqalari jami $\\le 24$ sent. Demak, 25 liklar soni ham ochko'zniki bilan bir xil.\nBitta zalda eng ko'p ma'ruza o'tkazish uchun ochko'z tanlov:\n• eng erta boshlanuvchi — xato;\n• eng qisqa — xato;\n• eng erta tugaydigan — optimal.\nOchko'z algoritm optimal ekanini isbotlash yoki kontrmisol topish kerak.",
+      "video_frame": 20,
+      "student_frame": 19,
+      "id": "M10-S20",
+      "segment_id": "M10-SEG-11",
+      "image": "presentations/slides/M10-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'xtash muammosi: hamma narsani hisoblab bo'lmaydi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — TO'XTASH MUAMMOSI",
+          "label": "— TO'XTASH MUAMMOSI",
+          "appears_at_step": 1,
+          "text": "Ixtiyoriy $P$ dastur va $I$ kiritish uchun „$P$ $I$ da to'xtaydimi?” degan savolga javob beradigan $H(P,I)$ protsedura mavjud emas."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ZIDDIYAT ORQALI",
+          "label": "— ZIDDIYAT ORQALI",
+          "appears_at_step": 2,
+          "text": "$H$ bor deylik. $K(P)$: agar $H(P,P)=$„to'xtaydi” bo'lsa, cheksiz aylanadi; aks holda to'xtaydi. \\ $K(K)$ ni qaraymiz:\n$K(K)$ to'xtaydi $\\Rightarrow$ $H(K,K)=$„to'xtaydi” $\\Rightarrow$ $K(K)$ aylanadi — ziddiyat;\n$K(K)$ aylanadi $\\Rightarrow$ $H(K,K)=$„aylanadi” $\\Rightarrow$ $K(K)$ to'xtaydi — ziddiyat."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Ixtiyoriy $P$ dastur va $I$ kiritish uchun „$P$ $I$ da to'xtaydimi?” degan savolga javob beradigan $H(P,I)$ protsedura mavjud emas.\n$H$ bor deylik. $K(P)$: agar $H(P,P)=$„to'xtaydi” bo'lsa, cheksiz aylanadi; aks holda to'xtaydi. \\ $K(K)$ ni qaraymiz:\n$K(K)$ to'xtaydi $\\Rightarrow$ $H(K,K)=$„to'xtaydi” $\\Rightarrow$ $K(K)$ aylanadi — ziddiyat;\n$K(K)$ aylanadi $\\Rightarrow$ $H(K,K)=$„aylanadi” $\\Rightarrow$ $K(K)$ to'xtaydi — ziddiyat.\n[portret: Alan\nTyuring]\n[1mm]\nAlan Tyuring\n(1912–1954)\n1936-yilda isbotlagan",
+      "video_frame": 21,
+      "student_frame": 20,
+      "id": "M10-S21",
+      "segment_id": "M10-SEG-12",
+      "image": "presentations/slides/M10-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Algoritmlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 22,
+      "student_frame": null,
+      "id": "M10-S22",
+      "segment_id": "M10-SEG-13",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "Satrlar, ochko'z algoritmlar, to'xtash muammosi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M10-S23",
+      "segment_id": "M10-SEG-13",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Katta-$O$ belgisi",
+      "video_frame": 24,
+      "student_frame": 21,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nKatta-$O$ belgisi",
+      "id": "M10-S24",
+      "segment_id": "M10-SEG-14",
+      "image": "presentations/slides/M10-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nega „o'sish” muhim?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bir muammo uchun ikki algoritm:\n$A$: \\ $100n^2+17n+4$ amal, $B$: \\ $n^3$ amal.\nQaysi biri yaxshi?"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$n$ | $A$ | $B$\n10 | $10\\,174$ | 1\\,000\n100 | $1\\,001\\,704$ | 1\\,000\\,000\n1000 | 10^8 | $10^9$\n$10^4$ | 10^10 | $10^{12}$"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "Katta $n$ da faqat bosh had va uning darajasi muhim: $n^2$ baribir $n^3$ dan sekin o'sadi. O'zgarmas ko'paytuvchilar (100) va kichik hadlar ($17n+4$) ahamiyatsiz."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Kompyuterni million marta tezroq qilish vaqtni o'zgarmas songa bo'ladi xolos — o'sish turini o'zgartirmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bir muammo uchun ikki algoritm:\n$A$: \\ $100n^2+17n+4$ amal, $B$: \\ $n^3$ amal.\nQaysi biri yaxshi?\n$n$ | $A$ | $B$\n10 | $10\\,174$ | 1\\,000\n100 | $1\\,001\\,704$ | 1\\,000\\,000\n1000 | 10^8 | $10^9$\n$10^4$ | 10^10 | $10^{12}$\nKatta $n$ da faqat bosh had va uning darajasi muhim: $n^2$ baribir $n^3$ dan sekin o'sadi. O'zgarmas ko'paytuvchilar (100) va kichik hadlar ($17n+4$) ahamiyatsiz.\nKompyuterni million marta tezroq qilish vaqtni o'zgarmas songa bo'ladi xolos — o'sish turini o'zgartirmaydi.",
+      "video_frame": 25,
+      "student_frame": 22,
+      "id": "M10-S25",
+      "segment_id": "M10-SEG-14",
+      "image": "presentations/slides/M10-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Katta-$O$ ta'rifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KATTA-$O$",
+          "label": "— KATTA-$O$",
+          "appears_at_step": 1,
+          "text": "$f,g:\\mathbf Z\\text{ yoki }\\mathbf R\\to\\mathbf R$. Agar shunday $C$ va $k$ o'zgarmaslar mavjud bo'lsaki,\n\\[\n|f(x)| C\\,|g(x)| x>k uchun,\n\\]\nbo'lsa, $f(x)$ funksiya $O(g(x))$ deyiladi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — GUVOHLAR",
+          "label": "— GUVOHLAR",
+          "appears_at_step": 1,
+          "text": "$C$ va $k$ — guvohlar. Bitta juft topish kifoya; bitta juft bo'lsa, cheksiz ko'p bor ($C'>C$, $k'>k$)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f$ tezroq o'smaydi $g$ ning biror karralisidan. Yozuv: $f(x)=O(g(x))$ yoki $f(x)\\in O(g(x))$ — „=” bu yerda tenglik emas!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f,g:\\mathbf Z\\text{ yoki }\\mathbf R\\to\\mathbf R$. Agar shunday $C$ va $k$ o'zgarmaslar mavjud bo'lsaki,\n\\[\n|f(x)| C\\,|g(x)| x>k uchun,\n\\]\nbo'lsa, $f(x)$ funksiya $O(g(x))$ deyiladi.\n$C$ va $k$ — guvohlar. Bitta juft topish kifoya; bitta juft bo'lsa, cheksiz ko'p bor ($C'>C$, $k'>k$).\n[rasm]\n$x>k$ dan boshlab $f$ grafigi $Cg$ dan pastda\n$f$ tezroq o'smaydi $g$ ning biror karralisidan. Yozuv: $f(x)=O(g(x))$ yoki $f(x)\\in O(g(x))$ — „=” bu yerda tenglik emas!",
+      "video_frame": 26,
+      "student_frame": 23,
+      "id": "M10-S26",
+      "segment_id": "M10-SEG-15",
+      "image": "presentations/slides/M10-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Guvohlarni topish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1 — $x^2+2x+1$ \\ $O(x^2)$",
+          "label": "1 — $x^2+2x+1$ \\ $O(x^2)$",
+          "appears_at_step": 1,
+          "text": "$x>1$ da $x<x^2$, $1<x^2$:\n\\[\nx^2+2x+1 x^2+2x^2+x^2=4x^2.\n\\]\nGuvohlar: $C=\\hm{4}$, $k=\\hm{1}$.\nYoki $x>2$ da $2x\\le x^2$: $\\ \\le3x^2$, \\ $C=3$, $k=2$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Usul: avval $|f(x)|$ ni oson baholash imkonini beruvchi $k$ ni tanlang, so'ng $C$ ni toping."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 2 — $7x^2$ \\ $O(x^3)$",
+          "label": "2 — $7x^2$ \\ $O(x^3)$",
+          "appears_at_step": 1,
+          "text": "$x>7$ da $7x^2<x^3$: \\ $C=1$, $k=7$.\nYoki $x>1$ da $7x^2<7x^3$: \\ $C=7$, $k=1$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — $n^2$ \\ $O(n)$ EMAS",
+          "label": "— $n^2$ \\ $O(n)$ EMAS",
+          "appears_at_step": 2,
+          "text": "$n>k$ da $n^2\\le Cn$ bo'lsa, $n\\le C$ bo'lardi — lekin $n=\\max(k,C)+1$ uchun noto'g'ri. Xuddi shunday $x^3$ funksiya $O(7x^2)$ emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x>1$ da $x<x^2$, $1<x^2$:\n\\[\nx^2+2x+1 x^2+2x^2+x^2=4x^2.\n\\]\nGuvohlar: $C=\\hm{4}$, $k=\\hm{1}$.\nYoki $x>2$ da $2x\\le x^2$: $\\ \\le3x^2$, \\ $C=3$, $k=2$.\nUsul: avval $|f(x)|$ ni oson baholash imkonini beruvchi $k$ ni tanlang, so'ng $C$ ni toping.\n$x>7$ da $7x^2<x^3$: \\ $C=1$, $k=7$.\nYoki $x>1$ da $7x^2<7x^3$: \\ $C=7$, $k=1$.\n$n>k$ da $n^2\\le Cn$ bo'lsa, $n\\le C$ bo'lardi — lekin $n=\\max(k,C)+1$ uchun noto'g'ri. Xuddi shunday $x^3$ funksiya $O(7x^2)$ emas.",
+      "video_frame": 27,
+      "student_frame": 24,
+      "id": "M10-S27",
+      "segment_id": "M10-SEG-16",
+      "image": "presentations/slides/M10-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Katta-$O$ tarixi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — KIM KIRITGAN?",
+          "label": "— KIM KIRITGAN?",
+          "appears_at_step": 1,
+          "text": "• Bachmann — 1892-yil, Analytische Zahlentheorie kitobida;\n• Landau — butun ijodida qo'llagan, shuning uchun Landau belgisi;\n• Knuth — informatikada ommalashtirgan va $\\Omega$, $\\Theta$ ni kiritgan."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Belgi sonlar nazariyasidan (tub sonlar taqsimoti) chiqqan va bugun algoritmlar tahlilining asosiy tiliga aylangan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Paul\nBachmann]\n[1mm]\nP. Bachmann\n(1837–1920)\n[portret: Edmund\nLandau]\n[1mm]\nE. Landau\n(1877–1938)\n• Bachmann — 1892-yil, Analytische Zahlentheorie kitobida;\n• Landau — butun ijodida qo'llagan, shuning uchun Landau belgisi;\n• Knuth — informatikada ommalashtirgan va $\\Omega$, $\\Theta$ ni kiritgan.\nBelgi sonlar nazariyasidan (tub sonlar taqsimoti) chiqqan va bugun algoritmlar tahlilining asosiy tiliga aylangan.",
+      "video_frame": 28,
+      "student_frame": 25,
+      "id": "M10-S28",
+      "segment_id": "M10-SEG-16",
+      "image": "presentations/slides/M10-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ko'phadlar: bosh had hal qiladi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$f(x)=a_nx^n+a_{n-1}x^{n-1}+\\dots+a_1x+a_0$ ($a_i\\in\\mathbf R$) bo'lsa, $f(x)$ funksiya $O(x^n)$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ISBOT",
+          "label": "— ISBOT",
+          "appears_at_step": 1,
+          "text": "$x>1$ da uchburchak tengsizligi bo'yicha\n\\[\n|f(x)| x^n(|a_n|+|a_n-1|++|a_0|).\n\\]\nGuvohlar: $C=|a_n|+\\dots+|a_0|$, \\ $k=1$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 5 — $1+2+\\dots+n$",
+          "label": "5 — $1+2+\\dots+n$",
+          "appears_at_step": 1,
+          "text": "Har bir had $\\le n$: \\ $1+2+\\dots+n\\le n\\cdot n=n^2$.\n$\\Rightarrow$ \\ $O(n^2)$, \\ $C=k=1$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 6 — FAKTORIAL",
+          "label": "6 — FAKTORIAL",
+          "appears_at_step": 1,
+          "text": "$n!=1\\cdot2\\cdots n\\le n^n$ $\\Rightarrow$ $n!$ \\ $O(n^n)$;\n$\\log n!\\le n\\log n$ $\\Rightarrow$ $\\log n!$ \\ $O(n\\log n)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f(x)=a_nx^n+a_{n-1}x^{n-1}+\\dots+a_1x+a_0$ ($a_i\\in\\mathbf R$) bo'lsa, $f(x)$ funksiya $O(x^n)$.\n$x>1$ da uchburchak tengsizligi bo'yicha\n\\[\n|f(x)| x^n(|a_n|+|a_n-1|++|a_0|).\n\\]\nGuvohlar: $C=|a_n|+\\dots+|a_0|$, \\ $k=1$.\nHar bir had $\\le n$: \\ $1+2+\\dots+n\\le n\\cdot n=n^2$.\n$\\Rightarrow$ \\ $O(n^2)$, \\ $C=k=1$.\n$n!=1\\cdot2\\cdots n\\le n^n$ $\\Rightarrow$ $n!$ \\ $O(n^n)$;\n$\\log n!\\le n\\log n$ $\\Rightarrow$ $\\log n!$ \\ $O(n\\log n)$.",
+      "video_frame": 29,
+      "student_frame": 26,
+      "id": "M10-S29",
+      "segment_id": "M10-SEG-17",
+      "image": "presentations/slides/M10-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Logarifm va eksponentaning o'rni",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 7",
+          "label": "7",
+          "appears_at_step": 1,
+          "text": "$n<2^n$ (7-mavzu, induksiya) $\\Rightarrow$ $n$ \\ $O(2^n)$.\nLogarifmlab: $\\log n<n$ $\\Rightarrow$ $\\log n$ \\ $O(n)$.\nIxtiyoriy $b>1$: \\ $\\log_b n=\\dfrac{\\log n}{\\log b}<\\dfrac{n}{\\log b}$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ASOSIY ZANJIR",
+          "label": "— ASOSIY ZANJIR",
+          "appears_at_step": 1,
+          "text": "\\[\n1 n n n n n^2 2^n n!\n\\]\nHar biri keyingisidan sekin: nisbat $\\to0$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n<2^n$ (7-mavzu, induksiya) $\\Rightarrow$ $n$ \\ $O(2^n)$.\nLogarifmlab: $\\log n<n$ $\\Rightarrow$ $\\log n$ \\ $O(n)$.\nIxtiyoriy $b>1$: \\ $\\log_b n=\\dfrac{\\log n}{\\log b}<\\dfrac{n}{\\log b}$.\n\\[\n1 n n n n n^2 2^n n!\n\\]\nHar biri keyingisidan sekin: nisbat $\\to0$.\n[rasm]\nVertikal o'q logarifmik masshtabda",
+      "video_frame": 30,
+      "student_frame": 27,
+      "id": "M10-S30",
+      "segment_id": "M10-SEG-18",
+      "image": "presentations/slides/M10-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Foydali solishtirishlar va tartiblash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — FAKTLAR",
+          "label": "— FAKTLAR",
+          "appears_at_step": 1,
+          "text": "• $d>c>1$: \\ $n^c$ \\ $O(n^d)$, lekin $n^d$ \\ $O(n^c)$ emas;\n• $b>1$, $c,d>0$: \\ $(\\log_b n)^c$ \\ $O(n^d)$, teskarisi emas;\n• $b>1$, $d>0$: \\ $n^d$ \\ $O(b^n)$, teskarisi emas;\n• $c>b>1$: \\ $b^n$ \\ $O(c^n)$, teskarisi emas;\n• $c>1$: \\ $c^n$ \\ $O(n!)$, teskarisi emas."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 8",
+          "label": "8",
+          "appears_at_step": 1,
+          "text": "$8\\sqrt n$, $(\\log n)^2$, $2n\\log n$, $n!$, $(1{,}1)^n$, $n^2$ ni o'sish bo'yicha tartiblang."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "$(\\log n)^2\\ \\prec\\ 8\\sqrt n\\ \\prec\\ 2n\\log n\\ \\prec\\ n^2\\ \\prec\\ (1{,}1)^n\\ \\prec\\ n!$"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$(1{,}1)^n$ kichik $n$ larda juda sekin, lekin har qanday ko'phaddan oxir-oqibat o'zib ketadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $d>c>1$: \\ $n^c$ \\ $O(n^d)$, lekin $n^d$ \\ $O(n^c)$ emas;\n• $b>1$, $c,d>0$: \\ $(\\log_b n)^c$ \\ $O(n^d)$, teskarisi emas;\n• $b>1$, $d>0$: \\ $n^d$ \\ $O(b^n)$, teskarisi emas;\n• $c>b>1$: \\ $b^n$ \\ $O(c^n)$, teskarisi emas;\n• $c>1$: \\ $c^n$ \\ $O(n!)$, teskarisi emas.\n$8\\sqrt n$, $(\\log n)^2$, $2n\\log n$, $n!$, $(1{,}1)^n$, $n^2$ ni o'sish bo'yicha tartiblang.\n$(\\log n)^2\\ \\prec\\ 8\\sqrt n\\ \\prec\\ 2n\\log n\\ \\prec\\ n^2\\ \\prec\\ (1{,}1)^n\\ \\prec\\ n!$\n$(1{,}1)^n$ kichik $n$ larda juda sekin, lekin har qanday ko'phaddan oxir-oqibat o'zib ketadi.",
+      "video_frame": 31,
+      "student_frame": 28,
+      "id": "M10-S31",
+      "segment_id": "M10-SEG-19",
+      "image": "presentations/slides/M10-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Yig'indi va ko'paytmaning o'sishi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 2 — YIG'INDI",
+          "label": "2 — YIG'INDI",
+          "appears_at_step": 1,
+          "text": "Agar $f_1=O(g_1)$ va $f_2=O(g_2)$ bo'lsa, \\[f_1+f_2=O((|g_1|,|g_2|)).\\]"
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Agar $f_1=O(g)$ va $f_2=O(g)$ bo'lsa, $f_1+f_2=O(g)$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 3 — KO'PAYTMA",
+          "label": "3 — KO'PAYTMA",
+          "appears_at_step": 1,
+          "text": "Agar $f_1=O(g_1)$ va $f_2=O(g_2)$ bo'lsa, $f_1f_2=O(g_1g_2)$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ISBOT G'OYASI",
+          "label": "— ISBOT G'OYASI",
+          "appears_at_step": 1,
+          "text": "$x>\\max(k_1,k_2)$ da:\n$|f_1+f_2|\\le C_1|g_1|+C_2|g_2|\\le (C_1+C_2)\\max(|g_1|,|g_2|)$;\n$|f_1f_2|\\le C_1C_2|g_1g_2|$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — DASTURDA",
+          "label": "— DASTURDA",
+          "appears_at_step": 1,
+          "text": "Ketma-ket ikki bo'lak (for, so'ng sort) $\\Rightarrow$ yig'indi (kattasi qoladi).\nIchma-ich tsikllar $\\Rightarrow$ ko'paytma: $n$ marta $\\times$ $O(\\log n)$ ish $=O(n\\log n)$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Agar $f_1=O(g_1)$ va $f_2=O(g_2)$ bo'lsa, \\[f_1+f_2=O((|g_1|,|g_2|)).\\]\nAgar $f_1=O(g)$ va $f_2=O(g)$ bo'lsa, $f_1+f_2=O(g)$.\nAgar $f_1=O(g_1)$ va $f_2=O(g_2)$ bo'lsa, $f_1f_2=O(g_1g_2)$.\n$x>\\max(k_1,k_2)$ da:\n$|f_1+f_2|\\le C_1|g_1|+C_2|g_2|\\le (C_1+C_2)\\max(|g_1|,|g_2|)$;\n$|f_1f_2|\\le C_1C_2|g_1g_2|$.\nKetma-ket ikki bo'lak (for, so'ng sort) $\\Rightarrow$ yig'indi (kattasi qoladi).\nIchma-ich tsikllar $\\Rightarrow$ ko'paytma: $n$ marta $\\times$ $O(\\log n)$ ish $=O(n\\log n)$.",
+      "video_frame": 32,
+      "student_frame": 29,
+      "id": "M10-S32",
+      "segment_id": "M10-SEG-20",
+      "image": "presentations/slides/M10-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Teoremalarni qo'llash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 9",
+          "label": "9",
+          "appears_at_step": 1,
+          "text": "$f(n)=3n\\log(n!)+(n^2+3)\\log n$.\n• $3n$ \\ $O(n)$, \\ $\\log n!$ \\ $O(n\\log n)$ $\\Rightarrow$ \\ $O(n^2\\log n)$;\n• $n^2+3$ \\ $O(n^2)$ $\\Rightarrow$ $(n^2+3)\\log n$ \\ $O(n^2\\log n)$;\n• yig'indi: \\ $f(n)$ \\ O(n^2 n)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$f(x)=(x+1)\\log(x^2+1)+3x^2$.\n• $x>2$: $\\log(x^2+1)\\le\\log 2x^2\\le3\\log x$;\n• $(x+1)\\log(x^2+1)$ \\ $O(x\\log x)$;\n• $\\max(x\\log x,\\,x^2)=x^2$ $\\Rightarrow$ O(x^2)."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Maqsad: $f$ ni chegaralovchi eng sodda va eng sekin o'suvchi $g$ ni topish ($O(x^3)$ ham to'g'ri, lekin foydasiz)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f(n)=3n\\log(n!)+(n^2+3)\\log n$.\n• $3n$ \\ $O(n)$, \\ $\\log n!$ \\ $O(n\\log n)$ $\\Rightarrow$ \\ $O(n^2\\log n)$;\n• $n^2+3$ \\ $O(n^2)$ $\\Rightarrow$ $(n^2+3)\\log n$ \\ $O(n^2\\log n)$;\n• yig'indi: \\ $f(n)$ \\ O(n^2 n).\n$f(x)=(x+1)\\log(x^2+1)+3x^2$.\n• $x>2$: $\\log(x^2+1)\\le\\log 2x^2\\le3\\log x$;\n• $(x+1)\\log(x^2+1)$ \\ $O(x\\log x)$;\n• $\\max(x\\log x,\\,x^2)=x^2$ $\\Rightarrow$ O(x^2).\nMaqsad: $f$ ni chegaralovchi eng sodda va eng sekin o'suvchi $g$ ni topish ($O(x^3)$ ham to'g'ri, lekin foydasiz).",
+      "video_frame": 33,
+      "student_frame": 30,
+      "id": "M10-S33",
+      "segment_id": "M10-SEG-21",
+      "image": "presentations/slides/M10-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Katta-$O$ belgisi",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 34,
+      "student_frame": null,
+      "id": "M10-S34",
+      "segment_id": "M10-SEG-22",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Katta-$O$ belgisi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 35,
+      "student_frame": null,
+      "id": "M10-S35",
+      "segment_id": "M10-SEG-22",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "6-QISM. Katta-$\\Omega$ va katta-$\\Theta$",
+      "video_frame": 36,
+      "student_frame": 31,
+      "video_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "6-QISM\nKatta-$\\Omega$ va katta-$\\Theta$",
+      "id": "M10-S36",
+      "segment_id": "M10-SEG-23",
+      "image": "presentations/slides/M10-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Quyi chegara: katta-Omega",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KATTA-$\\Omega$",
+          "label": "— KATTA-$\\Omega$",
+          "appears_at_step": 1,
+          "text": "Agar shunday musbat $C$, $k$ mavjud bo'lsaki,\n\\[\n|f(x)| C\\,|g(x)| (x>k),\n\\]\nbo'lsa, $f(x)$ funksiya $\\Omega(g(x))$ deyiladi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$f$ \\ $\\Omega(g)$ \\ $\\iff$ \\ $g$ \\ $O(f)$, chunki $|f|\\ge C|g|\\iff|g|\\le\\frac1C|f|$."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$3x^2+8x\\log x$ funksiya $O(x^3)$. Bu uning o'sishini to'liq tavsiflaydimi?"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 11 — $8x^3+5x^2+7$",
+          "label": "11 — $8x^3+5x^2+7$",
+          "appears_at_step": 2,
+          "text": "$x>0$: \\ $8x^3+5x^2+7\\ge8x^3$ \\ $\\Rightarrow$ \\ $\\Omega(x^3)$, \\ $C=8$, $k=1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Agar shunday musbat $C$, $k$ mavjud bo'lsaki,\n\\[\n|f(x)| C\\,|g(x)| (x>k),\n\\]\nbo'lsa, $f(x)$ funksiya $\\Omega(g(x))$ deyiladi.\n$f$ \\ $\\Omega(g)$ \\ $\\iff$ \\ $g$ \\ $O(f)$, chunki $|f|\\ge C|g|\\iff|g|\\le\\frac1C|f|$.\n$3x^2+8x\\log x$ funksiya $O(x^3)$. Bu uning o'sishini to'liq tavsiflaydimi?\n$x>0$: \\ $8x^3+5x^2+7\\ge8x^3$ \\ $\\Rightarrow$ \\ $\\Omega(x^3)$, \\ $C=8$, $k=1$.",
+      "video_frame": 37,
+      "student_frame": 32,
+      "id": "M10-S37",
+      "segment_id": "M10-SEG-23",
+      "image": "presentations/slides/M10-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Aniq tartib: katta-Teta",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — KATTA-$\\Theta$",
+          "label": "— KATTA-$\\Theta$",
+          "appears_at_step": 1,
+          "text": "$f(x)$ funksiya ham $O(g(x))$, ham $\\Omega(g(x))$ bo'lsa, $f(x)$ funksiya $\\Theta(g(x))$ deyiladi: $f$ ning tartibi $g$, ular bir xil tartibli."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — TENG KUCHLI SHART",
+          "label": "— TENG KUCHLI SHART",
+          "appears_at_step": 1,
+          "text": "$C_1|g(x)|\\le|f(x)|\\le C_2|g(x)|$ \\ ($x>k$)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 12 — $1+2+\\dots+n$ \\ $\\Theta(n^2)$",
+          "label": "12 — $1+2+\\dots+n$ \\ $\\Theta(n^2)$",
+          "appears_at_step": 1,
+          "text": "$O(n^2)$ — 5-misol. Quyi baho: yarmini tashlab,\n\\[\n_i=1^n i\\ \\ _i= n/2^n n/2\\ \\ n2 n2=n^24.\n\\]\n$C_1=\\tfrac14$, $C_2=1$, $k=1$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f(x)$ funksiya ham $O(g(x))$, ham $\\Omega(g(x))$ bo'lsa, $f(x)$ funksiya $\\Theta(g(x))$ deyiladi: $f$ ning tartibi $g$, ular bir xil tartibli.\n$C_1|g(x)|\\le|f(x)|\\le C_2|g(x)|$ \\ ($x>k$).\n$O(n^2)$ — 5-misol. Quyi baho: yarmini tashlab,\n\\[\n_i=1^n i\\ \\ _i= n/2^n n/2\\ \\ n2 n2=n^24.\n\\]\n$C_1=\\tfrac14$, $C_2=1$, $k=1$.",
+      "video_frame": 38,
+      "student_frame": 33,
+      "id": "M10-S38",
+      "segment_id": "M10-SEG-24",
+      "image": "presentations/slides/M10-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ko'phadning tartibi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 13 — $3x^2+8x\\log x$",
+          "label": "13 — $3x^2+8x\\log x$",
+          "appears_at_step": 1,
+          "text": "$x>1$: $0\\le8x\\log x\\le8x^2$ $\\Rightarrow$ $\\le11x^2$: \\ $O(x^2)$.\n$3x^2+8x\\log x\\ge3x^2$: \\ $\\Omega(x^2)$. \\ Demak (x^2)."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$f(x)=a_nx^n+\\dots+a_0$, \\ $a_n\\ne0$ $\\Rightarrow$ $f(x)$ funksiya $\\Theta(x^n)$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 14",
+          "label": "14",
+          "appears_at_step": 1,
+          "text": "$3x^8+10x^7+221x^2+1444$ | $\\Theta(x^8)$\n$x^{19}-18x^4-10\\,112$ | $\\Theta(x^{19})$\n$-x^{99}+40\\,001x^{98}+100\\,003x$ | $\\Theta(x^{99})$"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ISBOT G'OYASI",
+          "label": "— ISBOT G'OYASI",
+          "appears_at_step": 1,
+          "text": "$x>k$ da kichik hadlar yig'indisi $\\le\\frac{|a_n|}{2}x^n$ $\\Rightarrow$ $|f(x)|\\ge\\frac{|a_n|}{2}x^n$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$x>1$: $0\\le8x\\log x\\le8x^2$ $\\Rightarrow$ $\\le11x^2$: \\ $O(x^2)$.\n$3x^2+8x\\log x\\ge3x^2$: \\ $\\Omega(x^2)$. \\ Demak (x^2).\n$f(x)=a_nx^n+\\dots+a_0$, \\ $a_n\\ne0$ $\\Rightarrow$ $f(x)$ funksiya $\\Theta(x^n)$.\n$3x^8+10x^7+221x^2+1444$ | $\\Theta(x^8)$\n$x^{19}-18x^4-10\\,112$ | $\\Theta(x^{19})$\n$-x^{99}+40\\,001x^{98}+100\\,003x$ | $\\Theta(x^{99})$\n$x>k$ da kichik hadlar yig'indisi $\\le\\frac{|a_n|}{2}x^n$ $\\Rightarrow$ $|f(x)|\\ge\\frac{|a_n|}{2}x^n$.",
+      "video_frame": 39,
+      "student_frame": 34,
+      "id": "M10-S39",
+      "segment_id": "M10-SEG-25",
+      "image": "presentations/slides/M10-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$O$, $\\Omega$, $\\Theta$: qaysi birini qachon?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — TAQQOSLASH",
+          "label": "— TAQQOSLASH",
+          "appears_at_step": 1,
+          "text": "belgi | ma'nosi | o'xshashi\n$f=O(g)$ | yuqoridan chegara | $f\\,\\le\\,g$\n$f=\\Omega(g)$ | quyidan chegara | $f\\,\\ge\\,g$\n$f=\\Theta(g)$ | aniq tartib | $f\\,\\approx\\,g$"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KNUTH OGOHLANTIRADI",
+          "label": "— KNUTH OGOHLANTIRADI",
+          "appears_at_step": 1,
+          "text": "Ko'p mualliflar $O$ ni $\\Theta$ ma'nosida ishlatadi. „Saralash $O(n^2)$” — faqat yuqori chegara; $O(n^3)$ ham rost. Aniq tartib kerak bo'lsa — $\\Theta$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "belgi | ma'nosi | o'xshashi\n$f=O(g)$ | yuqoridan chegara | $f\\,\\le\\,g$\n$f=\\Omega(g)$ | quyidan chegara | $f\\,\\ge\\,g$\n$f=\\Theta(g)$ | aniq tartib | $f\\,\\approx\\,g$\nKo'p mualliflar $O$ ni $\\Theta$ ma'nosida ishlatadi. „Saralash $O(n^2)$” — faqat yuqori chegara; $O(n^3)$ ham rost. Aniq tartib kerak bo'lsa — $\\Theta$.\n[portret: Donald\nKnuth]\n[1mm]\nDonald E. Knuth\n(1938-y. tug'ilgan)\nThe Art of Computer Programming, muallifi",
+      "video_frame": 40,
+      "student_frame": 35,
+      "id": "M10-S40",
+      "segment_id": "M10-SEG-26",
+      "image": "presentations/slides/M10-S40.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys: $n=10^6$ ma'lumot, $10^9$ amal/soniya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — ISHLASH VAQTI",
+          "label": "— ISHLASH VAQTI",
+          "appears_at_step": 1,
+          "text": "murakkablik | vaqt\n$\\log n\\approx20$ | $2\\cdot10^{-8}$ s\n$n$ | $0{,}001$ s\n$n\\log n$ | $0{,}02$ s\n$n^2$ | $10^3$ s $\\approx$ 17 daqiqa\n$2^n$ | koinot yoshidan ko'p"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — XULOSA",
+          "label": "— XULOSA",
+          "appears_at_step": 1,
+          "text": "Million talaba yozuvini pufakchali saralash ($\\Theta(n^2)$) — chorak soat; birlashtirish saralashi ($\\Theta(n\\log n)$) — soniyaning ellikdan biri."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Algoritm $\\Theta(n^2)$ dan $\\Theta(n\\log n)$ ga o'tsa, 50\\,000 marta tezlashadi — hech bir apparat yangilanishi bunga erishmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "murakkablik | vaqt\n$\\log n\\approx20$ | $2\\cdot10^{-8}$ s\n$n$ | $0{,}001$ s\n$n\\log n$ | $0{,}02$ s\n$n^2$ | $10^3$ s $\\approx$ 17 daqiqa\n$2^n$ | koinot yoshidan ko'p\nMillion talaba yozuvini pufakchali saralash ($\\Theta(n^2)$) — chorak soat; birlashtirish saralashi ($\\Theta(n\\log n)$) — soniyaning ellikdan biri.\nAlgoritm $\\Theta(n^2)$ dan $\\Theta(n\\log n)$ ga o'tsa, 50\\,000 marta tezlashadi — hech bir apparat yangilanishi bunga erishmaydi.",
+      "video_frame": 41,
+      "student_frame": 36,
+      "id": "M10-S41",
+      "segment_id": "M10-SEG-27",
+      "image": "presentations/slides/M10-S41.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Katta-$\\Omega$ va katta-$\\Theta$",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 42,
+      "student_frame": null,
+      "id": "M10-S42",
+      "segment_id": "M10-SEG-28",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 43,
+      "student_frame": null,
+      "id": "M10-S43",
+      "segment_id": "M10-SEG-28",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — ALGORITMLAR",
+          "label": "— ALGORITMLAR",
+          "appears_at_step": 1,
+          "text": "• Algoritm — aniq ko'rsatmalarning chekli ketma-ketligi; 7 ta xususiyat.\n• Qidiruv: chiziqli ($n$ taqqoslash), binar ($\\approx\\log_2 n$, saralangan ro'yxatda).\n• Saralash: pufakchali, kiritish — $n(n-1)/2$ tagacha taqqoslash.\n• Ochko'z algoritm doim ham optimal emas; to'xtash muammosi yechimsiz."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — O'SISH",
+          "label": "— O'SISH",
+          "appears_at_step": 1,
+          "text": "• $O$ — yuqori, $\\Omega$ — quyi chegara, $\\Theta$ — aniq tartib.\n• Ko'phad: $\\Theta(\\text{bosh had darajasi})$.\n• $1\\prec\\log n\\prec n\\prec n\\log n\\prec n^2\\prec2^n\\prec n!$.\n• Yig'indi — kattasi, ko'paytma — ko'paytmasi."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZU",
+          "label": "— KEYINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Algoritmlar murakkabligi: eng yomon va o'rtacha holat tahlili, amaliy murakkablik sinflari."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Algoritm — aniq ko'rsatmalarning chekli ketma-ketligi; 7 ta xususiyat.\n• Qidiruv: chiziqli ($n$ taqqoslash), binar ($\\approx\\log_2 n$, saralangan ro'yxatda).\n• Saralash: pufakchali, kiritish — $n(n-1)/2$ tagacha taqqoslash.\n• Ochko'z algoritm doim ham optimal emas; to'xtash muammosi yechimsiz.\n• $O$ — yuqori, $\\Omega$ — quyi chegara, $\\Theta$ — aniq tartib.\n• Ko'phad: $\\Theta(\\text{bosh had darajasi})$.\n• $1\\prec\\log n\\prec n\\prec n\\log n\\prec n^2\\prec2^n\\prec n!$.\n• Yig'indi — kattasi, ko'paytma — ko'paytmasi.\nAlgoritmlar murakkabligi: eng yomon va o'rtacha holat tahlili, amaliy murakkablik sinflari.",
+      "video_frame": 44,
+      "student_frame": 37,
+      "id": "M10-S44",
+      "segment_id": "M10-SEG-29",
+      "image": "presentations/slides/M10-S44.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $1,8,12,9,11,2,14,5,10,4$ ro'yxatida 1-Algoritmning barcha qadamlarini yozing.\n• $1,3,4,5,6,8,9,11$ da 9 ni chiziqli va binar qidiruv bilan izlang.\n• $6,2,3,1,5,4$ ni pufakchali va kiritish saralashi bilan saralang.\n• 25, 10, 5, 1 tangalar bilan 99 sent qaytim.\nenumi4\n• $x^4+9x^3+4x+7$ funksiya $O(x^4)$: guvohlarni toping.\n• $2^x+17$ funksiya $O(3^x)$ ekanligini ko'rsating.\n• $\\sqrt n$, $1000\\log n$, $n\\log n$, $2n!$, $2^n$, $3^n$, $n^2/10^6$ ni tartiblang.\n• $5n^3-2n^2+7$ funksiya $\\Theta(n^3)$: $C_1$, $C_2$, $k$ ni toping.",
+      "video_frame": 45,
+      "student_frame": 38,
+      "id": "M10-S45",
+      "segment_id": "M10-SEG-29",
+      "image": "presentations/slides/M10-S45.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Katta-$\\Omega$ va katta-$\\Theta$"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 46,
+      "student_frame": null,
+      "id": "M10-S46",
+      "segment_id": "M10-SEG-29",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M10-S30",
+      "box": "MISOL 7",
+      "lecture": "M10-L-EX-10.2-07",
+      "exists": true
+    },
+    {
+      "slide": "M10-S31",
+      "box": "MISOL 8",
+      "lecture": "M10-L-EX-10.2-08",
+      "exists": true
+    },
+    {
+      "slide": "M10-S33",
+      "box": "MISOL 9",
+      "lecture": "M10-L-EX-10.2-09",
+      "exists": true
+    },
+    {
+      "slide": "M10-S33",
+      "box": "MISOL 10",
+      "lecture": "M10-L-EX-10.2-10",
+      "exists": true
+    },
+    {
+      "slide": "M10-S39",
+      "box": "MISOL 14",
+      "lecture": "M10-L-EX-10.2-14",
+      "exists": true
+    }
+  ]
+}

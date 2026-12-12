@@ -1,0 +1,1391 @@
+{
+  "module": "M10",
+  "segments": [
+    {
+      "segment_id": "M10-SEG-01",
+      "lesson_id": "M10-ML-01",
+      "title": "Kirish: algoritmlar hamma joyda",
+      "slides": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03",
+        "M10-S04"
+      ],
+      "lecture_refs": [
+        "M10-L-CH10",
+        "M10-L-10.1"
+      ],
+      "concepts": [
+        "algorithms_everywhere"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-01-E1",
+        "M10-ML-01-E2",
+        "M10-ML-01-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-02",
+      "lesson_id": "M10-ML-02",
+      "title": "Algoritm nima? Al-Xorazmiy",
+      "slides": [
+        "M10-S05",
+        "M10-S06"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.1",
+        "M10-L-DEF-10.1-01"
+      ],
+      "concepts": [
+        "algorithm_def",
+        "pseudocode"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-02-E1",
+        "M10-ML-02-E2",
+        "M10-ML-02-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-03",
+      "lesson_id": "M10-ML-03",
+      "title": "Birinchi algoritm: eng katta element",
+      "slides": [
+        "M10-S07"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-01"
+      ],
+      "concepts": [
+        "max_algorithm",
+        "trace"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-03-E1",
+        "M10-ML-03-E2",
+        "M10-ML-03-E3"
+      ],
+      "components": [
+        "M10-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-04",
+      "lesson_id": "M10-ML-04",
+      "title": "Algoritmlarning xususiyatlari",
+      "slides": [
+        "M10-S08"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-02"
+      ],
+      "concepts": [
+        "algorithm_properties"
+      ],
+      "learning_outcomes": [
+        "M10-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-04-E1",
+        "M10-ML-04-E2",
+        "M10-ML-04-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-05",
+      "lesson_id": "M10-ML-05",
+      "title": "Qidiruv muammosi va chiziqli qidiruv",
+      "slides": [
+        "M10-S09",
+        "M10-S10"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.2"
+      ],
+      "concepts": [
+        "search_problem",
+        "linear_search"
+      ],
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-05-E1",
+        "M10-ML-05-E2",
+        "M10-ML-05-E3"
+      ],
+      "components": [
+        "M10-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-06",
+      "lesson_id": "M10-ML-06",
+      "title": "Binar qidiruv",
+      "slides": [
+        "M10-S11",
+        "M10-S12"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-03"
+      ],
+      "concepts": [
+        "binary_search"
+      ],
+      "learning_outcomes": [
+        "M10-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-06-E1",
+        "M10-ML-06-E2",
+        "M10-ML-06-E3"
+      ],
+      "components": [
+        "M10-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-07",
+      "lesson_id": "M10-ML-07",
+      "title": "Saralash va pufakchali saralash",
+      "slides": [
+        "M10-S13",
+        "M10-S14",
+        "M10-S15"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.3",
+        "M10-L-EX-10.1-04",
+        "M10-L-FIG-10.1.1"
+      ],
+      "concepts": [
+        "sorting",
+        "bubble_sort",
+        "inversions"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-07-E1",
+        "M10-ML-07-E2",
+        "M10-ML-07-E3"
+      ],
+      "components": [
+        "M10-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-08",
+      "lesson_id": "M10-ML-08",
+      "title": "Kiritish saralashi",
+      "slides": [
+        "M10-S16"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-05"
+      ],
+      "concepts": [
+        "insertion_sort"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-08-E1",
+        "M10-ML-08-E2",
+        "M10-ML-08-E3"
+      ],
+      "components": [
+        "M10-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-09",
+      "lesson_id": "M10-ML-09",
+      "title": "Satrlarni moslashtirish",
+      "slides": [
+        "M10-S17",
+        "M10-S18"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.4",
+        "M10-L-FIG-10.1.2"
+      ],
+      "concepts": [
+        "string_matching",
+        "naive_matcher"
+      ],
+      "learning_outcomes": [
+        "M10-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-09-E1",
+        "M10-ML-09-E2",
+        "M10-ML-09-E3"
+      ],
+      "components": [
+        "M10-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-10",
+      "lesson_id": "M10-ML-10",
+      "title": "Ochko'z algoritmlar: kassir algoritmi",
+      "slides": [
+        "M10-S19"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.5",
+        "M10-L-EX-10.1-06"
+      ],
+      "concepts": [
+        "greedy",
+        "cashier"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-10-E1",
+        "M10-ML-10-E2",
+        "M10-ML-10-E3"
+      ],
+      "components": [
+        "M10-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-11",
+      "lesson_id": "M10-ML-11",
+      "title": "Ochko'zlik har doim ham optimal emas",
+      "slides": [
+        "M10-S20"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.1-07"
+      ],
+      "concepts": [
+        "greedy_optimality",
+        "scheduling"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-11-E1",
+        "M10-ML-11-E2",
+        "M10-ML-11-E3"
+      ],
+      "components": [
+        "M10-IC-05",
+        "M10-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-12",
+      "lesson_id": "M10-ML-12",
+      "title": "To'xtash muammosi",
+      "slides": [
+        "M10-S21"
+      ],
+      "lecture_refs": [
+        "M10-L-FIG-10.1.3"
+      ],
+      "concepts": [
+        "halting_problem"
+      ],
+      "learning_outcomes": [
+        "M10-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-12-E1",
+        "M10-ML-12-E2",
+        "M10-ML-12-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-13",
+      "lesson_id": "M10-ML-13",
+      "title": "V-1. Algoritmlar (faqat video)",
+      "slides": [
+        "M10-S22",
+        "M10-S23"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M10-SEG-14",
+      "lesson_id": "M10-ML-14",
+      "title": "Nega „o'sish” muhim?",
+      "slides": [
+        "M10-S24",
+        "M10-S25"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2",
+        "M10-L-10.2.1"
+      ],
+      "concepts": [
+        "growth_motivation"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-14-E1",
+        "M10-ML-14-E2",
+        "M10-ML-14-E3"
+      ],
+      "components": [
+        "M10-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-15",
+      "lesson_id": "M10-ML-15",
+      "title": "Katta-O ta'rifi",
+      "slides": [
+        "M10-S26"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.2",
+        "M10-L-DEF-10.2-01",
+        "M10-L-FIG-10.2.2"
+      ],
+      "concepts": [
+        "big_o",
+        "witnesses"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-15-E1",
+        "M10-ML-15-E2",
+        "M10-ML-15-E3"
+      ],
+      "components": [
+        "M10-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-16",
+      "lesson_id": "M10-ML-16",
+      "title": "Guvohlarni topish; katta-O tarixi",
+      "slides": [
+        "M10-S27",
+        "M10-S28"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-01",
+        "M10-L-FIG-10.2.1",
+        "M10-L-EX-10.2-02",
+        "M10-L-EX-10.2-03",
+        "M10-L-EX-10.2-04"
+      ],
+      "concepts": [
+        "not_big_o",
+        "big_o_history"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-16-E1",
+        "M10-ML-16-E2",
+        "M10-ML-16-E3"
+      ],
+      "components": [
+        "M10-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-17",
+      "lesson_id": "M10-ML-17",
+      "title": "Ko'phadlar: bosh had hal qiladi",
+      "slides": [
+        "M10-S29"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.3",
+        "M10-L-EX-10.2-05",
+        "M10-L-EX-10.2-06"
+      ],
+      "concepts": [
+        "polynomial_big_o",
+        "sum_factorial_bounds"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-17-E1",
+        "M10-ML-17-E2",
+        "M10-ML-17-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-18",
+      "lesson_id": "M10-ML-18",
+      "title": "Logarifm va eksponentaning o'rni",
+      "slides": [
+        "M10-S30"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-07",
+        "M10-L-FIG-10.2.3"
+      ],
+      "concepts": [
+        "log_exp_growth"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M10-S30",
+          "box": "MISOL 7",
+          "lecture": "M10-L-EX-10.2-07",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M10-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-18-E1",
+        "M10-ML-18-E2",
+        "M10-ML-18-E3"
+      ],
+      "components": [
+        "M10-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-19",
+      "lesson_id": "M10-ML-19",
+      "title": "Foydali solishtirishlar va tartiblash",
+      "slides": [
+        "M10-S31"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-08"
+      ],
+      "concepts": [
+        "growth_hierarchy"
+      ],
+      "learning_outcomes": [
+        "M10-LO5"
+      ],
+      "examples": [
+        {
+          "slide": "M10-S31",
+          "box": "MISOL 8",
+          "lecture": "M10-L-EX-10.2-08",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M10-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-19-E1",
+        "M10-ML-19-E2",
+        "M10-ML-19-E3"
+      ],
+      "components": [
+        "M10-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-20",
+      "lesson_id": "M10-ML-20",
+      "title": "Yig'indi va ko'paytmaning o'sishi",
+      "slides": [
+        "M10-S32"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.4"
+      ],
+      "concepts": [
+        "sum_rule",
+        "product_rule"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-20-E1",
+        "M10-ML-20-E2",
+        "M10-ML-20-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-21",
+      "lesson_id": "M10-ML-21",
+      "title": "Teoremalarni qo'llash",
+      "slides": [
+        "M10-S33"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-09",
+        "M10-L-EX-10.2-10"
+      ],
+      "concepts": [
+        "combined_estimates"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M10-S33",
+          "box": "MISOL 9",
+          "lecture": "M10-L-EX-10.2-09",
+          "exists": true
+        },
+        {
+          "slide": "M10-S33",
+          "box": "MISOL 10",
+          "lecture": "M10-L-EX-10.2-10",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M10-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-21-E1",
+        "M10-ML-21-E2",
+        "M10-ML-21-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-22",
+      "lesson_id": "M10-ML-22",
+      "title": "V-2. Katta-O belgisi (faqat video)",
+      "slides": [
+        "M10-S34",
+        "M10-S35"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M10-SEG-23",
+      "lesson_id": "M10-ML-23",
+      "title": "Quyi chegara: katta-Omega",
+      "slides": [
+        "M10-S36",
+        "M10-S37"
+      ],
+      "lecture_refs": [
+        "M10-L-10.2.5",
+        "M10-L-DEF-10.2-02",
+        "M10-L-EX-10.2-11"
+      ],
+      "concepts": [
+        "big_omega"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-23",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-23-E1",
+        "M10-ML-23-E2",
+        "M10-ML-23-E3"
+      ],
+      "components": [
+        "M10-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-24",
+      "lesson_id": "M10-ML-24",
+      "title": "Aniq tartib: katta-Teta",
+      "slides": [
+        "M10-S38"
+      ],
+      "lecture_refs": [
+        "M10-L-DEF-10.2-03",
+        "M10-L-EX-10.2-12"
+      ],
+      "concepts": [
+        "big_theta"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-24",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-24-E1",
+        "M10-ML-24-E2",
+        "M10-ML-24-E3"
+      ],
+      "components": [
+        "M10-IC-08"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-25",
+      "lesson_id": "M10-ML-25",
+      "title": "Ko'phadning tartibi",
+      "slides": [
+        "M10-S39"
+      ],
+      "lecture_refs": [
+        "M10-L-EX-10.2-13",
+        "M10-L-EX-10.2-14"
+      ],
+      "concepts": [
+        "polynomial_order"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [
+        {
+          "slide": "M10-S39",
+          "box": "MISOL 14",
+          "lecture": "M10-L-EX-10.2-14",
+          "exists": true
+        }
+      ],
+      "video": {
+        "video_id": "M10-VID-25",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-25-E1",
+        "M10-ML-25-E2",
+        "M10-ML-25-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-26",
+      "lesson_id": "M10-ML-26",
+      "title": "O, Ω, Θ: qaysi birini qachon?",
+      "slides": [
+        "M10-S40"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "notation_choice"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-26",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-26-E1",
+        "M10-ML-26-E2",
+        "M10-ML-26-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-27",
+      "lesson_id": "M10-ML-27",
+      "title": "Amaliy keys: million yozuv, milliard amal",
+      "slides": [
+        "M10-S41"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "practical_complexity"
+      ],
+      "learning_outcomes": [
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-27",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-27-E1",
+        "M10-ML-27-E2",
+        "M10-ML-27-E3"
+      ],
+      "components": [
+        "M10-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M10-SEG-28",
+      "lesson_id": "M10-ML-28",
+      "title": "V-3. Katta-Ω va katta-Θ (faqat video)",
+      "slides": [
+        "M10-S42",
+        "M10-S43"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-28",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M10-SEG-29",
+      "lesson_id": "M10-ML-29",
+      "title": "Xulosa va mustaqil ish",
+      "slides": [
+        "M10-S44",
+        "M10-S45",
+        "M10-S46"
+      ],
+      "lecture_refs": [
+        "M10-L-10.1.6",
+        "M10-L-10.2.6"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M10-LO1",
+        "M10-LO2",
+        "M10-LO3",
+        "M10-LO4",
+        "M10-LO5",
+        "M10-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M10-VID-29",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M10-ML-29-E1",
+        "M10-ML-29-E2",
+        "M10-ML-29-E3"
+      ],
+      "components": [
+        "M10-IC-01",
+        "M10-IC-07"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M10-L-10.1",
+        "label": "10.1-§",
+        "title": "Algoritmlar",
+        "level": 2
+      },
+      {
+        "id": "M10-L-10.1.1",
+        "label": "10.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.1.2",
+        "label": "10.1.2",
+        "title": "Qidiruv algoritmlari",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.1.3",
+        "label": "10.1.3",
+        "title": "Saralash",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.1.4",
+        "label": "10.1.4",
+        "title": "Satrlarni moslashtirish",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.1.5",
+        "label": "10.1.5",
+        "title": "Ochko'z algoritmlar (greedy algorithms)",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.1.6",
+        "label": "10.1.6",
+        "title": "Mashqlar",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2",
+        "label": "10.2-§",
+        "title": "Funksiyalarning o'sishi",
+        "level": 2
+      },
+      {
+        "id": "M10-L-10.2.1",
+        "label": "10.2.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2.2",
+        "label": "10.2.2",
+        "title": "Katta-$O$ belgisi",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2.3",
+        "label": "10.2.3",
+        "title": "Ba'zi muhim funksiyalar uchun katta-$O$ baholari",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2.4",
+        "label": "10.2.4",
+        "title": "Funksiyalar kombinatsiyalarining o'sishi",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2.5",
+        "label": "10.2.5",
+        "title": "Katta-Omega va katta-Teta belgilari",
+        "level": 3
+      },
+      {
+        "id": "M10-L-10.2.6",
+        "label": "10.2.6",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M10-L-DEF-10.1-01",
+        "number": "1",
+        "section": "10.1",
+        "subsection": "10.1.1",
+        "text": "Algoritm – bu hisoblashni amalga oshirish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligidir."
+      },
+      {
+        "id": "M10-L-DEF-10.2-01",
+        "number": "1",
+        "section": "10.2",
+        "subsection": "10.2.2",
+        "text": "$f$ va $g$ butun sonlar to'plamidan yoki haqiqiy sonlar to'plamidan haqiqiy sonlar to'plamiga akslantiruvchi funksiyalar bo'lsin. Agar shunday $C$ va $k$ o'zgarmaslar mavjud bo'lsaki, $x > k$ bo'lganda \\[ |f(x)| C|g(x)| \\] bajarilsa, $f(x)$ funksiya $O(g(x))$ deyiladi. [Bu „$f(x)$ funksiya $g(x)$ ning katta-O si” deb o'qiladi.]"
+      },
+      {
+        "id": "M10-L-DEF-10.2-02",
+        "number": "2",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$f$ va $g$ butun yoki haqiqiy sonlar to'plamidan haqiqiy sonlar to'plamiga akslantiruvchi funksiyalar bo'lsin. Agar shunday musbat $C$ va $k$ o'zgarmaslar mavjud bo'lsaki, $x > k$ da \\[ |f(x)| C|g(x)| \\] bajarilsa, $f(x)$ funksiya $\\Omega(g(x))$ deyiladi. [„$f(x)$ funksiya $g(x)$ ning katta-Omegasi” deb o'qiladi.]"
+      },
+      {
+        "id": "M10-L-DEF-10.2-03",
+        "number": "3",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$f$ va $g$ butun yoki haqiqiy sonlar to'plamidan haqiqiy sonlar to'plamiga akslantiruvchi funksiyalar bo'lsin. Agar $f(x)$ funksiya ham $O(g(x))$, ham $\\Omega(g(x))$ bo'lsa, $f(x)$ funksiya $\\Theta(g(x))$ deyiladi. Bu holda $f(x)$ ning tartibi $g(x)$ deyiladi, $f(x)$ va $g(x)$ esa bir xil tartibli deyiladi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M10-L-EX-10.1-01",
+        "number": "1",
+        "section": "10.1",
+        "subsection": "10.1.1",
+        "text": "Butun sonlarning chekli ketma-ketligidagi maksimal (eng katta) qiymatni topish algoritmini tasvirlang. Yechim quyida, matn davomida keltiriladi."
+      },
+      {
+        "id": "M10-L-EX-10.1-02",
+        "number": "2",
+        "section": "10.1",
+        "subsection": "10.1.1",
+        "text": "Butun sonlarning chekli ketma-ketligida maksimal elementni topish uchun 1-Algoritm ro'yxatga olingan barcha xususiyatlarga ega ekanligini ko'rsating. Yechim: 1-Algoritmga kiritish butun sonlar ketma-ketligidir. Chiqarish esa ketma-ketlikdagi eng katta butun sondir. Algoritmning har bir qadami aniq belgilangan, chunki faqat o'zlashtirishlar, chekli tsikl va shartli operatorlar mavjud. Algoritmning to'g'riligini ko'rsatish uchun biz algoritm tugallanganda $max$ o'zgaruvchisining qiymati ketma-ketlik hadlarining maksimumiga teng ekanligini ko'rsatishimiz kerak. Buni ko'rish uchun $max$ ning boshlang'ich qiymati ketma-ketlikning birinchi hadi ekanligini unutmang; ketma-ketlikning keyingi hadlari tekshirilganda, agar had ilgari tekshirilgan hadlarning maksimumidan oshsa, $max$ shu hadning qiymatiga yangilanadi. Ushbu (norasmiy) dalil shuni ko'rsatadiki, barcha hadlar tekshirilganda $max$ eng katta hadning qiymatiga teng bo'ladi. (Buning qat'iy isboti 7-mavzuda o'rganilgan matematik induksiyadan foydalanishni talab qiladi.) Algoritm chekli miqdordagi qadamlardan foydalanadi, chunki u ketma-ketlikdagi barcha butun sonlar tekshirilgandan so'ng tugaydi. Algoritm chekli vaqt ichida bajarilishi mumkin, chunki har bir qadam yo taqqoslash, yo o'zlashtirishdir, bunday qadamlarning soni chekli va bu ikkala operatsiyaning har biri chekli vaqt talab qiladi. Va nihoyat, 1-Algoritm umumiydir, chunki undan har qanday chekli butun sonlar ketma-ketligining maksimumini topish uchun foydalanish mumkin. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.1-03",
+        "number": "3",
+        "section": "10.1",
+        "subsection": "10.1.2",
+        "text": "Quyidagi ro'yxatdan 19 ni qidirish: 1 \\ 2 \\ 3 \\ 5 \\ 6 \\ 7 \\ 8 \\ 10 \\ 12 \\ 13 \\ 15 \\ 16 \\ 18 \\ 19 \\ 20 \\ 22 Yechim: Dastlab 16 ta haddan iborat bo'lgan ushbu ro'yxatni har birida sakkizta had bo'lgan ikkita kichikroq ro'yxatga bo'ling, ya'ni, 1 \\ 2 \\ 3 \\ 5 \\ 6 \\ 7 \\ 8 \\ 10 12 \\ 13 \\ 15 \\ 16 \\ 18 \\ 19 \\ 20 \\ 22. So'ngra, 19 ni birinchi ro'yxatdagi eng katta had bilan taqqoslang. $10 < 19$ bo'lganligi sababli, 19 ni qidirish asl ro'yxatning 9-hadidan 16-hadigacha bo'lgan ro'yxat bilan cheklanishi mumkin. Keyin, sakkizta hadga ega bo'lgan ushbu ro'yxatni har birida to'rttadan had bo'lgan ikkita kichikroq ro'yxatga bo'ling, ya'ni, 12 \\ 13 \\ 15 \\ 16 18 \\ 19 \\ 20 \\ 22. $16 < 19$ bo'lganligi sababli (19 ni birinchi ro'yxatning eng katta hadi bilan taqqoslaganda), qidiruv asl ro'yxatning 13-hadidan 16-hadigacha bo'lgan qismini o'z ichiga olgan ushbu ro'yxatlarning ikkinchisiga cheklanadi. 18 19 20 22 ro'yxati ikkita ro'yxatga bo'linadi, ya'ni, 18 \\ 19 20 \\ 22. 19 ushbu ikkita ro'yxatning birinchisidagi eng katta haddan katta bo'lmagani uchun (u ham 19 ga teng), qidiruv birinchi ro'yxatga cheklanadi: 18 19, u asl ro'yxatning 13 va 14-hadlarini o'z ichiga oladi. Keyin ikkita haddan iborat ushbu ro'yxat har birida bittadan had bo'lgan ikkita ro'yxatga bo'linadi: 18 va 19. $18 < 19$ bo'lgani uchun qidiruv ikkinchi ro'yxatga cheklanadi: ro'yxatning 14-hadini o'z ichiga olgan ro'yxatga, ya'ni 19. Qidiruv bitta hadgacha qisqargach, taqqoslash amalga oshiriladi va 19 asl ro'yxatdagi 14-had ekanligi aniqlanadi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.1-04",
+        "number": "4",
+        "section": "10.1",
+        "subsection": "10.1.3",
+        "text": "$3, 2, 4, 1, 5$ ro'yxatini o'sish tartibida joylashtirish uchun pufakchali saralashdan foydalaning. Yechim: Algoritm qadamlari R10_1-rasmda ko'rsatilgan. Birinchi o'tishda $3$ va $2$ o'rin almashadi ($2,3,4,1,5$), $3$ va $4$ joyida qoladi, $4$ va $1$ o'rin almashadi ($2,3,1,4,5$), $4$ va $5$ joyida qoladi: eng katta element $5$ o'z joyida. Ikkinchi o'tishda $2,3$ joyida, $3$ va $1$ o'rin almashadi ($2,1,3,4,5$), $3,4$ joyida. Uchinchi o'tishda $2$ va $1$ o'rin almashadi ($1,2,3,4,5$), $2,3$ joyida. To'rtinchi o'tishda $1,2$ joyida qoladi. Natija: $1, 2, 3, 4, 5$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.1-05",
+        "number": "5",
+        "section": "10.1",
+        "subsection": "10.1.3",
+        "text": "3, 2, 4, 1, 5 ro'yxati elementlarini o'sib borish tartibida joylashtirish uchun kiritish saralashidan foydalaning. Yechim: Kiritish saralashi dastlab 2 va 3 ni taqqoslaydi. $3 > 2$ bo'lganligi sababli, u 2 ni birinchi o'ringa qo'yadi va $\\textcolor{ocre}{2, 3}, 4, 1, 5$ ro'yxatini hosil qiladi (ro'yxatning saralangan qismi rangli ko'rsatilgan). Keyin u uchinchi element, 4 ni ro'yxatning saralangan qismiga $4 > 2$ va $4 > 3$ taqqoslashlarini amalga oshirish orqali kiritadi. $4 > 3$ bo'lganligi sababli, 4 uchinchi o'rinda qoladi. Bu vaqtda ro'yxat $\\textcolor{ocre}{2, 3, 4}, 1, 5$ bo'ladi va biz dastlabki uchta elementning tartibi to'g'ri ekanligini bilamiz. Keyin, biz avvaldan saralangan $2, 3, 4$ elementlar orasidan to'rtinchi element, 1 uchun to'g'ri joyni topamiz. $1 < 2$ bo'lganligi sababli, biz $\\textcolor{ocre}{1, 2, 3, 4}, 5$ ro'yxatini olamiz. Va nihoyat, biz $5 > 1, 5 > 2, 5 > 3$ va $5 > 4$ ni ketma-ket taqqoslash orqali 5 ni to'g'ri pozitsiyaga kiritamiz. $5 > 4$ bo'lganligi sababli, u ro'yxatning oxirida qolib, butun ro'yxat uchun to'g'ri tartibni hosil qiladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.1-06",
+        "number": "6",
+        "section": "10.1",
+        "subsection": "10.1.5",
+        "text": "$n$ sentlik qaytimni chorakliklar (25 sent), o'nliklar (10 sent), beshliklar (5 sent) va bir sentliklar yordamida eng kam umumiy miqdordagi tangalardan foydalanib berish muammosini ko'rib chiqing. Biz har bir qadamda lokal optimal tanlovni amalga oshirish orqali $n$ sent uchun qaytim beradigan ochko'z algoritmni o'ylab topishimiz mumkin; ya'ni har bir qadamda umumiy summani $n$ sentdan oshirib yubormasdan qaytimlar to'plamiga qo'shish mumkin bo'lgan eng katta nominaldagi tangani tanlaymiz. Masalan, 67 sent uchun qaytim berishda avval choraklik tangani tanlaymiz (42 sent qoladi). Keyin ikkinchi choraklik tangani tanlaymiz (17 sent qoladi), so'ngra o'nlik tangani (7 sent qoladi), keyin beshlik tangani (2 sent qoladi), undan keyin bir sentlik (1 sent qoladi), va nihoyat, yana bir sentlik tangani tanlaymiz. Jami: $25+25+10+5+1+1=67$ sent, 6 ta tanga. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.1-07",
+        "number": "7",
+        "section": "10.1",
+        "subsection": "10.1.5",
+        "text": "Faraz qilaylik, bizda boshlanish va tugash vaqtlari oldindan belgilangan taklif qilingan ma'ruzalar to'plami mavjud. Ma'ruza boshlangandan so'ng u tugaguniga qadar davom etishi, ikkita ma'ruza bir vaqtning o'zida davom etishi mumkin emasligi hamda bir ma'ruza boshqasi tugagan vaqtda boshlanishi mumkinligi shartlaridan kelib chiqib, ma'ruzalar zalida iloji boricha ko'proq ma'ruzalarni rejalashtirish uchun ochko'z algoritmni ishlab chiqing. Faraz qilamizki, $j$-ma'ruza $s_j$ vaqtida (bu yerda $s$ start so'zidan) boshlanadi va $e_j$ vaqtida (bu yerda $e$ end so'zidan) tugaydi. Yechim: Eng ko'p ma'ruzalarni rejalashtirish uchun, ya'ni optimal jadval tuzish uchun ochko'z algoritmdan foydalanishda, har bir qadamda qaysi ma'ruzani qo'shishni qanday tanlashni hal qilishimiz kerak. Har bir qadamda ma'ruzani tanlash uchun turli mezonlardan foydalanishimiz mumkin, bu yerda biz avval tanlangan ma'ruzalarga to'g'ri kelmaydigan ma'ruzalar ichidan tanlaymiz. Masalan, biz ma'ruzalarni eng erta boshlanish vaqti bo'yicha qo'shishimiz, eng qisqa vaqt bo'yicha qo'shishimiz, eng erta tugash vaqti bo'yicha qo'shishimiz yoki boshqa qandaydir mezonlardan foydalanishimiz mumkin. Keling, endi ushbu ehtimoliy mezonlarni ko'rib chiqaylik. Faraz qilaylik, biz allaqachon tanlangan ma'ruzalarga mos keladigan ma'ruzalar ichidan eng erta boshlanadiganini qo'shamiz. Biz bunday algoritm har doim ham optimal jadvalni bermasligini ko'rish uchun qarshi misol keltirishimiz mumkin. Masalan, faraz qilaylik bizda uchta ma'ruza bor: 1-ma'ruza ertalab soat 8:00 da boshlanib peshin 12:00 da tugaydi, 2-ma'ruza soat 9:00 da boshlanib 10:00 da tugaydi, 3-ma'ruza soat 11:00 da boshlanib 12:00 da tugaydi. Biz avval 1-ma'ruzani tanlaymiz, chunki u eng erta boshlanadi. Ammo 1-ma'ruzani tanlaganimizdan so'ng, biz 2-ma'ruzani yoki 3-ma'ruzani tanlay olmaymiz, chunki ularning ikkalasi ham 1-ma'ruza bilan ustma-ust tushadi. Shuning uchun, ushbu ochko'z algoritm faqat bitta ma'ruzani tanlaydi. Bu optimal emas, chunki biz vaqtlari ustma-ust tushmaydigan 2-ma'ruza va 3-ma'ruzani rejalashtirishimiz mumkin edi. Endi faraz qilaylik, biz avval tanlangan ma'ruzalar bilan ustma-ust tushmaydigan ma'ruzalar orasidan eng qisqa vaqt davom etadiganini qo'shamiz. Yana biz ushbu ochko'z algoritm doimo optimal jadval hosil qilmasligini ko'rsatish uchun qarshi misol keltirishimiz mumkin. Shunday qilib, faraz qilaylik bizda uchta ma'ruza bor: 1-ma'ruza soat 8:00 da boshlanib 9:15 da tugaydi, 2-ma'ruza 9:00 da boshlanib 10:00 da tugaydi va 3-ma'ruza 9:45 da boshlanib 11:00 da tugaydi. Biz eng qisqa bo'lgani, ya'ni bir soat talab qilgani uchun 2-ma'ruzani tanlaymiz. Biz 2-ma'ruzani tanlaganimizdan so'ng, 1-ma'ruza yoki 3-ma'ruzani tanlay olmaymiz, chunki ularning hech biri 2-ma'ruza bilan mos kelmaydi. Shu sababli, bu ochko'z algoritm faqat bitta ma'ruzani tanlaydi. Biroq, vaqtlari o'zaro mos keladigan ikkita ma'ruzani — 1-ma'ruza va 3-ma'ruzani tanlash mumkin. Biroq shuni ko'rsatish mumkinki, agar har bir qadamda biz allaqachon tanlangan ma'ruzalar bilan mos keladigan ma'ruzalar orasidan eng erta tugash vaqtiga ega bo'lgan ma'ruzani tanlasak, iloji boricha ko'p ma'ruzalarni rejalashtirgan bo'lamiz. Buni matematik induksiya usuli (7-mavzu) yordamida isbotlash mumkin. Qilinadigan birinchi qadam — bu ma'ruzalarni ularning tugash vaqti o'sib borishiga qarab tartiblash. Ushbu saralashdan so'ng, ma'ruzalarni $e_1 \\le e_2 \\le \\dots \\le e_n$ qilib qayta raqamlaymiz. Natijadagi ochko'z algoritm 8-Algoritm sifatida keltirilgan. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-01",
+        "number": "1",
+        "section": "10.2",
+        "subsection": "10.2.2",
+        "text": "$f(x) = x^2 + 2x + 1$ funksiya $O(x^2)$ ekanligini ko'rsating. Yechim: $x > 1$ bo'lganda $x < x^2$ va $1 < x^2$. Shuning uchun \\[ 0 x^2 + 2x + 1 x^2 + 2x^2 + x^2 = 4x^2 (x > 1), \\] (R10_4-rasm). Demak, $C = 4$ va $k = 1$ guvohlar $f(x)$ ning $O(x^2)$ ekanligini ko'rsatadi. (Bu yerda modul belgisi shart emas: $x$ musbat bo'lganda barcha funksiyalar musbat.) Muqobil ravishda, $x > 2$ bo'lganda $2x \\leq x^2$ va $1 \\leq x^2$, shuning uchun \\[ 0 x^2 + 2x + 1 x^2 + x^2 + x^2 = 3x^2, \\] ya'ni $C = 3$ va $k = 2$ ham guvoh bo'la oladi. „$f(x)$ funksiya $O(x^2)$” munosabatida $x^2$ ni yetarlicha katta $x$ larda undan kattaroq qiymat qabul qiluvchi ixtiyoriy funksiya bilan almashtirish mumkin: $f(x)$ funksiya $O(x^3)$, $O(x^2 + x + 7)$ va hokazo. Shuningdek, $x > 1$ da $x^2 < x^2 + 2x + 1$ bo'lgani uchun $x^2$ funksiya $O(x^2 + 2x + 1)$ dir ($C = 1$, $k = 1$). $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-02",
+        "number": "2",
+        "section": "10.2",
+        "subsection": "10.2.2",
+        "text": "$7x^2$ funksiya $O(x^3)$ ekanligini ko'rsating. Yechim: $x > 7$ bo'lganda $7x^2 < x^3$ ($x > 7$ tengsizlikning ikkala tomonini $x^2$ ga ko'paytiramiz). Demak, $C = 1$ va $k = 7$ guvohlar bo'ladi. Muqobil ravishda, $x > 1$ da $7x^2 < 7x^3$, shuning uchun $C = 7$ va $k = 1$ ham guvohlar. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-03",
+        "number": "3",
+        "section": "10.2",
+        "subsection": "10.2.2",
+        "text": "$n^2$ funksiya $O(n)$ emasligini ko'rsating. Yechim: Teskarisini faraz qilaylik: $n > k$ da $n^2 \\leq Cn$ bajariladigan $C$ va $k$ mavjud. U holda $n > k$ da $n \\leq C$, ya'ni yetarlicha katta barcha $n$ lar $C$ dan oshmaydi. Lekin $n = \\max(k, C) + 1$ uchun bu noto'g'ri. Ziddiyat. Demak, $n^2$ funksiya $O(n)$ emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-04",
+        "number": "4",
+        "section": "10.2",
+        "subsection": "10.2.2",
+        "text": "Oldingi misolda $7x^2$ funksiya $O(x^3)$ ekanligini ko'rdik. $x^3$ funksiya $O(7x^2)$ bo'ladimi? Yechim: Faraz qilaylik, $x > k$ da $x^3 \\leq C\\cdot 7x^2$. U holda $x > k$ da $x \\leq 7C$. Bu $x = \\max(k, 7C)+1$ uchun noto'g'ri. Demak, $x^3$ funksiya $O(7x^2)$ emas. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-05",
+        "number": "5",
+        "section": "10.2",
+        "subsection": "10.2.3",
+        "text": "Dastlabki $n$ ta musbat butun sonlar yig'indisini katta-$O$ belgisi yordamida baholang. Yechim: Yig'indidagi har bir qo'shiluvchi $n$ dan oshmaydi, shuning uchun \\[ 1 + 2 + + n n + n + + n = n^2. \\] Demak, $C = 1$ va $k = 1$ guvohlar bilan $1 + 2 + \\dots + n$ ifoda $O(n^2)$ dir. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-06",
+        "number": "6",
+        "section": "10.2",
+        "subsection": "10.2.3",
+        "text": "Faktorial funksiya $f(n) = n! = 1 \\cdot 2 \\cdot 3 \\cdots n$ (va $0! = 1$) hamda uning logarifmi uchun katta-$O$ baholarini keltiring. Masalan, $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$; $n!$ juda tez o'sadi: $20! = 2\\,432\\,902\\,008\\,176\\,640\\,000$. Yechim: Ko'paytmadagi har bir ko'paytuvchi $n$ dan oshmaydi: \\[ n! = 1 2 3 n n n n = n^n. \\] Demak, $C = 1$, $k = 1$ guvohlar bilan $n!$ funksiya $O(n^n)$. Ikkala tomonni logarifmlab, \\[ n! n^n = n n, \\] ya'ni yana $C = 1$, $k = 1$ bilan $\\log n!$ funksiya $O(n \\log n)$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-07",
+        "number": "7",
+        "section": "10.2",
+        "subsection": "10.2.3",
+        "text": "7-mavzuda matematik induksiya yordamida barcha musbat butun $n$ lar uchun $n < 2^n$ ekanligi isbotlangan. Bundan $n$ funksiya $O(2^n)$ ekanligini va $\\log n$ funksiya $O(n)$ ekanligini keltirib chiqaring. Yechim: $n < 2^n$ dan $C = k = 1$ guvohlar bilan $n$ funksiya $O(2^n)$. Logarifm o'suvchi funksiya bo'lgani uchun tengsizlikning ikkala tomonini 2 asosda logarifmlab, $\\log n < n$ ni olamiz. Demak, $\\log n$ funksiya $O(n)$ ($C = k = 1$). Agar logarifm asosi $b > 1$, $b \\neq 2$ bo'lsa ham, $\\log_b n$ funksiya $O(n)$, chunki logarifm asosini almashtirish formulasiga ko'ra \\[ _b n = n b < n b. \\] Bu yerda $C = 1/\\log b$ va $k = 1$ guvohlar. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-08",
+        "number": "8",
+        "section": "10.2",
+        "subsection": "10.2.3",
+        "text": "$f_1(n) = 8\\sqrt{n}$, $f_2(n) = (\\log n)^2$, $f_3(n) = 2n \\log n$, $f_4(n) = n!$, $f_5(n) = (1{,}1)^n$ va $f_6(n) = n^2$ funksiyalarni shunday tartiblangki, har bir funksiya o'zidan keyingisining katta-$O$ si bo'lsin. Yechim: Yuqoridagi faktlarga ko'ra eng sekin o'suvchi $f_2(n) = (\\log n)^2$ (logarifmning darajasi $n$ ning har qanday musbat darajasidan sekin o'sadi). Keyin tartib bilan $f_1(n) = 8n^{1/2}$, $f_3(n) = 2n \\log n$ ($n$ dan tez, lekin har qanday $c > 1$ uchun $n^c$ dan sekin) va $f_6(n) = n^2$. So'ng ko'rsatkichli $f_5(n) = (1{,}1)^n$ va nihoyat eng tez o'suvchi $f_4(n) = n!$: \\[ ( n)^2, 8n, 2n n, n^2, (1,1)^n, n!. \\]"
+      },
+      {
+        "id": "M10-L-EX-10.2-09",
+        "number": "9",
+        "section": "10.2",
+        "subsection": "10.2.4",
+        "text": "$n$ musbat butun son bo'lganda $f(n) = 3n \\log(n!) + (n^2 + 3)\\log n$ funksiya uchun katta-$O$ bahosini toping. Yechim: Avval $3n \\log(n!)$ ni baholaymiz. 6-misolga ko'ra $\\log(n!)$ funksiya $O(n \\log n)$; $3n$ funksiya $O(n)$. 3-teoremaga ko'ra $3n \\log(n!)$ funksiya $O(n^2 \\log n)$. Keyin $(n^2 + 3) \\log n$ ni baholaymiz. $n > 2$ da $n^2 + 3 < 2n^2$, ya'ni $n^2 + 3$ funksiya $O(n^2)$; 3-teoremaga ko'ra $(n^2 + 3) \\log n$ funksiya $O(n^2 \\log n)$. 2-teorema (aniqrog'i 1-natija) bo'yicha ikkala bahoni birlashtirib, $f(n)$ funksiya $O(n^2 \\log n)$ ekanini olamiz. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-10",
+        "number": "10",
+        "section": "10.2",
+        "subsection": "10.2.4",
+        "text": "$f(x) = (x + 1) \\log(x^2 + 1) + 3x^2$ funksiya uchun katta-$O$ bahosini toping. Yechim: $(x + 1)$ funksiya $O(x)$. $x > 1$ da $x^2 + 1 \\leq 2x^2$, shuning uchun $x > 2$ da \\[ (x^2 + 1) (2x^2) = 2 + 2 x 3 x, \\] ya'ni $\\log(x^2 + 1)$ funksiya $O(\\log x)$. 3-teoremadan $(x + 1) \\log(x^2 + 1)$ funksiya $O(x \\log x)$. $3x^2$ funksiya $O(x^2)$ bo'lgani uchun 2-teoremaga ko'ra $f(x)$ funksiya $O(\\max(x \\log x, x^2))$. $x > 1$ da $x \\log x \\leq x^2$, demak, $f(x)$ funksiya $O(x^2)$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-11",
+        "number": "11",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$f(x) = 8x^3 + 5x^2 + 7$ funksiya $\\Omega(x^3)$ ekanligini ko'rsating. Yechim: Barcha musbat $x$ lar uchun $f(x) = 8x^3 + 5x^2 + 7 \\geq 8x^3$. Demak, $C = 8$ va $k = 1$ guvohlar bilan $x > 1$ da $|f(x)| \\geq 8|x^3|$, ya'ni $f(x)$ funksiya $\\Omega(x^3)$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-12",
+        "number": "12",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$1 + 2 + \\dots + n$ yig'indi $\\Theta(n^2)$ ekanligini ko'rsating. Yechim: 5-misolda bu yig'indi $O(n^2)$ ekanini ko'rsatdik. $\\Omega(n^2)$ ekanini ko'rsatish uchun yig'indining yarmidan ko'pini tashlab yuboramiz: 1 + 2 + + n | n/2 + ( n/2 + 1) + + n | n/2 + n/2 + + n/2 | = (n - n/2 + 1) n/2 | (n/2)(n/2) = n^2/4. Demak, $C = 1/4$, $k = 1$ guvohlar bilan yig'indi $\\Omega(n^2)$; u ham $O(n^2)$, ham $\\Omega(n^2)$ bo'lgani uchun $\\Theta(n^2)$. (Buni 9-mavzudagi $\\sum_{i=1}^{n} i = n(n+1)/2$ formuladan ham bevosita ko'rish mumkin.) $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-13",
+        "number": "13",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$3x^2 + 8x \\log x$ funksiya $\\Theta(x^2)$ ekanligini ko'rsating. Yechim: $x > 1$ da $0 \\leq 8x \\log x \\leq 8x^2$, shuning uchun $3x^2 + 8x \\log x \\leq 11x^2$, ya'ni funksiya $O(x^2)$. Shuningdek, $x > 1$ da $3x^2 + 8x \\log x \\geq 3x^2$, ya'ni funksiya $\\Omega(x^2)$. Demak, $3x^2 + 8x \\log x$ funksiya $\\Theta(x^2)$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M10-L-EX-10.2-14",
+        "number": "14",
+        "section": "10.2",
+        "subsection": "10.2.5",
+        "text": "$3x^8 + 10x^7 + 221x^2 + 1444$, \\ $x^{19} - 18x^4 - 10\\,112$ va $-x^{99} + 40\\,001x^{98} + 100\\,003x$ ko'phadlarning tartiblarini aniqlang. Yechim: 4-teoremaga ko'ra tartiblar mos ravishda $x^8$, $x^{19}$ va $x^{99}$. $\\blacktriangleleft$"
+      }
+    ],
+    "tables": [],
+    "figures": [
+      {
+        "id": "M10-L-FIG-10.1.1",
+        "number": "10.1.1",
+        "caption": "Pufakchali saralash qadamlari: ramkadagi juftlik taqqoslanadi va kerak bo'lsa, o'rin almashtiriladi.",
+        "illustration": "illustrations/M10-L-FIG-10.1.1.svg"
+      },
+      {
+        "id": "M10-L-FIG-10.1.2",
+        "number": "10.1.2",
+        "caption": "$P = eye$ va $T = eceyeye$ bo'lganda sodda satr moslashtiruvchining qadamlari. Mos tushishlar uzluksiz chiziq bilan, mos tushmasliklar esa egri-bugri chiziq bilan belgilangan. Algoritm ikkita to'g'ri siljishni topadi: $s = 2$ va $s = 4$.",
+        "illustration": "illustrations/M10-L-FIG-10.1.2.svg"
+      },
+      {
+        "id": "M10-L-FIG-10.1.3",
+        "number": "10.1.3",
+        "caption": "To'xtash muammosining yechimsiz ekanligini ko'rsatish.",
+        "illustration": "illustrations/M10-L-FIG-10.1.3.svg"
+      },
+      {
+        "id": "M10-L-FIG-10.2.1",
+        "number": "10.2.1",
+        "caption": "$x^2 + 2x + 1$ funksiya $O(x^2)$ dir. $f(x) < 4x^2$ shartni qanoatlantiruvchi qism rangli ko'rsatilgan.",
+        "illustration": "illustrations/M10-L-FIG-10.2.1.svg"
+      },
+      {
+        "id": "M10-L-FIG-10.2.2",
+        "number": "10.2.2",
+        "caption": "$f(x)$ funksiya $O(g(x))$ dir: $x>k$ dan boshlab $f$ grafigi $Cg$ grafigidan pastda (rangli qism).",
+        "illustration": "illustrations/M10-L-FIG-10.2.2.svg"
+      },
+      {
+        "id": "M10-L-FIG-10.2.3",
+        "number": "10.2.3",
+        "caption": "Katta-$O$ baholarida ko'p ishlatiladigan funksiyalarning o'sishi (vertikal o'q logarifmik masshtabda).",
+        "illustration": "illustrations/M10-L-FIG-10.2.3.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "1.png",
+      "5.png",
+      "2.png",
+      "3.png",
+      "4.png"
+    ]
+  },
+  "slide_lecture_links": [
+    {
+      "slide": "M10-S30",
+      "box": "MISOL 7",
+      "lecture": "M10-L-EX-10.2-07",
+      "exists": true
+    },
+    {
+      "slide": "M10-S31",
+      "box": "MISOL 8",
+      "lecture": "M10-L-EX-10.2-08",
+      "exists": true
+    },
+    {
+      "slide": "M10-S33",
+      "box": "MISOL 9",
+      "lecture": "M10-L-EX-10.2-09",
+      "exists": true
+    },
+    {
+      "slide": "M10-S33",
+      "box": "MISOL 10",
+      "lecture": "M10-L-EX-10.2-10",
+      "exists": true
+    },
+    {
+      "slide": "M10-S39",
+      "box": "MISOL 14",
+      "lecture": "M10-L-EX-10.2-14",
+      "exists": true
+    }
+  ],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M10-SEG-01",
+      "note": "S04 dagi misollar (navigator, kontaktlar, antivirus, kassa) va „10⁶ ta nom” savoli faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M10-SEG-02",
+      "note": "Al-Xorazmiy biografiyasi ma'ruzadan olindi (slaydda S06); portret fayli (1.png) yo'q (M10-GAP-01)."
+    },
+    {
+      "segment": "M10-SEG-12",
+      "note": "Tyuring biografiyasi ma'ruzadan olindi (slaydda S21); portret fayli yo'q (M10-GAP-01). Ma'ruzadagi 10.1.3-rasm (sxema) LMS da faqat sarlavha bilan."
+    },
+    {
+      "segment": "M10-SEG-14",
+      "note": "S25 dagi jadval ($A = 100n^2 + 17n + 4$ va $B = n^3$, $n = 10 \\dots 10^4$) slayddan olindi; ma'ruzada faqat $n = 10$ qiymati bor."
+    },
+    {
+      "segment": "M10-SEG-16",
+      "note": "Bachmann va Landau biografiyalari ma'ruzadan olindi (slaydda S28); portret fayllari yo'q (M10-GAP-01)."
+    },
+    {
+      "segment": "M10-SEG-24",
+      "note": "S38 dagi misol ($1 + \\dots + n$ uchun $\\Theta(n^2)$, ma'ruzaning 12-misoli) ma'ruzada va slaydda bor; LMS mashqlarida u ishlatilmaydi (yakuniy test bilan bog'liq)."
+    },
+    {
+      "segment": "M10-SEG-26",
+      "note": "S40 dagi jadval ($O \\approx \\le$, $\\Omega \\approx \\ge$, $\\Theta \\approx \\approx$) faqat slaydda. Knuth biografiyasi ma'ruzadan olindi; portret fayli yo'q (M10-GAP-01)."
+    },
+    {
+      "segment": "M10-SEG-27",
+      "note": "S41 jadvali ($n = 10^6$, $10^9$ amal/soniya) va pufakchali / birlashtirish saralashi keysi faqat slaydda; ma'ruzada bu misol yo'q."
+    },
+    {
+      "segment": "M10-SEG-29",
+      "note": "S44 (xulosa) va S45 (mustaqil ish) — slayd asosida. S46 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 10.1.6 va 10.2.6 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

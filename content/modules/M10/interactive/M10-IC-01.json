@@ -1,0 +1,100 @@
+{
+  "id": "M10-IC-01",
+  "type": "algo-tracer",
+  "title": "1-Algoritm izi: eng katta elementni topish",
+  "purpose": "Ro'yxatni kiriting va „keyingi qadam” ni bosing: har bir qadamda max < aᵢ taqqoslanadi; max qachon yangilanishini va jami taqqoslashlar n − 1 ta ekanini kuzating.",
+  "config": {
+    "mode": "max",
+    "list": [
+      5,
+      2,
+      9,
+      4,
+      11,
+      7
+    ],
+    "presets": [
+      {
+        "label": "S07: 5, 2, 9, 4, 11, 7",
+        "list": [
+          5,
+          2,
+          9,
+          4,
+          11,
+          7
+        ],
+        "expect": {
+          "result": 11,
+          "updates": 2,
+          "comparisons": 5
+        }
+      },
+      {
+        "label": "Ma'ruza izi: 8, 4, 11, 3, 10",
+        "list": [
+          8,
+          4,
+          11,
+          3,
+          10
+        ],
+        "expect": {
+          "result": 11,
+          "updates": 1
+        }
+      },
+      {
+        "label": "1-mashq: 10 ta son",
+        "list": [
+          1,
+          8,
+          12,
+          9,
+          11,
+          2,
+          14,
+          5,
+          10,
+          4
+        ],
+        "expect": {
+          "result": 14,
+          "updates": 3,
+          "comparisons": 9
+        }
+      },
+      {
+        "label": "Manfiy sonlar",
+        "list": [
+          -4,
+          -9,
+          -1,
+          -7
+        ],
+        "expect": {
+          "result": -1,
+          "updates": 1
+        }
+      },
+      {
+        "label": "Kamayuvchi ro'yxat",
+        "list": [
+          9,
+          7,
+          4,
+          2
+        ],
+        "expect": {
+          "result": 9,
+          "updates": 0
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S07",
+    "M10-L-EX-10.1-01",
+    "M10-L-10.1.6"
+  ]
+}

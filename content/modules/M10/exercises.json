@@ -1,0 +1,3128 @@
+{
+  "module": "M10",
+  "exercises": [
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "algorithms_everywhere"
+      ],
+      "prompt": "S04: antivirus fayl ichidan „imzo” satrini izlaydi. Bu qaysi muammo?",
+      "options": [
+        {
+          "text": "satrlarni moslashtirish (andozani matnda qidirish)",
+          "correct": true
+        },
+        {
+          "text": "ro'yxatni saralash"
+        },
+        {
+          "text": "eng qisqa yo'lni topish"
+        },
+        {
+          "text": "qaytimni eng kam tanga bilan berish"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: imzo — andoza $P$, fayl — matn $T$; bu mavzuning 4-qismida o'rganiladi.",
+        "incorrect": "Fayl ichida ma'lum belgi ketma-ketligi qidirilmoqda — bu andoza va matn masalasi."
+      },
+      "id": "M10-ML-01-E1",
+      "lesson_id": "M10-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03",
+        "M10-S04",
+        "M10-L-CH10",
+        "M10-L-10.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "algorithms_everywhere"
+      ],
+      "prompt": "S04: tartibsiz ro'yxatda $10^6$ ta nom bor. Kerakli nomni ketma-ket solishtirib topish uchun eng yomon holatda nechta taqqoslash kerak?",
+      "answer": 1000000,
+      "feedback": {
+        "correct": "To'g'ri: tartib bo'lmasa, eng yomon holatda har bir nom bilan solishtiramiz — $10^6$ ta.",
+        "incorrect": "Kerakli nom oxirida (yoki umuman yo'q) bo'lishi mumkin: hamma nom tekshiriladi."
+      },
+      "id": "M10-ML-01-E2",
+      "lesson_id": "M10-ML-01",
+      "key": {
+        "answer": 1000000
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03",
+        "M10-S04",
+        "M10-L-CH10",
+        "M10-L-10.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "algorithms_everywhere"
+      ],
+      "prompt": "S04 xulosasi: saralangan ro'yxatda xuddi shu qidiruv ≈ 20 taqqoslash oladi. Qaysi xulosa to'g'ri?",
+      "options": [
+        {
+          "text": "algoritmni tanlash kompyuterni tezrog'iga almashtirishdan ko'ra muhimroq bo'lishi mumkin",
+          "correct": true
+        },
+        {
+          "text": "saralangan ro'yxatda qidiruv har doim 20 ta taqqoslash oladi, ro'yxat uzunligiga bog'liq emas"
+        },
+        {
+          "text": "tartibsiz ro'yxatda ham 20 ta taqqoslash yetadi"
+        },
+        {
+          "text": "farq faqat 20 marta"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $10^6$ ga qarshi 20 — ellik ming marta farq; buni hech bir apparat yangilanishi bermaydi.",
+        "incorrect": "20 — $n = 10^6$ uchun; $n$ o'zgarsa, u ham (sekin, $\\log_2 n$ kabi) o'zgaradi."
+      },
+      "id": "M10-ML-01-E3",
+      "lesson_id": "M10-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03",
+        "M10-S04",
+        "M10-L-CH10",
+        "M10-L-10.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "algorithm_def"
+      ],
+      "prompt": "1-ta'rifga ko'ra algoritm nima?",
+      "options": [
+        {
+          "text": "hisoblashni bajarish yoki muammoni hal qilish uchun aniq ko'rsatmalarning chekli ketma-ketligi",
+          "correct": true
+        },
+        {
+          "text": "istalgan dasturlash tilidagi dastur"
+        },
+        {
+          "text": "muammoning javobi"
+        },
+        {
+          "text": "cheksiz davom etadigan hisoblash jarayoni"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: asosiy so'zlar — aniq va chekli.",
+        "incorrect": "Algoritm — javob emas, javobga olib boradigan aniq va chekli qadamlar."
+      },
+      "id": "M10-ML-02-E1",
+      "lesson_id": "M10-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S05",
+        "M10-S06",
+        "M10-L-10.1.1",
+        "M10-L-DEF-10.1-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "algorithm_def"
+      ],
+      "prompt": "Ma'ruza va S06 bo'yicha al-Xorazmiy haqida qaysilari to'g'ri? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "„algoritm” so'zi uning nomining lotincha talaffuzidan kelib chiqqan",
+          "correct": true
+        },
+        {
+          "text": "„algebra” so'zi uning „Kitob al-jabr val-muqobala” asaridagi „al-jabr” so'zidan olingan",
+          "correct": true
+        },
+        {
+          "text": "u Bag'doddagi „Bayt ul-Hikma” a'zosi bo'lgan",
+          "correct": true
+        },
+        {
+          "text": "u katta-$O$ belgisini kiritgan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: uning hind raqamlari haqidagi kitobi Yevropaga o'nlik sanoq sistemasini olib kirgan.",
+        "incorrect": "Katta-$O$ belgisini 1892-yilda P. Bachmann kiritgan (5-qism)."
+      },
+      "id": "M10-ML-02-E2",
+      "lesson_id": "M10-ML-02",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S05",
+        "M10-S06",
+        "M10-L-10.1.1",
+        "M10-L-DEF-10.1-01"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "pseudocode"
+      ],
+      "prompt": "Nega ma'ruzada algoritmlar ma'lum bir dasturlash tilida emas, psevdokodda yoziladi?",
+      "options": [
+        {
+          "text": "psevdokod tilga bog'liq emas, lekin aniq; undan istalgan tilda dastur yozish mumkin",
+          "correct": true
+        },
+        {
+          "text": "psevdokod kompyuterda tezroq ishlaydi"
+        },
+        {
+          "text": "psevdokodda xato qilib bo'lmaydi"
+        },
+        {
+          "text": "dasturlash tillarida algoritm yozib bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: psevdokod — oddiy til va dastur o'rtasidagi oraliq qadam.",
+        "incorrect": "Psevdokod bajarilmaydi; u algoritmni tilga bog'lamasdan aniq tasvirlash uchun."
+      },
+      "id": "M10-ML-02-E3",
+      "lesson_id": "M10-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S05",
+        "M10-S06",
+        "M10-L-10.1.1",
+        "M10-L-DEF-10.1-01"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "max_algorithm"
+      ],
+      "prompt": "1-Algoritmda $\\mathit{max}$ qachon yangilanadi?",
+      "options": [
+        {
+          "text": "faqat $\\mathit{max} < a_i$ bo'lganda",
+          "correct": true
+        },
+        {
+          "text": "$\\mathit{max} \\le a_i$ bo'lganda (teng bo'lsa ham)"
+        },
+        {
+          "text": "har bir qadamda"
+        },
+        {
+          "text": "faqat oxirgi qadamda"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shart qat'iy — teng had kelganda $\\mathit{max}$ o'zgarmaydi.",
+        "incorrect": "Psevdokoddagi shartni o'qing: if $\\mathit{max} < a_i$ then $\\mathit{max} := a_i$."
+      },
+      "id": "M10-ML-03-E1",
+      "lesson_id": "M10-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S07",
+        "M10-L-EX-10.1-01"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "max_algorithm",
+        "trace"
+      ],
+      "prompt": "1-mashq: $1, 8, 12, 9, 11, 2, 14, 5, 10, 4$ ro'yxatida 1-Algoritm bajarilganda $\\mathit{max}$ necha marta yangilanadi (boshlang'ich $\\mathit{max} := a_1$ ni sanamang)?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $1 \\to 8 \\to 12 \\to 14$ — uch marta; natija 14.",
+        "incorrect": "Izni yozing: $\\mathit{max}$ faqat undan katta had kelganda o'zgaradi."
+      },
+      "id": "M10-ML-03-E2",
+      "lesson_id": "M10-ML-03",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S07",
+        "M10-L-EX-10.1-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "max_algorithm"
+      ],
+      "prompt": "$n$ ta haddan iborat ro'yxatda 1-Algoritm nechta $\\mathit{max} < a_i$ taqqoslashini bajaradi? $n = 25$ uchun javob bering.",
+      "answer": 24,
+      "feedback": {
+        "correct": "To'g'ri: $i = 2, \\dots, n$ — har birida bitta taqqoslash, jami $n - 1$.",
+        "incorrect": "for tsikli $i := 2$ dan $n$ gacha: bu $n - 1$ ta qadam."
+      },
+      "id": "M10-ML-03-E3",
+      "lesson_id": "M10-ML-03",
+      "key": {
+        "answer": 24
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S07",
+        "M10-L-EX-10.1-01"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "algorithm_properties"
+      ],
+      "prompt": "S08: `while n > 0: n := 2n` protsedurasiga ($n$ — musbat butun son) qaysi xususiyat yetishmaydi?",
+      "options": [
+        {
+          "text": "cheklilik — u hech qachon tugamaydi",
+          "correct": true
+        },
+        {
+          "text": "aniqlik"
+        },
+        {
+          "text": "kiritish"
+        },
+        {
+          "text": "umumiylik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n$ har qadamda ikki baravar oshadi va doim musbat qoladi — tsikl to'xtamaydi.",
+        "incorrect": "Tsikl sharti $n > 0$ qachon yolg'on bo'ladi? Hech qachon."
+      },
+      "id": "M10-ML-04-E1",
+      "lesson_id": "M10-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S08",
+        "M10-L-EX-10.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "algorithm_properties"
+      ],
+      "prompt": "2-mashq: har bir protseduraga asosan qaysi xususiyat yetishmaydi?",
+      "categories": [
+        "cheklilik",
+        "samaradorlik",
+        "aniqlik"
+      ],
+      "items": [
+        {
+          "text": "`divide(n)`: while $n \\ge 0$: $m := 1/n$; $n := n - 1$ — $n = 0$ da $1/0$ hisoblanadi",
+          "answer": "samaradorlik"
+        },
+        {
+          "text": "`choose(a, b)`: $x := a$ yoki $b$",
+          "answer": "aniqlik"
+        },
+        {
+          "text": "`double(n)`: while $n > 0$: $n := 2n$",
+          "answer": "cheklilik"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $1/0$ ni bajarib bo'lmaydi (samaradorlik), „$a$ yoki $b$” — qaysi biri noma'lum (aniqlik), cheksiz tsikl — cheklilik.",
+        "incorrect": "Har bir qadamni bajarish mumkinmi (samaradorlik), qadam bir ma'noli belgilanganmi (aniqlik), jarayon tugaydimi (cheklilik)?"
+      },
+      "id": "M10-ML-04-E2",
+      "lesson_id": "M10-ML-04",
+      "key": {
+        "answers": [
+          "samaradorlik",
+          "aniqlik",
+          "cheklilik"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S08",
+        "M10-L-EX-10.1-02"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "algorithm_properties"
+      ],
+      "prompt": "Talaba: „1-Algoritm umumiy, chunki u $8, 4, 11, 3, 10$ ro'yxatida to'g'ri javob berdi.” Xato qayerda?",
+      "options": [
+        {
+          "text": "umumiylik — bitta misolda emas, har qanday chekli butun sonlar ketma-ketligida ishlash; bitta misol buni isbotlamaydi",
+          "correct": true
+        },
+        {
+          "text": "xato yo'q: bitta to'g'ri misol yetarli"
+        },
+        {
+          "text": "1-Algoritm umumiy emas"
+        },
+        {
+          "text": "umumiylik — algoritm tez ishlashi demak"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 2-misolda umumiylik algoritm istalgan chekli ketma-ketlikka qo'llanishi bilan asoslanadi.",
+        "incorrect": "Bitta muvaffaqiyatli sinov umumiy tasdiqni isbotlamaydi (7-mavzu: misol isbot emas)."
+      },
+      "id": "M10-ML-04-E3",
+      "lesson_id": "M10-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S08",
+        "M10-L-EX-10.1-02"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "search_problem"
+      ],
+      "prompt": "Qidiruv muammosida $x$ ro'yxatda bo'lmasa, algoritm nimani qaytaradi?",
+      "options": [
+        {
+          "text": "0",
+          "correct": true
+        },
+        {
+          "text": "$n$"
+        },
+        {
+          "text": "$-1$"
+        },
+        {
+          "text": "oxirgi hadni"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: javob — $x = a_i$ bo'lsa $i$, aks holda 0 (indekslar 1 dan boshlanadi).",
+        "incorrect": "Ma'ruzadagi kelishuv: topilmasa, $\\mathit{location} := 0$."
+      },
+      "id": "M10-ML-05-E1",
+      "lesson_id": "M10-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S09",
+        "M10-S10",
+        "M10-L-10.1.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "linear_search"
+      ],
+      "prompt": "13a-mashq: $1, 3, 4, 5, 6, 8, 9, 11$ ro'yxatida chiziqli qidiruv bilan 9 ni izlaganda $x$ nechta had bilan solishtiriladi?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: 9 — 7-had; 1, 3, 4, 5, 6, 8, 9 bilan solishtiriladi, $\\mathit{location} = 7$.",
+        "incorrect": "Chiziqli qidiruv boshidan boshlab har bir hadni tekshiradi, topilgan joyda to'xtaydi."
+      },
+      "id": "M10-ML-05-E2",
+      "lesson_id": "M10-ML-05",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S09",
+        "M10-S10",
+        "M10-L-10.1.2"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "linear_search"
+      ],
+      "prompt": "S10: chiziqli qidiruv qanday ro'yxatlarda ishlaydi va eng yomon holatda nechta taqqoslash bajaradi?",
+      "options": [
+        {
+          "text": "istalgan ro'yxatda (tartib shart emas); eng yomon holatda $n$ ta",
+          "correct": true
+        },
+        {
+          "text": "faqat saralangan ro'yxatda; $\\log_2 n$ ta"
+        },
+        {
+          "text": "istalgan ro'yxatda; har doim 1 ta"
+        },
+        {
+          "text": "faqat saralangan ro'yxatda; $n/2$ ta"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: tartibdan foydalanmagani uchun ham har qanday ro'yxatda ishlaydi, lekin $n$ tagacha taqqoslaydi.",
+        "incorrect": "$\\log_2 n$ — binar qidiruv va u saralangan ro'yxat talab qiladi."
+      },
+      "id": "M10-ML-05-E3",
+      "lesson_id": "M10-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S09",
+        "M10-S10",
+        "M10-L-10.1.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "binary_search"
+      ],
+      "prompt": "Binar qidiruvni qo'llash uchun ro'yxat qanday bo'lishi kerak?",
+      "options": [
+        {
+          "text": "o'sish tartibida saralangan",
+          "correct": true
+        },
+        {
+          "text": "istalgan tartibda"
+        },
+        {
+          "text": "juft sondagi hadli"
+        },
+        {
+          "text": "$2^k$ ta hadli"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x$ ni o'rta had bilan solishtirib, qaysi yarmida ekanini faqat tartib bo'lsa bilamiz.",
+        "incorrect": "„$x > a_m$ bo'lsa, o'ng yarmida” degan xulosa qachon to'g'ri?"
+      },
+      "id": "M10-ML-06-E1",
+      "lesson_id": "M10-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S11",
+        "M10-S12",
+        "M10-L-EX-10.1-03"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "binary_search"
+      ],
+      "prompt": "$1, 3, 4, 5, 6, 8, 9, 11$ ro'yxatida 3-Algoritm bilan $x = 4$ ni qidirganda $m$ qanday qiymatlarni oladi?",
+      "options": [
+        {
+          "text": "4, 2, 3",
+          "value": [
+            4,
+            2,
+            3
+          ],
+          "correct": true
+        },
+        {
+          "text": "4, 3",
+          "value": [
+            4,
+            3
+          ]
+        },
+        {
+          "text": "5, 3, 2",
+          "value": [
+            5,
+            3,
+            2
+          ]
+        },
+        {
+          "text": "4, 2, 3, 3",
+          "value": [
+            4,
+            2,
+            3,
+            3
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $m = 4$ ($4 \\le 5$, $j := 4$), $m = 2$ ($4 > 3$, $i := 3$), $m = 3$ ($4 \\le 4$, $j := 3$); $i = j = 3$, $\\mathit{location} = 3$.",
+        "incorrect": "Har qadamda $m = \\lfloor (i + j)/2 \\rfloor$; $x > a_m$ bo'lsa $i := m + 1$, aks holda $j := m$; tsikl $i < j$ ekan davom etadi."
+      },
+      "id": "M10-ML-06-E2",
+      "lesson_id": "M10-ML-06",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S11",
+        "M10-S12",
+        "M10-L-EX-10.1-03"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "binary_search"
+      ],
+      "prompt": "S11: binar qidiruvda har qadamda oraliq taxminan ikki marta kichrayadi. $n = 1024 = 2^{10}$ ta hadli ro'yxatda tsikl necha marta bajariladi (oraliq bitta hadgacha qisqarguncha)?",
+      "answer": 10,
+      "feedback": {
+        "correct": "To'g'ri: $1024 \\to 512 \\to \\dots \\to 1$ — 10 ta bo'linish, $\\log_2 1024 = 10$.",
+        "incorrect": "Necha marta ikkiga bo'lsak, 1024 dan 1 ga tushamiz?"
+      },
+      "id": "M10-ML-06-E3",
+      "lesson_id": "M10-ML-06",
+      "key": {
+        "answer": 10
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S11",
+        "M10-S12",
+        "M10-L-EX-10.1-03"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "bubble_sort"
+      ],
+      "prompt": "Pufakchali saralashning birinchi o'tishidan keyin nima kafolatlanadi?",
+      "options": [
+        {
+          "text": "eng katta element ro'yxat oxirida turadi",
+          "correct": true
+        },
+        {
+          "text": "eng kichik element boshida turadi"
+        },
+        {
+          "text": "ro'yxat to'liq saralangan"
+        },
+        {
+          "text": "hech narsa kafolatlanmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: eng katta element har bir taqqoslashda o'ngga suriladi — „pufakcha” kabi oxirga chiqadi.",
+        "incorrect": "4-misol: birinchi o'tishdan keyin $2, 3, 1, 4, 5$ — boshida eng kichik emas, lekin oxirida 5."
+      },
+      "id": "M10-ML-07-E1",
+      "lesson_id": "M10-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S13",
+        "M10-S14",
+        "M10-S15",
+        "M10-L-10.1.3",
+        "M10-L-EX-10.1-04",
+        "M10-L-FIG-10.1.1"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "bubble_sort",
+        "inversions"
+      ],
+      "prompt": "Mustaqil ish (S45): $6, 2, 3, 1, 5, 4$ ro'yxatini pufakchali saralashda jami nechta almashtirish bajariladi?",
+      "answer": 8,
+      "feedback": {
+        "correct": "To'g'ri: inversiyalar — $6$ bilan beshta juft, $(2, 1)$, $(3, 1)$, $(5, 4)$: jami 8.",
+        "incorrect": "Almashtirishlar soni = noto'g'ri tartibdagi juftlar (inversiyalar) soni (S15)."
+      },
+      "id": "M10-ML-07-E2",
+      "lesson_id": "M10-ML-07",
+      "key": {
+        "answer": 8
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S13",
+        "M10-S14",
+        "M10-S15",
+        "M10-L-10.1.3",
+        "M10-L-EX-10.1-04",
+        "M10-L-FIG-10.1.1"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "bubble_sort"
+      ],
+      "prompt": "Talaba: „Ro'yxat $1, 2, 3, 4, 5$ allaqachon saralangan, shuning uchun 4-Algoritm hech qanday taqqoslash bajarmaydi.” Bu to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: almashtirish 0 ta, lekin 4-Algoritm baribir hamma o'tishlarni bajaradi — $4 + 3 + 2 + 1 = 10$ taqqoslash.",
+        "incorrect": "Psevdokodda „saralanganmi?” degan tekshiruv yo'q: ikki for tsikli to'liq bajariladi."
+      },
+      "id": "M10-ML-07-E3",
+      "lesson_id": "M10-ML-07",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S13",
+        "M10-S14",
+        "M10-S15",
+        "M10-L-10.1.3",
+        "M10-L-EX-10.1-04",
+        "M10-L-FIG-10.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "insertion_sort"
+      ],
+      "prompt": "Kiritish saralashining $j$-qadami boshlanganda nima to'g'ri?",
+      "options": [
+        {
+          "text": "dastlabki $j - 1$ ta element o'zaro saralangan",
+          "correct": true
+        },
+        {
+          "text": "oxirgi $j - 1$ ta element o'z joyida"
+        },
+        {
+          "text": "ro'yxatdagi eng katta $j - 1$ ta element topilgan"
+        },
+        {
+          "text": "ro'yxat to'liq saralangan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: S16 — „qo'ldagi saralangan qism”, navbatdagi karta unga qo'shiladi.",
+        "incorrect": "Oxirgi elementlarni joyiga qo'yadigani — pufakchali saralash; kiritish saralashi boshidan o'sadi."
+      },
+      "id": "M10-ML-08-E1",
+      "lesson_id": "M10-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S16",
+        "M10-L-EX-10.1-05"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "insertion_sort"
+      ],
+      "prompt": "Mustaqil ish (S45): $6, 2, 3, 1, 5, 4$ ga kiritish saralashi. $j = 4$ qadamidan keyin ro'yxat qanday?",
+      "options": [
+        {
+          "text": "$1, 2, 3, 6, 5, 4$",
+          "value": [
+            1,
+            2,
+            3,
+            6,
+            5,
+            4
+          ],
+          "correct": true
+        },
+        {
+          "text": "$2, 3, 6, 1, 5, 4$",
+          "value": [
+            2,
+            3,
+            6,
+            1,
+            5,
+            4
+          ]
+        },
+        {
+          "text": "$1, 2, 3, 4, 5, 6$",
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "$2, 1, 3, 6, 5, 4$",
+          "value": [
+            2,
+            1,
+            3,
+            6,
+            5,
+            4
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $j = 2$: $2, 6, \\dots$; $j = 3$: $2, 3, 6, \\dots$; $j = 4$: 1 boshiga — $1, 2, 3, 6, 5, 4$.",
+        "incorrect": "$j$-qadamda faqat $a_j$ saralangan qismga kiritiladi; qolganlari hali joyida."
+      },
+      "id": "M10-ML-08-E2",
+      "lesson_id": "M10-ML-08",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S16",
+        "M10-L-EX-10.1-05"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "insertion_sort"
+      ],
+      "prompt": "5-Algoritmda joy chapdan chiziqli qidiriladi (`while a_j > a_i`). Allaqachon saralangan $1, 2, 3, 4, 5$ ro'yxatida bu shart jami necha marta tekshiriladi?",
+      "answer": 14,
+      "feedback": {
+        "correct": "To'g'ri: $j = 2, 3, 4, 5$ da shart $j$ marta tekshiriladi: $2 + 3 + 4 + 5 = 14$. Bu versiya uchun saralangan ro'yxat — eng yomon holat.",
+        "incorrect": "Har bir $a_j$ o'zidan oldingi barcha hadlardan katta: $i$ toki $a_i = a_j$ bo'lguncha oshadi."
+      },
+      "id": "M10-ML-08-E3",
+      "lesson_id": "M10-ML-08",
+      "key": {
+        "answer": 14
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S16",
+        "M10-L-EX-10.1-05"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "string_matching"
+      ],
+      "prompt": "$P = p_1 \\dots p_m$ andoza $T$ matnda $s$ siljish bilan uchraydi, agar…",
+      "options": [
+        {
+          "text": "$t_{s+1} = p_1, \\dots, t_{s+m} = p_m$",
+          "correct": true
+        },
+        {
+          "text": "$t_s = p_1, \\dots, t_{s+m-1} = p_m$"
+        },
+        {
+          "text": "$P$ ning birinchi belgisi $T$ ning $s$-belgisi bilan bir xil"
+        },
+        {
+          "text": "$T$ da $P$ ning barcha belgilari uchrasa"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $s$ — andozadan oldin turgan belgilar soni, $s = 0$ — matn boshidan.",
+        "incorrect": "S23 dagi tipik xato: siljishni 1 dan sanash. $s$ siljishda andoza $(s + 1)$-belgidan boshlanadi."
+      },
+      "id": "M10-ML-09-E1",
+      "lesson_id": "M10-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S17",
+        "M10-S18",
+        "M10-L-10.1.4",
+        "M10-L-FIG-10.1.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "naive_matcher"
+      ],
+      "prompt": "$P = \\mathtt{ana}$ andoza $T = \\mathtt{bananas}$ matnda qaysi siljishlar bilan uchraydi?",
+      "options": [
+        {
+          "text": "$s = 1$ va $s = 3$",
+          "value": [
+            1,
+            3
+          ],
+          "correct": true
+        },
+        {
+          "text": "faqat $s = 1$",
+          "value": [
+            1
+          ]
+        },
+        {
+          "text": "$s = 2$ va $s = 4$",
+          "value": [
+            2,
+            4
+          ]
+        },
+        {
+          "text": "$s = 1, 3, 5$",
+          "value": [
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $t_2 t_3 t_4 = \\mathtt{ana}$ va $t_4 t_5 t_6 = \\mathtt{ana}$; uchrashlar ustma-ust tushishi mumkin.",
+        "incorrect": "Har bir $s = 0, \\dots, n - m$ ni tekshiring; $s$ — oldingi belgilar soni."
+      },
+      "id": "M10-ML-09-E2",
+      "lesson_id": "M10-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S17",
+        "M10-S18",
+        "M10-L-10.1.4",
+        "M10-L-FIG-10.1.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "naive_matcher"
+      ],
+      "prompt": "DNK misoli: $T = \\mathtt{CATCACAGAGA}$ ($n = 11$), $P = \\mathtt{CAG}$ ($m = 3$). 6-Algoritm nechta $s$ siljishni tekshiradi?",
+      "answer": 9,
+      "feedback": {
+        "correct": "To'g'ri: $s = 0, 1, \\dots, n - m = 8$ — 9 ta siljish; to'g'risi faqat $s = 5$.",
+        "incorrect": "for $s := 0$ to $n - m$: bu $n - m + 1$ ta qiymat."
+      },
+      "id": "M10-ML-09-E3",
+      "lesson_id": "M10-ML-09",
+      "key": {
+        "answer": 9
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S17",
+        "M10-S18",
+        "M10-L-10.1.4",
+        "M10-L-FIG-10.1.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "greedy"
+      ],
+      "prompt": "Qaysi algoritm „ochko'z” deb ataladi?",
+      "options": [
+        {
+          "text": "har qadamda shu lahzada eng yaxshi ko'ringan tanlovni qiladigan algoritm",
+          "correct": true
+        },
+        {
+          "text": "har doim optimal yechim beradigan algoritm"
+        },
+        {
+          "text": "barcha mumkin bo'lgan yechimlarni ko'rib chiqadigan algoritm"
+        },
+        {
+          "text": "eng ko'p xotira ishlatadigan algoritm"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: algoritm optimal yechim bersa ham, bermasa ham „ochko'z” deyiladi.",
+        "incorrect": "Hamma variantni ko'rish — to'la tanlash (brute force); ochko'z — faqat lokal eng yaxshi tanlov."
+      },
+      "id": "M10-ML-10-E1",
+      "lesson_id": "M10-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S19",
+        "M10-L-10.1.5",
+        "M10-L-EX-10.1-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "cashier"
+      ],
+      "prompt": "Mustaqil ish (S45): 25, 10, 5, 1 sentlik tangalar bilan kassir algoritmi 99 sent qaytimni nechta tanga bilan beradi?",
+      "answer": 9,
+      "feedback": {
+        "correct": "To'g'ri: $99 = 3 \\cdot 25 + 2 \\cdot 10 + 0 \\cdot 5 + 4 \\cdot 1$ — 9 ta tanga.",
+        "incorrect": "Har qadamda qoldiqdan oshmaydigan eng katta tangani oling: avval 25 likdan iloji boricha ko'p."
+      },
+      "id": "M10-ML-10-E2",
+      "lesson_id": "M10-ML-10",
+      "key": {
+        "answer": 9
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S19",
+        "M10-L-10.1.5",
+        "M10-L-EX-10.1-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "cashier"
+      ],
+      "prompt": "Kassir algoritmi 48 sentni (25, 10, 5, 1) qanday beradi? $(d_1, d_2, d_3, d_4)$ — 25, 10, 5, 1 liklar soni.",
+      "options": [
+        {
+          "text": "$(1, 2, 0, 3)$",
+          "value": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "correct": true
+        },
+        {
+          "text": "$(1, 2, 1, 0)$",
+          "value": [
+            1,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "text": "$(0, 4, 1, 3)$",
+          "value": [
+            0,
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "text": "$(1, 1, 2, 3)$",
+          "value": [
+            1,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $48 - 25 = 23$, $23 - 10 - 10 = 3$, 5 lik sig'maydi, $3 = 1 + 1 + 1$: 6 ta tanga.",
+        "incorrect": "Yig'indi 48 bo'lishi yetarli emas — algoritm har qadamda eng katta tangani oladi ($(1, 2, 1, 0)$ yig'indisi 50)."
+      },
+      "id": "M10-ML-10-E3",
+      "lesson_id": "M10-ML-10",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S19",
+        "M10-L-10.1.5",
+        "M10-L-EX-10.1-06"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "greedy_optimality"
+      ],
+      "prompt": "Lemma 1: 25, 10, 5, 1 bilan eng kam tangali qaytimda o'nlik, beshlik va bir sentliklar jami ko'pi bilan necha sent bo'ladi?",
+      "answer": 24,
+      "feedback": {
+        "correct": "To'g'ri: ko'pi bilan 2 ta 10 lik, 4 ta 1 lik va 2 ta 10 lik bilan 5 lik birga emas — $10 + 10 + 4 = 24$.",
+        "incorrect": "Uch 10 lik $= 25 + 5$, ikki 5 lik $= 10$, besh 1 lik $= 5$, $10 + 10 + 5 = 25$ — bular almashtiriladi."
+      },
+      "id": "M10-ML-11-E1",
+      "lesson_id": "M10-ML-11",
+      "key": {
+        "answer": 24
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S20",
+        "M10-L-EX-10.1-07"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "scheduling"
+      ],
+      "prompt": "Ma'ruzalar: A 9–11, B 10–13, C 11–12, D 12–15, E 13–14 (bir ma'ruza boshqasi tugaganda boshlanishi mumkin). „Eng erta tugaydigan” ochko'z mezon qaysilarini tanlaydi?",
+      "options": [
+        {
+          "text": "A, C, E",
+          "value": [
+            "A",
+            "C",
+            "E"
+          ],
+          "correct": true
+        },
+        {
+          "text": "A, C, D",
+          "value": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "text": "A, D",
+          "value": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "text": "B, E",
+          "value": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: A (11 da tugaydi), C (12), keyin E (14); D E bilan ustma-ust. 3 ta — maksimum.",
+        "incorrect": "Tugash vaqti bo'yicha tartiblang: A 11, C 12, B 13, E 14, D 15 — va mos kelganini oling."
+      },
+      "id": "M10-ML-11-E2",
+      "lesson_id": "M10-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S20",
+        "M10-L-EX-10.1-07"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "greedy_optimality",
+        "cashier"
+      ],
+      "prompt": "Talaba: „Kassir algoritmi har qanday nominallarda eng kam tanga beradi.” 4, 3, 1 birlikli tangalar uchun qaysi summa kontrmisol bo'ladi?",
+      "options": [
+        {
+          "text": "6",
+          "n": 6,
+          "correct": true
+        },
+        {
+          "text": "5",
+          "n": 5
+        },
+        {
+          "text": "7",
+          "n": 7
+        },
+        {
+          "text": "8",
+          "n": 8
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ochko'z $6 = 4 + 1 + 1$ (3 ta), optimal $6 = 3 + 3$ (2 ta). Teorema 1 faqat 25, 10, 5, 1 uchun.",
+        "incorrect": "Har bir summa uchun ochko'z va eng kam tangalarni solishtiring: $5 = 4 + 1$, $7 = 4 + 3$, $8 = 4 + 4$ — optimal."
+      },
+      "id": "M10-ML-11-E3",
+      "lesson_id": "M10-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S20",
+        "M10-L-EX-10.1-07"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "halting_problem"
+      ],
+      "prompt": "To'xtash muammosi nimani so'raydi?",
+      "options": [
+        {
+          "text": "ixtiyoriy $P$ dastur va $I$ kiritish uchun „$P$ kiritish $I$ da qachondir to'xtaydimi?” ga javob beradigan algoritm bormi",
+          "correct": true
+        },
+        {
+          "text": "berilgan dastur necha soniyada to'xtashini topish"
+        },
+        {
+          "text": "kompyuterni qanday qilib to'xtatish"
+        },
+        {
+          "text": "dasturdagi barcha sintaktik xatolarni topish"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: savol — umumiy $H(P, I)$ protsedura mavjudmi; Tyuring (1936) — yo'q.",
+        "incorrect": "Gap aniq bir dastur haqida emas, barcha dastur va kiritishlar uchun ishlaydigan bitta algoritm haqida."
+      },
+      "id": "M10-ML-12-E1",
+      "lesson_id": "M10-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S21",
+        "M10-L-FIG-10.1.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "halting_problem",
+        "contradiction_proof"
+      ],
+      "prompt": "To'xtash muammosi yechimsizligi isbotining qadamlarini tartiblang (S21).",
+      "steps": [
+        {
+          "text": "Faraz: barcha $P$, $I$ uchun javob beradigan $H(P, I)$ mavjud"
+        },
+        {
+          "text": "$K(P)$ ni quramiz: $H(P, P)$ = „to'xtaydi” bo'lsa, cheksiz aylanadi; aks holda to'xtaydi"
+        },
+        {
+          "text": "$K$ ga o'zini kiritamiz: $K(K)$ ni qaraymiz"
+        },
+        {
+          "text": "$K(K)$ to'xtasa ham, aylansa ham ziddiyat kelib chiqadi"
+        },
+        {
+          "text": "Demak, bunday $H$ mavjud emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu — ziddiyat orqali isbot (7-mavzu) va „o'z-o'ziga qo'llash” g'oyasi.",
+        "incorrect": "Avval faraz, so'ng $H$ dan foydalanuvchi $K$, keyin $K(K)$ va ikki holatda ham ziddiyat."
+      },
+      "id": "M10-ML-12-E2",
+      "lesson_id": "M10-ML-12",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S21",
+        "M10-L-FIG-10.1.3"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "halting_problem"
+      ],
+      "prompt": "Teoremadan amaliy xulosa qaysi?",
+      "options": [
+        {
+          "text": "istalgan dasturda cheksiz tsikl borligini har doim aniqlaydigan umumiy tekshiruvchi dastur yozib bo'lmaydi",
+          "correct": true
+        },
+        {
+          "text": "hech bir dasturning to'xtashini aniqlab bo'lmaydi"
+        },
+        {
+          "text": "kompyuterlar faqat chekli tsikllarni bajara oladi"
+        },
+        {
+          "text": "yetarlicha tez kompyuterda to'xtash muammosi yechiladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: alohida dasturlar uchun javob topish mumkin, lekin barcha holatlar uchun bitta algoritm yo'q.",
+        "incorrect": "Teorema „umumiy algoritm yo'q” deydi; aniq bir sodda dastur uchun javobni ko'pincha bilamiz. Tezlik bu yerda yordam bermaydi."
+      },
+      "id": "M10-ML-12-E3",
+      "lesson_id": "M10-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S21",
+        "M10-L-FIG-10.1.3"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "growth_motivation"
+      ],
+      "prompt": "S25: $A$ algoritm $100n^2 + 17n + 4$ ta, $B$ algoritm $n^3$ ta amal bajaradi. $n = 10$ da qaysi biri kam amal bajaradi?",
+      "options": [
+        {
+          "text": "$B$ (1000 ga qarshi 10 174)",
+          "correct": true
+        },
+        {
+          "text": "$A$"
+        },
+        {
+          "text": "ikkalasi teng"
+        },
+        {
+          "text": "aniqlab bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kichik $n$ da $B$ yutadi, lekin $n > 100$ dan boshlab $A$ ancha kam amal bajaradi.",
+        "incorrect": "$100 \\cdot 10^2 + 17 \\cdot 10 + 4 = 10\\,174$, $10^3 = 1000$."
+      },
+      "id": "M10-ML-14-E1",
+      "lesson_id": "M10-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S24",
+        "M10-S25",
+        "M10-L-10.2",
+        "M10-L-10.2.1"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "growth_motivation"
+      ],
+      "prompt": "S25 jadvali: $n = 100$ da $A$ algoritm nechta amal bajaradi ($100n^2 + 17n + 4$)?",
+      "answer": 1001704,
+      "feedback": {
+        "correct": "To'g'ri: $1\\,000\\,000 + 1700 + 4 = 1\\,001\\,704$ — bu $B$ ning $10^6$ siga deyarli teng; keyin $A$ o'zib ketadi.",
+        "incorrect": "$100 \\cdot 10\\,000 = 1\\,000\\,000$, so'ng $17 \\cdot 100$ va $4$ ni qo'shing."
+      },
+      "id": "M10-ML-14-E2",
+      "lesson_id": "M10-ML-14",
+      "key": {
+        "answer": 1001704
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S24",
+        "M10-S25",
+        "M10-L-10.2",
+        "M10-L-10.2.1"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "growth_motivation"
+      ],
+      "prompt": "Kompyuterni million marta tezrog'iga almashtirsak, $n^3$ amalli algoritm bilan nima o'zgaradi?",
+      "options": [
+        {
+          "text": "vaqt o'zgarmas songa ($10^6$ ga) bo'linadi, lekin o'sish turi $n^3$ qoladi",
+          "correct": true
+        },
+        {
+          "text": "algoritm $n^2$ amalli bo'lib qoladi"
+        },
+        {
+          "text": "katta $n$ da u $100n^2 + 17n + 4$ amalli algoritmdan tezroq bo'ladi"
+        },
+        {
+          "text": "hech narsa o'zgarmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: apparat o'zgarmas ko'paytuvchini o'zgartiradi; katta $n$ da $n^2$ baribir $n^3$ dan sekin o'sadi.",
+        "incorrect": "Tezlik har bir amalni tezlashtiradi, amallar soni (funksiya) esa o'sha-o'sha."
+      },
+      "id": "M10-ML-14-E3",
+      "lesson_id": "M10-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S24",
+        "M10-S25",
+        "M10-L-10.2",
+        "M10-L-10.2.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "big_o",
+        "witnesses"
+      ],
+      "prompt": "Ta'rifdagi $C$ va $k$ o'zgarmaslar nima deb ataladi va nechta juftini topish kerak?",
+      "options": [
+        {
+          "text": "guvohlar; bitta juft kifoya (keyin cheksiz ko'p juft bor)",
+          "correct": true
+        },
+        {
+          "text": "guvohlar; barcha juftlarni topish kerak"
+        },
+        {
+          "text": "koeffitsiyentlar; eng kichik juftni topish shart"
+        },
+        {
+          "text": "chegaralar; $C = k$ bo'lishi kerak"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $C, k$ guvoh bo'lsa, $C' > C$, $k' > k$ ham guvoh.",
+        "incorrect": "Ta'rif „shunday $C$ va $k$ mavjud bo'lsaki…” deydi — bitta juft yetarli."
+      },
+      "id": "M10-ML-15-E1",
+      "lesson_id": "M10-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S26",
+        "M10-L-10.2.2",
+        "M10-L-DEF-10.2-01",
+        "M10-L-FIG-10.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "big_o",
+        "witnesses"
+      ],
+      "prompt": "$f(x) = 5x + 3$, $g(x) = x$. $C = 6$, $k = 3$ — $f(x) = O(g(x))$ uchun guvohlar (ya'ni $x > 3$ da $5x + 3 \\le 6x$).",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $5x + 3 \\le 6x \\iff x \\ge 3$; demak $x > 3$ da bajariladi.",
+        "incorrect": "Tengsizlikni yeching: $5x + 3 \\le 6x \\iff 3 \\le x$."
+      },
+      "id": "M10-ML-15-E2",
+      "lesson_id": "M10-ML-15",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S26",
+        "M10-L-10.2.2",
+        "M10-L-DEF-10.2-01",
+        "M10-L-FIG-10.2.2"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "big_o"
+      ],
+      "prompt": "Talaba: „$x^2 = O(x^3)$ va $x^2 = O(x^2)$, demak $O(x^3) = O(x^2)$.” Xato qayerda?",
+      "options": [
+        {
+          "text": "„=” bu yerda tenglik emas: $x^2 \\in O(x^3)$ va $x^2 \\in O(x^2)$ dan to'plamlar tengligi kelib chiqmaydi",
+          "correct": true
+        },
+        {
+          "text": "$x^2$ funksiya $O(x^3)$ emas"
+        },
+        {
+          "text": "$x^2$ funksiya $O(x^2)$ emas"
+        },
+        {
+          "text": "xato yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $O(g(x))$ — funksiyalar to'plami; $x^3 \\in O(x^3)$, lekin $x^3 \\notin O(x^2)$.",
+        "incorrect": "Eslatmani o'qing: $f(x) = O(g(x))$ — „$f$ to'plamga tegishli” degani, haqiqiy tenglik emas."
+      },
+      "id": "M10-ML-15-E3",
+      "lesson_id": "M10-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S26",
+        "M10-L-10.2.2",
+        "M10-L-DEF-10.2-01",
+        "M10-L-FIG-10.2.2"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "witnesses"
+      ],
+      "prompt": "9-mashqdagi $f(x) = x^2 + 4x + 17$ va $g(x) = x^2$. Qaysi juftliklar $f(x) = O(x^2)$ ning guvohlari? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$C = 22$, $k = 1$",
+          "C": 22,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C = 1$, $k = 1$",
+          "C": 1,
+          "k": 1
+        },
+        {
+          "text": "$C = 2$, $k = 17$",
+          "C": 2,
+          "k": 17,
+          "correct": true
+        },
+        {
+          "text": "$C = 3$, $k = 0$",
+          "C": 3,
+          "k": 0
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x > 1$ da $4x \\le 4x^2$, $17 \\le 17x^2$ — $22x^2$; $x > 17$ da $4x + 17 \\le x^2$. $C = 1$ hech qachon yaramaydi, $C = 3$ esa $x \\approx 1$ da buziladi.",
+        "incorrect": "Har bir juftni tekshiring: $x > k$ dagi BARCHA $x$ da $x^2 + 4x + 17 \\le Cx^2$ bo'lishi kerak (vidjetda sinab ko'ring)."
+      },
+      "id": "M10-ML-16-E1",
+      "lesson_id": "M10-ML-16",
+      "key": {
+        "correct": [
+          0,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S27",
+        "M10-S28",
+        "M10-L-EX-10.2-01",
+        "M10-L-FIG-10.2.1",
+        "M10-L-EX-10.2-02",
+        "M10-L-EX-10.2-03",
+        "M10-L-EX-10.2-04"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "not_big_o"
+      ],
+      "prompt": "3-misol: „$n > k$ da $n^2 \\le Cn$” farazi ziddiyatga olib keladi. Qaysi $n$ ziddiyatni ko'rsatadi?",
+      "options": [
+        {
+          "text": "$n = \\max(k, C) + 1$",
+          "correct": true
+        },
+        {
+          "text": "$n = k$"
+        },
+        {
+          "text": "$n = 1$"
+        },
+        {
+          "text": "$n = C - 1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu $n$ uchun $n > k$, lekin $n \\le C$ buziladi.",
+        "incorrect": "Bizga ham $n > k$ (faraz ishlaydigan soha), ham $n > C$ kerak."
+      },
+      "id": "M10-ML-16-E2",
+      "lesson_id": "M10-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S27",
+        "M10-S28",
+        "M10-L-EX-10.2-01",
+        "M10-L-FIG-10.2.1",
+        "M10-L-EX-10.2-02",
+        "M10-L-EX-10.2-03",
+        "M10-L-EX-10.2-04"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "big_o_history"
+      ],
+      "prompt": "S28: katta-$O$ belgisini birinchi bo'lib kim va qachon kiritgan?",
+      "options": [
+        {
+          "text": "Paul Bachmann, 1892-yil, „Analytische Zahlentheorie”",
+          "correct": true
+        },
+        {
+          "text": "Edmund Landau, 1936-yil"
+        },
+        {
+          "text": "Donald Knuth, 1968-yil"
+        },
+        {
+          "text": "al-Xorazmiy, IX asr"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: Landau uni butun ijodida qo'llagani uchun „Landau belgisi”; Knuth informatikada ommalashtirgan va $\\Omega$, $\\Theta$ ni kiritgan.",
+        "incorrect": "Belgi sonlar nazariyasidan chiqqan — Bachmann kitobidan."
+      },
+      "id": "M10-ML-16-E3",
+      "lesson_id": "M10-ML-16",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S27",
+        "M10-S28",
+        "M10-L-EX-10.2-01",
+        "M10-L-FIG-10.2.1",
+        "M10-L-EX-10.2-02",
+        "M10-L-EX-10.2-03",
+        "M10-L-EX-10.2-04"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "polynomial_big_o"
+      ],
+      "prompt": "1-teorema bo'yicha $f(x) = a_n x^n + \\dots + a_0$ uchun qaysi guvohlar olinadi?",
+      "options": [
+        {
+          "text": "$C = |a_n| + |a_{n-1}| + \\dots + |a_0|$, $k = 1$",
+          "correct": true
+        },
+        {
+          "text": "$C = |a_n|$, $k = 1$"
+        },
+        {
+          "text": "$C = a_n + \\dots + a_0$ (modulsiz), $k = 0$"
+        },
+        {
+          "text": "$C = n$, $k = n$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x > 1$ da $|a_i| x^i \\le |a_i| x^n$, uchburchak tengsizligi bilan qo'shamiz.",
+        "incorrect": "Faqat bosh koeffitsiyent yetmaydi: boshqa hadlar ham $x^n$ bilan baholanadi."
+      },
+      "id": "M10-ML-17-E1",
+      "lesson_id": "M10-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S29",
+        "M10-L-10.2.3",
+        "M10-L-EX-10.2-05",
+        "M10-L-EX-10.2-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "polynomial_big_o"
+      ],
+      "prompt": "3-mashq (S45): $x^4 + 9x^3 + 4x + 7$ funksiya $O(x^4)$. 1-teorema usulida $k = 1$ bo'lganda $C$ guvoh nechaga teng?",
+      "answer": 21,
+      "feedback": {
+        "correct": "To'g'ri: $x > 1$ da $x^4 + 9x^3 + 4x + 7 \\le (1 + 9 + 4 + 7)x^4 = 21x^4$.",
+        "incorrect": "Koeffitsiyentlar modullarini qo'shing (yo'q hadning koeffitsiyenti 0)."
+      },
+      "id": "M10-ML-17-E2",
+      "lesson_id": "M10-ML-17",
+      "key": {
+        "answer": 21
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S29",
+        "M10-L-10.2.3",
+        "M10-L-EX-10.2-05",
+        "M10-L-EX-10.2-06"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "sum_factorial_bounds"
+      ],
+      "prompt": "Talaba: „$1 + 2 + \\dots + n$ dagi har bir had $n$ dan oshmaydi, demak yig'indi $O(n)$.” Bu to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: hadlar soni ham $n$ ta — $n + n + \\dots + n = n^2$, ya'ni $O(n^2)$; yig'indi $n(n + 1)/2$ va u $O(n)$ emas.",
+        "incorrect": "5-misol: $1 + \\dots + n \\le n \\cdot n = n^2$. „Har bir had $\\le n$” ni hadlar soniga ko'paytirish kerak."
+      },
+      "id": "M10-ML-17-E3",
+      "lesson_id": "M10-ML-17",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S29",
+        "M10-L-10.2.3",
+        "M10-L-EX-10.2-05",
+        "M10-L-EX-10.2-06"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "log_exp_growth"
+      ],
+      "prompt": "$\\log_{10} n$ funksiya $O(n)$.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $\\log_{10} n = \\log n / \\log 10 < n / \\log 10$; guvohlar $C = 1/\\log 10$, $k = 1$.",
+        "incorrect": "Asosni almashtirish formulasi: har qanday $b > 1$ uchun $\\log_b n$ — $\\log n$ ning o'zgarmas karralisi."
+      },
+      "id": "M10-ML-18-E1",
+      "lesson_id": "M10-ML-18",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S30",
+        "M10-L-EX-10.2-07",
+        "M10-L-FIG-10.2.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "multi",
+      "requires": [
+        "log_exp_growth"
+      ],
+      "prompt": "Qaysi tasdiqlar to'g'ri? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$n$ funksiya $O(2^n)$",
+          "f": "n",
+          "g": "2^n",
+          "rel": "O",
+          "correct": true
+        },
+        {
+          "text": "$2^n$ funksiya $O(n^{10})$",
+          "f": "2^n",
+          "g": "n^10",
+          "rel": "O"
+        },
+        {
+          "text": "$\\log n$ funksiya $O(\\sqrt n)$",
+          "f": "log n",
+          "g": "sqrt(n)",
+          "rel": "O",
+          "correct": true
+        },
+        {
+          "text": "$n^2$ funksiya $O(n \\log n)$",
+          "f": "n^2",
+          "g": "n log n",
+          "rel": "O"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ko'rsatkichli funksiya har qanday darajadan tez, logarifm har qanday musbat darajadan sekin o'sadi.",
+        "incorrect": "S30 qatoriga qarang: $\\log n \\prec n \\prec n \\log n \\prec n^2 \\prec 2^n$; chapdagisi o'ngdagisining katta-$O$ si, teskarisi emas."
+      },
+      "id": "M10-ML-18-E2",
+      "lesson_id": "M10-ML-18",
+      "key": {
+        "correct": [
+          0,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S30",
+        "M10-L-EX-10.2-07",
+        "M10-L-FIG-10.2.3"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "log_exp_growth"
+      ],
+      "prompt": "S30 grafigida $n!$ va $2^n$ chiziqlari kesishadi. $n! > 2^n$ bajariladigan eng kichik musbat butun $n$ ni toping.",
+      "answer": 4,
+      "feedback": {
+        "correct": "To'g'ri: $3! = 6 < 8$, $4! = 24 > 16$ — va bundan keyin $n!$ har doim oldinda (7-mavzu, induksiya).",
+        "incorrect": "Kichik $n$ larni sinang: $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$ va $2^n$: 2, 4, 8, 16."
+      },
+      "id": "M10-ML-18-E3",
+      "lesson_id": "M10-ML-18",
+      "key": {
+        "answer": 4
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S30",
+        "M10-L-EX-10.2-07",
+        "M10-L-FIG-10.2.3"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "growth_hierarchy"
+      ],
+      "prompt": "$(\\log n)^5$ funksiya $O(\\sqrt n)$ (kichik $n$ larda $(\\log n)^5$ katta bo'lsa ham).",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: logarifmning har qanday musbat darajasi $n$ ning har qanday musbat darajasidan sekin o'sadi — faqat $k$ katta bo'ladi.",
+        "incorrect": "Katta-$O$ — „yetarlicha katta $x$ larda” degan tasdiq; kichik $n$ dagi qiymatlar hal qilmaydi."
+      },
+      "id": "M10-ML-19-E1",
+      "lesson_id": "M10-ML-19",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S31",
+        "M10-L-EX-10.2-08"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "order_steps",
+      "requires": [
+        "growth_hierarchy"
+      ],
+      "prompt": "21-mashq (S45): funksiyalarni har biri keyingisining katta-$O$ si bo'ladigan qilib tartiblang (eng sekin o'suvchidan boshlang).",
+      "steps": [
+        {
+          "text": "$1000 \\log n$",
+          "growth": "1000 log n"
+        },
+        {
+          "text": "$\\sqrt n$",
+          "growth": "sqrt(n)"
+        },
+        {
+          "text": "$n \\log n$",
+          "growth": "n log n"
+        },
+        {
+          "text": "$n^2 / 1\\,000\\,000$",
+          "growth": "n^2/1000000"
+        },
+        {
+          "text": "$2^n$",
+          "growth": "2^n"
+        },
+        {
+          "text": "$3^n$",
+          "growth": "3^n"
+        },
+        {
+          "text": "$2n!$",
+          "growth": "2 n!"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: o'zgarmas ko'paytuvchilar (1000, $10^{-6}$, 2) tartibga ta'sir qilmaydi; $2^n \\prec 3^n$, chunki asos kichik.",
+        "incorrect": "Avval o'zgarmas ko'paytuvchilarni tashlang, so'ng S31 qoidalari: logarifm ≺ daraja ≺ ko'rsatkichli ≺ faktorial."
+      },
+      "id": "M10-ML-19-E2",
+      "lesson_id": "M10-ML-19",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S31",
+        "M10-L-EX-10.2-08"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "growth_hierarchy"
+      ],
+      "prompt": "Talaba: „$n = 10$ da $(1{,}1)^n \\approx 2{,}6$, $n^2 = 100$. Demak $(1{,}1)^n = O(n^2)$.” Xato qayerda?",
+      "options": [
+        {
+          "text": "katta-$O$ katta $n$ lar haqida: $(1{,}1)^n$ oxir-oqibat har qanday ko'phaddan o'zib ketadi, shuning uchun $O(n^2)$ emas",
+          "correct": true
+        },
+        {
+          "text": "xato yo'q"
+        },
+        {
+          "text": "$(1{,}1)^n$ funksiya $O(1)$"
+        },
+        {
+          "text": "$n^2$ funksiya $O((1{,}1)^n)$ emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: S31 — „$(1{,}1)^n$ kichik $n$ larda juda sekin, lekin har qanday ko'phaddan oxir-oqibat o'zib ketadi”.",
+        "incorrect": "Bitta qiymatni solishtirish o'sishni ko'rsatmaydi; $n^d = O(b^n)$, teskarisi emas ($b > 1$)."
+      },
+      "id": "M10-ML-19-E3",
+      "lesson_id": "M10-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S31",
+        "M10-L-EX-10.2-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "sum_rule"
+      ],
+      "prompt": "S32: dastur ketma-ket ikki bo'lakdan iborat: $O(n)$ ishlaydigan for tsikli, so'ng $O(n \\log n)$ saralash. Butun dastur bahosi?",
+      "options": [
+        {
+          "text": "$O(n \\log n)$ — yig'indida kattasi qoladi",
+          "correct": true
+        },
+        {
+          "text": "$O(n^2 \\log n)$"
+        },
+        {
+          "text": "$O(n + \\log n)$"
+        },
+        {
+          "text": "$O(n)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 2-teorema — $O(\\max(n, n \\log n)) = O(n \\log n)$.",
+        "incorrect": "Ketma-ket bo'laklar qo'shiladi, ko'paytirilmaydi; yig'indida tezroq o'suvchisi qoladi."
+      },
+      "id": "M10-ML-20-E1",
+      "lesson_id": "M10-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S32",
+        "M10-L-10.2.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "product_rule"
+      ],
+      "prompt": "Tashqi tsikl $n$ marta bajariladi, har safar ichida binar qidiruv ($O(\\log n)$) chaqiriladi. Baho?",
+      "options": [
+        {
+          "text": "$O(n \\log n)$",
+          "correct": true
+        },
+        {
+          "text": "$O(n + \\log n)$"
+        },
+        {
+          "text": "$O(\\log n)$"
+        },
+        {
+          "text": "$O(n^2)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ichma-ich tsikllar — ko'paytma, 3-teorema: $O(n) \\cdot O(\\log n) = O(n \\log n)$.",
+        "incorrect": "Ichki ish har bir tashqi qadamda takrorlanadi — baholar ko'paytiriladi."
+      },
+      "id": "M10-ML-20-E2",
+      "lesson_id": "M10-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S32",
+        "M10-L-10.2.4"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "sum_rule",
+        "product_rule"
+      ],
+      "prompt": "$f(n) = 4n^3 + n^2 \\log n$ uchun eng yaxshi (eng sekin o'suvchi sodda) baho qaysi?",
+      "options": [
+        {
+          "text": "$O(n^3)$",
+          "f": "4n^3 + n^2 log n",
+          "g": "n^3",
+          "rel": "Theta",
+          "correct": true
+        },
+        {
+          "text": "$O(n^2 \\log n)$",
+          "f": "4n^3 + n^2 log n",
+          "g": "n^2 log n",
+          "rel": "Theta"
+        },
+        {
+          "text": "$O(n^3 \\log n)$",
+          "f": "4n^3 + n^2 log n",
+          "g": "n^3 log n",
+          "rel": "Theta"
+        },
+        {
+          "text": "$O(n^5 \\log n)$",
+          "f": "4n^3 + n^2 log n",
+          "g": "n^5 log n",
+          "rel": "Theta"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n^2 \\log n = O(n^3)$ ($\\log n \\le n$), yig'indida kattasi — $n^3$. $O(n^3 \\log n)$ ham rost, lekin aniq emas.",
+        "incorrect": "Har bir qo'shiluvchini baholang va kattasini oling; ortiqcha $\\log n$ ko'paytuvchi bahoni yomonlashtiradi."
+      },
+      "id": "M10-ML-20-E3",
+      "lesson_id": "M10-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S32",
+        "M10-L-10.2.4"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "combined_estimates"
+      ],
+      "prompt": "9-misolda $3n \\log(n!)$ ning bahosi $O(n) \\cdot O(n \\log n)$ dan olinadi. Bu qaysi teorema?",
+      "options": [
+        {
+          "text": "3-teorema (ko'paytma)",
+          "correct": true
+        },
+        {
+          "text": "2-teorema (yig'indi)"
+        },
+        {
+          "text": "1-teorema (ko'phad)"
+        },
+        {
+          "text": "4-teorema (ko'phad tartibi)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikki bahoning ko'paytmasi — $O(n^2 \\log n)$.",
+        "incorrect": "Ifodada ko'paytuvchilar ($3n$ va $\\log n!$) ko'paytirilmoqda."
+      },
+      "id": "M10-ML-21-E1",
+      "lesson_id": "M10-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S33",
+        "M10-L-EX-10.2-09",
+        "M10-L-EX-10.2-10"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "combined_estimates"
+      ],
+      "prompt": "$f(n) = (n^2 + 8)(n + 1) + n \\log(n!)$ uchun eng yaxshi katta-$O$ baho qaysi?",
+      "options": [
+        {
+          "text": "$O(n^3)$",
+          "f": "(n^2 + 8)(n + 1) + n log(n!)",
+          "g": "n^3",
+          "rel": "Theta",
+          "correct": true
+        },
+        {
+          "text": "$O(n^2 \\log n)$",
+          "f": "(n^2 + 8)(n + 1) + n log(n!)",
+          "g": "n^2 log n",
+          "rel": "Theta"
+        },
+        {
+          "text": "$O(n^3 \\log n)$",
+          "f": "(n^2 + 8)(n + 1) + n log(n!)",
+          "g": "n^3 log n",
+          "rel": "Theta"
+        },
+        {
+          "text": "$O(n^2)$",
+          "f": "(n^2 + 8)(n + 1) + n log(n!)",
+          "g": "n^2",
+          "rel": "Theta"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(n^2 + 8)(n + 1) = O(n^2) \\cdot O(n) = O(n^3)$; $n \\log n! = O(n) \\cdot O(n \\log n) = O(n^2 \\log n)$; kattasi $n^3$.",
+        "incorrect": "Har bir qo'shiluvchini 3-teorema bilan baholang, so'ng 2-teorema bilan kattasini oling: $n^2 \\log n \\prec n^3$."
+      },
+      "id": "M10-ML-21-E2",
+      "lesson_id": "M10-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S33",
+        "M10-L-EX-10.2-09",
+        "M10-L-EX-10.2-10"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "product_rule"
+      ],
+      "prompt": "Talaba: „$n^2 = O(n^2)$ va $\\log n = O(\\log n)$, demak $n^2 \\log n = O(n^2 + \\log n)$.” Bu to'g'rimi?",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: ko'paytmada baholar ko'paytiriladi — $O(n^2 \\log n)$; $n^2 + \\log n = \\Theta(n^2)$, $n^2 \\log n$ esa undan tez o'sadi.",
+        "incorrect": "3-teorema: $f_1 f_2 = O(g_1 g_2)$. Yig'indini ko'paytmaga ishlatish — tipik xato."
+      },
+      "id": "M10-ML-21-E3",
+      "lesson_id": "M10-ML-21",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S33",
+        "M10-L-EX-10.2-09",
+        "M10-L-EX-10.2-10"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "big_omega"
+      ],
+      "prompt": "$f(x) = \\Omega(g(x))$ nimani bildiradi?",
+      "options": [
+        {
+          "text": "yetarlicha katta $x$ larda $|f(x)| \\ge C|g(x)|$: $f$ $g$ dan sekin o'smaydi (quyi chegara)",
+          "correct": true
+        },
+        {
+          "text": "$f$ funksiya $O(g)$ emas"
+        },
+        {
+          "text": "$|f(x)| \\le C|g(x)|$ barcha $x$ larda"
+        },
+        {
+          "text": "$f$ va $g$ teng"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\Omega$ — quyi chegara; $\\Omega$ ni „$O$ emas” deb tushunish tipik xato.",
+        "incorrect": "2-ta'rifda tengsizlik belgisi teskari: $|f(x)| \\ge C|g(x)|$, $x > k$."
+      },
+      "id": "M10-ML-23-E1",
+      "lesson_id": "M10-ML-23",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S36",
+        "M10-S37",
+        "M10-L-10.2.5",
+        "M10-L-DEF-10.2-02",
+        "M10-L-EX-10.2-11"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "big_omega"
+      ],
+      "prompt": "$f(x) = 4x^2 - 3x + 1$ funksiya $\\Omega(x^2)$. Qaysi juftliklar guvoh bo'ladi ($x > k$ da $f(x) \\ge Cx^2$)? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$C = 4$, $k = 1$",
+          "C": 4,
+          "k": 1
+        },
+        {
+          "text": "$C = 1$, $k = 1$",
+          "C": 1,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C = 3$, $k = 1$",
+          "C": 3,
+          "k": 1
+        },
+        {
+          "text": "$C = 3$, $k = 3$",
+          "C": 3,
+          "k": 3,
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $C = 1$: $3x^2 - 3x + 1 > 0$ har doim; $C = 3$: $x^2 - 3x + 1 \\ge 0 \\iff x \\ge 2{,}62\\ldots$, shuning uchun $k = 3$ kerak; $C = 4$ hech qachon ($-3x + 1 < 0$).",
+        "incorrect": "$f(x) - Cx^2 \\ge 0$ ni har bir $C$ uchun yeching; bosh koeffitsiyent 4 bo'lsa ham, $C = 4$ manfiy had tufayli yaramaydi."
+      },
+      "id": "M10-ML-23-E2",
+      "lesson_id": "M10-ML-23",
+      "key": {
+        "correct": [
+          1,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S36",
+        "M10-S37",
+        "M10-L-10.2.5",
+        "M10-L-DEF-10.2-02",
+        "M10-L-EX-10.2-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "big_omega"
+      ],
+      "prompt": "11-misoldan: $x^3$ funksiya $O(8x^3 + 5x^2 + 7)$, guvohlar $C = 1/8$, $k = 1$.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $f \\ge 8x^3 \\iff x^3 \\le \\frac18 f$ — $f = \\Omega(g) \\iff g = O(f)$, guvoh $1/C$.",
+        "incorrect": "$|f| \\ge C|g| \\iff |g| \\le (1/C)|f|$: Omega guvohidan katta-$O$ guvohi olinadi."
+      },
+      "id": "M10-ML-23-E3",
+      "lesson_id": "M10-ML-23",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S36",
+        "M10-S37",
+        "M10-L-10.2.5",
+        "M10-L-DEF-10.2-02",
+        "M10-L-EX-10.2-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "big_theta"
+      ],
+      "prompt": "$f(x) = \\Theta(g(x))$ qachon bo'ladi?",
+      "options": [
+        {
+          "text": "$f(x) = O(g(x))$ va $f(x) = \\Omega(g(x))$ bo'lganda",
+          "correct": true
+        },
+        {
+          "text": "faqat $f(x) = O(g(x))$ bo'lganda"
+        },
+        {
+          "text": "$f(x) = g(x)$ bo'lganda"
+        },
+        {
+          "text": "$f(x) = O(g(x))$, lekin $g(x)$ funksiya $O(f(x))$ emas bo'lganda"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bunda $f$ va $g$ bir xil tartibli; teng kuchli sharti — $f = O(g)$ va $g = O(f)$.",
+        "incorrect": "Θ — ham yuqori, ham quyi chegara."
+      },
+      "id": "M10-ML-24-E1",
+      "lesson_id": "M10-ML-24",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S38",
+        "M10-L-DEF-10.2-03",
+        "M10-L-EX-10.2-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "big_theta",
+        "witnesses"
+      ],
+      "prompt": "$f(n) = 2n^2 + 3n = \\Theta(n^2)$. Yuqori chegara $f(n) \\le C_2 n^2$ ($n > 1$) uchun qaysi $C_2$ yaraydi? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$C_2 = 2$",
+          "C": 2,
+          "k": 1
+        },
+        {
+          "text": "$C_2 = 3$",
+          "C": 3,
+          "k": 1
+        },
+        {
+          "text": "$C_2 = 5$",
+          "C": 5,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C_2 = 6$",
+          "C": 6,
+          "k": 1,
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n > 1$ da $3n \\le 3n^2$, shuning uchun $f \\le 5n^2$; $C_2 = 3$ esa $n < 3$ da buziladi. Quyi chegara: $C_1 = 2$.",
+        "incorrect": "$2n^2 + 3n \\le C_2 n^2 \\iff 3n \\le (C_2 - 2)n^2 \\iff n \\ge 3/(C_2 - 2)$ — bu $n > 1$ da bajarilishi kerak."
+      },
+      "id": "M10-ML-24-E2",
+      "lesson_id": "M10-ML-24",
+      "key": {
+        "correct": [
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S38",
+        "M10-L-DEF-10.2-03",
+        "M10-L-EX-10.2-12"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "classify",
+      "requires": [
+        "big_theta"
+      ],
+      "prompt": "Har bir funksiyani tartibi bo'yicha sinflang.",
+      "categories": [
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(n²)"
+      ],
+      "items": [
+        {
+          "text": "$3n + \\log n$",
+          "f": "3n + log n",
+          "answer": "Θ(n)"
+        },
+        {
+          "text": "$n \\log(n^2)$",
+          "f": "n log(n^2)",
+          "answer": "Θ(n log n)"
+        },
+        {
+          "text": "$(n + 1)^2 / 4$",
+          "f": "(n + 1)^2/4",
+          "answer": "Θ(n²)"
+        },
+        {
+          "text": "$n \\log n + 100n$",
+          "f": "n log n + 100n",
+          "answer": "Θ(n log n)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\log(n^2) = 2\\log n$ — o'zgarmas ko'paytuvchi; $100n \\prec n \\log n$; $(n + 1)^2/4$ — ikkinchi darajali ko'phad.",
+        "incorrect": "O'zgarmas ko'paytuvchilarni tashlang va eng tez o'suvchi qo'shiluvchini qoldiring."
+      },
+      "id": "M10-ML-24-E3",
+      "lesson_id": "M10-ML-24",
+      "key": {
+        "answers": [
+          "Θ(n)",
+          "Θ(n log n)",
+          "Θ(n²)",
+          "Θ(n log n)"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S38",
+        "M10-L-DEF-10.2-03",
+        "M10-L-EX-10.2-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "numeric",
+      "requires": [
+        "polynomial_order"
+      ],
+      "prompt": "$f(x) = -2x^7 + 900x^6 + 5$ funksiya $\\Theta(x^d)$. $d$ ni toping.",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: 4-teorema — tartibni bosh had belgilaydi, koeffitsiyentlar va ishoralar emas.",
+        "incorrect": "Eng yuqori darajali hadni toping ($a_n \\ne 0$)."
+      },
+      "id": "M10-ML-25-E1",
+      "lesson_id": "M10-ML-25",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S39",
+        "M10-L-EX-10.2-13",
+        "M10-L-EX-10.2-14"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "polynomial_order",
+        "big_omega"
+      ],
+      "prompt": "25-mashq (S45): $5n^3 - 2n^2 + 7 = \\Theta(n^3)$. Quyi chegara $f(n) \\ge C_1 n^3$ ($n > 1$) uchun qaysi $C_1$ yaraydi? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$C_1 = 3$",
+          "C": 3,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C_1 = 4$",
+          "C": 4,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C_1 = 5$",
+          "C": 5,
+          "k": 1
+        },
+        {
+          "text": "$C_1 = 6$",
+          "C": 6,
+          "k": 1
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $C_1 = 3$: $2n^3 - 2n^2 + 7 > 0$; $C_1 = 4$: $n^3 - 2n^2 + 7 > 0$ (minimumi $n = 4/3$ da musbat); $C_1 = 5$: $7 \\ge 2n^2$ katta $n$ da buziladi. Yuqori: $C_2 = 12$.",
+        "incorrect": "$f(n) - C_1 n^3 \\ge 0$ ni tekshiring; $C_1 = 5$ (bosh koeffitsiyent) manfiy $-2n^2$ tufayli yaramaydi."
+      },
+      "id": "M10-ML-25-E2",
+      "lesson_id": "M10-ML-25",
+      "key": {
+        "correct": [
+          0,
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S39",
+        "M10-L-EX-10.2-13",
+        "M10-L-EX-10.2-14"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "polynomial_order"
+      ],
+      "prompt": "Talaba: „$x^{19} - 18x^4 - 10\\,112$ da manfiy hadlar bor, ular $x^{19}$ ni „yeydi”, shuning uchun tartib $x^4$.” Xato qayerda?",
+      "options": [
+        {
+          "text": "katta $x$ da $x^{19}$ barcha kichik hadlardan ustun: 4-teorema bo'yicha tartib $x^{19}$",
+          "correct": true
+        },
+        {
+          "text": "xato yo'q, tartib $x^4$"
+        },
+        {
+          "text": "tartib $x^{19} - 18x^4$"
+        },
+        {
+          "text": "manfiy qiymatli funksiyaning tartibi bo'lmaydi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (14-misol): $x > k$ da kichik hadlar yig'indisi $\\le \\frac{|a_n|}{2}x^n$, shuning uchun $|f| \\ge \\frac12 x^{19}$.",
+        "incorrect": "4-teorema isbotiga qarang: yetarlicha katta $x$ da $|f(x)| \\ge \\frac{|a_n|}{2}x^n$."
+      },
+      "id": "M10-ML-25-E3",
+      "lesson_id": "M10-ML-25",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S39",
+        "M10-L-EX-10.2-13",
+        "M10-L-EX-10.2-14"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "notation_choice"
+      ],
+      "prompt": "S40 jadvali: qaysi belgi „aniq tartib” ni bildiradi?",
+      "options": [
+        {
+          "text": "$\\Theta$",
+          "correct": true
+        },
+        {
+          "text": "$O$"
+        },
+        {
+          "text": "$\\Omega$"
+        },
+        {
+          "text": "uchalasi ham"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $O$ — yuqori, $\\Omega$ — quyi chegara, $\\Theta$ — ikkalasi, ya'ni aniq tartib.",
+        "incorrect": "Aniq tartib uchun ham yuqori, ham quyi chegara kerak."
+      },
+      "id": "M10-ML-26-E1",
+      "lesson_id": "M10-ML-26",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S40"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "notation_choice"
+      ],
+      "prompt": "Kitobda „pufakchali saralash $O(n^2)$ amal bajaradi” deyilgan. Qaysi xulosa qat'iy to'g'ri?",
+      "options": [
+        {
+          "text": "amallar soni $n^2$ ning biror karralisidan oshmaydi; $O(n^3)$ deyish ham rost bo'lardi",
+          "correct": true
+        },
+        {
+          "text": "amallar soni aniq $n^2$"
+        },
+        {
+          "text": "amallar soni kamida $n^2$"
+        },
+        {
+          "text": "algoritm $O(n)$ emasligi isbotlangan"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $O$ faqat yuqori chegara. Aniq tartibni aytish uchun $\\Theta(n^2)$ yoziladi (taqqoslashlar $n(n - 1)/2$).",
+        "incorrect": "Knuth eslatmasi: ko'pchilik $O$ ni $\\Theta$ ma'nosida ishlatadi, lekin ta'rif bo'yicha $O$ — faqat yuqoridan baho."
+      },
+      "id": "M10-ML-26-E2",
+      "lesson_id": "M10-ML-26",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S40"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "classify",
+      "requires": [
+        "notation_choice"
+      ],
+      "prompt": "$f(n) = 3n^2 + n$. Har bir tasdiq rostmi?",
+      "categories": [
+        "rost",
+        "yolg'on"
+      ],
+      "items": [
+        {
+          "text": "$f(n) = O(n^3)$",
+          "f": "3n^2 + n",
+          "g": "n^3",
+          "rel": "O",
+          "answer": "rost"
+        },
+        {
+          "text": "$f(n) = \\Theta(n^3)$",
+          "f": "3n^2 + n",
+          "g": "n^3",
+          "rel": "Theta",
+          "answer": "yolg'on"
+        },
+        {
+          "text": "$f(n) = \\Omega(n)$",
+          "f": "3n^2 + n",
+          "g": "n",
+          "rel": "Omega",
+          "answer": "rost"
+        },
+        {
+          "text": "$f(n) = \\Theta(n^2)$",
+          "f": "3n^2 + n",
+          "g": "n^2",
+          "rel": "Theta",
+          "answer": "rost"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $O(n^3)$ va $\\Omega(n)$ — rost, lekin bo'sh baholar; aniq tartib — $\\Theta(n^2)$.",
+        "incorrect": "$\\Theta(n^3)$ uchun $\\Omega(n^3)$ ham kerak edi — $3n^2 + n \\ge Cn^3$ katta $n$ da buziladi."
+      },
+      "id": "M10-ML-26-E3",
+      "lesson_id": "M10-ML-26",
+      "key": {
+        "answers": [
+          "rost",
+          "yolg'on",
+          "rost",
+          "rost"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S40"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "practical_complexity"
+      ],
+      "prompt": "S41: $n = 10^6$ yozuv, kompyuter sekundiga $10^9$ amal bajaradi. $\\Theta(n^2)$ algoritm taxminan qancha ishlaydi?",
+      "options": [
+        {
+          "text": "$10^3$ soniya ≈ 17 daqiqa",
+          "correct": true
+        },
+        {
+          "text": "0,001 soniya"
+        },
+        {
+          "text": "0,02 soniya"
+        },
+        {
+          "text": "koinot yoshidan ko'p"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $10^{12} / 10^9 = 1000$ soniya — chorak soatdan ko'p.",
+        "incorrect": "Amallar soni $n^2 = 10^{12}$; uni tezlikka bo'ling."
+      },
+      "id": "M10-ML-27-E1",
+      "lesson_id": "M10-ML-27",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S41"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "practical_complexity"
+      ],
+      "prompt": "$n = 2^{20}$ ($\\approx 10^6$) da $n \\log_2 n$ amalli algoritm nechta amal bajaradi?",
+      "answer": 20971520,
+      "feedback": {
+        "correct": "To'g'ri: $2^{20} \\cdot 20 \\approx 2 \\cdot 10^7$ — $10^9$ amal/soniyada 0,02 soniya (S41).",
+        "incorrect": "$\\log_2 2^{20} = 20$; $2^{20} = 1\\,048\\,576$."
+      },
+      "id": "M10-ML-27-E2",
+      "lesson_id": "M10-ML-27",
+      "key": {
+        "answer": 20971520
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S41"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "numeric",
+      "requires": [
+        "practical_complexity"
+      ],
+      "prompt": "Algoritm $\\Theta(n^2)$ dan $\\Theta(n \\log n)$ ga o'tsa, $n$ marta / $\\log_2 n$ marta tezlashadi. $n = 2^{16} = 65\\,536$ uchun bu necha marta?",
+      "answer": 4096,
+      "feedback": {
+        "correct": "To'g'ri: $n^2 / (n \\log n) = n / \\log n = 65\\,536 / 16 = 4096$. $n = 10^6$ da bu ≈ 50 000 (S41).",
+        "incorrect": "$n^2 / (n \\log_2 n) = n / \\log_2 n$ va $\\log_2 2^{16} = 16$."
+      },
+      "id": "M10-ML-27-E3",
+      "lesson_id": "M10-ML-27",
+      "key": {
+        "answer": 4096
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S41"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "growth_hierarchy"
+      ],
+      "prompt": "S44: qaysi qator funksiyalarni o'sish bo'yicha to'g'ri tartiblaydi?",
+      "options": [
+        {
+          "text": "$1 \\prec \\log n \\prec n \\prec n\\log n \\prec n^2 \\prec 2^n \\prec n!$",
+          "correct": true
+        },
+        {
+          "text": "$1 \\prec n \\prec \\log n \\prec n\\log n \\prec n^2 \\prec n! \\prec 2^n$"
+        },
+        {
+          "text": "$\\log n \\prec 1 \\prec n \\prec n^2 \\prec n\\log n \\prec 2^n \\prec n!$"
+        },
+        {
+          "text": "$1 \\prec \\log n \\prec n\\log n \\prec n \\prec 2^n \\prec n^2 \\prec n!$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har biri keyingisidan sekin — nisbat nolga intiladi.",
+        "incorrect": "Logarifm $n$ dan sekin; ko'rsatkichli funksiya ko'phaddan, faktorial esa ko'rsatkichlidan tez."
+      },
+      "id": "M10-ML-29-E1",
+      "lesson_id": "M10-ML-29",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M10-S44",
+        "M10-S45",
+        "M10-S46",
+        "M10-L-10.1.6",
+        "M10-L-10.2.6"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "true_false",
+      "requires": [
+        "witnesses"
+      ],
+      "prompt": "4-mashq (S45): $2^x + 17 = O(3^x)$, guvohlar $C = 18$, $k = 0$.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $x > 0$ da $2^x \\le 3^x$ va $17 \\le 17 \\cdot 3^x$, demak $2^x + 17 \\le 18 \\cdot 3^x$.",
+        "incorrect": "Har bir qo'shiluvchini alohida $3^x$ bilan baholang ($x > 0$ da $3^x > 1$)."
+      },
+      "id": "M10-ML-29-E2",
+      "lesson_id": "M10-ML-29",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S44",
+        "M10-S45",
+        "M10-S46",
+        "M10-L-10.1.6",
+        "M10-L-10.2.6"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "multi",
+      "requires": [
+        "witnesses"
+      ],
+      "prompt": "5-mashq: $(x^2 + 1)/(x + 1) = O(x)$. Qaysi juftliklar guvoh? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "$C = 1$, $k = 1$",
+          "C": 1,
+          "k": 1,
+          "correct": true
+        },
+        {
+          "text": "$C = 1$, $k = 0$",
+          "C": 1,
+          "k": 0
+        },
+        {
+          "text": "$C = 2$, $k = 0$",
+          "C": 2,
+          "k": 0
+        },
+        {
+          "text": "$C = 2$, $k = 1$",
+          "C": 2,
+          "k": 1,
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\frac{x^2 + 1}{x + 1} \\le x \\iff x^2 + 1 \\le x^2 + x \\iff x \\ge 1$. $x$ nolga yaqin bo'lsa, chap tomon $\\approx 1$, $Cx \\approx 0$ — $k = 0$ yaramaydi.",
+        "incorrect": "Tengsizlikni $x + 1 > 0$ ga ko'paytirib yeching va $x \\to 0^+$ holatini tekshiring."
+      },
+      "id": "M10-ML-29-E3",
+      "lesson_id": "M10-ML-29",
+      "key": {
+        "correct": [
+          0,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M10-S44",
+        "M10-S45",
+        "M10-S46",
+        "M10-L-10.1.6",
+        "M10-L-10.2.6"
+      ]
+    }
+  ]
+}

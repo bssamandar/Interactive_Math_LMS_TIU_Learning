@@ -1,0 +1,80 @@
+{
+  "id": "M10-IC-05",
+  "type": "greedy-change",
+  "title": "Kassir algoritmi va eng kam tanga",
+  "purpose": "Nominallarni va summani kiriting: kassir (ochko'z) algoritmi har qadamda eng katta tangani oladi; pastda eng kam tangali yechim bilan solishtiriladi. Tugma 1…200 oralig'ida ochko'z tanlov yutqazadigan summalarni qidiradi.",
+  "config": {
+    "coins": [
+      25,
+      10,
+      5,
+      1
+    ],
+    "n": 67,
+    "presets": [
+      {
+        "label": "67 sent (6-misol)",
+        "coins": [
+          25,
+          10,
+          5,
+          1
+        ],
+        "n": 67,
+        "expect": {
+          "total": 6,
+          "optimal": 6
+        },
+        "expect_fails_upto_200": false
+      },
+      {
+        "label": "99 sent (mustaqil ish)",
+        "coins": [
+          25,
+          10,
+          5,
+          1
+        ],
+        "n": 99,
+        "expect": {
+          "total": 9,
+          "optimal": 9
+        }
+      },
+      {
+        "label": "5 sentliksiz: 30 sent",
+        "coins": [
+          25,
+          10,
+          1
+        ],
+        "n": 30,
+        "expect": {
+          "total": 6,
+          "optimal": 3
+        },
+        "expect_fails_upto_200": true
+      },
+      {
+        "label": "4, 3, 1: 6 birlik",
+        "coins": [
+          4,
+          3,
+          1
+        ],
+        "n": 6,
+        "expect": {
+          "total": 3,
+          "optimal": 2
+        },
+        "expect_fails_upto_200": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S19",
+    "M10-S20",
+    "M10-L-EX-10.1-06",
+    "M10-L-10.1.5"
+  ]
+}

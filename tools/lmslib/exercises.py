@@ -14,6 +14,8 @@ from . import predlogic as P
 from . import numexpr as NX
 from . import sets as ST
 from . import funcs as FN
+from . import algos as AL
+from . import growth as GR
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -173,6 +175,14 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     A_, B_ = chk["A"], chk["B"]
                     val = sum(1 for vs in itertools.product(B_, repeat=len(A_))
                               if FN.props(A_, B_, dict(zip(A_, vs)))[chk.get("prop", "function")])
+                elif chk["kind"] == "algo":
+                    # chk: algo (max|linear|binary|bubble|insertion|match|change|schedule), its inputs, field
+                    if "list_range" in chk:          # the list 1, 2, …, N
+                        chk = {**chk, "list": list(range(1, int(chk["list_range"]) + 1))}
+                    v = AL.run(chk["algo"], chk)[chk["field"]]
+                    val = v[int(chk["index"])] if "index" in chk else (len(v) if chk.get("len") else v)
+                elif chk["kind"] == "growth_min_power":
+                    val = GR.min_power(chk["f"])
                 elif chk["kind"] == "num_count_true":
                     val = sum(NX.holds_range(chk["claim"], chk.get("var", "n"), chk["from"], chk["to"]))
                 elif chk["kind"] == "symmetric_count":
@@ -208,6 +218,18 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = FN.props(chk["A"], chk["B"], chk["map"])[chk["prop"]]
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine says {chk['prop']} is {got}")
+            elif chk and chk["kind"] == "growth":
+                got = growth_claim(chk["f"], chk["g"], chk["rel"])
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine says {chk['f']} {chk['rel']} {chk['g']} is {got}")
+            elif chk and chk["kind"] == "witness":
+                got = GR.witness_holds(chk["f"], chk["g"], chk["C"], chk["k"], chk.get("rel", "O"))["holds"]
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine says witnesses C={chk['C']}, k={chk['k']} hold = {got}")
+            elif chk and chk["kind"] == "algo_claim":
+                got = AL.run(chk["algo"], chk)[chk["field"]] == chk["equals"]
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine {chk['field']} = {AL.run(chk['algo'], chk)[chk['field']]}")
             elif chk and chk["kind"] == "set_identity":
                 got = ST.identical(chk["a"], chk["b"])
                 if got != bool(ex["answer"]):
@@ -248,6 +270,18 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     want = cats[0] if FN.props(fd["A"], fd["B"], fd["map"])[it["prop"]] else cats[1]
                     if it["answer"] != want:
                         errs.append(f"classify: engine says {want!r} for {it.get('fn', 'f')} {it['prop']}")
+            elif chk and chk["kind"] == "growth_items":
+                # items carry f, g, rel; categories [true-label, false-label]
+                for it in ex["items"]:
+                    want = cats[0] if growth_claim(it["f"], it["g"], it.get("rel", chk.get("rel", "O"))) else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it['f']} vs {it['g']}")
+            elif chk and chk["kind"] == "theta_items":
+                # items carry f; chk.map: category → g; the answer is the category with f = Θ(g)
+                for it in ex["items"]:
+                    hits = [c for c in cats if GR.relation(it["f"], chk["map"][c]) == "Theta"]
+                    if hits != [it["answer"]]:
+                        errs.append(f"classify: engine puts {it['f']} in {hits}, keyed {it['answer']!r}")
             elif chk and chk["kind"] == "set_identity_pairs":
                 for it in ex["items"]:
                     want = cats[0] if ST.identical(it["a"], it["b"]) else cats[1]
@@ -294,6 +328,11 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"order": list(range(len(ex["steps"])))}
             if all("expr" in s for s in ex["steps"]):      # proof steps written in words have no formula chain
                 errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
+            elif all("growth" in s for s in ex["steps"]):  # functions from slowest to fastest growth
+                fs = [s["growth"] for s in ex["steps"]]
+                bad = [(a, b) for a, b in zip(fs, fs[1:]) if GR.relation(a, b) != "O"]
+                if bad:
+                    errs.append(f"order_steps: not strictly increasing growth at {bad[0]} ({GR.relation(*bad[0])})")
         elif t == "equivalence_chain":
             errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
             key = {"steps": [s["expr"] for s in ex["steps"]]}
@@ -317,7 +356,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, ST.SetError, FN.FuncError, AL.AlgoError, GR.GrowthError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -385,6 +424,30 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if set(o["props"]) == actual]
         if truth != correct:
             errs.append(f"fn_prop_options: engine says {truth} ({sorted(actual)}), keyed {correct}")
+    elif k == "algo_options":
+        # options carry `value` (number or list); keyed = those equal to the engine's field
+        got = AL.run(chk["algo"], chk)[chk["field"]]
+        if "index" in chk:
+            got = got[int(chk["index"])]
+        truth = [i for i, o in enumerate(ex["options"]) if o.get("value") == got]
+        if truth != correct:
+            errs.append(f"algo_options: engine {chk['field']} = {got}, keyed {correct}")
+    elif k == "greedy_counterexample_options":
+        # options carry `n`; keyed = amounts where the cashier's algorithm is not optimal for chk.coins
+        fails = set(AL.greedy_fails(chk["coins"], max(o["n"] for o in ex["options"])))
+        truth = [i for i, o in enumerate(ex["options"]) if o["n"] in fails]
+        if truth != correct:
+            errs.append(f"greedy_counterexample_options: engine says {truth}, keyed {correct}")
+    elif k == "growth_true_options":
+        # options carry f, g, rel ∈ {O, Omega, Theta, notO}; keyed = the true claims
+        truth = [i for i, o in enumerate(ex["options"]) if growth_claim(o["f"], o["g"], o["rel"])]
+        if truth != correct:
+            errs.append(f"growth_true_options: engine says {truth}, keyed {correct}")
+    elif k == "witness_options":
+        # options carry C and k; keyed = the pairs that are witnesses of chk.f = O(chk.g) (or Omega)
+        truth = [i for i, o in enumerate(ex["options"]) if GR.witness_holds(chk["f"], chk["g"], o["C"], o["k"], chk.get("rel", "O"))["holds"]]
+        if truth != correct:
+            errs.append(f"witness_options: engine says {truth}, keyed {correct}")
     elif k == "set_identity_options":
         truth = [i for i, o in enumerate(ex["options"]) if ST.identical(o["expr"], chk["target"])]
         if truth != correct:
@@ -584,3 +647,16 @@ def _num_claim(claim: str, chk: Dict) -> bool:
     if not isinstance(v, bool):
         raise NX.NumError(f"{claim} is not a claim")
     return v
+
+
+def growth_claim(f: str, g: str, rel: str) -> bool:
+    """f = O(g) / Ω(g) / Θ(g), or "notO": f is not O(g) — decided numerically by tools/lmslib/growth.py."""
+    if rel == "O":
+        return GR.is_big_o(f, g)
+    if rel == "notO":
+        return not GR.is_big_o(f, g)
+    if rel == "Omega":
+        return GR.is_big_o(g, f)
+    if rel == "Theta":
+        return GR.is_big_o(f, g) and GR.is_big_o(g, f)
+    raise ValueError(f"unknown growth relation {rel}")
