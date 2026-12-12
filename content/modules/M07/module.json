@@ -372,9 +372,11 @@
     },
     {
       "role": "slides_pdf",
-      "file": null,
-      "present": false,
-      "note": "not supplied by the owner yet"
+      "file": "7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.compiled.pdf",
+      "present": true,
+      "bytes": 575563,
+      "sha256": "82313abab1df9722f6fb25877972d0dcabd6761a708361ebde4d58090b58da94",
+      "stored": "restricted/sources/M07/7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.compiled.pdf"
     },
     {
       "role": "syllabus",

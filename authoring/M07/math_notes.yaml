@@ -7,22 +7,16 @@
 # Aristotle / Boole / Smullyan / Tukey dates, V-1…V-3 solutions.
 - id: M07-GAP-01
   category: content_gap
-  severity: high
+  severity: low
   location: {slides: [M07-S01, M07-S45]}
-  finding: "7-mavzu taqdimotining PDF fayli yuklanmagan (faqat .tex va PDF dan olingan matn bor; 2026-12-12 da ma'ruza PDF i va xuddi shu .tex/.txt qayta yuborildi, taqdimot PDF i hali yo'q). Shuning uchun slayd rasmlari (presentations/) yaratilmadi; mikrodarslar slayd matni asosida tuzildi."
-  suggested_fix: "„7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf” faylini yuklash — keyin slaydlar avtomatik render qilinadi."
+  finding: "7-mavzu taqdimotining muallif PDF fayli yuklanmagan (faqat .tex va PDF dan olingan matn bor). 2026-12-12 da slayd rasmlari muallifning o'z .tex faylidan hech narsa o'zgartirilmasdan pdflatex bilan kompilyatsiya qilib olindi (video versiya, 104 sahifa — .tex dagi sahifalar soniga mos; matni .pdf.txt bilan solishtirildi, farq faqat matn ajratish formatida). Muallif kompilyatsiyasidan farqi: tiu_logo.jpg va portret fayllari yo'q, shuning uchun logotip chiqmaydi va portretlar o'rnida ramka turadi (GAP-02)."
+  suggested_fix: "Muallifning o'z „7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf” fayli kelsa, u bilan almashtirish (slaydlar qayta render qilinadi)."
 - id: M07-GAP-02
   category: content_gap
   severity: low
   location: {lecture: [M07-L-7.1.1, M07-L-7.1.7], slides: [M07-S07, M07-S22, M07-S24]}
   finding: "Portret fayllari (1.png — Aristotel, 2.png — George Boole, 3.png — Raymond Smullyan, 4.png — John Tukey) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, slaydlarda „[portret]” ramkasi bo'sh qoladi. 2026-12-12 da kelgan ma'ruza PDF ida (2, 16, 17, 46-betlar) to'rtta rasm bor — portretlar muallif kompilyatsiyasida mavjud, lekin alohida fayl sifatida berilmagan."
   suggested_fix: "Litsenziyasi aniq portret fayllarini (1.png … 4.png) alohida berish yoki ularni ma'ruza PDF idan olishga ruxsat berish (yoki ramkalarni olib tashlash)."
-- id: M07-GAP-03
-  category: content_gap
-  severity: low
-  location: {slides: [M07-S10, M07-S16]}
-  finding: "S10 va S16 dagi TikZ chizmalar („[rasm]”) slayd matnidan tiklanmaydi; ular faqat PDF render qilinganda ko'rinadi (GAP-01 bilan bog'liq)."
-  suggested_fix: "GAP-01 hal bo'lsa, o'z-o'zidan yopiladi."
 - id: M07-TERM-01
   category: terminology
   severity: low
