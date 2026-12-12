@@ -1,0 +1,74 @@
+{
+  "id": "M14-IC-03",
+  "type": "eq-classes",
+  "title": "Ekvivalentlik sinflari",
+  "purpose": "A to'plamda R munosabatini juftliklar yoki qoida bilan bering. R ekvivalentlik bo'lsa, ekvivalentlik sinflari ranglar bilan ajratiladi (ular A ning bo'linishi); bo'lmasa — qaysi xossa yetishmasligi va R ni o'z ichiga olgan eng kichik ekvivalentlik ko'rsatiladi.",
+  "config": {
+    "A": "0..11",
+    "rule": "mod(a - b, 4) = 0",
+    "presets": [
+      {
+        "label": "9-misol: 4 modul bo'yicha (0 … 11)",
+        "A": "0..11",
+        "rule": "mod(a - b, 4) = 0",
+        "expect": {
+          "equivalence": true,
+          "count": 4,
+          "classes": "{0, 4, 8}, {1, 5, 9}, {2, 6, 10}, {3, 7, 11}"
+        }
+      },
+      {
+        "label": "⌊a/3⌋ = ⌊b/3⌋ (0 … 8)",
+        "A": "0..8",
+        "rule": "floor(a/3) = floor(b/3)",
+        "expect": {
+          "equivalence": true,
+          "classes": "{0, 1, 2}, {3, 4, 5}, {6, 7, 8}"
+        }
+      },
+      {
+        "label": "6 modul bo'yicha (0 … 11)",
+        "A": "0..11",
+        "rule": "mod(a - b, 6) = 0",
+        "expect": {
+          "count": 6
+        }
+      },
+      {
+        "label": "{0, 3} va {1}, {2}",
+        "A": "{0, 1, 2, 3}",
+        "R": "{(0, 0), (0, 3), (1, 1), (2, 2), (3, 0), (3, 3)}",
+        "expect": {
+          "equivalence": true,
+          "classes": "{0, 3}, {1}, {2}"
+        }
+      },
+      {
+        "label": "tranzitiv emas: ekvivalentlik emas",
+        "A": "{0, 1, 2, 3}",
+        "R": "{(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 1), (2, 2), (3, 3)}",
+        "expect": {
+          "equivalence": false,
+          "closure_classes": "{0, 1, 2}, {3}"
+        }
+      },
+      {
+        "label": "55-mashq: eng kichik ekvivalentlik",
+        "A": "{a, b, c, d, e}",
+        "R": "{(a, b), (a, c), (d, e)}",
+        "expect": {
+          "equivalence": false,
+          "closure_classes": "{a, b, c}, {d, e}",
+          "added": 10
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M14-S25",
+    "M14-S26",
+    "M14-S29",
+    "M14-L-EX-14.2-08",
+    "M14-L-EX-14.2-09"
+  ]
+}

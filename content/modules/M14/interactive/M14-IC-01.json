@@ -1,0 +1,115 @@
+{
+  "id": "M14-IC-01",
+  "type": "relation-lab",
+  "title": "Munosabat xossalari laboratoriyasi",
+  "purpose": "A to'plamni va R munosabatni juftliklar, qoida (a va b orqali) yoki matritsa katagini bosib kiriting: dastur yo'naltirilgan graf va 0–1 matritsani chizadi, refleksivlik, simmetriklik, antisimmetriklik va tranzitivlikni tekshiradi va har bir bajarilmagan xossa uchun qarshi misol ko'rsatadi.",
+  "config": {
+    "A": "{1, 2, 3, 4}",
+    "R": "{(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)}",
+    "presets": [
+      {
+        "label": "4-misol: a | b, A = {1, 2, 3, 4}",
+        "A": "{1, 2, 3, 4}",
+        "rule": "a | b",
+        "expect": {
+          "size": 8,
+          "props": "R,AS,T"
+        }
+      },
+      {
+        "label": "7-misol: R₁",
+        "A": "{1, 2, 3, 4}",
+        "R": "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 4), (4, 1), (4, 4)}",
+        "expect": {
+          "props": "-",
+          "why_transitive": "(3, 4), (4, 1) ∈ R, (3, 1) ∉ R"
+        }
+      },
+      {
+        "label": "7-misol: R₂",
+        "A": "{1, 2, 3, 4}",
+        "R": "{(1, 1), (1, 2), (2, 1)}",
+        "expect": {
+          "props": "S"
+        }
+      },
+      {
+        "label": "7-misol: R₃",
+        "A": "{1, 2, 3, 4}",
+        "R": "{(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)}",
+        "expect": {
+          "props": "R,S",
+          "why_transitive": "(2, 1), (1, 4) ∈ R, (2, 4) ∉ R"
+        }
+      },
+      {
+        "label": "7-misol: R₄",
+        "A": "{1, 2, 3, 4}",
+        "R": "{(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)}",
+        "expect": {
+          "props": "AS,T",
+          "irreflexive": true,
+          "asymmetric": true
+        }
+      },
+      {
+        "label": "7-misol: R₆ = {(3, 4)}",
+        "A": "{1, 2, 3, 4}",
+        "R": "{(3, 4)}",
+        "expect": {
+          "props": "AS,T"
+        }
+      },
+      {
+        "label": "5-misol: a = ±b, A = {−2, …, 2}",
+        "A": "-2..2",
+        "rule": "a = b or a = -b",
+        "expect": {
+          "props": "R,S,T",
+          "equivalence": true
+        }
+      },
+      {
+        "label": "5-misol: a = b + 1, A = {0, 1, 2, 3}",
+        "A": "0..3",
+        "rule": "a = b + 1",
+        "expect": {
+          "props": "AS",
+          "why_transitive": "(2, 1), (1, 0) ∈ R, (2, 0) ∉ R"
+        }
+      },
+      {
+        "label": "kichik: a < b (irrefleksiv, asimmetrik)",
+        "A": "1..4",
+        "rule": "a < b",
+        "extra": true,
+        "expect": {
+          "props": "AS,T",
+          "irreflexive": true,
+          "asymmetric": true
+        }
+      },
+      {
+        "label": "matritsa: 1100/1100/0011/0011",
+        "A": "1..4",
+        "matrix": "1100/1100/0011/0011",
+        "expect": {
+          "props": "R,S,T",
+          "equivalence": true
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M14-S09",
+    "M14-S10",
+    "M14-S11",
+    "M14-S12",
+    "M14-S13",
+    "M14-S14",
+    "M14-S15",
+    "M14-L-EX-14.1-04",
+    "M14-L-EX-14.1-07",
+    "M14-L-EX-14.1-05"
+  ]
+}

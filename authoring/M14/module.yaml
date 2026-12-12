@@ -1,0 +1,95 @@
+# Authoring source of truth for module M14 (same standard as M01–M13).
+id: M14
+slug: munosabatlar-va-ekvivalentlik
+week: 14
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Munosabatlar va ekvivalentlik munosabatlari"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["14.1", "14.2"]   # numbering of the lecture .tex itself (14-BOB)
+dialect: logic              # relations: tools/lmslib/relations.py; sets of pairs: tools/lmslib/sets.py
+
+sources:
+  lecture_tex: "14-mavzu_Munosabatlar_va_ekvivalentlik_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.tex"
+  slides_text: null
+  slides_pdf: "14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–13 that module 14 builds on.
+prior_concepts: [set_element, set_builder, subset, cardinality, power_set, ordered_tuple, cartesian_product, relation_intro,
+                 union_intersection, difference_complement, function_def, function_as_relation, injective, inverse, composition,
+                 universal_quantifier, counterexample, induction_principle, divides_def, congruence_def, congruence_classes,
+                 div_mod, recursive_function, strings, bit_strings, big_theta]
+
+learning_outcomes:
+  - id: M14-LO1
+    text: "A dan B ga binar munosabatni A × B ning qism to'plami sifatida ta'riflaydi, uni juftliklar, yo'naltirilgan graf, jadval va 0–1 matritsa ko'rinishida tasvirlaydi; funksiyani munosabatning xususiy holi sifatida tushuntiradi va n elementli to'plamdagi munosabatlar sonini (2^(n²)) topadi."
+  - id: M14-LO2
+    text: "To'plamdagi munosabatning refleksiv, simmetrik, antisimmetrik va tranzitiv (shuningdek irrefleksiv, asimmetrik) ekanligini ta'rif bo'yicha, graf va matritsa orqali aniqlaydi, xossa bajarilmasa qarshi misol keltiradi va refleksiv munosabatlar sonini (2^(n(n−1))) sanaydi."
+  - id: M14-LO3
+    text: "Munosabatlar ustida to'plam amallarini (∪, ∩, −, ⊕), teskari va to'ldiruvchi munosabatni, kompozitsiya S ∘ R va darajalar Rⁿ ni hisoblaydi; R tranzitiv ⇔ barcha n uchun Rⁿ ⊆ R (1-teorema) ni tushuntiradi."
+  - id: M14-LO4
+    text: "Ekvivalentlik munosabatini (refleksiv + simmetrik + tranzitiv) taniydi va isbotlaydi: m modul bo'yicha taqqoslanish, a − b ∈ Z, satr uzunligi, dastlabki n belgi (Rₙ, C identifikatorlari); ekvivalentlik bo'lmagan munosabatlarda yetishmaydigan xossani ko'rsatadi."
+  - id: M14-LO5
+    text: "Ekvivalentlik sinflarini [a]_R va m modul bo'yicha taqqoslash sinflarini topadi, sinflar o'zaro teng yoki kesishmasligini (2-teorema) tushuntiradi, to'plamning bo'linishini tekshiradi va bo'linish bilan ekvivalentlik munosabati o'rtasidagi moslikdan (3-teorema) foydalanadi."
+
+concepts:
+  relations_motivation: "Munosabatlar nima uchun kerak: ma'lumotlar bazasi, tarmoqlar, kompilyator, klasterlash"
+  binary_relation: "Binar munosabat — A × B ning qism to'plami; aRb yozuvi"
+  relation_representation: "Munosabatni graf (o'qlar) va jadval ko'rinishida tasvirlash"
+  functions_as_relations: "Funksiya grafigi — munosabat; munosabat — funksiyaning umumlashmasi"
+  relation_on_set: "To'plamdagi munosabat — A × A ning qism to'plami"
+  relation_count: "n elementli to'plamdagi munosabatlar soni 2^(n²)"
+  reflexive: "Refleksiv munosabat: har bir a uchun (a, a) ∈ R"
+  symmetric: "Simmetrik munosabat: (a, b) ∈ R ⇒ (b, a) ∈ R"
+  antisymmetric: "Antisimmetrik munosabat: (a, b), (b, a) ∈ R ⇒ a = b"
+  transitive: "Tranzitiv munosabat: (a, b), (b, c) ∈ R ⇒ (a, c) ∈ R"
+  reflexive_count: "Refleksiv munosabatlar soni 2^(n(n−1))"
+  matrix_properties: "Xossalarni jadval va 0–1 matritsadan aniqlash"
+  irreflexive_asymmetric: "Irrefleksiv va asimmetrik munosabatlar"
+  relation_set_ops: "Munosabatlar ustida ∪, ∩, −, ⊕ amallari"
+  inverse_complement: "Teskari munosabat R⁻¹ va to'ldiruvchi munosabat R̄"
+  relation_composition: "Munosabatlar kompozitsiyasi S ∘ R"
+  relation_powers: "Munosabat darajalari Rⁿ (rekursiv ta'rif)"
+  transitive_powers: "R tranzitiv ⇔ Rⁿ ⊆ R (1-teorema)"
+  equivalence_relation: "Ekvivalentlik munosabati va ekvivalent elementlar a ∼ b"
+  congruence_equivalence: "m modul bo'yicha taqqoslanish — ekvivalentlik munosabati"
+  prefix_equivalence: "Satrlardagi Rₙ munosabati va C identifikatorlari"
+  non_equivalence: "Ekvivalentlik bo'lmagan munosabatlar: „bo'linadi”, |x − y| < 1"
+  equivalence_class: "Ekvivalentlik sinfi [a]_R va sinf vakili"
+  classes_disjoint: "Sinflar teng yoki kesishmaydi (2-teorema)"
+  partition: "To'plamning bo'linishi"
+  partition_correspondence: "Ekvivalentlik munosabati ↔ bo'linish (3-teorema)"
+
+segments:
+  - {id: M14-SEG-01, title: "Kirish: munosabatlar nima uchun kerak", frames: [1, 4], teaches: [relations_motivation], lecture: [M14-L-CH14, M14-L-14.1, M14-L-14.1.1], objectives: [M14-LO1, M14-LO4]}
+  - {id: M14-SEG-02, title: "Binar munosabat va uning tasviri", frames: [5, 7], teaches: [binary_relation, relation_representation], lecture: [M14-L-DEF-14.1-01, M14-L-EX-14.1-01, M14-L-EX-14.1-02, M14-L-EX-14.1-03, M14-L-FIG-14.1.1], objectives: [M14-LO1]}
+  - {id: M14-SEG-03, title: "Funksiya — munosabat sifatida", frames: [8, 8], teaches: [functions_as_relations], lecture: [M14-L-14.1.2], objectives: [M14-LO1]}
+  - {id: M14-SEG-04, title: "To'plamdagi munosabatlar va ularning soni", frames: [9, 10], teaches: [relation_on_set, relation_count], lecture: [M14-L-14.1.3, M14-L-DEF-14.1-02, M14-L-EX-14.1-04, M14-L-FIG-14.1.2, M14-L-EX-14.1-05, M14-L-EX-14.1-06], objectives: [M14-LO1]}
+  - {id: M14-SEG-05, title: "Refleksivlik", frames: [11, 11], teaches: [reflexive, reflexive_count], lecture: [M14-L-14.1.4, M14-L-DEF-14.1-03, M14-L-EX-14.1-07, M14-L-EX-14.1-08, M14-L-EX-14.1-09, M14-L-EX-14.1-16], objectives: [M14-LO2]}
+  - {id: M14-SEG-06, title: "Simmetriklik va antisimmetriklik", frames: [12, 12], teaches: [symmetric, antisymmetric], lecture: [M14-L-DEF-14.1-04, M14-L-EX-14.1-10, M14-L-EX-14.1-11, M14-L-EX-14.1-12], objectives: [M14-LO2]}
+  - {id: M14-SEG-07, title: "Tranzitivlik", frames: [13, 13], teaches: [transitive], lecture: [M14-L-DEF-14.1-05, M14-L-EX-14.1-13, M14-L-EX-14.1-14, M14-L-EX-14.1-15], objectives: [M14-LO2]}
+  - {id: M14-SEG-08, title: "Xossalarni jadval va matritsadan o'qish", frames: [14, 15], teaches: [matrix_properties, irreflexive_asymmetric], lecture: [], objectives: [M14-LO2]}
+  - {id: M14-SEG-09, title: "V-1. Munosabat xossalari (faqat video)", frames: [16, 17], teaches: [], video_only: true, lecture: [], objectives: [M14-LO1, M14-LO2]}
+  - {id: M14-SEG-10, title: "Munosabatlar ustida to'plam amallari", frames: [18, 18], teaches: [relation_set_ops, inverse_complement], lecture: [M14-L-14.1.5, M14-L-EX-14.1-17, M14-L-EX-14.1-18, M14-L-EX-14.1-19], objectives: [M14-LO3]}
+  - {id: M14-SEG-11, title: "Munosabatlar kompozitsiyasi", frames: [19, 19], teaches: [relation_composition], lecture: [M14-L-DEF-14.1-06, M14-L-EX-14.1-20, M14-L-FIG-14.1.3], objectives: [M14-LO3]}
+  - {id: M14-SEG-12, title: "Darajalar va tranzitivlik", frames: [20, 21], teaches: [relation_powers, transitive_powers], lecture: [M14-L-EX-14.1-21, M14-L-DEF-14.1-07, M14-L-EX-14.1-22], objectives: [M14-LO3]}
+  - {id: M14-SEG-13, title: "V-2. Kompozitsiya va darajalar (faqat video)", frames: [22, 23], teaches: [], video_only: true, lecture: [], objectives: [M14-LO3]}
+  - {id: M14-SEG-14, title: "Ekvivalentlik munosabati", frames: [24, 25], teaches: [equivalence_relation], lecture: [M14-L-14.2, M14-L-14.2.1, M14-L-14.2.2, M14-L-DEF-14.2-01, M14-L-DEF-14.2-02, M14-L-EX-14.2-01, M14-L-EX-14.2-02, M14-L-EX-14.2-04], objectives: [M14-LO4]}
+  - {id: M14-SEG-15, title: "m modul bo'yicha taqqoslanish", frames: [26, 26], teaches: [congruence_equivalence], lecture: [M14-L-EX-14.2-03], objectives: [M14-LO4]}
+  - {id: M14-SEG-16, title: "Satrlarda Rₙ va C identifikatorlari", frames: [27, 27], teaches: [prefix_equivalence], lecture: [M14-L-EX-14.2-05], objectives: [M14-LO4]}
+  - {id: M14-SEG-17, title: "Ekvivalentlik bo'lmagan munosabatlar", frames: [28, 28], teaches: [non_equivalence], lecture: [M14-L-EX-14.2-06, M14-L-EX-14.2-07], objectives: [M14-LO4]}
+  - {id: M14-SEG-18, title: "Ekvivalentlik sinflari", frames: [29, 29], teaches: [equivalence_class], lecture: [M14-L-14.2.3, M14-L-DEF-14.2-03, M14-L-EX-14.2-08, M14-L-EX-14.2-09, M14-L-EX-14.2-10, M14-L-EX-14.2-11], objectives: [M14-LO5]}
+  - {id: M14-SEG-19, title: "Sinflar kesishmaydi yoki ustma-ust tushadi", frames: [30, 30], teaches: [classes_disjoint], lecture: [M14-L-14.2.4], objectives: [M14-LO5]}
+  - {id: M14-SEG-20, title: "Bo'linish va ekvivalentlik", frames: [31, 32], teaches: [partition, partition_correspondence], lecture: [M14-L-FIG-14.2.1, M14-L-EX-14.2-12, M14-L-EX-14.2-13, M14-L-EX-14.2-14, M14-L-EX-14.2-15], objectives: [M14-LO5]}
+  - {id: M14-SEG-21, title: "V-3. Ekvivalentlik sinflari va bo'linishlar (faqat video)", frames: [33, 34], teaches: [], video_only: true, lecture: [], objectives: [M14-LO4, M14-LO5]}
+  - {id: M14-SEG-22, title: "Xulosa va mustaqil ish", frames: [35, 38], teaches: [], lecture: [M14-L-14.1.6, M14-L-14.2.5], objectives: [M14-LO1, M14-LO2, M14-LO3, M14-LO4, M14-LO5]}
+
+# The slide part 1 follows §14.1 of the lecture, part 2 follows §14.2.
+slide_example_map: {"1": "14.1", "2": "14.2", "3": "14.2"}

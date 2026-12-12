@@ -1,0 +1,64 @@
+{
+  "id": "M14-IC-04",
+  "type": "partition-lab",
+  "title": "Bo'linishni tekshiruvchi",
+  "purpose": "S to'plamni va qism to'plamlarni {…}, {…} ko'rinishida kiriting: dastur uchta shartni (bo'sh emas, kesishmaydi, birlashmasi S) tekshiradi. Bo'linish bo'lsa, unga mos ekvivalentlik munosabatining juftliklari va matritsasi chiqadi.",
+  "config": {
+    "S": "1..6",
+    "blocks": "{1, 2, 3}, {4, 5}, {6}",
+    "presets": [
+      {
+        "label": "12–13-misollar",
+        "S": "1..6",
+        "blocks": "{1, 2, 3}, {4, 5}, {6}",
+        "expect": {
+          "value": true,
+          "size": 14
+        }
+      },
+      {
+        "label": "{1, 3, 5}, {2, 4}, {6}",
+        "S": "1..6",
+        "blocks": "{1, 3, 5}, {2, 4}, {6}",
+        "expect": {
+          "value": true,
+          "size": 14
+        }
+      },
+      {
+        "label": "{1, 2}, {3}, {5, 6} — 4 qani?",
+        "S": "1..6",
+        "blocks": "{1, 2}, {3}, {5, 6}",
+        "expect": {
+          "value": false,
+          "reason": "4 hech bir qism to'plamda yo'q"
+        }
+      },
+      {
+        "label": "bo'sh qism to'plam bilan",
+        "S": "1..6",
+        "blocks": "{1, 2, 3}, ∅, {4, 5, 6}",
+        "expect": {
+          "value": false,
+          "reason": "2-qism to'plam bo'sh"
+        }
+      },
+      {
+        "label": "47-mashq a)",
+        "S": "0..5",
+        "blocks": "{0}, {1, 2}, {3, 4, 5}",
+        "expect": {
+          "value": true,
+          "size": 14
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M14-S31",
+    "M14-S32",
+    "M14-L-FIG-14.2.1",
+    "M14-L-EX-14.2-12",
+    "M14-L-EX-14.2-13"
+  ]
+}
