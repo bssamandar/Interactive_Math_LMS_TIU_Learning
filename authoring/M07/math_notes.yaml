@@ -9,14 +9,14 @@
   category: content_gap
   severity: high
   location: {slides: [M07-S01, M07-S45]}
-  finding: "7-mavzu taqdimotining PDF fayli yuklanmagan (faqat .tex va PDF dan olingan matn bor). Shuning uchun slayd rasmlari (presentations/) yaratilmadi; mikrodarslar slayd matni asosida tuzildi."
+  finding: "7-mavzu taqdimotining PDF fayli yuklanmagan (faqat .tex va PDF dan olingan matn bor; 2026-12-12 da ma'ruza PDF i va xuddi shu .tex/.txt qayta yuborildi, taqdimot PDF i hali yo'q). Shuning uchun slayd rasmlari (presentations/) yaratilmadi; mikrodarslar slayd matni asosida tuzildi."
   suggested_fix: "„7-mavzu_Taqdimot_Isbotlash_usullari_va_induksiya.pdf” faylini yuklash — keyin slaydlar avtomatik render qilinadi."
 - id: M07-GAP-02
   category: content_gap
   severity: low
   location: {lecture: [M07-L-7.1.1, M07-L-7.1.7], slides: [M07-S07, M07-S22, M07-S24]}
-  finding: "Portret fayllari (1.png — Aristotel, 2.png — George Boole, 3.png — Raymond Smullyan, 4.png — John Tukey) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, slaydlarda „[portret]” ramkasi bo'sh qoladi."
-  suggested_fix: "Litsenziyasi aniq portret fayllarini berish (yoki ramkalarni olib tashlash)."
+  finding: "Portret fayllari (1.png — Aristotel, 2.png — George Boole, 3.png — Raymond Smullyan, 4.png — John Tukey) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, slaydlarda „[portret]” ramkasi bo'sh qoladi. 2026-12-12 da kelgan ma'ruza PDF ida (2, 16, 17, 46-betlar) to'rtta rasm bor — portretlar muallif kompilyatsiyasida mavjud, lekin alohida fayl sifatida berilmagan."
+  suggested_fix: "Litsenziyasi aniq portret fayllarini (1.png … 4.png) alohida berish yoki ularni ma'ruza PDF idan olishga ruxsat berish (yoki ramkalarni olib tashlash)."
 - id: M07-GAP-03
   category: content_gap
   severity: low
