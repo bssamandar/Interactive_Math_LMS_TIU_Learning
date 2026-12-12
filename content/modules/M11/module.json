@@ -1,0 +1,426 @@
+{
+  "id": "M11",
+  "slug": "bolinish-va-modulli-arifmetika",
+  "week": 11,
+  "title": "Bo'linish va modulli arifmetika",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "11.1",
+    "11.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M11-LO1",
+      "text": "Bo'linuvchanlik ta'rifini qo'llaydi: a | b ni tekshiradi, n dan oshmaydigan d ga karralilar sonini ⌊n/d⌋ bilan topadi va 1-teorema hamda 1-xulosa yordamida sodda bo'linuvchanlik tasdiqlarini isbotlaydi."
+    },
+    {
+      "id": "M11-LO2",
+      "text": "Bo'linish algoritmini qo'llaydi: istalgan butun a va musbat d uchun a div d va a mod d ni (manfiy a bilan ham) topadi, matematik mod bilan dasturlash tillaridagi % operatori farqini tushuntiradi."
+    },
+    {
+      "id": "M11-LO3",
+      "text": "Taqqoslama ta'rifini va uning ekvivalent tavsiflarini (m | a − b, a mod m = b mod m, a = b + km) qo'llaydi, taqqoslama sinflarini yozadi."
+    },
+    {
+      "id": "M11-LO4",
+      "text": "Taqqoslamalarni qo'shadi va ko'paytiradi, bo'lish nega mumkin emasligini kontrmisol bilan ko'rsatadi; 2-xulosa va daraja qoldiqlarining davriyligi bilan katta sonlar qoldig'ini hisoblaydi, soat va kalendar masalalarini yechadi."
+    },
+    {
+      "id": "M11-LO5",
+      "text": "Z_m da qo'shish va ko'paytirishni bajaradi, jadval tuzadi, amallar xossalarini, qarama-qarshi va teskari elementlarni aniqlaydi; nazorat raqami (ISBN-10) ni hisoblaydi va tekshiradi."
+    }
+  ],
+  "concepts": {
+    "number_theory_intro": "Sonlar nazariyasi va qoldiqlarning tatbiqlari",
+    "divides_def": "Bo'linuvchanlik ta'rifi: a | b, bo'luvchi, karrali",
+    "divides_vs_fraction": "a | b — mulohaza, b/a — son",
+    "count_multiples": "n dan oshmaydigan d ga karralilar soni ⌊n/d⌋",
+    "divisibility_props": "Bo'linuvchanlik xossalari (1-teorema)",
+    "linear_combination": "1-xulosa: a | mb + nc",
+    "division_algorithm": "Bo'linish algoritmi (2-teorema)",
+    "div_mod": "div va mod: bo'linma va qoldiq",
+    "negative_dividend": "Manfiy bo'linuvchi: qoldiq manfiy bo'lmaydi",
+    "programming_mod": "Dasturlash tillaridagi % operatori",
+    "divmod_procedure": "div va mod ni hisoblash protsedurasi",
+    "congruence_def": "Taqqoslama ta'rifi: a ≡ b (mod m)",
+    "congruence_vs_mod": "Taqqoslama (munosabat) va mod (funksiya); 3-teorema",
+    "gauss": "Karl Fridrix Gauss",
+    "congruence_k": "Ekvivalent tavsif: a = b + km (4-teorema)",
+    "congruence_classes": "Taqqoslama sinflari",
+    "congruence_arith": "Taqqoslamalarni qo'shish va ko'paytirish (5-teorema)",
+    "no_division": "Taqqoslamani bo'lish mumkin emas",
+    "mod_reduction": "Qoldiqlar bilan hisoblash (2-xulosa)",
+    "power_cycles": "Daraja qoldiqlarining davriyligi",
+    "clock_calendar": "Soat va kalendar masalalari",
+    "zm_ops": "Z_m da qo'shish va ko'paytirish",
+    "zm_properties": "Z_m amallarining xossalari",
+    "zm_inverses": "Qarama-qarshi va teskari elementlar, nolning bo'luvchilari",
+    "commutative_ring": "Kommutativ gruppa va halqa",
+    "check_digit": "Nazorat raqami (ISBN-10)"
+  },
+  "lessons": [
+    {
+      "id": "M11-ML-01",
+      "title": "Kirish: qoldiqlar hamma joyda",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-02",
+      "title": "Bo'linuvchanlik tushunchasi",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-03",
+      "title": "n dan oshmaydigan karralilar soni",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-04",
+      "title": "Bo'linuvchanlik xossalari",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-05",
+      "title": "Bo'linish algoritmi",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-06",
+      "title": "Musbat va manfiy bo'linuvchi",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-07",
+      "title": "Dasturlash tillarida % operatori",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-08",
+      "title": "div va mod ni hisoblash",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-09",
+      "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M11-ML-10",
+      "title": "Taqqoslama tushunchasi",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-11",
+      "title": "5-misol va Gauss",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-12",
+      "title": "Taqqoslamaning ekvivalent tavsifi va sinflar",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-13",
+      "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-14",
+      "title": "Katta sonlar bilan hisoblash",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-15",
+      "title": "Keys: kalendar va soat",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-16",
+      "title": "V-2. Taqqoslamalar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M11-ML-17",
+      "title": "m modul bo'yicha arifmetika",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-18",
+      "title": "Z_m amallarining xossalari",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-19",
+      "title": "Keys: nazorat raqami",
+      "video_only": false
+    },
+    {
+      "id": "M11-ML-20",
+      "title": "V-3. Z_m da arifmetika (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M11-ML-21",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "\\#\\{\\,x : 1 \\le x \\le n,\\ d \\mid x\\,\\} = \\lfloor n/d \\rfloor",
+        "label": "Karralilar soni (2-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "a \\mid b,\\ a \\mid c \\ \\Longrightarrow\\ a \\mid mb + nc \\quad (m, n \\in \\mathbf Z)",
+        "label": "1-xulosa (S08)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a = dq + r,\\quad 0 \\le r < d,\\qquad q = \\lfloor a/d \\rfloor,\\ \\ r = a - d\\lfloor a/d \\rfloor",
+        "label": "Bo'linish algoritmi (2-teorema, S10)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "a \\equiv b \\pmod m \\iff m \\mid (a - b) \\iff a \\textbf{ mod } m = b \\textbf{ mod } m",
+        "label": "Taqqoslama va 3-teorema (S17)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "[a]_m = \\{\\,a + km : k \\in \\mathbf Z\\,\\} = \\{\\dots,\\ a - m,\\ a,\\ a + m,\\ \\dots\\}",
+        "label": "Taqqoslama sinfi (S19)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a \\equiv b,\\ c \\equiv d \\pmod m \\ \\Longrightarrow\\ a + c \\equiv b + d,\\ \\ ac \\equiv bd \\pmod m",
+        "label": "5-teorema (S20)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "(a + b) \\textbf{ mod } m = ((a \\textbf{ mod } m) + (b \\textbf{ mod } m)) \\textbf{ mod } m,\\quad ab \\textbf{ mod } m = ((a \\textbf{ mod } m)(b \\textbf{ mod } m)) \\textbf{ mod } m",
+        "label": "2-xulosa (S21)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "a +_m b = (a + b) \\textbf{ mod } m,\\qquad a \\cdot_m b = (a \\cdot b) \\textbf{ mod } m",
+        "label": "Z_m dagi amallar (S26)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M11-ML-01-E3",
+      "M11-ML-02-E3",
+      "M11-ML-03-E2",
+      "M11-ML-04-E3",
+      "M11-ML-04-E4",
+      "M11-ML-05-E3",
+      "M11-ML-06-E3",
+      "M11-ML-07-E3",
+      "M11-ML-07-E4",
+      "M11-ML-08-E3",
+      "M11-ML-08-E4",
+      "M11-ML-10-E3",
+      "M11-ML-11-E3",
+      "M11-ML-11-E4",
+      "M11-ML-12-E3",
+      "M11-ML-13-E4",
+      "M11-ML-14-E3",
+      "M11-ML-14-E4",
+      "M11-ML-15-E2",
+      "M11-ML-15-E3",
+      "M11-ML-17-E3",
+      "M11-ML-18-E3",
+      "M11-ML-18-E4",
+      "M11-ML-19-E3",
+      "M11-ML-19-E4",
+      "M11-ML-21-E1",
+      "M11-ML-21-E2",
+      "M11-ML-21-E3",
+      "M11-ML-21-E4"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M11-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "11-mavzu_Bolinish_va_modulli_arifmetika_tahrirlangan.tex",
+      "present": true,
+      "bytes": 41606,
+      "sha256": "5924d34d9d51b2daf65b0b14eb7277307ee8bbf93461998772b07b11b332a989",
+      "stored": "restricted/sources/M11/11-mavzu_Bolinish_va_modulli_arifmetika_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.tex",
+      "present": true,
+      "bytes": 51844,
+      "sha256": "26f507e2ff4982d365ccffa8eba4fd196ef152a714adb0edf9c1efc59d0f8cb3",
+      "stored": "restricted/sources/M11/11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.pdf",
+      "present": true,
+      "bytes": 549099,
+      "sha256": "798aae70a0060ac65d95fbd07039acab0b7ccae55a2f782256ccfadfe7fd3044",
+      "stored": "restricted/sources/M11/11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 21,
+    "lessons": 21,
+    "exercises": 67,
+    "exercise_levels": {
+      "identify": 15,
+      "apply": 19,
+      "solve": 20,
+      "error_analysis": 4,
+      "transfer": 9
+    },
+    "components": 7,
+    "glossary_terms": 22,
+    "slide_frames": 34
+  }
+}

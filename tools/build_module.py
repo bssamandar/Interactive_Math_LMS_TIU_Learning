@@ -36,11 +36,47 @@ from lmslib import sets as ST
 from lmslib import funcs as FN  # noqa: E402
 from lmslib import algos as AL  # noqa: E402
 from lmslib import growth as GR  # noqa: E402
+from lmslib import modarith as MA  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+MOD_WIDGETS = ("divisibility-lab", "divmod-lab", "congruence-lab", "mod-clock", "power-cycle", "zm-table", "check-digit")
+
+
+def _mod_widget_values(typ: str, p: dict) -> dict:
+    """What a module-11 widget shows for its inputs (tools/lmslib/modarith.py = lms/js/modarith.js)."""
+    if typ == "divisibility-lab":
+        out = {"count": MA.count_multiples(p["n"], p["d"])}
+        if p.get("a") is not None:
+            out["divides"] = MA.divides(p["a"], p["b"])
+        return out
+    if typ == "divmod-lab":
+        r = MA.divmod_(p["a"], p["d"])
+        return {"q": r["q"], "r": r["r"], "trunc_r": MA.trunc(p["a"], p["d"])["r"]}
+    if typ == "congruence-lab":
+        if not 1 <= int(p["m"]) <= 24:
+            raise MA.ModError("m: 1 … 24")
+        return {"congruent": MA.congruent(p["a"], p["b"], p["m"]), "class_a": MA.divmod_(p["a"], p["m"])["r"]}
+    if typ == "mod-clock":
+        m = int(p.get("m", 24))
+        if m not in (7, 12, 24) or not 0 <= int(p["start"]) < m:
+            raise MA.ModError(f"mod-clock: m ∈ {{7, 12, 24}}, 0 ≤ start < m (got m={m}, start={p['start']})")
+        return {"value": MA.clock(p["start"], p["delta"], m)}
+    if typ == "power-cycle":
+        c = MA.power_cycle(p["a"], p["m"])
+        return {"value": MA.powmod(p["a"], p["k"], p["m"]), "period": c["period"], "pre": c["pre"]}
+    if typ == "zm-table":
+        if not 2 <= int(p["m"]) <= 20:
+            raise MA.ModError("m: 2 … 20")
+        return {"units": MA.units(p["m"]), "zero_divisors": MA.zero_divisors(p["m"])}
+    if typ == "check-digit":
+        ds = "".join(ch for ch in str(p["digits"]) if ch.isdigit() or ch in "xX")
+        return {"check": MA.isbn10_check(ds)} if len(ds) == 9 else {"valid": MA.isbn10_valid(ds)}
+    raise KeyError(typ)
 
 
 def _frac(v):
@@ -376,6 +412,16 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                         if "expect_holds" in p_:
                             check(f"component {cid}: {p_.get('label', 'config')}: witnesses hold = {p_['expect_holds']}", r["holds"] == p_["expect_holds"])
                 except (GR.GrowthError, KeyError, ValueError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in MOD_WIDGETS:
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {**{k: v for k, v in cfg.items() if k not in ("presets", "label", "expect")}, **p_}
+                try:
+                    got = _mod_widget_values(c["type"], inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                except (MA.ModError, KeyError, TypeError) as err:
                     qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]

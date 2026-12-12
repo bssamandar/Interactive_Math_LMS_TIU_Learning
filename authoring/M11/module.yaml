@@ -1,0 +1,92 @@
+# Authoring source of truth for module M11 (same standard as M01–M10).
+id: M11
+slug: bolinish-va-modulli-arifmetika
+week: 11
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Bo'linish va modulli arifmetika"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["11.1", "11.2"]   # numbering of the lecture .tex itself (11-BOB)
+dialect: logic              # divisibility and congruences: tools/lmslib/modarith.py and tools/lmslib/numexpr.py
+
+sources:
+  lecture_tex: "11-mavzu_Bolinish_va_modulli_arifmetika_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.tex"
+  slides_text: null
+  slides_pdf: "11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 6–10 that module 11 builds on.
+prior_concepts: [existential_quantifier, direct_proof, parity, counterexample_proof, induction_principle, induction_divisibility,
+                 set_element, function_def, injective, surjective, floor_ceil, sum_formulas, algorithm_def, pseudocode, big_o]
+
+learning_outcomes:
+  - id: M11-LO1
+    text: "Bo'linuvchanlik ta'rifini qo'llaydi: a | b ni tekshiradi, n dan oshmaydigan d ga karralilar sonini ⌊n/d⌋ bilan topadi va 1-teorema hamda 1-xulosa yordamida sodda bo'linuvchanlik tasdiqlarini isbotlaydi."
+  - id: M11-LO2
+    text: "Bo'linish algoritmini qo'llaydi: istalgan butun a va musbat d uchun a div d va a mod d ni (manfiy a bilan ham) topadi, matematik mod bilan dasturlash tillaridagi % operatori farqini tushuntiradi."
+  - id: M11-LO3
+    text: "Taqqoslama ta'rifini va uning ekvivalent tavsiflarini (m | a − b, a mod m = b mod m, a = b + km) qo'llaydi, taqqoslama sinflarini yozadi."
+  - id: M11-LO4
+    text: "Taqqoslamalarni qo'shadi va ko'paytiradi, bo'lish nega mumkin emasligini kontrmisol bilan ko'rsatadi; 2-xulosa va daraja qoldiqlarining davriyligi bilan katta sonlar qoldig'ini hisoblaydi, soat va kalendar masalalarini yechadi."
+  - id: M11-LO5
+    text: "Z_m da qo'shish va ko'paytirishni bajaradi, jadval tuzadi, amallar xossalarini, qarama-qarshi va teskari elementlarni aniqlaydi; nazorat raqami (ISBN-10) ni hisoblaydi va tekshiradi."
+
+concepts:
+  number_theory_intro: "Sonlar nazariyasi va qoldiqlarning tatbiqlari"
+  divides_def: "Bo'linuvchanlik ta'rifi: a | b, bo'luvchi, karrali"
+  divides_vs_fraction: "a | b — mulohaza, b/a — son"
+  count_multiples: "n dan oshmaydigan d ga karralilar soni ⌊n/d⌋"
+  divisibility_props: "Bo'linuvchanlik xossalari (1-teorema)"
+  linear_combination: "1-xulosa: a | mb + nc"
+  division_algorithm: "Bo'linish algoritmi (2-teorema)"
+  div_mod: "div va mod: bo'linma va qoldiq"
+  negative_dividend: "Manfiy bo'linuvchi: qoldiq manfiy bo'lmaydi"
+  programming_mod: "Dasturlash tillaridagi % operatori"
+  divmod_procedure: "div va mod ni hisoblash protsedurasi"
+  congruence_def: "Taqqoslama ta'rifi: a ≡ b (mod m)"
+  congruence_vs_mod: "Taqqoslama (munosabat) va mod (funksiya); 3-teorema"
+  gauss: "Karl Fridrix Gauss"
+  congruence_k: "Ekvivalent tavsif: a = b + km (4-teorema)"
+  congruence_classes: "Taqqoslama sinflari"
+  congruence_arith: "Taqqoslamalarni qo'shish va ko'paytirish (5-teorema)"
+  no_division: "Taqqoslamani bo'lish mumkin emas"
+  mod_reduction: "Qoldiqlar bilan hisoblash (2-xulosa)"
+  power_cycles: "Daraja qoldiqlarining davriyligi"
+  clock_calendar: "Soat va kalendar masalalari"
+  zm_ops: "Z_m da qo'shish va ko'paytirish"
+  zm_properties: "Z_m amallarining xossalari"
+  zm_inverses: "Qarama-qarshi va teskari elementlar, nolning bo'luvchilari"
+  commutative_ring: "Kommutativ gruppa va halqa"
+  check_digit: "Nazorat raqami (ISBN-10)"
+
+segments:
+  - {id: M11-SEG-01, title: "Kirish: qoldiqlar hamma joyda", frames: [1, 4], teaches: [number_theory_intro], lecture: [M11-L-CH11, M11-L-11.1, M11-L-11.1.1], objectives: [M11-LO1]}
+  - {id: M11-SEG-02, title: "Bo'linuvchanlik tushunchasi", frames: [5, 6], teaches: [divides_def, divides_vs_fraction], lecture: [M11-L-11.1.2, M11-L-DEF-01, M11-L-EX-11.1-01], objectives: [M11-LO1]}
+  - {id: M11-SEG-03, title: "n dan oshmaydigan karralilar soni", frames: [7, 7], teaches: [count_multiples], lecture: [M11-L-EX-11.1-02, M11-L-FIG-11.1.1], objectives: [M11-LO1]}
+  - {id: M11-SEG-04, title: "Bo'linuvchanlik xossalari", frames: [8, 8], teaches: [divisibility_props, linear_combination], lecture: [M11-L-11.1.2], objectives: [M11-LO1]}
+  - {id: M11-SEG-05, title: "Bo'linish algoritmi", frames: [9, 10], teaches: [division_algorithm, div_mod], lecture: [M11-L-11.1.3, M11-L-DEF-02], objectives: [M11-LO2]}
+  - {id: M11-SEG-06, title: "Musbat va manfiy bo'linuvchi", frames: [11, 11], teaches: [negative_dividend], lecture: [M11-L-EX-11.1-03, M11-L-EX-11.1-04], objectives: [M11-LO2]}
+  - {id: M11-SEG-07, title: "Dasturlash tillarida % operatori", frames: [12, 12], teaches: [programming_mod], lecture: [M11-L-11.1.3], objectives: [M11-LO2]}
+  - {id: M11-SEG-08, title: "div va mod ni hisoblash", frames: [13, 13], teaches: [divmod_procedure], lecture: [], objectives: [M11-LO2]}
+  - {id: M11-SEG-09, title: "V-1. Bo'linuvchanlik va qoldiqli bo'lish (faqat video)", frames: [14, 15], teaches: [], video_only: true, lecture: [], objectives: [M11-LO1, M11-LO2]}
+  - {id: M11-SEG-10, title: "Taqqoslama tushunchasi", frames: [16, 17], teaches: [congruence_def, congruence_vs_mod], lecture: [M11-L-11.2, M11-L-11.2.1, M11-L-DEF-03], objectives: [M11-LO3]}
+  - {id: M11-SEG-11, title: "5-misol va Gauss", frames: [18, 18], teaches: [gauss], lecture: [M11-L-EX-11.2-05], objectives: [M11-LO3]}
+  - {id: M11-SEG-12, title: "Taqqoslamaning ekvivalent tavsifi va sinflar", frames: [19, 19], teaches: [congruence_k, congruence_classes], lecture: [M11-L-11.2.1], objectives: [M11-LO3]}
+  - {id: M11-SEG-13, title: "Taqqoslamalarni qo'shish va ko'paytirish", frames: [20, 20], teaches: [congruence_arith, no_division], lecture: [M11-L-EX-11.2-06], objectives: [M11-LO4]}
+  - {id: M11-SEG-14, title: "Katta sonlar bilan hisoblash", frames: [21, 21], teaches: [mod_reduction, power_cycles], lecture: [M11-L-EX-11.2-07], objectives: [M11-LO4]}
+  - {id: M11-SEG-15, title: "Keys: kalendar va soat", frames: [22, 22], teaches: [clock_calendar], lecture: [], objectives: [M11-LO4]}
+  - {id: M11-SEG-16, title: "V-2. Taqqoslamalar (faqat video)", frames: [23, 24], teaches: [], video_only: true, lecture: [], objectives: [M11-LO3, M11-LO4]}
+  - {id: M11-SEG-17, title: "m modul bo'yicha arifmetika", frames: [25, 26], teaches: [zm_ops], lecture: [M11-L-11.2.2, M11-L-EX-11.2-08], objectives: [M11-LO5]}
+  - {id: M11-SEG-18, title: "Z_m amallarining xossalari", frames: [27, 27], teaches: [zm_properties, zm_inverses, commutative_ring], lecture: [M11-L-11.2.2], objectives: [M11-LO5]}
+  - {id: M11-SEG-19, title: "Keys: nazorat raqami", frames: [28, 28], teaches: [check_digit], lecture: [], objectives: [M11-LO5]}
+  - {id: M11-SEG-20, title: "V-3. Z_m da arifmetika (faqat video)", frames: [29, 30], teaches: [], video_only: true, lecture: [], objectives: [M11-LO5]}
+  - {id: M11-SEG-21, title: "Xulosa va mustaqil ish", frames: [31, 34], teaches: [], lecture: [M11-L-11.2.3], objectives: [M11-LO1, M11-LO2, M11-LO3, M11-LO4, M11-LO5]}
+
+# The slide parts 1–2 follow §11.1 of the lecture, parts 3–5 follow §11.2.
+slide_example_map: {"1": "11.1", "2": "11.1", "3": "11.2", "4": "11.2", "5": "11.2"}

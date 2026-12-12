@@ -1,0 +1,43 @@
+{
+  "id": "M11-IC-07",
+  "type": "check-digit",
+  "title": "ISBN-10 nazorat raqami",
+  "purpose": "9 ta raqam kiriting — nazorat raqami x₁₀ ni Σ i·xᵢ ≡ 0 (mod 11) shartidan topadi; 10 ta raqam kiritsangiz, raqamni tekshiradi. Tugmalar bitta raqam xatosi yoki qo'shni raqamlar o'rin almashishi qanday aniqlanishini ko'rsatadi.",
+  "config": {
+    "digits": "0-07-288008",
+    "presets": [
+      {
+        "label": "S28: 0-07-288008-?",
+        "digits": "0-07-288008",
+        "expect": {
+          "check": 2
+        }
+      },
+      {
+        "label": "S28: to'liq raqamni tekshirish",
+        "digits": "0-07-288008-2",
+        "expect": {
+          "valid": true
+        }
+      },
+      {
+        "label": "Xato raqam: 0-07-288080-2",
+        "digits": "0-07-288080-2",
+        "expect": {
+          "valid": false
+        }
+      },
+      {
+        "label": "Nazorat raqami X bo'lgan holat",
+        "digits": "0-00-000006",
+        "expect": {
+          "check": 10
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S28",
+    "M11-S33"
+  ]
+}
