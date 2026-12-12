@@ -67,8 +67,8 @@
           "M09-S12"
         ]
       },
-      "finding": "Bir tushuncha uchun ikki imlo: ma'ruzada asosan „suryektiv” (14 marta), ba'zan „syuryektiv” (3 marta); slaydlarda „syuryektiv” / „syuryeksiya”. LMS da „syuryektiv” ishlatildi.",
-      "suggested_fix": "Bitta imloni tanlash."
+      "finding": "Bir tushuncha uchun ikki imlo: ma'ruzada asosan „suryektiv” (14 marta), ba'zan „syuryektiv” (3 marta); slaydlarda „syuryektiv” / „syuryeksiya”. Egasining qarori (2026-12-12): barcha modullarda „sur'ektiv” („sur'eksiya”) yoziladi — LMS matnlari shunga keltirildi; asl manbalar o'zgartirilmagan.",
+      "suggested_fix": "Ma'ruza va slaydlarda ham „sur'ektiv” imlosiga o'tkazish."
     },
     {
       "id": "M09-LING-01",

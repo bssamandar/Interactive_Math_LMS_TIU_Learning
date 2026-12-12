@@ -307,11 +307,11 @@ M09-SEG-06:
         - {text: "$f(0) = -2 < 0$"}
       feedback:
         correct: "To'g'ri: ixtiyoriy $m, n$ uchun $f(m) = f(n)$ dan $m = n$ chiqadi."
-        incorrect: "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa syuryektivlik haqida (va u noto'g'ri)."
+        incorrect: "Ikki qiymatni solishtirish isbot emas; ikkinchi variant esa sur'ektivlik haqida (va u noto'g'ri)."
   summary: "Inyektiv: $f(a) = f(b) \\Rightarrow a = b$ (har bir qiymatga ko'pi bilan bitta strelka). Rad etish — bitta juftlik: $f(1) = f(-1)$. Qat'iy o'suvchi yoki kamayuvchi funksiya — inyektiv."
 
 M09-SEG-07:
-  objective: "Syuryektiv (ustiga) funksiyani ta'riflash va tekshirish; qiymatlar sohasining rolini tushunish."
+  objective: "Sur'ektiv (ustiga) funksiyani ta'riflash va tekshirish; qiymatlar sohasining rolini tushunish."
   theory:
     paragraphs:
       - "M09-L-9.1.2::Ba'zi funksiyalar uchun o'zgarish sohasi"
@@ -321,14 +321,14 @@ M09-SEG-07:
     blocks_after: [M09-L-EX-9.1-13, M09-L-EX-9.1-14, M09-L-EX-9.1-15]
   worked_example: M09-L-EX-9.1-16
   formulas:
-    - {latex: "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)", label: "Syuryektivlik (7-ta'rif)"}
+    - {latex: "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)", label: "Sur'ektivlik (7-ta'rif)"}
   components: [M09-IC-01]
   exercises:
     - id: E1
       level: identify
       type: true_false
       requires: [surjective]
-      prompt: "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U syuryektiv."
+      prompt: "$f(a) = 3, f(b) = 2, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\}$ dan $\\{1, 2, 3, 4\\}$ ga funksiya. U sur'ektiv."
       answer: false
       check: {kind: fn_prop, A: [a, b, c, d], B: [1, 2, 3, 4], map: {a: 3, b: 2, c: 1, d: 3}, prop: surjective}
       feedback:
@@ -353,17 +353,17 @@ M09-SEG-07:
       requires: [surjective]
       prompt: "11/16-misol: ishchilarga ishlar taqsimlanadi. „Har bir ish kimgadir berilgan” sharti funksiyaning qaysi xossasi?"
       options:
-        - {text: "Syuryektivlik (ishlar to'plami — qiymatlar sohasi)", correct: true}
+        - {text: "Sur'ektivlik (ishlar to'plami — qiymatlar sohasi)", correct: true}
         - {text: "Inyektivlik"}
         - {text: "Funksiya bo'lish sharti"}
         - {text: "Teskarilanuvchanlik"}
       feedback:
         correct: "To'g'ri: har bir ishga kamida bitta ishchi — ustiga."
         incorrect: "„Har bir qiymatga kamida bitta strelka” — qaysi ta'rif?"
-  summary: "Syuryektiv: har bir $b \\in B$ ga kamida bitta strelka keladi, ya'ni $f(A) = B$. Rad etish — erishilmaydigan bitta $b$. Xossa qiymatlar sohasiga bog'liq: funksiya qiymatlar sohasi bilan birga beriladi."
+  summary: "Sur'ektiv: har bir $b \\in B$ ga kamida bitta strelka keladi, ya'ni $f(A) = B$. Rad etish — erishilmaydigan bitta $b$. Xossa qiymatlar sohasiga bog'liq: funksiya qiymatlar sohasi bilan birga beriladi."
 
 M09-SEG-08:
-  objective: "Biyeksiyani tanish, to'rt holatni (inyektiv/syuryektiv kombinatsiyalari) farqlash va chekli to'plam uchun natijani bilish."
+  objective: "Biyeksiyani tanish, to'rt holatni (inyektiv/sur'ektiv kombinatsiyalari) farqlash va chekli to'plam uchun natijani bilish."
   theory:
     blocks: [M09-L-DEF-9.1-08, M09-L-EX-9.1-17]
     paragraphs_after:
@@ -378,9 +378,9 @@ M09-SEG-08:
       requires: [bijection]
       prompt: "$f(a) = 2, f(b) = 4, f(c) = 1, f(d) = 3$ — $\\{a, b, c, d\\} \\to \\{1, 2, 3, 4\\}$. Qaysi xossalarga ega?"
       options:
-        - {text: "inyektiv, syuryektiv — biyeksiya", props: [injective, surjective, bijective], correct: true}
+        - {text: "inyektiv, sur'ektiv — biyeksiya", props: [injective, surjective, bijective], correct: true}
         - {text: "faqat inyektiv", props: [injective]}
-        - {text: "faqat syuryektiv", props: [surjective]}
+        - {text: "faqat sur'ektiv", props: [surjective]}
         - {text: "hech biri", props: []}
       check: {kind: fn_prop_options, A: [a, b, c, d], B: [1, 2, 3, 4], map: {a: 2, b: 4, c: 1, d: 3}}
       feedback:
@@ -392,30 +392,30 @@ M09-SEG-08:
       requires: [bijection, finite_inj_surj]
       prompt: "$A$ — 7 elementli to'plam, $f : A \\to A$ inyektiv. Unda $f$ ..."
       options:
-        - {text: "albatta syuryektiv, demak biyeksiya", correct: true}
-        - {text: "syuryektiv bo'lmasligi mumkin"}
-        - {text: "hech qachon syuryektiv emas"}
+        - {text: "albatta sur'ektiv, demak biyeksiya", correct: true}
+        - {text: "sur'ektiv bo'lmasligi mumkin"}
+        - {text: "hech qachon sur'ektiv emas"}
         - {text: "ayniyat funksiyasi bo'lishi shart"}
       feedback:
         correct: "To'g'ri: 7 ta turli qiymat 7 elementli to'plamni to'liq qoplaydi."
-        incorrect: "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv."
+        incorrect: "Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ sur'ektiv."
     - id: E3
       level: transfer
       type: mcq
       requires: [bijection, finite_inj_surj]
       prompt: "$f : \\mathbf N \\to \\mathbf N$, $f(n) = n + 1$. Qaysi tasdiq to'g'ri?"
       options:
-        - {text: "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ syuryektiv” buziladi", correct: true}
+        - {text: "Inyektiv, lekin ustiga emas (0 ga erishilmaydi) — cheksiz to'plamda „inyektiv ⇔ sur'ektiv” buziladi", correct: true}
         - {text: "Biyeksiya"}
         - {text: "Ustiga, lekin inyektiv emas"}
         - {text: "Funksiya emas"}
       feedback:
         correct: "To'g'ri (S13): $n + 1 = 0$ ning natural yechimi yo'q."
         incorrect: "0 ning asli bormi? Ikki turli $n$ bir qiymatga o'tadimi?"
-  summary: "Biyeksiya = inyektiv + syuryektiv (o'zaro bir qiymatli moslik). Misol: ayniyat funksiyasi $\\iota_A(x) = x$. Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv; cheksizda bu buziladi ($n \\mapsto n + 1$ on $\\mathbf N$)."
+  summary: "Biyeksiya = inyektiv + sur'ektiv (o'zaro bir qiymatli moslik). Misol: ayniyat funksiyasi $\\iota_A(x) = x$. Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ sur'ektiv; cheksizda bu buziladi ($n \\mapsto n + 1$ on $\\mathbf N$)."
 
 M09-SEG-09:
-  objective: "Funksiyaning inyektiv / syuryektiv ekanini isbotlash yoki rad etish yo'riqnomasini qo'llash."
+  objective: "Funksiyaning inyektiv / sur'ektiv ekanini isbotlash yoki rad etish yo'riqnomasini qo'llash."
   theory:
     paragraphs:
       - "M09-L-9.1.2::Kelgusida foydalanish uchun"
@@ -428,12 +428,12 @@ M09-SEG-09:
       type: classify
       requires: [inj_surj_proofs]
       prompt: "Har bir isbot qadamini maqsadiga mos joylang."
-      categories: ["inyektivni isbotlash", "inyektivni rad etish", "syuryektivni isbotlash", "syuryektivni rad etish"]
+      categories: ["inyektivni isbotlash", "inyektivni rad etish", "sur'ektivni isbotlash", "sur'ektivni rad etish"]
       items:
         - {text: "ixtiyoriy $x, y$ uchun $f(x) = f(y)$ dan $x = y$ ni chiqarish", answer: "inyektivni isbotlash"}
         - {text: "$x \\neq y$, lekin $f(x) = f(y)$ bo'lgan juftlik topish", answer: "inyektivni rad etish"}
-        - {text: "ixtiyoriy $y \\in B$ uchun $f(x) = y$ ni yechib, $x \\in A$ ekanini tekshirish", answer: "syuryektivni isbotlash"}
-        - {text: "hech qanday $x$ ga mos kelmaydigan bitta $y$ topish", answer: "syuryektivni rad etish"}
+        - {text: "ixtiyoriy $y \\in B$ uchun $f(x) = y$ ni yechib, $x \\in A$ ekanini tekshirish", answer: "sur'ektivni isbotlash"}
+        - {text: "hech qanday $x$ ga mos kelmaydigan bitta $y$ topish", answer: "sur'ektivni rad etish"}
       feedback:
         correct: "To'g'ri: „ha” uchun umumiy dalil, „yo'q” uchun bitta kontrmisol."
         incorrect: "Isbot — ixtiyoriy elementlar uchun; rad etish — bitta misol."
@@ -441,7 +441,7 @@ M09-SEG-09:
       level: solve
       type: order_steps
       requires: [inj_surj_proofs, surjective]
-      prompt: "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning syuryektivligini isbotlash qadamlarini tartiblang."
+      prompt: "$f : \\mathbf R \\to \\mathbf R$, $f(x) = 4x - 7$ ning sur'ektivligini isbotlash qadamlarini tartiblang."
       steps:
         - {text: "Ixtiyoriy $y \\in \\mathbf R$ ni olamiz."}
         - {text: "$4x - 7 = y$ tenglamani yechamiz: $x = (y + 7)/4$."}
@@ -463,13 +463,13 @@ M09-SEG-09:
       feedback:
         correct: "To'g'ri: talabalar soni 5 dan ko'p bo'lsa, ikki talaba bir xil baho oladi (S14)."
         incorrect: "Talabalar baholardan ko'p bo'lsa, nima bo'ladi?"
-  summary: "Inyektiv — ixtiyoriy $x, y$: $f(x) = f(y) \\Rightarrow x = y$; rad — bitta juftlik. Syuryektiv — ixtiyoriy $y$: $f(x) = y$ ni yechib, $x \\in A$; rad — erishilmaydigan bitta $y$."
+  summary: "Inyektiv — ixtiyoriy $x, y$: $f(x) = f(y) \\Rightarrow x = y$; rad — bitta juftlik. Sur'ektiv — ixtiyoriy $y$: $f(x) = y$ ni yechib, $x \\in A$; rad — erishilmaydigan bitta $y$."
 
 M09-SEG-10:
   objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
   student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
-  summary: "V-1: o'zgarish sohasi va tasvir, inyektiv/syuryektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
+  summary: "V-1: o'zgarish sohasi va tasvir, inyektiv/sur'ektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
 
 M09-SEG-11:
   objective: "Teskari funksiyani topish, faqat biyeksiya teskarilanuvchi ekanini va f⁻¹ ≠ 1/f ni bilish; sohani toraytirish."
@@ -1242,4 +1242,4 @@ M09-SEG-27:
       feedback:
         correct: "To'g'ri: $(10 \\cdot 11/2)^2 = 55^2 = 3025$."
         incorrect: "$\\sum k^3 = (n(n + 1)/2)^2$."
-  summary: "Funksiya — har bir $a$ ga aynan bitta $b$; inyektiv, syuryektiv, biyeksiya (faqat u teskarilanuvchi); $f \\circ g$ — avval $g$; $\\lfloor x \\rfloor$, $\\lceil x \\rceil$; rekurrent munosabat + boshlang'ich shartlar; $\\sum$ va geometrik yig'indi formulasi."
+  summary: "Funksiya — har bir $a$ ga aynan bitta $b$; inyektiv, sur'ektiv, biyeksiya (faqat u teskarilanuvchi); $f \\circ g$ — avval $g$; $\\lfloor x \\rfloor$, $\\lceil x \\rceil$; rekurrent munosabat + boshlang'ich shartlar; $\\sum$ va geometrik yig'indi formulasi."

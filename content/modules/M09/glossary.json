@@ -94,7 +94,7 @@
     },
     {
       "id": "M09-G09",
-      "term": "ustiga funksiya (syuryeksiya)",
+      "term": "ustiga funksiya (sur'eksiya)",
       "en": "onto, surjective function",
       "definition": "Har bir b ∈ B uchun f(a) = b bo'ladigan a ∈ A mavjud; o'zgarish sohasi = qiymatlar sohasi.",
       "refs": [
@@ -107,7 +107,7 @@
       "id": "M09-G10",
       "term": "biyeksiya",
       "en": "bijection, one-to-one correspondence",
-      "definition": "Ham inyektiv, ham syuryektiv funksiya (o'zaro bir qiymatli moslik).",
+      "definition": "Ham inyektiv, ham sur'ektiv funksiya (o'zaro bir qiymatli moslik).",
       "refs": [
         "M09-L-DEF-9.1-08",
         "M09-S13"
