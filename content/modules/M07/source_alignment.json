@@ -1,0 +1,1300 @@
+{
+  "module": "M07",
+  "segments": [
+    {
+      "segment_id": "M07-SEG-01",
+      "lesson_id": "M07-ML-01",
+      "title": "Kirish: nega „ko'p misolda tekshirdim” — isbot emas?",
+      "slides": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.1"
+      ],
+      "concepts": [
+        "proof_concept"
+      ],
+      "learning_outcomes": [
+        "M07-LO1",
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-01-E1",
+        "M07-ML-01-E2",
+        "M07-ML-01-E3"
+      ],
+      "components": [
+        "M07-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-02",
+      "lesson_id": "M07-ML-02",
+      "title": "Asosiy atamalar: teorema, aksioma, lemma, natija, gipoteza",
+      "slides": [
+        "M07-S05",
+        "M07-S06",
+        "M07-S07"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.2"
+      ],
+      "concepts": [
+        "proof_terms"
+      ],
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-02-E1",
+        "M07-ML-02-E2",
+        "M07-ML-02-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-03",
+      "lesson_id": "M07-ML-03",
+      "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
+      "slides": [
+        "M07-S08"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.3",
+        "M07-L-7.1.4"
+      ],
+      "concepts": [
+        "hidden_quantifier"
+      ],
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-03-E1",
+        "M07-ML-03-E2",
+        "M07-ML-03-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-04",
+      "lesson_id": "M07-ML-04",
+      "title": "To'g'ridan-to'g'ri isbot",
+      "slides": [
+        "M07-S09",
+        "M07-S10"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.5",
+        "M07-L-DEF-01",
+        "M07-L-EX-7.1-01",
+        "M07-L-EX-7.1-02"
+      ],
+      "concepts": [
+        "direct_proof",
+        "parity"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-04-E1",
+        "M07-ML-04-E2",
+        "M07-ML-04-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-05",
+      "lesson_id": "M07-ML-05",
+      "title": "Misol: ikki ratsional sonning yig'indisi",
+      "slides": [
+        "M07-S11"
+      ],
+      "lecture_refs": [
+        "M07-L-DEF-02",
+        "M07-L-EX-7.1-08"
+      ],
+      "concepts": [
+        "rational"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-05-E1",
+        "M07-ML-05-E2",
+        "M07-ML-05-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-06",
+      "lesson_id": "M07-ML-06",
+      "title": "Kontrapozitsiya yordamida isbotlash",
+      "slides": [
+        "M07-S12",
+        "M07-S13"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.6",
+        "M07-L-EX-7.1-03"
+      ],
+      "concepts": [
+        "contraposition"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-06-E1",
+        "M07-ML-06-E2",
+        "M07-ML-06-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-07",
+      "lesson_id": "M07-ML-07",
+      "title": "Qachon kontrapozitsiya qulay?",
+      "slides": [
+        "M07-S14"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-04",
+        "M07-L-EX-7.1-09"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-07-E1",
+        "M07-ML-07-E2",
+        "M07-ML-07-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-08",
+      "lesson_id": "M07-ML-08",
+      "title": "Bo'sh va trivial isbotlar",
+      "slides": [
+        "M07-S15"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-05",
+        "M07-L-EX-7.1-06",
+        "M07-L-EX-7.1-07"
+      ],
+      "concepts": [
+        "vacuous_trivial"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-08-E1",
+        "M07-ML-08-E2",
+        "M07-ML-08-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-09",
+      "lesson_id": "M07-ML-09",
+      "title": "Kichik isbotlash strategiyasi",
+      "slides": [
+        "M07-S16"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "proof_strategy"
+      ],
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-09-E1",
+        "M07-ML-09-E2",
+        "M07-ML-09-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-10",
+      "lesson_id": "M07-ML-10",
+      "title": "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari (faqat video)",
+      "slides": [
+        "M07-S17",
+        "M07-S18"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M07-SEG-11",
+      "lesson_id": "M07-ML-11",
+      "title": "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyili",
+      "slides": [
+        "M07-S19",
+        "M07-S20"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.7",
+        "M07-L-EX-7.1-10",
+        "M07-L-EX-7.1-12"
+      ],
+      "concepts": [
+        "contradiction_proof",
+        "pigeonhole"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-11-E1",
+        "M07-ML-11-E2",
+        "M07-ML-11-E3"
+      ],
+      "components": [
+        "M07-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-12",
+      "lesson_id": "M07-ML-12",
+      "title": "Klassika: √2 irratsional",
+      "slides": [
+        "M07-S21"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-11"
+      ],
+      "concepts": [
+        "sqrt2"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-12-E1",
+        "M07-ML-12-E2",
+        "M07-ML-12-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-13",
+      "lesson_id": "M07-ML-13",
+      "title": "Raymond Smullyan va ritsarlar oroli",
+      "slides": [
+        "M07-S22"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "knights_proof"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-13-E1",
+        "M07-ML-13-E2"
+      ],
+      "components": [
+        "M07-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-14",
+      "lesson_id": "M07-ML-14",
+      "title": "Ekvivalentlik isbotlari",
+      "slides": [
+        "M07-S23",
+        "M07-S24"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-13",
+        "M07-L-EX-7.1-14"
+      ],
+      "concepts": [
+        "equivalence_proof"
+      ],
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-14-E1",
+        "M07-ML-14-E2",
+        "M07-ML-14-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-15",
+      "lesson_id": "M07-ML-15",
+      "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
+      "slides": [
+        "M07-S25"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-15"
+      ],
+      "concepts": [
+        "counterexample_proof"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-15-E1",
+        "M07-ML-15-E2",
+        "M07-ML-15-E3"
+      ],
+      "components": [
+        "M07-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-16",
+      "lesson_id": "M07-ML-16",
+      "title": "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol (faqat video)",
+      "slides": [
+        "M07-S26",
+        "M07-S27"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M07-SEG-17",
+      "lesson_id": "M07-ML-17",
+      "title": "„1 = 2” isboti: xato qayerda?",
+      "slides": [
+        "M07-S28",
+        "M07-S29"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.8",
+        "M07-L-EX-7.1-16"
+      ],
+      "concepts": [
+        "algebra_error"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-17-E1",
+        "M07-ML-17-E2",
+        "M07-ML-17-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-18",
+      "lesson_id": "M07-ML-18",
+      "title": "Mantiqiy xatolar va aylanma mantiq",
+      "slides": [
+        "M07-S30"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.1-17",
+        "M07-L-EX-7.1-18",
+        "M07-L-EX-7.1-19",
+        "M07-L-7.1.9"
+      ],
+      "concepts": [
+        "logical_fallacy"
+      ],
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-18-E1",
+        "M07-ML-18-E2",
+        "M07-ML-18-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-19",
+      "lesson_id": "M07-ML-19",
+      "title": "Aqliy hujum: qaysi usul?",
+      "slides": [
+        "M07-S31"
+      ],
+      "lecture_refs": [
+        "M07-L-7.1.10"
+      ],
+      "concepts": [
+        "method_choice"
+      ],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-19-E1",
+        "M07-ML-19-E2",
+        "M07-ML-19-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-20",
+      "lesson_id": "M07-ML-20",
+      "title": "Cheksiz narvon va dominolar",
+      "slides": [
+        "M07-S32",
+        "M07-S33"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2",
+        "M07-L-7.2.1",
+        "M07-L-FIG-7.2.1",
+        "M07-L-FIG-7.2.2"
+      ],
+      "concepts": [
+        "induction_idea"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-20-E1",
+        "M07-ML-20-E2",
+        "M07-ML-20-E3"
+      ],
+      "components": [
+        "M07-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-21",
+      "lesson_id": "M07-ML-21",
+      "title": "Matematik induksiya prinsipi",
+      "slides": [
+        "M07-S34"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.2",
+        "M07-L-7.2.3"
+      ],
+      "concepts": [
+        "induction_principle"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-21-E1",
+        "M07-ML-21-E2",
+        "M07-ML-21-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-22",
+      "lesson_id": "M07-ML-22",
+      "title": "Induksiya bo'yicha isbot shabloni",
+      "slides": [
+        "M07-S35"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.5",
+        "M07-L-7.2.7",
+        "M07-L-EX-7.2-01"
+      ],
+      "concepts": [
+        "induction_template"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-22",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-22-E1",
+        "M07-ML-22-E2",
+        "M07-ML-22-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-23",
+      "lesson_id": "M07-ML-23",
+      "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz",
+      "slides": [
+        "M07-S36"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.6",
+        "M07-L-EX-7.2-02"
+      ],
+      "concepts": [
+        "induction_sums"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-23",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-23-E1",
+        "M07-ML-23-E2",
+        "M07-ML-23-E3"
+      ],
+      "components": [
+        "M07-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-24",
+      "lesson_id": "M07-ML-24",
+      "title": "Geometrik progressiya va tengsizliklar",
+      "slides": [
+        "M07-S37"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.4",
+        "M07-L-EX-7.2-03",
+        "M07-L-EX-7.2-04",
+        "M07-L-EX-7.2-05",
+        "M07-L-EX-7.2-06"
+      ],
+      "concepts": [
+        "induction_base"
+      ],
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-24",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-24-E1",
+        "M07-ML-24-E2",
+        "M07-ML-24-E3"
+      ],
+      "components": [
+        "M07-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-25",
+      "lesson_id": "M07-ML-25",
+      "title": "Bo'linuvchanlik va xato induksiya",
+      "slides": [
+        "M07-S38"
+      ],
+      "lecture_refs": [
+        "M07-L-EX-7.2-07",
+        "M07-L-EX-7.2-08"
+      ],
+      "concepts": [
+        "induction_divisibility",
+        "induction_error"
+      ],
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-25",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-25-E1",
+        "M07-ML-25-E2",
+        "M07-ML-25-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-26",
+      "lesson_id": "M07-ML-26",
+      "title": "V-3. Matematik induksiya (faqat video)",
+      "slides": [
+        "M07-S39",
+        "M07-S40"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-26",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M07-SEG-27",
+      "lesson_id": "M07-ML-27",
+      "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+      "slides": [
+        "M07-S41"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.8"
+      ],
+      "concepts": [
+        "loop_invariant"
+      ],
+      "learning_outcomes": [
+        "M07-LO6"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-27",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-27-E1",
+        "M07-ML-27-E2",
+        "M07-ML-27-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M07-SEG-28",
+      "lesson_id": "M07-ML-28",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "slides": [
+        "M07-S42",
+        "M07-S43",
+        "M07-S44",
+        "M07-S45"
+      ],
+      "lecture_refs": [
+        "M07-L-7.2.9"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M07-VID-28",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M07-ML-28-E1",
+        "M07-ML-28-E2",
+        "M07-ML-28-E3"
+      ],
+      "components": [
+        "M07-IC-04"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M07-L-7.1",
+        "label": "7.1-§",
+        "title": "Isbotlarga kirish",
+        "level": 2
+      },
+      {
+        "id": "M07-L-7.1.1",
+        "label": "7.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.2",
+        "label": "7.1.2",
+        "title": "Ba'zi atamalar",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.3",
+        "label": "7.1.3",
+        "title": "Teoremalarning qanday ifodalanishini tushunish",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.4",
+        "label": "7.1.4",
+        "title": "Teoremalarni isbotlash usullari",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.5",
+        "label": "7.1.5",
+        "title": "To'g'ridan-to'g'ri isbotlar",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.6",
+        "label": "7.1.6",
+        "title": "Kontrapozitsiya yordamida isbotlash",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.7",
+        "label": "7.1.7",
+        "title": "Qarama-qarshilik yordamida isbotlash",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.8",
+        "label": "7.1.8",
+        "title": "Isbotlardagi xatolar",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.9",
+        "label": "7.1.9",
+        "title": "Bu faqat boshlanishi",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.1.10",
+        "label": "7.1.10",
+        "title": "Mashqlar",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2",
+        "label": "7.2-§",
+        "title": "Matematik Induksiya",
+        "level": 2
+      },
+      {
+        "id": "M07-L-7.2.1",
+        "label": "7.2.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.2",
+        "label": "7.2.2",
+        "title": "Matematik Induksiya",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.3",
+        "label": "7.2.3",
+        "title": "Nima uchun Matematik Induksiya Asosli",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.4",
+        "label": "7.2.4",
+        "title": "To'g'ri Induksiya Asosini Tanlash",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.5",
+        "label": "7.2.5",
+        "title": "Matematik Induksiya yordamida isbotlash bo'yicha ko'rsatmalar",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.6",
+        "label": "7.2.6",
+        "title": "Matematik induksiyaning yaxshi va yomon tomonlari",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.7",
+        "label": "7.2.7",
+        "title": "Matematik induksiya yordamida isbotlash misollari",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.8",
+        "label": "7.2.8",
+        "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+        "level": 3
+      },
+      {
+        "id": "M07-L-7.2.9",
+        "label": "7.2.9",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M07-L-DEF-01",
+        "number": "1",
+        "section": "7.1",
+        "subsection": "7.1.5",
+        "text": "Agar $n = 2k$ bo'ladigan $k$ butun son mavjud bo'lsa, $n$ butun son juft bo'ladi va agar $n = 2k + 1$ bo'ladigan $k$ butun son mavjud bo'lsa, $n$ toq bo'ladi. (E'tibor bering, har bir butun son yo juft, yo toq bo'ladi va hech bir butun son ham juft, ham toq bo'lmaydi.) Ikkita butun son ikkalasi ham juft yoki ikkalasi ham toq bo'lsa, bir xil juftlikka (parity) ega bo'ladi; biri juft va ikkinchisi toq bo'lsa, ular qarama-qarshi juftlikka ega bo'ladi."
+      },
+      {
+        "id": "M07-L-DEF-02",
+        "number": "2",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar $r = p/q$ bo'ladigan $p$ va $q \\neq 0$ butun sonlari mavjud bo'lsa, $r$ haqiqiy son ratsional deyiladi. Ratsional bo'lmagan haqiqiy son irratsional deyiladi."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M07-L-EX-7.1-01",
+        "number": "1",
+        "section": "7.1",
+        "subsection": "7.1.5",
+        "text": "``Agar $n$ toq butun son bo'lsa, u holda $n^2$ toqdir” teoremasining to'g'ridan-to'g'ri isbotini keltiring. Yechilishi: E'tibor bering, bu teorema $\\forall n(P(n) \\rightarrow Q(n))$ ekanligini ta'kidlaydi, bu yerda $P(n)$ – ``$n$ toq butun son” va $Q(n)$ – ``$n^2$ toq”. Aytganimizdek, biz matematik isbotlardagi odatiy kelishuvga amal qilib, umumiylik kvantorini ochiq-oydin ishlatmasdan $P(n)$ dan $Q(n)$ kelib chiqishini ko'rsatamiz. Ushbu teoremaning to'g'ridan-to'g'ri isbotini boshlash uchun biz ushbu shartli tasdiqning gipotezasi to'g'ri deb faraz qilamiz, ya'ni $n$ toq deb faraz qilamiz. Toq butun sonning ta'rifiga ko'ra, $n = 2k + 1$ kelib chiqadi, bu yerda $k$ qandaydir butun son. Biz $n^2$ ham toq ekanligini ko'rsatmoqchimiz. Biz $n^2$ ni ifodalovchi yangi ifodani hosil qilish uchun $n = 2k + 1$ tenglikning ikkala tomonini kvadratga ko'tarishimiz mumkin. Buni bajarganimizda, biz $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$ ekanligini topamiz. Toq butun sonning ta'rifiga ko'ra, biz $n^2$ toq butun son degan xulosaga kelishimiz mumkin (u butun sonning ikkilanganidan birga ortiq). Natijada, biz agar $n$ toq butun son bo'lsa, u holda $n^2$ toq butun son ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-02",
+        "number": "2",
+        "section": "7.1",
+        "subsection": "7.1.5",
+        "text": "Agar $m$ va $n$ ikkalasi ham to'la kvadrat bo'lsa, u holda $mn$ ham to'la kvadrat ekanligining to'g'ridan-to'g'ri isbotini keltiring. (Agar $a = b^2$ bo'ladigan $b$ butun son mavjud bo'lsa, $a$ butun son to'la kvadrat bo'ladi.) Yechilishi: Ushbu teoremaning to'g'ridan-to'g'ri isbotini keltirish uchun biz ushbu shartli tasdiqning gipotezasini to'g'ri deb faraz qilamiz, ya'ni $m$ va $n$ ikkalasi ham to'la kvadrat deb faraz qilamiz. To'la kvadratning ta'rifiga ko'ra, $m = s^2$ va $n = t^2$ bo'ladigan $s$ va $t$ butun sonlari mavjud bo'ladi. Isbotning maqsadi $m$ va $n$ to'la kvadrat bo'lganda $mn$ ham to'la kvadrat bo'lishi kerakligini ko'rsatishdir; oldinga qarab, biz $mn$ da $m$ o'rniga $s^2$ va $n$ o'rniga $t^2$ ni qo'yish orqali buni qanday ko'rsatishimiz mumkinligini ko'ramiz. Bu bizga $mn = s^2t^2$ ekanligini bildiradi. Shunday qilib, ko'paytirishning o'rin almashtirish va guruhlash (commutativity and associativity) xossalaridan foydalanib, $mn = s^2t^2 = (ss)(tt) = (st)(st) = (st)^2$ ga ega bo'lamiz. To'la kvadratning ta'rifiga ko'ra, $mn$ ham to'la kvadrat ekanligi kelib chiqadi, chunki u $st$ butun sonning kvadrati hisoblanadi. Biz agar $m$ va $n$ ikkalasi ham to'la kvadrat bo'lsa, u holda $mn$ ham to'la kvadrat ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-03",
+        "number": "3",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar $n$ butun son va $3n + 2$ toq bo'lsa, u holda $n$ toq ekanligini isbotlang. Yechilishi: Biz dastlab to'g'ridan-to'g'ri isbotlashga urinib ko'ramiz. To'g'ridan-to'g'ri isbotni qurish uchun avval $3n + 2$ toq butun son deb faraz qilamiz. Toq butun sonning ta'rifidan bilamizki, qandaydir $k$ butun son uchun $3n + 2 = 2k + 1$ bo'ladi. Ushbu faktdan foydalanib $n$ ning toq ekanligini ko'rsata olamizmi? Biz $3n + 1 = 2k$ ekanligini ko'ramiz, lekin bu yerdan $n$ toq ekanligi haqida xulosa chiqarishning to'g'ridan-to'g'ri yo'li yo'qdek ko'rinadi. To'g'ridan-to'g'ri isbotga bo'lgan urinishimiz muvaffaqiyatsizlikka uchragani sababli, keyingi qadamda kontrapozitsiya yordamida isbotlashni sinab ko'ramiz. Kontrapozitsiya yordamida isbotlashning birinchi qadami \"Agar $3n + 2$ toq bo'lsa, u holda $n$ toq\" shartli tasdig'ining xulosasini noto'g'ri deb faraz qilishdir; ya'ni $n$ juft deb faraz qilish. U holda, juft butun sonning ta'rifiga ko'ra, qandaydir $k$ butun son uchun $n = 2k$ bo'ladi. $n$ o'rniga $2k$ ni qo'ysak, $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1)$ ekanligini topamiz. Bu bizga $3n + 2$ juft ekanligini (chunki u $2$ ga karrali) va shuning uchun toq emasligini bildiradi. Bu teoremaning shartini inkor etishdir. Shartli tasdiq xulosasining inkori gipotezaning inkorini keltirib chiqargani uchun, dastlabki shartli tasdiq to'g'ridir. Kontrapozitsiya orqali isbotimiz muvaffaqiyatli bo'ldi; biz \"Agar $3n + 2$ toq bo'lsa, u holda $n$ toq\" teoremasini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-04",
+        "number": "4",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar musbat butun $a$ va $b$ sonlari uchun $n = ab$ bo'lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$ ekanligini isbotlang. Yechilishi: $n = ab$ (bu yerda $a$ va $b$ musbat butun sonlar) tenglamasidan to'g'ridan-to'g'ri $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$ ekanligini ko'rsatishning aniq yo'li bo'lmagani uchun, biz kontrapozitsiya yordamida isbotlashga urinib ko'ramiz. Kontrapozitsiya yordamida isbotlashning birinchi qadami \"Agar $a$ va $b$ musbat butun sonlar uchun $n = ab$ bo'lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$\" shartli tasdig'ining xulosasini noto'g'ri deb faraz qilishdir. Ya'ni, $(a \\le \\sqrt{n}) \\vee (b \\le \\sqrt{n})$ tasdig'ini noto'g'ri deb faraz qilamiz. De Morgan qonuni hamda dizyunksiya ma'nosidan foydalanib, bu $a \\le \\sqrt{n}$ va $b \\le \\sqrt{n}$ tasdiqlarining ikkalasi ham noto'g'ri ekanligini anglatadi. Bu esa $a > \\sqrt{n}$ va $b > \\sqrt{n}$ ekanligini keltirib chiqaradi. Biz ushbu tengsizliklarni ko'paytirib (agar $0 < s < t$ va $0 < u < v$ bo'lsa, $su < tv$ ekanligi faktidan foydalanib), $ab > \\sqrt{n} \\cdot \\sqrt{n} = n$ ni hosil qilamiz. Bu $ab \\neq n$ ekanligini ko'rsatadi, va bu $n = ab$ tasdig'iga ziddir. Shartli tasdiq xulosasining inkori gipotezaning inkorini keltirib chiqargani uchun, dastlabki shartli tasdiq to'g'ri bo'ladi. Kontrapozitsiya orqali isbotimiz muvaffaqiyatli bo'ldi; biz isbotladikki, agar $a$ va $b$ musbat butun sonlar uchun $n = ab$ bo'lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-05",
+        "number": "5",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar aniqlanish sohasi barcha butun sonlardan iborat bo'lsa va $P(n)$ ``Agar $n > 1$ bo'lsa, u holda $n^2 > n$” bo'lsa, $P(0)$ mulohazaning to'g'ri ekanligini ko'rsating. Yechilishi: E'tibor bering, $P(0)$ – bu ``Agar $0 > 1$ bo'lsa, u holda $0^2 > 0$”. Biz $P(0)$ ni bo'sh isbot yordamida ko'rsatishimiz mumkin. Haqiqatan ham, $0 > 1$ gipotezasi noto'g'ri. Bu bizga $P(0)$ ning avtomatik ravishda to'g'ri ekanligini bildiradi. $\\blacktriangleleft$ Eslatma: Ushbu shartli tasdiq xulosasi bo'lgan $0^2 > 0$ ning noto'g'riligi, shartli tasdiqning rostlik qiymatiga ta'sir qilmaydi, chunki noto'g'ri gipotezaga ega shartli tasdiq har doim to'g'ri bo'lishi kafolatlanadi."
+      },
+      {
+        "id": "M07-L-EX-7.1-06",
+        "number": "6",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar $n$ soni $10 \\le n \\le 15$ bo'lgan to'la kvadrat butun son bo'lsa, u holda $n$ to'la kub ham ekanligini isbotlang. Yechilishi: E'tibor bering, $10 \\le n \\le 15$ bo'lgan to'la kvadrat $n$ sonlari yo'q, chunki $3^2 = 9$ va $4^2 = 16$. Shuning uchun, $n$ sonining $10 \\le n \\le 15$ oraliqdagi to'la kvadrat butun son ekanligi haqidagi tasdiq barcha $n$ butun sonlar uchun noto'g'ridir. Natijada, isbotlanishi kerak bo'lgan tasdiq barcha $n$ butun sonlar uchun to'g'ri bo'ladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-07",
+        "number": "7",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Aniqlanish sohasi barcha manfiy bo'lmagan butun sonlardan iborat bo'lsin va $P(n)$ ``Agar $a$ va $b$ musbat butun sonlar va $a \\ge b$ bo'lsa, u holda $a^n \\ge b^n$” bo'lsin. $P(0)$ to'g'ri ekanligini ko'rsating. Yechilishi: $P(0)$ mulohaza ``Agar $a \\ge b$ bo'lsa, u holda $a^0 \\ge b^0$” dir. $a^0 = b^0 = 1$ bo'lganligi sababli, ``Agar $a \\ge b$ bo'lsa, u holda $a^0 \\ge b^0$” shartli tasdig'ining xulosasi to'g'ridir. Shuning uchun, $P(0)$ bo'lgan ushbu shartli tasdiq to'g'ri. Bu trivial isbotga misoldir. E'tibor bering, ``$a \\ge b$” tasdig'i bo'lgan gipoteza ushbu isbotda kerak bo'lmadi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-08",
+        "number": "8",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Ikkita ratsional sonning yig'indisi ratsional ekanligini isbotlang. (E'tibor bering, agar biz bu yerda yashirin kvantorlarni kiritsak, biz isbotlamoqchi bo'lgan teorema quyidagicha bo'ladi: ``Har bir $r$ haqiqiy son va har bir $s$ haqiqiy son uchun, agar $r$ va $s$ ratsional sonlar bo'lsa, u holda $r + s$ ratsionaldir.”) Yechilishi: Biz dastlab to'g'ridan-to'g'ri isbotlashga urinib ko'ramiz. Boshlash uchun, faraz qilaylik, $r$ va $s$ ratsional sonlar bo'lsin. Ratsional sonning ta'rifiga ko'ra, $r = p/q$ bo'ladigan $p$ va $q \\neq 0$ butun sonlari hamda $s = t/u$ bo'ladigan $t$ va $u \\neq 0$ butun sonlari mavjud. Ushbu ma'lumotdan foydalanib $r + s$ ratsional ekanligini ko'rsata olamizmi? Ya'ni, biz $r + s = v/w$ va $w \\neq 0$ bo'ladigan $v$ va $w$ butun sonlarini topa olamizmi? Ushbu $v$ va $w$ butun sonlarini topish maqsadida biz $r = p/q$ va $s = t/u$ ni $qu$ umumiy maxrajdan foydalanib qo'shamiz. Shunda biz quyidagini topamiz: \\[ r + s = pq + tu = pu + qtqu. \\] $q \\neq 0$ va $u \\neq 0$ bo'lganligi sababli, $qu \\neq 0$ ekanligi kelib chiqadi. Natijada, biz $r + s$ ni ikkita butun sonning nisbati sifatida ifodaladik, $v = pu + qt$ va $w = qu$, bu yerda $w \\neq 0$. Bu $r + s$ ning ratsional ekanligini anglatadi. Biz ikkita ratsional sonning yig'indisi ratsional ekanligini isbotladik; to'g'ridan-to'g'ri isbotni topishga bo'lgan urinishimiz muvaffaqiyatli yakunlandi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-09",
+        "number": "9",
+        "section": "7.1",
+        "subsection": "7.1.6",
+        "text": "Agar $n$ butun son va $n^2$ toq bo'lsa, u holda $n$ toq ekanligini isbotlang. Yechilishi: Biz avval to'g'ridan-to'g'ri isbotlashga urinib ko'ramiz. Faraz qilaylik, $n$ butun son va $n^2$ toq bo'lsin. Toq butun sonning ta'rifidan kelib chiqadiki, $n^2 = 2k + 1$ bo'ladigan $k$ butun son mavjud. Biz ushbu ma'lumotdan $n$ toq ekanligini ko'rsatish uchun foydalana olamizmi? $n$ toq ekanligini ko'rsatishning aniq yo'li yo'qdek ko'rinadi, chunki $n$ uchun tenglamani yechish $n = \\pm \\sqrt{2k + 1}$ ni beradi, bu esa unchalik foydali emas. To'g'ridan-to'g'ri isbotdan foydalanish bo'yicha bu urinish samara bermagani uchun, biz keyingi qadamda kontrapozitsiya orqali isbotlashga urinib ko'ramiz. Biz $n$ toq emas degan tasdiqni gipoteza sifatida qabul qilamiz. Har bir butun son toq yoki juft bo'lganligi sababli, bu $n$ juft ekanligini anglatadi. Bu esa $n = 2k$ bo'ladigan $k$ butun son mavjudligini bildiradi. Teoremani isbotlash uchun ushbu gipoteza $n^2$ toq emas degan xulosani keltirib chiqarishini, ya'ni $n^2$ juft ekanligini ko'rsatishimiz kerak. Bunga erishish uchun biz $n = 2k$ tenglamasidan foydalana olamizmi? Ushbu tenglamaning ikkala tomonini kvadratga ko'tarib, $n^2 = 4k^2 = 2(2k^2)$ ni hosil qilamiz, bu esa $n^2$ ham juft ekanligini anglatadi, chunki $n^2 = 2t$, bu yerda $t = 2k^2$. Biz isbotladikki, agar $n$ butun son bo'lsa va $n^2$ toq bo'lsa, u holda $n$ toq bo'ladi. Kontrapozitsiya yordamida isbotni topishga bo'lgan urinishimiz muvaffaqiyatli yakunlandi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-10",
+        "number": "10",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "Ixtiyoriy tanlangan 22 kunning kamida to'rttasi haftaning bir xil kuniga to'g'ri kelishini ko'rsating. Yechilishi: $p$ mulohaza ``Tanlangan 22 kunning kamida to'rttasi haftaning bir xil kuniga to'g'ri keladi” bo'lsin. Faraz qilaylik, $\\neg p$ to'g'ri bo'lsin. Bu shuni anglatadiki, 22 kunning ko'pi bilan uchtasi haftaning bir xil kuniga to'g'ri keladi. Haftada yetti kun bo'lganligi sababli, bu ko'pi bilan 21 kun tanlanishi mumkinligini bildiradi, chunki haftaning har bir kuni uchun tanlangan kunlarning ko'pi bilan uchtasi o'sha kunga to'g'ri kelishi mumkin. Bu bizda 22 kun ko'rib chiqilayotgani haqidagi shartga zid. Ya'ni, agar $r$ tasdiq 22 kun tanlanganligini bildirsa, biz $\\neg p \\rightarrow (r \\wedge \\neg r)$ ekanligini ko'rsatdik. Natijada, biz $p$ ning to'g'ri ekanligini bilamiz. Biz ixtiyoriy tanlangan 22 kunning kamida to'rttasi haftaning bir xil kuniga to'g'ri kelishini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-11",
+        "number": "11",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "$\\sqrt{2}$ ning irratsional ekanligini qarama-qarshilik yordamida isbotlang. Yechilishi: $p$ mulohaza ``$\\sqrt{2}$ irratsional” bo'lsin. Qarama-qarshilik yordamida isbotlashni boshlash uchun biz $\\neg p$ ni to'g'ri deb faraz qilamiz. E'tibor bering, $\\neg p$ bu ``$\\sqrt{2}$ ning irratsional ekanligi noto'g'ri” degan tasdiq bo'lib, u $\\sqrt{2}$ ning ratsional ekanligini bildiradi. Biz $\\neg p$ to'g'ri degan faraz qarama-qarshilikka olib kelishini ko'rsatamiz. Agar $\\sqrt{2}$ ratsional bo'lsa, u holda $\\sqrt{2} = a/b$ bo'ladigan $a$ va $b$ butun sonlari mavjud bo'ladi, bu yerda $b \\neq 0$ hamda $a$ va $b$ umumiy ko'paytuvchilarga ega emas (ya'ni $a/b$ kasr qisqarmas holatda bo'ladi). (Bu yerda biz har bir ratsional sonni qisqarmas holatda yozish mumkinligi faktidan foydalanyapmiz.) $\\sqrt{2} = a/b$ bo'lganligi sababli, ushbu tenglamaning ikkala tomoni kvadratga ko'tarilganda, quyidagi kelib chiqadi: \\[ 2 = a^2b^2. \\] Demak, \\[ 2b^2 = a^2. \\] Juft butun sonning ta'rifiga ko'ra $a^2$ juft ekanligi kelib chiqadi. Biz keyingi o'rinda agar $a^2$ juft bo'lsa, $a$ ham juft bo'lishi kerakligi faktidan foydalanamiz, bu 9-misoldagi kabi kontrapozitsiya orqali isbotlanadi (12-mashqqa qarang). Bundan tashqari, $a$ juft bo'lganligi sababli, juft butun sonning ta'rifiga ko'ra, qandaydir $c$ butun son uchun $a = 2c$ bo'ladi. Shunday qilib, \\[ 2b^2 = 4c^2. \\] Ushbu tenglamaning ikkala tomonini $2$ ga bo'lish natijasida quyidagi hosil bo'ladi: \\[ b^2 = 2c^2. \\] Juft sonning ta'rifiga ko'ra, bu $b^2$ ning juft ekanligini anglatadi. Yana butun sonning kvadrati juft bo'lsa, butun sonning o'zi ham juft bo'lishi kerakligi faktidan foydalanib, biz $b$ ham juft bo'lishi kerak degan xulosaga kelamiz. Biz endi $\\neg p$ farazi $a$ va $b$ umumiy ko'paytuvchilarga ega bo'lmagan $\\sqrt{2} = a/b$ tenglamasiga olib kelishini ko'rsatdik, biroq bunda $a$ ham, $b$ ham juft ekanligi kelib chiqdi, ya'ni $2$ soni $a$ ni ham, $b$ ni ham bo'ladi. E'tibor bering, $\\sqrt{2} = a/b$ va bu yerda $a$ va $b$ umumiy ko'paytuvchilarga ega emas degan tasdiq, xususan, $2$ soni $a$ ni ham, $b$ ni ham bo'lmasligini anglatadi. Bizning $\\neg p$ farazimiz $2$ soni $a$ ni ham, $b$ ni ham bo'ladi va $2$ soni $a$ ni ham, $b$ ni ham bo'lmaydi degan qarama-qarshilikka (ziddiyatga) olib kelganligi sababli, $\\neg p$ noto'g'ri bo'lishi kerak. Ya'ni, $p$ mulohaza, ``$\\sqrt{2}$ irratsional”, to'g'ri. Biz $\\sqrt{2}$ irratsional ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-12",
+        "number": "12",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "``Agar $3n + 2$ toq bo'lsa, u holda $n$ toq” teoremasining qarama-qarshilik yordamida isbotini keltiring. Yechilishi: $p$ mulohaza ``$3n + 2$ toq” va $q$ mulohaza ``$n$ toq” bo'lsin. Qarama-qarshilik yordamida isbot qurish uchun $p$ va $\\neg q$ larning ikkalasi ham to'g'ri deb faraz qiling. Ya'ni, $3n + 2$ toq va $n$ toq emas deb faraz qiling. $n$ toq bo'lmagani uchun, uning juft ekanligini bilamiz. $n$ juft bo'lganligi sababli, $n = 2k$ bo'ladigan $k$ butun son mavjud. Bundan kelib chiqadiki, $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1)$. $3n + 2$ soni $2t$ ga teng bo'lganligi uchun (bu yerda $t = 3k + 1$), $3n + 2$ juftdir. E'tibor bering, ``$3n + 2$ juft” tasdig'i $\\neg p$ tasdig'iga ekvivalent, chunki butun son faqat va faqat toq bo'lmagandagina juft bo'ladi. $p$ va $\\neg p$ ikkalasi ham to'g'ri bo'lib qolgani uchun, biz qarama-qarshilikka keldik. Bu qarama-qarshilik orqali isbotni yakunlaydi va agar $3n + 2$ toq bo'lsa, $n$ toq ekanligini isbotlaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-13",
+        "number": "13",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "``Agar $n$ butun son bo'lsa, u holda $n$ toq bo'ladi faqat va faqat shu holdaki, agar $n^2$ toq bo'lsa” teoremasini isbotlang. Yechilishi: Ushbu teorema ``$p$ faqat va faqat $q$ bo'lganda” ko'rinishiga ega, bu yerda $p$ – ``$n$ toq” va $q$ – ``$n^2$ toq”. (Odatdagidek, biz umumiylik kvantorini ochiq-oydin yozib o'tirmaymiz.) Ushbu teoremani isbotlash uchun biz $p \\rightarrow q$ va $q \\rightarrow p$ lar to'g'ri ekanligini ko'rsatishimiz kerak. Biz $p \\rightarrow q$ to'g'ri ekanligini (1-misolda) va $q \\rightarrow p$ to'g'ri ekanligini (9-misolda) avvalroq ko'rsatganmiz. Biz $p \\rightarrow q$ va $q \\rightarrow p$ larning ikkalasi ham to'g'ri ekanligini ko'rsatganimiz sababli, teoremaning to'g'ri ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-14",
+        "number": "14",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "$n$ butun soniga oid quyidagi tasdiqlar ekvivalent ekanligini ko'rsating: p_1 | : $n$ juft. p_2 | : $n - 1$ toq. p_3 | : $n^2$ juft. Yechilishi: Biz ushbu uchta tasdiq ekvivalent ekanligini $p_1 \\rightarrow p_2$, $p_2 \\rightarrow p_3$ va $p_3 \\rightarrow p_1$ shartli tasdiqlar to'g'ri ekanligini ko'rsatish orqali isbotlaymiz. Biz $p_1 \\rightarrow p_2$ ekanligini ko'rsatish uchun to'g'ridan-to'g'ri isbotdan foydalanamiz. Faraz qilaylik, $n$ juft bo'lsin. U holda qandaydir $k$ butun son uchun $n = 2k$ bo'ladi. Natijada, $n - 1 = 2k - 1 = 2(k - 1) + 1$. Bu shuni anglatadiki, $n - 1$ toq, chunki u $2m + 1$ ko'rinishida, bu yerda $m = k - 1$ butun son. Biz, shuningdek, $p_2 \\rightarrow p_3$ ekanligini ko'rsatish uchun ham to'g'ridan-to'g'ri isbotdan foydalanamiz. Endi faraz qilaylik, $n - 1$ toq bo'lsin. U holda qandaydir $k$ butun son uchun $n - 1 = 2k + 1$ bo'ladi. Demak, $n = 2k + 2$ bo'lib, bundan $n^2 = (2k + 2)^2 = 4k^2 + 8k + 4 = 2(2k^2 + 4k + 2)$ kelib chiqadi. Bu shuni anglatadiki, $n^2$ soni $2k^2 + 4k + 2$ butun sonining ikkilanganiga teng va shuning uchun u juftdir. $p_3 \\rightarrow p_1$ ni isbotlash uchun biz kontrapozitsiya yordamida isbotlashdan foydalanamiz. Ya'ni, biz agar $n$ juft bo'lmasa, u holda $n^2$ ham juft bo'lmasligini isbotlaymiz. Bu agar $n$ toq bo'lsa, u holda $n^2$ toq bo'lishini isbotlash bilan bir xil, buni esa biz allaqachon 1-misolda bajarganmiz. Bu isbotni yakunlaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-15",
+        "number": "15",
+        "section": "7.1",
+        "subsection": "7.1.7",
+        "text": "``Har bir musbat butun son ikkita butun sonning kvadratlari yig'indisidir” degan tasdiq noto'g'ri ekanligini ko'rsating. Yechilishi: Ushbu tasdiq noto'g'ri ekanligini ko'rsatish uchun biz qarshi misol qidiramiz, ya'ni ikkita butun sonning kvadratlari yig'indisi bo'lmagan ma'lum bir butun sonni topishimiz kerak. Qarshi misolni topish ko'p vaqt talab qilmaydi, chunki $3$ sonini ikkita butun sonning kvadratlari yig'indisi sifatida yozib bo'lmaydi. Buni ko'rsatish uchun shunga e'tibor beringki, $3$ dan oshmaydigan yagona to'la kvadratlar bu $0^2 = 0$ va $1^2 = 1$. Bundan tashqari, har biri $0$ yoki $1$ bo'lgan ikkita hadning yig'indisi sifatida $3$ ni hosil qilishning hech qanday iloji yo'q. Natijada, biz ``Har bir musbat butun son ikkita butun sonning kvadratlari yig'indisidir” tasdig'i noto'g'ri ekanligini ko'rsatdik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-16",
+        "number": "16",
+        "section": "7.1",
+        "subsection": "7.1.8",
+        "text": "$1 = 2$ ekanligini ko'rsatuvchi ushbu mashhur, go'yoki ``isbot”dagi xato nima? ``Isbot”: Biz quyidagi qadamlardan foydalanamiz, bu yerda $a$ va $b$ ikkita o'zaro teng musbat butun sonlar. Qadam | Sabab 1. $a = b$ | Berilgan 2. $a^2 = ab$ | (1) ning ikkala tomonini $a$ ga ko'paytirish 3. $a^2 - b^2 = ab - b^2$ | (2) ning ikkala tomonidan $b^2$ ni ayirish 4. $(a - b)(a + b) = b(a - b)$ | (3) ning ikkala tomonini ko'paytuvchilarga ajratish 5. $a + b = b$ | (4) ning ikkala tomonini $a - b$ ga bo'lish 6. $2b = b$ | $a = b$ bo'lganligi sababli (5) da $a$ ning o'rniga $b$ ni qo'yish va soddalashtirish 7. $2 = 1$ | (6) ning ikkala tomonini $b$ ga bo'lish Yechilishi: Ikkala tomonni $a - b$ ga bo'lgan 5-qadamdan tashqari barcha qadamlar to'g'ri. Xato shundaki, $a - b$ nolga teng; tenglamaning ikkala tomonini bir xil miqdorga bo'lish, agar ushbu miqdor nolga teng bo'lmasa, o'rinli hisoblanadi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-17",
+        "number": "17",
+        "section": "7.1",
+        "subsection": "7.1.8",
+        "text": "Ushbu ``isbot”dagi xato nima? ``Teorema”: Agar $n^2$ musbat bo'lsa, u holda $n$ musbat. ``Isbot”: Faraz qilaylik, $n^2$ musbat bo'lsin. ``Agar $n$ musbat bo'lsa, u holda $n^2$ musbat bo'ladi” shartli tasdig'i to'g'ri bo'lganligi sababli, biz $n$ musbat degan xulosaga kelishimiz mumkin. Yechilishi: $P(n)$ – ``$n$ musbat” va $Q(n)$ – ``$n^2$ musbat” bo'lsin. U holda bizning gipotezamiz $Q(n)$ bo'ladi. ``Agar $n$ musbat bo'lsa, u holda $n^2$ musbat” tasdig'i bu $\\forall n(P(n) \\rightarrow Q(n))$ tasdig'idir. $Q(n)$ gipotezasi va $\\forall n(P(n) \\rightarrow Q(n))$ tasdig'idan biz $P(n)$ xulosasini chiqara olmaymiz, chunki biz to'g'ri xulosa chiqarish qoidasidan foydalanmayapmiz. Buning o'rniga, bu xulosani tasdiqlash mantiqiy xatosiga (fallacy of affirming the conclusion) misoldir. Qarshi misol sifatida $n = -1$ ni olish mumkin, uning uchun $n^2 = 1$ musbat, ammo $n$ ning o'zi manfiy. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-18",
+        "number": "18",
+        "section": "7.1",
+        "subsection": "7.1.8",
+        "text": "Ushbu ``isbot”dagi xato nima? ``Teorema”: Agar $n$ musbat bo'lmasa, u holda $n^2$ musbat emas. (Bu 17-misoldagi ``teorema”ning kontrapozitividir.) ``Isbot”: Faraz qilaylik, $n$ musbat bo'lmasin. ``Agar $n$ musbat bo'lsa, u holda $n^2$ musbat bo'ladi” shartli tasdig'i to'g'ri bo'lganligi sababli, biz $n^2$ musbat emas degan xulosaga kelishimiz mumkin. Yechilishi: $P(n)$ va $Q(n)$ tasdiqlar 17-misol yechimidagi kabi bo'lsin. U holda bizning gipotezamiz $\\neg P(n)$ bo'ladi va ``Agar $n$ musbat bo'lsa, u holda $n^2$ musbat bo'ladi” tasdig'i $\\forall n(P(n) \\rightarrow Q(n))$ tasdig'idir. $\\neg P(n)$ gipotezasi va $\\forall n(P(n) \\rightarrow Q(n))$ tasdig'idan biz $\\neg Q(n)$ xulosasini chiqara olmaymiz, chunki biz to'g'ri xulosa chiqarish qoidasidan foydalanmayapmiz. Buning o'rniga, bu gipotezani inkor etish mantiqiy xatosiga (fallacy of denying the hypothesis) misoldir. 17-misoldagi kabi $n = -1$ holati qarshi misol bo'ladi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.1-19",
+        "number": "19",
+        "section": "7.1",
+        "subsection": "7.1.8",
+        "text": "Quyidagi argument to'g'rimi? U qachonki $n^2$ juft butun son bo'lsa, $n$ ham juft butun son bo'lishini ko'rsatishi kutilgan. Faraz qilaylik, $n^2$ juft bo'lsin. U holda qandaydir $k$ butun son uchun $n^2 = 2k$ bo'ladi. Qandaydir $l$ butun son uchun $n = 2l$ bo'lsin. Bu $n$ ning juft ekanligini ko'rsatadi. Yechilishi: Ushbu argument noto'g'ri. Isbotda ``qandaydir $l$ butun son uchun $n = 2l$ bo'lsin” degan tasdiq uchraydi. Biroq, $n$ ni qandaydir $l$ butun son uchun $2l$ ko'rinishida yozish mumkinligini ko'rsatuvchi hech qanday asos (argument) keltirilmagan. Bu aylanma mantiqdir, chunki ushbu tasdiq isbotlanishi kerak bo'lgan tasdiqqa, ya'ni ``$n$ juft” degan tasdiqqa ekvivalentdir. Natijaning o'zi to'g'ri; faqatgina isbotlash usuli noto'g'ri. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-01",
+        "number": "1",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Agar $n$ musbat butun son bo'lsa, u holda quyidagisini ko'rsating: $$1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}.$$ Yechilishi: $P(n)$ — dastlabki $n$ ta musbat butun sonlarning yig'indisi, $1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}$, ya'ni $n(n + 1)/2$ ga teng ekanligi haqidagi mulohaza bo'lsin. $P(n)$ ning $n = 1, 2, 3, \\dots$ uchun to'g'ri ekanligini isbotlash uchun biz ikkita narsani qilishimiz kerak. Ya'ni, biz $P(1)$ to'g'ri ekanligini va $P(k)$ bo'lganda $P(k + 1)$ kelib chiqishi shartli mulohazasi $k = 1, 2, 3, \\dots$ uchun to'g'ri ekanligini ko'rsatishimiz kerak. INDUKSIYA ASOSI: $P(1)$ to'g'ri, chunki $1 = \\frac{1(1 + 1)}{2}$. (Ushbu tenglamaning chap tomoni 1 ga teng, chunki 1 birinchi musbat butun sonning yig'indisidir. O'ng tomoni esa $n(n + 1)/2$ ifodada $n$ ning o'rniga 1 qo'yish orqali topiladi.) INDUKTIV QADAM: Induktiv faraz uchun biz ixtiyoriy musbat butun $k$ soni uchun $P(k)$ o'rinli deb faraz qilamiz. Ya'ni, quyidagicha faraz qilamiz: $$1 + 2 + \\dots + k = \\frac{k(k + 1)}{2}.$$ Ushbu faraz ostida, $P(k + 1)$ ham to'g'ri ekanligini, ya'ni $$1 + 2 + \\dots + k + (k + 1) = \\frac{(k + 1)[(k + 1) + 1]}{2} = \\frac{(k + 1)(k + 2)}{2}$$ ham to'g'ri ekanligini ko'rsatish kerak. Endi $P(k)$ to'g'ri degan faraz ostida $P(k + 1)$ ning o'rinli ekanligini qanday isbotlashimiz mumkinligini ko'rib chiqamiz. $P(k + 1)$ ning chap tomonidagi yig'indi $P(k)$ ning chap tomonidagi yig'indidan $k + 1$ ga ko'p ekanligini kuzatamiz. Bizning strategiyamiz induktiv qadamni yakunlash uchun $P(k)$ tenglamasining har ikki tomoniga $k + 1$ ni qo'shish va natijani algebraik soddalashtirish bo'ladi. Endi induktiv qadam isbotiga qaytamiz. $P(k)$ tenglamasining har ikki tomoniga $k + 1$ qo'shsak, quyidagini olamiz: 1 + 2 + + k + (k + 1) | IH= k(k + 1)2 + (k + 1) | = k(k + 1) + 2(k + 1)2 | = (k + 1)(k + 2)2. Bu so'nggi tenglama $P(k)$ to'g'ri degan faraz ostida $P(k + 1)$ ham to'g'ri ekanligini ko'rsatadi. Bu induktiv qadamni yakunlaydi. Biz induksiya asosi va induktiv qadamni bajardik, shuning uchun matematik induksiyaga ko'ra $P(n)$ barcha musbat butun $n$ sonlari uchun to'g'ri ekanligini bilamiz. Ya'ni, biz barcha musbat butun $n$ sonlari uchun $1 + 2 + \\dots + n = n(n + 1)/2$ ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-02",
+        "number": "2",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Dastlabki $n$ ta toq musbat butun sonlarning yig'indisi uchun formula faraz qiling. Keyin farazingizni matematik induksiya yordamida isbotlang. Yechilishi: $n = 1, 2, 3, 4, 5$ uchun dastlabki $n$ ta toq musbat butun sonlarning yig'indilari quyidagicha: 1 | = 1, | 1 + 3 | = 4, | 1 + 3 + 5 | = 9, 1 + 3 + 5 + 7 | = 16, | 1 + 3 + 5 + 7 + 9 | = 25. Ushbu qiymatlardan dastlabki $n$ ta toq musbat butun sonlarning yig'indisi $n^2$ ga teng ekanligini, ya'ni $1 + 3 + 5 + \\dots + (2n - 1) = n^2$ ekanligini faraz qilish mantiqan to'g'ri. Bizga ushbu farazning to'g'ri ekanligini isbotlash uchun usul kerak, agar u haqiqatan ham to'g'ri bo'lsa. $P(n)$ bilan dastlabki $n$ ta toq musbat butun sonlarning yig'indisi $n^2$ ekanligi haqidagi mulohazani belgilaylik. Bizning farazimiz $P(n)$ barcha musbat butun $n$ sonlari uchun to'g'ri ekanligidan iborat. Ushbu farazni isbotlashda matematik induksiyadan foydalanish uchun biz avvalo induksiya asosini bajarishimiz kerak; ya'ni $P(1)$ to'g'ri ekanligini ko'rsatishimiz kerak. Keyin induktiv qadamni bajarishimiz kerak; ya'ni $P(k)$ to'g'ri deb faraz qilinganda $P(k + 1)$ ham to'g'ri ekanligini ko'rsatishimiz kerak. Endi biz ushbu ikkita qadamni bajarishga harakat qilamiz. INDUKSIYA ASOSI: $P(1)$ birinchi (bitta) toq musbat butun sonning yig'indisi $1^2$ ekanligini ta'kidlaydi. Bu to'g'ri, chunki birinchi toq musbat butun sonning yig'indisi 1 ga teng. Induksiya asosi tugallandi. INDUKTIV QADAM: Induktiv qadamni yakunlash uchun biz $P(k) \\to P(k + 1)$ mulohazasi har bir musbat butun $k$ soni uchun to'g'ri ekanligini ko'rsatishimiz kerak. Buni amalga oshirish uchun avvalo induktiv farazni qabul qilamiz. Induktiv faraz — bu $P(k)$ ixtiyoriy musbat butun $k$ soni uchun to'g'ri ekanligi haqidagi tasdiqdir, ya'ni, $$1 + 3 + 5 + \\dots + (2k - 1) = k^2.$$ (E'tibor bering, $k$-chi toq musbat butun son $(2k - 1)$ ga teng, chunki bu butun son 1 ga 2 ni jami $k - 1$ marta qo'shish orqali hosil qilinadi.) $\\forall k(P(k) \\to P(k+1))$ to'g'ri ekanligini ko'rsatish uchun, agar $P(k)$ to'g'ri bo'lsa (induktiv faraz), u holda $P(k+1)$ ham to'g'ri ekanligini ko'rsatishimiz kerak. E'tibor bering, $P(k+1)$ quyidagi mulohazadir: $$1 + 3 + 5 + \\dots + (2k - 1) + (2k + 1) = (k + 1)^2.$$ Induktiv qadamni tugatishdan oldin, biz strategiyani aniqlab olish uchun biroz to'xtalib o'tamiz. Matematik induksiya isbotining ushbu bosqichida $P(k+1)$ to'g'ri ekanligini ko'rsatish uchun induktiv farazdan foydalanish yo'lini izlash vaqti keldi. Bu yerda biz $1 + 3 + 5 + \\dots + (2k - 1) + (2k + 1)$ ifoda o'zining dastlabki $k$ ta hadi $1 + 3 + 5 + \\dots + (2k - 1)$ va oxirgi $2k + 1$ hadining yig'indisi ekanligini kuzatamiz. Shunday qilib, biz $1 + 3 + 5 + \\dots + (2k - 1)$ qismini $k^2$ bilan almashtirish uchun induktiv farazimizdan foydalanishimiz mumkin. Endi isbotimizga qaytamiz. Biz quyidagini ko'ramiz: | 1 + 3 + + (2k - 1) + (2k + 1) | = [1 + 3 + + (2k - 1)] + (2k + 1) | IH= k^2 + (2k + 1) = k^2 + 2k + 1 = (k + 1)^2. Bu $P(k+1)$ tasdig'i $P(k)$ dan kelib chiqishini ko'rsatadi. E'tibor bering, biz dastlabki $k$ ta toq musbat butun sonlarning yig'indisini $k^2$ ga almashtirish uchun ikkinchi tenglikda $P(k)$ induktiv farazdan foydalandik. Biz endi induksiya asosi va induktiv qadamni ham yakunladik. Ya'ni, biz $P(1)$ to'g'ri ekanligini va $P(k) \\to P(k+1)$ shartli mulohazasi barcha musbat butun $k$ sonlari uchun to'g'ri ekanligini ko'rsatdik. Natijada, matematik induksiya prinsipiga ko'ra, barcha musbat butun $n$ sonlari uchun $P(n)$ to'g'ri degan xulosaga kelishimiz mumkin. Ya'ni, barcha musbat butun $n$ sonlari uchun $1 + 3 + 5 + \\dots + (2n - 1) = n^2$ ekanligini bilamiz. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-03",
+        "number": "3",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Matematik induksiyadan foydalanib quyidagini ko'rsating: $$1 + 2 + 2^2 + \\dots + 2^n = 2^{n+1} - 1$$ barcha nomanfiy butun $n$ sonlari uchun. Yechilishi: $P(n)$ butun $n$ soni uchun $1 + 2 + 2^2 + \\dots + 2^n = 2^{n+1} - 1$ ekanligi haqidagi mulohaza bo'lsin. INDUKSIYA ASOSI: $P(0)$ to'g'ri, chunki $2^0 = 1 = 2^1 - 1$. Bu induksiya asosini yakunlaydi. INDUKTIV QADAM: Induktiv faraz uchun biz ixtiyoriy nomanfiy butun $k$ soni uchun $P(k)$ to'g'ri deb faraz qilamiz. Ya'ni, biz quyidagicha faraz qilamiz: $$1 + 2 + 2^2 + \\dots + 2^k = 2^{k+1} - 1.$$ Ushbu farazdan foydalanib induktiv qadamni bajarish uchun biz $P(k)$ to'g'ri deb faraz qilganimizda $P(k + 1)$ ham to'g'ri bo'lishini ko'rsatishimiz kerak. Ya'ni, biz quyidagini ko'rsatishimiz kerak: $$1 + 2 + 2^2 + \\dots + 2^k + 2^{k+1} = 2^{(k+1)+1} - 1 = 2^{k+2} - 1$$ induktiv faraz $P(k)$ ga tayangan holda. $P(k)$ farazi ostida biz quyidagini ko'ramiz: 1 + 2 + 2^2 + + 2^k + 2^k+1 | = (1 + 2 + 2^2 + + 2^k) + 2^k+1 | IH= (2^k+1 - 1) + 2^k+1 | = 2 2^k+1 - 1 | = 2^k+2 - 1. E'tibor bering, biz ushbu tengliklar zanjiridagi ikkinchi tenglamada $1 + 2 + 2^2 + \\dots + 2^k$ ni $2^{k+1} - 1$ bilan almashtirish uchun induktiv farazdan foydalandik. Biz induktiv qadamni yakunladik. Biz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko'ra biz $P(n)$ barcha nomanfiy butun $n$ sonlari uchun to'g'ri ekanligini bilamiz. Ya'ni, barcha nomanfiy butun $n$ sonlari uchun $1 + 2 + \\dots + 2^n = 2^{n+1} - 1$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-04",
+        "number": "4",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Geometrik progressiyalar yig'indisi. Matematik induksiyadan foydalanib, birinchi hadi $a$ va maxraji $r$ bo'lgan geometrik progressiyaning chekli sondagi hadlari yig'indisi uchun ushbu formulani isbotlang: $$\\sum_{j=0}^{n} ar^j = a + ar + ar^2 + \\dots + ar^n = \\frac{ar^{n+1} - a}{r - 1}, \\quad \\text{agar } r \\neq 1 \\text{ bo'lsa,}$$ bu yerda $n$ — nomanfiy butun son. Yechilishi: Ushbu formulani matematik induksiya yordamida isbotlash uchun, $P(n)$ geometrik progressiyaning birinchi $n + 1$ ta hadi yig'indisi haqidagi ushbu formula to'g'ri ekanligi haqidagi mulohaza bo'lsin. INDUKSIYA ASOSI: $P(0)$ to'g'ri, chunki $$\\frac{ar^{0+1} - a}{r - 1} = \\frac{ar - a}{r - 1} = \\frac{a(r - 1)}{r - 1} = a.$$ INDUKTIV QADAM: Induktiv faraz — bu $P(k)$ to'g'ri ekanligi haqidagi tasdiqdir, bu yerda $k$ — ixtiyoriy nomanfiy butun son. Ya'ni, $P(k)$ quyidagi mulohazadir: $$a + ar + ar^2 + \\dots + ar^k = \\frac{ar^{k+1} - a}{r - 1}.$$ Induktiv qadamni yakunlash uchun biz shuni ko'rsatishimiz kerakki, agar $P(k)$ to'g'ri bo'lsa, u holda $P(k + 1)$ ham to'g'ri bo'ladi. Buning uchun biz avvalo $P(k)$ tomonidan ta'kidlangan tenglikning har ikki tomoniga $ar^{k+1}$ ni qo'shamiz. Shuni topamizki: $$a + ar + ar^2 + \\dots + ar^k + ar^{k+1} \\stackrel{\\text{IH}}{=} \\frac{ar^{k+1} - a}{r - 1} + ar^{k+1}.$$ Ushbu tenglamaning o'ng tomonini qayta yozish quyidagini ko'rsatadi: ar^k+1 - ar - 1 + ar^k+1 | = ar^k+1 - ar - 1 + ar^k+2 - ar^k+1r - 1 | = ar^k+2 - ar - 1. Ushbu so'nggi ikki tenglamani birlashtirish quyidagini beradi: $$a + ar + ar^2 + \\dots + ar^k + ar^{k+1} = \\frac{ar^{k+2} - a}{r - 1}.$$ Bu shuni ko'rsatadiki, agar $P(k)$ induktiv faraz to'g'ri bo'lsa, u holda $P(k + 1)$ ham to'g'ri bo'lishi shart. Bu induktiv isbotni yakunlaydi. Biz induksiya asosi va induktiv qadamni yakunladik, shuning uchun matematik induksiyaga ko'ra $P(n)$ barcha nomanfiy butun $n$ sonlari uchun to'g'ri. Bu geometrik qator hadlari yig'indisi uchun formula to'g'ri ekanligini ko'rsatadi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-05",
+        "number": "5",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Matematik induksiya yordamida $n < 2^n$ tengsizligi barcha musbat butun $n$ sonlari uchun o'rinli ekanligini isbotlang. Yechilishi: $P(n)$ — $n < 2^n$ tengsizligi haqidagi mulohaza bo'lsin. INDUKSIYA ASOSI: $P(1)$ to'g'ri, chunki $1 < 2^1 = 2$. Bu induksiya asosini yakunlaydi. INDUKTIV QADAM: Induktiv faraz uchun $P(k)$ ixtiyoriy musbat butun $k$ soni uchun to'g'ri deb faraz qilamiz. Ya'ni, induktiv faraz: $$k < 2^k.$$ Ushbu faraz ostida $P(k + 1)$ ham to'g'ri bo'lishini ko'rsatishimiz kerak. Ya'ni, quyidagini ko'rsatishimiz kerak: $$k + 1 < 2^{k+1}.$$ Induktiv farazning har ikki tomoniga 1 qo'shsak va $1 \\le 2^k$ ekanligini hisobga olsak (chunki $k \\ge 1$), quyidagiga ega bo'lamiz: k + 1 | IH< 2^k + 1 | 2^k + 2^k | = 2 2^k | = 2^k+1. Bu shuni ko'rsatadiki, $P(k + 1)$ to'g'ri. Bu induktiv qadamni yakunlaydi. Biz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko'ra $n < 2^n$ tengsizligi barcha musbat butun $n$ sonlari uchun o'rinli ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-06",
+        "number": "6",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Matematik induksiya yordamida $2^n < n!$ tengsizligi barcha $n \\ge 4$ bo'lgan butun sonlar uchun o'rinli ekanligini isbotlang. Yechilishi: $P(n)$ — $2^n < n!$ tengsizligi haqidagi mulohaza bo'lsin. INDUKSIYA ASOSI: Biz $n \\ge 4$ bo'lgan barcha butun sonlar uchun $P(n)$ ni isbotlamoqchi bo'lganimiz sababli, induksiya asosi $n = 4$ holatidir. $P(4)$ to'g'ri, chunki $2^4 = 16 < 4! = 24$. Bu induksiya asosini yakunlaydi. INDUKTIV QADAM: Induktiv faraz uchun $P(k)$ ixtiyoriy $k \\ge 4$ bo'lgan butun son uchun to'g'ri deb faraz qilamiz. Ya'ni, induktiv faraz: $$2^k < k!.$$ Ushbu faraz ostida $P(k + 1)$ ham to'g'ri bo'lishini ko'rsatishimiz kerak. Ya'ni, quyidagini ko'rsatishimiz kerak: $$2^{k+1} < (k + 1)!.$$ Induktiv farazdan foydalanib, quyidagiga ega bo'lamiz: 2^k+1 | = 2 2^k | IH< 2 k! | < (k + 1)k! (chunki k 4 bo'lgani uchun 2 < k + 1) | = (k + 1)!. Bu shuni ko'rsatadiki, $P(k + 1)$ to'g'ri. Bu induktiv qadamni yakunlaydi. Biz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko'ra $2^n < n!$ tengsizligi barcha $n \\ge 4$ bo'lgan butun sonlar uchun o'rinli ekanligini isbotladik. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M07-L-EX-7.2-07",
+        "number": "7",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Matematik induksiyadan foydalanib, $n$ musbat butun son bo'lganda $n^3 - n$ soni $3$ ga bo'linishini isbotlang. Yechilishi: $P(n)$ — „$n^3 - n$ soni $3$ ga bo'linadi” degan mulohaza bo'lsin. INDUKSIYA ASOSI: $P(1)$ to'g'ri, chunki $1^3 - 1 = 0$ soni $3$ ga bo'linadi. Bu induksiya asosini yakunlaydi. INDUKTIV QADAM: Induktiv faraz uchun ixtiyoriy musbat butun $k$ soni uchun $P(k)$ to'g'ri, ya'ni $k^3 - k$ soni $3$ ga bo'linadi deb faraz qilamiz. Bu faraz ostida $P(k+1)$ ni, ya'ni $(k+1)^3 - (k+1)$ ning $3$ ga bo'linishini ko'rsatishimiz kerak. Hisoblaymiz: (k+1)^3 - (k+1) | = (k^3 + 3k^2 + 3k + 1) - (k + 1) | = (k^3 - k) + 3(k^2 + k). Induktiv farazga ko'ra birinchi qo'shiluvchi $k^3 - k$ soni $3$ ga bo'linadi, ikkinchi qo'shiluvchi esa $3$ ga karrali. Demak, ularning yig'indisi ham $3$ ga bo'linadi, ya'ni $P(k+1)$ to'g'ri. Bu induktiv qadamni yakunlaydi. Matematik induksiyaga ko'ra, barcha musbat butun $n$ sonlari uchun $n^3 - n$ soni $3$ ga bo'linadi. $\\blacktriangleleft$ Eslatma: Bu natijani induksiyasiz ham ko'rsatish mumkin: $n^3 - n = (n-1)n(n+1)$ — ketma-ket uchta butun sonning ko'paytmasi, ularning biri albatta $3$ ga bo'linadi. Bu isbot natija nima uchun to'g'ri ekanligini ham tushuntiradi."
+      },
+      {
+        "id": "M07-L-EX-7.2-08",
+        "number": "8",
+        "section": "7.2",
+        "subsection": "7.2.7",
+        "text": "Ushbu „isbot”dagi xato nima? „Teorema”: Har qanday $n$ ta otdan iborat to'plamdagi barcha otlar bir xil rangda. „Isbot”: $P(n)$ — „har qanday $n$ ta otdan iborat to'plamdagi barcha otlar bir xil rangda” degan mulohaza bo'lsin. Induksiya asosi: $P(1)$ to'g'ri, chunki bitta otdan iborat to'plamda barcha otlar bir xil rangda. Induktiv qadam: $P(k)$ to'g'ri deb faraz qilaylik va $k+1$ ta otni $1, 2, \\dots, k+1$ deb raqamlaylik. Induktiv farazga ko'ra $1, \\dots, k$ otlar bir xil rangda, shuningdek $2, \\dots, k+1$ otlar ham bir xil rangda. Bu ikki to'plam umumiy otlarga ega bo'lgani uchun barcha $k+1$ ta ot bir xil rangda. Yechilishi: Induksiya asosi to'g'ri, ammo induktiv qadam $k = 1$ uchun ishlamaydi. $k = 1$ bo'lganda $\\{1\\}$ va $\\{2\\}$ to'plamlar umumiy elementga ega emas, shuning uchun „ikki to'plam umumiy otlarga ega” degan dalil noto'g'ri. Demak, $P(1) \\to P(2)$ isbotlanmagan va butun argument qulaydi. Bu xato isbotni $k$ ning eng kichik qiymatida ham tekshirish naqadar muhimligini ko'rsatadi (shablonning 5-bandiga qarang). $\\blacktriangleleft$"
+      }
+    ],
+    "tables": [],
+    "figures": [
+      {
+        "id": "M07-L-FIG-7.2.1",
+        "number": "7.2.1",
+        "caption": "Cheksiz narvon: birinchi pog'onaga chiqa olamiz va har bir pog'onadan keyingisiga o'ta olamiz.",
+        "illustration": "illustrations/M07-L-FIG-7.2.1.svg"
+      },
+      {
+        "id": "M07-L-FIG-7.2.2",
+        "number": "7.2.2",
+        "caption": "Matematik induksiyaning ishlashini dominolar yordamida tasvirlash.",
+        "illustration": "illustrations/M07-L-FIG-7.2.2.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": []
+  },
+  "slide_lecture_links": [],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M07-SEG-01",
+      "note": "Euler ko'phadi $n^2 + n + 41$ misoli (S04) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M07-SEG-02",
+      "note": "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+    },
+    {
+      "segment": "M07-SEG-13",
+      "note": "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "segment": "M07-SEG-14",
+      "note": "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "segment": "M07-SEG-19",
+      "note": "„Aqliy hujum” (S31) faqat slaydda; tasdiqlar 7.1-mashqlardan olingan (7.1.10)."
+    },
+    {
+      "segment": "M07-SEG-27",
+      "note": "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "segment": "M07-SEG-28",
+      "note": "Xulosa jadvali (S42) va „O'zingizni tekshiring” (S43) slaydda. S44 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}

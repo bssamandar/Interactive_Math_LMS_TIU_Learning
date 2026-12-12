@@ -1,0 +1,90 @@
+{
+  "id": "M07-IC-02",
+  "type": "pigeonhole",
+  "title": "Dirixle tamoyili: obyektlarni qutilarga taqsimlash",
+  "purpose": "n ta obyekt k ta qutiga tushsa, qaysidir qutida kamida ⌈n/k⌉ ta obyekt bo'ladi. Eng „tekis” taqsimotni ko'ring: undan kam bo'lishi mumkin emas.",
+  "config": {
+    "n": 22,
+    "k": 7,
+    "item": "kun",
+    "box": "hafta kuni",
+    "boxes": [
+      "Du",
+      "Se",
+      "Ch",
+      "Pa",
+      "Ju",
+      "Sh",
+      "Ya"
+    ],
+    "presets": [
+      {
+        "label": "22 kun, 7 hafta kuni",
+        "n": 22,
+        "k": 7,
+        "item": "kun",
+        "box": "hafta kuni",
+        "boxes": [
+          "Du",
+          "Se",
+          "Ch",
+          "Pa",
+          "Ju",
+          "Sh",
+          "Ya"
+        ],
+        "expect": 4
+      },
+      {
+        "label": "64 kun, 7 hafta kuni",
+        "n": 64,
+        "k": 7,
+        "item": "kun",
+        "box": "hafta kuni",
+        "boxes": [
+          "Du",
+          "Se",
+          "Ch",
+          "Pa",
+          "Ju",
+          "Sh",
+          "Ya"
+        ],
+        "expect": 10
+      },
+      {
+        "label": "367 kishi, 366 tug'ilgan kun",
+        "n": 367,
+        "k": 366,
+        "item": "kishi",
+        "box": "sana",
+        "expect": 2
+      },
+      {
+        "label": "3 ta paypoq, 2 rang",
+        "n": 3,
+        "k": 2,
+        "item": "paypoq",
+        "box": "rang",
+        "boxes": [
+          "qora",
+          "oq"
+        ],
+        "expect": 2
+      },
+      {
+        "label": "25 talaba, 12 oy",
+        "n": 25,
+        "k": 12,
+        "item": "talaba",
+        "box": "oy",
+        "expect": 3
+      }
+    ]
+  },
+  "source_refs": [
+    "M07-S20",
+    "M07-L-7.1.7",
+    "M07-L-EX-7.1-10"
+  ]
+}

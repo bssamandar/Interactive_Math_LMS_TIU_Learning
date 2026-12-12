@@ -1,0 +1,66 @@
+{
+  "id": "M07-IC-04",
+  "type": "induction-lab",
+  "title": "Induksiya laboratoriyasi: asos, qadam va dominolar",
+  "purpose": "P(n) ni tanlang: jadvalda har bir n uchun chap va o'ng tomon, P(n) va P(n) → P(n+1) ko'rinadi. Asos yolg'on bo'lsa, qadam rost bo'lsa ham dominolar yiqilmaydi.",
+  "config": {
+    "var": "n",
+    "claim": "sum(i, 1, n, 2i - 1) = n^2",
+    "lhs": "sum(i, 1, n, 2i - 1)",
+    "rhs": "n^2",
+    "base": 1,
+    "from": 1,
+    "to": 12,
+    "expect_all": true,
+    "presets": [
+      {
+        "label": "1 + 3 + … + (2n − 1) = n²",
+        "claim": "sum(i, 1, n, 2i - 1) = n^2",
+        "lhs": "sum(i, 1, n, 2i - 1)",
+        "rhs": "n^2",
+        "base": 1,
+        "from": 1,
+        "to": 12,
+        "expect_all": true
+      },
+      {
+        "label": "1 + 2 + … + n = n(n + 1)/2",
+        "claim": "sum(i, 1, n, i) = n(n + 1)/2",
+        "lhs": "sum(i, 1, n, i)",
+        "rhs": "n(n + 1)/2",
+        "base": 1,
+        "from": 1,
+        "to": 12,
+        "expect_all": true
+      },
+      {
+        "label": "1 + 2 + 4 + … + 2ⁿ = 2ⁿ⁺¹ − 1",
+        "claim": "sum(i, 0, n, 2^i) = 2^(n + 1) - 1",
+        "lhs": "sum(i, 0, n, 2^i)",
+        "rhs": "2^(n + 1) - 1",
+        "base": 0,
+        "from": 0,
+        "to": 12,
+        "expect_all": true
+      },
+      {
+        "label": "Noto'g'ri: 1 + … + n = (n² + n + 2)/2",
+        "claim": "sum(i, 1, n, i) = (n^2 + n + 2)/2",
+        "lhs": "sum(i, 1, n, i)",
+        "rhs": "(n^2 + n + 2)/2",
+        "base": 1,
+        "from": 1,
+        "to": 12,
+        "expect_first_false": 1
+      }
+    ]
+  },
+  "source_refs": [
+    "M07-S33",
+    "M07-S36",
+    "M07-L-7.2.1",
+    "M07-L-7.2.2",
+    "M07-L-EX-7.2-01",
+    "M07-L-EX-7.2-02"
+  ]
+}

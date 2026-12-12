@@ -1,0 +1,64 @@
+{
+  "id": "M07-IC-05",
+  "type": "induction-lab",
+  "title": "Induksiya asosini tanlash: tengsizliklar",
+  "purpose": "Tengsizlik kichik n larda yolg'on bo'lishi mumkin. Jadvaldan eng kichik asos b ni toping va uni maydonga yozing: b dan boshlab barcha qatorlar rost bo'ladi.",
+  "config": {
+    "var": "n",
+    "claim": "2^n < n!",
+    "lhs": "2^n",
+    "rhs": "n!",
+    "base": 4,
+    "from": 0,
+    "to": 15,
+    "expect_least_base": 4,
+    "presets": [
+      {
+        "label": "2ⁿ < n! (6-misol)",
+        "claim": "2^n < n!",
+        "lhs": "2^n",
+        "rhs": "n!",
+        "base": 4,
+        "from": 0,
+        "to": 15,
+        "expect_least_base": 4
+      },
+      {
+        "label": "3ⁿ < n!",
+        "claim": "3^n < n!",
+        "lhs": "3^n",
+        "rhs": "n!",
+        "base": 1,
+        "from": 0,
+        "to": 15,
+        "expect_least_base": 7
+      },
+      {
+        "label": "n³ < 3ⁿ",
+        "claim": "n^3 < 3^n",
+        "lhs": "n^3",
+        "rhs": "3^n",
+        "base": 1,
+        "from": 0,
+        "to": 15,
+        "expect_least_base": 4
+      },
+      {
+        "label": "n < 2ⁿ (5-misol)",
+        "claim": "n < 2^n",
+        "lhs": "n",
+        "rhs": "2^n",
+        "base": 0,
+        "from": 0,
+        "to": 15,
+        "expect_least_base": 0
+      }
+    ]
+  },
+  "source_refs": [
+    "M07-S37",
+    "M07-L-7.2.4",
+    "M07-L-EX-7.2-05",
+    "M07-L-EX-7.2-06"
+  ]
+}

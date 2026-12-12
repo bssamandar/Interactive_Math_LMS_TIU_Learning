@@ -223,6 +223,8 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     s = re.sub(r"\\label\{[^}]*\}", "", s)
     s = re.sub(r"\\ref\{([^}]*)\}", lambda m_: labels.get(m_.group(1), "??" + m_.group(1)), s)
     s = s.replace("\\cellcolor", "\\relax")
+    # a text-mode \quad after a bold run-in heading: pandoc swallows the next token ("\quad 6-mavzu" -> "-mavzu")
+    s = re.sub(r"(\\textbf\{(?:[^{}]|\{[^{}]*\})*\})\s*\\q?quad\s*", r"\1 ", s)
     md = _pandoc(s)
     md = _post(md, index)
     _number_exercises(md, index, module_id)

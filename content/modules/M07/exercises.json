@@ -1,0 +1,2841 @@
+{
+  "module": "M07",
+  "exercises": [
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "proof_concept",
+        "counterexample"
+      ],
+      "prompt": "S04: $f(n) = n^2 + n + 41$ qiymatlari $n = 0, 1, \\dots, 39$ da tub. $f(40)$ nimaga teng? (U $41^2$ ga teng bo'lib chiqadi.)",
+      "answer": 1681,
+      "feedback": {
+        "correct": "To'g'ri: $40^2 + 40 + 41 = 1681 = 41^2$ — tub emas. 40 ta muvaffaqiyatli tekshiruvni bitta kontrmisol yiqitdi.",
+        "incorrect": "$40^2 + 40 + 41$ ni hisoblang: $1600 + 40 + 41$."
+      },
+      "id": "M07-ML-01-E1",
+      "lesson_id": "M07-ML-01",
+      "key": {
+        "answer": 1681
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04",
+        "M07-L-7.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "proof_concept"
+      ],
+      "prompt": "Qaysi gap isbotni to'g'ri ta'riflaydi?",
+      "options": [
+        {
+          "text": "Tasdiqning barcha hollarda to'g'riligini asoslovchi qat'iy, mantiqan to'g'ri argument",
+          "correct": true
+        },
+        {
+          "text": "Tasdiqni ko'p sondagi misollarda tekshirish"
+        },
+        {
+          "text": "Mutaxassisning tajribasiga asoslangan ishonch"
+        },
+        {
+          "text": "Kompyuterda 1000 ta tasodifiy qiymat bilan sinash"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (7.1.1): isbot shartlar, aksiomalar, avval isbotlangan teoremalar va xulosa chiqarish qoidalariga tayanadi.",
+        "incorrect": "Misollar — dalil, lekin isbot emas: Euler ko'phadi 40 ta misolda „ishladi”, 41-chisida yiqildi."
+      },
+      "id": "M07-ML-01-E2",
+      "lesson_id": "M07-ML-01",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04",
+        "M07-L-7.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "proof_concept"
+      ],
+      "prompt": "Ma'ruza bo'yicha isbotlash usullari informatikada qayerda qo'llaniladi? Barchasini belgilang.",
+      "options": [
+        {
+          "text": "Dasturlar to'g'riligini tekshirishda",
+          "correct": true
+        },
+        {
+          "text": "Operatsion tizimlar xavfsizligini asoslashda",
+          "correct": true
+        },
+        {
+          "text": "Sun'iy intellektda xulosa chiqarishda",
+          "correct": true
+        },
+        {
+          "text": "Tizim spetsifikatsiyalarining ziddiyatsizligini ko'rsatishda",
+          "correct": true
+        },
+        {
+          "text": "Faqat sof matematikada — informatikaga aloqasi yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 7.1.1 to'rttasini ham sanaydi (S04 da kriptografik protokollar ham bor).",
+        "incorrect": "7.1.1 ning uchinchi xatboshisini qayta o'qing."
+      },
+      "id": "M07-ML-01-E3",
+      "lesson_id": "M07-ML-01",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04",
+        "M07-L-7.1.1"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "proof_terms"
+      ],
+      "prompt": "Har bir ta'rifni mos atamaga joylang.",
+      "categories": [
+        "teorema",
+        "aksioma",
+        "lemma",
+        "natija",
+        "gipoteza"
+      ],
+      "items": [
+        {
+          "text": "To'g'riligi isbotlangan muhim tasdiq",
+          "answer": "teorema"
+        },
+        {
+          "text": "Isbotsiz to'g'ri deb qabul qilinadigan tasdiq (postulat)",
+          "answer": "aksioma"
+        },
+        {
+          "text": "Boshqa natijani isbotlash uchun yordamchi teorema",
+          "answer": "lemma"
+        },
+        {
+          "text": "Isbotlangan teoremadan bevosita kelib chiqadigan tasdiq",
+          "answer": "natija"
+        },
+        {
+          "text": "To'g'ri deb taxmin qilingan, ammo hali isbotlanmagan tasdiq",
+          "answer": "gipoteza"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S06, 7.1.2). Gipotezaning isboti topilsa, u teoremaga aylanadi.",
+        "incorrect": "S06 dagi jadvalni qayta ko'ring: aksioma isbotlanmaydi, gipoteza esa hali isbotlanmagan."
+      },
+      "id": "M07-ML-02-E1",
+      "lesson_id": "M07-ML-02",
+      "key": {
+        "answers": [
+          "teorema",
+          "aksioma",
+          "lemma",
+          "natija",
+          "gipoteza"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S05",
+        "M07-S06",
+        "M07-S07",
+        "M07-L-7.1.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "proof_terms"
+      ],
+      "prompt": "Gipoteza isbotlansa, u teoremaga aylanadi; ko'p gipotezalar esa noto'g'ri bo'lib chiqadi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri (7.1.2, ikkinchi xatboshi).",
+        "incorrect": "7.1.2: „Gipotezaning isboti topilganda, u teoremaga aylanadi. Ko'p hollarda gipotezalar noto'g'ri ekanligi ko'rsatiladi”."
+      },
+      "id": "M07-ML-02-E2",
+      "lesson_id": "M07-ML-02",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S05",
+        "M07-S06",
+        "M07-S07",
+        "M07-L-7.1.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "proof_terms"
+      ],
+      "prompt": "Rasmiy isbotning norasmiy isbotdan farqi nimada?",
+      "options": [
+        {
+          "text": "Rasmiy isbotda har bir qadam va qo'llangan qoida yoziladi; norasmiy isbotda qadamlar birlashtiriladi yoki tashlab ketiladi",
+          "correct": true
+        },
+        {
+          "text": "Norasmiy isbot noto'g'ri bo'lishi mumkin, rasmiy esa yo'q"
+        },
+        {
+          "text": "Rasmiy isbot faqat kompyuterda yoziladi"
+        },
+        {
+          "text": "Farqi yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (7.1.1, S06). Inson o'qishi uchun deyarli doim norasmiy isbot yoziladi.",
+        "incorrect": "7.1.1 ning ikkinchi xatboshisi: rasmiy isbotda barcha qadamlar va qoidalar ko'rsatiladi."
+      },
+      "id": "M07-ML-02-E3",
+      "lesson_id": "M07-ML-02",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S05",
+        "M07-S06",
+        "M07-S07",
+        "M07-L-7.1.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "hidden_quantifier",
+        "universal_quantifier"
+      ],
+      "prompt": "„Agar $n$ toq bo'lsa, $n^2$ toq” teoremasining yashirin kvantor bilan to'liq yozuvi qaysi?",
+      "options": [
+        {
+          "text": "$\\forall n\\,(P(n) \\rightarrow Q(n))$, $P(n)$: „$n$ toq”, $Q(n)$: „$n^2$ toq”",
+          "correct": true
+        },
+        {
+          "text": "$\\exists n\\,(P(n) \\wedge Q(n))$"
+        },
+        {
+          "text": "$\\forall n\\,P(n) \\rightarrow \\forall n\\,Q(n)$"
+        },
+        {
+          "text": "$P(n) \\rightarrow Q(n)$ — kvantor kerak emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (1-misol): matematikada umumiylik kvantori odatda yozilmaydi, lekin u bor.",
+        "incorrect": "7.1.3: „Agar … bo'lsa, u holda …” teoremasi aslida „barcha … uchun” degan ma'noni beradi."
+      },
+      "id": "M07-ML-03-E1",
+      "lesson_id": "M07-ML-03",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S08",
+        "M07-L-7.1.3",
+        "M07-L-7.1.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "hidden_quantifier"
+      ],
+      "prompt": "$\\forall x\\,(P(x) \\rightarrow Q(x))$ ni isbotlash qadamlarini tartiblang (7.1.4, S08).",
+      "steps": [
+        {
+          "text": "Sohadan ixtiyoriy $c$ elementni olamiz"
+        },
+        {
+          "text": "$P(c)$ rost deb faraz qilamiz"
+        },
+        {
+          "text": "Ta'riflar, aksiomalar va avvalgi natijalardan $Q(c)$ rost ekanini chiqaramiz"
+        },
+        {
+          "text": "Umumlashtirish: $c$ ixtiyoriy bo'lgani uchun tasdiq barcha $x$ uchun o'rinli"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu — umumlashtirish (universal generalization) bilan tugaydigan standart reja.",
+        "incorrect": "Avval ixtiyoriy element tanlanadi, oxirida esa u ixtiyoriy bo'lgani uchun xulosa barcha elementlarga yoyiladi."
+      },
+      "id": "M07-ML-03-E2",
+      "lesson_id": "M07-ML-03",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S08",
+        "M07-L-7.1.3",
+        "M07-L-7.1.4"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "hidden_quantifier",
+        "implication"
+      ],
+      "prompt": "$p \\rightarrow q$ ni isbotlash uchun $p$ rost bo'lgan holda $q$ ham rost ekanini ko'rsatish kifoya.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: $p \\rightarrow q$ faqat $p$ rost, $q$ yolg'on bo'lganda yolg'on; aynan shu holni yo'qqa chiqaramiz.",
+        "incorrect": "Implikatsiyaning rostlik jadvalini eslang: $p$ yolg'on bo'lsa, $p \\rightarrow q$ har doim rost."
+      },
+      "id": "M07-ML-03-E3",
+      "lesson_id": "M07-ML-03",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S08",
+        "M07-L-7.1.3",
+        "M07-L-7.1.4"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "direct_proof",
+        "parity"
+      ],
+      "prompt": "Ikki juft sonning yig'indisi juft (7.1-mashq, 2). $m = 2a$, $n = 2b$ bo'lsa, isbotning asosiy qadami qaysi?",
+      "options": [
+        {
+          "text": "$m + n = 2(a + b)$",
+          "expr": "2(a + b)",
+          "correct": true
+        },
+        {
+          "text": "$m + n = 2a + b$",
+          "expr": "2a + b"
+        },
+        {
+          "text": "$m + n = 4ab$",
+          "expr": "4ab"
+        },
+        {
+          "text": "$m + n = 2(a + b) + 1$",
+          "expr": "2(a + b) + 1"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a + b$ butun, demak $m + n$ juft. $m$ va $n$ uchun turli harflar ($a$, $b$) olindi — bu muhim.",
+        "incorrect": "$2a + 2b$ dan 2 ni qavsdan chiqaring."
+      },
+      "id": "M07-ML-04-E1",
+      "lesson_id": "M07-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S09",
+        "M07-S10",
+        "M07-L-7.1.5",
+        "M07-L-DEF-01",
+        "M07-L-EX-7.1-01",
+        "M07-L-EX-7.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "direct_proof",
+        "parity"
+      ],
+      "prompt": "S11 vazifasi: ikki toq sonning ko'paytmasi toq. $(2a + 1)(2b + 1)$ ni $2m + 1$ ko'rinishida yozing: $m$ = ?",
+      "options": [
+        {
+          "text": "$m = 2ab + a + b$",
+          "expr": "2(2ab + a + b) + 1",
+          "correct": true
+        },
+        {
+          "text": "$m = ab + a + b$",
+          "expr": "2(ab + a + b) + 1"
+        },
+        {
+          "text": "$m = 4ab + 1$",
+          "expr": "2(4ab + 1) + 1"
+        },
+        {
+          "text": "$m = 2ab$",
+          "expr": "2(2ab) + 1"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $(2a+1)(2b+1) = 4ab + 2a + 2b + 1 = 2(2ab + a + b) + 1$.",
+        "incorrect": "Qavslarni oching: $4ab + 2a + 2b + 1$, so'ng 2 ni qavsdan chiqaring."
+      },
+      "id": "M07-ML-04-E2",
+      "lesson_id": "M07-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S09",
+        "M07-S10",
+        "M07-L-7.1.5",
+        "M07-L-DEF-01",
+        "M07-L-EX-7.1-01",
+        "M07-L-EX-7.1-02"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "direct_proof",
+        "parity"
+      ],
+      "prompt": "Talaba: „$m$ va $n$ toq bo'lsin: $m = 2k + 1$, $n = 2k + 1$. U holda $mn = (2k + 1)^2$ — toq.” Xato qayerda?",
+      "options": [
+        {
+          "text": "Ikkala son uchun bir xil $k$ olindi — bu $m = n$ degani, umumiy hol isbotlanmadi",
+          "correct": true
+        },
+        {
+          "text": "Toq sonning ta'rifi noto'g'ri"
+        },
+        {
+          "text": "$(2k + 1)^2$ juft"
+        },
+        {
+          "text": "Xato yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: har bir son uchun alohida o'zgaruvchi kerak ($m = 2a + 1$, $n = 2b + 1$).",
+        "incorrect": "$m = 2k + 1$ va $n = 2k + 1$ bo'lsa, $m$ va $n$ qanday bog'langan?"
+      },
+      "id": "M07-ML-04-E3",
+      "lesson_id": "M07-ML-04",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S09",
+        "M07-S10",
+        "M07-L-7.1.5",
+        "M07-L-DEF-01",
+        "M07-L-EX-7.1-01",
+        "M07-L-EX-7.1-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "rational",
+        "direct_proof"
+      ],
+      "prompt": "Ikki ratsional sonning ko'paytmasi ratsional. $r = p/q$, $s = t/u$ ($q, u \\ne 0$) bo'lsa, $rs$ ni qanday yozamiz?",
+      "options": [
+        {
+          "text": "$\\dfrac{pt}{qu}$, bunda $qu \\ne 0$",
+          "expr": "(pt)/(qu)",
+          "correct": true
+        },
+        {
+          "text": "$\\dfrac{pu + qt}{qu}$",
+          "expr": "(pu + qt)/(qu)"
+        },
+        {
+          "text": "$\\dfrac{p + t}{q + u}$",
+          "expr": "(p + t)/(q + u)"
+        },
+        {
+          "text": "$\\dfrac{pt}{q + u}$",
+          "expr": "(pt)/(q + u)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: surat va maxraj butun, $qu \\ne 0$ — demak $rs$ ratsional.",
+        "incorrect": "Kasrlarni ko'paytirishda surat suratga, maxraj maxrajga ko'paytiriladi."
+      },
+      "id": "M07-ML-05-E1",
+      "lesson_id": "M07-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S11",
+        "M07-L-DEF-02",
+        "M07-L-EX-7.1-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "rational"
+      ],
+      "prompt": "8-misol isbotida nega $qu \\ne 0$ ekanini alohida aytish shart?",
+      "options": [
+        {
+          "text": "Ratsional son ta'rifi maxraj noldan farqli bo'lishini talab qiladi",
+          "correct": true
+        },
+        {
+          "text": "Chunki $qu$ har doim musbat"
+        },
+        {
+          "text": "Chunki $pu + qt$ nol bo'lishi mumkin"
+        },
+        {
+          "text": "Shart emas, odat bo'yicha yoziladi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $r = p/q$, $q \\ne 0$ — ta'rifning bir qismi. $q \\ne 0$ va $u \\ne 0$ dan $qu \\ne 0$.",
+        "incorrect": "2-ta'rifni qayta o'qing: $p$ va $q \\ne 0$ butun sonlar."
+      },
+      "id": "M07-ML-05-E2",
+      "lesson_id": "M07-ML-05",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S11",
+        "M07-L-DEF-02",
+        "M07-L-EX-7.1-08"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "rational",
+        "direct_proof"
+      ],
+      "prompt": "S11 maslahati: to'g'ridan-to'g'ri isbotni ta'riflarni yoyib yozishdan boshlash kerak („toq” → $2k + 1$, „ratsional” → $p/q$, „to'la kvadrat” → $s^2$).",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: ta'rif — isbotning „xomashyosi”.",
+        "incorrect": "S11 dagi maslahatni ko'ring."
+      },
+      "id": "M07-ML-05-E3",
+      "lesson_id": "M07-ML-05",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S11",
+        "M07-L-DEF-02",
+        "M07-L-EX-7.1-08"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "contraposition",
+        "converse_contrapositive_inverse"
+      ],
+      "prompt": "$p$: „$n^2$ juft”, $q$: „$n$ juft”. „Agar $n^2$ juft bo'lsa, $n$ juft” ($p \\rightarrow q$) ning kontrapozitivini $p$, $q$ bilan yozing.",
+      "answer": "¬q → ¬p",
+      "match": "structure",
+      "feedback": {
+        "correct": "To'g'ri: „Agar $n$ toq bo'lsa, $n^2$ toq” — bu 1-misol, demak teorema isbotlangan!",
+        "incorrect": "Kontrapozitiv: shart va xulosani almashtirib, ikkalasini inkor qiling: $\\neg q \\rightarrow \\neg p$."
+      },
+      "id": "M07-ML-06-E1",
+      "lesson_id": "M07-ML-06",
+      "key": {
+        "answer": "¬q → ¬p",
+        "match": "structure",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S12",
+        "M07-S13",
+        "M07-L-7.1.6",
+        "M07-L-EX-7.1-03"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "contraposition",
+        "converse_contrapositive_inverse"
+      ],
+      "prompt": "„Agar yomg'ir yog'sa, yo'l ho'l” (S13). Har bir gap unga teng kuchlimi?",
+      "categories": [
+        "teng kuchli",
+        "teng kuchli emas"
+      ],
+      "items": [
+        {
+          "text": "Agar yo'l quruq bo'lsa, yomg'ir yog'magan",
+          "a": "¬q → ¬p",
+          "b": "p → q",
+          "answer": "teng kuchli"
+        },
+        {
+          "text": "Agar yo'l ho'l bo'lsa, yomg'ir yoqqan",
+          "a": "q → p",
+          "b": "p → q",
+          "answer": "teng kuchli emas"
+        },
+        {
+          "text": "Agar yomg'ir yog'masa, yo'l quruq",
+          "a": "¬p → ¬q",
+          "b": "p → q",
+          "answer": "teng kuchli emas"
+        },
+        {
+          "text": "Yomg'ir yog'maydi yoki yo'l ho'l",
+          "a": "¬p ∨ q",
+          "b": "p → q",
+          "answer": "teng kuchli"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kontrapozitiv va $\\neg p \\vee q$ teng kuchli; teskari ($q \\rightarrow p$) va qarama-qarshi ($\\neg p \\rightarrow \\neg q$) — yo'q.",
+        "incorrect": "1-mavzu: teskari va qarama-qarshi tasdiqlar asl implikatsiyaga teng kuchli emas."
+      },
+      "id": "M07-ML-06-E2",
+      "lesson_id": "M07-ML-06",
+      "key": {
+        "answers": [
+          "teng kuchli",
+          "teng kuchli emas",
+          "teng kuchli emas",
+          "teng kuchli"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S12",
+        "M07-S13",
+        "M07-L-7.1.6",
+        "M07-L-EX-7.1-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "contraposition",
+        "parity"
+      ],
+      "prompt": "7.1-mashq 9(a): „Agar $3n + 2$ juft bo'lsa, $n$ juft” ning kontrapozitsiya isboti qadamlarini tartiblang.",
+      "steps": [
+        {
+          "text": "Xulosaning inkorini faraz qilamiz: $n$ toq, ya'ni $n = 2k + 1$"
+        },
+        {
+          "text": "$3n + 2 = 3(2k + 1) + 2 = 6k + 5$"
+        },
+        {
+          "text": "$6k + 5 = 2(3k + 2) + 1$ — toq"
+        },
+        {
+          "text": "Demak, shart inkori ($3n + 2$ juft emas) kelib chiqdi: $\\neg q \\rightarrow \\neg p$ isbotlandi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: kontrapozitsiyada $\\neg q$ dan boshlab, to'g'ridan-to'g'ri $\\neg p$ ga yetamiz.",
+        "incorrect": "Kontrapozitsiya isboti xulosaning inkoridan boshlanadi."
+      },
+      "id": "M07-ML-06-E3",
+      "lesson_id": "M07-ML-06",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S12",
+        "M07-S13",
+        "M07-L-7.1.6",
+        "M07-L-EX-7.1-03"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "contraposition",
+        "de_morgan"
+      ],
+      "prompt": "4-misol: „$n = ab \\Rightarrow a \\le \\sqrt n$ yoki $b \\le \\sqrt n$”. Kontrapozitsiya isboti qaysi farazdan boshlanadi?",
+      "options": [
+        {
+          "text": "$a > \\sqrt n$ va $b > \\sqrt n$",
+          "correct": true
+        },
+        {
+          "text": "$a > \\sqrt n$ yoki $b > \\sqrt n$"
+        },
+        {
+          "text": "$a \\le \\sqrt n$ va $b \\le \\sqrt n$"
+        },
+        {
+          "text": "$n \\ne ab$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: De Morgan bo'yicha „yoki”ning inkori — „va”. Keyin $ab > \\sqrt n \\cdot \\sqrt n = n$.",
+        "incorrect": "$\\neg(A \\vee B) \\equiv \\neg A \\wedge \\neg B$ (De Morgan)."
+      },
+      "id": "M07-ML-07-E1",
+      "lesson_id": "M07-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S14",
+        "M07-L-EX-7.1-04",
+        "M07-L-EX-7.1-09"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "contraposition"
+      ],
+      "prompt": "S14 maslahati bo'yicha qaysi gipotezalar kontrapozitsiyani sinab ko'rishga ishora?",
+      "options": [
+        {
+          "text": "„$x$ irratsional”",
+          "correct": true
+        },
+        {
+          "text": "„$x \\ne 0$”",
+          "correct": true
+        },
+        {
+          "text": "„$n$ toq emas”",
+          "correct": true
+        },
+        {
+          "text": "„$n = 2k$”"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: inkor shaklidagi shart bilan ishlash qiyin; uning inkori esa aniq tenglik beradi.",
+        "incorrect": "„$n = 2k$” — tayyor tenglik, u bilan to'g'ridan-to'g'ri ishlash oson."
+      },
+      "id": "M07-ML-07-E2",
+      "lesson_id": "M07-ML-07",
+      "key": {
+        "correct": [
+          0,
+          1,
+          2
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S14",
+        "M07-L-EX-7.1-04",
+        "M07-L-EX-7.1-09"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "contraposition"
+      ],
+      "prompt": "9-misol ($n^2$ toq $\\Rightarrow n$ toq) uchun to'g'ridan-to'g'ri urinish nega to'xtab qoladi?",
+      "options": [
+        {
+          "text": "$n^2 = 2k + 1$ dan $n = \\pm\\sqrt{2k + 1}$ chiqadi — bu $n$ ning juft-toqligi haqida hech narsa demaydi",
+          "correct": true
+        },
+        {
+          "text": "Chunki teorema yolg'on"
+        },
+        {
+          "text": "Chunki $n^2$ har doim juft"
+        },
+        {
+          "text": "Chunki toq son ta'rifi yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shuning uchun kontrapozitsiya olinadi: $n = 2k \\Rightarrow n^2 = 2(2k^2)$ juft.",
+        "incorrect": "9-misolning birinchi xatboshisini qayta o'qing."
+      },
+      "id": "M07-ML-07-E3",
+      "lesson_id": "M07-ML-07",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S14",
+        "M07-L-EX-7.1-04",
+        "M07-L-EX-7.1-09"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "vacuous_trivial"
+      ],
+      "prompt": "Qaysi isbot turi? (Ma'ruzadagi 5–7-misollar va 7.1-mashqlar 19, 21.)",
+      "categories": [
+        "bo'sh isbot",
+        "trivial isbot"
+      ],
+      "items": [
+        {
+          "text": "$P(0)$: „Agar $0 > 1$ bo'lsa, $0^2 > 0$” (5-misol)",
+          "answer": "bo'sh isbot"
+        },
+        {
+          "text": "„$10 \\le n \\le 15$ bo'lgan to'la kvadrat $n$ to'la kub ham” (6-misol)",
+          "answer": "bo'sh isbot"
+        },
+        {
+          "text": "$P(0)$: „Agar $a \\ge b$ bo'lsa, $a^0 \\ge b^0$” (7-misol)",
+          "answer": "trivial isbot"
+        },
+        {
+          "text": "$P(1)$: „$a, b > 0$ bo'lsa, $(a + b)^1 \\ge a^1 + b^1$” (21-mashq)",
+          "answer": "trivial isbot"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shart yolg'on — bo'sh isbot; xulosa rost (shartga qaramay) — trivial isbot.",
+        "incorrect": "Qaysi qism yolg'on yoki rost ekanini tekshiring: shartmi yoki xulosami?"
+      },
+      "id": "M07-ML-08-E1",
+      "lesson_id": "M07-ML-08",
+      "key": {
+        "answers": [
+          "bo'sh isbot",
+          "bo'sh isbot",
+          "trivial isbot",
+          "trivial isbot"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S15",
+        "M07-L-EX-7.1-05",
+        "M07-L-EX-7.1-06",
+        "M07-L-EX-7.1-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "vacuous_trivial"
+      ],
+      "prompt": "6-misol: $10 \\le n \\le 15$ oraliqda nechta to'la kvadrat bor?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: $3^2 = 9$, $4^2 = 16$ — oraliqda kvadrat yo'q, shart doim yolg'on, tasdiq bo'shdan rost.",
+        "incorrect": "$3^2$ va $4^2$ qayerda joylashgan?"
+      },
+      "id": "M07-ML-08-E2",
+      "lesson_id": "M07-ML-08",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S15",
+        "M07-L-EX-7.1-05",
+        "M07-L-EX-7.1-06",
+        "M07-L-EX-7.1-07"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "true_false",
+      "requires": [
+        "vacuous_trivial",
+        "implication"
+      ],
+      "prompt": "Bo'sh va trivial isbotlar matematik induksiyaning asos qadamida tez-tez uchraydi (S15).",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: masalan $P(0)$ ko'pincha shu yo'l bilan tekshiriladi.",
+        "incorrect": "S15 dagi oxirgi gapni ko'ring."
+      },
+      "id": "M07-ML-08-E3",
+      "lesson_id": "M07-ML-08",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S15",
+        "M07-L-EX-7.1-05",
+        "M07-L-EX-7.1-06",
+        "M07-L-EX-7.1-07"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "proof_strategy",
+        "direct_proof",
+        "contraposition"
+      ],
+      "prompt": "Qaysi usul bilan boshlash qulayroq?",
+      "categories": [
+        "to'g'ridan-to'g'ri",
+        "kontrapozitsiya"
+      ],
+      "items": [
+        {
+          "text": "Juft sonning kvadrati juft (7.1-mashq, 3)",
+          "answer": "to'g'ridan-to'g'ri"
+        },
+        {
+          "text": "$n^3 + 5$ toq bo'lsa, $n$ juft (7.1-mashq, 17a)",
+          "answer": "kontrapozitsiya"
+        },
+        {
+          "text": "Ikki toq sonning ko'paytmasi toq (7.1-mashq, 6)",
+          "answer": "to'g'ridan-to'g'ri"
+        },
+        {
+          "text": "$x + y \\ge 2$ bo'lsa, $x \\ge 1$ yoki $y \\ge 1$ (7.1-mashq, 15)",
+          "answer": "kontrapozitsiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shart tayyor ko'rinishni bersa — to'g'ridan-to'g'ri; shartdan $n$ ni topish qiyin yoki xulosa „yoki” bo'lsa — kontrapozitsiya.",
+        "incorrect": "Shartdagi ta'rifni yoyganda $n$ haqida aniq tenglik chiqadimi? Chiqmasa, kontrapozitsiyani sinang."
+      },
+      "id": "M07-ML-09-E1",
+      "lesson_id": "M07-ML-09",
+      "key": {
+        "answers": [
+          "to'g'ridan-to'g'ri",
+          "kontrapozitsiya",
+          "to'g'ridan-to'g'ri",
+          "kontrapozitsiya"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "proof_strategy",
+        "contraposition"
+      ],
+      "prompt": "7.1-mashq 15: kontrapozitsiya uchun qaysi farazdan boshlaysiz?",
+      "options": [
+        {
+          "text": "$x < 1$ va $y < 1$",
+          "correct": true
+        },
+        {
+          "text": "$x + y < 2$"
+        },
+        {
+          "text": "$x < 1$ yoki $y < 1$"
+        },
+        {
+          "text": "$x \\ge 1$ va $y \\ge 1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: keyin $x + y < 1 + 1 = 2$, ya'ni shart inkori chiqadi.",
+        "incorrect": "Xulosa „$x \\ge 1$ yoki $y \\ge 1$”; uning inkori — De Morgan bo'yicha."
+      },
+      "id": "M07-ML-09-E2",
+      "lesson_id": "M07-ML-09",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S16"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "proof_strategy"
+      ],
+      "prompt": "Strategiya: avval to'g'ridan-to'g'ri isbotni baholang, u hech qayerga olib bormasa — kontrapozitsiyani sinang.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri (7.1.6, „Kichik isbotlash strategiyasi”).",
+        "incorrect": "7.1.6 dagi strategiya xatboshisini qayta o'qing."
+      },
+      "id": "M07-ML-09-E3",
+      "lesson_id": "M07-ML-09",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "pigeonhole",
+        "contradiction_proof"
+      ],
+      "prompt": "7.1-mashq 23: ixtiyoriy 64 kunning kamida nechtasi haftaning bir xil kuniga to'g'ri keladi?",
+      "answer": 10,
+      "feedback": {
+        "correct": "To'g'ri: har kunga ko'pi bilan 9 tadan desak, jami $\\le 7 \\cdot 9 = 63 < 64$ — ziddiyat.",
+        "incorrect": "Faraz qiling: har bir hafta kuniga ko'pi bilan $m - 1$ ta kun. Jami nechta bo'ladi?"
+      },
+      "id": "M07-ML-11-E1",
+      "lesson_id": "M07-ML-11",
+      "key": {
+        "answer": 10
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S19",
+        "M07-S20",
+        "M07-L-7.1.7",
+        "M07-L-EX-7.1-10",
+        "M07-L-EX-7.1-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "pigeonhole",
+        "contradiction_proof"
+      ],
+      "prompt": "7.1-mashq 22: faqat ko'k va qora paypoqlar bor tortmadan kamida nechta paypoq olsangiz, albatta bir juft bir xil rangli paypoq bo'ladi?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: 2 ta „quti” (rang); 3 ta paypoqdan kamida $\\lceil 3/2 \\rceil = 2$ tasi bir rangda. 2 ta paypoq yetmaydi (ko'k + qora).",
+        "incorrect": "Ranglar — qutilar (2 ta). Nechta paypoqda ikkitasi bir qutiga tushishi shart?"
+      },
+      "id": "M07-ML-11-E2",
+      "lesson_id": "M07-ML-11",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S19",
+        "M07-S20",
+        "M07-L-7.1.7",
+        "M07-L-EX-7.1-10",
+        "M07-L-EX-7.1-12"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "contradiction_proof"
+      ],
+      "prompt": "Qarama-qarshilik yordamida $p$ ni isbotlashning mantiqiy asosi nima?",
+      "options": [
+        {
+          "text": "$\\neg p \\rightarrow (r \\wedge \\neg r)$ rost, $r \\wedge \\neg r$ esa doim yolg'on — demak $\\neg p$ yolg'on, $p$ rost",
+          "correct": true
+        },
+        {
+          "text": "$p \\rightarrow q$ va $q$ dan $p$ kelib chiqadi"
+        },
+        {
+          "text": "$\\neg p$ rost bo'lsa, $p$ ham rost"
+        },
+        {
+          "text": "$p$ ni ko'p misolda tekshirish"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: modus tollens — ziddiyatga olib kelgan faraz yolg'on.",
+        "incorrect": "7.1.7 ning birinchi ikki xatboshisi: $q$ (ziddiyat) yolg'on, $\\neg p \\rightarrow q$ rost bo'lsa, $\\neg p$ ga nima bo'ladi?"
+      },
+      "id": "M07-ML-11-E3",
+      "lesson_id": "M07-ML-11",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S19",
+        "M07-S20",
+        "M07-L-7.1.7",
+        "M07-L-EX-7.1-10",
+        "M07-L-EX-7.1-12"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "order_steps",
+      "requires": [
+        "sqrt2",
+        "contradiction_proof"
+      ],
+      "prompt": "√2 irratsional ekanligi isbotining qadamlarini tartiblang (11-misol, S21).",
+      "steps": [
+        {
+          "text": "Faraz: $\\sqrt2 = a/b$, kasr qisqarmas ($b \\ne 0$)"
+        },
+        {
+          "text": "Kvadratga ko'taramiz: $2b^2 = a^2$, demak $a^2$ juft, shuning uchun $a$ juft: $a = 2c$"
+        },
+        {
+          "text": "$2b^2 = 4c^2 \\Rightarrow b^2 = 2c^2$, demak $b$ ham juft"
+        },
+        {
+          "text": "$a$ va $b$ ikkalasi 2 ga bo'linadi — „qisqarmas” shartiga zid"
+        },
+        {
+          "text": "Demak, faraz yolg'on: $\\sqrt2$ irratsional"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $\\neg p \\rightarrow (r \\wedge \\neg r)$, bu yerda $r$: „2 soni $a$ va $b$ ning umumiy bo'luvchisi”.",
+        "incorrect": "Isbot farazdan boshlanadi va ziddiyat bilan tugaydi."
+      },
+      "id": "M07-ML-12-E1",
+      "lesson_id": "M07-ML-12",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S21",
+        "M07-L-EX-7.1-11"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "sqrt2",
+        "contraposition"
+      ],
+      "prompt": "Isbotda „$a^2$ juft bo'lsa, $a$ juft” degan fakt ishlatiladi. U qanday isbotlanadi (7.1-mashq, 12)?",
+      "options": [
+        {
+          "text": "Kontrapozitsiya bilan: $a$ toq bo'lsa, $a^2$ toq (1-misol)",
+          "correct": true
+        },
+        {
+          "text": "To'g'ridan-to'g'ri: $a = \\sqrt{a^2}$"
+        },
+        {
+          "text": "Kontrmisol bilan"
+        },
+        {
+          "text": "U isbotsiz qabul qilinadi (aksioma)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: bu 9-misoldagi usulning „juft” varianti.",
+        "incorrect": "9-misolni eslang: $n^2$ toq $\\Rightarrow n$ toq kontrapozitsiya bilan isbotlangan."
+      },
+      "id": "M07-ML-12-E2",
+      "lesson_id": "M07-ML-12",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S21",
+        "M07-L-EX-7.1-11"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "sqrt2"
+      ],
+      "prompt": "Isbotda „kasr qisqarmas” degan qo'shimcha faraz kerak emas — usiz ham ziddiyat chiqadi.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: aynan shu shart buziladi; usiz „$a$ va $b$ juft” ziddiyat emas.",
+        "incorrect": "Ziddiyat qaysi shart bilan to'qnashadi? „2 soni $a$ ni ham, $b$ ni ham bo'ladi” nimaga zid?"
+      },
+      "id": "M07-ML-12-E3",
+      "lesson_id": "M07-ML-12",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S21",
+        "M07-L-EX-7.1-11"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "knights_proof",
+        "knights_knaves"
+      ],
+      "prompt": "Boshqa orol: $A$ aytdi: „Ikkimiz ham yolg'onchimiz”. Qarama-qarshilik usuli bilan $A$ va $B$ kimligini toping.",
+      "options": [
+        {
+          "text": "$A$ — yolg'onchi, $B$ — ritsar",
+          "correct": true
+        },
+        {
+          "text": "$A$ — ritsar, $B$ — yolg'onchi"
+        },
+        {
+          "text": "Ikkalasi ham yolg'onchi"
+        },
+        {
+          "text": "Ikkalasi ham ritsar"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $A$ ritsar bo'lsa, uning gapi rost — demak $A$ yolg'onchi: ziddiyat. $A$ yolg'onchi, gapi yolg'on — ikkalasi yolg'onchi emas, demak $B$ ritsar.",
+        "incorrect": "Faraz qiling: $A$ ritsar. Unda uning gapi rost bo'lishi kerak. Nima chiqadi?"
+      },
+      "id": "M07-ML-13-E1",
+      "lesson_id": "M07-ML-13",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S22"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "knights_proof",
+        "contradiction_proof"
+      ],
+      "prompt": "Ma'ruzadagi yechimda „$A$ ritsar” farazi ziddiyatga olib keldi, shuning uchun $A$ yolg'onchi ekani isbotlandi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: bu — qarama-qarshilik yordamida isbot.",
+        "incorrect": "Yechimning birinchi gapini qayta o'qing."
+      },
+      "id": "M07-ML-13-E2",
+      "lesson_id": "M07-ML-13",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S22"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "equivalence_proof"
+      ],
+      "prompt": "$p_1, p_2, p_3, p_4$ ning ekvivalentligini barcha $p_i \\rightarrow p_j$ ($i \\ne j$) ni alohida isbotlab ko'rsatmoqchimiz. Nechta implikatsiya kerak bo'ladi?",
+      "answer": 12,
+      "feedback": {
+        "correct": "To'g'ri: $4^2 - 4 = 12$. Zanjir usulida esa atigi 4 ta ($p_1 \\rightarrow p_2 \\rightarrow p_3 \\rightarrow p_4 \\rightarrow p_1$).",
+        "incorrect": "Har bir tartiblangan juft $(i, j)$, $i \\ne j$: $n^2 - n$ ta."
+      },
+      "id": "M07-ML-14-E1",
+      "lesson_id": "M07-ML-14",
+      "key": {
+        "answer": 12
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S23",
+        "M07-S24",
+        "M07-L-EX-7.1-13",
+        "M07-L-EX-7.1-14"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "equivalence_proof"
+      ],
+      "prompt": "$p_1, p_2, p_3$ ning ekvivalentligini isbotlash uchun qaysi implikatsiyalar to'plami yetarli?",
+      "options": [
+        {
+          "text": "$p_1 \\rightarrow p_3$, $p_3 \\rightarrow p_2$, $p_2 \\rightarrow p_1$",
+          "correct": true
+        },
+        {
+          "text": "$p_1 \\rightarrow p_2$, $p_1 \\rightarrow p_3$"
+        },
+        {
+          "text": "$p_1 \\rightarrow p_2$, $p_2 \\rightarrow p_3$"
+        },
+        {
+          "text": "$p_2 \\rightarrow p_1$, $p_3 \\rightarrow p_1$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: istalgan tasdiqdan boshqasiga zanjir orqali o'tish mumkin — tartib ixtiyoriy (7.1.7).",
+        "incorrect": "Yopiq zanjir kerak: har bir tasdiqdan qolganlariga strelkalar bo'ylab yetib borish mumkin bo'lsin."
+      },
+      "id": "M07-ML-14-E2",
+      "lesson_id": "M07-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S23",
+        "M07-S24",
+        "M07-L-EX-7.1-13",
+        "M07-L-EX-7.1-14"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "equivalence_proof",
+        "parity"
+      ],
+      "prompt": "14-misolda $p_2 \\rightarrow p_3$: $n - 1 = 2k + 1$ bo'lsa, $n^2$ ni qanday yozamiz?",
+      "options": [
+        {
+          "text": "$n^2 = 2(2k^2 + 4k + 2)$",
+          "expr": "2(2k^2 + 4k + 2)",
+          "correct": true
+        },
+        {
+          "text": "$n^2 = 2(2k^2 + 2k) + 1$",
+          "expr": "2(2k^2 + 2k) + 1"
+        },
+        {
+          "text": "$n^2 = 4k^2 + 4$",
+          "expr": "4k^2 + 4"
+        },
+        {
+          "text": "$n^2 = 2(k + 1)$",
+          "expr": "2(k + 1)"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n = 2k + 2$, $n^2 = 4k^2 + 8k + 4 = 2(2k^2 + 4k + 2)$ — juft.",
+        "incorrect": "$n = 2k + 2$; uni kvadratga ko'taring."
+      },
+      "id": "M07-ML-14-E3",
+      "lesson_id": "M07-ML-14",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S23",
+        "M07-S24",
+        "M07-L-EX-7.1-13",
+        "M07-L-EX-7.1-14"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "counterexample_proof"
+      ],
+      "prompt": "S25: „Har bir tub son toq”. Eng kichik kontrmisolni kiriting.",
+      "answer": 2,
+      "feedback": {
+        "correct": "To'g'ri: 2 — yagona juft tub son.",
+        "incorrect": "Tub sonlarni kichigidan boshlab sanang: 2, 3, 5, …"
+      },
+      "id": "M07-ML-15-E1",
+      "lesson_id": "M07-ML-15",
+      "key": {
+        "answer": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S25",
+        "M07-L-EX-7.1-15"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "counterexample_proof"
+      ],
+      "prompt": "„$n^2 - n + 41$ har bir musbat butun $n$ da tub” tasdig'ining eng kichik kontrmisoli $n$ = ?",
+      "answer": 41,
+      "feedback": {
+        "correct": "To'g'ri: $41^2 - 41 + 41 = 41^2$. Kontrmisolni tasdiqning o'zidagi son ($41$) tez-tez ko'rsatadi.",
+        "incorrect": "Vidjetda tasdiqni o'zgartirib, $n = 1 \\dots 60$ ni tekshiring."
+      },
+      "id": "M07-ML-15-E2",
+      "lesson_id": "M07-ML-15",
+      "key": {
+        "answer": 41
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S25",
+        "M07-L-EX-7.1-15"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "counterexample_proof",
+        "quantifier_de_morgan"
+      ],
+      "prompt": "Nima uchun $\\forall x\\,P(x)$ ni rad etish uchun bitta kontrmisol yetarli?",
+      "options": [
+        {
+          "text": "$\\neg\\forall x\\,P(x) \\equiv \\exists x\\,\\neg P(x)$ — bitta $x$ da $P(x)$ yolg'on bo'lishi kifoya",
+          "correct": true
+        },
+        {
+          "text": "Chunki bitta misol hamma narsani isbotlaydi"
+        },
+        {
+          "text": "Faqat chekli sohalarda shunday"
+        },
+        {
+          "text": "Bu kelishuv, mantiqiy asosi yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 6-mavzudagi kvantorlar uchun De Morgan qonuni.",
+        "incorrect": "6-mavzu: $\\neg\\forall$ ni ichkariga kiritsak nima hosil bo'ladi?"
+      },
+      "id": "M07-ML-15-E3",
+      "lesson_id": "M07-ML-15",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S25",
+        "M07-L-EX-7.1-15"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "mcq",
+      "requires": [
+        "algebra_error"
+      ],
+      "prompt": "16-misoldagi „$1 = 2$ isboti”ning qaysi qadami noto'g'ri?",
+      "options": [
+        {
+          "text": "5-qadam: $a - b$ ga bo'lish",
+          "correct": true
+        },
+        {
+          "text": "2-qadam: $a$ ga ko'paytirish"
+        },
+        {
+          "text": "4-qadam: ko'paytuvchilarga ajratish"
+        },
+        {
+          "text": "7-qadam: $b$ ga bo'lish"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $a = b$ bo'lgani uchun $a - b = 0$; nolga bo'lish mumkin emas.",
+        "incorrect": "Har bir bo'lish qadamida maxraj nolga tengmi-yo'qmi, tekshiring."
+      },
+      "id": "M07-ML-17-E1",
+      "lesson_id": "M07-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S28",
+        "M07-S29",
+        "M07-L-7.1.8",
+        "M07-L-EX-7.1-16"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "algebra_error"
+      ],
+      "prompt": "16-misolda $a = b = 3$ bo'lsin. 5-qadamda bo'linayotgan $a - b$ son nimaga teng?",
+      "answer": 0,
+      "feedback": {
+        "correct": "To'g'ri: 4-qadamdagi $(a - b)(a + b) = b(a - b)$ — bu $0 = 0$; undan $a + b = b$ kelib chiqmaydi.",
+        "incorrect": "$a = b$ bo'lsa, $a - b$ = ?"
+      },
+      "id": "M07-ML-17-E2",
+      "lesson_id": "M07-ML-17",
+      "key": {
+        "answer": 0
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S28",
+        "M07-S29",
+        "M07-L-7.1.8",
+        "M07-L-EX-7.1-16"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "algebra_error"
+      ],
+      "prompt": "7.1-mashq 35: $\\sqrt{x + 3} = 3 - x$ ni kvadratga ko'tarib, $x = 1$ yoki $x = 6$ topildi. Qaysi xulosa to'g'ri?",
+      "options": [
+        {
+          "text": "Kvadratga ko'tarish chet ildiz qo'shishi mumkin: $x = 6$ asl tenglamani qanoatlantirmaydi ($3 \\ne -3$), yechim faqat $x = 1$",
+          "correct": true
+        },
+        {
+          "text": "Ikkala qiymat ham yechim"
+        },
+        {
+          "text": "Faqat $x = 6$ yechim"
+        },
+        {
+          "text": "Yechim yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $x = 1$: $\\sqrt4 = 2 = 3 - 1$; $x = 6$: $\\sqrt9 = 3$, lekin $3 - 6 = -3$.",
+        "incorrect": "Topilgan qiymatlarni asl tenglamaga qo'yib tekshiring."
+      },
+      "id": "M07-ML-17-E3",
+      "lesson_id": "M07-ML-17",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S28",
+        "M07-S29",
+        "M07-L-7.1.8",
+        "M07-L-EX-7.1-16"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "classify",
+      "requires": [
+        "logical_fallacy"
+      ],
+      "prompt": "Har bir „isbot”dagi xato turini aniqlang.",
+      "categories": [
+        "xulosani tasdiqlash",
+        "gipotezani inkor etish",
+        "aylanma mantiq"
+      ],
+      "items": [
+        {
+          "text": "„$n > 0 \\Rightarrow n^2 > 0$; $n^2 > 0$, demak $n > 0$”",
+          "answer": "xulosani tasdiqlash"
+        },
+        {
+          "text": "„$n > 0 \\Rightarrow n^2 > 0$; $n \\le 0$, demak $n^2 \\le 0$”",
+          "answer": "gipotezani inkor etish"
+        },
+        {
+          "text": "„$n^2 = 2k$. $n = 2l$ bo'lsin, demak $n$ juft”",
+          "answer": "aylanma mantiq"
+        },
+        {
+          "text": "„Agar dastur to'g'ri bo'lsa, testlar o'tadi; testlar o'tdi, demak dastur to'g'ri”",
+          "answer": "xulosani tasdiqlash"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $p \\rightarrow q$ va $q$ dan $p$ chiqmaydi; $p \\rightarrow q$ va $\\neg p$ dan $\\neg q$ chiqmaydi; isbotlanayotgan narsani dalil qilish — aylanma mantiq.",
+        "incorrect": "S30: qaysi qism (shart yoki xulosa) berilgan va qaysi biri „chiqarilmoqda”?"
+      },
+      "id": "M07-ML-18-E1",
+      "lesson_id": "M07-ML-18",
+      "key": {
+        "answers": [
+          "xulosani tasdiqlash",
+          "gipotezani inkor etish",
+          "aylanma mantiq",
+          "xulosani tasdiqlash"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S30",
+        "M07-L-EX-7.1-17",
+        "M07-L-EX-7.1-18",
+        "M07-L-EX-7.1-19",
+        "M07-L-7.1.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "logical_fallacy",
+        "counterexample_proof"
+      ],
+      "prompt": "17-misoldagi „teorema” (agar $n^2$ musbat bo'lsa, $n$ musbat) uchun ma'ruzada keltirilgan kontrmisol $n$ = ?",
+      "answer": -1,
+      "feedback": {
+        "correct": "To'g'ri: $(-1)^2 = 1 > 0$, lekin $-1$ musbat emas.",
+        "incorrect": "Kvadrati musbat, o'zi esa manfiy bo'lgan son toping."
+      },
+      "id": "M07-ML-18-E2",
+      "lesson_id": "M07-ML-18",
+      "key": {
+        "answer": -1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S30",
+        "M07-L-EX-7.1-17",
+        "M07-L-EX-7.1-18",
+        "M07-L-EX-7.1-19",
+        "M07-L-7.1.9"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "multi",
+      "requires": [
+        "logical_fallacy",
+        "implication"
+      ],
+      "prompt": "Qaysilari to'g'ri xulosa chiqarish shakllari?",
+      "options": [
+        {
+          "text": "$p$, $p \\rightarrow q$ $\\vdash$ $q$ (modus ponens)",
+          "correct": true
+        },
+        {
+          "text": "$\\neg q$, $p \\rightarrow q$ $\\vdash$ $\\neg p$ (modus tollens)",
+          "correct": true
+        },
+        {
+          "text": "$q$, $p \\rightarrow q$ $\\vdash$ $p$"
+        },
+        {
+          "text": "$\\neg p$, $p \\rightarrow q$ $\\vdash$ $\\neg q$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri (S30): qolgan ikkitasi — mashhur mantiqiy xatolar.",
+        "incorrect": "Har bir shakl uchun kontrmisol izlang: $n = -1$ va $p$: „$n > 0$”, $q$: „$n^2 > 0$”."
+      },
+      "id": "M07-ML-18-E3",
+      "lesson_id": "M07-ML-18",
+      "key": {
+        "correct": [
+          0,
+          1
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S30",
+        "M07-L-EX-7.1-17",
+        "M07-L-EX-7.1-18",
+        "M07-L-EX-7.1-19",
+        "M07-L-7.1.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "method_choice"
+      ],
+      "prompt": "Har bir tasdiq uchun eng qulay usulni tanlang (7.1-mashqlar).",
+      "categories": [
+        "to'g'ridan-to'g'ri",
+        "kontrapozitsiya",
+        "qarama-qarshilik",
+        "ikki yo'nalish (↔)",
+        "kontrmisol"
+      ],
+      "items": [
+        {
+          "text": "Ikki juft sonning yig'indisi juft (2)",
+          "answer": "to'g'ridan-to'g'ri"
+        },
+        {
+          "text": "$mn$ juft bo'lsa, $m$ juft yoki $n$ juft (16)",
+          "answer": "kontrapozitsiya"
+        },
+        {
+          "text": "$r^3 + r + 1 = 0$ ning ratsional ildizi yo'q (25)",
+          "answer": "qarama-qarshilik"
+        },
+        {
+          "text": "$n$ toq $\\iff$ $5n + 6$ toq (27)",
+          "answer": "ikki yo'nalish (↔)"
+        },
+        {
+          "text": "„$mn = 1$ bo'lsa, $m = n = 1$” (29)",
+          "answer": "kontrmisol"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 29-mashqdagi tasdiq yolg'on — $m = n = -1$ kontrmisol.",
+        "incorrect": "S31 dagi javoblar tartibini eslang: ta'rif ishlasa — to'g'ridan-to'g'ri; „yoki” xulosa — kontrapozitsiya; „mavjud emas” — qarama-qarshilik; „faqat va faqat” — ikki yo'nalish; yolg'on tasdiq — kontrmisol."
+      },
+      "id": "M07-ML-19-E1",
+      "lesson_id": "M07-ML-19",
+      "key": {
+        "answers": [
+          "to'g'ridan-to'g'ri",
+          "kontrapozitsiya",
+          "qarama-qarshilik",
+          "ikki yo'nalish (↔)",
+          "kontrmisol"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S31",
+        "M07-L-7.1.10"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "method_choice",
+        "contradiction_proof",
+        "rational"
+      ],
+      "prompt": "25-mashq ($r^3 + r + 1 = 0$ ning ratsional ildizi yo'q) uchun qarama-qarshilik isboti qanday faraz bilan boshlanadi?",
+      "options": [
+        {
+          "text": "$r = a/b$ qisqarmas kasr ildiz deb faraz qilinadi",
+          "correct": true
+        },
+        {
+          "text": "$r$ irratsional deb faraz qilinadi"
+        },
+        {
+          "text": "$r = 0$ deb faraz qilinadi"
+        },
+        {
+          "text": "$r^3 + r + 1 \\ne 0$ deb faraz qilinadi"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: so'ng $a^3 + ab^2 + b^3 = 0$ dan juft-toqlik bo'yicha ziddiyat chiqadi.",
+        "incorrect": "Qarama-qarshilikda isbotlanayotgan „mavjud emas” tasdig'ining inkori faraz qilinadi."
+      },
+      "id": "M07-ML-19-E2",
+      "lesson_id": "M07-ML-19",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S31",
+        "M07-L-7.1.10"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "counterexample_proof"
+      ],
+      "prompt": "29-mashq: $mn = 1$ bo'lsa, $m = 1$ va $n = 1$ deyish noto'g'ri. Kontrmisoldagi $m$ qiymati (manfiy)?",
+      "answer": -1,
+      "feedback": {
+        "correct": "To'g'ri: $(-1)(-1) = 1$. Mashqdagi to'liq tasdiq ikki holni ham sanaydi va u rost.",
+        "incorrect": "Ko'paytmasi 1 ga teng bo'lgan ikki manfiy butun son toping."
+      },
+      "id": "M07-ML-19-E3",
+      "lesson_id": "M07-ML-19",
+      "key": {
+        "answer": -1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S31",
+        "M07-L-7.1.10"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "classify",
+      "requires": [
+        "induction_idea"
+      ],
+      "prompt": "Narvon va domino o'xshatishlarini induksiya qismlariga moslang.",
+      "categories": [
+        "induksiya asosi",
+        "induktiv qadam"
+      ],
+      "items": [
+        {
+          "text": "Birinchi pog'onaga chiqa olamiz",
+          "answer": "induksiya asosi"
+        },
+        {
+          "text": "$k$-pog'onaga chiqqan bo'lsak, $(k+1)$-pog'onaga ham chiqamiz",
+          "answer": "induktiv qadam"
+        },
+        {
+          "text": "Birinchi domino yiqiladi",
+          "answer": "induksiya asosi"
+        },
+        {
+          "text": "Har bir yiqilgan domino keyingisini yiqitadi",
+          "answer": "induktiv qadam"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: ikkalasi birga barcha pog'onalarni (dominolarni) kafolatlaydi.",
+        "incorrect": "Asos — boshlang'ich holat; qadam — har bir holatdan keyingisiga o'tish."
+      },
+      "id": "M07-ML-20-E1",
+      "lesson_id": "M07-ML-20",
+      "key": {
+        "answers": [
+          "induksiya asosi",
+          "induktiv qadam",
+          "induksiya asosi",
+          "induktiv qadam"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S32",
+        "M07-S33",
+        "M07-L-7.2",
+        "M07-L-7.2.1",
+        "M07-L-FIG-7.2.1",
+        "M07-L-FIG-7.2.2"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "induction_idea"
+      ],
+      "prompt": "Vidjetda asos rost, lekin $P(k) \\rightarrow P(k+1)$ $k = 3$ da yolg'on. Qaysi dominolar albatta yiqiladi (asos $b = 1$)?",
+      "options": [
+        {
+          "text": "Faqat 1, 2, 3, 4",
+          "correct": true
+        },
+        {
+          "text": "Hammasi"
+        },
+        {
+          "text": "Faqat 1"
+        },
+        {
+          "text": "Hech biri"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: 3 → 4 o'tish ishlaydi ($k = 3$ da $P(3) \\rightarrow P(4)$ yolg'on bo'lsa — $P(4)$ yolg'on). Aniqrog'i, zanjir $k = 3$ da uziladi: 1, 2, 3 yiqiladi, 4 dan boshlab kafolat yo'q.",
+        "incorrect": "Zanjir buzilgan joydan keyingi dominolar haqida hech narsa deya olmaymiz."
+      },
+      "id": "M07-ML-20-E2",
+      "lesson_id": "M07-ML-20",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S32",
+        "M07-S33",
+        "M07-L-7.2",
+        "M07-L-7.2.1",
+        "M07-L-FIG-7.2.1",
+        "M07-L-FIG-7.2.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "induction_idea"
+      ],
+      "prompt": "Matematik induksiya yangi formulalarni kashf qilish vositasi.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: induksiya faqat avval topilgan (taxmin qilingan) tasdiqni isbotlaydi (7.2.1).",
+        "incorrect": "7.2.1 ning oxirgi xatboshisi: induksiya formulalarni kashf qilish vositasi emas."
+      },
+      "id": "M07-ML-20-E3",
+      "lesson_id": "M07-ML-20",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S32",
+        "M07-S33",
+        "M07-L-7.2",
+        "M07-L-7.2.1",
+        "M07-L-FIG-7.2.1",
+        "M07-L-FIG-7.2.2"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "induction_principle"
+      ],
+      "prompt": "Induktiv faraz (IH) nima?",
+      "options": [
+        {
+          "text": "Ixtiyoriy $k$ uchun $P(k)$ rost degan faraz",
+          "correct": true
+        },
+        {
+          "text": "$P(k+1)$ rost degan faraz"
+        },
+        {
+          "text": "Barcha $n$ uchun $P(n)$ rost degan faraz"
+        },
+        {
+          "text": "$P(1)$ rost degan faraz"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shu faraz ostida $P(k+1)$ isbotlanadi.",
+        "incorrect": "7.2.2: „$P(k)$ to'g'ri degan faraz induktiv faraz deb ataladi”."
+      },
+      "id": "M07-ML-21-E1",
+      "lesson_id": "M07-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S34",
+        "M07-L-7.2.2",
+        "M07-L-7.2.3"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "induction_principle"
+      ],
+      "prompt": "7.2.3 da induksiyaning asosliligi qaysi xossa yordamida isbotlanadi?",
+      "options": [
+        {
+          "text": "Musbat butun sonlarning har bir bo'sh bo'lmagan to'plamida eng kichik element bor (to'la tartiblanganlik)",
+          "correct": true
+        },
+        {
+          "text": "Har bir butun son juft yoki toq"
+        },
+        {
+          "text": "Haqiqiy sonlar to'plami cheksiz"
+        },
+        {
+          "text": "Har bir chekli to'plamda eng katta element bor"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $P$ yolg'on bo'lgan eng kichik $m > 1$ olinsa, $P(m-1)$ rost va $P(m-1) \\rightarrow P(m)$ — ziddiyat.",
+        "incorrect": "7.2.3 dagi $S$ to'plam va uning eng kichik elementi $m$ haqidagi mulohazani qayta o'qing."
+      },
+      "id": "M07-ML-21-E2",
+      "lesson_id": "M07-ML-21",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S34",
+        "M07-L-7.2.2",
+        "M07-L-7.2.3"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "true_false",
+      "requires": [
+        "induction_principle"
+      ],
+      "prompt": "Induktiv qadamda $P(k+1)$ ni faraz qilib, undan $P(k+1)$ ni chiqarish mumkin.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bu aylanma mantiq; faqat $P(k)$ faraz qilinadi (S43).",
+        "incorrect": "Isbotlanayotgan narsani faraz qilish — aylanma mantiq."
+      },
+      "id": "M07-ML-21-E3",
+      "lesson_id": "M07-ML-21",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S34",
+        "M07-L-7.2.2",
+        "M07-L-7.2.3"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "order_steps",
+      "requires": [
+        "induction_template"
+      ],
+      "prompt": "Shablon qadamlarini tartiblang (7.2.5, S35).",
+      "steps": [
+        {
+          "text": "Tasdiqni „barcha $n \\ge b$ uchun $P(n)$” ko'rinishida yozish"
+        },
+        {
+          "text": "Induksiya asosi: $P(b)$ ni tekshirish"
+        },
+        {
+          "text": "Induktiv faraz: „$P(k)$ rost bo'lsin, $k \\ge b$”"
+        },
+        {
+          "text": "$P(k+1)$ nima deyishini aniq yozish"
+        },
+        {
+          "text": "IH dan foydalanib $P(k+1)$ ni isbotlash"
+        },
+        {
+          "text": "Xulosa: induksiyaga ko'ra barcha $n \\ge b$ uchun $P(n)$"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: eng qiyin qism — IH dan foydalanib $P(k+1)$ ni isbotlash.",
+        "incorrect": "Avval nima isbotlanayotgani aniq yoziladi, so'ng asos, keyin qadam."
+      },
+      "id": "M07-ML-22-E1",
+      "lesson_id": "M07-ML-22",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S35",
+        "M07-L-7.2.5",
+        "M07-L-7.2.7",
+        "M07-L-EX-7.2-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "induction_template"
+      ],
+      "prompt": "7.2-mashq 1: $P(n)$: $1^2 + 2^2 + \\dots + n^2 = \\frac{n(n+1)(2n+1)}{6}$. $P(k+1)$ ning o'ng tomoni qaysi?",
+      "options": [
+        {
+          "text": "$\\dfrac{(k+1)(k+2)(2k+3)}{6}$",
+          "expr": "(k+1)(k+2)(2k+3)/6",
+          "correct": true
+        },
+        {
+          "text": "$\\dfrac{k(k+1)(2k+1)}{6} + 1$",
+          "expr": "k(k+1)(2k+1)/6 + 1"
+        },
+        {
+          "text": "$\\dfrac{(k+1)(k+2)(2k+1)}{6}$",
+          "expr": "(k+1)(k+2)(2k+1)/6"
+        },
+        {
+          "text": "$\\dfrac{(k+1)^2(2k+3)}{6}$",
+          "expr": "(k+1)^2 (2k+3)/6"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: $n$ o'rniga $k+1$ qo'yiladi; IH bilan $\\frac{k(k+1)(2k+1)}{6} + (k+1)^2$ aynan shunga teng.",
+        "incorrect": "Formulada $n$ ni $k + 1$ bilan almashtiring: $2n + 1 \\to 2k + 3$."
+      },
+      "id": "M07-ML-22-E2",
+      "lesson_id": "M07-ML-22",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S35",
+        "M07-L-7.2.5",
+        "M07-L-7.2.7",
+        "M07-L-EX-7.2-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "induction_template"
+      ],
+      "prompt": "Shu mashqda asos $P(1)$: o'ng tomon $\\frac{1 \\cdot 2 \\cdot 3}{6}$ nimaga teng?",
+      "answer": 1,
+      "feedback": {
+        "correct": "To'g'ri: chap tomon ham $1^2 = 1$, asos bajarildi.",
+        "incorrect": "$1 \\cdot 2 \\cdot 3 = 6$, $6/6$ = ?"
+      },
+      "id": "M07-ML-22-E3",
+      "lesson_id": "M07-ML-22",
+      "key": {
+        "answer": 1
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S35",
+        "M07-L-7.2.5",
+        "M07-L-7.2.7",
+        "M07-L-EX-7.2-01"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "induction_sums"
+      ],
+      "prompt": "7.2-mashq 6: dastlabki $n$ ta juft musbat sonlar yig'indisi. $2 + 4 + 6 + 8 + 10$ = ?",
+      "answer": 30,
+      "feedback": {
+        "correct": "To'g'ri: 2, 6, 12, 20, 30 — bular $n(n+1)$ ga o'xshaydi.",
+        "incorrect": "Qo'shib chiqing: 2 + 4 + 6 + 8 + 10."
+      },
+      "id": "M07-ML-23-E1",
+      "lesson_id": "M07-ML-23",
+      "key": {
+        "answer": 30
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S36",
+        "M07-L-7.2.6",
+        "M07-L-EX-7.2-02"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "induction_sums"
+      ],
+      "prompt": "Qaysi formula $2 + 4 + \\dots + 2n$ ning qiymatini barcha $n = 1, \\dots, 30$ da to'g'ri beradi (taxmin)?",
+      "options": [
+        {
+          "text": "$n(n+1)$",
+          "claim": "sum(i, 1, n, 2i) = n(n+1)",
+          "correct": true
+        },
+        {
+          "text": "$n^2$",
+          "claim": "sum(i, 1, n, 2i) = n^2"
+        },
+        {
+          "text": "$2n^2$",
+          "claim": "sum(i, 1, n, 2i) = 2n^2"
+        },
+        {
+          "text": "$n(n+1)/2$",
+          "claim": "sum(i, 1, n, 2i) = n(n+1)/2"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri — bu taxmin. Isbot: asos $2 = 1 \\cdot 2$; qadam $k(k+1) + 2(k+1) = (k+1)(k+2)$.",
+        "incorrect": "$n = 1, 2, 3$ uchun yig'indilar: 2, 6, 12. Qaysi formula shu qiymatlarni beradi?"
+      },
+      "id": "M07-ML-23-E2",
+      "lesson_id": "M07-ML-23",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S36",
+        "M07-L-7.2.6",
+        "M07-L-EX-7.2-02"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "induction_sums"
+      ],
+      "prompt": "Formulaning $n = 1, \\dots, 30$ da to'g'ri chiqishi uning barcha $n$ uchun isboti bo'ladi.",
+      "answer": false,
+      "feedback": {
+        "correct": "To'g'ri: bu faqat taxmin uchun asos; isbot — induksiya (yoki boshqa usul).",
+        "incorrect": "Euler ko'phadini eslang: 40 ta tekshiruv ham isbot emas."
+      },
+      "id": "M07-ML-23-E3",
+      "lesson_id": "M07-ML-23",
+      "key": {
+        "answer": false
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S36",
+        "M07-L-7.2.6",
+        "M07-L-EX-7.2-02"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "numeric",
+      "requires": [
+        "induction_base"
+      ],
+      "prompt": "7.2-mashq 8: $3^n < n!$ tengsizlik qaysi eng kichik $n$ dan boshlab barcha $n$ uchun o'rinli (induksiya asosi)?",
+      "answer": 7,
+      "feedback": {
+        "correct": "To'g'ri: $3^6 = 729 > 720 = 6!$, $3^7 = 2187 < 5040 = 7!$.",
+        "incorrect": "Kichik $n$ lar uchun jadval tuzing (vidjet yordam beradi)."
+      },
+      "id": "M07-ML-24-E1",
+      "lesson_id": "M07-ML-24",
+      "key": {
+        "answer": 7
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S37",
+        "M07-L-7.2.4",
+        "M07-L-EX-7.2-03",
+        "M07-L-EX-7.2-04",
+        "M07-L-EX-7.2-05",
+        "M07-L-EX-7.2-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "induction_base"
+      ],
+      "prompt": "Vidjetdagi $n^3 < 3^n$ tengsizlik: qaysi $n$ da (musbat butunlar orasida) yolg'on?",
+      "answer": 3,
+      "feedback": {
+        "correct": "To'g'ri: $3^3 = 27 = 3^3$ — qat'iy tengsizlik bajarilmaydi. Shuning uchun asos $n = 4$ dan olinadi.",
+        "incorrect": "$n = 1, 2, 3, 4$ uchun $n^3$ va $3^n$ ni solishtiring."
+      },
+      "id": "M07-ML-24-E2",
+      "lesson_id": "M07-ML-24",
+      "key": {
+        "answer": 3
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S37",
+        "M07-L-7.2.4",
+        "M07-L-EX-7.2-03",
+        "M07-L-EX-7.2-04",
+        "M07-L-EX-7.2-05",
+        "M07-L-EX-7.2-06"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "mcq",
+      "requires": [
+        "induction_base"
+      ],
+      "prompt": "7.2-mashq 3: $1 + 3 + \\dots + 3^n = \\frac{3^{n+1} - 1}{2}$ barcha nomanfiy $n$ uchun. Induksiya asosi qaysi?",
+      "options": [
+        {
+          "text": "$P(0)$: $1 = \\frac{3 - 1}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$P(1)$: $1 + 3 = \\frac{9 - 1}{2}$"
+        },
+        {
+          "text": "$P(-1)$"
+        },
+        {
+          "text": "Asos kerak emas"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: „barcha nomanfiy $n$” — asos $n = 0$ (3-misoldagi kabi).",
+        "incorrect": "7.2.4: tasdiq qaysi $b$ dan boshlansa, asos $P(b)$ bo'ladi."
+      },
+      "id": "M07-ML-24-E3",
+      "lesson_id": "M07-ML-24",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S37",
+        "M07-L-7.2.4",
+        "M07-L-EX-7.2-03",
+        "M07-L-EX-7.2-04",
+        "M07-L-EX-7.2-05",
+        "M07-L-EX-7.2-06"
+      ]
+    },
+    {
+      "level": "solve",
+      "type": "mcq",
+      "requires": [
+        "induction_divisibility"
+      ],
+      "prompt": "7.2-mashq 10: $4 \\mid 5^n - 1$. Induktiv qadamda $5^{k+1} - 1$ ni qanday yozamiz?",
+      "options": [
+        {
+          "text": "$5(5^k - 1) + 4$",
+          "expr": "5(5^k - 1) + 4",
+          "correct": true
+        },
+        {
+          "text": "$5(5^k - 1)$",
+          "expr": "5(5^k - 1)"
+        },
+        {
+          "text": "$(5^k - 1) + 4$",
+          "expr": "(5^k - 1) + 4"
+        },
+        {
+          "text": "$5^k \\cdot 4 + 1$",
+          "expr": "5^k · 4 + 1"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: IH bo'yicha $4 \\mid 5^k - 1$, $4 \\mid 4$, demak $4 \\mid 5^{k+1} - 1$.",
+        "incorrect": "$5^{k+1} = 5 \\cdot 5^k$; $5 \\cdot 5^k - 1 = 5(5^k - 1) + 5 - 1$."
+      },
+      "id": "M07-ML-25-E1",
+      "lesson_id": "M07-ML-25",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S38",
+        "M07-L-EX-7.2-07",
+        "M07-L-EX-7.2-08"
+      ]
+    },
+    {
+      "level": "error_analysis",
+      "type": "numeric",
+      "requires": [
+        "induction_error"
+      ],
+      "prompt": "7.2-mashq 13: „$1 + 2 + \\dots + n = \\frac{n^2 + n + 2}{2}$” — induktiv qadam to'g'ri bajarilgan. $n = 1$ da o'ng tomon nimaga teng?",
+      "answer": 2,
+      "feedback": {
+        "correct": "To'g'ri: chap tomon $1$, o'ng tomon $2$ — asos yolg'on! Asossiz qadam hech narsani isbotlamaydi (vidjetdagi „noto'g'ri formula” presetini ko'ring).",
+        "incorrect": "$(1 + 1 + 2)/2$ ni hisoblang."
+      },
+      "id": "M07-ML-25-E2",
+      "lesson_id": "M07-ML-25",
+      "key": {
+        "answer": 2
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S38",
+        "M07-L-EX-7.2-07",
+        "M07-L-EX-7.2-08"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "true_false",
+      "requires": [
+        "induction_divisibility"
+      ],
+      "prompt": "7-misol eslatmasi: $n^3 - n = (n - 1)n(n + 1)$ — ketma-ket uch son ko'paytmasi, shuning uchun induksiyasiz ham $3 \\mid n^3 - n$ ko'rinadi.",
+      "answer": true,
+      "feedback": {
+        "correct": "To'g'ri: bu isbot natija nima uchun to'g'riligini tushuntiradi.",
+        "incorrect": "Ketma-ket uchta butun sondan biri albatta 3 ga bo'linadi."
+      },
+      "id": "M07-ML-25-E3",
+      "lesson_id": "M07-ML-25",
+      "key": {
+        "answer": true
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S38",
+        "M07-L-EX-7.2-07",
+        "M07-L-EX-7.2-08"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "numeric",
+      "requires": [
+        "loop_invariant"
+      ],
+      "prompt": "`s = 0; for (i = 1; i <= n; i++) s = s + i;` — 6-takrorlashdan keyin $s$ = ?",
+      "answer": 21,
+      "feedback": {
+        "correct": "To'g'ri: invariant $s = \\frac{i(i+1)}{2} = \\frac{6 \\cdot 7}{2} = 21$.",
+        "incorrect": "$1 + 2 + \\dots + 6$ yoki $\\frac{6 \\cdot 7}{2}$."
+      },
+      "id": "M07-ML-27-E1",
+      "lesson_id": "M07-ML-27",
+      "key": {
+        "answer": 21
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S41",
+        "M07-L-7.2.8"
+      ]
+    },
+    {
+      "level": "transfer",
+      "type": "mcq",
+      "requires": [
+        "loop_invariant"
+      ],
+      "prompt": "7.2-mashq 14: `p = 1; for (i = 1; i <= n; i++) p = 2 * p;` uchun qaysi sikl invarianti to'g'ri?",
+      "options": [
+        {
+          "text": "$i$-takrorlashdan keyin $p = 2^i$",
+          "correct": true
+        },
+        {
+          "text": "$i$-takrorlashdan keyin $p = 2i$"
+        },
+        {
+          "text": "$i$-takrorlashdan keyin $p = 2^{i+1}$"
+        },
+        {
+          "text": "$p = 2^n$ har doim"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: asos $p = 2 = 2^1$; qadam $2 \\cdot 2^k = 2^{k+1}$; sikl $i = n$ da tugaydi — $p = 2^n$.",
+        "incorrect": "1-takrorlashdan keyin $p$ nimaga teng? 2-dan keyin-chi?"
+      },
+      "id": "M07-ML-27-E2",
+      "lesson_id": "M07-ML-27",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S41",
+        "M07-L-7.2.8"
+      ]
+    },
+    {
+      "level": "identify",
+      "type": "mcq",
+      "requires": [
+        "loop_invariant"
+      ],
+      "prompt": "Testlash va induksiya bilan isbotlashning farqi nimada (S41)?",
+      "options": [
+        {
+          "text": "Test faqat tanlangan $n$ larni tekshiradi; induksiya barcha $n$ uchun kafolat beradi",
+          "correct": true
+        },
+        {
+          "text": "Test har doim ishonchliroq"
+        },
+        {
+          "text": "Induksiya faqat kichik $n$ larda ishlaydi"
+        },
+        {
+          "text": "Farqi yo'q"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: shuning uchun muhim dasturlar uchun formal verifikatsiya qo'llaniladi.",
+        "incorrect": "7.2.8 ning birinchi xatboshisini qayta o'qing."
+      },
+      "id": "M07-ML-27-E3",
+      "lesson_id": "M07-ML-27",
+      "key": {
+        "correct": [
+          0
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S41",
+        "M07-L-7.2.8"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "classify",
+      "requires": [
+        "method_choice",
+        "induction_principle"
+      ],
+      "prompt": "Usulni uning sxemasiga moslang (S42).",
+      "categories": [
+        "to'g'ridan-to'g'ri",
+        "kontrapozitsiya",
+        "qarama-qarshilik",
+        "induksiya"
+      ],
+      "items": [
+        {
+          "text": "$p \\Rightarrow \\dots \\Rightarrow q$",
+          "answer": "to'g'ridan-to'g'ri"
+        },
+        {
+          "text": "$\\neg q \\Rightarrow \\dots \\Rightarrow \\neg p$",
+          "answer": "kontrapozitsiya"
+        },
+        {
+          "text": "$\\neg p \\Rightarrow r \\wedge \\neg r$",
+          "answer": "qarama-qarshilik"
+        },
+        {
+          "text": "$P(b)$ va $P(k) \\rightarrow P(k+1)$",
+          "answer": "induksiya"
+        }
+      ],
+      "feedback": {
+        "correct": "To'g'ri: S42 dagi xarita.",
+        "incorrect": "Har bir sxema qaysi farazdan boshlanadi?"
+      },
+      "id": "M07-ML-28-E1",
+      "lesson_id": "M07-ML-28",
+      "key": {
+        "answers": [
+          "to'g'ridan-to'g'ri",
+          "kontrapozitsiya",
+          "qarama-qarshilik",
+          "induksiya"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": false,
+      "source_refs": [
+        "M07-S42",
+        "M07-S43",
+        "M07-S44",
+        "M07-S45",
+        "M07-L-7.2.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "contradiction_proof"
+      ],
+      "prompt": "S43: $\\neg p \\rightarrow \\mathbf F$ isbotlangan. $p$ haqida nima deyish mumkin? Ifoda bilan yozing ($p$ yoki $\\neg p$).",
+      "formula": "¬p → F",
+      "answer": "p",
+      "feedback": {
+        "correct": "To'g'ri: $\\neg p \\rightarrow \\mathbf F \\equiv p$ — $p$ rost.",
+        "incorrect": "$\\neg p \\rightarrow \\mathbf F$ qachon rost? Implikatsiya jadvalini eslang."
+      },
+      "id": "M07-ML-28-E2",
+      "lesson_id": "M07-ML-28",
+      "key": {
+        "answer": "p",
+        "match": "equivalent",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F"
+        ],
+        "variables": [
+          "p"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S42",
+        "M07-S43",
+        "M07-S44",
+        "M07-S45",
+        "M07-L-7.2.9"
+      ]
+    },
+    {
+      "level": "apply",
+      "type": "formula_input",
+      "requires": [
+        "contraposition"
+      ],
+      "prompt": "S43: $p$: „$n^2$ juft”, $q$: „$n$ juft”. $p \\rightarrow q$ ning kontrapozitivini $p$ va $q$ bilan yozing, so'ng u „$n$ toq bo'lsa, $n^2$ toq” ekanini tekshiring.",
+      "answer": "¬q → ¬p",
+      "match": "structure",
+      "feedback": {
+        "correct": "To'g'ri: $\\neg q$: „$n$ toq”, $\\neg p$: „$n^2$ toq”.",
+        "incorrect": "Kontrapozitiv: $\\neg(\\text{xulosa}) \\rightarrow \\neg(\\text{shart})$."
+      },
+      "id": "M07-ML-28-E3",
+      "lesson_id": "M07-ML-28",
+      "key": {
+        "answer": "¬q → ¬p",
+        "match": "structure",
+        "forbid_ops": [],
+        "column": [
+          "T",
+          "F",
+          "T",
+          "T"
+        ],
+        "variables": [
+          "p",
+          "q"
+        ]
+      },
+      "origin": "authored",
+      "engine_validated": true,
+      "source_refs": [
+        "M07-S42",
+        "M07-S43",
+        "M07-S44",
+        "M07-S45",
+        "M07-L-7.2.9"
+      ]
+    }
+  ]
+}

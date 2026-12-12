@@ -30,7 +30,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lmslib import logic as L  # noqa: E402
-from lmslib import predlogic as PL  # noqa: E402
+from lmslib import predlogic as PL
+from lmslib import numexpr as NX  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -255,6 +256,36 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     world = {p["name"]: (lambda s: lambda i: i in s)(set(cfg.get("initial", {}).get(p["name"], []))) for p in cfg["predicates"]}
                     got = PL.evaluate(f["formula"], list(range(len(cfg["individuals"]))), world)
                     check(f"component {cid}: {f['formula']} is {f['expect']} in the initial world", got == f["expect"])
+        if c["type"] in ("conjecture-tester", "induction-lab"):
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                v = p_.get("var", cfg.get("var", "n"))
+                try:
+                    for k in ("claim", "show", "lhs", "rhs"):
+                        if isinstance(p_.get(k), str) and p_[k].strip():
+                            extra = set(NX.free_vars(p_[k])) - {v}
+                            if extra:
+                                qa["errors"].append(f"component {cid}: {p_[k]!r} has variables {sorted(extra)} besides {v}")
+                    lo, hi = p_.get("from", cfg.get("from", 0)), p_.get("to", cfg.get("to", 20))
+                    vals = NX.holds_range(p_["claim"], v, lo, hi)
+                    if c["type"] == "induction-lab" and isinstance(p_.get("lhs"), str) and isinstance(p_.get("rhs"), str):
+                        # the claim shown must be "lhs ? rhs" for the table to make sense
+                        NX.evaluate(p_["lhs"], {v: lo}), NX.evaluate(p_["rhs"], {v: lo})
+                    if "expect_first_false" in p_:
+                        check(f"component {cid}: first counterexample of {p_['claim']} is {p_['expect_first_false']}",
+                              NX.first_false(p_["claim"], v, lo, hi) == p_["expect_first_false"])
+                    if "expect_least_base" in p_:
+                        check(f"component {cid}: least base of {p_['claim']} is {p_['expect_least_base']}",
+                              NX.least_base(p_["claim"], v, lo, hi) == p_["expect_least_base"])
+                    if "expect_all" in p_:
+                        check(f"component {cid}: {p_['claim']} holds on [{lo}, {hi}] = {p_['expect_all']}", all(vals) == p_["expect_all"])
+                except NX.NumError as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('claim')!r}: {err}")
+        if c["type"] == "pigeonhole":
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                if "expect" in p_:
+                    check(f"component {cid}: ⌈{p_['n']}/{p_['k']}⌉ = {p_['expect']}", -(-p_["n"] // p_["k"]) == p_["expect"])
         if c["type"] in ("karnaugh-map", "quine-mccluskey"):
             cfg = c["config"]
             for fml in [cfg.get("initial")] if cfg.get("initial") else []:
@@ -324,8 +355,14 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
             fl = []
             for fo in src["formulas"]:
                 if "check" in fo:
-                    ok = L.equivalent(fo["check"]["a"], fo["check"]["b"], dialect)
-                    check(f"{lid}: formula '{fo['label']}' is a valid equivalence", ok)
+                    c_ = fo["check"]
+                    if "num_a" in c_:        # algebraic identity, checked at sample points (numexpr)
+                        ok = NX.identical(c_["num_a"], c_["num_b"], c_.get("vars"))
+                    elif "claim" in c_:      # numeric claim on a range of n
+                        ok = all(NX.holds_range(c_["claim"], c_.get("var", "n"), c_["from"], c_["to"]))
+                    else:
+                        ok = L.equivalent(c_["a"], c_["b"], dialect)
+                    check(f"{lid}: formula '{fo['label']}' is verified by the engine", ok)
                 fl.append({"latex": fo["latex"], "label": fo["label"], "origin": "authored_from_source",
                            "engine_verified": "check" in fo})
             parts.append({"kind": "formulas", "items": fl})

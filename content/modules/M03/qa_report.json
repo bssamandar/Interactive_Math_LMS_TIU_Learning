@@ -1,6 +1,6 @@
 {
   "module": "M03",
-  "generated": "2026-12-11T14:28:54+00:00",
+  "generated": "2026-12-11T14:49:01+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
@@ -563,17 +563,17 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-02: formula 'Komplement' is a valid equivalence",
+      "check": "M03-ML-02: formula 'Komplement' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-02: formula 'Bul yig'indisi: $1+1=1$ (2 emas)' is a valid equivalence",
+      "check": "M03-ML-02: formula 'Bul yig'indisi: $1+1=1$ (2 emas)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-02: formula 'Ustuvorlik: komplement > ko'paytma > yig'indi' is a valid equivalence",
+      "check": "M03-ML-02: formula 'Ustuvorlik: komplement > ko'paytma > yig'indi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -668,27 +668,27 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-07: formula 'Idempotentlik' is a valid equivalence",
+      "check": "M03-ML-07: formula 'Idempotentlik' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-07: formula 'Dominatsiya' is a valid equivalence",
+      "check": "M03-ML-07: formula 'Dominatsiya' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-07: formula 'Taqsimot (oddiy algebrada noto'g'ri!)' is a valid equivalence",
+      "check": "M03-ML-07: formula 'Taqsimot (oddiy algebrada noto'g'ri!)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-07: formula 'De Morgan' is a valid equivalence",
+      "check": "M03-ML-07: formula 'De Morgan' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-07: formula 'Yutilish' is a valid equivalence",
+      "check": "M03-ML-07: formula 'Yutilish' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -718,7 +718,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-08: formula 'Yutilish qonuni (10-misol)' is a valid equivalence",
+      "check": "M03-ML-08: formula 'Yutilish qonuni (10-misol)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -748,7 +748,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-09: formula 'Duallik prinsipi' is a valid equivalence",
+      "check": "M03-ML-09: formula 'Duallik prinsipi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -868,12 +868,12 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-14: formula '+ ni · va komplement orqali' is a valid equivalence",
+      "check": "M03-ML-14: formula '+ ni · va komplement orqali' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-14: formula '· ni + va komplement orqali' is a valid equivalence",
+      "check": "M03-ML-14: formula '· ni + va komplement orqali' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -898,22 +898,22 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-15: formula 'NAND va NOR' is a valid equivalence",
+      "check": "M03-ML-15: formula 'NAND va NOR' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-15: formula 'Sheffer: komplement' is a valid equivalence",
+      "check": "M03-ML-15: formula 'Sheffer: komplement' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-15: formula 'Sheffer: ko'paytma' is a valid equivalence",
+      "check": "M03-ML-15: formula 'Sheffer: ko'paytma' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
     {
-      "check": "M03-ML-15: formula 'Pirs: yig'indi' is a valid equivalence",
+      "check": "M03-ML-15: formula 'Pirs: yig'indi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -943,7 +943,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M03-ML-17: formula 'Faqat NAND ko'rinishi' is a valid equivalence",
+      "check": "M03-ML-17: formula 'Faqat NAND ko'rinishi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
