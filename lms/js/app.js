@@ -12,6 +12,7 @@
  *   #/m/M01/test               thematic control (restricted build if available, else blueprint)
  *   #/m/M01/review             review recommendations per learning outcome
  *   #/m/M01/qa                 QA + math errors report (for reviewers)
+ *   #/proctor                  teacher: verify and review proctoring reports
  */
 (function () {
   'use strict';
@@ -229,6 +230,23 @@
     renderMath(app);
   }
 
+  // ------------------------------------------------------------ thematic control with proctoring
+  const AKEY = 'tiu-proctor-attempts-v1', RKEY = 'tiu-proctor-reports-v1';
+  const attemptsUsed = (mid) => (JSON.parse(localStorage.getItem(AKEY) || '{}')[mid] || 0);
+  const bumpAttempt = (mid) => { const a = JSON.parse(localStorage.getItem(AKEY) || '{}'); a[mid] = (a[mid] || 0) + 1; localStorage.setItem(AKEY, JSON.stringify(a)); return a[mid]; };
+  const savedReports = () => JSON.parse(localStorage.getItem(RKEY) || '[]');
+  function keepReport(rep) {
+    let list = savedReports(); list.push(rep); list = list.slice(-10);
+    for (;;) { try { localStorage.setItem(RKEY, JSON.stringify(list)); return; } catch (e) { if (list.length <= 1) return; list.shift(); } }
+  }
+  function download(name, text, type = 'application/json') {
+    const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+    document.body.append(a); a.click(); a.remove();
+  }
+  const reportName = (r) => `${r.module}_${(r.student.name || 'talaba').replace(/[^\p{L}\p{N}]+/gu, '_')}_${r.attempt}-urinish.json`;
+  const fmtTime = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+  let activeExam = null; // {mid, session}
+
   async function viewTest(M) {
     const restricted = await getJSON(`${RESTRICTED}/${M.id}/assessment.json`, true);
     const head = [crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Mavzuviy nazorat')];
@@ -238,16 +256,177 @@
         h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'ID'), h('th', {}, 'Turi'), h('th', {}, 'Ball'), h('th', {}, 'Manba')), bp.items.map((i) => h('tr', {}, h('td', {}, i.id), h('td', {}, i.type), h('td', {}, i.points), h('td', {}, i.source_slide)))));
       return;
     }
+    if (activeExam && activeExam.mid === M.id) return; // already running on this page
     const s = restricted.settings || {};
+    const cfg = Proctor.config(s);
+    const pending = Proctor.pending(M.id);
+    if (pending) return runExam(M, restricted, cfg, null, pending);
+    const used = attemptsUsed(M.id), max = s.attempts || 1;
+    const rules = [
+      cfg.fullscreen && 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.',
+      'Boshqa tab, oyna yoki ilovaga o\'tish, nusxa olish/qo\'yish, o\'ng tugma, chop etish qayd etiladi va bloklanadi.',
+      cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi; faqat qoidabuzarlik paytida kichik surat hisobotga qo'shiladi.`,
+      cfg.microphone !== 'off' && 'Mikrofon: faqat ovoz darajasi o\'lchanadi (gapirish aniqlanadi), ovoz yozilmaydi.',
+      `Vaqt: ${s.time_limit_min || '—'} daqiqa. Sahifani yangilash vaqtni to'xtatmaydi.`,
+      cfg.max_violations > 0 && `${cfg.max_violations} ta jiddiy qoidabuzarlikdan keyin test avtomatik topshiriladi.`,
+      cfg.away_autosubmit_s > 0 && `Test oynasidan ${cfg.away_autosubmit_s} soniyadan ko'p chiqib ketilsa, test avtomatik topshiriladi.`,
+      'Test natijasi va nazorat hisoboti o\'qituvchiga topshiriladi; yakuniy qarorni o\'qituvchi qabul qiladi.',
+    ].filter(Boolean);
+    const name = h('input', { type: 'text', placeholder: 'Familiya Ism' });
+    const group = h('input', { type: 'text', placeholder: 'Guruh', class: 'short' });
+    const sid = h('input', { type: 'text', placeholder: 'Talaba ID (ixtiyoriy)', class: 'short' });
+    const agree = h('input', { type: 'checkbox' });
+    const msg = h('div', { class: 'feedback' });
+    const startBtn = h('button', { type: 'button' }, 'Kamerani yoqish va testni boshlash');
+    if (used >= max) startBtn.disabled = true;
+    startBtn.onclick = async () => {
+      if (!name.value.trim() || !group.value.trim()) { msg.className = 'feedback warn'; msg.textContent = 'Ism-familiya va guruhni kiriting.'; return; }
+      if (!agree.checked) { msg.className = 'feedback warn'; msg.textContent = 'Nazorat shartlariga rozilik bering.'; return; }
+      startBtn.disabled = true; msg.className = 'feedback info'; msg.textContent = 'Kamera va yuz aniqlash yuklanmoqda…';
+      runExam(M, restricted, cfg, { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() || null }, null, msg, startBtn);
+    };
+    app.replaceChildren(...head,
+      h('div', { class: 'card proctor-intro' },
+        h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, rules.map((r) => h('li', {}, r))),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('div', { class: 'form-row' }, name, group, sid),
+        h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
+        h('div', { class: 'muted' }, `Urinishlar: ${used} / ${max}`),
+        h('div', { class: 'actions' }, startBtn), msg));
+  }
+
+  async function runExam(M, restricted, cfg, student, resume, msg, startBtn) {
+    const s = restricted.settings || {};
+    const attempt = resume ? resume.attempt : attemptsUsed(M.id) + 1;
+    const seed = resume ? resume.seed : Math.floor(Math.random() * 100000);
+    let items = restricted.items.slice();
+    let order = resume ? resume.order : items.map((i) => i.id);
+    if (!resume && cfg.shuffle_questions) { let x = seed || 7; for (let i = order.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor((x / 233280) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
+    const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+    items = order.map((id) => byId[id]).filter(Boolean);
+    const camBox = h('div', { class: 'proctor-cambox' });
+    const faceEl = h('span', { class: 'pill' }, cfg.webcam === 'off' ? 'kamera o\'chiq' : 'kamera…');
+    const timerEl = h('b', { class: 'timer' }), violEl = h('span', { class: 'pill' });
+    const toast = h('div', { class: 'proctor-toast' });
+    let toastT = null;
+    const showToast = (t) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4000); };
+    let finishing = false, session = null;
+    const updViol = () => { const n = session ? session.violations() : 0; violEl.textContent = `Qoidabuzarlik: ${n}${cfg.max_violations ? ' / ' + cfg.max_violations : ''}`; violEl.classList.toggle('bad', n > 0); };
+    session = await Proctor.start({
+      module: M.id, attempt, student, config: cfg, order, mediaBox: camBox, resume,
+      onEvent: (e, w, lbl) => { if (w >= 2) { showToast('⚠ ' + lbl + ' — qayd etildi.'); updViol(); } },
+      onAutoSubmit: (reason) => finish(reason),
+      onFaces: (n) => { faceEl.textContent = n === 1 ? 'yuz: ✓' : n === 0 ? 'yuz ko\'rinmayapti' : `${n} ta yuz!`; faceEl.className = 'pill ' + (n === 1 ? 'ok' : 'bad'); },
+    });
+    if (!resume) { session.state.seed = seed; bumpAttempt(M.id); }
+    if (!session.camera.ok) {
+      session.stop(); localStorage.removeItem('tiu-proctor-active-v1');
+      const a = JSON.parse(localStorage.getItem(AKEY) || '{}'); a[M.id] = Math.max(0, (a[M.id] || 1) - 1); localStorage.setItem(AKEY, JSON.stringify(a));
+      if (msg) { msg.className = 'feedback bad'; msg.textContent = `Kamera ishlamadi (${session.camera.error}). Bu test uchun kamera majburiy: brauzerda kameraga ruxsat bering va qayta urinib ko'ring.`; }
+      if (startBtn) startBtn.disabled = false;
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (!session.microphone.ok) { session.stop(); localStorage.removeItem('tiu-proctor-active-v1'); if (msg) { msg.className = 'feedback bad'; msg.textContent = 'Mikrofonga ruxsat berilmadi; bu test uchun u majburiy.'; } if (startBtn) startBtn.disabled = false; return; }
+    if (cfg.webcam === 'off') camBox.remove(); else if (!session.camera.video) faceEl.textContent = 'kamerasiz';
+    activeExam = { mid: M.id, session };
+    document.body.classList.add('exam-mode');
+
     const sec = h('section');
-    let score = 0; const got = {};
-    const total = restricted.items.reduce((a, i) => a + (i.points || 0), 0);
-    const scoreEl = h('div', { class: 'score' });
-    const upd = () => { score = Object.entries(got).reduce((a, [id, ok]) => a + (ok ? (restricted.items.find((i) => i.id === id).points || 0) : 0), 0); scoreEl.textContent = `Ball: ${score} / ${total} (o'tish chegarasi ${s.pass_percent || 60}%)`; };
-    restricted.items.forEach((it) => Exercises.render(sec, Object.assign({ level: 'test', feedback: { correct: 'Qabul qilindi.', incorrect: 'Javob noto\'g\'ri.' } }, it),
-      { dialect: M.module.dialect, renderMath, onResult: (id, ok) => { if (!(id in got)) { got[id] = ok; upd(); } } }));
-    upd();
-    app.replaceChildren(...head, h('div', { class: 'note warn' }, `STAGING: himoyalangan test mahalliy restricted/ papkadan yuklandi. Vaqt: ${s.time_limit_min || '—'} daqiqa · urinishlar: ${s.attempts || '—'}`), scoreEl, sec);
+    const savedIds = new Set(Object.keys(session.state.answers));
+    items.forEach((it, k) => {
+      const wrap = h('div', { class: 'exam-item' }, h('div', { class: 'muted small' }, `${k + 1}-savol · ${it.points || 0} ball`, savedIds.has(it.id) ? ' · avval saqlangan javob bor' : ''));
+      sec.append(wrap);
+      Exercises.render(wrap, Object.assign({ level: 'test', feedback: { correct: '', incorrect: '' }, seed }, it),
+        { dialect: M.module.dialect, renderMath, exam: true, onResult: (id, ok, raw) => session.saveAnswer(id, ok, raw) });
+    });
+    const total = items.reduce((a, i) => a + (i.points || 0), 0);
+    const deadline = session.state.t0 + (s.time_limit_min || 0) * 60000;
+    const confirmBox = h('div', { class: 'actions' });
+    const submitBtn = h('button', { type: 'button' }, 'Testni topshirish');
+    submitBtn.onclick = () => {
+      const n = Object.keys(session.state.answers).length;
+      confirmBox.replaceChildren(h('span', {}, `${n} / ${items.length} savolga javob saqlangan. Topshirasizmi? `),
+        h('button', { type: 'button', onclick: () => finish('submit') }, 'Ha, topshiraman'), ' ',
+        h('button', { type: 'button', class: 'secondary', onclick: () => confirmBox.replaceChildren() }, 'Bekor qilish'));
+    };
+    const fsCover = h('div', { class: 'proctor-cover' }, h('div', { class: 'card' }, h('h2', {}, 'Test to\'liq ekranda davom etadi'),
+      h('p', {}, 'Savollar faqat to\'liq ekran rejimida ko\'rinadi. To\'liq ekrandan chiqish qoidabuzarlik sifatida qayd etiladi.'),
+      h('button', { type: 'button', onclick: () => session.requestFullscreen() }, 'To\'liq ekranga o\'tish')));
+    const tick = () => {
+      if (finishing) return;
+      if (s.time_limit_min) { const left = Math.round((deadline - Date.now()) / 1000); timerEl.textContent = '⏱ ' + fmtTime(left); timerEl.classList.toggle('bad', left < 120); if (left <= 0) return finish('timeout'); }
+      else timerEl.textContent = '⏱ ' + fmtTime(session.elapsed());
+      fsCover.classList.toggle('on', cfg.fullscreen && !session.isFull());
+    };
+    const timer = setInterval(tick, 500);
+    const bar = h('div', { class: 'proctor-bar' }, h('span', {}, `${M.id} · ${session.state.student.name} · ${attempt}-urinish`), timerEl, violEl, faceEl, camBox);
+    app.replaceChildren(bar, h('h1', {}, 'Mavzuviy nazorat'), sec, h('div', { class: 'actions' }, submitBtn), confirmBox, fsCover, toast);
+    renderMath(app); tick(); updViol();
+
+    async function finish(reason) {
+      if (finishing) return; finishing = true; clearInterval(timer);
+      const ans = session.state.answers;
+      const score = items.reduce((a, i) => a + (ans[i.id] && ans[i.id].ok ? i.points || 0 : 0), 0);
+      const percent = total ? Math.round((100 * score) / total) : 0;
+      const report = await session.finish(reason, { score, total, percent, passed: percent >= (s.pass_percent || 60), answered: Object.keys(ans).length, items: items.length });
+      keepReport(report);
+      activeExam = null;
+      document.body.classList.remove('exam-mode');
+      const why = { submit: 'Siz testni topshirdingiz.', timeout: 'Vaqt tugadi — test avtomatik topshirildi.', violations: 'Qoidabuzarliklar chegarasidan oshdi — test avtomatik topshirildi.', away: 'Test oynasidan uzoq vaqt chiqib ketildi — test avtomatik topshirildi.' }[reason] || reason;
+      app.replaceChildren(crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Test yakunlandi'),
+        h('div', { class: 'card msg ' + (reason === 'submit' || reason === 'timeout' ? '' : 'bad') }, why),
+        h('div', { class: 'score' }, `Ball: ${score} / ${total} (${percent}%) — ${report.result.passed ? 'o\'tdi' : 'o\'tmadi'} · chegarasi ${s.pass_percent || 60}%`),
+        h('p', {}, `Nazorat xavfi: `, h('b', { class: 'risk-' + report.risk.level.replace(/\W/g, '') }, report.risk.level), ` (${report.risk.score} ball). Qoidabuzarliklar: ${report.summary.filter((x) => (Proctor.EVENTS[x.type] || [0])[0] >= 2).map((x) => `${x.label} ×${x.count}`).join(', ') || 'yo\'q'}.`),
+        h('div', { class: 'note' }, 'Nazorat hisobotini yuklab oling va o\'qituvchiga topshiring (o\'qituvchi uni “Nazorat hisobotlari” sahifasida tekshiradi).'),
+        h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => download(reportName(report), JSON.stringify(report, null, 1)) }, 'Hisobotni yuklab olish (.json)'), ' ',
+          h('a', { class: 'btn secondary', href: '#/proctor' }, 'Hisobotlar sahifasi')));
+    }
+  }
+
+  // ------------------------------------------------------------ teacher: proctoring reports
+  async function viewProctorReports() {
+    const list = [];
+    const out = h('div');
+    const file = h('input', { type: 'file', accept: '.json,application/json', multiple: true });
+    const draw = async () => {
+      const rows = [];
+      for (const r of list) r._v = r._v || (await Proctor.verify(r));
+      rows.push(h('tr', {}, ['Talaba', 'Guruh', 'Modul', 'Urinish', 'Ball', 'Xavf', 'Qoidabuzarlik', 'Yakun', 'Davomiylik', 'Butunlik'].map((x) => h('th', {}, x))));
+      list.forEach((r, k) => rows.push(h('tr', { class: r.risk.level === 'yuqori' || !r._v.ok ? 'weak' : '' },
+        h('td', {}, h('a', { href: 'javascript:void 0', onclick: () => detail(r) }, r.student.name)), h('td', {}, r.student.group), h('td', {}, r.module), h('td', {}, r.attempt),
+        h('td', {}, `${r.result.score}/${r.result.total} (${r.result.percent}%)`), h('td', {}, `${r.risk.level} (${r.risk.score})`),
+        h('td', {}, String(r.events.filter((e) => (Proctor.EVENTS[e.type] || [0])[0] >= 2).length)), h('td', {}, r.result.finish_reason),
+        h('td', {}, fmtTime(r.result.duration_s)), h('td', {}, r._v.ok ? '✓' : `✗ o'zgartirilgan (#${r._v.broken_at})`))));
+      out.replaceChildren(list.length ? h('table', { class: 'tbl' }, rows) : h('p', { class: 'muted' }, 'Hisobot yo\'q.'),
+        list.length ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'secondary', onclick: csv }, 'CSV yuklab olish')) : null);
+    };
+    const csv = () => {
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [['student', 'group', 'student_id', 'module', 'attempt', 'score', 'total', 'percent', 'risk', 'risk_score', 'violations', 'finish', 'duration_s', 'integrity'].join(',')];
+      list.forEach((r) => lines.push([r.student.name, r.student.group, r.student.id, r.module, r.attempt, r.result.score, r.result.total, r.result.percent, r.risk.level, r.risk.score,
+        r.events.filter((e) => (Proctor.EVENTS[e.type] || [0])[0] >= 2).length, r.result.finish_reason, r.result.duration_s, r._v.ok ? 'ok' : 'tampered'].map(q).join(',')));
+      download('nazorat_hisobotlari.csv', '﻿' + lines.join('\n'), 'text/csv');
+    };
+    const detail = (r) => {
+      const ev = r.events.map((e) => h('tr', { class: (Proctor.EVENTS[e.type] || [0])[0] >= 2 ? 'weak' : '' }, h('td', {}, fmtTime(e.t)), h('td', {}, Proctor.label(e.type)),
+        h('td', { class: 'small mono' }, e.data ? JSON.stringify(e.data) : ''), h('td', {}, e.snapshot ? h('img', { src: e.snapshot, class: 'snap' }) : '')));
+      out.replaceChildren(h('button', { type: 'button', class: 'secondary', onclick: draw }, '← Ro\'yxat'),
+        h('h2', {}, `${r.student.name} · ${r.student.group} · ${r.module} · ${r.attempt}-urinish`),
+        h('p', {}, `Boshlandi: ${new Date(r.started_at).toLocaleString()} · ball ${r.result.score}/${r.result.total} · xavf ${r.risk.level} (${r.risk.score}) · butunlik: ${r._v.ok ? 'tasdiqlandi (' + r.chain.algo + ')' : 'BUZILGAN'}`),
+        h('p', { class: 'muted small' }, r.environment.user_agent),
+        h('h3', {}, 'Voqealar'), h('table', { class: 'tbl' }, ev),
+        h('h3', {}, 'Saqlangan javoblar'), h('table', { class: 'tbl' }, (r.item_order || Object.keys(r.answers)).map((id, k) => { const a = r.answers[id]; return h('tr', {}, h('td', {}, `${k + 1}. ${id}`), h('td', {}, a ? (a.ok === null ? 'qo\'lda' : a.ok ? '✓' : '✗') : '—'), h('td', { class: 'mono small' }, a ? (a.raw || []).join(' | ') : 'javob yo\'q')); })));
+    };
+    file.onchange = async () => {
+      for (const f of file.files) { try { const r = JSON.parse(await f.text()); if (r.schema === 'tiu-proctor-report/1') list.push(r); } catch (e) { /* skip */ } }
+      draw();
+    };
+    const local = h('button', { type: 'button', class: 'secondary', onclick: () => { savedReports().forEach((r) => list.push(r)); draw(); } }, 'Shu brauzerdagi hisobotlar');
+    app.replaceChildren(h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, 'Kurs'), ' / Nazorat hisobotlari'), h('h1', {}, 'Nazorat (proktoring) hisobotlari'),
+      h('p', {}, 'Talabalar topshirgan .json hisobotlarni tanlang. Har hisobotning voqealar zanjiri SHA-256 bilan tekshiriladi: fayl qo\'lda tahrirlangan bo\'lsa “o\'zgartirilgan” deb ko\'rsatiladi.'),
+      h('div', { class: 'actions' }, file, ' ', local), out);
+    draw();
   }
 
   function viewReview(M) {
@@ -293,7 +472,12 @@
   async function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     try {
+      if (activeExam && (parts[0] !== 'm' || parts[1] !== activeExam.mid || parts[2] !== 'test')) {
+        activeExam.session.log('blocked_key', { navigation: location.hash });
+        location.hash = `#/m/${activeExam.mid}/test`; return;
+      }
       if (!parts.length) return await viewHome();
+      if (parts[0] === 'proctor') return await viewProctorReports();
       if (parts[0] !== 'm' || !parts[1]) return notFound();
       const M = await (cache['mod:' + parts[1]] ||= loadModule(parts[1]));
       const [, , what, arg] = parts;
