@@ -38,6 +38,7 @@ from lmslib import algos as AL  # noqa: E402
 from lmslib import growth as GR  # noqa: E402
 from lmslib import modarith as MA  # noqa: E402
 from lmslib import ntheory as NT  # noqa: E402
+from lmslib import recursion as RC  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -116,7 +117,8 @@ def _nt_widget_values(typ: str, p: dict) -> dict:
         return out
     if typ == "euclid-lab":
         e, z = NT.euclid(p["a"], p["b"]), NT.bezout(p["a"], p["b"])
-        return {"value": e["value"], "divisions": e["divisions"], "s": z["s"], "t": z["t"]}
+        lo = min(abs(int(p["a"])), abs(int(p["b"])))
+        return {"value": e["value"], "divisions": e["divisions"], "s": z["s"], "t": z["t"], "lame": 5 * len(str(lo)) if lo else None}
     if typ == "prime-patterns":
         mode, n = p.get("mode", "poly"), int(p["n"])
         if mode == "poly":
@@ -134,6 +136,38 @@ def _nt_widget_values(typ: str, p: dict) -> dict:
                 raise NT.NTError("prime-patterns mersenne: p 2 … 39")
             return {"primes": [q for q in NT.sieve(n)["primes"] if NT.mersenne(q)["prime"]]}
         raise KeyError(mode)
+    raise KeyError(typ)
+
+
+REC_WIDGETS = ("rset-builder", "wff-checker", "tree-builder", "lex-grid", "call-tracer", "fib-tree", "merge-lab")
+
+
+def _rec_widget_values(typ: str, p: dict) -> dict:
+    """What a module-13 widget shows for its inputs (tools/lmslib/recursion.py = lms/js/recursion.js)."""
+    if typ == "rset-builder":
+        if p.get("mode", "numbers") == "strings":
+            alpha = [a for a in re.split(r"[,\s]+", str(p.get("alphabet", "0, 1"))) if a]
+            return RC.strings(len(alpha), p.get("steps", 3))
+        r = RC.rset(p["base"], p["rule"], p.get("steps", 3), p.get("upto"))
+        return {"count": r["count"], "elements": r["elements"], "member": (p["x"] in r["elements"]) if p.get("x") is not None else None}
+    if typ == "wff-checker":
+        r = RC.wff(p["text"], p.get("kind", "prop"))
+        return {"wff": r["wff"], "steps": r["steps"], "depth": r["depth"], "left": r["left"]}
+    if typ == "tree-builder":
+        return RC.tree(p["text"])
+    if typ == "lex-grid":
+        return RC.amn(p["m"], p["n"])
+    if typ == "call-tracer":
+        algo = p.get("algo", "factorial")
+        r = RC.run(algo, p)
+        calls = r.get("calls", r.get("ncalls"))
+        return {"value": r["value"], "calls": calls}
+    if typ == "fib-tree":
+        return RC.fib(p["n"])
+    if typ == "merge-lab":
+        if p.get("mode", "merge") == "merge":
+            return RC.run("merge", p)
+        return RC.run("mergesort", p)
     raise KeyError(typ)
 
 
@@ -490,6 +524,16 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     for k, v in (p_.get("expect") or {}).items():
                         check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
                 except (NT.NTError, KeyError, TypeError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in REC_WIDGETS:
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {**{k: v for k, v in cfg.items() if k not in ("presets", "label", "expect")}, **p_}
+                try:
+                    got = _rec_widget_values(c["type"], inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                except (RC.RecError, KeyError, TypeError) as err:
                     qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]

@@ -1,0 +1,438 @@
+{
+  "id": "M13",
+  "slug": "rekursiv-tariflar-va-algoritmlar",
+  "week": 13,
+  "title": "Rekursiv ta'riflar va rekursiv algoritmlar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "13.1",
+    "13.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M13-LO1",
+      "text": "Funksiya va ketma-ketlikni rekursiv (bazis qadami + rekursiv qadam) ta'riflaydi, rekursiv ta'rif bo'yicha qiymatlarni hisoblaydi va ta'rif to'g'ri (yaxshi aniqlangan) yoki yo'qligini aniqlaydi; Fibonachchi sonlari, ularning o'sishi (fₙ > αⁿ⁻²) va Lame teoremasini tushuntiradi."
+    },
+    {
+      "id": "M13-LO2",
+      "text": "To'plam va strukturalarni rekursiv ta'riflaydi (istisno qoidasi bilan): butun sonlar to'plamlari, Σ* satrlari, konkatenatsiya va uzunlik, to'g'ri tuzilgan formulalar, ildizli, kengaytirilgan va to'la binar daraxtlar; elementlarni qadam-baqadam hosil qiladi."
+    },
+    {
+      "id": "M13-LO3",
+      "text": "Rekursiv ta'riflangan to'plamlar haqidagi tasdiqlarni strukturaviy induksiya bilan isbotlaydi (qavslar muvozanati, l(xy) = l(x) + l(y), n(T) ≤ 2^(h(T)+1) − 1) va leksikografik tartibdagi umumlashgan induksiyani qo'llaydi."
+    },
+    {
+      "id": "M13-LO4",
+      "text": "Rekursiv algoritmlarni (faktorial, daraja, EKUB, modulli daraja, chiziqli va binar qidiruv) kuzatib chiqadi, ularning to'g'riligini matematik yoki kuchli induksiya bilan isbotlaydi va rekursiv hamda iterativ yondashuvlarni hisoblashlar soni bo'yicha taqqoslaydi."
+    },
+    {
+      "id": "M13-LO5",
+      "text": "Qo'shib saralash (merge sort) va ikki tartiblangan ro'yxatni qo'shish algoritmlarini bajaradi, taqqoslashlar sonini 1-lemma (≤ m + n − 1) bilan baholaydi va O(n log n) bahoni (3-teorema) tushuntiradi."
+    }
+  ],
+  "concepts": {
+    "recursion_intro": "Rekursiya: obyektni o'zi orqali ta'riflash",
+    "recursive_function": "Rekursiv (induktiv) ta'riflangan funksiya: bazis qadami va rekursiv qadam",
+    "well_defined": "Rekursiv ta'rifning yaxshi aniqlanganligi",
+    "recursive_power_sum": "Daraja va yig'indining rekursiv ta'rifi",
+    "fibonacci_growth": "Fibonachchi sonlari va fₙ > αⁿ⁻² (kuchli induksiya)",
+    "lame_theorem": "Lame teoremasi: Yevklid algoritmidagi bo'lishlar soni",
+    "recursive_set": "Rekursiv ta'riflangan to'plam, istisno qoidasi",
+    "strings_def": "Σ* satrlari (1-ta'rif), bo'sh satr λ",
+    "concatenation_length": "Konkatenatsiya (2-ta'rif) va satr uzunligi l(w)",
+    "wff": "To'g'ri tuzilgan formulalar (mulohazalar va arifmetik)",
+    "rooted_tree": "Ildizli daraxtlar (3-ta'rif)",
+    "binary_trees": "Kengaytirilgan va to'la binar daraxtlar (4-, 5-ta'rif)",
+    "sets_by_induction": "Rekursiv to'plam haqida oddiy induksiya bilan isbot (A = S)",
+    "structural_induction": "Strukturaviy induksiya va uning asosi",
+    "paren_balance": "To'g'ri tuzilgan formulada qavslar muvozanati",
+    "string_length_proof": "l(xy) = l(x) + l(y) ning isboti",
+    "tree_height_nodes": "h(T), n(T) va n(T) ≤ 2^(h(T)+1) − 1 (2-teorema)",
+    "generalized_induction": "Leksikografik tartib va umumlashgan induksiya",
+    "recursive_algorithm": "Rekursiv algoritm (7-ta'rif); faktorial va daraja",
+    "recursive_gcd_modexp": "Rekursiv EKUB va rekursiv modulli daraja",
+    "recursive_search": "Rekursiv chiziqli va binar qidiruv",
+    "algorithm_correctness": "Rekursiv algoritm to'g'riligini induksiya bilan isbotlash",
+    "recursion_vs_iteration": "Rekursiya va iteratsiya: Fibonachchi",
+    "merge_sort": "Qo'shib saralash (9-algoritm)",
+    "merge_lists": "Ikki tartiblangan ro'yxatni qo'shish (10-algoritm, 1-lemma)",
+    "merge_sort_complexity": "Qo'shib saralash O(n log n) (3-teorema)"
+  },
+  "lessons": [
+    {
+      "id": "M13-ML-01",
+      "title": "Kirish: rekursiya nima uchun kerak",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-02",
+      "title": "Rekursiv ta'riflangan funksiyalar",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-03",
+      "title": "Daraja va yig'indining rekursiv ta'rifi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-04",
+      "title": "Fibonachchi sonlari va ularning o'sishi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-05",
+      "title": "Lame teoremasi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-06",
+      "title": "V-1. Rekursiv funksiyalar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M13-ML-07",
+      "title": "Rekursiv ta'riflangan to'plamlar",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-08",
+      "title": "Satrlar: Σ*, konkatenatsiya, uzunlik",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-09",
+      "title": "To'g'ri tuzilgan formulalar",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-10",
+      "title": "Ildizli va binar daraxtlar",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-11",
+      "title": "Strukturaviy induksiya",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-12",
+      "title": "Qavslar muvozanati va satr uzunligi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-13",
+      "title": "To'la binar daraxtning balandligi va uchlari",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-14",
+      "title": "Umumlashgan induksiya",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-15",
+      "title": "V-2. To'plamlar va strukturaviy induksiya (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M13-ML-16",
+      "title": "Rekursiv algoritm: faktorial va daraja",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-17",
+      "title": "Rekursiv EKUB va modulli daraja",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-18",
+      "title": "Rekursiv qidirish",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-19",
+      "title": "Rekursiv algoritmlarning to'g'riligi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-20",
+      "title": "Rekursiya va iteratsiya: Fibonachchi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-21",
+      "title": "Qo'shib saralash va ro'yxatlarni qo'shish",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-22",
+      "title": "Qo'shib saralashning murakkabligi",
+      "video_only": false
+    },
+    {
+      "id": "M13-ML-23",
+      "title": "V-3. Rekursiv algoritmlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M13-ML-24",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "f(0) = c,\\qquad f(n+1) = F\\big(n, f(0), \\dots, f(n)\\big)",
+        "label": "rekursiv (induktiv) ta'rif: bazis qadami va rekursiv qadam",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a^0 = 1,\\quad a^{n+1} = a \\cdot a^n;\\qquad \\sum_{k=0}^{0} a_k = a_0,\\quad \\sum_{k=0}^{n+1} a_k = \\Big(\\sum_{k=0}^{n} a_k\\Big) + a_{n+1}",
+        "label": "daraja va yig'indining rekursiv ta'rifi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "f_0 = 0,\\quad f_1 = 1,\\quad f_n = f_{n-1} + f_{n-2}\\ (n \\ge 2);\\qquad f_n > \\alpha^{n-2}\\ (n \\ge 3),\\ \\alpha = \\tfrac{1 + \\sqrt5}{2}",
+        "label": "Fibonachchi sonlari va ularning o'sishi (4-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a \\ge b > 0:\\quad \\#\\{\\text{bo'lishlar}\\} \\le 5k\\ \\ (k \\text{ — } b \\text{ ning o'nlik raqamlari soni}),\\ \\text{ya'ni } O(\\log b)",
+        "label": "Lame teoremasi (1-teorema)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\lambda \\in \\Sigma^*;\\quad w \\in \\Sigma^*,\\ x \\in \\Sigma \\Rightarrow wx \\in \\Sigma^*;\\qquad l(\\lambda) = 0,\\quad l(wx) = l(w) + 1",
+        "label": "satrlar (1-ta'rif) va satr uzunligi (7-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "h(\\bullet) = 0,\\ h(T_1 \\cdot T_2) = 1 + \\max(h(T_1), h(T_2));\\quad n(\\bullet) = 1,\\ n(T_1 \\cdot T_2) = 1 + n(T_1) + n(T_2);\\quad n(T) \\le 2^{h(T)+1} - 1",
+        "label": "balandlik, uchlar soni va 2-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\sum_{k=1}^{m} \\frac{n}{2^k}\\,(2^k - 1) = n\\log_2 n - n + 1 \\le n \\log_2 n \\qquad (n = 2^m)",
+        "label": "qo'shib saralashdagi taqqoslashlar (3-teorema)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M13-ML-01-E3",
+      "M13-ML-02-E3",
+      "M13-ML-03-E3",
+      "M13-ML-03-E4",
+      "M13-ML-04-E3",
+      "M13-ML-04-E4",
+      "M13-ML-05-E2",
+      "M13-ML-05-E4",
+      "M13-ML-07-E3",
+      "M13-ML-07-E4",
+      "M13-ML-08-E3",
+      "M13-ML-08-E4",
+      "M13-ML-09-E3",
+      "M13-ML-10-E3",
+      "M13-ML-10-E4",
+      "M13-ML-11-E3",
+      "M13-ML-13-E3",
+      "M13-ML-13-E4",
+      "M13-ML-14-E4",
+      "M13-ML-16-E3",
+      "M13-ML-16-E4",
+      "M13-ML-17-E3",
+      "M13-ML-17-E4",
+      "M13-ML-18-E3",
+      "M13-ML-18-E4",
+      "M13-ML-20-E3",
+      "M13-ML-20-E4",
+      "M13-ML-21-E3",
+      "M13-ML-22-E2",
+      "M13-ML-22-E4",
+      "M13-ML-24-E2",
+      "M13-ML-24-E4"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M13-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "13-mavzu_Rekursiv_tariflar_va_algoritmlar_tahrirlangan.tex",
+      "present": true,
+      "bytes": 49407,
+      "sha256": "f5e2ab27d886e98ce8cbd1f873a316485a1041c6efa83ebcd4ba333d7bcb7be7",
+      "stored": "restricted/sources/M13/13-mavzu_Rekursiv_tariflar_va_algoritmlar_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.tex",
+      "present": true,
+      "bytes": 55801,
+      "sha256": "954eff6a8306fee1b0ef19be870342e7fe8ac9431bcea7ba52f489c058b0b608",
+      "stored": "restricted/sources/M13/13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.pdf",
+      "present": true,
+      "bytes": 948078,
+      "sha256": "101bb122638761fba56035485c9701d99e09b6f61f594f48ee6bdd1f55080d42",
+      "stored": "restricted/sources/M13/13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 24,
+    "lessons": 24,
+    "exercises": 83,
+    "exercise_levels": {
+      "identify": 18,
+      "apply": 28,
+      "solve": 17,
+      "error_analysis": 5,
+      "transfer": 15
+    },
+    "components": 9,
+    "glossary_terms": 24,
+    "slide_frames": 45
+  }
+}

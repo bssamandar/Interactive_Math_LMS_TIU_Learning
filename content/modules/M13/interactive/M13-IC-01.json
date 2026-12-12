@@ -1,0 +1,128 @@
+{
+  "id": "M13-IC-01",
+  "type": "sequence-lab",
+  "title": "Rekursiv ta'riflangan funksiyalar va ketma-ketliklar",
+  "purpose": "Rekursiv qadamni p = f(n − 1) va q = f(n − 2) orqali yozing, bazis qiymatlarini bering — dastur qiymatlarni ketma-ket hisoblaydi. Oshkora formulani taxmin qilsangiz, u har bir qiymat bilan solishtiriladi.",
+  "config": {
+    "rule": "2p + 3",
+    "init": [
+      "3"
+    ],
+    "start": 0,
+    "count": 8,
+    "presets": [
+      {
+        "label": "1-misol: f(0) = 3, f(n+1) = 2f(n) + 3",
+        "rule": "2p + 3",
+        "init": [
+          "3"
+        ],
+        "start": 0,
+        "count": 8,
+        "closed": "6*2^n - 3",
+        "expect_terms": [
+          3,
+          9,
+          21,
+          45,
+          93
+        ],
+        "expect_closed": true
+      },
+      {
+        "label": "aₙ = 2aₙ₋₁, a₀ = 1 (2 ning darajalari)",
+        "rule": "2p",
+        "init": [
+          "1"
+        ],
+        "start": 0,
+        "count": 10,
+        "closed": "2^n",
+        "expect_terms": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "expect_closed": true
+      },
+      {
+        "label": "Fibonachchi: f₀ = 0, f₁ = 1",
+        "rule": "p + q",
+        "init": [
+          "0",
+          "1"
+        ],
+        "start": 0,
+        "count": 10,
+        "expect_terms": [
+          0,
+          1,
+          1,
+          2,
+          3,
+          5,
+          8,
+          13,
+          21,
+          34
+        ]
+      },
+      {
+        "label": "3-mashq a): f(n+1) = f(n) + 3f(n−1)",
+        "rule": "p + 3q",
+        "init": [
+          "-1",
+          "2"
+        ],
+        "start": 0,
+        "count": 8,
+        "expect_terms": [
+          -1,
+          2,
+          -1,
+          5,
+          2,
+          17
+        ]
+      },
+      {
+        "label": "Σ k² rekursiv: S(n) = S(n−1) + n²",
+        "rule": "p + n^2",
+        "init": [
+          "0"
+        ],
+        "start": 0,
+        "count": 8,
+        "closed": "n(n+1)(2n+1)/6",
+        "expect_terms": [
+          0,
+          1,
+          5,
+          14,
+          30
+        ],
+        "expect_closed": true
+      },
+      {
+        "label": "7-mashq: aₙ = 6n",
+        "rule": "p + 6",
+        "init": [
+          "0"
+        ],
+        "start": 0,
+        "count": 8,
+        "closed": "6n",
+        "expect_closed": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S07",
+    "M13-S08",
+    "M13-S09",
+    "M13-L-EX-13.1-01",
+    "M13-L-EX-13.1-02",
+    "M13-L-EX-13.1-03"
+  ]
+}

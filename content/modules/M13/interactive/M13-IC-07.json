@@ -1,0 +1,104 @@
+{
+  "id": "M13-IC-07",
+  "type": "call-tracer",
+  "title": "Rekursiv chaqiruvlar kuzatuvchisi (1–6-algoritmlar)",
+  "purpose": "Algoritmni tanlang va kiritishni bering. „Keyingi qadam” tugmasi avval chaqiruvlarning pastga — bazis holatgacha — tushishini, so'ng qaytgan qiymatlarning yuqoriga ko'tarilishini bittalab ko'rsatadi.",
+  "config": {
+    "algo": "factorial",
+    "n": 4,
+    "presets": [
+      {
+        "label": "1-misol: factorial(4)",
+        "algo": "factorial",
+        "n": 4,
+        "expect": {
+          "value": 24,
+          "calls": 5
+        }
+      },
+      {
+        "label": "2-mashq a): power(3, 3)",
+        "algo": "power",
+        "a": 3,
+        "n": 3,
+        "expect": {
+          "value": 27,
+          "calls": 4
+        }
+      },
+      {
+        "label": "3-misol: gcd(5, 8)",
+        "algo": "gcd",
+        "a": 5,
+        "b": 8,
+        "expect": {
+          "value": 1,
+          "calls": 5
+        }
+      },
+      {
+        "label": "4-misol: mpower(2, 5, 3)",
+        "algo": "mpower",
+        "b": 2,
+        "n": 5,
+        "m": 3,
+        "expect": {
+          "value": 2,
+          "calls": 4
+        }
+      },
+      {
+        "label": "5-mashq: 2⁵ mod 11",
+        "algo": "mpower",
+        "b": 2,
+        "n": 5,
+        "m": 11,
+        "expect": {
+          "value": 10
+        }
+      },
+      {
+        "label": "chiziqli qidirish: 7 ni 3, 9, 7, 1 da",
+        "algo": "lsearch",
+        "x": 7,
+        "list": [
+          3,
+          9,
+          7,
+          1
+        ],
+        "expect": {
+          "value": 3,
+          "calls": 3
+        }
+      },
+      {
+        "label": "binar qidirish: 13 ni 1, 4, 6, 9, 13, 17, 20 da",
+        "algo": "bsearch",
+        "x": 13,
+        "list": [
+          1,
+          4,
+          6,
+          9,
+          13,
+          17,
+          20
+        ],
+        "expect": {
+          "value": 5,
+          "calls": 3
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S30",
+    "M13-S31",
+    "M13-S32",
+    "M13-S33",
+    "M13-L-EX-13.2-01",
+    "M13-L-EX-13.2-03",
+    "M13-L-EX-13.2-04"
+  ]
+}

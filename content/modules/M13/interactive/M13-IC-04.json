@@ -1,0 +1,81 @@
+{
+  "id": "M13-IC-04",
+  "type": "wff-checker",
+  "title": "To'g'ri tuzilgan formula tekshirgichi",
+  "purpose": "Satrni kiriting: dastur uni 8-misol (mulohazalar) yoki 9-misol (amallar va operandlar) ta'rifi bo'yicha qurib ko'radi. Formula bo'lsa — qurilish tartibi va rekursiv qadamlar soni, bo'lmasa — qayerda qoida buzilgani ko'rsatiladi.",
+  "config": {
+    "kind": "prop",
+    "text": "(q ∨ (p ∨ q))",
+    "presets": [
+      {
+        "label": "8-misol: (q ∨ (p ∨ q))",
+        "kind": "prop",
+        "text": "(q ∨ (p ∨ q))",
+        "expect": {
+          "wff": true,
+          "steps": 2,
+          "left": 2
+        }
+      },
+      {
+        "label": "8-misol: p ¬ ∧ q — formula emas",
+        "kind": "prop",
+        "text": "p ¬ ∧ q",
+        "expect": {
+          "wff": false
+        }
+      },
+      {
+        "label": "((p → F) → T)",
+        "kind": "prop",
+        "text": "((p → F) → T)",
+        "expect": {
+          "wff": true,
+          "steps": 2
+        }
+      },
+      {
+        "label": "9-misol: (x − (3 * y))",
+        "kind": "arith",
+        "text": "(x - (3 * y))",
+        "expect": {
+          "wff": true,
+          "steps": 2
+        }
+      },
+      {
+        "label": "9-misol: (3/0) — sintaksis to'g'ri",
+        "kind": "arith",
+        "text": "(3 / 0)",
+        "expect": {
+          "wff": true,
+          "steps": 1
+        }
+      },
+      {
+        "label": "9-misol: x 3 + — formula emas",
+        "kind": "arith",
+        "text": "x 3 +",
+        "expect": {
+          "wff": false
+        }
+      },
+      {
+        "label": "qavslar teng, lekin formula emas: )p(",
+        "kind": "prop",
+        "text": ")p(",
+        "expect": {
+          "wff": false,
+          "left": 1
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S16",
+    "M13-S23",
+    "M13-L-EX-13.1-08",
+    "M13-L-EX-13.1-09",
+    "M13-L-EX-13.1-11"
+  ]
+}

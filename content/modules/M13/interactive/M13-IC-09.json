@@ -1,0 +1,134 @@
+{
+  "id": "M13-IC-09",
+  "type": "merge-lab",
+  "title": "Ro'yxatlarni qo'shish va qo'shib saralash",
+  "purpose": "„Qo'shish” rejimida ikki tartiblangan ro'yxatning 13.2.1-jadvaldagi kabi qadam-baqadam qo'shilishini va taqqoslashlar sonini ko'ring. „Saralash” rejimida ro'yxat bo'lish bosqichlarida ikkiga bo'linadi, so'ng qo'shish bosqichlarida qaytadan yig'iladi.",
+  "config": {
+    "mode": "merge",
+    "a": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "b": [
+      1,
+      4
+    ],
+    "list": [
+      8,
+      2,
+      4,
+      6,
+      9,
+      7,
+      10,
+      1,
+      5,
+      3
+    ],
+    "presets": [
+      {
+        "label": "10-misol: 2 3 5 6 va 1 4",
+        "mode": "merge",
+        "a": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "b": [
+          1,
+          4
+        ],
+        "expect": {
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "comparisons": 4
+        }
+      },
+      {
+        "label": "9-misol: 8 2 4 6 9 7 10 1 5 3",
+        "mode": "sort",
+        "list": [
+          8,
+          2,
+          4,
+          6,
+          9,
+          7,
+          10,
+          1,
+          5,
+          3
+        ],
+        "expect": {
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "depth": 4
+        }
+      },
+      {
+        "label": "eng yomon hol: 1 3 5 7 va 2 4 6 8",
+        "mode": "merge",
+        "a": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "b": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "expect": {
+          "comparisons": 7
+        }
+      },
+      {
+        "label": "n = 8, teskari tartib",
+        "mode": "sort",
+        "list": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "expect": {
+          "comparisons": 12,
+          "merges": 7
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S37",
+    "M13-S38",
+    "M13-S39",
+    "M13-L-EX-13.2-09",
+    "M13-L-EX-13.2-10",
+    "M13-L-TAB-13.2.1"
+  ]
+}

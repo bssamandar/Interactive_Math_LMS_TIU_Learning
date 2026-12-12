@@ -1,0 +1,41 @@
+{
+  "id": "M13-IC-08",
+  "type": "fib-tree",
+  "title": "Fibonachchi: rekursiv chaqiruvlar daraxti va iteratsiya",
+  "purpose": "n ni kiriting: 7-algoritmning chaqiruvlar daraxti chiziladi (n ≤ 7) va jadvalda rekursiv algoritmning qo'shishlari (fₙ₊₁ − 1) iterativ algoritmning qo'shishlari (n − 1) bilan solishtiriladi.",
+  "config": {
+    "n": 4,
+    "presets": [
+      {
+        "label": "13.2.1-rasm: f₄",
+        "n": 4,
+        "expect": {
+          "value": 3,
+          "additions": 4,
+          "calls": 9
+        }
+      },
+      {
+        "label": "f₅",
+        "n": 5,
+        "expect": {
+          "additions": 7,
+          "iter_additions": 4
+        }
+      },
+      {
+        "label": "f₂₀",
+        "n": 20,
+        "expect": {
+          "value": 6765,
+          "additions": 10945,
+          "iter_additions": 19
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S35",
+    "M13-L-FIG-13.2.1"
+  ]
+}

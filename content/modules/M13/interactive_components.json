@@ -1,0 +1,770 @@
+{
+  "module": "M13",
+  "components": [
+    {
+      "id": "M13-IC-01",
+      "type": "sequence-lab",
+      "title": "Rekursiv ta'riflangan funksiyalar va ketma-ketliklar",
+      "purpose": "Rekursiv qadamni p = f(n − 1) va q = f(n − 2) orqali yozing, bazis qiymatlarini bering — dastur qiymatlarni ketma-ket hisoblaydi. Oshkora formulani taxmin qilsangiz, u har bir qiymat bilan solishtiriladi.",
+      "config": {
+        "rule": "2p + 3",
+        "init": [
+          "3"
+        ],
+        "start": 0,
+        "count": 8,
+        "presets": [
+          {
+            "label": "1-misol: f(0) = 3, f(n+1) = 2f(n) + 3",
+            "rule": "2p + 3",
+            "init": [
+              "3"
+            ],
+            "start": 0,
+            "count": 8,
+            "closed": "6*2^n - 3",
+            "expect_terms": [
+              3,
+              9,
+              21,
+              45,
+              93
+            ],
+            "expect_closed": true
+          },
+          {
+            "label": "aₙ = 2aₙ₋₁, a₀ = 1 (2 ning darajalari)",
+            "rule": "2p",
+            "init": [
+              "1"
+            ],
+            "start": 0,
+            "count": 10,
+            "closed": "2^n",
+            "expect_terms": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "expect_closed": true
+          },
+          {
+            "label": "Fibonachchi: f₀ = 0, f₁ = 1",
+            "rule": "p + q",
+            "init": [
+              "0",
+              "1"
+            ],
+            "start": 0,
+            "count": 10,
+            "expect_terms": [
+              0,
+              1,
+              1,
+              2,
+              3,
+              5,
+              8,
+              13,
+              21,
+              34
+            ]
+          },
+          {
+            "label": "3-mashq a): f(n+1) = f(n) + 3f(n−1)",
+            "rule": "p + 3q",
+            "init": [
+              "-1",
+              "2"
+            ],
+            "start": 0,
+            "count": 8,
+            "expect_terms": [
+              -1,
+              2,
+              -1,
+              5,
+              2,
+              17
+            ]
+          },
+          {
+            "label": "Σ k² rekursiv: S(n) = S(n−1) + n²",
+            "rule": "p + n^2",
+            "init": [
+              "0"
+            ],
+            "start": 0,
+            "count": 8,
+            "closed": "n(n+1)(2n+1)/6",
+            "expect_terms": [
+              0,
+              1,
+              5,
+              14,
+              30
+            ],
+            "expect_closed": true
+          },
+          {
+            "label": "7-mashq: aₙ = 6n",
+            "rule": "p + 6",
+            "init": [
+              "0"
+            ],
+            "start": 0,
+            "count": 8,
+            "closed": "6n",
+            "expect_closed": true
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S07",
+        "M13-S08",
+        "M13-S09",
+        "M13-L-EX-13.1-01",
+        "M13-L-EX-13.1-02",
+        "M13-L-EX-13.1-03"
+      ]
+    },
+    {
+      "id": "M13-IC-02",
+      "type": "euclid-lab",
+      "title": "Yevklid algoritmi va Lame bahosi",
+      "purpose": "a va b ni kiriting: jadval Yevklid algoritmining har bir bo'lishini ko'rsatadi, pastda esa Lame teoremasi bo'yicha bo'lishlar sonining yuqori chegarasi (5 · kichik sonning raqamlari soni) chiqadi. Qo'shni Fibonachchi sonlarini kiritib, eng yomon holni ko'ring.",
+      "config": {
+        "a": 610,
+        "b": 377,
+        "lame": true,
+        "presets": [
+          {
+            "label": "qo'shni Fibonachchi: 610 va 377",
+            "a": 610,
+            "b": 377,
+            "expect": {
+              "divisions": 13,
+              "value": 1,
+              "lame": 15
+            }
+          },
+          {
+            "label": "qo'shni Fibonachchi: 34 va 21",
+            "a": 34,
+            "b": 21,
+            "expect": {
+              "divisions": 7,
+              "lame": 10
+            }
+          },
+          {
+            "label": "oddiy hol: 252 va 198",
+            "a": 252,
+            "b": 198,
+            "expect": {
+              "divisions": 4,
+              "value": 18,
+              "lame": 15
+            }
+          },
+          {
+            "label": "1000 va 7",
+            "a": 1000,
+            "b": 7,
+            "expect": {
+              "divisions": 3,
+              "lame": 5
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S11"
+      ]
+    },
+    {
+      "id": "M13-IC-03",
+      "type": "rset-builder",
+      "title": "Rekursiv to'plamlar va satrlar quruvchisi",
+      "purpose": "Bazis elementlarini va rekursiv qadam qoidasini (x va y orqali) kiriting: har bir qo'llanishda qaysi yangi elementlar paydo bo'lishini ko'ring. „Satrlar” rejimida Σ alifbo ustidagi satrlar λ dan boshlab bittadan belgi qo'shib quriladi.",
+      "config": {
+        "mode": "numbers",
+        "base": [
+          3
+        ],
+        "rule": "x + y",
+        "steps": 3,
+        "presets": [
+          {
+            "label": "5-misol: 3 ∈ S, x + y",
+            "mode": "numbers",
+            "base": [
+              3
+            ],
+            "rule": "x + y",
+            "steps": 2,
+            "expect": {
+              "elements": [
+                3,
+                6,
+                9,
+                12
+              ]
+            }
+          },
+          {
+            "label": "2 ning darajalari: 1 ∈ S, 2x",
+            "mode": "numbers",
+            "base": [
+              1
+            ],
+            "rule": "2*x",
+            "steps": 5,
+            "x": 32,
+            "expect": {
+              "member": true,
+              "count": 6
+            }
+          },
+          {
+            "label": "toq sonlar: 1 ∈ S, x + 2",
+            "mode": "numbers",
+            "base": [
+              1
+            ],
+            "rule": "x + 2",
+            "steps": 4,
+            "expect": {
+              "elements": [
+                1,
+                3,
+                5,
+                7,
+                9
+              ]
+            }
+          },
+          {
+            "label": "3 ning darajalari: 3 ∈ S, x·y",
+            "mode": "numbers",
+            "base": [
+              3
+            ],
+            "rule": "x*y",
+            "steps": 2,
+            "upto": 1000,
+            "expect": {
+              "elements": [
+                3,
+                9,
+                27,
+                81
+              ]
+            }
+          },
+          {
+            "label": "6-misol: Σ = {0, 1}",
+            "mode": "strings",
+            "alphabet": "0, 1",
+            "steps": 2,
+            "expect": {
+              "exact": 4,
+              "upto": 7
+            }
+          },
+          {
+            "label": "Σ = {a, b, c}",
+            "mode": "strings",
+            "alphabet": "a, b, c",
+            "steps": 2,
+            "expect": {
+              "exact": 9,
+              "upto": 13
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S14",
+        "M13-S15",
+        "M13-L-EX-13.1-05",
+        "M13-L-EX-13.1-06"
+      ]
+    },
+    {
+      "id": "M13-IC-04",
+      "type": "wff-checker",
+      "title": "To'g'ri tuzilgan formula tekshirgichi",
+      "purpose": "Satrni kiriting: dastur uni 8-misol (mulohazalar) yoki 9-misol (amallar va operandlar) ta'rifi bo'yicha qurib ko'radi. Formula bo'lsa — qurilish tartibi va rekursiv qadamlar soni, bo'lmasa — qayerda qoida buzilgani ko'rsatiladi.",
+      "config": {
+        "kind": "prop",
+        "text": "(q ∨ (p ∨ q))",
+        "presets": [
+          {
+            "label": "8-misol: (q ∨ (p ∨ q))",
+            "kind": "prop",
+            "text": "(q ∨ (p ∨ q))",
+            "expect": {
+              "wff": true,
+              "steps": 2,
+              "left": 2
+            }
+          },
+          {
+            "label": "8-misol: p ¬ ∧ q — formula emas",
+            "kind": "prop",
+            "text": "p ¬ ∧ q",
+            "expect": {
+              "wff": false
+            }
+          },
+          {
+            "label": "((p → F) → T)",
+            "kind": "prop",
+            "text": "((p → F) → T)",
+            "expect": {
+              "wff": true,
+              "steps": 2
+            }
+          },
+          {
+            "label": "9-misol: (x − (3 * y))",
+            "kind": "arith",
+            "text": "(x - (3 * y))",
+            "expect": {
+              "wff": true,
+              "steps": 2
+            }
+          },
+          {
+            "label": "9-misol: (3/0) — sintaksis to'g'ri",
+            "kind": "arith",
+            "text": "(3 / 0)",
+            "expect": {
+              "wff": true,
+              "steps": 1
+            }
+          },
+          {
+            "label": "9-misol: x 3 + — formula emas",
+            "kind": "arith",
+            "text": "x 3 +",
+            "expect": {
+              "wff": false
+            }
+          },
+          {
+            "label": "qavslar teng, lekin formula emas: )p(",
+            "kind": "prop",
+            "text": ")p(",
+            "expect": {
+              "wff": false,
+              "left": 1
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S16",
+        "M13-S23",
+        "M13-L-EX-13.1-08",
+        "M13-L-EX-13.1-09",
+        "M13-L-EX-13.1-11"
+      ]
+    },
+    {
+      "id": "M13-IC-05",
+      "type": "tree-builder",
+      "title": "To'la binar daraxtlar: n(T), h(T) va 2-teorema",
+      "purpose": "Daraxtni „.” (bitta uch) va (T₁ T₂) yozuvi bilan kiriting yoki tugmalar bilan quring (T · •, • · T, T · T). Dastur daraxtni chizadi, uchlar soni, balandlik, barglar va ichki uchlarni hisoblaydi hamda n(T) ≤ 2^(h(T)+1) − 1 ni tekshiradi.",
+      "config": {
+        "text": "((. .) .)",
+        "presets": [
+          {
+            "label": "bazis: bitta uch",
+            "text": ".",
+            "expect": {
+              "n": 1,
+              "h": 0
+            }
+          },
+          {
+            "label": "1-qadam: • · •",
+            "text": "(. .)",
+            "expect": {
+              "n": 3,
+              "h": 1,
+              "leaves": 2
+            }
+          },
+          {
+            "label": "2-qadam: (• · •) · •",
+            "text": "((. .) .)",
+            "expect": {
+              "n": 5,
+              "h": 2
+            }
+          },
+          {
+            "label": "to'liq daraxt, h = 2",
+            "text": "((. .) (. .))",
+            "expect": {
+              "n": 7,
+              "h": 2,
+              "bound": 7
+            }
+          },
+          {
+            "label": "((. .) ((. .) .))",
+            "text": "((. .) ((. .) .))",
+            "expect": {
+              "n": 9,
+              "h": 3,
+              "leaves": 5,
+              "internal": 4
+            }
+          },
+          {
+            "label": "zanjir: h = 4",
+            "text": "((((. .) .) .) .)",
+            "expect": {
+              "n": 9,
+              "h": 4,
+              "bound": 31
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S17",
+        "M13-S18",
+        "M13-S19",
+        "M13-S25",
+        "M13-L-DEF-05",
+        "M13-L-DEF-06"
+      ]
+    },
+    {
+      "id": "M13-IC-06",
+      "type": "lex-grid",
+      "title": "Umumlashgan induksiya: aₘ,ₙ jadvali",
+      "purpose": "13-misoldagi aₘ,ₙ qiymatlari leksikografik tartibda — (0,0), (0,1), …, (1,0), … — bittalab hisoblanadi. „Keyingi” tugmasi har bir yangi qiymat qaysi oldingi qiymatdan olinganini va m + n(n+1)/2 formulasi bilan mosligini ko'rsatadi.",
+      "config": {
+        "m": 3,
+        "n": 3,
+        "presets": [
+          {
+            "label": "m, n ≤ 3",
+            "m": 3,
+            "n": 3,
+            "expect": {
+              "value": 9,
+              "formula": 9
+            }
+          },
+          {
+            "label": "m, n ≤ 5",
+            "m": 5,
+            "n": 5,
+            "expect": {
+              "value": 20,
+              "formula": 20
+            }
+          },
+          {
+            "label": "m ≤ 2, n ≤ 6",
+            "m": 2,
+            "n": 6,
+            "expect": {
+              "value": 23
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S26",
+        "M13-L-EX-13.1-13"
+      ]
+    },
+    {
+      "id": "M13-IC-07",
+      "type": "call-tracer",
+      "title": "Rekursiv chaqiruvlar kuzatuvchisi (1–6-algoritmlar)",
+      "purpose": "Algoritmni tanlang va kiritishni bering. „Keyingi qadam” tugmasi avval chaqiruvlarning pastga — bazis holatgacha — tushishini, so'ng qaytgan qiymatlarning yuqoriga ko'tarilishini bittalab ko'rsatadi.",
+      "config": {
+        "algo": "factorial",
+        "n": 4,
+        "presets": [
+          {
+            "label": "1-misol: factorial(4)",
+            "algo": "factorial",
+            "n": 4,
+            "expect": {
+              "value": 24,
+              "calls": 5
+            }
+          },
+          {
+            "label": "2-mashq a): power(3, 3)",
+            "algo": "power",
+            "a": 3,
+            "n": 3,
+            "expect": {
+              "value": 27,
+              "calls": 4
+            }
+          },
+          {
+            "label": "3-misol: gcd(5, 8)",
+            "algo": "gcd",
+            "a": 5,
+            "b": 8,
+            "expect": {
+              "value": 1,
+              "calls": 5
+            }
+          },
+          {
+            "label": "4-misol: mpower(2, 5, 3)",
+            "algo": "mpower",
+            "b": 2,
+            "n": 5,
+            "m": 3,
+            "expect": {
+              "value": 2,
+              "calls": 4
+            }
+          },
+          {
+            "label": "5-mashq: 2⁵ mod 11",
+            "algo": "mpower",
+            "b": 2,
+            "n": 5,
+            "m": 11,
+            "expect": {
+              "value": 10
+            }
+          },
+          {
+            "label": "chiziqli qidirish: 7 ni 3, 9, 7, 1 da",
+            "algo": "lsearch",
+            "x": 7,
+            "list": [
+              3,
+              9,
+              7,
+              1
+            ],
+            "expect": {
+              "value": 3,
+              "calls": 3
+            }
+          },
+          {
+            "label": "binar qidirish: 13 ni 1, 4, 6, 9, 13, 17, 20 da",
+            "algo": "bsearch",
+            "x": 13,
+            "list": [
+              1,
+              4,
+              6,
+              9,
+              13,
+              17,
+              20
+            ],
+            "expect": {
+              "value": 5,
+              "calls": 3
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S30",
+        "M13-S31",
+        "M13-S32",
+        "M13-S33",
+        "M13-L-EX-13.2-01",
+        "M13-L-EX-13.2-03",
+        "M13-L-EX-13.2-04"
+      ]
+    },
+    {
+      "id": "M13-IC-08",
+      "type": "fib-tree",
+      "title": "Fibonachchi: rekursiv chaqiruvlar daraxti va iteratsiya",
+      "purpose": "n ni kiriting: 7-algoritmning chaqiruvlar daraxti chiziladi (n ≤ 7) va jadvalda rekursiv algoritmning qo'shishlari (fₙ₊₁ − 1) iterativ algoritmning qo'shishlari (n − 1) bilan solishtiriladi.",
+      "config": {
+        "n": 4,
+        "presets": [
+          {
+            "label": "13.2.1-rasm: f₄",
+            "n": 4,
+            "expect": {
+              "value": 3,
+              "additions": 4,
+              "calls": 9
+            }
+          },
+          {
+            "label": "f₅",
+            "n": 5,
+            "expect": {
+              "additions": 7,
+              "iter_additions": 4
+            }
+          },
+          {
+            "label": "f₂₀",
+            "n": 20,
+            "expect": {
+              "value": 6765,
+              "additions": 10945,
+              "iter_additions": 19
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S35",
+        "M13-L-FIG-13.2.1"
+      ]
+    },
+    {
+      "id": "M13-IC-09",
+      "type": "merge-lab",
+      "title": "Ro'yxatlarni qo'shish va qo'shib saralash",
+      "purpose": "„Qo'shish” rejimida ikki tartiblangan ro'yxatning 13.2.1-jadvaldagi kabi qadam-baqadam qo'shilishini va taqqoslashlar sonini ko'ring. „Saralash” rejimida ro'yxat bo'lish bosqichlarida ikkiga bo'linadi, so'ng qo'shish bosqichlarida qaytadan yig'iladi.",
+      "config": {
+        "mode": "merge",
+        "a": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "b": [
+          1,
+          4
+        ],
+        "list": [
+          8,
+          2,
+          4,
+          6,
+          9,
+          7,
+          10,
+          1,
+          5,
+          3
+        ],
+        "presets": [
+          {
+            "label": "10-misol: 2 3 5 6 va 1 4",
+            "mode": "merge",
+            "a": [
+              2,
+              3,
+              5,
+              6
+            ],
+            "b": [
+              1,
+              4
+            ],
+            "expect": {
+              "value": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "comparisons": 4
+            }
+          },
+          {
+            "label": "9-misol: 8 2 4 6 9 7 10 1 5 3",
+            "mode": "sort",
+            "list": [
+              8,
+              2,
+              4,
+              6,
+              9,
+              7,
+              10,
+              1,
+              5,
+              3
+            ],
+            "expect": {
+              "value": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "depth": 4
+            }
+          },
+          {
+            "label": "eng yomon hol: 1 3 5 7 va 2 4 6 8",
+            "mode": "merge",
+            "a": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "b": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "expect": {
+              "comparisons": 7
+            }
+          },
+          {
+            "label": "n = 8, teskari tartib",
+            "mode": "sort",
+            "list": [
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "expect": {
+              "comparisons": 12,
+              "merges": 7
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M13-S37",
+        "M13-S38",
+        "M13-S39",
+        "M13-L-EX-13.2-09",
+        "M13-L-EX-13.2-10",
+        "M13-L-TAB-13.2.1"
+      ]
+    }
+  ]
+}

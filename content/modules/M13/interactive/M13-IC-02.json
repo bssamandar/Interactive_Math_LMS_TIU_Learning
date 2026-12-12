@@ -1,0 +1,54 @@
+{
+  "id": "M13-IC-02",
+  "type": "euclid-lab",
+  "title": "Yevklid algoritmi va Lame bahosi",
+  "purpose": "a va b ni kiriting: jadval Yevklid algoritmining har bir bo'lishini ko'rsatadi, pastda esa Lame teoremasi bo'yicha bo'lishlar sonining yuqori chegarasi (5 · kichik sonning raqamlari soni) chiqadi. Qo'shni Fibonachchi sonlarini kiritib, eng yomon holni ko'ring.",
+  "config": {
+    "a": 610,
+    "b": 377,
+    "lame": true,
+    "presets": [
+      {
+        "label": "qo'shni Fibonachchi: 610 va 377",
+        "a": 610,
+        "b": 377,
+        "expect": {
+          "divisions": 13,
+          "value": 1,
+          "lame": 15
+        }
+      },
+      {
+        "label": "qo'shni Fibonachchi: 34 va 21",
+        "a": 34,
+        "b": 21,
+        "expect": {
+          "divisions": 7,
+          "lame": 10
+        }
+      },
+      {
+        "label": "oddiy hol: 252 va 198",
+        "a": 252,
+        "b": 198,
+        "expect": {
+          "divisions": 4,
+          "value": 18,
+          "lame": 15
+        }
+      },
+      {
+        "label": "1000 va 7",
+        "a": 1000,
+        "b": 7,
+        "expect": {
+          "divisions": 3,
+          "lame": 5
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M13-S11"
+  ]
+}

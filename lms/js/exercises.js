@@ -121,6 +121,62 @@
   };
   function subscript(n) { return String(n).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[+c]); }
 
+  // recursion (module 13): a list of integers in order, "1, 2, 3" (spaces or ; also separate)
+  B.list_input = function (ex) {
+    const inp = h('input', { type: 'text', class: 'mono', placeholder: '1, 2, 3', spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, 'Sonlarni tartib bilan vergul bilan ajratib yozing.')),
+      check() {
+        const v = norm(inp.value).replace(/−/g, '-');
+        if (!v) return null;
+        const toks = v.replace(/^[[({]|[\])}]$/g, '').split(/[,;\s]+/).filter(Boolean);
+        if (toks.some((t) => !/^[+-]?\d+$/.test(t))) return { ok: false, msg: 'Faqat butun sonlarni vergul bilan ajratib yozing.' };
+        const got = toks.map(Number), want = ex.key.answer;
+        if (got.length !== want.length) return { ok: false, msg: `${want.length} ta son kutilgan, ${got.length} ta yozildi.` };
+        return { ok: got.every((x, i) => x === want[i]) };
+      },
+    };
+  };
+
+  // full binary trees (module 13): "." is one vertex, (T1 T2) is T1·T2; the tree must meet key.require
+  const TREE_NAMES = { n: 'uchlar soni n(T)', h: 'balandlik h(T)', leaves: 'barglar soni', internal: 'ichki uchlar soni' };
+  B.tree_input = function (ex) {
+    const R = root.Recursion;
+    const inp = h('input', { type: 'text', class: 'mono', placeholder: '((. .) .)', spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, '„.” — bitta uch, (T₁ T₂) — ildiz va ikki qism-daraxt. Masalan: (. .) — 3 ta uch.')),
+      check() {
+        if (!norm(inp.value)) return null;
+        let t;
+        try { t = R.tree(inp.value); } catch (e) { return { ok: false, msg: e.message }; }
+        const bad = Object.entries(ex.key.require).filter(([k, v]) => t[k] !== v);
+        if (bad.length) return { ok: false, msg: bad.map(([k, v]) => `${TREE_NAMES[k]} ${t[k]}, ${v} emas`).join('; ') + '.' };
+        return { ok: true };
+      },
+    };
+  };
+
+  // well-formed formulae (module 13): checked by the recursive definition, then against key.require
+  const WFF_NAMES = { steps: 'rekursiv qadamlar soni', depth: 'chuqurlik', left: 'chap qavslar soni' };
+  B.wff_input = function (ex) {
+    const R = root.Recursion;
+    const inp = h('input', { type: 'text', class: 'formula', placeholder: ex.key.kind === 'arith' ? '((x + 3) * y)' : '((p ∧ q) → r)', spellcheck: 'false' });
+    return {
+      el: h('div', {}, inp, h('div', { class: 'hint' }, ex.key.kind === 'arith'
+        ? 'Har bir amalni qavsga oling: (F + G). Amallar: + - * / ^ (↑).'
+        : 'Har bir amalni qavsga oling: (¬E), (E ∧ F). Klaviaturada: ~ yoki ! (¬), & (∧), | (∨), -> (→), <-> (↔).')),
+      check() {
+        if (!norm(inp.value)) return null;
+        const r = R.wff(inp.value, ex.key.kind);
+        if (!r.wff) return { ok: false, msg: 'To‘g‘ri tuzilgan formula emas: ' + r.error };
+        for (const [k, v] of Object.entries(ex.key.require)) {
+          if (k === 'uses') { const miss = v.filter((u) => !inp.value.includes(u) && !(u === '¬' && /[~!]/.test(inp.value)) && !(u === '∧' && inp.value.includes('&')) && !(u === '∨' && inp.value.includes('|')) && !(u === '→' && /(^|[^<])->/.test(inp.value)) && !(u === '↔' && inp.value.includes('<->'))); if (miss.length) return { ok: false, msg: `Formulada ${miss.join(', ')} qatnashishi kerak.` }; } else if (r[k] !== v) return { ok: false, msg: `${WFF_NAMES[k]} ${r[k]}, ${v} emas.` };
+        }
+        return { ok: true };
+      },
+    };
+  };
+
   // canonical factorization (module 12): p^e·q·… ; every factor must be prime and the product must be n
   B.factor_input = function (ex) {
     const N = root.NTheory;

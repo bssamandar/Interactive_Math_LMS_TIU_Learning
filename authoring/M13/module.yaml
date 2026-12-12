@@ -1,0 +1,96 @@
+# Authoring source of truth for module M13 (same standard as M01–M12).
+id: M13
+slug: rekursiv-tariflar-va-algoritmlar
+week: 13
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Rekursiv ta'riflar va rekursiv algoritmlar"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["13.1", "13.2"]   # numbering of the lecture .tex itself (13-BOB)
+dialect: logic              # recursion, trees, formulae, algorithms: tools/lmslib/recursion.py; numbers: tools/lmslib/numexpr.py
+
+sources:
+  lecture_tex: "13-mavzu_Rekursiv_tariflar_va_algoritmlar_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.tex"
+  slides_text: null
+  slides_pdf: "13-mavzu_Taqdimot_Rekursiv_tariflar_va_algoritmlar.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–12 that module 13 builds on.
+prior_concepts: [proposition, induction_principle, induction_template, recurrence, fibonacci, factorial, summation, strings,
+                 algorithm_def, pseudocode, linear_search, binary_search, sorting, big_o, div_mod, mod_reduction,
+                 divisibility_props, euclid_algorithm, modexp, gcd_def]
+
+learning_outcomes:
+  - id: M13-LO1
+    text: "Funksiya va ketma-ketlikni rekursiv (bazis qadami + rekursiv qadam) ta'riflaydi, rekursiv ta'rif bo'yicha qiymatlarni hisoblaydi va ta'rif to'g'ri (yaxshi aniqlangan) yoki yo'qligini aniqlaydi; Fibonachchi sonlari, ularning o'sishi (fₙ > αⁿ⁻²) va Lame teoremasini tushuntiradi."
+  - id: M13-LO2
+    text: "To'plam va strukturalarni rekursiv ta'riflaydi (istisno qoidasi bilan): butun sonlar to'plamlari, Σ* satrlari, konkatenatsiya va uzunlik, to'g'ri tuzilgan formulalar, ildizli, kengaytirilgan va to'la binar daraxtlar; elementlarni qadam-baqadam hosil qiladi."
+  - id: M13-LO3
+    text: "Rekursiv ta'riflangan to'plamlar haqidagi tasdiqlarni strukturaviy induksiya bilan isbotlaydi (qavslar muvozanati, l(xy) = l(x) + l(y), n(T) ≤ 2^(h(T)+1) − 1) va leksikografik tartibdagi umumlashgan induksiyani qo'llaydi."
+  - id: M13-LO4
+    text: "Rekursiv algoritmlarni (faktorial, daraja, EKUB, modulli daraja, chiziqli va binar qidiruv) kuzatib chiqadi, ularning to'g'riligini matematik yoki kuchli induksiya bilan isbotlaydi va rekursiv hamda iterativ yondashuvlarni hisoblashlar soni bo'yicha taqqoslaydi."
+  - id: M13-LO5
+    text: "Qo'shib saralash (merge sort) va ikki tartiblangan ro'yxatni qo'shish algoritmlarini bajaradi, taqqoslashlar sonini 1-lemma (≤ m + n − 1) bilan baholaydi va O(n log n) bahoni (3-teorema) tushuntiradi."
+
+concepts:
+  recursion_intro: "Rekursiya: obyektni o'zi orqali ta'riflash"
+  recursive_function: "Rekursiv (induktiv) ta'riflangan funksiya: bazis qadami va rekursiv qadam"
+  well_defined: "Rekursiv ta'rifning yaxshi aniqlanganligi"
+  recursive_power_sum: "Daraja va yig'indining rekursiv ta'rifi"
+  fibonacci_growth: "Fibonachchi sonlari va fₙ > αⁿ⁻² (kuchli induksiya)"
+  lame_theorem: "Lame teoremasi: Yevklid algoritmidagi bo'lishlar soni"
+  recursive_set: "Rekursiv ta'riflangan to'plam, istisno qoidasi"
+  strings_def: "Σ* satrlari (1-ta'rif), bo'sh satr λ"
+  concatenation_length: "Konkatenatsiya (2-ta'rif) va satr uzunligi l(w)"
+  wff: "To'g'ri tuzilgan formulalar (mulohazalar va arifmetik)"
+  rooted_tree: "Ildizli daraxtlar (3-ta'rif)"
+  binary_trees: "Kengaytirilgan va to'la binar daraxtlar (4-, 5-ta'rif)"
+  sets_by_induction: "Rekursiv to'plam haqida oddiy induksiya bilan isbot (A = S)"
+  structural_induction: "Strukturaviy induksiya va uning asosi"
+  paren_balance: "To'g'ri tuzilgan formulada qavslar muvozanati"
+  string_length_proof: "l(xy) = l(x) + l(y) ning isboti"
+  tree_height_nodes: "h(T), n(T) va n(T) ≤ 2^(h(T)+1) − 1 (2-teorema)"
+  generalized_induction: "Leksikografik tartib va umumlashgan induksiya"
+  recursive_algorithm: "Rekursiv algoritm (7-ta'rif); faktorial va daraja"
+  recursive_gcd_modexp: "Rekursiv EKUB va rekursiv modulli daraja"
+  recursive_search: "Rekursiv chiziqli va binar qidiruv"
+  algorithm_correctness: "Rekursiv algoritm to'g'riligini induksiya bilan isbotlash"
+  recursion_vs_iteration: "Rekursiya va iteratsiya: Fibonachchi"
+  merge_sort: "Qo'shib saralash (9-algoritm)"
+  merge_lists: "Ikki tartiblangan ro'yxatni qo'shish (10-algoritm, 1-lemma)"
+  merge_sort_complexity: "Qo'shib saralash O(n log n) (3-teorema)"
+
+segments:
+  - {id: M13-SEG-01, title: "Kirish: rekursiya nima uchun kerak", frames: [1, 4], teaches: [recursion_intro], lecture: [M13-L-CH13, M13-L-13.1, M13-L-13.1.1, M13-L-FIG-13.1.1], objectives: [M13-LO1, M13-LO2]}
+  - {id: M13-SEG-02, title: "Rekursiv ta'riflangan funksiyalar", frames: [5, 7], teaches: [recursive_function, well_defined], lecture: [M13-L-13.1.2, M13-L-EX-13.1-01], objectives: [M13-LO1]}
+  - {id: M13-SEG-03, title: "Daraja va yig'indining rekursiv ta'rifi", frames: [8, 8], teaches: [recursive_power_sum], lecture: [M13-L-EX-13.1-02, M13-L-EX-13.1-03], objectives: [M13-LO1]}
+  - {id: M13-SEG-04, title: "Fibonachchi sonlari va ularning o'sishi", frames: [9, 10], teaches: [fibonacci_growth], lecture: [M13-L-EX-13.1-04], objectives: [M13-LO1]}
+  - {id: M13-SEG-05, title: "Lame teoremasi", frames: [11, 11], teaches: [lame_theorem], lecture: [], objectives: [M13-LO1]}
+  - {id: M13-SEG-06, title: "V-1. Rekursiv funksiyalar (faqat video)", frames: [12, 13], teaches: [], video_only: true, lecture: [], objectives: [M13-LO1]}
+  - {id: M13-SEG-07, title: "Rekursiv ta'riflangan to'plamlar", frames: [14, 14], teaches: [recursive_set], lecture: [M13-L-13.1.3, M13-L-EX-13.1-05], objectives: [M13-LO2]}
+  - {id: M13-SEG-08, title: "Satrlar: Σ*, konkatenatsiya, uzunlik", frames: [15, 15], teaches: [strings_def, concatenation_length], lecture: [M13-L-DEF-01, M13-L-EX-13.1-06, M13-L-DEF-02, M13-L-EX-13.1-07], objectives: [M13-LO2]}
+  - {id: M13-SEG-09, title: "To'g'ri tuzilgan formulalar", frames: [16, 16], teaches: [wff], lecture: [M13-L-EX-13.1-08, M13-L-EX-13.1-09], objectives: [M13-LO2]}
+  - {id: M13-SEG-10, title: "Ildizli va binar daraxtlar", frames: [17, 19], teaches: [rooted_tree, binary_trees], lecture: [M13-L-DEF-03, M13-L-FIG-13.1.2, M13-L-DEF-04, M13-L-FIG-13.1.3, M13-L-DEF-05, M13-L-FIG-13.1.4], objectives: [M13-LO2]}
+  - {id: M13-SEG-11, title: "Strukturaviy induksiya", frames: [20, 22], teaches: [sets_by_induction, structural_induction], lecture: [M13-L-13.1.4, M13-L-EX-13.1-10], objectives: [M13-LO3]}
+  - {id: M13-SEG-12, title: "Qavslar muvozanati va satr uzunligi", frames: [23, 24], teaches: [paren_balance, string_length_proof], lecture: [M13-L-EX-13.1-11, M13-L-EX-13.1-12], objectives: [M13-LO3]}
+  - {id: M13-SEG-13, title: "To'la binar daraxtning balandligi va uchlari", frames: [25, 25], teaches: [tree_height_nodes], lecture: [M13-L-DEF-06], objectives: [M13-LO3]}
+  - {id: M13-SEG-14, title: "Umumlashgan induksiya", frames: [26, 26], teaches: [generalized_induction], lecture: [M13-L-13.1.5, M13-L-EX-13.1-13], objectives: [M13-LO3]}
+  - {id: M13-SEG-15, title: "V-2. To'plamlar va strukturaviy induksiya (faqat video)", frames: [27, 28], teaches: [], video_only: true, lecture: [], objectives: [M13-LO2, M13-LO3]}
+  - {id: M13-SEG-16, title: "Rekursiv algoritm: faktorial va daraja", frames: [29, 30], teaches: [recursive_algorithm], lecture: [M13-L-13.2, M13-L-13.2.1, M13-L-DEF-07, M13-L-EX-13.2-01, M13-L-EX-13.2-02], objectives: [M13-LO4]}
+  - {id: M13-SEG-17, title: "Rekursiv EKUB va modulli daraja", frames: [31, 32], teaches: [recursive_gcd_modexp], lecture: [M13-L-EX-13.2-03, M13-L-EX-13.2-04], objectives: [M13-LO4]}
+  - {id: M13-SEG-18, title: "Rekursiv qidirish", frames: [33, 33], teaches: [recursive_search], lecture: [M13-L-EX-13.2-05, M13-L-EX-13.2-06], objectives: [M13-LO4]}
+  - {id: M13-SEG-19, title: "Rekursiv algoritmlarning to'g'riligi", frames: [34, 34], teaches: [algorithm_correctness], lecture: [M13-L-13.2.2, M13-L-EX-13.2-07, M13-L-EX-13.2-08], objectives: [M13-LO4]}
+  - {id: M13-SEG-20, title: "Rekursiya va iteratsiya: Fibonachchi", frames: [35, 35], teaches: [recursion_vs_iteration], lecture: [M13-L-13.2.3, M13-L-FIG-13.2.1], objectives: [M13-LO4]}
+  - {id: M13-SEG-21, title: "Qo'shib saralash va ro'yxatlarni qo'shish", frames: [36, 38], teaches: [merge_sort, merge_lists], lecture: [M13-L-13.2.4, M13-L-EX-13.2-09, M13-L-FIG-13.2.2, M13-L-EX-13.2-10, M13-L-TAB-13.2.1], objectives: [M13-LO5]}
+  - {id: M13-SEG-22, title: "Qo'shib saralashning murakkabligi", frames: [39, 39], teaches: [merge_sort_complexity], lecture: [], objectives: [M13-LO5]}
+  - {id: M13-SEG-23, title: "V-3. Rekursiv algoritmlar (faqat video)", frames: [40, 41], teaches: [], video_only: true, lecture: [], objectives: [M13-LO4, M13-LO5]}
+  - {id: M13-SEG-24, title: "Xulosa va mustaqil ish", frames: [42, 45], teaches: [], lecture: [M13-L-13.1.6, M13-L-13.2.5], objectives: [M13-LO1, M13-LO2, M13-LO3, M13-LO4, M13-LO5]}
+
+# The slide parts 1–2 follow §13.1 of the lecture, parts 3–5 follow §13.2.
+slide_example_map: {"1": "13.1", "2": "13.1", "3": "13.2", "4": "13.2", "5": "13.2"}
