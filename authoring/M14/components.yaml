@@ -1,0 +1,85 @@
+# Interactive components of M14. Every preset is recomputed by the build (tools/lmslib/relations.py,
+# mirrored by lms/js/relations.js). No preset reuses a video-only (V) slide problem.
+M14-IC-01:
+  type: relation-lab
+  title: "Munosabat xossalari laboratoriyasi"
+  purpose: "A to'plamni va R munosabatni juftliklar, qoida (a va b orqali) yoki matritsa katagini bosib kiriting: dastur yo'naltirilgan graf va 0–1 matritsani chizadi, refleksivlik, simmetriklik, antisimmetriklik va tranzitivlikni tekshiradi va har bir bajarilmagan xossa uchun qarshi misol ko'rsatadi."
+  config:
+    A: "{1, 2, 3, 4}"
+    R: "{(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)}"
+    presets:
+      - {label: "4-misol: a | b, A = {1, 2, 3, 4}", A: "{1, 2, 3, 4}", rule: "a | b", expect: {size: 8, props: "R,AS,T"}}
+      - {label: "7-misol: R₁", A: "{1, 2, 3, 4}", R: "{(1, 1), (1, 2), (2, 1), (2, 2), (3, 4), (4, 1), (4, 4)}", expect: {props: "-", why_transitive: "(3, 4), (4, 1) ∈ R, (3, 1) ∉ R"}}
+      - {label: "7-misol: R₂", A: "{1, 2, 3, 4}", R: "{(1, 1), (1, 2), (2, 1)}", expect: {props: "S"}}
+      - {label: "7-misol: R₃", A: "{1, 2, 3, 4}", R: "{(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)}", expect: {props: "R,S", why_transitive: "(2, 1), (1, 4) ∈ R, (2, 4) ∉ R"}}
+      - {label: "7-misol: R₄", A: "{1, 2, 3, 4}", R: "{(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)}", expect: {props: "AS,T", irreflexive: true, asymmetric: true}}
+      - {label: "7-misol: R₆ = {(3, 4)}", A: "{1, 2, 3, 4}", R: "{(3, 4)}", expect: {props: "AS,T"}}
+      - {label: "5-misol: a = ±b, A = {−2, …, 2}", A: "-2..2", rule: "a = b or a = -b", expect: {props: "R,S,T", equivalence: true}}
+      - {label: "5-misol: a = b + 1, A = {0, 1, 2, 3}", A: "0..3", rule: "a = b + 1", expect: {props: "AS", why_transitive: "(2, 1), (1, 0) ∈ R, (2, 0) ∉ R"}}
+      - {label: "kichik: a < b (irrefleksiv, asimmetrik)", A: "1..4", rule: "a < b", extra: true, expect: {props: "AS,T", irreflexive: true, asymmetric: true}}
+      - {label: "matritsa: 1100/1100/0011/0011", A: "1..4", matrix: "1100/1100/0011/0011", expect: {props: "R,S,T", equivalence: true}}
+  source_refs: [M14-S09, M14-S10, M14-S11, M14-S12, M14-S13, M14-S14, M14-S15, M14-L-EX-14.1-04, M14-L-EX-14.1-07, M14-L-EX-14.1-05]
+
+M14-IC-02:
+  type: compose-lab
+  title: "Kompozitsiya va darajalar"
+  purpose: "R va S munosabatlarini kiriting: jadval har bir a → b → c yo'lni va undan hosil bo'lgan (a, c) juftlikni ko'rsatadi. „Darajalar” rejimida R¹, R², …, Rⁿ ketma-ket hisoblanadi."
+  config:
+    mode: compose
+    R: "{(1, 1), (1, 4), (2, 3), (3, 1), (3, 4)}"
+    S: "{(1, 0), (2, 0), (3, 1), (3, 2), (4, 1)}"
+    n: 3
+    presets:
+      - {label: "20-misol: S ∘ R", mode: compose, R: "{(1, 1), (1, 4), (2, 3), (3, 1), (3, 4)}", S: "{(1, 0), (2, 0), (3, 1), (3, 2), (4, 1)}", expect: {size: 6, value: "{(1, 0), (1, 1), (2, 1), (2, 2), (3, 0), (3, 1)}"}}
+      - {label: "S ∘ R: {(1, 2), (2, 2), (3, 1)} va {(1, 3), (2, 1)}", mode: compose, R: "{(1, 2), (2, 2), (3, 1)}", S: "{(1, 3), (2, 1)}", expect: {value: "{(1, 1), (2, 1), (3, 3)}"}}
+      - {label: "R va S o‘rnini almashtirsak (tartib muhim!)", mode: compose, R: "{(1, 3), (2, 1)}", S: "{(1, 2), (2, 2), (3, 1)}", expect: {value: "{(1, 1), (2, 2)}"}}
+      - {label: "22-misol: Rⁿ", mode: power, R: "{(1, 1), (2, 1), (3, 2), (4, 3)}", n: 4, expect: {value: "{(1, 1), (2, 1), (3, 1), (4, 1)}"}}
+      - {label: "{(1, 2), (2, 4), (3, 1), (4, 4)}: Rⁿ", mode: power, R: "{(1, 2), (2, 4), (3, 1), (4, 4)}", n: 4, expect: {value: "{(1, 4), (2, 4), (3, 4), (4, 4)}"}}
+      - {label: "„a ≤ b” {1, 2, 3} da (tranzitiv): R² = R", mode: power, R: "{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)}", n: 2, expect: {value: "{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)}"}}
+  source_refs: [M14-S19, M14-S20, M14-S21, M14-L-EX-14.1-20, M14-L-EX-14.1-22, M14-L-FIG-14.1.3]
+
+M14-IC-03:
+  type: eq-classes
+  title: "Ekvivalentlik sinflari"
+  purpose: "A to'plamda R munosabatini juftliklar yoki qoida bilan bering. R ekvivalentlik bo'lsa, ekvivalentlik sinflari ranglar bilan ajratiladi (ular A ning bo'linishi); bo'lmasa — qaysi xossa yetishmasligi va R ni o'z ichiga olgan eng kichik ekvivalentlik ko'rsatiladi."
+  config:
+    A: "0..11"
+    rule: "mod(a - b, 4) = 0"
+    presets:
+      - {label: "9-misol: 4 modul bo'yicha (0 … 11)", A: "0..11", rule: "mod(a - b, 4) = 0", expect: {equivalence: true, count: 4, classes: "{0, 4, 8}, {1, 5, 9}, {2, 6, 10}, {3, 7, 11}"}}
+      - {label: "⌊a/3⌋ = ⌊b/3⌋ (0 … 8)", A: "0..8", rule: "floor(a/3) = floor(b/3)", expect: {equivalence: true, classes: "{0, 1, 2}, {3, 4, 5}, {6, 7, 8}"}}
+      - {label: "6 modul bo'yicha (0 … 11)", A: "0..11", rule: "mod(a - b, 6) = 0", expect: {count: 6}}
+      - {label: "{0, 3} va {1}, {2}", A: "{0, 1, 2, 3}", R: "{(0, 0), (0, 3), (1, 1), (2, 2), (3, 0), (3, 3)}", expect: {equivalence: true, classes: "{0, 3}, {1}, {2}"}}
+      - {label: "tranzitiv emas: ekvivalentlik emas", A: "{0, 1, 2, 3}", R: "{(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 1), (2, 2), (3, 3)}", expect: {equivalence: false, closure_classes: "{0, 1, 2}, {3}"}}
+      - {label: "55-mashq: eng kichik ekvivalentlik", A: "{a, b, c, d, e}", R: "{(a, b), (a, c), (d, e)}", expect: {equivalence: false, closure_classes: "{a, b, c}, {d, e}", added: 10}}
+  source_refs: [M14-S25, M14-S26, M14-S29, M14-L-EX-14.2-08, M14-L-EX-14.2-09]
+
+M14-IC-04:
+  type: partition-lab
+  title: "Bo'linishni tekshiruvchi"
+  purpose: "S to'plamni va qism to'plamlarni {…}, {…} ko'rinishida kiriting: dastur uchta shartni (bo'sh emas, kesishmaydi, birlashmasi S) tekshiradi. Bo'linish bo'lsa, unga mos ekvivalentlik munosabatining juftliklari va matritsasi chiqadi."
+  config:
+    S: "1..6"
+    blocks: "{1, 2, 3}, {4, 5}, {6}"
+    presets:
+      - {label: "12–13-misollar", S: "1..6", blocks: "{1, 2, 3}, {4, 5}, {6}", expect: {value: true, size: 14}}
+      - {label: "{1, 3, 5}, {2, 4}, {6}", S: "1..6", blocks: "{1, 3, 5}, {2, 4}, {6}", expect: {value: true, size: 14}}
+      - {label: "{1, 2}, {3}, {5, 6} — 4 qani?", S: "1..6", blocks: "{1, 2}, {3}, {5, 6}", expect: {value: false, reason: "4 hech bir qism to'plamda yo'q"}}
+      - {label: "bo'sh qism to'plam bilan", S: "1..6", blocks: "{1, 2, 3}, ∅, {4, 5, 6}", expect: {value: false, reason: "2-qism to'plam bo'sh"}}
+      - {label: "47-mashq a)", S: "0..5", blocks: "{0}, {1, 2}, {3, 4, 5}", expect: {value: true, size: 14}}
+  source_refs: [M14-S31, M14-S32, M14-L-FIG-14.2.1, M14-L-EX-14.2-12, M14-L-EX-14.2-13]
+
+M14-IC-05:
+  type: congruence-classes
+  title: "m modul bo'yicha taqqoslash sinflari"
+  purpose: "m va oraliqni tanlang: jadval [0]ₘ, [1]ₘ, …, [m − 1]ₘ sinflarining shu oraliqdagi elementlarini ko'rsatadi. a sonini kiritsangiz, u qaysi sinfga tegishli ekanligi (a mod m) belgilanadi."
+  config:
+    m: 4
+    lo: -8
+    hi: 11
+    presets:
+      - {label: "9- va 14-misollar: m = 4", m: 4, lo: -8, hi: 11, expect: {classes: [[-8, -4, 0, 4, 8], [-7, -3, 1, 5, 9], [-6, -2, 2, 6, 10], [-5, -1, 3, 7, 11]]}}
+      - {label: "37-mashq: m = 6", m: 6, lo: -12, hi: 17}
+      - {label: "m = 10, a = −13", m: 10, lo: -20, hi: 19, a: -13, expect: {rep: 7}}
+      - {label: "m = 8, a = 20", m: 8, lo: -8, hi: 23, a: 20, expect: {rep: 4}}
+  source_refs: [M14-S26, M14-S29, M14-S32, M14-L-EX-14.2-09, M14-L-EX-14.2-14]

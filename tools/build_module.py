@@ -39,6 +39,7 @@ from lmslib import growth as GR  # noqa: E402
 from lmslib import modarith as MA  # noqa: E402
 from lmslib import ntheory as NT  # noqa: E402
 from lmslib import recursion as RC  # noqa: E402
+from lmslib import relations as RL  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -168,6 +169,40 @@ def _rec_widget_values(typ: str, p: dict) -> dict:
         if p.get("mode", "merge") == "merge":
             return RC.run("merge", p)
         return RC.run("mergesort", p)
+    raise KeyError(typ)
+
+
+REL_WIDGETS = ("relation-lab", "compose-lab", "eq-classes", "partition-lab", "congruence-classes")
+
+
+def _rel_widget_values(typ: str, p: dict) -> dict:
+    """What a module-14 widget shows for its inputs (tools/lmslib/relations.py = lms/js/relations.js)."""
+    if typ == "relation-lab":
+        return RL.run("props", p)
+    if typ == "compose-lab":
+        if p.get("mode", "compose") == "compose":
+            return RL.run("compose", p)
+        return RL.run("power", p)
+    if typ == "eq-classes":
+        r = RL.run("props", p)
+        out = {"equivalence": r["equivalence"], "size": r["size"]}
+        if r["equivalence"]:
+            out["classes"] = RL.run("classes", p)["value"]
+            out["count"] = RL.run("classes", p)["count"]
+        else:
+            c = RL.run("closure", {**p, "type": "e"})
+            out["closure_classes"], out["added"] = c["classes"], c["added"]
+        return out
+    if typ == "partition-lab":
+        return RL.run("partition", p)
+    if typ == "congruence-classes":
+        m = int(p["m"])
+        if m < 2 or m > 12:
+            raise RL.RelError("m 2 dan 12 gacha")
+        out = {"classes": [RL.cong(r, m, p.get("lo", -8), p.get("hi", 11))["list"] for r in range(m)]}
+        if p.get("a") is not None:
+            out["rep"] = RL.cong(p["a"], m)["rep"]
+        return out
     raise KeyError(typ)
 
 
@@ -534,6 +569,21 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     for k, v in (p_.get("expect") or {}).items():
                         check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
                 except (RC.RecError, KeyError, TypeError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in REL_WIDGETS:
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {**{k: v for k, v in cfg.items() if k not in ("presets", "label", "expect")}, **p_}
+                if p_ is not cfg:
+                    # a preset gives either pairs, a rule or a matrix: drop the config's other relation inputs
+                    for k in ("R", "rule", "matrix"):
+                        if k in cfg and k not in p_ and any(x in p_ for x in ("R", "rule", "matrix")):
+                            inp.pop(k, None)
+                try:
+                    got = _rel_widget_values(c["type"], inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                except (RL.RelError, KeyError, TypeError) as err:
                     qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]

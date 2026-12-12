@@ -1,0 +1,1438 @@
+{
+  "module": "M14",
+  "source": "14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 65,
+  "student_pages": 41,
+  "rendered_deck_pages": 65,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n14-Mavzu: Munosabatlar\n[1mm]\nva ekvivalentlik munosabatlari\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M14-S01",
+      "segment_id": "M14-SEG-01",
+      "image": "presentations/slides/M14-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M14-S02",
+      "segment_id": "M14-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "To'plamlar, Dekart ko'paytma, funksiyalar; $a\\equiv b\\pmod m$ (11-mavzu); induksiya.\n[1mm]\nBugun: elementlar orasidagi aloqalarni matematik obyekt sifatida o'rganamiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Binar munosabat va uning tasviri\n• Funksiya — munosabatning xususiy holi\n• To'plamdagi munosabatlar va ularning soni\n• Refleksivlik, simmetriklik, antisimmetriklik, tranzitivlik\n• Munosabatlar ustida amallar, kompozitsiya, darajalar\n• Ekvivalentlik munosabatlari va sinflar\n• Bo'linishlar (partitions)\nTo'plamlar, Dekart ko'paytma, funksiyalar; $a\\equiv b\\pmod m$ (11-mavzu); induksiya.\n[1mm]\nBugun: elementlar orasidagi aloqalarni matematik obyekt sifatida o'rganamiz.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M14-S03",
+      "segment_id": "M14-SEG-01",
+      "image": "presentations/slides/M14-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nima uchun bu muhim?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• ma'lumotlar bazasi: „talaba — kurs” jadvali aynan munosabat;\n• ijtimoiy tarmoq: „do'st” — simmetrik, „obuna” — simmetrik emas;\n• kompilyator: dastlabki 31 belgisi bir xil identifikatorlar bitta obyekt;\n• klasterlash: o'xshash obyektlarni sinflarga ajratish."
+        },
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "„Ota-ona” munosabatini o'zi bilan „ko'paytirsak” qanday munosabat chiqadi?\n[1mm]\n„Bir kunda tug'ilgan” munosabati odamlarni nechta guruhga ajratadi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• ma'lumotlar bazasi: „talaba — kurs” jadvali aynan munosabat;\n• ijtimoiy tarmoq: „do'st” — simmetrik, „obuna” — simmetrik emas;\n• kompilyator: dastlabki 31 belgisi bir xil identifikatorlar bitta obyekt;\n• klasterlash: o'xshash obyektlarni sinflarga ajratish.\n„Ota-ona” munosabatini o'zi bilan „ko'paytirsak” qanday munosabat chiqadi?\n[1mm]\n„Bir kunda tug'ilgan” munosabati odamlarni nechta guruhga ajratadi?",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M14-S04",
+      "segment_id": "M14-SEG-01",
+      "image": "presentations/slides/M14-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Munosabatlar va ularning xossalari",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nMunosabatlar va ularning xossalari",
+      "id": "M14-S05",
+      "segment_id": "M14-SEG-02",
+      "image": "presentations/slides/M14-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Binar munosabat",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$A$ dan $B$ ga binar munosabat — $A\\times B$ Dekart ko'paytmaning qism-to'plami."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Munosabat — „kim kim bilan bog'langan” degan ro'yxat. Hech qanday formula shart emas!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A$ dan $B$ ga binar munosabat — $A\\times B$ Dekart ko'paytmaning qism-to'plami.\n• $(a,b)\\in R$ bo'lsa, $aRb$ deb yozamiz; aks holda $a\\nR b$.\n• Misol: $A$ — talabalar, $B$ — kurslar; $(a,b)\\in R \\iff a$ talaba $b$ kursga yozilgan.\n• Hech qaysi kursga yozilmagan talaba birorta juftlikda birinchi element bo'lmaydi.\nMunosabat — „kim kim bilan bog'langan” degan ro'yxat. Hech qanday formula shart emas!",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M14-S06",
+      "segment_id": "M14-SEG-02",
+      "image": "presentations/slides/M14-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Munosabatni tasvirlash: graf va jadval",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$A=\\{0,1,2\\}$, \\ $B=\\{a,b\\}$, \\ $R=\\{(0,a),(0,b),(1,a),(2,b)\\}$. \\ $0Ra$, lekin $1\\nR b$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=\\{0,1,2\\}$, \\ $B=\\{a,b\\}$, \\ $R=\\{(0,a),(0,b),(1,a),(2,b)\\}$. \\ $0Ra$, lekin $1\\nR b$.\n[rasm]\n$R$ | $a$ | $b$\n$0$ | $\\times$ | $\\times$\n$1$ | $\\times$ |\n$2$ | | $\\times$",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M14-S07",
+      "segment_id": "M14-SEG-02",
+      "image": "presentations/slides/M14-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Funksiya — munosabat sifatida",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Munosabat „birdan-ko'pga” aloqani ham ifodalay oladi: bir shahar nomi (Middltaun) ikki shtatda bo'lishi mumkin — bu funksiya emas, lekin munosabat."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Munosabatlar — funksiya grafiklarining umumlashmasi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$f:A\\to B$ funksiyaning grafigi\n$$\\{(a,f(a))\\mid a\\in A\\}\\subseteq A\\times B$$\n— munosabat. Unda $A$ ning har bir elementi aynan bitta juftlikda birinchi element.\nMunosabat „birdan-ko'pga” aloqani ham ifodalay oladi: bir shahar nomi (Middltaun) ikki shtatda bo'lishi mumkin — bu funksiya emas, lekin munosabat.\nMunosabatlar — funksiya grafiklarining umumlashmasi.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M14-S08",
+      "segment_id": "M14-SEG-03",
+      "image": "presentations/slides/M14-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plamdagi munosabat",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$A$ to'plamdagi munosabat — $A$ dan $A$ ga munosabat, ya'ni $A\\times A$ ning qism-to'plami."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "$A=\\{1,2,3,4\\}$, \\ $aRb \\iff a\\mid b$:\n$R=\\{(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 6",
+          "label": "6",
+          "appears_at_step": 1,
+          "text": "$|A|=n$ bo'lsa, $|A\\times A|=n^2$, demak munosabatlar soni 2^n^2. \\ $n=3$: $2^9=512$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A$ to'plamdagi munosabat — $A$ dan $A$ ga munosabat, ya'ni $A\\times A$ ning qism-to'plami.\n$A=\\{1,2,3,4\\}$, \\ $aRb \\iff a\\mid b$:\n$R=\\{(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)\\}$.\n$|A|=n$ bo'lsa, $|A\\times A|=n^2$, demak munosabatlar soni 2^n^2. \\ $n=3$: $2^9=512$.\n[rasm]",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M14-S09",
+      "segment_id": "M14-SEG-04",
+      "image": "presentations/slides/M14-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Butun sonlardagi munosabatlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "$R_1:\\ a\\le b$\n$R_2:\\ a>b$\n$R_3:\\ a=\\pm b$\n$R_4:\\ a=b$\n$R_5:\\ a=b+1$\n$R_6:\\ a+b\\le3$\n$(1,1)$: $R_1,R_3,R_4,R_6$\n$(1,2)$: $R_1,R_6$\n$(2,1)$: $R_2,R_5,R_6$\n$(1,-1)$: $R_2,R_3,R_6$\n$(2,2)$: $R_1,R_3,R_4$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R_1:\\ a\\le b$\n$R_2:\\ a>b$\n$R_3:\\ a=\\pm b$\n$R_4:\\ a=b$\n$R_5:\\ a=b+1$\n$R_6:\\ a+b\\le3$\n$(1,1)$: $R_1,R_3,R_4,R_6$\n$(1,2)$: $R_1,R_6$\n$(2,1)$: $R_2,R_5,R_6$\n$(1,-1)$: $R_2,R_3,R_6$\n$(2,2)$: $R_1,R_3,R_4$\nBu munosabatlar cheksiz to'plamda berilgan; ularning xossalarini keyingi slaydlarda tekshiramiz.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M14-S10",
+      "segment_id": "M14-SEG-04",
+      "image": "presentations/slides/M14-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Refleksivlik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$R$ refleksiv, agar har bir $a\\in A$ uchun $(a,a)\\in R$: $\\forall a\\,((a,a)\\in R)$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 7–9",
+          "label": "7–9",
+          "appears_at_step": 1,
+          "text": "$a\\le b$, \\ $a=\\pm b$, \\ $a=b$ (butun sonlarda)\n$a\\mid b$ musbat butun sonlarda\n$\\times$ $a<b$, \\ $a=b+1$, \\ $a+b\\le3$\n$\\times$ $a\\mid b$ barcha butun sonlarda ($0\\nmid 0$)"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — GRAFDA / MATRITSADA",
+          "label": "— GRAFDA / MATRITSADA",
+          "appears_at_step": 1,
+          "text": "Har bir uchda sirtmoq bor; matritsaning bosh diagonali to'liq 1 lardan iborat."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 16",
+          "label": "16",
+          "appears_at_step": 1,
+          "text": "Refleksiv munosabatlar soni: $2^{n(n-1)}$ ($n=3$: $64$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ refleksiv, agar har bir $a\\in A$ uchun $(a,a)\\in R$: $\\forall a\\,((a,a)\\in R)$.\n$a\\le b$, \\ $a=\\pm b$, \\ $a=b$ (butun sonlarda)\n$a\\mid b$ musbat butun sonlarda\n$\\times$ $a<b$, \\ $a=b+1$, \\ $a+b\\le3$\n$\\times$ $a\\mid b$ barcha butun sonlarda ($0\\nmid 0$)\nHar bir uchda sirtmoq bor; matritsaning bosh diagonali to'liq 1 lardan iborat.\nRefleksiv munosabatlar soni: $2^{n(n-1)}$ ($n=3$: $64$).",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M14-S11",
+      "segment_id": "M14-SEG-05",
+      "image": "presentations/slides/M14-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Simmetriklik va antisimmetriklik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "Simmetrik: $(a,b)\\in R\\Rightarrow(b,a)\\in R$.\nAntisimmetrik: $(a,b)\\in R$ va $(b,a)\\in R\\Rightarrow a=b$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — DIQQAT",
+          "label": "— DIQQAT",
+          "appears_at_step": 1,
+          "text": "„Antisimmetrik” $\\ne$ „simmetrik emas”! \\ $a=b$ munosabati ikkalasi ham; $\\{(1,2),(2,1),(1,3)\\}$ esa hech biri emas."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Simmetrik: $(a,b)\\in R\\Rightarrow(b,a)\\in R$.\nAntisimmetrik: $(a,b)\\in R$ va $(b,a)\\in R\\Rightarrow a=b$.\nSimmetrik: $a=\\pm b$, $a=b$, $a+b\\le3$.\nAntisimmetrik: $a\\le b$, $a>b$, $a=b$, $a=b+1$.\n$a\\mid b$ ($\\mathbf Z^+$): simmetrik emas ($1\\mid2$, $2\\nmid1$), lekin antisimmetrik.\n„Antisimmetrik” $\\ne$ „simmetrik emas”! \\ $a=b$ munosabati ikkalasi ham; $\\{(1,2),(2,1),(1,3)\\}$ esa hech biri emas.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M14-S12",
+      "segment_id": "M14-SEG-06",
+      "image": "presentations/slides/M14-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tranzitivlik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "$R$ tranzitiv, agar $(a,b)\\in R$ va $(b,c)\\in R$ dan $(a,c)\\in R$ kelib chiqsa."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 15 — $a\\mid b$",
+          "label": "15 — $a\\mid b$",
+          "appears_at_step": 1,
+          "text": "$b=ak$, $c=bl$ $\\Rightarrow$ $c=a(kl)$ $\\Rightarrow$ $a\\mid c$. \\ Tranzitiv."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 14",
+          "label": "14",
+          "appears_at_step": 1,
+          "text": "$a\\le b$, $a>b$, $a=\\pm b$, $a=b$.\n$\\times$ $a=b+1$: $(2,1),(1,0)$, lekin $(2,0)\\notin R$.\n$\\times$ $a+b\\le3$: $(2,1),(1,2)$, lekin $(2,2)\\notin R$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ tranzitiv, agar $(a,b)\\in R$ va $(b,c)\\in R$ dan $(a,c)\\in R$ kelib chiqsa.\n$b=ak$, $c=bl$ $\\Rightarrow$ $c=a(kl)$ $\\Rightarrow$ $a\\mid c$. \\ Tranzitiv.\n$a\\le b$, $a>b$, $a=\\pm b$, $a=b$.\n$\\times$ $a=b+1$: $(2,1),(1,0)$, lekin $(2,0)\\notin R$.\n$\\times$ $a+b\\le3$: $(2,1),(1,2)$, lekin $(2,2)\\notin R$.\n[rasm]\n„Aylanma yo'l” bo'lsa — to'g'ri yo'l ham bo'lishi shart",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M14-S13",
+      "segment_id": "M14-SEG-07",
+      "image": "presentations/slides/M14-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Barcha xossalarni bitta jadvalda",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 7, 10, 13 — $\\{1,2,3,4\\}$ dagi munosabatlar",
+          "label": "7, 10, 13 — $\\{1,2,3,4\\}$ dagi munosabatlar",
+          "appears_at_step": 1,
+          "text": "| Ref. | Sim. | Antisim. | Tranz.\n$R_1=\\{(1,1),(1,2),(2,1),(2,2),(3,4),(4,1),(4,4)\\}$ | – | – | – | –\n$R_2=\\{(1,1),(1,2),(2,1)\\}$ | – | + | – | –\n$R_3=\\{(1,1),(1,2),(1,4),(2,1),(2,2),(3,3),(4,1),(4,4)\\}$ | + | + | – | –\n$R_4=\\{(2,1),(3,1),(3,2),(4,1),(4,2),(4,3)\\}$ | – | – | + | +\n$R_5$ = „$a\\le b$” | + | – | + | +\n$R_6=\\{(3,4)\\}$ | – | – | + | +"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "| Ref. | Sim. | Antisim. | Tranz.\n$R_1=\\{(1,1),(1,2),(2,1),(2,2),(3,4),(4,1),(4,4)\\}$ | – | – | – | –\n$R_2=\\{(1,1),(1,2),(2,1)\\}$ | – | + | – | –\n$R_3=\\{(1,1),(1,2),(1,4),(2,1),(2,2),(3,3),(4,1),(4,4)\\}$ | + | + | – | –\n$R_4=\\{(2,1),(3,1),(3,2),(4,1),(4,2),(4,3)\\}$ | – | – | + | +\n$R_5$ = „$a\\le b$” | + | – | + | +\n$R_6=\\{(3,4)\\}$ | – | – | + | +\nQarshi misol topish kifoya: $R_1$ da $(3,4),(4,1)\\in R_1$, lekin $(3,1)\\notin R_1$ — tranzitiv emas.",
+      "video_frame": 14,
+      "student_frame": 13,
+      "id": "M14-S14",
+      "segment_id": "M14-SEG-08",
+      "image": "presentations/slides/M14-S14.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xossalarni matritsadan „o'qish”",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 5,
+          "text": "Simmetriklik — matritsa bosh diagonalga nisbatan simmetrik: $M_R=M_R^{T}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=\\{1,2,3,4\\}$:\n$$M_R=\\begin{bmatrix}1&1&0&0\\\\0&1&1&0\\\\0&0&1&1\\\\1&0&0&1\\end{bmatrix}$$\n• <1-> Refleksiv: diagonal to'liq 1 \\\n• <2-> Simmetrik: $m_{12}=1$, $m_{21}=0$ \\ $\\times$\n• <3-> Antisimmetrik: $m_{ij}=m_{ji}=1$ ($i\\ne j$) yo'q \\\n• <4-> Tranzitiv: $m_{12}=m_{23}=1$, lekin $m_{13}=0$ \\ $\\times$\nSimmetriklik — matritsa bosh diagonalga nisbatan simmetrik: $M_R=M_R^{T}$.",
+      "video_frame": 15,
+      "student_frame": 14,
+      "id": "M14-S15",
+      "segment_id": "M14-SEG-08",
+      "image": "presentations/slides/M14-S15.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Munosabat xossalari",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 16,
+      "student_frame": null,
+      "id": "M14-S16",
+      "segment_id": "M14-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 17,
+      "student_frame": null,
+      "id": "M14-S17",
+      "segment_id": "M14-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Munosabatlar ustida to'plam amallari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 17",
+          "label": "17",
+          "appears_at_step": 1,
+          "text": "$A=\\{1,2,3\\}$, $B=\\{1,2,3,4\\}$; \\ $R_1=\\{(1,1),(2,2),(3,3)\\}$, \\ $R_2=\\{(1,1),(1,2),(1,3),(1,4)\\}$.\n[1mm]\n$R_1\\cup R_2=\\{(1,1),(1,2),(1,3),(1,4),(2,2),(3,3)\\}$, \\ $R_1\\cap R_2=\\{(1,1)\\}$,\n$R_1-R_2=\\{(2,2),(3,3)\\}$, \\ $R_2-R_1=\\{(1,2),(1,3),(1,4)\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 19",
+          "label": "19",
+          "appears_at_step": 1,
+          "text": "$R_1$: $x<y$, \\ $R_2$: $x>y$ (haqiqiy sonlarda).\n$R_1\\cup R_2$ = „$x\\ne y$”; \\ $R_1\\cap R_2=\\varnothing$; \\ $R_1\\oplus R_2$ = „$x\\ne y$”."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A=\\{1,2,3\\}$, $B=\\{1,2,3,4\\}$; \\ $R_1=\\{(1,1),(2,2),(3,3)\\}$, \\ $R_2=\\{(1,1),(1,2),(1,3),(1,4)\\}$.\n[1mm]\n$R_1\\cup R_2=\\{(1,1),(1,2),(1,3),(1,4),(2,2),(3,3)\\}$, \\ $R_1\\cap R_2=\\{(1,1)\\}$,\n$R_1-R_2=\\{(2,2),(3,3)\\}$, \\ $R_2-R_1=\\{(1,2),(1,3),(1,4)\\}$.\n$R_1$: $x<y$, \\ $R_2$: $x>y$ (haqiqiy sonlarda).\n$R_1\\cup R_2$ = „$x\\ne y$”; \\ $R_1\\cap R_2=\\varnothing$; \\ $R_1\\oplus R_2$ = „$x\\ne y$”.",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M14-S18",
+      "segment_id": "M14-SEG-10",
+      "image": "presentations/slides/M14-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kompozitsiya",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 6",
+          "label": "6",
+          "appears_at_step": 1,
+          "text": "$R\\subseteq A\\times B$, $S\\subseteq B\\times C$. \\ $S\\circ R=\\{(a,c)\\mid \\exists b\\in B:\\ (a,b)\\in R,\\ (b,c)\\in S\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 20",
+          "label": "20",
+          "appears_at_step": 1,
+          "text": "$R=\\{(1,1),(1,4),(2,3),(3,1),(3,4)\\}$,\n$S=\\{(1,0),(2,0),(3,1),(3,2),(4,1)\\}$.\n[1mm]\n$S\\circ R=\\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\\}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R\\subseteq A\\times B$, $S\\subseteq B\\times C$. \\ $S\\circ R=\\{(a,c)\\mid \\exists b\\in B:\\ (a,b)\\in R,\\ (b,c)\\in S\\}$.\n$R=\\{(1,1),(1,4),(2,3),(3,1),(3,4)\\}$,\n$S=\\{(1,0),(2,0),(3,1),(3,2),(4,1)\\}$.\n[1mm]\n$S\\circ R=\\{(1,0),(1,1),(2,1),(2,2),(3,0),(3,1)\\}$.\n[rasm]",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M14-S19",
+      "segment_id": "M14-SEG-11",
+      "image": "presentations/slides/M14-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Kompozitsiya: „ota-ona” misoli va darajalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 21",
+          "label": "21",
+          "appears_at_step": 1,
+          "text": "$aRb\\iff a$ — $b$ ning ota-onasi. \\ $(a,c)\\in R\\circ R\\iff$ shunday $b$ borki, $a$ — $b$ ning, $b$ — $c$ ning ota-onasi, ya'ni $a$ — $c$ ning bobosi yoki buvisi."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 7 — DARAJALAR",
+          "label": "7 — DARAJALAR",
+          "appears_at_step": 1,
+          "text": "$R^1=R$, $R^{n+1}=R^n\\circ R$ (13-mavzudagi rekursiv ta'rif!)."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 22",
+          "label": "22",
+          "appears_at_step": 1,
+          "text": "$R=\\{(1,1),(2,1),(3,2),(4,3)\\}$: \\ $R^2=\\{(1,1),(2,1),(3,1),(4,2)\\}$, \\ $R^3=\\{(1,1),(2,1),(3,1),(4,1)\\}$, \\ $R^n=R^3$ ($n\\ge3$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$aRb\\iff a$ — $b$ ning ota-onasi. \\ $(a,c)\\in R\\circ R\\iff$ shunday $b$ borki, $a$ — $b$ ning, $b$ — $c$ ning ota-onasi, ya'ni $a$ — $c$ ning bobosi yoki buvisi.\n$R^1=R$, $R^{n+1}=R^n\\circ R$ (13-mavzudagi rekursiv ta'rif!).\n$R=\\{(1,1),(2,1),(3,2),(4,3)\\}$: \\ $R^2=\\{(1,1),(2,1),(3,1),(4,2)\\}$, \\ $R^3=\\{(1,1),(2,1),(3,1),(4,1)\\}$, \\ $R^n=R^3$ ($n\\ge3$).",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M14-S20",
+      "segment_id": "M14-SEG-12",
+      "image": "presentations/slides/M14-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Tranzitivlik va darajalar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$R$ tranzitiv $\\iff$ barcha $n=1,2,3,\\dots$ uchun $R^n\\subseteq R$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 3,
+          "text": "$R^n$ — „$n$ qadamda yetib borish”. Tranzitiv munosabatda har qanday uzun yo'lning „yorlig'i” bor."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ tranzitiv $\\iff$ barcha $n=1,2,3,\\dots$ uchun $R^n\\subseteq R$.\n„$\\Leftarrow$”: $R^2\\subseteq R$ yetarli: $(a,b),(b,c)\\in R\\Rightarrow(a,c)\\in R^2\\subseteq R$.\n[1mm]\n„$\\Rightarrow$” (induksiya): $R^n\\subseteq R$ bo'lsin. $(a,b)\\in R^{n+1}$ $\\Rightarrow$ $(a,x)\\in R$, $(x,b)\\in R^n\\subseteq R$ $\\Rightarrow$ tranzitivlik: $(a,b)\\in R$.\n$R^n$ — „$n$ qadamda yetib borish”. Tranzitiv munosabatda har qanday uzun yo'lning „yorlig'i” bor.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M14-S21",
+      "segment_id": "M14-SEG-12",
+      "image": "presentations/slides/M14-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Kompozitsiya va darajalar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 22,
+      "student_frame": null,
+      "id": "M14-S22",
+      "segment_id": "M14-SEG-13",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Munosabatlar va ularning xossalari"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M14-S23",
+      "segment_id": "M14-SEG-13",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Ekvivalentlik munosabatlari",
+      "video_frame": 24,
+      "student_frame": 19,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nEkvivalentlik munosabatlari",
+      "id": "M14-S24",
+      "segment_id": "M14-SEG-14",
+      "image": "presentations/slides/M14-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ekvivalentlik munosabati",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "$A$ dagi munosabat ekvivalentlik munosabati, agar u refleksiv, simmetrik va tranzitiv bo'lsa. Bog'langan elementlar ekvivalent: $a\\sim b$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$\\mathbf R$ da $aRb\\iff a-b\\in\\mathbf Z$.\nRef.: $a-a=0$; \\ Sim.: $b-a=-(a-b)$;\nTranz.: $a-c=(a-b)+(b-c)$. \\"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "Satrlarda $aRb\\iff l(a)=l(b)$ (uzunliklar teng). \\ Ekvivalentlik."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ekvivalentlik — „qandaydir belgi bo'yicha bir xil”. Belgi: qoldiq, uzunlik, kasr qismi"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$A$ dagi munosabat ekvivalentlik munosabati, agar u refleksiv, simmetrik va tranzitiv bo'lsa. Bog'langan elementlar ekvivalent: $a\\sim b$.\n$\\mathbf R$ da $aRb\\iff a-b\\in\\mathbf Z$.\nRef.: $a-a=0$; \\ Sim.: $b-a=-(a-b)$;\nTranz.: $a-c=(a-b)+(b-c)$. \\\nSatrlarda $aRb\\iff l(a)=l(b)$ (uzunliklar teng). \\ Ekvivalentlik.\nEkvivalentlik — „qandaydir belgi bo'yicha bir xil”. Belgi: qoldiq, uzunlik, kasr qismi",
+      "video_frame": 25,
+      "student_frame": 20,
+      "id": "M14-S25",
+      "segment_id": "M14-SEG-14",
+      "image": "presentations/slides/M14-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Asosiy misol: $m$ modul bo'yicha taqqoslanish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$m>1$. \\ $R=\\{(a,b)\\mid a\\equiv b\\pmod m\\}$, \\ ya'ni $m\\mid a-b$."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 4,
+          "text": "Bu 11-mavzudagi taqqoslamalar arifmetikasining asosi: butun sonlar $m$ ta sinfga ajraladi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$m>1$. \\ $R=\\{(a,b)\\mid a\\equiv b\\pmod m\\}$, \\ ya'ni $m\\mid a-b$.\n• <1-> Refleksiv: $a-a=0=0\\cdot m$.\n• <2-> Simmetrik: $a-b=km\\Rightarrow b-a=(-k)m$.\n• <3-> Tranzitiv: $a-b=km$, $b-c=lm\\Rightarrow a-c=(k+l)m$.\nBu 11-mavzudagi taqqoslamalar arifmetikasining asosi: butun sonlar $m$ ta sinfga ajraladi.",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M14-S26",
+      "segment_id": "M14-SEG-15",
+      "image": "presentations/slides/M14-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Satrlarda: $R_n$ va C identifikatorlari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 5",
+          "label": "5",
+          "appears_at_step": 1,
+          "text": "$sR_nt\\iff s=t$ yoki $s,t$ ning uzunligi $\\ge n$ va dastlabki $n$ belgisi bir xil.\n$n=3$: \\ $01\\,R_3\\,01$, \\ $00111\\,R_3\\,00101$; \\ lekin $01\\nR_3\\,010$, \\ $01011\\nR_3\\,01110$."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — C TILI",
+          "label": "— C TILI",
+          "appears_at_step": 1,
+          "text": "Standart C kompilyatori identifikatorlarni dastlabki 31 belgisi bo'yicha solishtiradi — bu $R_{31}$.\nNumber\\_of\\_named\\_tropical\\_storms (31 belgi) va Number\\_of\\_named\\_tropical\\_storms\\_in\\_2017 — bitta obyekt!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$sR_nt\\iff s=t$ yoki $s,t$ ning uzunligi $\\ge n$ va dastlabki $n$ belgisi bir xil.\n$n=3$: \\ $01\\,R_3\\,01$, \\ $00111\\,R_3\\,00101$; \\ lekin $01\\nR_3\\,010$, \\ $01011\\nR_3\\,01110$.\nStandart C kompilyatori identifikatorlarni dastlabki 31 belgisi bo'yicha solishtiradi — bu $R_{31}$.\nNumber\\_of\\_named\\_tropical\\_storms (31 belgi) va Number\\_of\\_named\\_tropical\\_storms\\_in\\_2017 — bitta obyekt!",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M14-S27",
+      "segment_id": "M14-SEG-16",
+      "image": "presentations/slides/M14-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ekvivalentlik bo'lmagan munosabatlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 6 — $a\\mid b$",
+          "label": "6 — $a\\mid b$",
+          "appears_at_step": 1,
+          "text": "Refleksiv va tranzitiv, lekin simmetrik emas: $2\\mid4$, $4\\nmid2$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 7 — $|x-y|<1$",
+          "label": "7 — $|x-y|<1$",
+          "appears_at_step": 1,
+          "text": "Refleksiv, simmetrik, lekin tranzitiv emas:\n$|2{,}8-1{,}9|=0{,}9$, \\ $|1{,}9-1{,}1|=0{,}8$,\nammo $|2{,}8-1{,}1|=1{,}7$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "„Yaqin” (o'xshash) bo'lish odatda tranzitiv emas: kichik farqlar yig'ilib, katta farqqa aylanadi. Shuning uchun „o'xshashlik” $\\ne$ ekvivalentlik."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Refleksiv va tranzitiv, lekin simmetrik emas: $2\\mid4$, $4\\nmid2$.\nRefleksiv, simmetrik, lekin tranzitiv emas:\n$|2{,}8-1{,}9|=0{,}9$, \\ $|1{,}9-1{,}1|=0{,}8$,\nammo $|2{,}8-1{,}1|=1{,}7$.\n„Yaqin” (o'xshash) bo'lish odatda tranzitiv emas: kichik farqlar yig'ilib, katta farqqa aylanadi. Shuning uchun „o'xshashlik” $\\ne$ ekvivalentlik.",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M14-S28",
+      "segment_id": "M14-SEG-17",
+      "image": "presentations/slides/M14-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ekvivalentlik sinflari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$R$ ekvivalentlik bo'lsin. $a$ ning ekvivalentlik sinfi: $[a]_R=\\{s\\mid (a,s)\\in R\\}$.\n$b\\in[a]_R$ — sinfning vakili; istalgan element vakil bo'la oladi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 8 — $a=\\pm b$",
+          "label": "8 — $a=\\pm b$",
+          "appears_at_step": 1,
+          "text": "$[a]=\\{-a,a\\}$: \\ $[7]=\\{-7,7\\}$, \\ $[0]=\\{0\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 10 — $R_3$",
+          "label": "10 — $R_3$",
+          "appears_at_step": 1,
+          "text": "$[0111]_{R_3}=\\{011,0110,0111,01100,\\dots\\}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 9 — 4 modul bo'yicha",
+          "label": "9 — 4 modul bo'yicha",
+          "appears_at_step": 1,
+          "text": "$[0]=\\{\\dots,-8,-4,0,4,8,\\dots\\}$, \\ $[1]=\\{\\dots,-7,-3,1,5,9,\\dots\\}$,\n$[2]=\\{\\dots,-6,-2,2,6,10,\\dots\\}$, \\ $[3]=\\{\\dots,-5,-1,3,7,11,\\dots\\}$. Umuman: $[a]_m=\\{a+km\\mid k\\in\\mathbf Z\\}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ ekvivalentlik bo'lsin. $a$ ning ekvivalentlik sinfi: $[a]_R=\\{s\\mid (a,s)\\in R\\}$.\n$b\\in[a]_R$ — sinfning vakili; istalgan element vakil bo'la oladi.\n$[a]=\\{-a,a\\}$: \\ $[7]=\\{-7,7\\}$, \\ $[0]=\\{0\\}$.\n$[0111]_{R_3}=\\{011,0110,0111,01100,\\dots\\}$.\n$[0]=\\{\\dots,-8,-4,0,4,8,\\dots\\}$, \\ $[1]=\\{\\dots,-7,-3,1,5,9,\\dots\\}$,\n$[2]=\\{\\dots,-6,-2,2,6,10,\\dots\\}$, \\ $[3]=\\{\\dots,-5,-1,3,7,11,\\dots\\}$. Umuman: $[a]_m=\\{a+km\\mid k\\in\\mathbf Z\\}$.",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M14-S29",
+      "segment_id": "M14-SEG-18",
+      "image": "presentations/slides/M14-S29.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Sinflar kesishmaydi yoki ustma-ust tushadi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "$R$ ekvivalentlik bo'lsa, quyidagilar teng kuchli: (i) $aRb$; (ii) $[a]=[b]$; (iii) $[a]\\cap[b]\\ne\\varnothing$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikki sinf qisman kesisha olmaydi: bitta umumiy element ikkalasini birlashtiradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ ekvivalentlik bo'lsa, quyidagilar teng kuchli: (i) $aRb$; (ii) $[a]=[b]$; (iii) $[a]\\cap[b]\\ne\\varnothing$.\n(i)$\\Rightarrow$(ii): $c\\in[a]$: $bRa$ (sim.), $aRc$ $\\Rightarrow$ $bRc$ (tranz.) $\\Rightarrow$ $c\\in[b]$; teskarisi ham shunday.\n(ii)$\\Rightarrow$(iii): $a\\in[a]$ (ref.), demak $[a]\\cap[b]\\ni a$.\n(iii)$\\Rightarrow$(i): $c\\in[a]\\cap[b]$: $aRc$, $cRb$ $\\Rightarrow$ $aRb$.\nIkki sinf qisman kesisha olmaydi: bitta umumiy element ikkalasini birlashtiradi.\n[rasm]\nsirtmoqlar ko'rsatilmagan",
+      "video_frame": 30,
+      "student_frame": 25,
+      "id": "M14-S30",
+      "segment_id": "M14-SEG-19",
+      "image": "presentations/slides/M14-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'plamning bo'linishi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — BO'LINISH (PARTITION)",
+          "label": "— BO'LINISH (PARTITION)",
+          "appears_at_step": 1,
+          "text": "$S$ ning qism-to'plamlari $\\{A_i\\}$ bo'linish, agar:\n• $A_i\\ne\\varnothing$;\n• $A_i\\cap A_j=\\varnothing$ ($i\\ne j$);\n• $\\bigcup_i A_i=S$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 12",
+          "label": "12",
+          "appears_at_step": 1,
+          "text": "$S=\\{1,\\dots,6\\}$: \\ $\\{1,2,3\\},\\{4,5\\},\\{6\\}$ — bo'linish."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$S$ ning qism-to'plamlari $\\{A_i\\}$ bo'linish, agar:\n• $A_i\\ne\\varnothing$;\n• $A_i\\cap A_j=\\varnothing$ ($i\\ne j$);\n• $\\bigcup_i A_i=S$.\n$S=\\{1,\\dots,6\\}$: \\ $\\{1,2,3\\},\\{4,5\\},\\{6\\}$ — bo'linish.\n[rasm]",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M14-S31",
+      "segment_id": "M14-SEG-20",
+      "image": "presentations/slides/M14-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ekvivalentlik $\\longleftrightarrow$ bo'linish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "$R$ ekvivalentlik bo'lsa, uning sinflari $S$ ning bo'linishini hosil qiladi. Aksincha, har bir $\\{A_i\\}$ bo'linish uchun sinflari aynan $A_i$ bo'lgan ekvivalentlik munosabati mavjud."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 13",
+          "label": "13",
+          "appears_at_step": 1,
+          "text": "$\\{1,2,3\\},\\{4,5\\},\\{6\\}$ $\\Rightarrow$ $R$: $\\{1,2,3\\}^2$ dan 9 ta, $\\{4,5\\}^2$ dan 4 ta, $(6,6)$ — jami 14 juftlik."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 14",
+          "label": "14",
+          "appears_at_step": 1,
+          "text": "4 modul bo'yicha: $\\mathbf Z=[0]_4\\cup[1]_4\\cup[2]_4\\cup[3]_4$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL 15",
+          "label": "15",
+          "appears_at_step": 1,
+          "text": "$R_3$: 7 ta qisqa satr sinfi + 8 ta ($000,\\dots,111$) = 15 sinf."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$R$ ekvivalentlik bo'lsa, uning sinflari $S$ ning bo'linishini hosil qiladi. Aksincha, har bir $\\{A_i\\}$ bo'linish uchun sinflari aynan $A_i$ bo'lgan ekvivalentlik munosabati mavjud.\n$\\{1,2,3\\},\\{4,5\\},\\{6\\}$ $\\Rightarrow$ $R$: $\\{1,2,3\\}^2$ dan 9 ta, $\\{4,5\\}^2$ dan 4 ta, $(6,6)$ — jami 14 juftlik.\n4 modul bo'yicha: $\\mathbf Z=[0]_4\\cup[1]_4\\cup[2]_4\\cup[3]_4$.\n$R_3$: 7 ta qisqa satr sinfi + 8 ta ($000,\\dots,111$) = 15 sinf.",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M14-S32",
+      "segment_id": "M14-SEG-20",
+      "image": "presentations/slides/M14-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. Ekvivalentlik sinflari va bo'linishlar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 33,
+      "student_frame": null,
+      "id": "M14-S33",
+      "segment_id": "M14-SEG-21",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ekvivalentlik munosabatlari"
+      },
+      "overlays": 7,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 34,
+      "student_frame": null,
+      "id": "M14-S34",
+      "segment_id": "M14-SEG-21",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Xulosa",
+      "video_frame": 35,
+      "student_frame": 28,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nXulosa",
+      "id": "M14-S35",
+      "segment_id": "M14-SEG-22",
+      "image": "presentations/slides/M14-S35.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• munosabat $=$ $A\\times B$ ning qism-to'plami; $n$ elementda $2^{n^2}$ ta;\n• 4 xossa: refleksiv, simmetrik, antisimmetrik, tranzitiv;\n• kompozitsiya $S\\circ R$ va darajalar $R^n$;\n• $R$ tranzitiv $\\iff$ $R^n\\subseteq R$;\n• ekvivalentlik $=$ ref. $+$ sim. $+$ tranz.;\n• ekvivalentlik sinflari $\\longleftrightarrow$ bo'linishlar."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZU",
+          "label": "— KEYINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Graflar va daraxtlar: munosabatning yo'naltirilgan grafi umumiy graf tushunchasiga aylanadi."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'YLAB KO'RING",
+          "label": "— O'YLAB KO'RING",
+          "appears_at_step": 1,
+          "text": "Ijtimoiy tarmoqda „do'stning do'sti” munosabati qaysi xossalarga ega? U ekvivalentlikmi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• munosabat $=$ $A\\times B$ ning qism-to'plami; $n$ elementda $2^{n^2}$ ta;\n• 4 xossa: refleksiv, simmetrik, antisimmetrik, tranzitiv;\n• kompozitsiya $S\\circ R$ va darajalar $R^n$;\n• $R$ tranzitiv $\\iff$ $R^n\\subseteq R$;\n• ekvivalentlik $=$ ref. $+$ sim. $+$ tranz.;\n• ekvivalentlik sinflari $\\longleftrightarrow$ bo'linishlar.\nGraflar va daraxtlar: munosabatning yo'naltirilgan grafi umumiy graf tushunchasiga aylanadi.\nIjtimoiy tarmoqda „do'stning do'sti” munosabati qaysi xossalarga ega? U ekvivalentlikmi?",
+      "video_frame": 36,
+      "student_frame": 29,
+      "id": "M14-S36",
+      "segment_id": "M14-SEG-22",
+      "image": "presentations/slides/M14-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $\\{1,2,3,4\\}$ dagi $\\{(2,4),(4,2)\\}$ va $\\{(1,2),(2,3),(3,4)\\}$ xossalarini aniqlang.\n• Bo'sh to'plamdagi bo'sh munosabat ekvivalentlik ekanini ko'rsating.\n• 3 elementli to'plamda nechta antisimmetrik munosabat bor?\n• $R$ simmetrik $\\iff R=R^{-1}$ ni isbotlang.\nenumi4\n• $[4]_m$ ni $m=3$ va $m=8$ uchun yozing.\n• $\\{0,\\dots,5\\}$ ning $\\{0\\},\\{1,2\\},\\{3,4,5\\}$ bo'linishiga mos juftliklarni sanang.\n• 4 elementli to'plamda nechta ekvivalentlik munosabati bor?\n• $\\{(a,b),(a,c),(d,e)\\}$ ni o'z ichiga olgan eng kichik ekvivalentlikni toping ($\\{a,\\dots,e\\}$ da).",
+      "video_frame": 37,
+      "student_frame": 30,
+      "id": "M14-S37",
+      "segment_id": "M14-SEG-22",
+      "image": "presentations/slides/M14-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 38,
+      "student_frame": null,
+      "id": "M14-S38",
+      "segment_id": "M14-SEG-22",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M14-S07",
+      "box": "MISOL 3",
+      "lecture": "M14-L-EX-14.1-03",
+      "exists": true
+    },
+    {
+      "slide": "M14-S09",
+      "box": "MISOL 4",
+      "lecture": "M14-L-EX-14.1-04",
+      "exists": true
+    },
+    {
+      "slide": "M14-S09",
+      "box": "MISOL 6",
+      "lecture": "M14-L-EX-14.1-06",
+      "exists": true
+    },
+    {
+      "slide": "M14-S10",
+      "box": "MISOL 5",
+      "lecture": "M14-L-EX-14.1-05",
+      "exists": true
+    },
+    {
+      "slide": "M14-S11",
+      "box": "MISOL 16",
+      "lecture": "M14-L-EX-14.1-16",
+      "exists": true
+    },
+    {
+      "slide": "M14-S13",
+      "box": "MISOL 14",
+      "lecture": "M14-L-EX-14.1-14",
+      "exists": true
+    },
+    {
+      "slide": "M14-S18",
+      "box": "MISOL 17",
+      "lecture": "M14-L-EX-14.1-17",
+      "exists": true
+    },
+    {
+      "slide": "M14-S18",
+      "box": "MISOL 19",
+      "lecture": "M14-L-EX-14.1-19",
+      "exists": true
+    },
+    {
+      "slide": "M14-S19",
+      "box": "MISOL 20",
+      "lecture": "M14-L-EX-14.1-20",
+      "exists": true
+    },
+    {
+      "slide": "M14-S20",
+      "box": "MISOL 21",
+      "lecture": "M14-L-EX-14.1-21",
+      "exists": true
+    },
+    {
+      "slide": "M14-S20",
+      "box": "MISOL 22",
+      "lecture": "M14-L-EX-14.1-22",
+      "exists": true
+    },
+    {
+      "slide": "M14-S25",
+      "box": "MISOL 2",
+      "lecture": "M14-L-EX-14.2-02",
+      "exists": true
+    },
+    {
+      "slide": "M14-S25",
+      "box": "MISOL 4",
+      "lecture": "M14-L-EX-14.2-04",
+      "exists": true
+    },
+    {
+      "slide": "M14-S26",
+      "box": "MISOL 3",
+      "lecture": "M14-L-EX-14.2-03",
+      "exists": true
+    },
+    {
+      "slide": "M14-S27",
+      "box": "MISOL 5",
+      "lecture": "M14-L-EX-14.2-05",
+      "exists": true
+    },
+    {
+      "slide": "M14-S31",
+      "box": "MISOL 12",
+      "lecture": "M14-L-EX-14.2-12",
+      "exists": true
+    },
+    {
+      "slide": "M14-S32",
+      "box": "MISOL 13",
+      "lecture": "M14-L-EX-14.2-13",
+      "exists": true
+    },
+    {
+      "slide": "M14-S32",
+      "box": "MISOL 14",
+      "lecture": "M14-L-EX-14.2-14",
+      "exists": true
+    },
+    {
+      "slide": "M14-S32",
+      "box": "MISOL 15",
+      "lecture": "M14-L-EX-14.2-15",
+      "exists": true
+    }
+  ]
+}

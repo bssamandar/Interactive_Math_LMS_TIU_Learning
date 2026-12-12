@@ -1,0 +1,470 @@
+{
+  "id": "M14",
+  "slug": "munosabatlar-va-ekvivalentlik",
+  "week": 14,
+  "title": "Munosabatlar va ekvivalentlik munosabatlari",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "14.1",
+    "14.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M14-LO1",
+      "text": "A dan B ga binar munosabatni A × B ning qism to'plami sifatida ta'riflaydi, uni juftliklar, yo'naltirilgan graf, jadval va 0–1 matritsa ko'rinishida tasvirlaydi; funksiyani munosabatning xususiy holi sifatida tushuntiradi va n elementli to'plamdagi munosabatlar sonini (2^(n²)) topadi."
+    },
+    {
+      "id": "M14-LO2",
+      "text": "To'plamdagi munosabatning refleksiv, simmetrik, antisimmetrik va tranzitiv (shuningdek irrefleksiv, asimmetrik) ekanligini ta'rif bo'yicha, graf va matritsa orqali aniqlaydi, xossa bajarilmasa qarshi misol keltiradi va refleksiv munosabatlar sonini (2^(n(n−1))) sanaydi."
+    },
+    {
+      "id": "M14-LO3",
+      "text": "Munosabatlar ustida to'plam amallarini (∪, ∩, −, ⊕), teskari va to'ldiruvchi munosabatni, kompozitsiya S ∘ R va darajalar Rⁿ ni hisoblaydi; R tranzitiv ⇔ barcha n uchun Rⁿ ⊆ R (1-teorema) ni tushuntiradi."
+    },
+    {
+      "id": "M14-LO4",
+      "text": "Ekvivalentlik munosabatini (refleksiv + simmetrik + tranzitiv) taniydi va isbotlaydi: m modul bo'yicha taqqoslanish, a − b ∈ Z, satr uzunligi, dastlabki n belgi (Rₙ, C identifikatorlari); ekvivalentlik bo'lmagan munosabatlarda yetishmaydigan xossani ko'rsatadi."
+    },
+    {
+      "id": "M14-LO5",
+      "text": "Ekvivalentlik sinflarini [a]_R va m modul bo'yicha taqqoslash sinflarini topadi, sinflar o'zaro teng yoki kesishmasligini (2-teorema) tushuntiradi, to'plamning bo'linishini tekshiradi va bo'linish bilan ekvivalentlik munosabati o'rtasidagi moslikdan (3-teorema) foydalanadi."
+    }
+  ],
+  "concepts": {
+    "relations_motivation": "Munosabatlar nima uchun kerak: ma'lumotlar bazasi, tarmoqlar, kompilyator, klasterlash",
+    "binary_relation": "Binar munosabat — A × B ning qism to'plami; aRb yozuvi",
+    "relation_representation": "Munosabatni graf (o'qlar) va jadval ko'rinishida tasvirlash",
+    "functions_as_relations": "Funksiya grafigi — munosabat; munosabat — funksiyaning umumlashmasi",
+    "relation_on_set": "To'plamdagi munosabat — A × A ning qism to'plami",
+    "relation_count": "n elementli to'plamdagi munosabatlar soni 2^(n²)",
+    "reflexive": "Refleksiv munosabat: har bir a uchun (a, a) ∈ R",
+    "symmetric": "Simmetrik munosabat: (a, b) ∈ R ⇒ (b, a) ∈ R",
+    "antisymmetric": "Antisimmetrik munosabat: (a, b), (b, a) ∈ R ⇒ a = b",
+    "transitive": "Tranzitiv munosabat: (a, b), (b, c) ∈ R ⇒ (a, c) ∈ R",
+    "reflexive_count": "Refleksiv munosabatlar soni 2^(n(n−1))",
+    "matrix_properties": "Xossalarni jadval va 0–1 matritsadan aniqlash",
+    "irreflexive_asymmetric": "Irrefleksiv va asimmetrik munosabatlar",
+    "relation_set_ops": "Munosabatlar ustida ∪, ∩, −, ⊕ amallari",
+    "inverse_complement": "Teskari munosabat R⁻¹ va to'ldiruvchi munosabat R̄",
+    "relation_composition": "Munosabatlar kompozitsiyasi S ∘ R",
+    "relation_powers": "Munosabat darajalari Rⁿ (rekursiv ta'rif)",
+    "transitive_powers": "R tranzitiv ⇔ Rⁿ ⊆ R (1-teorema)",
+    "equivalence_relation": "Ekvivalentlik munosabati va ekvivalent elementlar a ∼ b",
+    "congruence_equivalence": "m modul bo'yicha taqqoslanish — ekvivalentlik munosabati",
+    "prefix_equivalence": "Satrlardagi Rₙ munosabati va C identifikatorlari",
+    "non_equivalence": "Ekvivalentlik bo'lmagan munosabatlar: „bo'linadi”, |x − y| < 1",
+    "equivalence_class": "Ekvivalentlik sinfi [a]_R va sinf vakili",
+    "classes_disjoint": "Sinflar teng yoki kesishmaydi (2-teorema)",
+    "partition": "To'plamning bo'linishi",
+    "partition_correspondence": "Ekvivalentlik munosabati ↔ bo'linish (3-teorema)"
+  },
+  "lessons": [
+    {
+      "id": "M14-ML-01",
+      "title": "Kirish: munosabatlar nima uchun kerak",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-02",
+      "title": "Binar munosabat va uning tasviri",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-03",
+      "title": "Funksiya — munosabat sifatida",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-04",
+      "title": "To'plamdagi munosabatlar va ularning soni",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-05",
+      "title": "Refleksivlik",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-06",
+      "title": "Simmetriklik va antisimmetriklik",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-07",
+      "title": "Tranzitivlik",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-08",
+      "title": "Xossalarni jadval va matritsadan o'qish",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-09",
+      "title": "V-1. Munosabat xossalari (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M14-ML-10",
+      "title": "Munosabatlar ustida to'plam amallari",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-11",
+      "title": "Munosabatlar kompozitsiyasi",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-12",
+      "title": "Darajalar va tranzitivlik",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-13",
+      "title": "V-2. Kompozitsiya va darajalar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M14-ML-14",
+      "title": "Ekvivalentlik munosabati",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-15",
+      "title": "m modul bo'yicha taqqoslanish",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-16",
+      "title": "Satrlarda Rₙ va C identifikatorlari",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-17",
+      "title": "Ekvivalentlik bo'lmagan munosabatlar",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-18",
+      "title": "Ekvivalentlik sinflari",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-19",
+      "title": "Sinflar kesishmaydi yoki ustma-ust tushadi",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-20",
+      "title": "Bo'linish va ekvivalentlik",
+      "video_only": false
+    },
+    {
+      "id": "M14-ML-21",
+      "title": "V-3. Ekvivalentlik sinflari va bo'linishlar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M14-ML-22",
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "R \\subseteq A \\times B,\\qquad aRb \\iff (a, b) \\in R,\\qquad a \\not R\\, b \\iff (a, b) \\notin R",
+        "label": "binar munosabat va uning yozuvi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "f: A \\to B \\;\\Rightarrow\\; \\{(a, f(a)) \\mid a \\in A\\} \\subseteq A \\times B",
+        "label": "funksiya grafigi — munosabat",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "|A| = n \\;\\Rightarrow\\; |A \\times A| = n^2,\\quad \\text{munosabatlar soni } 2^{n^2}",
+        "label": "n elementli to'plamdagi munosabatlar soni (6-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "R \\text{ refleksiv} \\iff \\forall a \\in A\\; (a, a) \\in R;\\qquad \\text{refleksiv munosabatlar soni } 2^{n(n-1)}",
+        "label": "refleksivlik (3-ta'rif, 16-misol)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\text{simmetrik: } (a, b) \\in R \\Rightarrow (b, a) \\in R;\\qquad \\text{antisimmetrik: } (a, b) \\in R \\wedge (b, a) \\in R \\Rightarrow a = b",
+        "label": "4-ta'rif",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\forall a \\forall b \\forall c\\; \\big((a, b) \\in R \\wedge (b, c) \\in R \\rightarrow (a, c) \\in R\\big)",
+        "label": "tranzitivlik (5-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\text{refleksiv: } m_{ii} = 1;\\quad \\text{simmetrik: } M_R = M_R^{T};\\quad \\text{antisimmetrik: } i \\ne j \\Rightarrow \\neg(m_{ij} = m_{ji} = 1)",
+        "label": "xossalar matritsada (S15)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\text{irrefleksiv: } \\forall a\\, (a, a) \\notin R;\\qquad \\text{asimmetrik: } (a, b) \\in R \\Rightarrow (b, a) \\notin R",
+        "label": "14.1.6 mashqlaridagi ta'riflar",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "R^{-1} = \\{(b, a) \\mid (a, b) \\in R\\},\\qquad \\overline{R} = \\{(a, b) \\mid (a, b) \\notin R\\}",
+        "label": "teskari va to'ldiruvchi munosabat (14.1.6 mashqlari)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "S \\circ R = \\{(a, c) \\mid \\exists b \\in B:\\; (a, b) \\in R,\\; (b, c) \\in S\\}",
+        "label": "kompozitsiya (6-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "R^1 = R,\\quad R^{n+1} = R^n \\circ R;\\qquad R \\text{ tranzitiv} \\iff R^n \\subseteq R \\;(n = 1, 2, 3, \\dots)",
+        "label": "darajalar (7-ta'rif) va 1-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\text{ekvivalentlik} = \\text{refleksiv} + \\text{simmetrik} + \\text{tranzitiv};\\qquad a \\sim b",
+        "label": "1- va 2-ta'rif",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "a \\equiv b \\pmod m \\iff m \\mid a - b;\\quad a - b = km,\\; b - c = lm \\Rightarrow a - c = (k + l)m",
+        "label": "3-misol: taqqoslanish — ekvivalentlik",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "s R_n t \\iff s = t \\;\\vee\\; \\big(|s|, |t| \\ge n \\text{ va dastlabki } n \\text{ belgi bir xil}\\big)",
+        "label": "5-misol",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "[a]_R = \\{s \\mid (a, s) \\in R\\},\\qquad [a]_m = \\{\\dots, a - 2m, a - m, a, a + m, a + 2m, \\dots\\}",
+        "label": "3-ta'rif va taqqoslash sinflari",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "aRb \\iff [a] = [b] \\iff [a] \\cap [b] \\ne \\varnothing",
+        "label": "2-teorema",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "A_i \\ne \\varnothing,\\quad A_i \\cap A_j = \\varnothing \\;(i \\ne j),\\quad \\bigcup_{i \\in I} A_i = S",
+        "label": "bo'linish ta'rifi",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      }
+    ],
+    "practice": [
+      "M14-ML-01-E2",
+      "M14-ML-02-E3",
+      "M14-ML-03-E3",
+      "M14-ML-04-E4",
+      "M14-ML-10-E3",
+      "M14-ML-11-E2",
+      "M14-ML-11-E3",
+      "M14-ML-12-E2",
+      "M14-ML-12-E3",
+      "M14-ML-14-E3",
+      "M14-ML-16-E3",
+      "M14-ML-20-E4",
+      "M14-ML-22-E1",
+      "M14-ML-22-E3"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M14-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "14-mavzu_Munosabatlar_va_ekvivalentlik_tahrirlangan.tex",
+      "present": true,
+      "bytes": 114340,
+      "sha256": "40ac0981da617d4a1b0e3e73288567d011d1ed59b8543cbd3fcc3327446c663a",
+      "stored": "restricted/sources/M14/14-mavzu_Munosabatlar_va_ekvivalentlik_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.tex",
+      "present": true,
+      "bytes": 56038,
+      "sha256": "e6ad03c7572fe39a1ea188535ae18cc422630ba32d3c8f85fd6d5ba26ca00f48",
+      "stored": "restricted/sources/M14/14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.pdf",
+      "present": true,
+      "bytes": 500785,
+      "sha256": "5d244da62983ac6337d6c59d443363d4be137319057569e647d8b81aa69a95d7",
+      "stored": "restricted/sources/M14/14-mavzu_Taqdimot_Munosabatlar_va_ekvivalentlik.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 22,
+    "lessons": 22,
+    "exercises": 68,
+    "exercise_levels": {
+      "identify": 20,
+      "apply": 30,
+      "solve": 10,
+      "error_analysis": 4,
+      "transfer": 4
+    },
+    "components": 5,
+    "glossary_terms": 23,
+    "slide_frames": 38
+  }
+}

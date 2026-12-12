@@ -122,8 +122,11 @@
     {
       "id": "M14",
       "week": 14,
-      "title": "14-mavzu",
-      "status": "in_preparation"
+      "title": "Munosabatlar va ekvivalentlik munosabatlari",
+      "status": "ready",
+      "lessons": 22,
+      "exercises": 68,
+      "qa": null
     },
     {
       "id": "M15",

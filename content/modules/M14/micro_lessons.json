@@ -1,0 +1,2226 @@
+{
+  "module": "M14",
+  "lessons": [
+    {
+      "id": "M14-ML-01",
+      "segment_id": "M14-SEG-01",
+      "order": 1,
+      "title": "Kirish: munosabatlar nima uchun kerak",
+      "video_only": false,
+      "objective": "Munosabat tushunchasi nima uchun kerakligini va bu mavzuda nimalar (munosabatlar xossalari, amallar, ekvivalentlik va bo'linishlar) o'rganilishini bilish.",
+      "learning_outcomes": [
+        "M14-LO1",
+        "M14-LO4"
+      ],
+      "concepts": [
+        "relations_motivation"
+      ],
+      "slide_range": [
+        "M14-S01",
+        "M14-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-CH14",
+              "origin": "lecture_verbatim",
+              "markdown": "**T**o’plamlar elementlari o’rtasidagi munosabatlar ko’plab vaziyatlarda uchraydi: biznes va uning telefon raqami, xodim va uning maoshi, butun son va uning bo’luvchisi, dastur va u foydalanadigan o’zgaruvchi. Ikki to’plam elementlari orasidagi bunday aloqalar **binar munosabat** — Dekart ko’paytmaning qism-to’plami yordamida ifodalanadi."
+            },
+            {
+              "ref": "M14-L-CH14",
+              "origin": "lecture_verbatim",
+              "markdown": "Mavzuning birinchi qismida binar munosabatlar, ularning grafik va jadval ko’rinishidagi tasviri, munosabatlarning asosiy xossalari — **refleksivlik, simmetriklik, antisimmetriklik va tranzitivlik**, munosabatlar ustidagi amallar, **kompozitsiya** va munosabat darajalari o’rganiladi. Ikkinchi qismda refleksiv, simmetrik va tranzitiv munosabatlar — **ekvivalentlik munosabatlari**, ekvivalentlik sinflari va ularning to’plamni **bo’linishlarga** ajratishi bilan tanishamiz. Masalan, $m$ modul bo’yicha taqqoslanish butun sonlarni $m$ ta sinfga ajratadi, C kompilyatori esa dastlabki 31 ta belgisi bir xil identifikatorlarni bitta obyekt deb hisoblaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": "presentations/slides/M14-S01.png"
+            },
+            {
+              "id": "M14-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M14-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": "presentations/slides/M14-S03.png"
+            },
+            {
+              "id": "M14-S04",
+              "title": "Nima uchun bu muhim?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": "presentations/slides/M14-S04.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-01-E1",
+            "M14-ML-01-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Munosabat — ikki (yoki bitta) to'plam elementlari orasidagi bog'lanishlar ro'yxati: tartiblangan juftliklar to'plami. Mavzuda munosabatlarning tasviri va xossalari (refleksivlik, simmetriklik, antisimmetriklik, tranzitivlik), amallar (kompozitsiya, darajalar), ekvivalentlik munosabatlari, sinflar va bo'linishlar o'rganiladi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "S03 (reja) va S04 (ma'lumotlar bazasi, ijtimoiy tarmoq, kompilyator, klasterlash; ikki savol) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M14-ML-02",
+      "segment_id": "M14-SEG-02",
+      "order": 2,
+      "title": "Binar munosabat va uning tasviri",
+      "video_only": false,
+      "objective": "Binar munosabatni A × B ning qism to'plami sifatida ta'riflash, aRb yozuvidan foydalanish va munosabatni graf hamda jadval ko'rinishida tasvirlash.",
+      "learning_outcomes": [
+        "M14-LO1"
+      ],
+      "concepts": [
+        "binary_relation",
+        "relation_representation"
+      ],
+      "slide_range": [
+        "M14-S05",
+        "M14-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikki to’plam elementlari o’rtasidagi munosabatni ifodalashning eng to’g’ridan-to’g’ri yo’li bu ikkita bog’langan elementlardan tashkil topgan tartiblangan juftliklardan foydalanishdir. Shu sababli, tartiblangan juftliklar to’plamlari binar munosabatlar deb ataladi. Ushbu bo’limda biz binar munosabatlarni tasvirlash uchun ishlatiladigan asosiy terminologiyani kiritamiz. Keyingi mavzularda biz munosabatlardan aloqa tarmoqlari, loyihalarni rejalashtirish va umumiy xususiyatlarga ega to’plamlardagi elementlarni aniqlash kabi muammolarni hal qilishda foydalanamiz."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> $A$ va $B$ to’plamlar bo’lsin. $A$ dan $B$ ga bo’lgan **binar munosabat** $A \\times B$ ning qism to’plamidir.\n>"
+            },
+            {
+              "ref": "M14-L-14.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Boshqacha qilib aytganda, $A$ dan $B$ ga bo’lgan binar munosabat tartiblangan juftliklarning $R$ to’plami bo’lib, bu yerda har bir tartiblangan juftlikning birinchi elementi $A$ dan, ikkinchi elementi esa $B$ dan olinadi. Biz $(a,b) \\in R$ ekanligini ifodalash uchun $aRb$ belgilashidan va $(a,b) \\notin R$ ekanligini ifodalash uchun $a \\not{R} b$ belgilashidan foydalanamiz. Bundan tashqari, qachonki $(a,b)$ juftlik $R$ ga tegishli bo’lsa, $a$ element $R$ orqali $b$ ga bog’langan deyiladi."
+            },
+            {
+              "ref": "M14-L-14.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Binar munosabatlar ikkita to’plam elementlari o’rtasidagi aloqalarni ifodalaydi. Biz ushbu bobning keyingi qismlarida ikkitadan ortiq to’plam elementlari o’rtasidagi munosabatlarni ifodalovchi $n$-ar (n-ary) munosabatlarni kiritamiz. Chalkashlik xavfi bo’lmaganda biz ,,binar” so’zini tushirib qoldiramiz."
+            },
+            {
+              "ref": "M14-L-EX-14.1-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\n$A$ sizning maktabingizdagi talabalar to’plami, $B$ esa kurslar to’plami bo’lsin. $R$ munosabati $a$ talaba $b$ kursga yozilgan $(a,b)$ juftliklardan iborat bo’lsin. Masalan, agar Jeyson Gudfrend (Jason Goodfriend) va Debora Sherman (Deborah Sherman) CS518 kursiga yozilgan bo’lsa, u holda (Jeyson Gudfrend, CS518) va (Debora Sherman, CS518) juftliklari $R$ ga tegishli bo’ladi. Agar Jeyson Gudfrend CS510 kursiga ham yozilgan bo’lsa, unda (Jeyson Gudfrend, CS510) juftligi ham $R$ da bo’ladi. Biroq, agar Debora Sherman CS510 kursiga yozilmagan bo’lsa, (Debora Sherman, CS510) juftligi $R$ ga tegishli bo’lmaydi.\n\nE’tibor bering, agar talaba hozirda hech qanday kursga yozilmagan bo’lsa, $R$ munosabatida bu talaba birinchi element sifatida ishtirok etadigan hech qanday juftlik bo’lmaydi. Xuddi shunday, agar biror kurs hozirda taklif etilmayotgan bo’lsa, $R$ munosabatida ushbu kurs ikkinchi element bo’lgan hech qanday juftlik bo’lmaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S05",
+              "title": "1-QISM. Munosabatlar va ularning xossalari",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": "presentations/slides/M14-S05.png"
+            },
+            {
+              "id": "M14-S06",
+              "title": "Binar munosabat",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": "presentations/slides/M14-S06.png"
+            },
+            {
+              "id": "M14-S07",
+              "title": "Munosabatni tasvirlash: graf va jadval",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": "presentations/slides/M14-S07.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "R \\subseteq A \\times B,\\qquad aRb \\iff (a, b) \\in R,\\qquad a \\not R\\, b \\iff (a, b) \\notin R",
+              "label": "binar munosabat va uning yozuvi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\n$A = \\{0, 1, 2\\}$ va $B = \\{a, b\\}$ bo’lsin. U holda $\\{(0, a), (0, b), (1, a), (2, b)\\}$ to’plami $A$ dan $B$ ga bo’lgan munosabatdir. Bu shuni anglatadiki, masalan, $0Ra$, ammo $1 \\not{R} b$.\n\nMunosabatlarni 14.1.1-rasmda ko’rsatilganidek, tartiblangan juftliklarni ifodalash uchun o’qlardan foydalanib grafik ko’rinishda tasvirlash mumkin. Ushbu munosabatni ifodalashning yana bir usuli jadvaldan foydalanishdir, bu ham 14.1.1-rasmda bajarilgan. Munosabatlarni matritsa va yo’naltirilgan graf yordamida tasvirlash usullari keyingi mavzularda batafsil o’rganiladi.",
+          "slides": [
+            "M14-S07"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-02-E1",
+            "M14-ML-02-E2",
+            "M14-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A$ dan $B$ ga binar munosabat — $A \\times B$ ning istalgan qism to'plami; $(a, b) \\in R$ bo'lsa $aRb$ deb yoziladi. Munosabatni juftliklar ro'yxati, o'qli graf yoki jadval (×) bilan tasvirlash mumkin. $m$ va $n$ elementli to'plamlar orasida $2^{mn}$ ta munosabat bor."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "S06 dagi „talaba — kurs” misoli ma'ruzaning 1-misoli, S07 dagi graf va jadval — 3-misol va 14.1.1-rasm bilan bir xil."
+    },
+    {
+      "id": "M14-ML-03",
+      "segment_id": "M14-SEG-03",
+      "order": 3,
+      "title": "Funksiya — munosabat sifatida",
+      "video_only": false,
+      "objective": "Funksiya grafigi munosabat ekanini va munosabat funksiyaning umumlashmasi ekanini tushunish.",
+      "learning_outcomes": [
+        "M14-LO1"
+      ],
+      "concepts": [
+        "functions_as_relations"
+      ],
+      "slide_range": [
+        "M14-S08",
+        "M14-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Eslatib o’tamiz, $A$ to’plamdan $B$ to’plamga bo’lgan $f$ funksiya $A$ ning har bir elementiga $B$ ning aynan bitta elementini mos qo’yadi. $f$ ning grafigi $b = f(a)$ shartni qanoatlantiruvchi $(a, b)$ tartiblangan juftliklar to’plamidir. $f$ ning grafigi $A \\times B$ ning qism to’plami bo’lganligi sababli, u $A$ dan $B$ ga bo’lgan munosabatdir. Bundan tashqari, funksiya grafigi shunday xususiyatga egaki, $A$ ning har bir elementi grafikning faqatgina bitta tartiblangan juftligida birinchi element bo’lib keladi."
+            },
+            {
+              "ref": "M14-L-14.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Aksincha, agar $R$ munosabat $A$ dan $B$ ga bo’lgan shunday munosabat bo’lsaki, $A$ dagi har bir element $R$ dagi faqat bitta tartiblangan juftlikning birinchi elementi bo’lsa, u holda grafi $R$ bo’lgan funksiyani aniqlash mumkin. Buni $A$ ning $a$ elementiga $(a, b) \\in R$ shartni qanoatlantiruvchi yagona $b \\in B$ elementni mos qo’yish orqali amalga oshirish mumkin. (E’tibor bering, 2-misoldagi $R$ munosabati funksiyaning grafigi emas, chunki Middltaun (Middletown) $R$ dagi tartiblangan juftlikning birinchi elementi sifatida bir necha marta uchraydi.)"
+            },
+            {
+              "ref": "M14-L-14.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Munosabatdan $A$ va $B$ to’plamlar elementlari o’rtasidagi ,,birdan-ko’pga” (one-to-many) aloqani ifodalash uchun foydalanish mumkin (2-misoldagi kabi), bu yerda $A$ ning bitta elementi $B$ ning bir nechta elementiga bog’langan bo’lishi mumkin. Funksiya esa shunday munosabatni ifodalaydiki, bunda $B$ ning aynan bitta elementi $A$ ning har bir elementiga bog’langan bo’ladi."
+            },
+            {
+              "ref": "M14-L-14.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Munosabatlar funksiya grafiklarining umumlashtirilishi bo’lib; ulardan to’plamlar o’rtasidagi munosabatlarning ancha kengroq sinfini ifodalash uchun foydalanish mumkin. (Eslatib o’tamiz, $A$ dan $B$ ga bo’lgan $f$ funksiya grafigi barcha $a \\in A$ uchun $(a, f(a))$ tartiblangan juftliklar to’plamidir.)"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S08",
+              "title": "Funksiya — munosabat sifatida",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": "presentations/slides/M14-S08.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "f: A \\to B \\;\\Rightarrow\\; \\{(a, f(a)) \\mid a \\in A\\} \\subseteq A \\times B",
+              "label": "funksiya grafigi — munosabat",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-03-E1",
+            "M14-ML-03-E2",
+            "M14-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$f: A \\to B$ funksiya grafigi — $A$ ning har bir elementi aynan bitta juftlikda birinchi bo'lgan munosabat. Aksincha, munosabatda element bir nechta element bilan bog'lanishi yoki umuman bog'lanmasligi mumkin, shuning uchun munosabatlar funksiyalarning umumlashmasi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-04"
+        }
+      ],
+      "notes_for_reviewers": "S08 dagi „Middltaun” misoli ma'ruzaning 2-misoliga mos (bir shahar nomi bir necha shtatda)."
+    },
+    {
+      "id": "M14-ML-04",
+      "segment_id": "M14-SEG-04",
+      "order": 4,
+      "title": "To'plamdagi munosabatlar va ularning soni",
+      "video_only": false,
+      "objective": "To'plamdagi munosabatni (A × A ning qism to'plami) yozish va n elementli to'plamdagi munosabatlar sonini topish.",
+      "learning_outcomes": [
+        "M14-LO1"
+      ],
+      "concepts": [
+        "relation_on_set",
+        "relation_count"
+      ],
+      "slide_range": [
+        "M14-S09",
+        "M14-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "$A$ to’plamdan o’ziga bo’lgan munosabatlar alohida qiziqish uyg’otadi."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> $A$ to’plamdagi munosabat bu $A$ dan $A$ ga bo’lgan munosabatdir. Boshqacha aytganda, $A$ to’plamdagi munosabat $A \\times A$ ning qism to’plamidir.\n>"
+            },
+            {
+              "ref": "M14-L-EX-14.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\n$A = \\{1, 2, 3, 4\\}$ to’plami bo’lsin. $R = \\{(a, b) \\mid a \\text{ soni } b \\text{ sonini bo'ladi}\\}$ munosabatida qaysi tartiblangan juftliklar mavjud?\n\n***Yechim:*** $(a, b)$ juftligi $R$ ga tegishli bo’lishi uchun $a$ va $b$ 4 dan oshmaydigan musbat butun sonlar bo’lib, $a$ soni $b$ ni bo’lishi kerak. Demak, biz quyidagilarni ko’ramiz: $$R = \\{(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (4, 4)\\}.$$ Ushbu munosabatdagi juftliklar grafik va jadval ko’rinishida 14.1.2-rasmda tasvirlangan."
+            },
+            {
+              "ref": "M14-L-14.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Keyingi, 5-misolda butun sonlar to’plamidagi munosabatlarning ba’zi namunalari keltiriladi."
+            },
+            {
+              "ref": "M14-L-EX-14.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\nButun sonlar to’plamidagi quyidagi munosabatlarni ko’rib chiqing: $$\\begin{aligned}\n    R_1 &= \\{(a, b) \\mid a \\le b\\}, \\\\\n    R_2 &= \\{(a, b) \\mid a > b\\}, \\\\\n    R_3 &= \\{(a, b) \\mid a = b \\text{ yoki } a = -b\\}, \\\\\n    R_4 &= \\{(a, b) \\mid a = b\\}, \\\\\n    R_5 &= \\{(a, b) \\mid a = b + 1\\}, \\\\\n    R_6 &= \\{(a, b) \\mid a + b \\le 3\\}.\n\\end{aligned}$$ Ushbu munosabatlarning qaysilari $(1, 1), (1, 2), (2, 1), (1, -1)$ va $(2, 2)$ juftliklarining har birini o’z ichiga oladi?\n\n*Eslatma: 1-4 misollardagi munosabatlardan farqli o’laroq, bular cheksiz to’plamdagi munosabatlardir.*\n\n***Yechim:*** $(1, 1)$ juftligi $R_1, R_3, R_4$ va $R_6$ ga tegishli; $(1, 2)$ juftligi $R_1$ va $R_6$ ga tegishli; $(2, 1)$ juftligi $R_2, R_5$ va $R_6$ ga tegishli; $(1, -1)$ juftligi $R_2, R_3$ va $R_6$ ga tegishli; va nihoyat, $(2, 2)$ juftligi $R_1, R_3$ va $R_4$ ga tegishli."
+            },
+            {
+              "ref": "M14-L-14.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Chekli to’plamdagi munosabatlar sonini aniqlash qiyin emas, chunki $A$ to’plamdagi munosabat shunchaki $A \\times A$ ning qism to’plamidir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S09",
+              "title": "To'plamdagi munosabat",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": "presentations/slides/M14-S09.png"
+            },
+            {
+              "id": "M14-S10",
+              "title": "Butun sonlardagi munosabatlar",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": "presentations/slides/M14-S10.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "|A| = n \\;\\Rightarrow\\; |A \\times A| = n^2,\\quad \\text{munosabatlar soni } 2^{n^2}",
+              "label": "n elementli to'plamdagi munosabatlar soni (6-misol)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\n$n$ ta elementdan iborat to’plamda nechta munosabat mavjud?\n\n***Yechim:*** $A$ to’plamdagi munosabat $A \\times A$ ning qism to’plamidir. $A$ to’plam $n$ ta elementga ega bo’lganda $A \\times A$ to’plami $n^2$ ta elementga ega bo’lganligi hamda $m$ ta elementli to’plamning $2^m$ ta qism to’plami mavjudligi sababli, $A \\times A$ ning $2^{n^2}$ ta qism to’plami mavjud. Demak, $n$ ta elementdan iborat to’plamda $2^{n^2}$ ta munosabat mavjud. Masalan, $\\{a, b, c\\}$ to’plamida $2^{3^2} = 2^9 = 512$ ta munosabat bor.",
+          "slides": [
+            "M14-S09"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-04-E1",
+            "M14-ML-04-E2",
+            "M14-ML-04-E3",
+            "M14-ML-04-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A$ to'plamdagi munosabat — $A \\times A$ ning qism to'plami. Uni juftliklar, o'qli graf (sirtmoqlar bilan) yoki jadval bilan tasvirlash mumkin. Munosabat cheksiz to'plamda ham berilishi mumkin ($a \\le b$, $a = b + 1$ …). $n$ elementli to'plamda $2^{n^2}$ ta munosabat bor."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-05"
+        }
+      ],
+      "notes_for_reviewers": "S09 dagi bo'linuvchanlik munosabati ma'ruzaning 4-misoli, S10 dagi jadval — 5-misol bilan bir xil."
+    },
+    {
+      "id": "M14-ML-05",
+      "segment_id": "M14-SEG-05",
+      "order": 5,
+      "title": "Refleksivlik",
+      "video_only": false,
+      "objective": "Refleksiv munosabatni ta'riflash va aniqlash, refleksiv emasligini qarshi misol bilan ko'rsatish va refleksiv munosabatlar sonini topish.",
+      "learning_outcomes": [
+        "M14-LO2"
+      ],
+      "concepts": [
+        "reflexive",
+        "reflexive_count"
+      ],
+      "slide_range": [
+        "M14-S11",
+        "M14-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "To’plamdagi munosabatlarni tasniflash uchun bir nechta xususiyatlardan foydalaniladi. Biz bu yerda ularning eng muhimlarini kiritamiz."
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zi munosabatlarda element doimo o’zi bilan bog’langan bo’ladi. Masalan, $R$ barcha insonlar to’plamidagi munosabat bo’lib, xuddi bir xil ona va otaga ega bo’lgan $(x, y)$ juftliklaridan iborat bo’lsin. U holda har bir $x$ inson uchun $xRx$ o’rinli bo’ladi."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> Agar har bir $a \\in A$ elementi uchun $(a, a) \\in R$ bo’lsa, $A$ to’plamdagi $R$ munosabati **refleksiv** (qaytuvchi) deb ataladi.\n>"
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Eslatma:* Kvantorlardan foydalanib ko’rishimiz mumkinki, agar muloqot olami $A$ dagi barcha elementlar to’plami bo’lganda $\\forall a ((a, a) \\in R)$ bo’lsa, $A$ to’plamdagi $R$ munosabati refleksiv bo’ladi."
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ko’ramizki, agar $A$ ning har bir elementi o’ziga bog’langan bo’lsa, u holda $A$ dagi munosabat refleksiv hisoblanadi. 7-9 misollar refleksiv munosabat tushunchasini yoritib beradi."
+            },
+            {
+              "ref": "M14-L-EX-14.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\n$\\{1, 2, 3, 4\\}$ to’plamidagi quyidagi munosabatlarni ko’rib chiqing: $$\\begin{aligned}\n    R_1 &= \\{(1, 1), (1, 2), (2, 1), (2, 2), (3, 4), (4, 1), (4, 4)\\}, \\\\\n    R_2 &= \\{(1, 1), (1, 2), (2, 1)\\}, \\\\\n    R_3 &= \\{(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)\\}, \\\\\n    R_4 &= \\{(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)\\}, \\\\\n    R_5 &= \\{(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4), \\\\\n        &\\qquad (3, 3), (3, 4), (4, 4)\\}, \\\\\n    R_6 &= \\{(3, 4)\\}.\n\\end{aligned}$$ Ushbu munosabatlarning qaysilari refleksiv?\n\n***Yechim:*** $R_3$ va $R_5$ munosabatlari refleksiv, chunki ularning ikkalasi ham $(a, a)$ shaklidagi barcha juftliklarni, ya’ni $(1, 1), (2, 2), (3, 3)$ va $(4, 4)$ larni o’z ichiga oladi. Boshqa munosabatlar refleksiv emas, chunki ular ushbu barcha tartiblangan juftliklarga ega emas. Xususan, $R_1, R_2, R_4$ va $R_6$ refleksiv emas, chunki $(3, 3)$ bu munosabatlarning birortasiga ham tegishli emas."
+            },
+            {
+              "ref": "M14-L-EX-14.1-08",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 8**\n\n5-misoldagi qaysi munosabatlar refleksiv?\n\n***Yechim:*** 5-misoldagi refleksiv munosabatlar $R_1$ (chunki har bir $a$ butun son uchun $a \\le a$), $R_3$ va $R_4$ dir. Ushbu misoldagi boshqa har bir munosabat uchun munosabatga tegishli bo’lmagan $(a, a)$ shaklidagi juftlikni topish oson. (Buni tekshirish o’quvchiga mashq sifatida qoldiriladi.)"
+            },
+            {
+              "ref": "M14-L-EX-14.1-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\nMusbat butun sonlar to’plamidagi ,,bo’linadi” (divides) munosabati refleksivmi?\n\n***Yechim:*** Har doim $a$ musbat butun son bo’lganda $a \\mid a$ bo’lganligi sababli, ,,bo’linadi” munosabati refleksivdir. (E’tibor bering, agar biz musbat butun sonlar to’plamini barcha butun sonlar to’plami bilan almashtirsak, munosabat refleksiv bo’lmay qoladi, chunki ta’rifga ko’ra $0$ soni $0$ ni bo’lmaydi.)"
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Aniq belgilangan xususiyatlarga ega bo’lgan munosabatlar sonini aniqlash uchun biz hisoblash (sanoq) usullaridan foydalanishimiz mumkin. Muayyan xususiyatga ega bo’lgan munosabatlar sonini hisoblash ushbu xususiyat $n$ ta elementga ega to’plamdagi barcha munosabatlar to’plamida qanchalik keng tarqalganligi haqida ma’lumot beradi."
+            },
+            {
+              "ref": "M14-L-EX-14.1-16",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 16**\n\n$n$ ta elementdan iborat to’plamda nechta refleksiv munosabat mavjud?\n\n***Yechim:*** $A$ to’plamdagi $R$ munosabat $A \\times A$ ning qism to’plamidir. Binobarin, munosabat $A \\times A$ dagi barcha $n^2$ ta tartiblangan juftliklardan qaysilari $R$ ga tegishli ekanligini ko’rsatish orqali aniqlanadi. Biroq, agar $R$ refleksiv bo’lsa, $a \\in A$ bo’lgandagi har bir $n$ ta $(a, a)$ tartiblangan juftliklar $R$ tarkibida bo’lishi majburiydir. $a \\ne b$ bo’lgan holatdagi qolgan $n(n-1)$ ta $(a, b)$ tartiblangan juftliklarning har biri $R$ ga tegishli bo’lishi ham, bo’lmasligi ham mumkin. Demak, ko’paytirish qoidasiga ko’ra (hisoblash qoidasi) aynan $2^{n(n-1)}$ ta refleksiv munosabatlar mavjud [bu $a \\ne b$ bo’lganda, har bir $(a, b)$ element $R$ ga tegishli yoki yo’qligini tanlash usullari sonidir]."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S11",
+              "title": "Refleksivlik",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": "presentations/slides/M14-S11.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "R \\text{ refleksiv} \\iff \\forall a \\in A\\; (a, a) \\in R;\\qquad \\text{refleksiv munosabatlar soni } 2^{n(n-1)}",
+              "label": "refleksivlik (3-ta'rif, 16-misol)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-05-E1",
+            "M14-ML-05-E2",
+            "M14-ML-05-E3",
+            "M14-ML-05-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$R$ refleksiv — har bir $a \\in A$ uchun $(a, a) \\in R$: grafda har bir uchda sirtmoq, matritsada bosh diagonal to'liq 1. Bitta yetishmaydigan $(a, a)$ — qarshi misol. $n$ elementli to'plamda $2^{n(n-1)}$ ta refleksiv munosabat bor."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-06"
+        }
+      ],
+      "notes_for_reviewers": "S11 dagi misollar ma'ruzaning 7–9- va 16-misollari bilan bir xil."
+    },
+    {
+      "id": "M14-ML-06",
+      "segment_id": "M14-SEG-06",
+      "order": 6,
+      "title": "Simmetriklik va antisimmetriklik",
+      "video_only": false,
+      "objective": "Simmetrik va antisimmetrik munosabatlarni ta'riflash, ularni ajratish va „antisimmetrik” bilan „simmetrik emas” farqini tushunish.",
+      "learning_outcomes": [
+        "M14-LO2"
+      ],
+      "concepts": [
+        "symmetric",
+        "antisymmetric"
+      ],
+      "slide_range": [
+        "M14-S12",
+        "M14-S12"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zi munosabatlarda bir element ikkinchisiga shunday bog’lanadiki, faqat va faqat ikkinchi element ham birinchi elementga bog’langan bo’lsagina. Sizning maktabingizda o’qiydigan va kamida bitta umumiy darsga ega bo’lgan talabalar $(x, y)$ juftliklaridan iborat munosabat ushbu xususiyatga ega. Boshqa munosabatlar shunday xususiyatga egaki, agar bir element ikkinchisiga bog’langan bo’lsa, unda ikkinchi element birinchisiga bog’lanmagan bo’ladi. Sizning maktabingizdagi $x$ va $y$ talabalardan iborat bo’lib, $x$ ning o’rtacha bali (GPA) $y$ nikidan yuqori bo’lgan $(x, y)$ juftliklari munosabati shu xususiyatni o’zida aks ettiradi."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 4.**\n>\n> Agar barcha $a, b \\in A$ uchun qachonki $(a, b) \\in R$ bo’lganda doimo $(b, a) \\in R$ o’rinli bo’lsa, $A$ to’plamdagi $R$ munosabati **simmetrik** deyiladi. Barcha $a, b \\in A$ uchun agar $(a, b) \\in R$ va $(b, a) \\in R$ ekanligidan doim $a = b$ kelib chiqsa, $A$ to’plamdagi $R$ munosabati **antisimmetrik** deyiladi.\n>"
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Eslatma:* Kvantorlar orqali ko’rishimiz mumkinki, $A$ to’plamdagi $R$ munosabati simmetrik bo’ladi agar $\\forall a \\forall b ((a, b) \\in R \\rightarrow (b, a) \\in R)$ o’rinli bo’lsa. Xuddi shunday, $A$ to’plamdagi $R$ munosabati antisimmetrik bo’ladi agar $\\forall a \\forall b (((a, b) \\in R \\wedge (b, a) \\in R) \\rightarrow (a = b))$ o’rinli bo’lsa."
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Boshqacha aytganda, munosabat faqat va faqat $a$ ning $b$ ga bog’langanligi doimo $b$ ning $a$ ga bog’langanligini taqozo etsagina simmetrik bo’ladi. Masalan, ,,tenglik” munosabati simmetrikdir, chunki $a = b$ faqat va faqat $b = a$ bo’lganda o’rinli bo’ladi."
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Munosabat antisimmetrik bo’ladi faqat va faqat $a \\ne b$ bo’lgan har qanday farqli $a$ va $b$ elementlari uchun ikkalasi ham bir-biriga qarama-qarshi tartibda bog’langan holat mavjud bo’lmasagina. Ya’ni, ham $a$ ni $b$ ga, ham $b$ ni $a$ ga bog’lashning yagona yo’li bu $a$ va $b$ larning aynan bitta element bo’lishidir. Masalan, ,,kichik yoki teng” munosabati antisimmetrikdir. Buni ko’rish uchun, $a \\le b$ va $b \\le a$ shartlardan $a = b$ kelib chiqishiga e’tibor bering. *Simmetrik* va *antisimmetrik* atamalari bir-biriga qarama-qarshi (ziddiyatli) ma’noda ishlatilmaydi, chunki munosabat bu ikkala xususiyatga bir vaqtda ega bo’lishi yoki ikkalasi ham unda bo’lmasligi mumkin (10-mashqqa qarang). Munosabat bir vaqtning o’zida ham simmetrik, ham antisimmetrik bo’lolmaydi agar unda $a \\ne b$ bo’lgan ba’zi $(a, b)$ juftliklar mavjud bo’lsa."
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Eslatma:* $n$ ta elementga ega to’plamdagi mavjud $2^{n^2}$ ta munosabatning nisbatan oz qismi simmetrik yoki antisimmetrik bo’lishiga qaramay (buni hisoblash usullari orqali isbotlash mumkin), ko’plab muhim munosabatlar ushbu xususiyatlarning biriga ega bo’ladi. (49-mashqqa qarang.)"
+            },
+            {
+              "ref": "M14-L-EX-14.1-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\n7-misoldagi qaysi munosabatlar simmetrik va qaysilari antisimmetrik?\n\n***Yechim:*** $R_2$ va $R_3$ munosabatlari simmetrikdir, chunki har bir holatda $(a, b)$ qachon munosabatga tegishli bo’lsa, $(b, a)$ ham tegishli bo’ladi. $R_2$ uchun tekshirish kerak bo’lgan yagona narsa bu ikkala $(2, 1)$ va $(1, 2)$ munosabatda ekanligidir. $R_3$ uchun ham $(1, 2)$ va $(2, 1)$ munosabatga tegishli ekanligini, hamda $(1, 4)$ va $(4, 1)$ ham tegishli ekanligini tekshirish kerak. Qolgan munosabatlarning hech biri simmetrik emasligini o’quvchi mustaqil tekshirib ko’rishi lozim. Buning uchun munosabatda mavjud bo’lgan, lekin $(b, a)$ si mavjud bo’lmagan qandaydir $(a, b)$ juftlikni topish kerak.\n\n$R_4, R_5$ va $R_6$ munosabatlarning barchasi antisimmetrikdir. Ushbu munosabatlarning har birida $(a, b)$ va $(b, a)$ larning ikkalasi ham munosabatga tegishli bo’ladigan $a \\ne b$ shartni qanoatlantiruvchi hecham a va b elementlari juftligi yo’q. Qolgan munosabatlarning hech biri antisimmetrik emasligini o’quvchi tekshirib ko’rishi kerak. Bunga $a \\ne b$ bo’lgan holatda $(a, b)$ va $(b, a)$ ning ikkalasi ham munosabatga tegishli bo’ladigan $(a, b)$ juftlikni topish orqali erishiladi."
+            },
+            {
+              "ref": "M14-L-EX-14.1-11",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 11**\n\n5-misoldagi qaysi munosabatlar simmetrik va qaysilari antisimmetrik?\n\n***Yechim:*** $R_3, R_4$ va $R_6$ munosabatlari simmetrik. $R_3$ simmetrik, chunki agar $a = b$ yoki $a = -b$ bo’lsa, u holda $b = a$ yoki $b = -a$ o’rinli bo’ladi. $R_4$ simmetrik, chunki $a = b$ ekanligidan $b = a$ ekanligi kelib chiqadi. $R_6$ simmetrik, chunki $a + b \\le 3$ ekanligidan $b + a \\le 3$ kelib chiqadi. o’quvchi boshqa munosabatlarning hech biri simmetrik emasligini tekshirib ko’rishi lozim.\n\n$R_1, R_2, R_4$ va $R_5$ munosabatlari antisimmetrik. $R_1$ antisimmetrik, chunki $a \\le b$ va $b \\le a$ tengsizliklaridan $a = b$ ekanligi kelib chiqadi. $R_2$ antisimmetrik, chunki bir vaqtning o’zida $a > b$ va $b > a$ bo’lishi mumkin emas. $R_4$ antisimmetrik, chunki ikki element faqat va faqat o’zaro teng bo’lsagina $R_4$ orqali bir-biriga bog’lanadi. $R_5$ antisimmetrik, chunki bir vaqtning o’zida $a = b + 1$ va $b = a + 1$ bo’lishi mumkin emas. Qolgan munosabatlarning hech biri antisimmetrik emasligini tekshirib ko’rishingiz mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S12",
+              "title": "Simmetriklik va antisimmetriklik",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": "presentations/slides/M14-S12.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{simmetrik: } (a, b) \\in R \\Rightarrow (b, a) \\in R;\\qquad \\text{antisimmetrik: } (a, b) \\in R \\wedge (b, a) \\in R \\Rightarrow a = b",
+              "label": "4-ta'rif",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-12",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 12**\n\nMusbat butun sonlar to’plamidagi ,,bo’linadi” munosabati simmetrikmi? U antisimmetrikmi?\n\n***Yechim:*** Bu munosabat simmetrik emas, chunki $1 \\mid 2$, lekin $2$ soni $1$ ni bo’lmaydi. Biroq, u antisimmetrikdir. Buni ko’rish uchun, agar $a$ va $b$ musbat butun sonlar bo’lib $a \\mid b$ va $b \\mid a$ bo’lsa, u holda $a = b$ bo’lishiga e’tibor qarating (buni tekshirish o’quvchiga mashq sifatida qoldiriladi).",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-06-E1",
+            "M14-ML-06-E2",
+            "M14-ML-06-E3",
+            "M14-ML-06-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Simmetrik: $(a, b) \\in R$ dan $(b, a) \\in R$ (matritsa diagonalga nisbatan simmetrik). Antisimmetrik: turli $a \\ne b$ uchun $(a, b)$ va $(b, a)$ bir vaqtda bo'lmaydi. Bu ikki xossa bir-birining inkori emas: munosabat ikkalasiga ham ega bo'lishi yoki hech biriga ega bo'lmasligi mumkin."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-07"
+        }
+      ],
+      "notes_for_reviewers": "S12 dagi misollar ma'ruzaning 10–12-misollari bilan bir xil; „hech biri emas” misoli $\\{(1,2),(2,1),(1,3)\\}$ — slayd asosida."
+    },
+    {
+      "id": "M14-ML-07",
+      "segment_id": "M14-SEG-07",
+      "order": 7,
+      "title": "Tranzitivlik",
+      "video_only": false,
+      "objective": "Tranzitiv munosabatni ta'riflash, tekshirish va tranzitiv emasligini qarshi misol (a, b), (b, c) ∈ R, (a, c) ∉ R bilan ko'rsatish.",
+      "learning_outcomes": [
+        "M14-LO2"
+      ],
+      "concepts": [
+        "transitive"
+      ],
+      "slide_range": [
+        "M14-S13",
+        "M14-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$R$ munosabat sizning maktabingizdagi talabalarning barcha $(x, y)$ juftliklaridan iborat bo’lsin, qachonki $x$ o’quvchi $y$ dan ko’proq kreditlar to’plagan bo’lsa. Faraz qilaylik, $x$ o’quvchi $y$ ga bog’langan va $y$ o’quvchi $z$ ga bog’langan. Bu shuni anglatadiki, $x$ o’quvchi $y$ dan ko’proq kreditlar olgan va $y$ o’quvchi $z$ dan ko’proq kreditlar olgan. Biz xulosa qilishimiz mumkinki, $x$ o’quvchi $z$ dan ko’proq kredit olgan, demak $x$ o’quvchi $z$ ga bog’liq bo’ladi. Biz ko’rsatgan narsamiz $R$ ning **tranzitivlik** xususiyatiga ega ekanligidir va u quyidagicha ta’riflanadi."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-05",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 5.**\n>\n> $A$ to’plamdagi $R$ munosabati **tranzitiv** (o’tuvchi) deyiladi, agar barcha $a, b, c \\in A$ uchun qachonki $(a, b) \\in R$ va $(b, c) \\in R$ bo’lganda, doim $(a, c) \\in R$ o’rinli bo’lsa.\n>"
+            },
+            {
+              "ref": "M14-L-14.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Eslatma:* Kvantorlardan foydalanib biz ko’rishimiz mumkinki, $A$ to’plamdagi $R$ munosabati tranzitiv bo’lishi uchun $\\forall a \\forall b \\forall c (((a, b) \\in R \\wedge (b, c) \\in R) \\rightarrow (a, c) \\in R)$ shart bajarilishi kerak."
+            },
+            {
+              "ref": "M14-L-EX-14.1-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\n7-misoldagi qaysi munosabatlar tranzitiv?\n\n***Yechim:*** $R_4, R_5$ va $R_6$ tranzitivdir. Ushbu munosabatlarning har biri uchun qachonki $(a, b)$ va $(b, c)$ shu munosabatga tegishli bo’lsa, unda $(a, c)$ ham unga tegishli bo’lishini tekshirish orqali uning tranzitiv ekanligini ko’rsatishimiz mumkin. Masalan, $R_4$ tranzitivdir, chunki $(3, 2)$ va $(2, 1)$, $(4, 2)$ va $(2, 1)$, $(4, 3)$ va $(3, 1)$, shuningdek $(4, 3)$ va $(3, 2)$ lar yagona shunday juftliklar to’plamlaridir va bu holda $(3, 1), (4, 1)$ hamda $(4, 2)$ lar $R_4$ ga tegishlidir. o’quvchi $R_5$ va $R_6$ ning ham tranzitiv ekanligini tekshirishi mumkin.\n\n$R_1$ tranzitiv emas, chunki $(3, 4)$ va $(4, 1)$ lar $R_1$ ga tegishli, ammo $(3, 1)$ tegishli emas. $R_2$ tranzitiv emas, chunki $(2, 1)$ va $(1, 2)$ lar $R_2$ ga tegishli, ammo $(2, 2)$ tegishli emas. $R_3$ tranzitiv emas, chunki $(4, 1)$ va $(1, 2)$ lar $R_3$ ga tegishli, ammo $(4, 2)$ tegishli emas."
+            },
+            {
+              "ref": "M14-L-EX-14.1-14",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 14**\n\n5-misoldagi qaysi munosabatlar tranzitiv?\n\n***Yechim:*** $R_1, R_2, R_3$ va $R_4$ munosabatlari tranzitiv. $R_1$ tranzitiv, chunki $a \\le b$ va $b \\le c$ shartlari $a \\le c$ ni taqozo qiladi. $R_2$ tranzitiv, chunki $a > b$ va $b > c$ shartlari $a > c$ ni bildiradi. $R_3$ tranzitiv, chunki $a = \\pm b$ va $b = \\pm c$ dan $a = \\pm c$ ekanligi kelib chiqadi. $R_4$ aniq tranzitiv bo’lib, buni o’quvchi mustaqil tekshirishi lozim.\n\n$R_5$ tranzitiv emas, chunki $(2, 1)$ va $(1, 0)$ lar $R_5$ ga tegishli, ammo $(2, 0)$ unga tegishli emas. $R_6$ ham tranzitiv emas, chunki $(2, 1)$ va $(1, 2)$ lar $R_6$ ga tegishli, ammo $(2, 2)$ tegishli emas."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S13",
+              "title": "Tranzitivlik",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": "presentations/slides/M14-S13.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\forall a \\forall b \\forall c\\; \\big((a, b) \\in R \\wedge (b, c) \\in R \\rightarrow (a, c) \\in R\\big)",
+              "label": "tranzitivlik (5-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-15",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 15**\n\nMusbat butun sonlar to’plamidagi ,,bo’linadi” munosabati tranzitivmi?\n\n***Yechim:*** Aytaylik, $a$ soni $b$ ni bo’ladi va $b$ soni $c$ ni bo’ladi. U holda shunday $k$ va $l$ musbat butun sonlar mavjudki, $b = ak$ va $c = bl$ bo’ladi. Demak, $c = a(kl)$, shuning uchun $a$ soni $c$ ni bo’ladi. Bundan kelib chiqadiki, ushbu munosabat tranzitivdir.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-07-E1",
+            "M14-ML-07-E2",
+            "M14-ML-07-E3",
+            "M14-ML-07-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "R tranzitiv: $(a, b) \\in R$ va $(b, c) \\in R$ bo'lsa, $(a, c) \\in R$ — grafda har bir „aylanma yo'l” $a \\to b \\to c$ uchun to'g'ri o'q $a \\to c$ bor. Tekshirishda $a = c$ holini unutmang: $(a, b), (b, a)$ bo'lsa, $(a, a)$ ham kerak."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-08"
+        }
+      ],
+      "notes_for_reviewers": "S13 dagi misollar ma'ruzaning 13–15-misollari bilan bir xil."
+    },
+    {
+      "id": "M14-ML-08",
+      "segment_id": "M14-SEG-08",
+      "order": 8,
+      "title": "Xossalarni jadval va matritsadan o'qish",
+      "video_only": false,
+      "objective": "Bir nechta munosabatning barcha xossalarini jadvalda umumlashtirish, xossalarni 0–1 matritsadan o'qish va irrefleksiv hamda asimmetrik munosabatlarni tanish.",
+      "learning_outcomes": [
+        "M14-LO2"
+      ],
+      "concepts": [
+        "matrix_properties",
+        "irreflexive_asymmetric"
+      ],
+      "slide_range": [
+        "M14-S14",
+        "M14-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S14",
+              "title": "Barcha xossalarni bitta jadvalda",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": "presentations/slides/M14-S14.png"
+            },
+            {
+              "id": "M14-S15",
+              "title": "Xossalarni matritsadan „o'qish”",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": "presentations/slides/M14-S15.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{refleksiv: } m_{ii} = 1;\\quad \\text{simmetrik: } M_R = M_R^{T};\\quad \\text{antisimmetrik: } i \\ne j \\Rightarrow \\neg(m_{ij} = m_{ji} = 1)",
+              "label": "xossalar matritsada (S15)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            },
+            {
+              "latex": "\\text{irrefleksiv: } \\forall a\\, (a, a) \\notin R;\\qquad \\text{asimmetrik: } (a, b) \\in R \\Rightarrow (b, a) \\notin R",
+              "label": "14.1.6 mashqlaridagi ta'riflar",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-08-E1",
+            "M14-ML-08-E2",
+            "M14-ML-08-E3",
+            "M14-ML-08-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Xossalarni ta'rif bo'yicha yoki grafik usulda tekshirish mumkin: refleksiv — diagonal to'liq 1; simmetrik — matritsa diagonalga nisbatan simmetrik; antisimmetrik — diagonaldan tashqarida simmetrik juft 1 lar yo'q; tranzitiv — $m_{ij} = m_{jk} = 1 \\Rightarrow m_{ik} = 1$. Xossa bajarilmasligi uchun bitta qarshi misol yetarli."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-09"
+        }
+      ],
+      "notes_for_reviewers": "S14 (7-misoldagi oltita munosabat xossalari jadvali) va S15 (xossalarni matritsadan o'qish) — slayd asosida; ma'ruzaning 7-, 10- va 13-misollari natijalarini umumlashtiradi. Irrefleksiv va asimmetrik munosabatlar ta'riflari ma'ruzaning 14.1.6 mashqlari orasida berilgan."
+    },
+    {
+      "id": "M14-ML-09",
+      "segment_id": "M14-SEG-09",
+      "order": 9,
+      "title": "V-1. Munosabat xossalari (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M14-LO1",
+        "M14-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M14-S16",
+        "M14-S17"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S16",
+              "title": "V-1. Munosabat xossalari",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M14-S17",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: munosabatlar soni, munosabat xossalari, matritsa bo'yicha xossalar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M14-ML-10",
+      "segment_id": "M14-SEG-10",
+      "order": 10,
+      "title": "Munosabatlar ustida to'plam amallari",
+      "video_only": false,
+      "objective": "Munosabatlar ustida ∪, ∩, −, ⊕ amallarini bajarish, teskari va to'ldiruvchi munosabatlarni topish.",
+      "learning_outcomes": [
+        "M14-LO3"
+      ],
+      "concepts": [
+        "relation_set_ops",
+        "inverse_complement"
+      ],
+      "slide_range": [
+        "M14-S18",
+        "M14-S18"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "$A$ dan $B$ ga bo’lgan munosabatlar $A \\times B$ ning qism to’plamlari bo’lganligi sababli, $A$ dan $B$ ga bo’lgan ikkita munosabatni ikkita to’plamni qanday birlashtirish mumkin bo’lsa, shunday usulda birlashtirish mumkin. Buni 17–19-misollarda ko’rib chiqamiz."
+            },
+            {
+              "ref": "M14-L-EX-14.1-17",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 17**\n\n$A = \\{1, 2, 3\\}$ va $B = \\{1, 2, 3, 4\\}$ bo’lsin. $R_1 = \\{(1, 1), (2, 2), (3, 3)\\}$ va $R_2 = \\{(1, 1), (1, 2), (1, 3), (1, 4)\\}$ munosabatlarini birlashtirib quyidagilarni olishimiz mumkin: $$\\begin{aligned}\n    R_1 \\cup R_2 &= \\{(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (3, 3)\\}, \\\\\n    R_1 \\cap R_2 &= \\{(1, 1)\\}, \\\\\n    R_1 - R_2 &= \\{(2, 2), (3, 3)\\}, \\\\\n    R_2 - R_1 &= \\{(1, 2), (1, 3), (1, 4)\\}.\n\\end{aligned}$$"
+            },
+            {
+              "ref": "M14-L-EX-14.1-18",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 18**\n\n$A$ va $B$ mos ravishda maktabdagi barcha talabalar va barcha kurslar to’plami bo’lsin. Faraz qilaylik, $R_1$ barcha $(a, b)$ tartiblangan juftliklardan iborat bo’lib, bu yerda $a$ talaba $b$ kursni o’qigan, $R_2$ esa barcha $(a, b)$ tartiblangan juftliklardan iborat bo’lib, bu yerda $a$ talaba bitirishi uchun $b$ kursni o’qishi shart. $R_1 \\cup R_2$, $R_1 \\cap R_2$, $R_1 \\oplus R_2$, $R_1 - R_2$ va $R_2 - R_1$ munosabatlari nimani anglatadi?\n\n***Yechim:*** $R_1 \\cup R_2$ munosabati $a$ talaba $b$ kursni o’qigan yoki bitirishi uchun $b$ kursni o’qishi kerak bo’lgan holatlarni, $R_1 \\cap R_2$ esa $a$ talaba bitirishi uchun zarur bo’lgan $b$ kursni o’qib bo’lgan holatlarni o’z ichiga oladi. Shuningdek, $R_1 \\oplus R_2$ munosabati $a$ talaba $b$ kursni o’qigan lekin bitirishi uchun zarur bo’lmagan, yoki bitirishi uchun kerak bo’lgan lekin hali o’qimagan kurslar juftliklaridan iborat. $R_1 - R_2$ to’plami $a$ talaba o’qigan, lekin bitirish uchun majburiy bo’lmagan $b$ kurslarni bildiradi (ya’ni $b$ ixtiyoriy kurs). $R_2 - R_1$ to’plami esa $a$ talaba bitirish uchun o’qishi shart bo’lgan, ammo hali o’qimagan kurslarni ifodalaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S18",
+              "title": "Munosabatlar ustida to'plam amallari",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": "presentations/slides/M14-S18.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "R^{-1} = \\{(b, a) \\mid (a, b) \\in R\\},\\qquad \\overline{R} = \\{(a, b) \\mid (a, b) \\notin R\\}",
+              "label": "teskari va to'ldiruvchi munosabat (14.1.6 mashqlari)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-19",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 19**\n\n$R_1$ haqiqiy sonlar to’plamidagi ,,kichik” munosabati, $R_2$ esa haqiqiy sonlar to’plamidagi ,,katta” munosabati bo’lsin, ya’ni $R_1 = \\{(x, y) \\mid x < y\\}$ va $R_2 = \\{(x, y) \\mid x > y\\}$. U holda $R_1 \\cup R_2$, $R_1 \\cap R_2$, $R_1 - R_2$, $R_2 - R_1$ va $R_1 \\oplus R_2$ nimalarga teng?\n\n***Yechim:*** Ta’kidlash joizki, $(x, y) \\in R_1 \\cup R_2$ bo’ladi faqat va faqat qachonki $(x, y) \\in R_1$ yoki $(x, y) \\in R_2$ bo’lsa. Binobarin, $(x, y) \\in R_1 \\cup R_2$ bo’ladi faqat va faqat qachonki $x < y$ yoki $x > y$ bo’lsa. $x < y$ yoki $x > y$ sharti $x \\ne y$ sharti bilan bir xil bo’lganligi sababli, $R_1 \\cup R_2 = \\{(x, y) \\mid x \\ne y\\}$ kelib chiqadi. Boshqacha qilib aytganda, ,,kichik” va ,,katta” munosabatlarining birlashmasi ,,teng emas” munosabatidir.\n\nKeyingi o’rinda, bir vaqtning o’zida ham $x < y$ ham $x > y$ bo’lishi mumkin bo’lmagani uchun $(x, y)$ juftligi ham $R_1$ ham $R_2$ ga tegishli bo’lishi imkonsiz ekanligini qayd etamiz. Demak, $R_1 \\cap R_2 = \\emptyset$. Shuningdek, ko’ramizki, $R_1 - R_2 = R_1$, $R_2 - R_1 = R_2$ va $R_1 \\oplus R_2 = R_1 \\cup R_2 - R_1 \\cap R_2 = \\{(x, y) \\mid x \\ne y\\}$.",
+          "slides": [
+            "M14-S18"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-10-E1",
+            "M14-ML-10-E2",
+            "M14-ML-10-E3",
+            "M14-ML-10-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$A$ dan $B$ ga munosabatlar $A \\times B$ ning qism to'plamlari bo'lgani uchun ular ustida to'plam amallari bajariladi: $R_1 \\cup R_2$, $R_1 \\cap R_2$, $R_1 - R_2$, $R_1 \\oplus R_2$. Teskari munosabat $R^{-1}$ juftliklarni almashtiradi, to'ldiruvchi $\\overline{R}$ esa $R$ ga kirmagan barcha juftliklardan iborat."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-11"
+        }
+      ],
+      "notes_for_reviewers": "S18 dagi misollar ma'ruzaning 17- va 19-misollari bilan bir xil. Teskari va to'ldiruvchi munosabat ta'riflari ma'ruzaning 14.1.6 mashqlari orasida."
+    },
+    {
+      "id": "M14-ML-11",
+      "segment_id": "M14-SEG-11",
+      "order": 11,
+      "title": "Munosabatlar kompozitsiyasi",
+      "video_only": false,
+      "objective": "Munosabatlar kompozitsiyasi S ∘ R ni ta'riflash va hisoblash (avval R, keyin S).",
+      "learning_outcomes": [
+        "M14-LO3"
+      ],
+      "concepts": [
+        "relation_composition"
+      ],
+      "slide_range": [
+        "M14-S19",
+        "M14-S19"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Munosabatlarni funksiyalar kompozitsiyasiga o’xshash tarzda ham birlashtirish mumkin."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 6.**\n>\n> $R$ $A$ to’plamdan $B$ to’plamga bo’lgan munosabat va $S$ $B$ to’plamdan $C$ to’plamga bo’lgan munosabat bo’lsin. $R$ va $S$ ning **kompozitsiyasi** shunday $(a, c)$ tartiblangan juftliklardan iborat munosabatki, bu yerda $a \\in A, c \\in C$ va $(a, b) \\in R$ hamda $(b, c) \\in S$ shartini qanoatlantiruvchi qandaydir $b \\in B$ element mavjud. Biz $R$ va $S$ ning kompozitsiyasini $S \\circ R$ orqali belgilaymiz.\n>"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S19",
+              "title": "Kompozitsiya",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": "presentations/slides/M14-S19.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "S \\circ R = \\{(a, c) \\mid \\exists b \\in B:\\; (a, b) \\in R,\\; (b, c) \\in S\\}",
+              "label": "kompozitsiya (6-ta'rif)",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.1-20",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 20**\n\n$R$ munosabat $\\{1, 2, 3\\}$ to’plamdan $\\{1, 2, 3, 4\\}$ to’plamga $R = \\{(1, 1), (1, 4), (2, 3), (3, 1), (3, 4)\\}$ orqali va $S$ munosabat $\\{1, 2, 3, 4\\}$ to’plamdan $\\{0, 1, 2\\}$ to’plamga $S = \\{(1, 0), (2, 0), (3, 1), (3, 2), (4, 1)\\}$ orqali aniqlangan bo’lsa, $R$ va $S$ ning kompozitsiyasi nima bo’ladi?\n\n***Yechim:*** $S \\circ R$ munosabati $R$ dagi va $S$ dagi barcha tartiblangan juftliklardan foydalangan holda quriladi, qachonki $R$ dagi juftlikning ikkinchi elementi $S$ dagi juftlikning birinchi elementiga mos kelsa. Masalan, $R$ dagi $(2, 3)$ va $S$ dagi $(3, 1)$ juftliklari $S \\circ R$ dagi $(2, 1)$ juftligini hosil qiladi. Barcha qatnashuvchi juftliklarni hisoblab, quyidagini topamiz: $$S \\circ R = \\{(1, 0), (1, 1), (2, 1), (2, 2), (3, 0), (3, 1)\\}.$$ 14.1.3-rasmda ushbu kompozitsiya qanday topilishi tasvirlangan. Tasvirda biz chapdagi elementlardan eng o’ngdagi elementlarga o’rtadagi element orqali ikkita yo’naltirilgan qirra bilan o’tuvchi barcha yo’llarni tekshiramiz.",
+          "slides": [
+            "M14-S19"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-11-E1",
+            "M14-ML-11-E2",
+            "M14-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$S \\circ R$ — shunday $(a, c)$ juftliklarki, biror $b$ uchun $(a, b) \\in R$ va $(b, c) \\in S$: avval $R$, keyin $S$ bo'ylab yuramiz. Kompozitsiya funksiyalar kompozitsiyasini umumlashtiradi va umuman kommutativ emas."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-12"
+        }
+      ],
+      "notes_for_reviewers": "S19 dagi misol ma'ruzaning 20-misoli va 14.1.3-rasm bilan bir xil."
+    },
+    {
+      "id": "M14-ML-12",
+      "segment_id": "M14-SEG-12",
+      "order": 12,
+      "title": "Darajalar va tranzitivlik",
+      "video_only": false,
+      "objective": "Munosabat darajalarini Rⁿ⁺¹ = Rⁿ ∘ R rekursiv ta'rif bilan hisoblash va R tranzitiv ⇔ Rⁿ ⊆ R (1-teorema) ni tushunish.",
+      "learning_outcomes": [
+        "M14-LO3"
+      ],
+      "concepts": [
+        "relation_powers",
+        "transitive_powers"
+      ],
+      "slide_range": [
+        "M14-S20",
+        "M14-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-EX-14.1-21",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 21**\n\n**Ota-ona munosabatini o’zi bilan kompozitsiya qilish.** Barcha insonlar to’plamida $R$ munosabati berilgan bo’lsin, agar $a$ inson $b$ insonning ota-onasi bo’lsa $(a, b) \\in R$ o’rinli bo’ladi. U holda $(a, c) \\in R \\circ R$ o’rinli bo’ladi faqat va faqat qachonki shunday $b$ inson topilsaki, uning uchun $(a, b) \\in R$ va $(b, c) \\in R$ bo’lsa; ya’ni, faqat va faqat shunday $b$ shaxs mavjud bo’lsaki, $a$ shaxs $b$ ning ota-onasi va $b$ shaxs $c$ ning ota-onasi bo’lsagina. Boshqacha qilib aytganda, $(a, c) \\in R \\circ R$ o’rinli bo’ladi faqat va faqat qachonki $a$ inson $c$ insonning bobosi/buvisi bo’lsagina."
+            },
+            {
+              "ref": "M14-L-DEF-14.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 7.**\n>\n> $R$ munosabatining darajalari ikki munosabat kompozitsiyasi ta’rifidan kelib chiqib rekursiv aniqlanishi mumkin. $A$ to’plamdagi $R$ munosabat berilgan bo’lsin. $R^n$ darajalar, $n=1, 2, 3, \\dots$ uchun $R^1 = R$ va $R^{n+1} = R^n \\circ R$ tarzida rekursiv ta’riflanadi.\n>"
+            },
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Ta’rifdan ko’rinib turibdiki, $R^2 = R \\circ R$, $R^3 = R^2 \\circ R = (R \\circ R) \\circ R$, va hokazo."
+            },
+            {
+              "ref": "M14-L-EX-14.1-22",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 22**\n\n$R = \\{(1, 1), (2, 1), (3, 2), (4, 3)\\}$ bo’lsin. $R^n$, $n=2, 3, 4, \\dots$ darajalarini toping.\n\n***Yechim:*** $R^2 = R \\circ R$ bo’lganligi sababli, $R^2 = \\{(1, 1), (2, 1), (3, 1), (4, 2)\\}$ ekanligini topamiz. Bundan tashqari, $R^3 = R^2 \\circ R$ bo’lganligi uchun $R^3 = \\{(1, 1), (2, 1), (3, 1), (4, 1)\\}$ ga ega bo’lamiz. Qo’shimcha hisoblashlar shuni ko’rsatadiki, $R^4$ ham $R^3$ bilan bir xil, ya’ni $R^4 = \\{(1, 1), (2, 1), (3, 1), (4, 1)\\}$. Bundan shuningdek, $n=5, 6, 7, \\dots$ uchun $R^n = R^3$ ekanligi kelib chiqadi."
+            },
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Quyidagi teorema tranzitiv munosabatning darajalari xuddi shu munosabatning qism to’plamlari ekanligini ko’rsatadi."
+            },
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "**1-TEOREMA** $A$ to’plamdagi $R$ munosabati tranzitiv bo’ladi faqat va faqat qachonki $n=1, 2, 3, \\dots$ uchun $R^n \\subseteq R$ bo’lsa."
+            },
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Avval teoremaning ,,agar” (if) qismini isbotlaymiz. Faraz qilaylik, $n=1, 2, 3, \\dots$ uchun $R^n \\subseteq R$ bo’lsin. Xususan, $R^2 \\subseteq R$. Buning $R$ ni tranzitiv qilishini ko’rsatish uchun e’tibor beringki, agar $(a, b) \\in R$ va $(b, c) \\in R$ bo’lsa, u holda kompozitsiya ta’rifiga ko’ra $(a, c) \\in R^2$ bo’ladi. $R^2 \\subseteq R$ bo’lganligi sababli, bu $(a, c) \\in R$ ekanligini anglatadi. Demak, $R$ tranzitivdir."
+            },
+            {
+              "ref": "M14-L-14.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "Teoremaning ,,faqat qachonki” (only if) qismini isbotlash uchun matematik induksiyadan foydalanamiz. E’tibor qiling, teoremaning bu qismi $n=1$ holatida o’z-o’zidan trivial (ravshan) tarzda o’rinlidir. Musbat butun son $n$ uchun $R^n \\subseteq R$ deb faraz qilamiz. Bu bizning induktiv farazimizdir. Induktiv qadamni yakunlash uchun bu shartdan $R^{n+1}$ ning ham $R$ ning qism to’plami ekanligi kelib chiqishini ko’rsatishimiz kerak. Buni ko’rsatish uchun faraz qilamizki, $(a, b) \\in R^{n+1}$. Unda, $R^{n+1} = R^n \\circ R$ bo’lganligi sababli, $A$ da shunday $x \\in A$ element mavjud bo’ladiki, uning uchun $(a, x) \\in R$ va $(x, b) \\in R^n$ shartlari o’rinli bo’ladi. $R^n \\subseteq R$ degan induktiv farazdan kelib chiqadiki, $(x, b) \\in R$ ga tegishli. Qolaversa, $R$ tranzitiv bo’lganligi va $(a, x) \\in R$ hamda $(x, b) \\in R$ ekanligi ma’lum bo’lgani sababli, bundan $(a, b) \\in R$ kelib chiqadi. Bu esa $R^{n+1} \\subseteq R$ ekanligini isbotlaydi va shu bilan isbot yakunlanadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S20",
+              "title": "Kompozitsiya: „ota-ona” misoli va darajalar",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": "presentations/slides/M14-S20.png"
+            },
+            {
+              "id": "M14-S21",
+              "title": "Tranzitivlik va darajalar",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": "presentations/slides/M14-S21.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "R^1 = R,\\quad R^{n+1} = R^n \\circ R;\\qquad R \\text{ tranzitiv} \\iff R^n \\subseteq R \\;(n = 1, 2, 3, \\dots)",
+              "label": "darajalar (7-ta'rif) va 1-teorema",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-12-E1",
+            "M14-ML-12-E2",
+            "M14-ML-12-E3",
+            "M14-ML-12-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Darajalar rekursiv ta'riflanadi: $R^1 = R$, $R^{n+1} = R^n \\circ R$; $(a, b) \\in R^n$ — $R$ bo'ylab $a$ dan $b$ ga $n$ qadamli yo'l bor. 1-teorema: $R$ tranzitiv $\\iff$ barcha $n$ uchun $R^n \\subseteq R$ (amalda $R^2 \\subseteq R$ ni tekshirish yetarli)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-13"
+        }
+      ],
+      "notes_for_reviewers": "S20 dagi misollar ma'ruzaning 21- va 22-misollari, S21 — 1-teorema va uning isboti bilan bir xil."
+    },
+    {
+      "id": "M14-ML-13",
+      "segment_id": "M14-SEG-13",
+      "order": 13,
+      "title": "V-2. Kompozitsiya va darajalar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M14-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M14-S22",
+        "M14-S23"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S22",
+              "title": "V-2. Kompozitsiya va darajalar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M14-S23",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: munosabatlar kompozitsiyasi va darajalari (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-14"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M14-ML-14",
+      "segment_id": "M14-SEG-14",
+      "order": 14,
+      "title": "Ekvivalentlik munosabati",
+      "video_only": false,
+      "objective": "Ekvivalentlik munosabatini (refleksiv, simmetrik, tranzitiv) ta'riflash va berilgan munosabat ekvivalentlik ekanini isbotlash yoki rad etish.",
+      "learning_outcomes": [
+        "M14-LO4"
+      ],
+      "concepts": [
+        "equivalence_relation"
+      ],
+      "slide_range": [
+        "M14-S24",
+        "M14-S25"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zi dasturlash tillarida o’zgaruvchilar nomlari cheklanmagan sondagi belgilarni o’z ichiga olishi mumkin. Biroq, kompilyator ikkita o’zgaruvchi teng yoki teng emasligini aniqlashda tekshiriladigan belgilar sonida chegara mavjud. Masalan, an’anaviy C tilida kompilyator tomonidan o’zgaruvchi nomining faqat dastlabki sakkizta belgisi tekshiriladi. (Bu belgilar katta yoki kichik harflar, raqamlar yoki pastki chiziqlardan iborat bo’lishi mumkin.) Natijada, kompilyator sakkizta belgidan uzun bo’lgan va dastlabki sakkizta belgisi bir xil bo’lgan satrlarni bir xil deb hisoblaydi. Belgilar satrlari to’plamidagi $R$ munosabati shunday bo’lsinki, ikkita $s$ va $t$ satrlari uchun $sRt$ o’rinli bo’ladi, qachonki $s$ va $t$ kamida sakkizta belgidan iborat bo’lib, ularning dastlabki sakkizta belgisi mos kelsa, yoki $s=t$ bo’lsa. Ushbu $R$ munosabatining refleksiv, simmetrik va tranzitiv ekanligini ko’rish qiyin emas. Qolaversa, $R$ barcha satrlar to’plamini sinflarga ajratadi, bu yerda ma’lum bir sinfdagi barcha satrlar an’anaviy C kompilyatori tomonidan bir xil deb qabul qilinadi."
+            },
+            {
+              "ref": "M14-L-14.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Qachonki 4 soni $a-b$ ni bo’lsa, $a$ va $b$ butun sonlari ,,4 modul bo’yicha taqqoslanadigan” (congruence modulo 4) munosabati orqali bog’langan hisoblanadi. Biz keyinroq bu munosabatning refleksiv, simmetrik va tranzitiv ekanligini ko’rsatamiz. Faqat va faqat $a$ va $b$ sonlarini 4 ga bo’lganda bir xil qoldiq qolsagina $a$ va $b$ bog’liq bo’lishini tushunish qiyin emas. Bundan kelib chiqadiki, bu munosabat butun sonlar to’plamini to’rtta turli sinfga ajratadi. Qachonki biz butun sonni 4 ga bo’lganda qanday qoldiq qolishi bilangina qiziqsak, u holda uning aniq qiymati emas, balki qaysi sinfga tegishli ekanligini bilishimiz kifoya."
+            },
+            {
+              "ref": "M14-L-14.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu ikkita munosabat, $R$ va 4 modul bo’yicha taqqoslanish, ekvivalentlik munosabatlariga misol bo’la oladi, ya’ni ular refleksiv, simmetrik va tranzitiv munosabatlardir. Ushbu bo’limda biz bunday munosabatlar to’plamlarni ekvivalent elementlarning o’zaro kesishmaydigan sinflariga ajratishini ko’rsatamiz. Ekvivalentlik munosabatlari to’plam elementining o’ziga xos identifikatori o’rniga, uning ma’lum bir elementlar sinfiga tegishli yoki tegishli emasligi bilangina qiziqqanimizda yuzaga keladi."
+            },
+            {
+              "ref": "M14-L-14.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limda biz ma’lum xususiyatlar kombinatsiyasiga ega bo’lgan va qaysidir ma’noda o’xshash bo’lgan obyektlarni bog’lash imkonini beruvchi munosabatlarni o’rganamiz."
+            },
+            {
+              "ref": "M14-L-DEF-14.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> $A$ to’plamdagi munosabat **ekvivalentlik munosabati** deb ataladi, agar u refleksiv, simmetrik va tranzitiv bo’lsa.\n>"
+            },
+            {
+              "ref": "M14-L-14.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ekvivalentlik munosabatlari butun matematika va kompyuter fanlarida muhim ahamiyatga ega. Buning sabablaridan biri shundaki, ekvivalentlik munosabatida ikkita element bog’langan bo’lsa, ularni ekvivalent deb aytish mantiqan to’g’ri bo’ladi."
+            },
+            {
+              "ref": "M14-L-DEF-14.2-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> Ekvivalentlik munosabati orqali bog’langan ikkita $a$ va $b$ elementlari **ekvivalent** deb ataladi. Ma’lum bir ekvivalentlik munosabatiga ko’ra $a$ va $b$ ekvivalent elementlar ekanligini bildirish uchun ko’pincha $a \\sim b$ belgisi ishlatiladi.\n>"
+            },
+            {
+              "ref": "M14-L-14.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Ekvivalent elementlar tushunchasi mantiqiy bo’lishi uchun, ekvivalentlik munosabatining refleksivlik xususiyati kafolatlaganidek, har bir element o’z-o’ziga ekvivalent bo’lishi kerak. Ekvivalentlik munosabati orqali $a$ va $b$ bog’langan deb aytish mantiqan to’g’ri (nafaqat $a$ element $b$ ga bog’langan), chunki qachonki $a$ element $b$ ga bog’lansa, simmetriklik xususiyatiga ko’ra, $b$ ham $a$ ga bog’langan bo’ladi. Qolaversa, ekvivalentlik munosabati tranzitiv bo’lganligi sababli, agar $a$ va $b$ ekvivalent bo’lsa, hamda $b$ va $c$ ekvivalent bo’lsa, bundan $a$ va $c$ ning ham ekvivalent ekanligi kelib chiqadi."
+            },
+            {
+              "ref": "M14-L-EX-14.2-01",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 1**\n\n$R$ butun sonlar to’plamidagi shunday munosabat bo’lsinki, $aRb$ o’rinli bo’ladi faqat va faqat qachonki $a=b$ yoki $a=-b$ bo’lsa. 14.1-bo’limdagi 8-, 11- va 14-misollarda biz $R_3$ deb belgilangan bu munosabat refleksiv, simmetrik va tranzitiv ekanligini ko’rsatgan edik. Bundan $R$ ning ekvivalentlik munosabati ekanligi kelib chiqadi."
+            },
+            {
+              "ref": "M14-L-EX-14.2-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\nFaraz qilaylik, $R$ ingliz harflaridan tuzilgan satrlar to’plamidagi shunday munosabat bo’lsinki, $aRb$ o’rinli bo’ladi faqat va faqat qachonki $l(a)=l(b)$ bo’lsa, bu yerda $l(x)$ - bu $x$ satrining uzunligi. $R$ ekvivalentlik munosabatimi?\n\n***Yechim:*** Barcha $a$ satrlar uchun $l(a)=l(a)$ bo’lganligi sababli $aRa$ o’rinli bo’ladi, shuning uchun $R$ refleksivdir. Keyingi navbatda, $aRb$ deb faraz qilsak, bundan $l(a)=l(b)$ kelib chiqadi. U holda $bRa$ ham o’rinli, chunki $l(b)=l(a)$. Demak, $R$ simmetrikdir. Nihoyat, $aRb$ va $bRc$ deb faraz qilaylik. U holda $l(a)=l(b)$ va $l(b)=l(c)$ bo’ladi. Demak, $l(a)=l(c)$ hosil bo’ladi, ya’ni $aRc$. Natijada, $R$ tranzitivdir. $R$ refleksiv, simmetrik va tranzitiv bo’lganligi sababli, u ekvivalentlik munosabatidir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S24",
+              "title": "2-QISM. Ekvivalentlik munosabatlari",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": "presentations/slides/M14-S24.png"
+            },
+            {
+              "id": "M14-S25",
+              "title": "Ekvivalentlik munosabati",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": "presentations/slides/M14-S25.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\text{ekvivalentlik} = \\text{refleksiv} + \\text{simmetrik} + \\text{tranzitiv};\\qquad a \\sim b",
+              "label": "1- va 2-ta'rif",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.2-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\n$R$ haqiqiy sonlar to’plamidagi shunday munosabat bo’lsinki, $aRb$ o’rinli bo’ladi faqat va faqat qachonki $a-b$ butun son bo’lsa. $R$ ekvivalentlik munosabatimi?\n\n***Yechim:*** Barcha haqiqiy $a$ sonlari uchun $a-a=0$ butun son bo’lganligi sababli, barcha haqiqiy $a$ lar uchun $aRa$ o’rinli. Demak, $R$ refleksiv. Endi $aRb$ deb faraz qilamiz. Unda $a-b$ butun son bo’ladi, shuning uchun $b-a$ ham butun sondir. Demak, $bRa$ o’rinli. Bundan $R$ simmetrik ekanligi kelib chiqadi. Agar $aRb$ va $bRc$ bo’lsa, unda $a-b$ va $b-c$ lar butun sonlardir. Shuning uchun, $a-c = (a-b) + (b-c)$ ham butun son bo’ladi. Demak, $aRc$ o’rinli. Shunday qilib, $R$ tranzitivdir. Natijada, $R$ ekvivalentlik munosabatidir.",
+          "slides": [
+            "M14-S25"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-14-E1",
+            "M14-ML-14-E2",
+            "M14-ML-14-E3",
+            "M14-ML-14-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ekvivalentlik munosabati — refleksiv, simmetrik va tranzitiv munosabat; bog'langan elementlar ekvivalent deyiladi ($a \\sim b$). Odatda bu „qandaydir belgi bo'yicha bir xil” degani: qoldiq, uzunlik, kasr qismi. Ekvivalentlik emasligini ko'rsatish uchun bitta xossa uchun qarshi misol yetarli."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "S25 dagi misollar ma'ruzaning 2- va 4-misollari bilan bir xil."
+    },
+    {
+      "id": "M14-ML-15",
+      "segment_id": "M14-SEG-15",
+      "order": 15,
+      "title": "m modul bo'yicha taqqoslanish",
+      "video_only": false,
+      "objective": "m modul bo'yicha taqqoslanish ekvivalentlik munosabati ekanini isbotlash va undan foydalanish.",
+      "learning_outcomes": [
+        "M14-LO4"
+      ],
+      "concepts": [
+        "congruence_equivalence"
+      ],
+      "slide_range": [
+        "M14-S26",
+        "M14-S26"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Eng keng foydalaniladigan ekvivalentlik munosabatlaridan biri bu $m$ modul bo’yicha taqqoslanishdir (congruence modulo $m$), bu yerda $m$ soni 1 dan katta butun sondir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S26",
+              "title": "Asosiy misol: $m$ modul bo'yicha taqqoslanish",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": "presentations/slides/M14-S26.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "a \\equiv b \\pmod m \\iff m \\mid a - b;\\quad a - b = km,\\; b - c = lm \\Rightarrow a - c = (k + l)m",
+              "label": "3-misol: taqqoslanish — ekvivalentlik",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.2-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\n**$m$ modul bo’yicha taqqoslanish.** $m$ soni $m>1$ bo’lgan butun son bo’lsin. $$R = \\{(a, b) \\mid a \\equiv b \\pmod m\\}$$ munosabati butun sonlar to’plamida ekvivalentlik munosabati ekanligini ko’rsating.\n\n***Yechim:*** 11-mavzudan eslatib o’tamizki, $a \\equiv b \\pmod m$ o’rinli bo’ladi faqat va faqat qachonki $m$ soni $a-b$ ni bo’lsa. E’tibor bering, $a-a=0$ ni $m$ ga bo’lish mumkin, chunki $0 = 0 \\cdot m$. Demak, $a \\equiv a \\pmod m$ o’rinli, shuning uchun $m$ modul bo’yicha taqqoslanish refleksivdir. Endi $a \\equiv b \\pmod m$ deb faraz qilaylik. U holda $a-b$ soni $m$ ga bo’linadi, demak qandaydir $k$ butun son uchun $a-b = km$ bo’ladi. Bundan $b-a = (-k)m$ kelib chiqadi, ya’ni $b \\equiv a \\pmod m$. Demak, $m$ modul bo’yicha taqqoslanish simmetrikdir.\n\nKeyingi qadamda, $a \\equiv b \\pmod m$ va $b \\equiv c \\pmod m$ deb faraz qilamiz. U holda $m$ soni ham $a-b$ ni, ham $b-c$ ni bo’ladi. Demak, $a-b = km$ va $b-c = lm$ shartlarini qanoatlantiruvchi $k$ va $l$ butun sonlari mavjud. Ushbu ikkita tenglamani qo’shish shuni ko’rsatadiki, $a-c = (a-b) + (b-c) = km + lm = (k+l)m$. Shunday qilib, $a \\equiv c \\pmod m$. Demak, $m$ modul bo’yicha taqqoslanish tranzitivdir. Bundan $m$ modul bo’yicha taqqoslanish ekvivalentlik munosabati ekanligi kelib chiqadi.",
+          "slides": [
+            "M14-S26"
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-03",
+            "M14-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-15-E1",
+            "M14-ML-15-E2",
+            "M14-ML-15-E3",
+            "M14-ML-15-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$m > 1$ uchun $a \\equiv b \\pmod m$ ($m \\mid a - b$) — butun sonlardagi ekvivalentlik munosabati: $a - a = 0 \\cdot m$; $a - b = km \\Rightarrow b - a = (-k)m$; $a - c = (a - b) + (b - c) = (k + l)m$. U butun sonlarni $m$ ta sinfga ajratadi — 11-mavzudagi modulli arifmetikaning asosi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-16"
+        }
+      ],
+      "notes_for_reviewers": "S26 dagi isbot ma'ruzaning 3-misoli bilan bir xil."
+    },
+    {
+      "id": "M14-ML-16",
+      "segment_id": "M14-SEG-16",
+      "order": 16,
+      "title": "Satrlarda Rₙ va C identifikatorlari",
+      "video_only": false,
+      "objective": "Satrlardagi Rₙ munosabati (dastlabki n belgi bir xil yoki satrlar teng) ekvivalentlik ekanini tushunish va uni C identifikatorlariga qo'llash.",
+      "learning_outcomes": [
+        "M14-LO4"
+      ],
+      "concepts": [
+        "prefix_equivalence"
+      ],
+      "slide_range": [
+        "M14-S27",
+        "M14-S27"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S27",
+              "title": "Satrlarda: $R_n$ va C identifikatorlari",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": "presentations/slides/M14-S27.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "s R_n t \\iff s = t \\;\\vee\\; \\big(|s|, |t| \\ge n \\text{ va dastlabki } n \\text{ belgi bir xil}\\big)",
+              "label": "5-misol",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.2-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\n$n$ musbat butun son va $S$ satrlar to’plami bo’lsin. Faraz qilaylik, $R_n$ bu $S$ to’plamdagi shunday munosabatki, $sR_nt$ o’rinli bo’ladi faqat va faqat qachonki $s=t$ bo’lsa, yoki ikkala $s$ va $t$ ham kamida $n$ ta belgiga ega bo’lib, $s$ va $t$ ning dastlabki $n$ ta belgisi bir xil bo’lsa. Ya’ni, $n$ ta belgidan qisqa bo’lgan satr faqat o’ziga bog’langan bo’ladi; kamida $n$ ta belgiga ega $s$ satr esa $t$ satrga faqat va faqat qachonki $t$ ham kamida $n$ ta belgiga ega bo’lsa va $s$ ning boshidagi $n$ ta belgi bilan boshlansa bog’langan bo’ladi. Masalan, $n=3$ va $S$ barcha bitli satrlar to’plami bo’lsin. U holda $sR_3t$ bo’ladi qachonki $s=t$ bo’lsa yoki $s$ va $t$ ning ikkalasi ham uzunligi 3 yoki undan katta bo’lib, bir xil uchta bit bilan boshlansa. Masalan, $01R_301$ va $00111R_300101$ o’rinli, lekin $01R_3010$ va $01011R_301110$ o’rinli emas.\n\nBarcha $S$ satrlar to’plami va har qanday musbat butun $n$ soni uchun $R_n$ ning $S$ dagi ekvivalentlik munosabati ekanligini ko’rsating.\n\n***Yechim:*** $R_n$ munosabati refleksivdir, chunki $s=s$, demak $S$ dagi har qanday $s$ satri uchun $sR_ns$ o’rinli bo’ladi. Agar $sR_nt$ bo’lsa, u holda $s=t$ bo’ladi, yoki $s$ va $t$ larning ikkalasi ham kamida $n$ ta belgi uzunlikda bo’lib, bir xil $n$ ta belgi bilan boshlanadi. Bu $tR_ns$ o’rinli ekanligini anglatadi. Biz $R_n$ simmetrik degan xulosaga kelamiz. Endi $sR_nt$ va $tR_nu$ o’rinli deb faraz qilaylik. U holda yo $s=t$ yoki $s$ va $t$ lar kamida $n$ ta belgi uzunlikda va ular bir xil $n$ ta belgi bilan boshlanadi, hamda yo $t=u$ yoki $t$ va $u$ lar kamida $n$ ta belgi uzunlikda va ular bir xil $n$ ta belgi bilan boshlanadi. Bundan shunday xulosa chiqarishimiz mumkinki, yoki $s=u$ o’rinli bo’ladi, yoki $s$ va $u$ larning ikkalasi ham kamida $n$ ta belgi uzunlikda va ular bir xil $n$ ta belgi bilan boshlanadi (chunki bu holatda $s, t$ va $u$ larning barchasi kamida $n$ ta belgi uzunlikda va $s$ hamda $u$ ning ikkalasi ham $t$ boshlangan bir xil $n$ ta belgi bilan boshlanishini bilamiz). Natijada, $R_n$ tranzitivdir. Bundan $R_n$ ekvivalentlik munosabati ekanligi kelib chiqadi.",
+          "slides": [
+            "M14-S27"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-16-E1",
+            "M14-ML-16-E2",
+            "M14-ML-16-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$R_n$: ikki satr ekvivalent, agar ular teng bo'lsa yoki ikkalasi kamida $n$ belgili bo'lib, dastlabki $n$ belgisi bir xil bo'lsa. Bu ekvivalentlik munosabati (5-misol); $R_{31}$ — Standart C kompilyatori identifikatorlarni shunday solishtiradi (11-misol)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-17"
+        }
+      ],
+      "notes_for_reviewers": "S27 dagi misollar ma'ruzaning 5- va 11-misollari bilan bir xil."
+    },
+    {
+      "id": "M14-ML-17",
+      "segment_id": "M14-SEG-17",
+      "order": 17,
+      "title": "Ekvivalentlik bo'lmagan munosabatlar",
+      "video_only": false,
+      "objective": "Ekvivalentlik bo'lmagan munosabatlarda qaysi xossa yetishmasligini aniqlash.",
+      "learning_outcomes": [
+        "M14-LO4"
+      ],
+      "concepts": [
+        "non_equivalence"
+      ],
+      "slide_range": [
+        "M14-S28",
+        "M14-S28"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "6 va 7-misollarda biz ekvivalentlik munosabati bo’lmagan ikkita munosabatni ko’rib chiqamiz."
+            },
+            {
+              "ref": "M14-L-EX-14.2-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\nMusbat butun sonlar to’plamidagi ,,bo’linadi” (divides) munosabati ekvivalentlik munosabati emasligini ko’rsating.\n\n***Yechim:*** 14.1-bo’limdagi 9- va 15-misollardan ma’lumki, ,,bo’linadi” munosabati refleksiv va tranzitivdir. Biroq, 14.1-bo’limdagi 12-misoldan bilamizki, bu munosabat simmetrik emas (masalan, $2 \\mid 4$ lekin 4 soni 2 ni bo’lmaydi). Biz musbat butun sonlar to’plamidagi ,,bo’linadi” munosabati ekvivalentlik munosabati emas degan xulosaga kelamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S28",
+              "title": "Ekvivalentlik bo'lmagan munosabatlar",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": "presentations/slides/M14-S28.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.2-07",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 7**\n\n$R$ haqiqiy sonlar to’plamidagi shunday munosabat bo’lsinki, $xRy$ o’rinli bo’ladi faqat va faqat qachonki haqiqiy $x$ va $y$ sonlarining farqi 1 dan kichik bo’lsa, ya’ni $|x-y|<1$ bo’lsa. $R$ ning ekvivalentlik munosabati emasligini ko’rsating.\n\n***Yechim:*** $R$ refleksiv, chunki har qanday $x \\in \\mathbb{R}$ uchun $|x-x| = 0 < 1$ o’rinli bo’ladi. $R$ simmetrikdir, zero agar haqiqiy $x$ va $y$ sonlari uchun $xRy$ bo’lsa, unda $|x-y| < 1$ o’rinli bo’ladi, bundan $|y-x| = |x-y| < 1$ ekanligini, demak $yRx$ o’rinli bo’lishini bilib olamiz.\n\nBiroq, $R$ ekvivalentlik munosabati emas, chunki u tranzitiv emas. $x=2.8$, $y=1.9$ va $z=1.1$ qiymatlarini olaylik, bu holda $|x-y| = |2.8 - 1.9| = 0.9 < 1$ va $|y-z| = |1.9 - 1.1| = 0.8 < 1$ bo’ladi, ammo $|x-z| = |2.8 - 1.1| = 1.7 > 1$ o’rinlidir. Ya’ni, $2.8 R 1.9$ va $1.9 R 1.1$, lekin $2.8 \\not{R} 1.1$ dir.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-17-E1",
+            "M14-ML-17-E2",
+            "M14-ML-17-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ekvivalentlik emasligini ko'rsatish uchun yetishmaydigan xossani qarshi misol bilan ko'rsatish kifoya. „Bo'linadi” — simmetrik emas; „yaqin” ($|x - y| < 1$) — tranzitiv emas: kichik farqlar yig'ilib katta farqqa aylanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-18"
+        }
+      ],
+      "notes_for_reviewers": "S28 dagi misollar ma'ruzaning 6- va 7-misollari bilan bir xil."
+    },
+    {
+      "id": "M14-ML-18",
+      "segment_id": "M14-SEG-18",
+      "order": 18,
+      "title": "Ekvivalentlik sinflari",
+      "video_only": false,
+      "objective": "Ekvivalentlik sinfi [a]_R va sinf vakili tushunchalarini bilish, sinflarni (jumladan m modul bo'yicha taqqoslash sinflarini) topish.",
+      "learning_outcomes": [
+        "M14-LO5"
+      ],
+      "concepts": [
+        "equivalence_class"
+      ],
+      "slide_range": [
+        "M14-S29",
+        "M14-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Maktabingizdagi o’rta maktabni tamomlagan barcha talabalar to’plami $A$ bo’lsin. $A$ to’plamdagi $R$ munosabati bitta o’rta maktabni bitirgan $(x, y)$ talabalar juftliklaridan iborat bo’lsin. Berilgan $x$ talaba uchun $R$ munosabatiga ko’ra $x$ ga ekvivalent bo’lgan barcha talabalar to’plamini tuzishimiz mumkin. Bu to’plam $x$ bilan bitta o’rta maktabni tamomlagan barcha talabalardan iborat bo’ladi. $A$ ning ushbu qism to’plami munosabatning **ekvivalentlik sinfi** deb ataladi."
+            },
+            {
+              "ref": "M14-L-DEF-14.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 3.**\n>\n> $R$ munosabati $A$ to’plamdagi ekvivalentlik munosabati bo’lsin. $A$ ning $a$ elementiga bog’langan barcha elementlar to’plami $a$ ning **ekvivalentlik sinfi** deb ataladi. $a$ ning $R$ ga nisbatan ekvivalentlik sinfi $[a]_R$ orqali belgilanadi. Agar faqat bitta munosabat ko’rib chiqilayotgan bo’lsa, biz $R$ indeksini tushirib qoldirishimiz va bu ekvivalentlik sinfini $[a]$ deb yozishimiz mumkin.\n>"
+            },
+            {
+              "ref": "M14-L-14.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Boshqacha qilib aytganda, agar $R$ $A$ to’plamdagi ekvivalentlik munosabati bo’lsa, $a$ elementining ekvivalentlik sinfi quyidagicha bo’ladi: $$[a]_R = \\{s \\mid (a, s) \\in R\\}.$$"
+            },
+            {
+              "ref": "M14-L-14.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar $b \\in [a]_R$ bo’lsa, u holda $b$ ushbu ekvivalentlik sinfining **vakili** (representative) deb ataladi. Sinfning istalgan elementidan ushbu sinfning vakili sifatida foydalanish mumkin. Ya’ni, sinf vakili sifatida tanlangan aniq bir elementning hech qanday o’ziga xos yoki alohida ustunligi yo’q."
+            },
+            {
+              "ref": "M14-L-EX-14.2-08",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 8**\n\n1-misoldagi ekvivalentlik munosabati uchun butun sonning ekvivalentlik sinfi nima bo’ladi?\n\n***Yechim:*** Ushbu ekvivalentlik munosabatida har qanday butun son o’ziga va o’zining manfiy qiymatiga ekvivalent bo’lganligi sababli, $[a] = \\{-a, a\\}$ ekanligi kelib chiqadi. Bu to’plam $a = 0$ bo’lgan holatdan tashqari barcha hollarda ikkita turli butun sonni o’z ichiga oladi. Masalan, $[7] = \\{-7, 7\\}$, $[-5] = \\{-5, 5\\}$ va $[0] = \\{0\\}$."
+            },
+            {
+              "ref": "M14-L-EX-14.2-09",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 9**\n\n4 modul bo’yicha taqqoslanish munosabatida 0, 1, 2 va 3 sonlarining ekvivalentlik sinflari qanday?\n\n***Yechim:*** 0 ning ekvivalentlik sinfi $a \\equiv 0 \\pmod 4$ shartni qanoatlantiruvchi barcha $a$ butun sonlarni o’z ichiga oladi. Ushbu sinfdagi butun sonlar 4 ga bo’linadigan sonlardir. Demak, ushbu munosabat uchun 0 ning ekvivalentlik sinfi quyidagicha: $$[0] = \\{\\dots, -8, -4, 0, 4, 8, \\dots\\}.$$ 1 ning ekvivalentlik sinfi $a \\equiv 1 \\pmod 4$ shartni qanoatlantiruvchi barcha $a$ butun sonlarni o’z ichiga oladi. Bu sinfdagi sonlar 4 ga bo’linganda 1 qoldiq qoladigan sonlardir. Shuning uchun: $$[1] = \\{\\dots, -7, -3, 1, 5, 9, \\dots\\}.$$ 2 ning ekvivalentlik sinfi: $$[2] = \\{\\dots, -6, -2, 2, 6, 10, \\dots\\}.$$ 3 ning ekvivalentlik sinfi esa: $$[3] = \\{\\dots, -5, -1, 3, 7, 11, \\dots\\}.$$ E’tibor bering, har bir butun son ushbu to’rtta ekvivalentlik sinfining faqat va faqat bittasiga tegishli bo’ladi va $n$ butun soni $n \\bmod 4$ ni o’z ichiga olgan sinfga tegishlidir."
+            },
+            {
+              "ref": "M14-L-14.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "9-misolda 4 modul bo’yicha taqqoslanishga nisbatan 0, 1, 2 va 3 ning ekvivalentlik sinflari topildi. 4 ni istalgan musbat butun $m$ soni bilan almashtirib, 9-misolni osongina umumlashtirish mumkin. $m$ modul bo’yicha taqqoslanish munosabatining ekvivalentlik sinflari $m$ modul bo’yicha **taqqoslash sinflari** (congruence classes) deb ataladi. $a$ butun sonning $m$ modul bo’yicha taqqoslash sinfi $[a]_m$ bilan belgilanadi, shunday qilib: $$[a]_m = \\{\\dots, a - 2m, a - m, a, a + m, a + 2m, \\dots\\}.$$"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S29",
+              "title": "Ekvivalentlik sinflari",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": "presentations/slides/M14-S29.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "[a]_R = \\{s \\mid (a, s) \\in R\\},\\qquad [a]_m = \\{\\dots, a - 2m, a - m, a, a + m, a + 2m, \\dots\\}",
+              "label": "3-ta'rif va taqqoslash sinflari",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M14-L-EX-14.2-11",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 11**\n\n**C dasturlash tilidagi identifikatorlar.** C dasturlash tilida identifikator bu o’zgaruvchi, funksiya yoki boshqa turdagi obyektning nomidir. Har bir identifikator bo’sh bo’lmagan belgilar satridan iborat bo’lib, unda har bir belgi kichik yoki katta ingliz harfi, raqam yoki pastki chiziq bo’lishi mumkin, va birinchi belgi har doim harf bo’lishi shart. Identifikatorlar istalgan uzunlikda bo’lishi mumkin. Biroq, C ning ba’zi versiyalari uchun tuzilgan kompilyatorlarda ikkita nomni taqqoslashda (ular bitta obyektni anglatadimi yoki yo’qligini tekshirish uchun) e’tiborga olinadigan belgilar sonida cheklov mavjud. Masalan, Standart C kompilyatorlari ikkita identifikatorni bir xil deb hisoblaydi, agar ularning dastlabki 31 ta belgisi ustma-ust tushsa. Demak, dasturchilar turli obyektlar uchun bir xil dastlabki 31 ta belgiga ega bo’lgan identifikatorlardan foydalanmaslikka ehtiyot bo’lishlari kerak.\n\nBiz ko’ramizki, ikkita identifikator bir xil deb hisoblanadi, qachonki ular 5-misoldagi $R_{31}$ munosabati orqali bog’langan bo’lsa. $R_{31}$ munosabati Standart C dagi barcha identifikatorlar to’plamida ekvivalentlik munosabati hisoblanadi.\n\n`Number_of_tropical_storms`, `Number_of_named_tropical_storms`, va `Number_of_named_tropical_storms_in_the_Atlantic_in_2017` identifikatorlarining har birining ekvivalentlik sinfi qanday?\n\n***Yechim:*** E’tibor bering, qachonki identifikator uzunligi 31 ta belgidan qisqa bo’lsa, $R_{31}$ ta’rifiga ko’ra uning ekvivalentlik sinfi faqat o’zini o’z ichiga oladi. `Number_of_tropical_storms` identifikatori 25 ta belgidan iborat bo’lganligi sababli, uning ekvivalentlik sinfida aynan bitta element bor, ya’ni uning o’zi.\n\n`Number_of_named_tropical_storms` identifikatori aynan 31 ta belgidan iborat. Boshqa bir identifikator faqat va faqat xuddi shu 31 ta belgi bilan boshlansa unga ekvivalent bo’ladi. Demak, ushbu identifikatorning ekvivalentlik sinfi `Number_of_named_tropical_storms` 31 ta belgisi bilan boshlanuvchi barcha identifikatorlar to’plamidan iborat.\n\nShuningdek, `Number_of_named_tropical_storms_in_the_Atlantic_in_2017` identifikatorining dastlabki 31 ta belgisi ham `Number_of_named_tropical_storms` bilan bir xil bo’lganligi sababli, bu ikkala identifikator bitta ekvivalentlik sinfiga tegishli bo’ladi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-03",
+            "M14-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-18-E1",
+            "M14-ML-18-E2",
+            "M14-ML-18-E3",
+            "M14-ML-18-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ekvivalentlik munosabati $R$ da $a$ ning sinfi $[a]_R = \\{s \\mid (a, s) \\in R\\}$ — $a$ ga ekvivalent barcha elementlar; sinfning istalgan elementi uning vakili. $m$ modul bo'yicha taqqoslash sinflari: $[a]_m = \\{a + km \\mid k \\in \\mathbb Z\\}$, ular $m$ ta: $[0]_m, \\dots, [m-1]_m$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-19"
+        }
+      ],
+      "notes_for_reviewers": "S29 dagi misollar ma'ruzaning 8–10-misollari bilan bir xil. Ma'ruzaning 10-misoli ($R_3$ bo'yicha bitli satr sinfi) bu yerda mashq sifatida ishlatilmaydi."
+    },
+    {
+      "id": "M14-ML-19",
+      "segment_id": "M14-SEG-19",
+      "order": 19,
+      "title": "Sinflar kesishmaydi yoki ustma-ust tushadi",
+      "video_only": false,
+      "objective": "Ekvivalentlik sinflari yo ustma-ust tushishini, yo kesishmasligini (2-teorema) tushunish va isbotlash.",
+      "learning_outcomes": [
+        "M14-LO5"
+      ],
+      "concepts": [
+        "classes_disjoint"
+      ],
+      "slide_range": [
+        "M14-S30",
+        "M14-S30"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$A$ maktabingizdagi aynan bitta yo’nalish (major) bo’yicha tahsil olayotgan talabalar to’plami bo’lsin. $R$ munosabati esa $A$ dagi $(x, y)$ juftliklardan iborat bo’lib, $x$ va $y$ bir xil mutaxassislikka ega bo’lgan talabalardir. U holda $R$ ekvivalentlik munosabatidir."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz ko’rishimiz mumkinki, $R$ munosabati $A$ dagi barcha talabalarni o’zaro kesishmaydigan qism to’plamlarga ajratadi, bu yerda har bir qism to’plam ma’lum bir yo’nalishdagi talabalarni o’z ichiga oladi. Masalan, bir qism to’plamda faqat kompyuter fanlari mutaxassisligida o’qiyotganlar, ikkinchisida esa faqat tarix bo’yicha o’qiyotganlar bo’ladi. Bundan tashqari, bu qism to’plamlar $R$ ning ekvivalentlik sinflaridir. Ushbu misol ekvivalentlik munosabatining ekvivalentlik sinflari qanday qilib to’plamni o’zaro kesishmaydigan (disjoint), bo’sh bo’lmagan qism to’plamlarga ajratishini (partition) ko’rsatadi. Biz quyidagi muhokamada bu tushunchalarni aniqroq ko’rib chiqamiz."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$R$ munosabati $A$ to’plamdagi ekvivalentlik munosabati bo’lsin. 2-teorema $A$ ning ikkita elementining ekvivalentlik sinflari yo mutlaqo bir xil, yoki umuman kesishmasligini ko’rsatadi."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**2-TEOREMA** $R$ $A$ to’plamdagi ekvivalentlik munosabati bo’lsin. $A$ ning $a$ va $b$ elementlari uchun quyidagi tasdiqlar teng kuchlidir (ekvivalentdir):"
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "*Isbot:* Biz avval (i) dan (ii) kelib chiqishini ko’rsatamiz. $aRb$ deb faraz qilaylik. Biz $[a] \\subseteq [b]$ va $[b] \\subseteq [a]$ ekanligini ko’rsatish orqali $[a] = [b]$ ni isbotlaymiz. $c \\in [a]$ bo’lsin. U holda $aRc$ o’rinli. $aRb$ bo’lganligi va $R$ simmetrik bo’lganligi uchun $bRa$ ni bilamiz. Qolaversa, $R$ tranzitiv bo’lgani va $bRa$ hamda $aRc$ o’rinli bo’lgani uchun, bundan $bRc$ kelib chiqadi. Demak, $c \\in [b]$. Bu $[a] \\subseteq [b]$ ekanligini ko’rsatadi. $[b] \\subseteq [a]$ ekanligining isboti ham xuddi shunday; u o’quvchiga mashq sifatida qoldiriladi."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Ikkinchidan, (ii) dan (iii) kelib chiqishini ko’rsatamiz. $[a] = [b]$ deb faraz qilamiz. Bundan $[a] \\cap [b] \\ne \\emptyset$ kelib chiqadi, chunki $[a]$ bo’sh emas (chunki $R$ refleksiv bo’lgani uchun $a \\in [a]$)."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Nihoyat, (iii) dan (i) kelib chiqishini isbotlaymiz. $[a] \\cap [b] \\ne \\emptyset$ deb faraz qilaylik. Unda $c \\in [a]$ va $c \\in [b]$ shartni qanoatlantiruvchi $c$ element mavjud. Boshqacha aytganda, $aRc$ va $bRc$ o’rinli. Simmetriklik xossasiga ko’ra $cRb$. Keyin tranzitivlikka ko’ra, $aRc$ va $cRb$ bo’lganligi sababli, bizda $aRb$ o’rinli bo’ladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S30",
+              "title": "Sinflar kesishmaydi yoki ustma-ust tushadi",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": "presentations/slides/M14-S30.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "aRb \\iff [a] = [b] \\iff [a] \\cap [b] \\ne \\varnothing",
+              "label": "2-teorema",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-19-E1",
+            "M14-ML-19-E2",
+            "M14-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "2-teorema: ekvivalentlik munosabatida $aRb$, $[a] = [b]$ va $[a] \\cap [b] \\ne \\varnothing$ teng kuchli. Demak ikki sinf yo ustma-ust tushadi, yo kesishmaydi; har bir sinf bo'sh emas ($a \\in [a]$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "S30 dagi isbot ma'ruzaning 2-teoremasi bilan bir xil."
+    },
+    {
+      "id": "M14-ML-20",
+      "segment_id": "M14-SEG-20",
+      "order": 20,
+      "title": "Bo'linish va ekvivalentlik",
+      "video_only": false,
+      "objective": "To'plamning bo'linishini ta'riflash va tekshirish, ekvivalentlik munosabatidan bo'linish va bo'linishdan ekvivalentlik munosabati qurish (3-teorema).",
+      "learning_outcomes": [
+        "M14-LO5"
+      ],
+      "concepts": [
+        "partition",
+        "partition_correspondence"
+      ],
+      "slide_range": [
+        "M14-S31",
+        "M14-S32"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz endi ekvivalentlik munosabati to’plamni qanday qilib bo’linishga (partition) olib kelishini ko’rsatadigan holatga keldik. $R$ $A$ to’plamdagi ekvivalentlik munosabati bo’lsin. $R$ ning barcha ekvivalentlik sinflarining birlashmasi butun $A$ ni tashkil qiladi, chunki $A$ ning har bir $a$ elementi o’zining ekvivalentlik sinfida, ya’ni $[a]_R$ da mavjud. Boshqacha qilib aytganda, $$\\bigcup_{a \\in A} [a]_R = A.$$ Bunga qo’shimcha ravishda, 2-teoremaga ko’ra, bu ekvivalentlik sinflari yoki o’zaro teng, yoki umuman kesishmaydi, ya’ni qachonki $[a]_R \\ne [b]_R$ bo’lsa: $$[a]_R \\cap [b]_R = \\emptyset.$$ Ushbu ikkita kuzatuv shuni ko’rsatadiki, ekvivalentlik sinflari $A$ ning bo’linishini (partition) tashkil qiladi, chunki ular $A$ ni o’zaro kesishmaydigan qism to’plamlarga ajratadi."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Aniqroq qilib aytganda, $S$ to’plamning **bo’linishi** (partition) bu shunday o’zaro kesishmaydigan, bo’sh bo’lmagan $S$ ning qism to’plamlari to’plamiki, ularning birlashmasi $S$ ning o’ziga teng bo’ladi. Ya’ni, $A_i, i \\in I$ (bu yerda $I$ indekslar to’plami) qism to’plamlar kolleksiyasi $S$ ning bo’linishini tashkil etadi faqat va faqat qachonki: $$A_i \\ne \\emptyset \\quad \\text{barcha } i \\in I \\text{ uchun},$$ $$A_i \\cap A_j = \\emptyset \\quad \\text{qachonki } i \\ne j \\text{ bo'lsa},$$ va $$\\bigcup_{i \\in I} A_i = S.$$"
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "14.2.1-rasmda to’plamning bo’linishi tushunchasi tasvirlangan."
+            },
+            {
+              "ref": "M14-L-FIG-14.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "*Rasm 14.2.1: To’plamning bo’linishi (partition).*"
+            },
+            {
+              "ref": "M14-L-EX-14.2-12",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 12**\n\nFaraz qilaylik, $S = \\{1, 2, 3, 4, 5, 6\\}$. $A_1 = \\{1, 2, 3\\}$, $A_2 = \\{4, 5\\}$ va $A_3 = \\{6\\}$ to’plamlar kolleksiyasi $S$ ning bo’linishini tashkil etadi, chunki bu to’plamlar o’zaro kesishmaydi va ularning birlashmasi $S$ ga teng."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz to’plamdagi ekvivalentlik munosabatining ekvivalentlik sinflari to’plamning bo’linishini hosil qilishini ko’rdik. Bu bo’linishdagi $S$ ning qism to’plamlari aynan ekvivalentlik sinflaridir. Aksincha, to’plamning har qanday bo’linishidan ekvivalentlik munosabatini hosil qilish uchun foydalanish mumkin. Ikkita element faqat va faqat ushbu bo’linishning bitta qism to’plamiga tegishli bo’lsagina, ular bu munosabat bo’yicha ekvivalent hisoblanadi."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Buni ko’rish uchun, faraz qilamizki, $\\{A_i \\mid i \\in I\\}$ $S$ dagi bo’linish bo’lsin. $R$ shunday munosabat bo’lsinki, u $S$ dagi barcha $(x, y)$ juftliklardan iborat, bu yerda $x$ va $y$ bo’linishdagi bitta $A_i$ qism to’plamiga tegishli. $R$ ekvivalentlik munosabati ekanligini ko’rsatish uchun uning refleksiv, simmetrik va tranzitiv ekanligini isbotlashimiz kerak. Har bir $a \\in S$ uchun $(a, a) \\in R$ o’rinli ekanligini ko’ramiz, chunki $a$ o’zi bilan bitta qism to’plamga tegishli. Demak, $R$ refleksiv. Agar $(a, b) \\in R$ bo’lsa, $b$ va $a$ bo’linishdagi bitta qism to’plamda bo’ladi, demak $(b, a) \\in R$ ham o’rinli. Demak, $R$ simmetrik. Agar $(a, b) \\in R$ va $(b, c) \\in R$ bo’lsa, unda $a$ va $b$ bo’linishdagi bitta $X$ qism to’plamda, va $b$ hamda $c$ bitta $Y$ qism to’plamda bo’ladi. Bo’linishdagi to’plamlar o’zaro kesishmagani sababli va $b$ ham $X$, ham $Y$ ga tegishli bo’lganligi tufayli, bundan $X = Y$ kelib chiqadi. Binobarin, $a$ va $c$ bo’linishdagi bitta qism to’plamda bo’ladi, ya’ni $(a, c) \\in R$. Shunday qilib, $R$ tranzitivdir."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Bundan $R$ ekvivalentlik munosabati ekanligi kelib chiqadi. $R$ ning ekvivalentlik sinflari bog’liq elementlarni o’z ichiga olgan $S$ ning qism to’plamlaridan iborat va $R$ ning ta’rifiga ko’ra bular bo’linishdagi qism to’plamlarning xuddi o’zidir."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "**3-TEOREMA** $R$ $S$ to’plamdagi ekvivalentlik munosabati bo’lsin. U holda $R$ ning ekvivalentlik sinflari $S$ ning bo’linishini hosil qiladi. Aksincha, $S$ to’plamning $\\{A_i \\mid i \\in I\\}$ bo’linishi berilgan bo’lsa, $A_i$ ($i \\in I$) to’plamlari o’zining ekvivalentlik sinflari bo’lgan $R$ ekvivalentlik munosabati mavjud."
+            },
+            {
+              "ref": "M14-L-EX-14.2-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\n12-misolda berilgan $S=\\{1, 2, 3, 4, 5, 6\\}$ to’plamining $A_1 = \\{1, 2, 3\\}$, $A_2 = \\{4, 5\\}$ va $A_3 = \\{6\\}$ bo’linishlaridan hosil bo’lgan $R$ ekvivalentlik munosabatidagi tartiblangan juftliklarni ro’yxatini yozing.\n\n***Yechim:*** Bo’linishdagi $S$ ning qism to’plamlari $R$ ning ekvivalentlik sinflari hisoblanadi. $(a, b) \\in R$ faqat va faqat qachonki $a$ va $b$ bo’linishdagi bitta qism to’plamga tegishli bo’lsa. $A_1 = \\{1, 2, 3\\}$ ekvivalentlik sinfi bo’lgani uchun (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2) va (3, 3) juftliklari $R$ ga tegishli; $A_2 = \\{4, 5\\}$ ekvivalentlik sinfi bo’lgani uchun (4, 4), (4, 5), (5, 4) va (5, 5) juftliklari $R$ ga tegishli; va nihoyat, $A_3 = \\{6\\}$ bo’lgani uchun (6, 6) juftligi $R$ ga tegishli. Ushbu sanab o’tilganlardan tashqari hech qanday juftlik $R$ ga kirmaydi."
+            },
+            {
+              "ref": "M14-L-14.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$m$ modul bo’yicha taqqoslash sinflari 3-teoremaning foydali illyustratsiyasini taqdim etadi. $m$ ga bo’lganda qolishi mumkin bo’lgan $m$ xil qoldiqqa mos keluvchi $m$ xil taqqoslash sinflari mavjud. Bu $m$ ta taqqoslash sinflari $[0]_m, [1]_m, \\dots, [m-1]_m$ orqali belgilanadi. Ular butun sonlar to’plamining bo’linishini hosil qiladi."
+            },
+            {
+              "ref": "M14-L-EX-14.2-14",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 14**\n\n4 modul bo’yicha taqqoslash munosabatidan kelib chiqadigan butun sonlarning bo’linishidagi to’plamlar nimalardan iborat?\n\n***Yechim:*** 9-misolda biz to’rtta taqqoslash sinfini, ya’ni $[0]_4, [1]_4, [2]_4$ va $[3]_4$ larni topgan edik. Bular quyidagi to’plamlardir: $$\\begin{aligned}\n    {}[0]_4 &= \\{\\dots, -8, -4, 0, 4, 8, \\dots\\}, \\\\\n    [1]_4 &= \\{\\dots, -7, -3, 1, 5, 9, \\dots\\}, \\\\\n    [2]_4 &= \\{\\dots, -6, -2, 2, 6, 10, \\dots\\}, \\\\\n    [3]_4 &= \\{\\dots, -5, -1, 3, 7, 11, \\dots\\}.\n\\end{aligned}$$ Ushbu taqqoslash sinflari o’zaro kesishmaydi va har bir butun son ularning aynan bittasiga tegishli bo’ladi. Boshqacha qilib aytganda, 3-teoremada ta’kidlanganidek, ushbu taqqoslash sinflari butun sonlar to’plamining bo’linishini tashkil qiladi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S31",
+              "title": "To'plamning bo'linishi",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": "presentations/slides/M14-S31.png"
+            },
+            {
+              "id": "M14-S32",
+              "title": "Ekvivalentlik $\\longleftrightarrow$ bo'linish",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": "presentations/slides/M14-S32.png"
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "A_i \\ne \\varnothing,\\quad A_i \\cap A_j = \\varnothing \\;(i \\ne j),\\quad \\bigcup_{i \\in I} A_i = S",
+              "label": "bo'linish ta'rifi",
+              "origin": "authored_from_source",
+              "engine_verified": false
+            }
+          ]
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-04",
+            "M14-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-20-E1",
+            "M14-ML-20-E2",
+            "M14-ML-20-E3",
+            "M14-ML-20-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$S$ ning bo'linishi — bo'sh bo'lmagan, o'zaro kesishmaydigan va birlashmasi $S$ bo'lgan qism to'plamlar. 3-teorema: ekvivalentlik munosabatining sinflari bo'linish hosil qiladi; aksincha, har bir bo'linish uchun sinflari aynan uning qism to'plamlari bo'lgan ekvivalentlik munosabati bor ($(x, y) \\in R \\iff x, y$ bitta qism to'plamda), unda $\\sum |A_i|^2$ ta juftlik."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-21"
+        }
+      ],
+      "notes_for_reviewers": "S31 va S32 dagi misollar ma'ruzaning 12–15-misollari va 3-teorema bilan bir xil. Ma'ruzaning 15-misoli ($R_3$ sinflari) bu yerda blok sifatida ishlatilmaydi."
+    },
+    {
+      "id": "M14-ML-21",
+      "segment_id": "M14-SEG-21",
+      "order": 21,
+      "title": "V-3. Ekvivalentlik sinflari va bo'linishlar (faqat video)",
+      "video_only": true,
+      "objective": null,
+      "learning_outcomes": [
+        "M14-LO4",
+        "M14-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M14-S33",
+        "M14-S34"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S33",
+              "title": "V-3. Ekvivalentlik sinflari va bo'linishlar",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M14-S34",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: ekvivalentlik sinflari va bo'linishlar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M14-ML-22"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M14-ML-22",
+      "segment_id": "M14-SEG-22",
+      "order": 22,
+      "title": "Xulosa va mustaqil ish",
+      "video_only": false,
+      "objective": "Mavzuni takrorlash: xulosa va mustaqil ish mashqlari.",
+      "learning_outcomes": [
+        "M14-LO1",
+        "M14-LO2",
+        "M14-LO3",
+        "M14-LO4",
+        "M14-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M14-S35",
+        "M14-S38"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M14-S35",
+              "title": "3-QISM. Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": "presentations/slides/M14-S35.png"
+            },
+            {
+              "id": "M14-S36",
+              "title": "Xulosa",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": "presentations/slides/M14-S36.png"
+            },
+            {
+              "id": "M14-S37",
+              "title": "Mustaqil ish",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": "presentations/slides/M14-S37.png"
+            },
+            {
+              "id": "M14-S38",
+              "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M14-VID-22",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M14-IC-01",
+            "M14-IC-03",
+            "M14-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M14-ML-22-E1",
+            "M14-ML-22-E2",
+            "M14-ML-22-E3",
+            "M14-ML-22-E4"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Munosabat — $A \\times B$ ning qism to'plami. To'plamdagi munosabatning asosiy xossalari: refleksiv, simmetrik, antisimmetrik, tranzitiv. Munosabatlar ustida to'plam amallari, kompozitsiya va darajalar bajariladi; $R$ tranzitiv $\\iff R^n \\subseteq R$. Ekvivalentlik munosabati (ref. + sim. + tranz.) to'plamni sinflarga — bo'linishga ajratadi va aksincha."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "S36 (xulosa, keyingi mavzu — graflar va daraxtlar, „do'stning do'sti” savoli) va S37 (mustaqil ish) — slayd asosida. S38 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 14.1.6 va 14.2.5 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

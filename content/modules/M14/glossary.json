@@ -1,0 +1,252 @@
+{
+  "module": "M14",
+  "terms": [
+    {
+      "id": "M14-G01",
+      "term": "binar munosabat",
+      "en": "binary relation",
+      "definition": "A dan B ga binar munosabat — A × B Dekart ko'paytmaning qism to'plami; (a, b) ∈ R bo'lsa aRb deb yoziladi.",
+      "refs": [
+        "M14-L-DEF-14.1-01",
+        "M14-S06"
+      ],
+      "first_segment": "M14-SEG-02"
+    },
+    {
+      "id": "M14-G02",
+      "term": "munosabat grafi",
+      "en": "directed graph of a relation",
+      "definition": "Elementlar nuqtalar, (a, b) ∈ R juftliklar a dan b ga o'qlar bilan tasvirlangan chizma; (a, a) — sirtmoq.",
+      "refs": [
+        "M14-L-FIG-14.1.1",
+        "M14-S07"
+      ],
+      "first_segment": "M14-SEG-02"
+    },
+    {
+      "id": "M14-G03",
+      "term": "to'plamdagi munosabat",
+      "en": "relation on a set",
+      "definition": "A dan A ga munosabat, ya'ni A × A ning qism to'plami.",
+      "refs": [
+        "M14-L-DEF-14.1-02",
+        "M14-S09"
+      ],
+      "first_segment": "M14-SEG-04"
+    },
+    {
+      "id": "M14-G04",
+      "term": "refleksiv munosabat",
+      "en": "reflexive relation",
+      "definition": "Har bir a ∈ A uchun (a, a) ∈ R bo'lgan munosabat.",
+      "refs": [
+        "M14-L-DEF-14.1-03",
+        "M14-S11"
+      ],
+      "first_segment": "M14-SEG-05"
+    },
+    {
+      "id": "M14-G05",
+      "term": "simmetrik munosabat",
+      "en": "symmetric relation",
+      "definition": "(a, b) ∈ R bo'lganda doimo (b, a) ∈ R bo'lgan munosabat.",
+      "refs": [
+        "M14-L-DEF-14.1-04",
+        "M14-S12"
+      ],
+      "first_segment": "M14-SEG-06"
+    },
+    {
+      "id": "M14-G06",
+      "term": "antisimmetrik munosabat",
+      "en": "antisymmetric relation",
+      "definition": "(a, b) ∈ R va (b, a) ∈ R dan a = b kelib chiqadigan munosabat.",
+      "refs": [
+        "M14-L-DEF-14.1-04",
+        "M14-S12"
+      ],
+      "first_segment": "M14-SEG-06"
+    },
+    {
+      "id": "M14-G07",
+      "term": "tranzitiv munosabat",
+      "en": "transitive relation",
+      "definition": "(a, b) ∈ R va (b, c) ∈ R bo'lganda doimo (a, c) ∈ R bo'lgan munosabat.",
+      "refs": [
+        "M14-L-DEF-14.1-05",
+        "M14-S13"
+      ],
+      "first_segment": "M14-SEG-07"
+    },
+    {
+      "id": "M14-G08",
+      "term": "irrefleksiv munosabat",
+      "en": "irreflexive relation",
+      "definition": "Hech bir a ∈ A uchun (a, a) ∈ R bo'lmagan munosabat.",
+      "refs": [
+        "M14-L-14.1.6"
+      ],
+      "first_segment": "M14-SEG-08"
+    },
+    {
+      "id": "M14-G09",
+      "term": "asimmetrik munosabat",
+      "en": "asymmetric relation",
+      "definition": "(a, b) ∈ R dan (b, a) ∉ R kelib chiqadigan munosabat.",
+      "refs": [
+        "M14-L-14.1.6"
+      ],
+      "first_segment": "M14-SEG-08"
+    },
+    {
+      "id": "M14-G10",
+      "term": "munosabat matritsasi",
+      "en": "zero-one matrix of a relation",
+      "definition": "A = {a₁, …, aₙ} da mᵢⱼ = 1 ⇔ (aᵢ, aⱼ) ∈ R bo'lgan n × n o'lchamli 0–1 matritsa.",
+      "refs": [
+        "M14-S15"
+      ],
+      "first_segment": "M14-SEG-08"
+    },
+    {
+      "id": "M14-G11",
+      "term": "teskari munosabat",
+      "en": "inverse relation",
+      "definition": "R⁻¹ = {(b, a) | (a, b) ∈ R} — B dan A ga munosabat.",
+      "refs": [
+        "M14-L-14.1.6"
+      ],
+      "first_segment": "M14-SEG-10"
+    },
+    {
+      "id": "M14-G12",
+      "term": "to'ldiruvchi munosabat",
+      "en": "complementary relation",
+      "definition": "R̄ = {(a, b) | (a, b) ∉ R}.",
+      "refs": [
+        "M14-L-14.1.6"
+      ],
+      "first_segment": "M14-SEG-10"
+    },
+    {
+      "id": "M14-G13",
+      "term": "kompozitsiya",
+      "en": "composite of relations",
+      "definition": "S ∘ R = {(a, c) | biror b uchun (a, b) ∈ R va (b, c) ∈ S}.",
+      "refs": [
+        "M14-L-DEF-14.1-06",
+        "M14-S19"
+      ],
+      "first_segment": "M14-SEG-11"
+    },
+    {
+      "id": "M14-G14",
+      "term": "munosabat darajalari",
+      "en": "powers of a relation",
+      "definition": "R¹ = R, Rⁿ⁺¹ = Rⁿ ∘ R; (a, b) ∈ Rⁿ ⇔ R bo'ylab a dan b ga n qadamli yo'l bor.",
+      "refs": [
+        "M14-L-DEF-14.1-07",
+        "M14-S20"
+      ],
+      "first_segment": "M14-SEG-12"
+    },
+    {
+      "id": "M14-G15",
+      "term": "ekvivalentlik munosabati",
+      "en": "equivalence relation",
+      "definition": "Refleksiv, simmetrik va tranzitiv munosabat.",
+      "refs": [
+        "M14-L-DEF-14.2-01",
+        "M14-S25"
+      ],
+      "first_segment": "M14-SEG-14"
+    },
+    {
+      "id": "M14-G16",
+      "term": "ekvivalent elementlar",
+      "en": "equivalent elements",
+      "definition": "Ekvivalentlik munosabati bilan bog'langan elementlar; a ∼ b.",
+      "refs": [
+        "M14-L-DEF-14.2-02",
+        "M14-S25"
+      ],
+      "first_segment": "M14-SEG-14"
+    },
+    {
+      "id": "M14-G17",
+      "term": "m modul bo'yicha taqqoslanish",
+      "en": "congruence modulo m",
+      "definition": "a ≡ b (mod m) ⇔ m | a − b; butun sonlardagi ekvivalentlik munosabati (m > 1).",
+      "refs": [
+        "M14-L-EX-14.2-03",
+        "M14-S26"
+      ],
+      "first_segment": "M14-SEG-15"
+    },
+    {
+      "id": "M14-G18",
+      "term": "Rₙ munosabati",
+      "en": "relation Rₙ on strings",
+      "definition": "s Rₙ t ⇔ s = t yoki s va t kamida n belgili bo'lib, dastlabki n belgisi bir xil.",
+      "refs": [
+        "M14-L-EX-14.2-05",
+        "M14-S27"
+      ],
+      "first_segment": "M14-SEG-16"
+    },
+    {
+      "id": "M14-G19",
+      "term": "ekvivalentlik sinfi",
+      "en": "equivalence class",
+      "definition": "[a]_R = {s | (a, s) ∈ R} — a ga ekvivalent barcha elementlar.",
+      "refs": [
+        "M14-L-DEF-14.2-03",
+        "M14-S29"
+      ],
+      "first_segment": "M14-SEG-18"
+    },
+    {
+      "id": "M14-G20",
+      "term": "sinf vakili",
+      "en": "representative of a class",
+      "definition": "Ekvivalentlik sinfining istalgan elementi; b ∈ [a] bo'lsa [b] = [a].",
+      "refs": [
+        "M14-L-14.2.3",
+        "M14-S29"
+      ],
+      "first_segment": "M14-SEG-18"
+    },
+    {
+      "id": "M14-G21",
+      "term": "taqqoslash sinflari",
+      "en": "congruence classes",
+      "definition": "m modul bo'yicha taqqoslanishning ekvivalentlik sinflari [a]_m = {a + km | k ∈ Z}; ular m ta.",
+      "refs": [
+        "M14-L-14.2.3",
+        "M14-S29"
+      ],
+      "first_segment": "M14-SEG-18"
+    },
+    {
+      "id": "M14-G22",
+      "term": "bo'linish",
+      "en": "partition",
+      "definition": "S ning bo'sh bo'lmagan, o'zaro kesishmaydigan va birlashmasi S bo'lgan qism to'plamlari kolleksiyasi.",
+      "refs": [
+        "M14-L-14.2.4",
+        "M14-S31"
+      ],
+      "first_segment": "M14-SEG-20"
+    },
+    {
+      "id": "M14-G23",
+      "term": "qismiy bo'linish",
+      "en": "refinement of a partition",
+      "definition": "P₁ ning har bir to'plami P₂ ning biror to'plamining qism to'plami bo'lsa, P₁ — P₂ ning qismiy bo'linishi.",
+      "refs": [
+        "M14-L-14.2.5"
+      ],
+      "first_segment": "M14-SEG-20"
+    }
+  ]
+}

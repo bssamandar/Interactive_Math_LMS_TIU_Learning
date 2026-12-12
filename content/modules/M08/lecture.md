@@ -85,7 +85,7 @@ Har biri qalin harf bilan belgilangan ushbu to’plamlar diskret matematikada mu
 (E’tibor bering, ba’zi odamlar $0$ ni natural son deb hisoblamaydi, shuning uchun boshqa kitoblarni o’qiganda *natural sonlar* atamasi qanday ishlatilishini tekshirib ko’ring.)
 
 Hisob (matematik analiz) va boshqa fanlarda o’rganiladigan to’plamlar orasida $a$ va $b$ sonlari orasidagi barcha haqiqiy sonlar to’plami bo’lgan, $a$ va $b$ ni o’z ichiga oladigan yoki olmaydigan **oraliqlar** mavjud. Agar $a$ va $b$ haqiqiy sonlar va $a \leq b$ bo’lsa, biz bu oraliqlarni quyidagicha belgilaymiz: $$\begin{aligned}
-&= \{x \mid a \leq x \leq b\} \\
+    {}[a, b] &= \{x \mid a \leq x \leq b\} \\
     [a, b) &= \{x \mid a \leq x < b\} \\
     (a, b] &= \{x \mid a < x \leq b\} \\
     (a, b) &= \{x \mid a < x < b\}
