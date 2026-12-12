@@ -54,8 +54,21 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             allowed = set(ex.get("variables", []))
             if allowed and not set(L.variables(ans)) <= allowed:
                 errs.append("formula_input: answer uses variables outside `variables`")
-            if isinstance(ex.get("formula"), str) and not L.equivalent(ex["formula"], ans, dialect):
-                errs.append(f"formula_input: answer {ex['answer']!r} is not equivalent to the given {ex['formula']!r}")
+            vs0 = ex.get("variables") or L.variables(ans)
+            dc = sorted(set(ex.get("dont_care", [])))
+            care = [i for i in range(2 ** len(vs0)) if (2 ** len(vs0) - 1 - i) not in dc]   # textbook row index
+            if isinstance(ex.get("formula"), str):
+                ca, cf = L.column(ans, vs0, dialect), L.column(ex["formula"], vs0, dialect)
+                if any(ca[i] != cf[i] for i in care):
+                    errs.append(f"formula_input: answer {ex['answer']!r} is not equivalent to the given {ex['formula']!r}")
+            if ex.get("minimal"):
+                if not isinstance(ex.get("formula"), str):
+                    errs.append("formula_input: minimal needs `formula`")
+                else:
+                    ms = L.minimal_sop(ex["formula"], vs0, dialect, dc)
+                    if L.literal_count(ans) != ms["min_literals"]:
+                        errs.append(f"formula_input: reference answer has {L.literal_count(ans)} literals, minimum is {ms['min_literals']} ({ms['expressions'][0]})")
+                    ex = dict(ex, form="sop", max_literals=ms["min_literals"])
             if ex.get("circuit") and not L.equivalent(circuit_output(ex["circuit"], ex.get("circuit_output")), to_logic(ex["answer"], dialect)):
                 errs.append(f"formula_input: answer {ex['answer']!r} is not what the circuit computes")
             forbid = set(ex.get("forbid_ops", []))
@@ -76,6 +89,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 key["form"] = ex["form"]
             if ex.get("max_literals") is not None:
                 key["max_literals"] = ex["max_literals"]
+            if dc:
+                key["dont_care_rows"] = [2 ** len(vs) - 1 - m for m in dc]
         elif t == "bitwise":
             key = {"answer": L.bitwise(ex["x"], ex["y"], ex["op"])}
             if "answer" in ex and ex["answer"].replace(" ", "") != key["answer"].replace(" ", ""):
@@ -110,6 +125,11 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     val = 2 ** (2 ** int(chk["n"]))
                 elif chk["kind"] == "minterm_count":
                     val = sum(L.column(n, chk.get("variables") or L.variables(n), dialect))
+                elif chk["kind"] in ("prime_count", "essential_count", "min_literals", "min_terms"):
+                    vs1 = chk.get("variables") or L.variables(n)
+                    ms = L.minimal_sop(n, vs1, dialect, chk.get("dont_care", []))
+                    val = {"prime_count": len(ms["primes"]), "essential_count": len(ms["essential"]),
+                           "min_literals": ms["min_literals"], "min_terms": ms["min_terms"]}[chk["kind"]]
                 elif chk["kind"] == "gate_count":
                     val = len(ex["circuit"]["gates"])
                 elif chk["kind"] == "circuit_value":
@@ -287,6 +307,29 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
                  if L.evaluate(chk["formula"], {v: b == "1" for v, b in zip(vs, o["row"])}, dialect)]
         if truth != correct:
             errs.append(f"true_rows_options: engine says {truth}, keyed {correct}")
+    elif k in ("prime_options", "essential_options"):
+        # options carry a product `formula`; keyed = those that are prime (essential) implicants of chk.formula
+        vs = chk["variables"]
+        ms = L.minimal_sop(chk["formula"], vs, dialect, chk.get("dont_care", []))
+        pool = ms["primes"] if k == "prime_options" else ms["essential"]
+        terms = {L.to_str(L.parse(L.pattern_term(p, vs), dialect), dialect=dialect) for p in pool}
+        def norm_term(f):
+            lits = sorted((L.literal(x) for x in L.flatten(L.parse(f, dialect), "and")), key=lambda l: vs.index(l[0]))
+            return L.to_str(L.parse("".join(v + ("" if pos else "'") for v, pos in lits) or "1", dialect), dialect=dialect)
+        truth = [i for i, o in enumerate(ex["options"]) if norm_term(o["formula"]) in terms]
+        if truth != correct:
+            errs.append(f"{k}: engine says {truth} ({sorted(terms)}), keyed {correct}")
+    elif k == "minimal_options":
+        vs = chk["variables"]
+        ms = L.minimal_sop(chk["formula"], vs, dialect, chk.get("dont_care", []))
+        care = [m for m in range(2 ** len(vs)) if m not in set(chk.get("dont_care", []))]
+        def is_min(f):
+            on = set(L.ones_index(f, vs, dialect)); target = set(ms["ones"])
+            return (all((m in on) == (m in target) for m in care) and L.normal_form_problem(f, vs, "sop", dialect) is None
+                    and L.literal_count(f, dialect) == ms["min_literals"])
+        truth = [i for i, o in enumerate(ex["options"]) if is_min(o["formula"])]
+        if truth != correct:
+            errs.append(f"minimal_options: engine says {truth} (min {ms['expressions']}), keyed {correct}")
     elif k == "translation_options":
         # Bool equation chk.bool = chk.rhs  ->  options carry logic-dialect `logic` and `rhs`
         src = L.parse(chk["bool"], "boolean")

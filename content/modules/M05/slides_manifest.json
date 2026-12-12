@@ -1,0 +1,1408 @@
+{
+  "module": "M05",
+  "source": "5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 65,
+  "student_pages": 42,
+  "rendered_deck_pages": 65,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n5-Mavzu: Sxemalarni minimallashtirish\n[1mm]\nKarnaugh xaritalari va Quine–McCluskey usuli (§3.4)\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M05-S01",
+      "segment_id": "M05-SEG-01",
+      "image": "presentations/slides/M05-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M05-S02",
+      "segment_id": "M05-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZULAR",
+          "label": "— OLDINGI MAVZULAR",
+          "appears_at_step": 1,
+          "text": "3.2: DNSh — mintermlar yig'indisi.\n3.3: formula $\\to$ sxema; elementlar soni.\n[1mm]\nBugun: DNSh ni eng kam literalli yig'indiga keltirish — arzon, tez va ishonchli sxema."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Nega minimallashtirish kerak?\n• Ikki o'zgaruvchili K-xaritalar\n• Uch o'zgaruvchili K-xaritalar; implikantlar\n• To'rt va undan ko'p o'zgaruvchi; Gray kodi\n• Ahamiyatsiz shartlar (don't care)\n• Quine–McCluskey usuli\n• Amaliy keys: „aqlli hovli”\n3.2: DNSh — mintermlar yig'indisi.\n3.3: formula $\\to$ sxema; elementlar soni.\n[1mm]\nBugun: DNSh ni eng kam literalli yig'indiga keltirish — arzon, tez va ishonchli sxema.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M05-S03",
+      "segment_id": "M05-SEG-01",
+      "image": "presentations/slides/M05-S03.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Nega minimallashtirish kerak?",
+      "video_frame": 4,
+      "student_frame": 3,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Nega minimallashtirish kerak?"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nNega minimallashtirish kerak?",
+      "id": "M05-S04",
+      "segment_id": "M05-SEG-02",
+      "image": "presentations/slides/M05-S04.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bir xil ish — turli narx",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Nega minimallashtirish kerak?"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ikki had faqat bitta o'zgaruvchida farq qilsa (biri $y$, biri $\\ov y$), ular bitta hadga birlashadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "(a)\\ [0.6]\n[2mm]\n(b)\\ [0.6]\n$F=1$ faqat $x=y=z=1$ yoki $x=z=1,\\ y=0$ da:\n\\[\nF=xyz+x yz=(y+ y)xz=xz.\n\\]\n(a): 3 ta element + inverter;\n(b): bitta AND.\nIkki had faqat bitta o'zgaruvchida farq qilsa (biri $y$, biri $\\ov y$), ular bitta hadga birlashadi.",
+      "video_frame": 5,
+      "student_frame": 4,
+      "id": "M05-S05",
+      "segment_id": "M05-SEG-02",
+      "image": "presentations/slides/M05-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Minimallashtirish nima?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Nega minimallashtirish kerak?"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (minimallashtirish)",
+          "label": "(minimallashtirish)",
+          "appears_at_step": 1,
+          "text": "Bul funksiyasini ifodalovchi ko'paytmalar yig'indilari orasidan literallar soni eng kam bo'lganini topish jarayoni Bul funksiyasini minimallashtirish deyiladi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — TARIX",
+          "label": "— TARIX",
+          "appears_at_step": 1,
+          "text": "1960-yillar boshigacha elementlar alohida detal edi — har bir element pul. Integral sxemalar paydo bo'lgach ham minimallashtirish muhimligicha qolmoqda."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bul funksiyasini ifodalovchi ko'paytmalar yig'indilari orasidan literallar soni eng kam bo'lganini topish jarayoni Bul funksiyasini minimallashtirish deyiladi.\nFoydasi:\n• kam element — arzon chip;\n• kam kirish — tez hisoblash;\n• bir chipga ko'proq sxema;\n• ishonchlilik oshadi.\n1960-yillar boshigacha elementlar alohida detal edi — har bir element pul. Integral sxemalar paydo bo'lgach ham minimallashtirish muhimligicha qolmoqda.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M05-S06",
+      "segment_id": "M05-SEG-03",
+      "image": "presentations/slides/M05-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ikki usul va murakkablik",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Nega minimallashtirish kerak?"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — K-XARITALAR",
+          "label": "— K-XARITALAR",
+          "appears_at_step": 1,
+          "text": "Karnaugh, 1953. Vizual, qo'lda; 4–6 o'zgaruvchigacha qulay."
+        },
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — QUINE–McCLUSKEY",
+          "label": "— QUINE–McCLUSKEY",
+          "appears_at_step": 1,
+          "text": "1950-yillar. Mexanik — dastur qilib yozish mumkin; istalgan sondagi o'zgaruvchi."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — MURAKKABLIK",
+          "label": "— MURAKKABLIK",
+          "appears_at_step": 1,
+          "text": "Minimallashtirish — NP-to'liq masala: polinomial algoritm topilishi ehtimoli juda kichik. Quine–McCluskey — eksponensial; amalda $\\approx10$ literalgacha. Eng yaxshi algoritmlar ham $\\approx25$ o'zgaruvchigacha to'liq minimallashtiradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Karnaugh, 1953. Vizual, qo'lda; 4–6 o'zgaruvchigacha qulay.\n1950-yillar. Mexanik — dastur qilib yozish mumkin; istalgan sondagi o'zgaruvchi.\nMinimallashtirish — NP-to'liq masala: polinomial algoritm topilishi ehtimoli juda kichik. Quine–McCluskey — eksponensial; amalda $\\approx10$ literalgacha. Eng yaxshi algoritmlar ham $\\approx25$ o'zgaruvchigacha to'liq minimallashtiradi.\nKatta sxemalar uchun — evristik usullar (har doim minimal emas).",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M05-S07",
+      "segment_id": "M05-SEG-03",
+      "image": "presentations/slides/M05-S07.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Ikki o'zgaruvchili K-xaritalar",
+      "video_frame": 8,
+      "student_frame": 7,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nIkki o'zgaruvchili K-xaritalar",
+      "id": "M05-S08",
+      "segment_id": "M05-SEG-04",
+      "image": "presentations/slides/M05-S08.png"
+    },
+    {
+      "kind": "frame",
+      "title": "K-xarita: mintermlar uchun „jadval”",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\ov xy$ katagi $xy$ va $\\ov x\\,\\ov y$ bilan qo'shni; \\ $x\\ov y$ bilan qo'shni emas (diagonal)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n• 2 o'zgaruvchi — 4 minterm — 4 katak;\n• minterm ifodada bo'lsa, katakka 1 yoziladi;\n• ikki katak qo'shni, agar mintermlari bitta literalda farq qilsa.\n$\\ov xy$ katagi $xy$ va $\\ov x\\,\\ov y$ bilan qo'shni; \\ $x\\ov y$ bilan qo'shni emas (diagonal).",
+      "video_frame": 9,
+      "student_frame": 8,
+      "id": "M05-S09",
+      "segment_id": "M05-SEG-04",
+      "image": "presentations/slides/M05-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "1-misol: K-xaritalarni tuzish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 1",
+          "label": "1",
+          "appears_at_step": 1,
+          "text": "Quyidagilar uchun K-xaritalarni tuzing: \\ (a) $xy+\\ov xy$; \\ (b) $x\\ov y+\\ov xy$; \\ (c) $\\ov xy+\\ov x\\,\\ov y+x\\ov y$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Quyidagilar uchun K-xaritalarni tuzing: \\ (a) $xy+\\ov xy$; \\ (b) $x\\ov y+\\ov xy$; \\ (c) $\\ov xy+\\ov x\\,\\ov y+x\\ov y$.\n[rasm]",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M05-S10",
+      "segment_id": "M05-SEG-04",
+      "image": "presentations/slides/M05-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Birlashtirish qoidasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — QOIDA",
+          "label": "— QOIDA",
+          "appears_at_step": 1,
+          "text": "• $1$ larni bloklarga ajratamiz;\n• bloklar imkon qadar katta;\n• bloklar soni imkon qadar kam;\n• har bir $1$ kamida bitta blokda."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Qo'shni ikki katakda $1$ bo'lsa — ularni bitta literalga birlashtiramiz:\n\\[\nx y+ x\\, y=(x+ x) y= y.\n\\]\nTo'rtala katakda $1$ bo'lsa — funksiya $\\equiv 1$.\n• $1$ larni bloklarga ajratamiz;\n• bloklar imkon qadar katta;\n• bloklar soni imkon qadar kam;\n• har bir $1$ kamida bitta blokda.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M05-S11",
+      "segment_id": "M05-SEG-05",
+      "image": "presentations/slides/M05-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "2-misol: soddalashtirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 2",
+          "label": "2",
+          "appears_at_step": 1,
+          "text": "1-misoldagi ifodalarni soddalashtiring."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "(b) da kataklar diagonal — birlashmaydi: $x\\ov y+\\ov xy=x\\oplus y$ ni soddalashtirib bo'lmaydi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "1-misoldagi ifodalarni soddalashtiring.\n[rasm]\n(b) da kataklar diagonal — birlashmaydi: $x\\ov y+\\ov xy=x\\oplus y$ ni soddalashtirib bo'lmaydi.",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M05-S12",
+      "segment_id": "M05-SEG-05",
+      "image": "presentations/slides/M05-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Maurice Karnaugh (1924–2022)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[portret: Maurice\nKarnaugh]\n• Nyu-Yorkda tug'ilgan; City College of New York (bakalavr), Yale (magistr, PhD);\n• 1952–1966: Bell Laboratories; 1966–1970: AT\\ | T Federal Systems Division;\n• 1970-yildan: IBM tadqiqotchisi;\n• 1953: „The Map Method for Synthesis of Combinatorial Logic Circuits” — K-xaritalar;\n• usul E. W. Veitch ishlariga asoslangan.",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M05-S13",
+      "segment_id": "M05-SEG-05",
+      "image": "presentations/slides/M05-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Ikki o'zgaruvchili K-xarita",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 14,
+      "student_frame": null,
+      "id": "M05-S14",
+      "segment_id": "M05-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Ikki o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 15,
+      "student_frame": null,
+      "id": "M05-S15",
+      "segment_id": "M05-SEG-06",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Uch o'zgaruvchili K-xaritalar",
+      "video_frame": 16,
+      "student_frame": 13,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nUch o'zgaruvchili K-xaritalar",
+      "id": "M05-S16",
+      "segment_id": "M05-SEG-07",
+      "image": "presentations/slides/M05-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Uch o'zgaruvchi: 8 katak",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Ustunlar $yz,\\ y\\ov z,\\ \\ov y\\,\\ov z,\\ \\ov yz$ tartibida: qo'shni ustunlar faqat bitta literal bilan farq qiladi."
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — SILINDR",
+          "label": "— SILINDR",
+          "appears_at_step": 1,
+          "text": "Xaritani silindrga o'rasak, eng chap ($yz$) va eng o'ng ($\\ov yz$) ustunlar yonma-yon tushadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\nUstunlar $yz,\\ y\\ov z,\\ \\ov y\\,\\ov z,\\ \\ov yz$ tartibida: qo'shni ustunlar faqat bitta literal bilan farq qiladi.\nXaritani silindrga o'rasak, eng chap ($yz$) va eng o'ng ($\\ov yz$) ustunlar yonma-yon tushadi.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M05-S17",
+      "segment_id": "M05-SEG-07",
+      "image": "presentations/slides/M05-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bloklar va ular beradigan hadlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n2 katak $\\to$ 2 literal; 4 katak $\\to$ 1 literal; 8 katak $\\to$ 0 literal (doimiy 1).",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M05-S18",
+      "segment_id": "M05-SEG-07",
+      "image": "presentations/slides/M05-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Implikant, asosiy va zaruriy implikant",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (implikant)",
+          "label": "(implikant)",
+          "appears_at_step": 1,
+          "text": "Faqat $1$ lardan iborat blokka mos literallar ko'paytmasi — funksiyaning implikanti."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (asosiy implikant)",
+          "label": "(asosiy implikant)",
+          "appears_at_step": 1,
+          "text": "Bloki $1$ lardan iborat kattaroq blok ichiga kirmaydigan implikant — asosiy implikant (prime implicant)."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (zaruriy asosiy implikant)",
+          "label": "(zaruriy asosiy implikant)",
+          "appears_at_step": 1,
+          "text": "Biror $1$ ni faqat u qamrab oladigan asosiy implikant — zaruriy (essential); u albatta javobga kiradi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Faqat $1$ lardan iborat blokka mos literallar ko'paytmasi — funksiyaning implikanti.\nBloki $1$ lardan iborat kattaroq blok ichiga kirmaydigan implikant — asosiy implikant (prime implicant).\nBiror $1$ ni faqat u qamrab oladigan asosiy implikant — zaruriy (essential); u albatta javobga kiradi.\nBarcha $1$ larni eng kam bloklar bilan qamrashning bir nechta usuli bo'lishi mumkin.",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M05-S19",
+      "segment_id": "M05-SEG-08",
+      "image": "presentations/slides/M05-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "3-misol: shartlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 3",
+          "label": "3",
+          "appears_at_step": 1,
+          "text": "K-xaritalar yordamida minimallashtiring:\n• $xy\\ov z + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov y\\,\\ov z$;\n• $x\\ov yz + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$;\n• $xyz + xy\\ov z+x\\ov yz + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$;\n• $xy\\ov z + x\\ov y\\,\\ov z + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — 3 DAQIQA",
+          "label": "— 3 DAQIQA",
+          "appears_at_step": 1,
+          "text": "Har bir band uchun xaritani o'zingiz chizing va bloklarni toping."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "K-xaritalar yordamida minimallashtiring:\n• $xy\\ov z + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov y\\,\\ov z$;\n• $x\\ov yz + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$;\n• $xyz + xy\\ov z+x\\ov yz + x\\ov y\\,\\ov z + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$;\n• $xy\\ov z + x\\ov y\\,\\ov z + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$.\nHar bir band uchun xaritani o'zingiz chizing va bloklarni toping.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M05-S20",
+      "segment_id": "M05-SEG-09",
+      "image": "presentations/slides/M05-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "3-misol: yechim",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "(d): $\\ov y\\,\\ov z$ (punktir) ham asosiy implikant, lekin zaruriy emas — kataklari $x\\ov z$ va $\\ov x\\,\\ov y$ bilan qoplangan."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n(d): $\\ov y\\,\\ov z$ (punktir) ham asosiy implikant, lekin zaruriy emas — kataklari $x\\ov z$ va $\\ov x\\,\\ov y$ bilan qoplangan.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M05-S21",
+      "segment_id": "M05-SEG-09",
+      "image": "presentations/slides/M05-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Uch o'zgaruvchili K-xarita",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 22,
+      "student_frame": null,
+      "id": "M05-S22",
+      "segment_id": "M05-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Uch o'zgaruvchili K-xaritalar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M05-S23",
+      "segment_id": "M05-SEG-10",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. To'rt va undan ko'p o'zgaruvchi",
+      "video_frame": 24,
+      "student_frame": 19,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\nTo'rt va undan ko'p o'zgaruvchi",
+      "id": "M05-S24",
+      "segment_id": "M05-SEG-11",
+      "image": "presentations/slides/M05-S24.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'rt o'zgaruvchi: 16 katak",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n• qatorlar va ustunlar Gray kodi $11,10,00,01$ tartibida;\n• har bir katak 4 ta katak bilan qo'shni;\n• yuqori–pastki qatorlar va chap–o'ng ustunlar ham qo'shni: xarita tor (bublik) sirtiga o'raladi;\n• bloklar: 2, 4, 8, 16 katak.",
+      "video_frame": 25,
+      "student_frame": 20,
+      "id": "M05-S25",
+      "segment_id": "M05-SEG-11",
+      "image": "presentations/slides/M05-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "To'rt o'zgaruvchili bloklar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n$2^k$ ta katakli blok $\\to$ $4-k$ ta literal. \\ To'rt burchak ham bitta blok: $xz$!",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M05-S26",
+      "segment_id": "M05-SEG-11",
+      "image": "presentations/slides/M05-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "4-misol: shartlar",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 4",
+          "label": "4",
+          "appears_at_step": 1,
+          "text": "Soddalashtiring:\n• $wxyz + wxy\\ov z + wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov x\\,\\ov yz + w\\ov x\\,\\ov y\\,\\ov z + \\ov wx\\ov yz + \\ov w\\,\\ov xyz + \\ov w\\,\\ov xy\\ov z$;\n• $wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov xy\\ov z + w\\ov x\\,\\ov y\\,\\ov z + \\ov wx\\ov y\\,\\ov z + \\ov w\\,\\ov xy\\ov z + \\ov w\\,\\ov x\\,\\ov y\\,\\ov z$;\n• $wxy\\ov z + wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov xy\\ov z + w\\ov x\\,\\ov y\\,\\ov z + \\ov wxyz + \\ov wxy\\ov z + \\ov wx\\ov y\\,\\ov z + \\ov wx\\ov yz + \\ov w\\,\\ov xy\\ov z + \\ov w\\,\\ov x\\,\\ov y\\,\\ov z$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Soddalashtiring:\n• $wxyz + wxy\\ov z + wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov x\\,\\ov yz + w\\ov x\\,\\ov y\\,\\ov z + \\ov wx\\ov yz + \\ov w\\,\\ov xyz + \\ov w\\,\\ov xy\\ov z$;\n• $wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov xy\\ov z + w\\ov x\\,\\ov y\\,\\ov z + \\ov wx\\ov y\\,\\ov z + \\ov w\\,\\ov xy\\ov z + \\ov w\\,\\ov x\\,\\ov y\\,\\ov z$;\n• $wxy\\ov z + wx\\ov y\\,\\ov z + w\\ov xyz + w\\ov xy\\ov z + w\\ov x\\,\\ov y\\,\\ov z + \\ov wxyz + \\ov wxy\\ov z + \\ov wx\\ov y\\,\\ov z + \\ov wx\\ov yz + \\ov w\\,\\ov xy\\ov z + \\ov w\\,\\ov x\\,\\ov y\\,\\ov z$.",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M05-S27",
+      "segment_id": "M05-SEG-12",
+      "image": "presentations/slides/M05-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "4-misol: yechim",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[rasm]\n(a) $wyz+wx\\ov z+w\\ov x\\,\\ov y+\\ov w\\,\\ov xy+\\ov wx\\ov yz$; (b) $\\ov y\\,\\ov z+w\\ov xy+\\ov x\\,\\ov z$; (c) $\\ov z+\\ov wx+w\\ov xy$.",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M05-S28",
+      "segment_id": "M05-SEG-12",
+      "image": "presentations/slides/M05-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$n$ o'zgaruvchi: Gray kodi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "To'rt va undan ko'p o'zgaruvchi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 5 O'ZGARUVCHI",
+          "label": "— 5 O'ZGARUVCHI",
+          "appears_at_step": 1,
+          "text": "4 qator: $11,10,00,01$.\n8 ustun: $111,110,100,101,001,000,010,011$.\n[1mm]\nQo'shimcha qo'shni ustunlar: 1–8, 1–4, 2–7, 3–6, 5–8."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — UMUMIY ALGORITM",
+          "label": "— UMUMIY ALGORITM",
+          "appears_at_step": 1,
+          "text": "$1$ lardan iborat $2^k$ katakli bloklarni toping ($n-k$ literal) $\\to$ asosiy implikantlar $\\to$ avval zaruriylarini oling $\\to$ qolgan $1$ larni eng kam qo'shimcha implikant bilan qoplang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• xarita: $2^{\\lfloor n/2\\rfloor}$ qator $\\times$ $2^{\\lceil n/2\\rceil}$ ustun $=2^n$ katak;\n• qator/ustunlar Gray kodi tartibida: qo'shni kodlar bitta bitda farq qiladi;\n• $1\\to x_i$, \\ $0\\to\\ov{x}_i$: \\ $01110\\to \\ov x_1x_2x_3x_4\\ov x_5$.\n4 qator: $11,10,00,01$.\n8 ustun: $111,110,100,101,001,000,010,011$.\n[1mm]\nQo'shimcha qo'shni ustunlar: 1–8, 1–4, 2–7, 3–6, 5–8.\n$1$ lardan iborat $2^k$ katakli bloklarni toping ($n-k$ literal) $\\to$ asosiy implikantlar $\\to$ avval zaruriylarini oling $\\to$ qolgan $1$ larni eng kam qo'shimcha implikant bilan qoplang.",
+      "video_frame": 29,
+      "student_frame": 24,
+      "id": "M05-S29",
+      "segment_id": "M05-SEG-13",
+      "image": "presentations/slides/M05-S29.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Ahamiyatsiz shartlar",
+      "video_frame": 30,
+      "student_frame": 25,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Ahamiyatsiz shartlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nAhamiyatsiz shartlar",
+      "id": "M05-S30",
+      "segment_id": "M05-SEG-14",
+      "image": "presentations/slides/M05-S30.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Ahamiyatsiz shartlar (don't care)",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Ahamiyatsiz shartlar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF (ahamiyatsiz shart)",
+          "label": "(ahamiyatsiz shart)",
+          "appears_at_step": 1,
+          "text": "Hech qachon yuz bermaydigan kirish kombinatsiyalari uchun chiqish qiymati ixtiyoriy — K-xaritada $d$ bilan belgilanadi."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$d$ katakni blok kattalashsa $1$ deb, aks holda $0$ deb olamiz — tanlov bizniki."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — BCD",
+          "label": "— BCD",
+          "appears_at_step": 1,
+          "text": "Ikkilik-kodlangan o'nlik (BCD): har bir raqam 4 bit. \\ $873 = 1000\\;0111\\;0011$.\n16 kombinatsiyadan faqat 10 tasi ishlatiladi $\\Rightarrow$ $1010$–$1111$ — $d$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Hech qachon yuz bermaydigan kirish kombinatsiyalari uchun chiqish qiymati ixtiyoriy — K-xaritada $d$ bilan belgilanadi.\n$d$ katakni blok kattalashsa $1$ deb, aks holda $0$ deb olamiz — tanlov bizniki.\nIkkilik-kodlangan o'nlik (BCD): har bir raqam 4 bit. \\ $873 = 1000\\;0111\\;0011$.\n16 kombinatsiyadan faqat 10 tasi ishlatiladi $\\Rightarrow$ $1010$–$1111$ — $d$.",
+      "video_frame": 31,
+      "student_frame": 26,
+      "id": "M05-S31",
+      "segment_id": "M05-SEG-14",
+      "image": "presentations/slides/M05-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "8-misol: raqam $\\ge 5$ ni aniqlovchi sxema",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Ahamiyatsiz shartlar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Raqam | $wxyz$ | $F$\n0–4 | $0000$–$0100$ | 0\n5 | 0101 | 1\n6 | 0110 | 1\n7 | 0111 | 1\n8 | 1000 | 1\n9 | 1001 | 1\n10–15 | — | $d$\n[rasm]\n$d$ siz: $w\\ov x\\,\\ov y+\\ov wxy+\\ov wxz$ \\ (9 literal); $d$ bilan: $\\hl{F=w+xy+xz}$ \\ (5 literal).",
+      "video_frame": 32,
+      "student_frame": 27,
+      "id": "M05-S32",
+      "segment_id": "M05-SEG-14",
+      "image": "presentations/slides/M05-S32.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "6-QISM. Quine–McCluskey usuli",
+      "video_frame": 33,
+      "student_frame": 28,
+      "video_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "6-QISM\nQuine–McCluskey usuli",
+      "id": "M05-S33",
+      "segment_id": "M05-SEG-15",
+      "image": "presentations/slides/M05-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Nega boshqa usul kerak?",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — McCLUSKEY (1929–2016)",
+          "label": "— McCLUSKEY (1929–2016)",
+          "appears_at_step": 1,
+          "text": "MIT, Bell Labs, Princeton, Stanford professori; xatolarga chidamli hisoblash, testlash va mantiqiy loyihalash bo'yicha tadqiqotlar; Stanford Center for Reliable Computing direktori."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "K-xaritalar:\n• $n>4$ da noqulay;\n• ko'z bilan qidirishga tayanadi — kompyuterga o'rgatish qiyin.\nQuine–McCluskey (W. V. Quine, E. J. McCluskey, 1950-yillar):\n• asosiy implikantlarni mexanik topadi;\n• ulardan minimal qoplamani tanlaydi.\nMIT, Bell Labs, Princeton, Stanford professori; xatolarga chidamli hisoblash, testlash va mantiqiy loyihalash bo'yicha tadqiqotlar; Stanford Center for Reliable Computing direktori.",
+      "video_frame": 34,
+      "student_frame": 29,
+      "id": "M05-S34",
+      "segment_id": "M05-SEG-15",
+      "image": "presentations/slides/M05-S34.png"
+    },
+    {
+      "kind": "frame",
+      "title": "9-misol: 1-bosqich — birlashtirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 9",
+          "label": "9",
+          "appears_at_step": 1,
+          "text": "$xyz + x\\ov yz + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$ ni minimallashtiring."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bitlar satrlari bitta pozitsiyada farq qilsa birlashadi; farqli joyga tire ($-$). 2-qadamda tirelar bir joyda bo'lishi shart."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$xyz + x\\ov yz + \\ov xyz + \\ov x\\,\\ov yz + \\ov x\\,\\ov y\\,\\ov z$ ni minimallashtiring.\n| Had | Satr | 1-qadam | Satr | 2-qadam | Satr\n1 | $xyz$ | 111 | (1,2) $xz$ | $1-1$ | (1,2,3,4) $z$ | $--1$\n2 | $x\\ov yz$ | 101 | (1,3) $yz$ | $-11$ | |\n3 | $\\ov xyz$ | 011 | (2,4) $\\ov yz$ | $-01$ | |\n4 | $\\ov x\\,\\ov yz$ | 001 | (3,4) $\\ov xz$ | $0-1$ | |\n5 | $\\ov x\\,\\ov y\\,\\ov z$ | 000 | (4,5) $\\ov x\\,\\ov y$ | $00-$ | |\nBitlar satrlari bitta pozitsiyada farq qilsa birlashadi; farqli joyga tire ($-$). 2-qadamda tirelar bir joyda bo'lishi shart.",
+      "video_frame": 35,
+      "student_frame": 30,
+      "id": "M05-S35",
+      "segment_id": "M05-SEG-15",
+      "image": "presentations/slides/M05-S35.png"
+    },
+    {
+      "kind": "frame",
+      "title": "9-misol: 2-bosqich — qoplash jadvali",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "| $xyz$ | $x\\ov yz$ | $\\ov xyz$ | $\\ov x\\,\\ov yz$ | $\\ov x\\,\\ov y\\,\\ov z$\n$z$ | X | X | X | X |\n$\\ov x\\,\\ov y$ | | | | X | X\nIshlatilmagan hadlar — asosiy implikantlar: $z$, $\\ov x\\,\\ov y$.\n[1mm]\nUstunda yagona X $\\Rightarrow$ zaruriy:\n$xyz\\to z$, \\ $\\ov x\\,\\ov y\\,\\ov z\\to\\ov x\\,\\ov y$.\n\\[\nF=z+ x\\, y\n\\]",
+      "video_frame": 36,
+      "student_frame": 31,
+      "id": "M05-S36",
+      "segment_id": "M05-SEG-16",
+      "image": "presentations/slides/M05-S36.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Quine–McCluskey algoritmi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• har bir mintermni $n$ bitli satr bilan yozing ($x_i\\to1$, $\\ov x_i\\to0$);\n• satrlarni $1$ lar soni bo'yicha guruhlang;\n• bitta pozitsiyada farq qiladigan satrlarni birlashtiring ($-$ qo'yib);\n• tirelari bir joyda va bitta pozitsiyada farq qiladiganlarni yana birlashtiring;\n• birlashtirish mumkin bo'lmaguncha davom eting;\n• ishlatilmagan ko'paytmalar — asosiy implikantlar;\n• qoplash jadvali: avval zaruriy implikantlar, so'ng jadvalni qisqartirish va kerak bo'lsa orqaga qaytish (backtracking).",
+      "video_frame": 37,
+      "student_frame": 32,
+      "id": "M05-S37",
+      "segment_id": "M05-SEG-16",
+      "image": "presentations/slides/M05-S37.png"
+    },
+    {
+      "kind": "frame",
+      "title": "10-misol: to'rt o'zgaruvchi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL 10",
+          "label": "10",
+          "appears_at_step": 1,
+          "text": "$wxy\\ov z + w\\ov xyz + w\\ov xy\\ov z + \\ov wxyz + \\ov wx\\ov yz + \\ov w\\,\\ov xyz + \\ov w\\,\\ov x\\,\\ov yz$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$wxy\\ov z + w\\ov xyz + w\\ov xy\\ov z + \\ov wxyz + \\ov wx\\ov yz + \\ov w\\,\\ov xyz + \\ov w\\,\\ov x\\,\\ov yz$\n| Had | Satr | 1-qadam | Satr | 2-qadam | Satr\n1 | $wxy\\ov z$ | 1110 | (1,4) $wy\\ov z$ | $1-10$ | (3,5,6,7) $\\ov wz$ | $0--1$\n2 | $w\\ov xyz$ | 1011 | (2,4) $w\\ov xy$ | $101-$ | |\n3 | $\\ov wxyz$ | 0111 | (2,6) $\\ov xyz$ | $-011$ | |\n4 | $w\\ov xy\\ov z$ | 1010 | (3,5) $\\ov wxz$ | $01-1$ | |\n5 | $\\ov wx\\ov yz$ | 0101 | (3,6) $\\ov wyz$ | $0-11$ | |\n6 | $\\ov w\\,\\ov xyz$ | 0011 | (5,7) $\\ov w\\,\\ov yz$ | $0-01$ | |\n7 | $\\ov w\\,\\ov x\\,\\ov yz$ | 0001 | (6,7) $\\ov w\\,\\ov xz$ | $00-1$ | |\nAsosiy implikantlar: $\\ov wz,\\ wy\\ov z,\\ w\\ov xy,\\ \\ov xyz$.",
+      "video_frame": 38,
+      "student_frame": 33,
+      "id": "M05-S38",
+      "segment_id": "M05-SEG-17",
+      "image": "presentations/slides/M05-S38.png"
+    },
+    {
+      "kind": "frame",
+      "title": "10-misol: qoplash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — JAVOB",
+          "label": "— JAVOB",
+          "appears_at_step": 1,
+          "text": "$\\ov wz+wy\\ov z+w\\ov xy$\nyoki \\ $\\ov wz+wy\\ov z+\\ov xyz$"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "| $wxy\\ov z$ | $w\\ov xyz$ | $\\ov wxyz$ | $w\\ov xy\\ov z$ | $\\ov wx\\ov yz$ | $\\ov w\\,\\ov xyz$ | $\\ov w\\,\\ov x\\,\\ov yz$\n$\\ov wz$ | | | X | | X | X | X\n$wy\\ov z$ | X | | | X | | |\n$w\\ov xy$ | | X | | X | | |\n$\\ov xyz$ | | X | | | | X |\nZaruriy: $\\ov wz$ ($\\ov wxyz$ uchun yagona), $wy\\ov z$ ($wxy\\ov z$ uchun yagona). Qoladi $w\\ov xyz$ — uni $w\\ov xy$ yoki $\\ov xyz$ qoplaydi.\n$\\ov wz+wy\\ov z+w\\ov xy$\nyoki \\ $\\ov wz+wy\\ov z+\\ov xyz$",
+      "video_frame": 39,
+      "student_frame": 34,
+      "id": "M05-S39",
+      "segment_id": "M05-SEG-17",
+      "image": "presentations/slides/M05-S39.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. To'rt o'zgaruvchili K-xarita va $d$-kataklar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 40,
+      "student_frame": null,
+      "id": "M05-S40",
+      "segment_id": "M05-SEG-18",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 6,
+        "title": "Quine–McCluskey usuli"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 41,
+      "student_frame": null,
+      "id": "M05-S41",
+      "segment_id": "M05-SEG-18",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "7-QISM. Amaliy keys va yakun",
+      "video_frame": 42,
+      "student_frame": 35,
+      "video_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "7-QISM\nAmaliy keys va yakun",
+      "id": "M05-S42",
+      "segment_id": "M05-SEG-19",
+      "image": "presentations/slides/M05-S42.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Amaliy keys: „aqlli hovli” yoritish tizimi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — XULOSA",
+          "label": "— XULOSA",
+          "appears_at_step": 1,
+          "text": "Uchala blok zaruriy: formula allaqachon minimal. Foyda: DNSh dagi 4 ta uch kirishli AND o'rniga 3 ta ikki kirishli AND + OR (4-mavzudagi ko'pchilik ovozi sxemasi)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Chiroq ($F$) yonadi, agar:\n• harakat ($x$) VA tun ($y$);\n• tun ($y$) VA pult ($z$);\n• harakat ($x$) VA pult ($z$).\n\\[F=xy+yz+xz\\]\nDNSh: $xyz+xy\\ov z+x\\ov yz+\\ov xyz$ — 4 minterm.\n[rasm]\n[1mm]\nko'k $xy$, qizil $yz$, yashil $xz$ (o'ralish)\nUchala blok zaruriy: formula allaqachon minimal. Foyda: DNSh dagi 4 ta uch kirishli AND o'rniga 3 ta ikki kirishli AND + OR (4-mavzudagi ko'pchilik ovozi sxemasi).",
+      "video_frame": 43,
+      "student_frame": 36,
+      "id": "M05-S43",
+      "segment_id": "M05-SEG-19",
+      "image": "presentations/slides/M05-S43.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: sxema",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "hujum",
+          "heading": "AQLIY HUJUM — GURUHDA 4 DAQIQA",
+          "label": "— GURUHDA 4 DAQIQA",
+          "appears_at_step": 1,
+          "text": "Chiroq faqat tunda ishlasin: \\ $F'=y(x+z)$ ham deb yozish mumkinmi? $F$ bilan solishtiring va elementlarni sanang."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "[0.95]\nChiroq faqat tunda ishlasin: \\ $F'=y(x+z)$ ham deb yozish mumkinmi? $F$ bilan solishtiring va elementlarni sanang.\nYo'q: $F(1,0,1)=1$ (kunduz, harakat + pult), $F'(1,0,1)=0$ — talab o'zgaradi. \\ $F'=y(x+z)$ — atigi 2 element (OR, AND), $F$ uchun esa 4 ta.",
+      "video_frame": 44,
+      "student_frame": 37,
+      "id": "M05-S44",
+      "segment_id": "M05-SEG-19",
+      "image": "presentations/slides/M05-S44.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "lemmabox",
+          "heading": "XULOSA — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• minimallashtirish — literallar soni eng kam ko'paytmalar yig'indisi;\n• K-xarita: qo'shni kataklar bitta literalda farq qiladi; chetlar ham qo'shni (o'ralish);\n• $2^k$ katakli blok $\\to$ $n-k$ literal; bloklar katta va kam bo'lsin;\n• asosiy implikant — kengaytirib bo'lmaydigan blok; zaruriy — biror $1$ ni yolg'iz qoplaydi;\n• $d$-kataklar bloklarni kattalashtirish uchun ishlatiladi;\n• Quine–McCluskey: birlashtirish jadvali + qoplash jadvali — dasturga mos."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• minimallashtirish — literallar soni eng kam ko'paytmalar yig'indisi;\n• K-xarita: qo'shni kataklar bitta literalda farq qiladi; chetlar ham qo'shni (o'ralish);\n• $2^k$ katakli blok $\\to$ $n-k$ literal; bloklar katta va kam bo'lsin;\n• asosiy implikant — kengaytirib bo'lmaydigan blok; zaruriy — biror $1$ ni yolg'iz qoplaydi;\n• $d$-kataklar bloklarni kattalashtirish uchun ishlatiladi;\n• Quine–McCluskey: birlashtirish jadvali + qoplash jadvali — dasturga mos.\nKeyingi mavzu: predikatlar va kvantorlar.",
+      "video_frame": 45,
+      "student_frame": 38,
+      "id": "M05-S45",
+      "segment_id": "M05-SEG-20",
+      "image": "presentations/slides/M05-S45.png"
+    },
+    {
+      "kind": "frame",
+      "title": "O'zingizni tekshiring",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "• $\\ov x\\,\\ov y+\\ov xy+xy$ ni minimallashtiring;\n• $xy\\ov z+x\\ov y\\,\\ov z+\\ov xy\\ov z+\\ov x\\,\\ov y\\,\\ov z$ qaysi bitta literalga teng?\n• 5 o'zgaruvchili K-xaritada necha katak bor? Necha qator va ustun?\n• 4 o'zgaruvchili xaritada 4 katakli blok nechta literal beradi?\n• $\\ov x\\,\\ov y\\,\\ov z+\\ov x\\,\\ov yz+x\\ov yz$ ni Quine–McCluskey bilan minimallashtiring."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $\\ov x\\,\\ov y+\\ov xy+xy$ ni minimallashtiring;\n• $xy\\ov z+x\\ov y\\,\\ov z+\\ov xy\\ov z+\\ov x\\,\\ov y\\,\\ov z$ qaysi bitta literalga teng?\n• 5 o'zgaruvchili K-xaritada necha katak bor? Necha qator va ustun?\n• 4 o'zgaruvchili xaritada 4 katakli blok nechta literal beradi?\n• $\\ov x\\,\\ov y\\,\\ov z+\\ov x\\,\\ov yz+x\\ov yz$ ni Quine–McCluskey bilan minimallashtiring.\nJavoblar: 1) $\\ov x+y$; \\ 2) $\\ov z$; \\ 3) 32; 4 qator, 8 ustun; \\ 4) 2; \\ 5) $\\ov x\\,\\ov y+\\ov yz$.",
+      "video_frame": 46,
+      "student_frame": 39,
+      "id": "M05-S46",
+      "segment_id": "M05-SEG-20",
+      "image": "presentations/slides/M05-S46.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Testga tayyorgarlik: nazorat ro'yxati",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 47,
+      "student_frame": null,
+      "id": "M05-S47",
+      "segment_id": "M05-SEG-20",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 7,
+        "title": "Amaliy keys va yakun"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Savollar?\n[6mm]\n0.62pt\n[4mm]\nE'tiboringiz uchun rahmat!",
+      "video_frame": 48,
+      "student_frame": 40,
+      "id": "M05-S48",
+      "segment_id": "M05-SEG-20",
+      "image": "presentations/slides/M05-S48.png"
+    }
+  ],
+  "slide_lecture_links": [
+    {
+      "slide": "M05-S10",
+      "box": "MISOL 1",
+      "lecture": "M05-L-EX-3.4-01",
+      "exists": true
+    },
+    {
+      "slide": "M05-S12",
+      "box": "MISOL 2",
+      "lecture": "M05-L-EX-3.4-02",
+      "exists": true
+    },
+    {
+      "slide": "M05-S20",
+      "box": "MISOL 3",
+      "lecture": "M05-L-EX-3.4-03",
+      "exists": true
+    },
+    {
+      "slide": "M05-S27",
+      "box": "MISOL 4",
+      "lecture": "M05-L-EX-3.4-04",
+      "exists": true
+    },
+    {
+      "slide": "M05-S35",
+      "box": "MISOL 9",
+      "lecture": "M05-L-EX-3.4-09",
+      "exists": true
+    },
+    {
+      "slide": "M05-S38",
+      "box": "MISOL 10",
+      "lecture": "M05-L-EX-3.4-10",
+      "exists": true
+    }
+  ]
+}

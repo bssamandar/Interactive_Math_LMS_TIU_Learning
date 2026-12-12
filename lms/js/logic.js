@@ -294,14 +294,88 @@
       if (new Set(keys).size !== keys.length) return "bir xil had ikki marta yozilgan (idempotentlik: x + x = x)";
       return null;
     }
+    if (form === 'sop') {
+      if (n.op === 'const') return null;
+      for (const t of flatten(n, 'or')) {
+        const ls = flatten(t, 'and').map(literal);
+        if (!ls.every(Boolean)) return "javob ko'paytmalar yig'indisi emas: har bir had literallar ko'paytmasi bo'lishi kerak (qavslarsiz)";
+        if (new Set(ls.map((l) => l[0])).size !== ls.length) return "bir hadda bitta o'zgaruvchi ikki marta qatnashgan";
+      }
+      return null;
+    }
     throw new Error('unknown form ' + form);
+  }
+
+  // ---------------------------------------------------------------- minimisation (Karnaugh / Quine–McCluskey)
+  const bin = (i, n) => i.toString(2).padStart(n, '0');
+  function onesIndex(f, vars, dialect = 'boolean') {
+    const nd = asNode(f, dialect), n = vars.length, out = [];
+    for (let i = 0; i < 2 ** n; i++) {
+      const env = {}; vars.forEach((v, k) => { env[v] = ((i >> (n - 1 - k)) & 1) === 1; });
+      if (evaluate(nd, env, dialect)) out.push(i);
+    }
+    return out;
+  }
+  function combine(a, b) {
+    const d = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push(i);
+    if (d.length === 1 && a[d[0]] !== '-' && b[d[0]] !== '-') return a.slice(0, d[0]) + '-' + a.slice(d[0] + 1);
+    return null;
+  }
+  const covers = (p, m, n) => { const b = bin(m, n); for (let i = 0; i < n; i++) if (p[i] !== '-' && p[i] !== b[i]) return false; return true; };
+  const patternLiterals = (p) => [...p].filter((c) => c !== '-').length;
+  const patternTerm = (p, vars) => vars.map((v, i) => (p[i] === '-' ? '' : v + (p[i] === '1' ? '' : "'"))).join('') || '1';
+  function primeImplicants(ones, n, dc = []) {
+    let cur = new Set([...ones, ...dc].map((i) => bin(i, n)));
+    const primes = new Set();
+    while (cur.size) {
+      const nxt = new Set(), used = new Set(), lst = [...cur].sort();
+      for (let i = 0; i < lst.length; i++) for (let j = i + 1; j < lst.length; j++) {
+        const c = combine(lst[i], lst[j]); if (c) { nxt.add(c); used.add(lst[i]); used.add(lst[j]); }
+      }
+      lst.forEach((x) => { if (!used.has(x)) primes.add(x); });
+      cur = nxt;
+    }
+    return [...primes].filter((p) => ones.some((m) => covers(p, m, n))).sort();
+  }
+  function essentialPrimes(primes, ones, n) {
+    const ess = [];
+    for (const m of ones) { const c = primes.filter((p) => covers(p, m, n)); if (c.length === 1 && !ess.includes(c[0])) ess.push(c[0]); }
+    return ess.sort();
+  }
+  function minimalCovers(ones, n, dc = []) {
+    if (!ones.length) return [[]];
+    const primes = primeImplicants(ones, n, dc), ess = essentialPrimes(primes, ones, n);
+    const restM = ones.filter((m) => !ess.some((p) => covers(p, m, n))), restP = primes.filter((p) => !ess.includes(p));
+    let best = null, sols = [];
+    const cmp = (a, b) => (a[0] - b[0]) || (a[1] - b[1]);
+    for (let k = 0; k <= restP.length; k++) {
+      const rec = (start, combo) => {
+        if (combo.length === k) {
+          if (restM.every((m) => combo.some((p) => covers(p, m, n)))) {
+            const cov = [...ess, ...combo].sort(), cost = [cov.reduce((a, p) => a + patternLiterals(p), 0), cov.length];
+            if (!best || cmp(cost, best) < 0) { best = cost; sols = [cov]; } else if (cmp(cost, best) === 0) sols.push(cov);
+          }
+          return;
+        }
+        for (let i = start; i < restP.length; i++) rec(i + 1, [...combo, restP[i]]);
+      };
+      rec(0, []);
+    }
+    return sols;
+  }
+  function minimalSop(f, vars, dialect = 'boolean', dc = []) {
+    const n = vars.length, ones = onesIndex(f, vars, dialect).filter((m) => !dc.includes(m));
+    const primes = primeImplicants(ones, n, dc), covs = minimalCovers(ones, n, dc);
+    return { ones, primes, essential: essentialPrimes(primes, ones, n), covers: covs,
+      min_literals: covs[0].reduce((a, p) => a + patternLiterals(p), 0), min_terms: covs[0].length,
+      expressions: covs.map((c) => c.map((p) => patternTerm(p, vars)).join(' + ') || '0') };
   }
 
   const tv = (b) => (b ? 'T' : 'F');
 
   const api = { LogicSyntaxError, parse, evaluate, variables, assignments, toStr, subformulas, truthTable, column,
     equivalent, isTautology, isContradiction, satisfyingAssignments, sameStructure, bitwise, tv, SYM,
-    literalCount, normalFormProblem };
+    literalCount, normalFormProblem, onesIndex, primeImplicants, essentialPrimes, minimalCovers, minimalSop, patternTerm, covers };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Logic = api;
 })(typeof self !== 'undefined' ? self : this);

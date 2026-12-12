@@ -1,0 +1,40 @@
+{
+  "module": "M05",
+  "policy": "Original sources are NOT modified. Findings are listed here for the owner.",
+  "findings": [
+    {
+      "id": "M05-GAP-01",
+      "category": "content_gap",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M05-L-3.4.2"
+        ],
+        "slides": [
+          "M05-S13"
+        ]
+      },
+      "finding": "Maurice Karnaugh portreti (Courtesy_of_Maurice_Karnaugh.png) yuklanmagan: ma'ruzada \\IfFileExists tufayli rasm chiqmaydi, S13 slaydida esa uning o'rniga bo'sh ramka chiqadi.",
+      "suggested_fix": "Litsenziyasi aniq portret faylini berish (yoki ramkani olib tashlash)."
+    },
+    {
+      "id": "M05-LING-01",
+      "category": "linguistic",
+      "severity": "low",
+      "location": {
+        "lecture": [
+          "M05-L-3.4.1",
+          "M05-L-3.4.2",
+          "M05-L-3.4.3",
+          "M05-L-EX-3.4-05"
+        ]
+      },
+      "finding": "Ma'ruzada asosan ‘ (U+2018) ishlatilgan, lekin 7 ta joyda tutuq belgisi ’ (U+2019): „ya’ni”, „ta’minlaydi”, „Ba’zi” va h.k. Ekranda bir xil ko'rinsa-da, qidiruv va matn solishtirishda farq qiladi.",
+      "suggested_fix": "Butun ma'ruzada bitta belgini ishlatish."
+    }
+  ],
+  "counts": {
+    "content_gap": 1,
+    "linguistic": 1
+  }
+}

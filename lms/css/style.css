@@ -73,3 +73,8 @@ dl.glossary dt{font-weight:600;margin-top:12px}dl.glossary dd{margin-left:16px}.
 .circuit-svg .wire.w1{stroke:#c0392b;stroke-width:2.2}.circuit-svg .wire.w0{stroke:#7f8c8d}.circuit-svg .body{fill:#fff;stroke:#222;stroke-width:1.6}
 .circuit-svg .g.on .body{fill:#fde2dd}.circuit-svg .dot{fill:#222}.circuit-svg .pin{font:13px ui-monospace,monospace;fill:#222}.circuit-svg .pin.out{font-weight:700}
 .circuit-svg .glabel{font:11px ui-monospace,monospace;fill:#555}.diagram{overflow-x:auto;margin:6px 0}.adder .lbl{min-width:2.5em;display:inline-block}.mono{font-family:ui-monospace,monospace}
+.kmap{border-collapse:collapse;margin:8px 0;font-family:ui-monospace,monospace}.kmap th{padding:4px 8px;font-weight:600;color:#444}.kmap th.corner{font-size:12px;color:#777}
+.kmap td.kc{width:2.6em;height:2.3em;text-align:center;border:1.5px solid #333;cursor:pointer;font-size:1.1em;background:#fff}.kmap td.k1{background:#e3f1e3;font-weight:700}.kmap td.k2{color:#888;background:#f4f4f0}
+.kmap td.hi{outline:3px solid #c0392b;outline-offset:-4px}.kmap-out{display:flex;flex-direction:column;gap:6px}
+.qm-steps{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.qm tr.used td{color:#888}.qm tr.prime td{font-weight:700}.qm-chart td{text-align:center;min-width:2.2em}
+.inputs .bit{width:auto;min-width:3.2em;white-space:nowrap;padding:4px 10px}.gates .gate{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;background:#fafafa}.gates .gate.on{background:#fdecea}

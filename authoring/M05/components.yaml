@@ -1,0 +1,97 @@
+# Interactive components used by M05 micro-lessons (widgets in lms/js/components.js).
+# karnaugh-map: lecture layout (rows x/x̄ or wx, wx̄, w̄x̄, w̄x; columns y/ȳ or yz, yz̄, ȳz̄, ȳz).
+# The widget computes prime implicants (★ = essential) and the minimal expression(s) with the
+# same engine as the build (tools/lmslib/logic.py ↔ lms/js/logic.js, parity-tested).
+M05-IC-01:
+  type: circuit-sim
+  title: "3.4.1-rasm: ikki sxema — bitta funksiya"
+  purpose: "x, y, z ni almashtiring: DNSh bo'yicha qurilgan sxema (3 element + inverter) va bitta AND elementi har doim bir xil chiqish beradi."
+  config:
+    inputs: [x, y, z]
+    gates:
+      - {id: a1, type: AND, in: [x, y, z], label: "xyz"}
+      - {id: n1, type: NOT, in: [y], label: "y'"}
+      - {id: a2, type: AND, in: [x, n1, z], label: "xy'z"}
+      - {id: o1, type: OR, in: [a1, a2], label: "xyz + xy'z"}
+      - {id: a3, type: AND, in: [x, z], label: "xz"}
+    outputs:
+      - {id: o1, label: "(a) DNSh", expected_formula: "(x ∧ y ∧ z) ∨ (x ∧ ¬y ∧ z)"}
+      - {id: a3, label: "(b) xz", expected_formula: "x ∧ z"}
+  source_refs: [M05-L-FIG-3.4.1, M05-S05]
+
+M05-IC-02:
+  type: karnaugh-map
+  title: "Ikki o'zgaruvchili K-xarita"
+  purpose: "Kataklarni bosib 1 qo'ying yoki formulani yuklang; so'ng qo'shni kataklar bloklarini va minimal ifodani ko'ring (1–2-misollar)."
+  config:
+    dialect: boolean
+    variables: [x, y]
+    initial: "xy + x'y"
+    presets: ["xy + x'y", "xy' + x'y", "x'y + x'y' + xy'"]
+  source_refs: [M05-L-EX-3.4-01, M05-L-EX-3.4-02, M05-L-FIG-3.4.2, M05-L-FIG-3.4.3, M05-L-FIG-3.4.4]
+
+M05-IC-03:
+  type: karnaugh-map
+  title: "Uch o'zgaruvchili K-xarita"
+  purpose: "Ustunlar yz, yz̄, ȳz̄, ȳz tartibida — chetki ustunlar ham qo'shni (silindr). 3-misol bandlarini yuklab, bloklarni o'zingiz toping, keyin yechimni oching."
+  config:
+    dialect: boolean
+    variables: [x, y, z]
+    initial: "xyz' + xy'z' + x'yz + x'y'z'"
+    presets:
+      - "xyz' + xy'z' + x'yz + x'y'z'"
+      - "xy'z + xy'z' + x'yz + x'y'z + x'y'z'"
+      - "xyz + xyz' + xy'z + xy'z' + x'yz + x'y'z + x'y'z'"
+      - "xyz' + xy'z' + x'y'z + x'y'z'"
+  source_refs: [M05-L-EX-3.4-03, M05-L-FIG-3.4.5, M05-L-FIG-3.4.6, M05-L-FIG-3.4.7]
+
+M05-IC-04:
+  type: karnaugh-map
+  title: "To'rt o'zgaruvchili K-xarita"
+  purpose: "Qator va ustunlar Gray kodi 11, 10, 00, 01 tartibida; yuqori–pastki qatorlar va chap–o'ng ustunlar qo'shni (tor). 4-misol bandlarini sinab ko'ring."
+  config:
+    dialect: boolean
+    variables: [w, x, y, z]
+    initial: "wxyz + wxyz' + wxy'z' + wx'yz + wx'y'z + wx'y'z' + w'xy'z + w'x'yz + w'x'yz'"
+    presets:
+      - "wxyz + wxyz' + wxy'z' + wx'yz + wx'y'z + wx'y'z' + w'xy'z + w'x'yz + w'x'yz'"
+      - "wxy'z' + wx'yz + wx'yz' + wx'y'z' + w'xy'z' + w'x'yz' + w'x'y'z'"
+      - "wxyz' + wxy'z' + wx'yz + wx'yz' + wx'y'z' + w'xyz + w'xyz' + w'xy'z' + w'xy'z + w'x'yz' + w'x'y'z'"
+  source_refs: [M05-L-EX-3.4-04, M05-L-EX-3.4-05, M05-L-FIG-3.4.8, M05-L-FIG-3.4.9, M05-L-FIG-3.4.10]
+
+M05-IC-05:
+  type: karnaugh-map
+  title: "BCD: raqam ≥ 5 va ahamiyatsiz kataklar"
+  purpose: "1010–1111 kodlari raqam emas — ular d bilan belgilangan. Katakni bosib 1 → d → 0 holatlarini almashtiring va d lar blokni qanday kattalashtirishini ko'ring (8-misol)."
+  config:
+    dialect: boolean
+    variables: [w, x, y, z]
+    initial: "w'xy'z + w'xyz' + w'xyz + wx'y'z' + wx'y'z"
+    dont_care: [10, 11, 12, 13, 14, 15]
+    allow_dont_care: true
+  source_refs: [M05-L-EX-3.4-08, M05-L-FIG-3.4.11]
+
+M05-IC-06:
+  type: quine-mccluskey
+  title: "Quine–McCluskey qadamma-qadam"
+  purpose: "Formulani kiriting: mintermlar 1 lar soni bo'yicha guruhlanadi, birlashtirish jadvallari, asosiy implikantlar va qoplash jadvali ko'rsatiladi (9–10-misollar)."
+  config:
+    dialect: boolean
+    variables: [w, x, y, z]
+    initial: "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z"
+    presets:
+      - "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z"
+      - "xyz + xy'z + x'yz + x'y'z + x'y'z'"
+      - "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz"
+  source_refs: [M05-L-EX-3.4-09, M05-L-EX-3.4-10, M05-L-TAB-3.4.1, M05-L-TAB-3.4.5, M05-L-TAB-3.4.6, M05-L-TAB-3.4.7]
+
+M05-IC-07:
+  type: karnaugh-map
+  title: "Aqlli hovli: F = xy + yz + xz"
+  purpose: "Harakat (x), tun (y) va pult (z). Xaritada uchta blokning har biri faqat o'zi qoplaydigan katakka ega — shuning uchun formula allaqachon minimal."
+  config:
+    dialect: boolean
+    variables: [x, y, z]
+    initial: "xy + yz + xz"
+    presets: ["xy + yz + xz", "xyz + xyz' + xy'z + x'yz + x'yz'"]
+  source_refs: [M05-L-FIG-3.4.12, M05-S43, M05-S44]

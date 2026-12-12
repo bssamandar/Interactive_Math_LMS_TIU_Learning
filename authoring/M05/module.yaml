@@ -1,0 +1,84 @@
+# Authoring source of truth for module M05 (same standard as M01–M04).
+id: M05
+slug: sxemalarni-minimallashtirish
+week: 5
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "Sxemalarni minimallashtirish: Karnaugh xaritalari va Quine–McCluskey usuli"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["3.4"]
+dialect: boolean            # Boolean-algebra notation: x' + · ⊕ | ↓ 0 1
+
+sources:
+  lecture_tex: "5-mavzu_Sxemalarni_minimallashtirish_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.tex"
+  slides_text: null
+  slides_pdf: "5-mavzu_Taqdimot_Sxemalarni_minimallashtirish.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1–4 that module 5 builds on.
+prior_concepts: [xor, bits, complement, boolean_sum, boolean_product, bool_precedence, boolean_function, boolean_identities, identity_proof,
+                 table_to_formula, literal, minterm, dnf, karnaugh_preview, combinational_circuit, and_gate, or_gate, inverter,
+                 formula_to_circuit, circuit_reading, circuit_simplification, majority_vote, n_input_gates]
+
+learning_outcomes:
+  - id: M05-LO1
+    text: "Minimallashtirish maqsadini tushuntiradi va bitta o'zgaruvchida farq qiladigan ikki hadni birlashtiradi."
+  - id: M05-LO2
+    text: "2 va 3 o'zgaruvchili Bul funksiyasi uchun K-xarita tuzadi, qo'shni kataklarni (o'ralish bilan) aniqlaydi va bloklar bo'yicha minimal ifodani topadi."
+  - id: M05-LO3
+    text: "Implikant, asosiy implikant va zaruriy asosiy implikantni farqlaydi va ularni K-xaritada topadi."
+  - id: M05-LO4
+    text: "4 va undan ko'p o'zgaruvchili K-xaritalarni Gray kodi bilan tuzadi va ulardan minimal ko'paytmalar yig'indisini oladi."
+  - id: M05-LO5
+    text: "Ahamiyatsiz shartlardan (d-kataklar) bloklarni kattalashtirish uchun foydalanadi."
+  - id: M05-LO6
+    text: "Quine–McCluskey usulida asosiy implikantlarni topadi va qoplash jadvali yordamida minimal ifodani tanlaydi."
+
+concepts:
+  combining_terms: "Bitta o'zgaruvchida farq qiladigan hadlarni birlashtirish"
+  minimization: "Bul funksiyasini minimallashtirish (eng kam literal)"
+  minimization_complexity: "Minimallashtirish murakkabligi (NP-to'liq, evristikalar)"
+  kmap: "Karnaugh xaritasi (K-xarita)"
+  adjacency: "Qo'shni kataklar"
+  kmap_grouping: "Bloklarga guruhlash qoidasi"
+  kmap3: "Uch o'zgaruvchili K-xarita va o'ralish (silindr)"
+  block_literals: "2^k katakli blok — n − k literal"
+  implicant: "Implikant"
+  prime_implicant: "Asosiy implikant"
+  essential_prime: "Zaruriy asosiy implikant"
+  kmap4: "To'rt o'zgaruvchili K-xarita (tor)"
+  gray_code: "Gray kodi va n o'zgaruvchili K-xaritalar"
+  dont_care: "Ahamiyatsiz shartlar (d-kataklar)"
+  bcd: "Ikkilik-kodlangan o'nlik (BCD)"
+  quine_mccluskey: "Quine–McCluskey usuli: birlashtirish bosqichi"
+  qm_cover: "Qoplash jadvali va zaruriy implikantlar"
+  smart_yard: "Amaliy keys: aqlli hovli"
+
+segments:
+  - {id: M05-SEG-01, title: "Kirish: DNSh dan eng qisqa ifodaga", frames: [1, 3], teaches: [], lecture: [M05-L-3.4.1], objectives: []}
+  - {id: M05-SEG-02, title: "Bir xil ish — turli narx", frames: [4, 5], teaches: [combining_terms], lecture: [M05-L-3.4.1, M05-L-FIG-3.4.1], objectives: [M05-LO1]}
+  - {id: M05-SEG-03, title: "Minimallashtirish nima va qanchalik qiyin?", frames: [6, 7], teaches: [minimization, minimization_complexity], lecture: [M05-L-3.4.1], objectives: [M05-LO1]}
+  - {id: M05-SEG-04, title: "Ikki o'zgaruvchili K-xarita", frames: [8, 10], teaches: [kmap, adjacency], lecture: [M05-L-3.4.2, M05-L-FIG-3.4.2, M05-L-EX-3.4-01, M05-L-FIG-3.4.3], objectives: [M05-LO2]}
+  - {id: M05-SEG-05, title: "Birlashtirish qoidasi: 2-misol", frames: [11, 13], teaches: [kmap_grouping], lecture: [M05-L-3.4.2, M05-L-EX-3.4-02, M05-L-FIG-3.4.4], objectives: [M05-LO2]}
+  - {id: M05-SEG-06, title: "V-1. Ikki o'zgaruvchili K-xarita (faqat video)", frames: [14, 15], teaches: [], video_only: true, lecture: [], objectives: [M05-LO1, M05-LO2]}
+  - {id: M05-SEG-07, title: "Uch o'zgaruvchili K-xarita va bloklar", frames: [16, 18], teaches: [kmap3, block_literals], lecture: [M05-L-3.4.2, M05-L-FIG-3.4.5, M05-L-FIG-3.4.6], objectives: [M05-LO2]}
+  - {id: M05-SEG-08, title: "Implikant, asosiy va zaruriy implikant", frames: [19, 19], teaches: [implicant, prime_implicant, essential_prime], lecture: [M05-L-3.4.2], objectives: [M05-LO3]}
+  - {id: M05-SEG-09, title: "3-misol: uch o'zgaruvchili minimallashtirish", frames: [20, 21], teaches: [], lecture: [M05-L-EX-3.4-03, M05-L-FIG-3.4.7], objectives: [M05-LO2, M05-LO3]}
+  - {id: M05-SEG-10, title: "V-2. Uch o'zgaruvchili K-xarita (faqat video)", frames: [22, 23], teaches: [], video_only: true, lecture: [], objectives: [M05-LO2, M05-LO3]}
+  - {id: M05-SEG-11, title: "To'rt o'zgaruvchili K-xarita", frames: [24, 26], teaches: [kmap4], lecture: [M05-L-3.4.2, M05-L-FIG-3.4.8, M05-L-FIG-3.4.9], objectives: [M05-LO4]}
+  - {id: M05-SEG-12, title: "4-misol: to'rt o'zgaruvchili minimallashtirish", frames: [27, 28], teaches: [], lecture: [M05-L-EX-3.4-04, M05-L-FIG-3.4.10], objectives: [M05-LO4]}
+  - {id: M05-SEG-13, title: "n o'zgaruvchi: Gray kodi", frames: [29, 29], teaches: [gray_code], lecture: [M05-L-3.4.2, M05-L-EX-3.4-05, M05-L-EX-3.4-06, M05-L-EX-3.4-07], objectives: [M05-LO4]}
+  - {id: M05-SEG-14, title: "Ahamiyatsiz shartlar: BCD misoli", frames: [30, 32], teaches: [dont_care, bcd], lecture: [M05-L-3.4.3, M05-L-EX-3.4-08, M05-L-TAB-3.4.1, M05-L-FIG-3.4.11], objectives: [M05-LO5]}
+  - {id: M05-SEG-15, title: "Quine–McCluskey: birlashtirish bosqichi", frames: [33, 35], teaches: [quine_mccluskey], lecture: [M05-L-3.4.4, M05-L-EX-3.4-09, M05-L-TAB-3.4.2, M05-L-TAB-3.4.3], objectives: [M05-LO6]}
+  - {id: M05-SEG-16, title: "Qoplash jadvali va algoritm", frames: [36, 37], teaches: [qm_cover], lecture: [M05-L-TAB-3.4.4, M05-L-3.4.4], objectives: [M05-LO6]}
+  - {id: M05-SEG-17, title: "10-misol: to'rt o'zgaruvchi", frames: [38, 39], teaches: [], lecture: [M05-L-EX-3.4-10, M05-L-TAB-3.4.5, M05-L-TAB-3.4.6, M05-L-TAB-3.4.7], objectives: [M05-LO6]}
+  - {id: M05-SEG-18, title: "V-3. To'rt o'zgaruvchili K-xarita va d-kataklar (faqat video)", frames: [40, 41], teaches: [], video_only: true, lecture: [], objectives: [M05-LO4, M05-LO5]}
+  - {id: M05-SEG-19, title: "Amaliy keys: aqlli hovli", frames: [42, 44], teaches: [smart_yard], lecture: [M05-L-3.4.5, M05-L-FIG-3.4.12], objectives: [M05-LO3]}
+  - {id: M05-SEG-20, title: "Xulosa va o'zingizni tekshiring", frames: [45, 48], teaches: [], lecture: [], objectives: [M05-LO2, M05-LO3, M05-LO6]}
+slide_example_map: {"1": "3.4", "2": "3.4", "3": "3.4", "4": "3.4", "5": "3.4", "6": "3.4", "7": "3.4"}
