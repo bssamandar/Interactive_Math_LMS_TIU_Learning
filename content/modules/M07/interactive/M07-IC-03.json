@@ -1,0 +1,51 @@
+{
+  "id": "M07-IC-03",
+  "type": "puzzle-lab",
+  "title": "Ritsarlar oroli: barcha holatlarni tekshirish",
+  "purpose": "Ritsar doim rost, yolg'onchi doim yolg'on gapiradi. Har bir holatni (kim ritsar, kim yolg'onchi) tekshiring: gaplar faqat bitta holatda izchil bo'ladi — qolganlari qarama-qarshilikka olib keladi.",
+  "config": {
+    "puzzles": [
+      {
+        "kind": "knights",
+        "knave": "yolg'onchi",
+        "title": "A: „B yolg'onchi”; B: „Ikkimiz ham ritsarmiz”",
+        "people": {
+          "A": "a",
+          "B": "b"
+        },
+        "statements": {
+          "A": "¬b",
+          "B": "a ∧ b"
+        }
+      },
+      {
+        "kind": "knights",
+        "knave": "yolg'onchi",
+        "title": "A: „B ritsar, men esa yolg'onchiman”",
+        "people": {
+          "A": "a",
+          "B": "b"
+        },
+        "statements": {
+          "A": "b ∧ ¬a"
+        }
+      },
+      {
+        "kind": "knights",
+        "knave": "yolg'onchi",
+        "title": "A: „Kamida bittamiz yolg'onchi”",
+        "people": {
+          "A": "a",
+          "B": "b"
+        },
+        "statements": {
+          "A": "¬a ∨ ¬b"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M07-S22",
+    "M07-L-7.1.7"
+  ]
+}

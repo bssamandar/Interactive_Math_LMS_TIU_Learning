@@ -207,10 +207,10 @@
         const rows = [];
         for (const env of L.assignments(vars)) {
           const ok = Object.entries(pz.statements).map(([sp, st]) => env[pz.people[sp]] === L.evaluate(st, env));
-          rows.push(h('tr', { class: ok.every(Boolean) ? 'cur' : '' }, Object.keys(pz.people).map((p) => h('td', {}, env[pz.people[p]] ? 'ritsar' : 'firibgar')),
+          rows.push(h('tr', { class: ok.every(Boolean) ? 'cur' : '' }, Object.keys(pz.people).map((p) => h('td', {}, env[pz.people[p]] ? 'ritsar' : (pz.knave || 'firibgar'))),
             Object.entries(pz.statements).map(([sp, st], i) => h('td', {}, `${L.tv(L.evaluate(st, env))} ${ok[i] ? '✓' : '×'}`))));
         }
-        box.append(h('p', { class: 'hint' }, 'Gapiruvchi ritsar bo‘lsa, gapi rost; firibgar bo‘lsa — yolg‘on bo‘lishi kerak. Yashil satr — yechim.'),
+        box.append(h('p', { class: 'hint' }, `Gapiruvchi ritsar bo‘lsa, gapi rost; ${pz.knave || 'firibgar'} bo‘lsa — yolg‘on bo‘lishi kerak. Yashil satr — yechim.`),
           h('table', { class: 'tt' }, h('tr', {}, Object.keys(pz.people).map((p) => h('th', {}, p)), Object.entries(pz.statements).map(([sp, st]) => h('th', {}, `${sp}: ${st}`))), rows));
       } else if (pz.kind === 'chests') {
         const rows = [];

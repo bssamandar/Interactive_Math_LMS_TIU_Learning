@@ -1,0 +1,61 @@
+{
+  "id": "M07-IC-01",
+  "type": "conjecture-tester",
+  "title": "Gipoteza sinovchisi: ko'p misol ≠ isbot",
+  "purpose": "Tasdiqni n ning ko'p qiymatida avtomatik tekshiring. Birinchi kontrmisol topilsa, umumiy tasdiq rad etiladi; hamma qiymatda rost chiqsa ham — bu hali isbot emas.",
+  "config": {
+    "var": "n",
+    "claim": "prime(n^2 + n + 41)",
+    "show": "n^2 + n + 41",
+    "from": 0,
+    "to": 45,
+    "expect_first_false": 40,
+    "presets": [
+      {
+        "label": "Euler: n² + n + 41 tub",
+        "claim": "prime(n^2 + n + 41)",
+        "show": "n^2 + n + 41",
+        "from": 0,
+        "to": 45,
+        "expect_first_false": 40
+      },
+      {
+        "label": "n² − n + 41 tub",
+        "claim": "prime(n^2 - n + 41)",
+        "show": "n^2 - n + 41",
+        "from": 1,
+        "to": 45,
+        "expect_first_false": 41
+      },
+      {
+        "label": "har bir tub son toq",
+        "claim": "prime(n) → odd(n)",
+        "show": "n",
+        "from": 1,
+        "to": 30,
+        "expect_first_false": 2
+      },
+      {
+        "label": "n — ikki kvadrat yig'indisi",
+        "claim": "sumsq(n, 2)",
+        "from": 0,
+        "to": 20,
+        "expect_first_false": 3
+      },
+      {
+        "label": "n < 2ⁿ",
+        "claim": "n < 2^n",
+        "show": "2^n",
+        "from": 0,
+        "to": 30,
+        "expect_all": true
+      }
+    ]
+  },
+  "source_refs": [
+    "M07-S04",
+    "M07-S25",
+    "M07-L-7.1.1",
+    "M07-L-EX-7.1-15"
+  ]
+}

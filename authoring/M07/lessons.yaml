@@ -1,0 +1,1212 @@
+# Micro-lessons of module M07 (one per video segment). Same conventions as authoring/M01/lessons.yaml.
+# Formula items use propositional logic (dialect logic). Numbers, sums and claims about n are checked
+# with tools/lmslib/numexpr.py (exact rationals) — check kinds num_value, num_first_false, num_least_base,
+# num_claim, num_claims, num_identity_options, num_true_options. Proofs written in words cannot be
+# machine-checked: those items are mcq / order_steps that follow the lecture's own argument.
+# Public exercises never reuse the questions of the video-only V-slides (final-test source).
+
+M07-SEG-01:
+  objective: "Isbot nima ekanini va nega ko'p misolda tekshirish isbot bo'lmasligini tushunish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.1::Ushbu bo'limda biz isbot tushunchasini kiritamiz"
+      - "M07-L-7.1.1::O'z muhokamamizda biz teoremalarning rasmiy isbotlaridan"
+      - "M07-L-7.1.1::Ushbu bobda muhokama qilingan isbotlash usullari"
+  slides_note: "Euler ko'phadi $n^2 + n + 41$ misoli (S04) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+  components: [M07-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [proof_concept, counterexample]
+      prompt: "S04: $f(n) = n^2 + n + 41$ qiymatlari $n = 0, 1, \\dots, 39$ da tub. $f(40)$ nimaga teng? (U $41^2$ ga teng bo'lib chiqadi.)"
+      answer: 1681
+      check: {kind: num_value, expr: "n^2 + n + 41", env: {n: 40}}
+      feedback:
+        correct: "To'g'ri: $40^2 + 40 + 41 = 1681 = 41^2$ — tub emas. 40 ta muvaffaqiyatli tekshiruvni bitta kontrmisol yiqitdi."
+        incorrect: "$40^2 + 40 + 41$ ni hisoblang: $1600 + 40 + 41$."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [proof_concept]
+      prompt: "Qaysi gap isbotni to'g'ri ta'riflaydi?"
+      options:
+        - {text: "Tasdiqning barcha hollarda to'g'riligini asoslovchi qat'iy, mantiqan to'g'ri argument", correct: true}
+        - {text: "Tasdiqni ko'p sondagi misollarda tekshirish"}
+        - {text: "Mutaxassisning tajribasiga asoslangan ishonch"}
+        - {text: "Kompyuterda 1000 ta tasodifiy qiymat bilan sinash"}
+      feedback:
+        correct: "To'g'ri (7.1.1): isbot shartlar, aksiomalar, avval isbotlangan teoremalar va xulosa chiqarish qoidalariga tayanadi."
+        incorrect: "Misollar — dalil, lekin isbot emas: Euler ko'phadi 40 ta misolda „ishladi”, 41-chisida yiqildi."
+    - id: E3
+      level: identify
+      type: multi
+      requires: [proof_concept]
+      prompt: "Ma'ruza bo'yicha isbotlash usullari informatikada qayerda qo'llaniladi? Barchasini belgilang."
+      options:
+        - {text: "Dasturlar to'g'riligini tekshirishda", correct: true}
+        - {text: "Operatsion tizimlar xavfsizligini asoslashda", correct: true}
+        - {text: "Sun'iy intellektda xulosa chiqarishda", correct: true}
+        - {text: "Tizim spetsifikatsiyalarining ziddiyatsizligini ko'rsatishda", correct: true}
+        - {text: "Faqat sof matematikada — informatikaga aloqasi yo'q"}
+      feedback:
+        correct: "To'g'ri: 7.1.1 to'rttasini ham sanaydi (S04 da kriptografik protokollar ham bor)."
+        incorrect: "7.1.1 ning uchinchi xatboshisini qayta o'qing."
+  summary: "Isbot — tasdiqning har bir holda to'g'riligini asoslovchi qat'iy argument. Ko'p misolda tekshirish isbot emas ($n^2 + n + 41$ 40 ta $n$ da tub, $n = 40$ da emas), bitta kontrmisol esa umumiy tasdiqni rad etadi."
+
+M07-SEG-02:
+  objective: "Teorema, aksioma, lemma, natija va gipoteza atamalarini farqlash; rasmiy va norasmiy isbotni ajratish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.2::Rasmiy ravishda, **teorema**"
+      - "M07-L-7.1.2::Boshqa natijalarni isbotlashda yordam beradigan"
+  slides_note: "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [proof_terms]
+      prompt: "Har bir ta'rifni mos atamaga joylang."
+      categories: ["teorema", "aksioma", "lemma", "natija", "gipoteza"]
+      items:
+        - {text: "To'g'riligi isbotlangan muhim tasdiq", answer: "teorema"}
+        - {text: "Isbotsiz to'g'ri deb qabul qilinadigan tasdiq (postulat)", answer: "aksioma"}
+        - {text: "Boshqa natijani isbotlash uchun yordamchi teorema", answer: "lemma"}
+        - {text: "Isbotlangan teoremadan bevosita kelib chiqadigan tasdiq", answer: "natija"}
+        - {text: "To'g'ri deb taxmin qilingan, ammo hali isbotlanmagan tasdiq", answer: "gipoteza"}
+      feedback:
+        correct: "To'g'ri (S06, 7.1.2). Gipotezaning isboti topilsa, u teoremaga aylanadi."
+        incorrect: "S06 dagi jadvalni qayta ko'ring: aksioma isbotlanmaydi, gipoteza esa hali isbotlanmagan."
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [proof_terms]
+      prompt: "Gipoteza isbotlansa, u teoremaga aylanadi; ko'p gipotezalar esa noto'g'ri bo'lib chiqadi."
+      answer: true
+      feedback:
+        correct: "To'g'ri (7.1.2, ikkinchi xatboshi)."
+        incorrect: "7.1.2: „Gipotezaning isboti topilganda, u teoremaga aylanadi. Ko'p hollarda gipotezalar noto'g'ri ekanligi ko'rsatiladi”."
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [proof_terms]
+      prompt: "Rasmiy isbotning norasmiy isbotdan farqi nimada?"
+      options:
+        - {text: "Rasmiy isbotda har bir qadam va qo'llangan qoida yoziladi; norasmiy isbotda qadamlar birlashtiriladi yoki tashlab ketiladi", correct: true}
+        - {text: "Norasmiy isbot noto'g'ri bo'lishi mumkin, rasmiy esa yo'q"}
+        - {text: "Rasmiy isbot faqat kompyuterda yoziladi"}
+        - {text: "Farqi yo'q"}
+      feedback:
+        correct: "To'g'ri (7.1.1, S06). Inson o'qishi uchun deyarli doim norasmiy isbot yoziladi."
+        incorrect: "7.1.1 ning ikkinchi xatboshisi: rasmiy isbotda barcha qadamlar va qoidalar ko'rsatiladi."
+  summary: "Teorema — isbotlangan muhim tasdiq; aksioma — isbotsiz qabul qilinadi; lemma — yordamchi teorema; natija — teoremadan bevosita kelib chiqadi; gipoteza — hali isbotlanmagan taxmin. Isbot shartlar, aksiomalar, ta'riflar, avvalgi teoremalar va xulosa chiqarish qoidalariga tayanadi."
+
+M07-SEG-03:
+  objective: "Teoremadagi yashirin umumiylik kvantorini ko'rish va ∀x(P(x) → Q(x)) ni isbotlash rejasini bilish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.3::Teoremalarni isbotlash usullarini kiritishdan oldin"
+      - "M07-L-7.1.3::> “Agar $x > y$ bo'lsa"
+      - "M07-L-7.1.3::> “Barcha musbat $x$ va $y$"
+      - "M07-L-7.1.3::Bundan tashqari, ushbu turdagi teoremalar"
+      - "M07-L-7.1.4::$\\forall x(P(x) \\rightarrow Q(x))$ ko'rinishidagi teoremani"
+      - "M07-L-7.1.4::Isbotlarni o'qiyotganingizda"
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [hidden_quantifier, universal_quantifier]
+      prompt: "„Agar $n$ toq bo'lsa, $n^2$ toq” teoremasining yashirin kvantor bilan to'liq yozuvi qaysi?"
+      options:
+        - {text: "$\\forall n\\,(P(n) \\rightarrow Q(n))$, $P(n)$: „$n$ toq”, $Q(n)$: „$n^2$ toq”", correct: true}
+        - {text: "$\\exists n\\,(P(n) \\wedge Q(n))$"}
+        - {text: "$\\forall n\\,P(n) \\rightarrow \\forall n\\,Q(n)$"}
+        - {text: "$P(n) \\rightarrow Q(n)$ — kvantor kerak emas"}
+      feedback:
+        correct: "To'g'ri (1-misol): matematikada umumiylik kvantori odatda yozilmaydi, lekin u bor."
+        incorrect: "7.1.3: „Agar … bo'lsa, u holda …” teoremasi aslida „barcha … uchun” degan ma'noni beradi."
+    - id: E2
+      level: apply
+      type: order_steps
+      requires: [hidden_quantifier]
+      prompt: "$\\forall x\\,(P(x) \\rightarrow Q(x))$ ni isbotlash qadamlarini tartiblang (7.1.4, S08)."
+      steps:
+        - {text: "Sohadan ixtiyoriy $c$ elementni olamiz"}
+        - {text: "$P(c)$ rost deb faraz qilamiz"}
+        - {text: "Ta'riflar, aksiomalar va avvalgi natijalardan $Q(c)$ rost ekanini chiqaramiz"}
+        - {text: "Umumlashtirish: $c$ ixtiyoriy bo'lgani uchun tasdiq barcha $x$ uchun o'rinli"}
+      feedback:
+        correct: "To'g'ri: bu — umumlashtirish (universal generalization) bilan tugaydigan standart reja."
+        incorrect: "Avval ixtiyoriy element tanlanadi, oxirida esa u ixtiyoriy bo'lgani uchun xulosa barcha elementlarga yoyiladi."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [hidden_quantifier, implication]
+      prompt: "$p \\rightarrow q$ ni isbotlash uchun $p$ rost bo'lgan holda $q$ ham rost ekanini ko'rsatish kifoya."
+      answer: true
+      feedback:
+        correct: "To'g'ri: $p \\rightarrow q$ faqat $p$ rost, $q$ yolg'on bo'lganda yolg'on; aynan shu holni yo'qqa chiqaramiz."
+        incorrect: "Implikatsiyaning rostlik jadvalini eslang: $p$ yolg'on bo'lsa, $p \\rightarrow q$ har doim rost."
+  summary: "„Agar $x > y$ bo'lsa, $x^2 > y^2$” aslida $\\forall x\\,\\forall y\\,((x > y) \\rightarrow (x^2 > y^2))$. Uni isbotlash uchun ixtiyoriy $c$ olinadi, $P(c) \\rightarrow Q(c)$ isbotlanadi va umumlashtiriladi. „Aniqki”, „ravshanki” so'zlari — tashlab ketilgan qadamlar belgisi."
+
+M07-SEG-04:
+  objective: "Juft/toq ta'riflaridan foydalanib to'g'ridan-to'g'ri isbot qurish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.5::$p \\rightarrow q$ shartli tasdiqning **to'g'ridan-to'g'ri isboti**"
+    blocks: [M07-L-DEF-01, M07-L-EX-7.1-02]
+  worked_example: M07-L-EX-7.1-01
+  formulas:
+    - {latex: "(2k+1)^2 = 2(2k^2+2k)+1", label: "1-misol: toq sonning kvadrati", check: {num_a: "(2k+1)^2", num_b: "2(2k^2+2k)+1"}}
+    - {latex: "mn = s^2t^2 = (st)^2", label: "2-misol: to'la kvadratlar ko'paytmasi", check: {num_a: "s^2 t^2", num_b: "(st)^2"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [direct_proof, parity]
+      prompt: "Ikki juft sonning yig'indisi juft (7.1-mashq, 2). $m = 2a$, $n = 2b$ bo'lsa, isbotning asosiy qadami qaysi?"
+      options:
+        - {text: "$m + n = 2(a + b)$", expr: "2(a + b)", correct: true}
+        - {text: "$m + n = 2a + b$", expr: "2a + b"}
+        - {text: "$m + n = 4ab$", expr: "4ab"}
+        - {text: "$m + n = 2(a + b) + 1$", expr: "2(a + b) + 1"}
+      check: {kind: num_identity_options, target: "2a + 2b", vars: [a, b]}
+      feedback:
+        correct: "To'g'ri: $a + b$ butun, demak $m + n$ juft. $m$ va $n$ uchun turli harflar ($a$, $b$) olindi — bu muhim."
+        incorrect: "$2a + 2b$ dan 2 ni qavsdan chiqaring."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [direct_proof, parity]
+      prompt: "S11 vazifasi: ikki toq sonning ko'paytmasi toq. $(2a + 1)(2b + 1)$ ni $2m + 1$ ko'rinishida yozing: $m$ = ?"
+      options:
+        - {text: "$m = 2ab + a + b$", expr: "2(2ab + a + b) + 1", correct: true}
+        - {text: "$m = ab + a + b$", expr: "2(ab + a + b) + 1"}
+        - {text: "$m = 4ab + 1$", expr: "2(4ab + 1) + 1"}
+        - {text: "$m = 2ab$", expr: "2(2ab) + 1"}
+      check: {kind: num_identity_options, target: "(2a + 1)(2b + 1)", vars: [a, b]}
+      feedback:
+        correct: "To'g'ri: $(2a+1)(2b+1) = 4ab + 2a + 2b + 1 = 2(2ab + a + b) + 1$."
+        incorrect: "Qavslarni oching: $4ab + 2a + 2b + 1$, so'ng 2 ni qavsdan chiqaring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [direct_proof, parity]
+      prompt: "Talaba: „$m$ va $n$ toq bo'lsin: $m = 2k + 1$, $n = 2k + 1$. U holda $mn = (2k + 1)^2$ — toq.” Xato qayerda?"
+      options:
+        - {text: "Ikkala son uchun bir xil $k$ olindi — bu $m = n$ degani, umumiy hol isbotlanmadi", correct: true}
+        - {text: "Toq sonning ta'rifi noto'g'ri"}
+        - {text: "$(2k + 1)^2$ juft"}
+        - {text: "Xato yo'q"}
+      feedback:
+        correct: "To'g'ri: har bir son uchun alohida o'zgaruvchi kerak ($m = 2a + 1$, $n = 2b + 1$)."
+        incorrect: "$m = 2k + 1$ va $n = 2k + 1$ bo'lsa, $m$ va $n$ qanday bog'langan?"
+  summary: "To'g'ridan-to'g'ri isbot: $p$ ni faraz qilamiz va ta'riflar orqali $q$ ga yetamiz. Juft: $n = 2k$, toq: $n = 2k + 1$. Masalan, $n = 2k + 1 \\Rightarrow n^2 = 2(2k^2 + 2k) + 1$ — toq. Har bir yangi son uchun yangi o'zgaruvchi oling."
+
+M07-SEG-05:
+  objective: "Ratsional son ta'rifidan foydalanib to'g'ridan-to'g'ri isbot qurish."
+  theory:
+    blocks: [M07-L-DEF-02]
+  worked_example: M07-L-EX-7.1-08
+  formulas:
+    - {latex: "\\frac{p}{q} + \\frac{t}{u} = \\frac{pu + qt}{qu}", label: "8-misol", check: {num_a: "p/q + t/u", num_b: "(pu + qt)/(qu)"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [rational, direct_proof]
+      prompt: "Ikki ratsional sonning ko'paytmasi ratsional. $r = p/q$, $s = t/u$ ($q, u \\ne 0$) bo'lsa, $rs$ ni qanday yozamiz?"
+      options:
+        - {text: "$\\dfrac{pt}{qu}$, bunda $qu \\ne 0$", expr: "(pt)/(qu)", correct: true}
+        - {text: "$\\dfrac{pu + qt}{qu}$", expr: "(pu + qt)/(qu)"}
+        - {text: "$\\dfrac{p + t}{q + u}$", expr: "(p + t)/(q + u)"}
+        - {text: "$\\dfrac{pt}{q + u}$", expr: "(pt)/(q + u)"}
+      check: {kind: num_identity_options, target: "(p/q)(t/u)", vars: [p, q, t, u]}
+      feedback:
+        correct: "To'g'ri: surat va maxraj butun, $qu \\ne 0$ — demak $rs$ ratsional."
+        incorrect: "Kasrlarni ko'paytirishda surat suratga, maxraj maxrajga ko'paytiriladi."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [rational]
+      prompt: "8-misol isbotida nega $qu \\ne 0$ ekanini alohida aytish shart?"
+      options:
+        - {text: "Ratsional son ta'rifi maxraj noldan farqli bo'lishini talab qiladi", correct: true}
+        - {text: "Chunki $qu$ har doim musbat"}
+        - {text: "Chunki $pu + qt$ nol bo'lishi mumkin"}
+        - {text: "Shart emas, odat bo'yicha yoziladi"}
+      feedback:
+        correct: "To'g'ri: $r = p/q$, $q \\ne 0$ — ta'rifning bir qismi. $q \\ne 0$ va $u \\ne 0$ dan $qu \\ne 0$."
+        incorrect: "2-ta'rifni qayta o'qing: $p$ va $q \\ne 0$ butun sonlar."
+    - id: E3
+      level: transfer
+      type: true_false
+      requires: [rational, direct_proof]
+      prompt: "S11 maslahati: to'g'ridan-to'g'ri isbotni ta'riflarni yoyib yozishdan boshlash kerak („toq” → $2k + 1$, „ratsional” → $p/q$, „to'la kvadrat” → $s^2$)."
+      answer: true
+      feedback:
+        correct: "To'g'ri: ta'rif — isbotning „xomashyosi”."
+        incorrect: "S11 dagi maslahatni ko'ring."
+  summary: "$r$ ratsional $\\iff r = p/q$, $p, q$ butun, $q \\ne 0$. Yig'indi: $\\frac pq + \\frac tu = \\frac{pu + qt}{qu}$ — surat va maxraj butun, $qu \\ne 0$, demak ratsional."
+
+M07-SEG-06:
+  objective: "Kontrapozitsiya yordamida isbotlash: ¬q dan ¬p ni chiqarish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.6::To'g'ridan-to'g'ri isbotlar teoremaning shartlaridan"
+      - "M07-L-7.1.6::Bilvosita isbotlashning juda foydali turlaridan biri"
+  worked_example: M07-L-EX-7.1-03
+  formulas:
+    - {latex: "(p \\rightarrow q) \\equiv (\\neg q \\rightarrow \\neg p)", label: "Kontrapozitiv ekvivalentligi", check: {a: "p → q", b: "¬q → ¬p"}}
+    - {latex: "3(2k) + 2 = 2(3k+1)", label: "3-misol", check: {num_a: "3(2k) + 2", num_b: "2(3k + 1)"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: formula_input
+      requires: [contraposition, converse_contrapositive_inverse]
+      prompt: "$p$: „$n^2$ juft”, $q$: „$n$ juft”. „Agar $n^2$ juft bo'lsa, $n$ juft” ($p \\rightarrow q$) ning kontrapozitivini $p$, $q$ bilan yozing."
+      answer: "¬q → ¬p"
+      match: structure
+      feedback:
+        correct: "To'g'ri: „Agar $n$ toq bo'lsa, $n^2$ toq” — bu 1-misol, demak teorema isbotlangan!"
+        incorrect: "Kontrapozitiv: shart va xulosani almashtirib, ikkalasini inkor qiling: $\\neg q \\rightarrow \\neg p$."
+    - id: E2
+      level: identify
+      type: classify
+      requires: [contraposition, converse_contrapositive_inverse]
+      prompt: "„Agar yomg'ir yog'sa, yo'l ho'l” (S13). Har bir gap unga teng kuchlimi?"
+      categories: ["teng kuchli", "teng kuchli emas"]
+      items:
+        - {text: "Agar yo'l quruq bo'lsa, yomg'ir yog'magan", a: "¬q → ¬p", b: "p → q", answer: "teng kuchli"}
+        - {text: "Agar yo'l ho'l bo'lsa, yomg'ir yoqqan", a: "q → p", b: "p → q", answer: "teng kuchli emas"}
+        - {text: "Agar yomg'ir yog'masa, yo'l quruq", a: "¬p → ¬q", b: "p → q", answer: "teng kuchli emas"}
+        - {text: "Yomg'ir yog'maydi yoki yo'l ho'l", a: "¬p ∨ q", b: "p → q", answer: "teng kuchli"}
+      check: {kind: equivalence_pairs}
+      feedback:
+        correct: "To'g'ri: kontrapozitiv va $\\neg p \\vee q$ teng kuchli; teskari ($q \\rightarrow p$) va qarama-qarshi ($\\neg p \\rightarrow \\neg q$) — yo'q."
+        incorrect: "1-mavzu: teskari va qarama-qarshi tasdiqlar asl implikatsiyaga teng kuchli emas."
+    - id: E3
+      level: apply
+      type: order_steps
+      requires: [contraposition, parity]
+      prompt: "7.1-mashq 9(a): „Agar $3n + 2$ juft bo'lsa, $n$ juft” ning kontrapozitsiya isboti qadamlarini tartiblang."
+      steps:
+        - {text: "Xulosaning inkorini faraz qilamiz: $n$ toq, ya'ni $n = 2k + 1$"}
+        - {text: "$3n + 2 = 3(2k + 1) + 2 = 6k + 5$"}
+        - {text: "$6k + 5 = 2(3k + 2) + 1$ — toq"}
+        - {text: "Demak, shart inkori ($3n + 2$ juft emas) kelib chiqdi: $\\neg q \\rightarrow \\neg p$ isbotlandi"}
+      feedback:
+        correct: "To'g'ri: kontrapozitsiyada $\\neg q$ dan boshlab, to'g'ridan-to'g'ri $\\neg p$ ga yetamiz."
+        incorrect: "Kontrapozitsiya isboti xulosaning inkoridan boshlanadi."
+  summary: "$p \\rightarrow q \\equiv \\neg q \\rightarrow \\neg p$. Kontrapozitsiya isbotida $\\neg q$ ni faraz qilib, $\\neg p$ ni chiqaramiz. 3-misol: $n$ juft $\\Rightarrow 3n + 2 = 2(3k + 1)$ juft, demak „$3n + 2$ toq $\\Rightarrow n$ toq”."
+
+M07-SEG-07:
+  objective: "To'g'ridan-to'g'ri isbot „boshi berk” bo'lganda kontrapozitsiyani tanlash."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.6::Shartli tasdiq xulosasining inkori gipotezaning inkorini"
+    blocks: [M07-L-EX-7.1-04]
+  worked_example: M07-L-EX-7.1-09
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [contraposition, de_morgan]
+      prompt: "4-misol: „$n = ab \\Rightarrow a \\le \\sqrt n$ yoki $b \\le \\sqrt n$”. Kontrapozitsiya isboti qaysi farazdan boshlanadi?"
+      options:
+        - {text: "$a > \\sqrt n$ va $b > \\sqrt n$", correct: true}
+        - {text: "$a > \\sqrt n$ yoki $b > \\sqrt n$"}
+        - {text: "$a \\le \\sqrt n$ va $b \\le \\sqrt n$"}
+        - {text: "$n \\ne ab$"}
+      feedback:
+        correct: "To'g'ri: De Morgan bo'yicha „yoki”ning inkori — „va”. Keyin $ab > \\sqrt n \\cdot \\sqrt n = n$."
+        incorrect: "$\\neg(A \\vee B) \\equiv \\neg A \\wedge \\neg B$ (De Morgan)."
+    - id: E2
+      level: identify
+      type: multi
+      requires: [contraposition]
+      prompt: "S14 maslahati bo'yicha qaysi gipotezalar kontrapozitsiyani sinab ko'rishga ishora?"
+      options:
+        - {text: "„$x$ irratsional”", correct: true}
+        - {text: "„$x \\ne 0$”", correct: true}
+        - {text: "„$n$ toq emas”", correct: true}
+        - {text: "„$n = 2k$”"}
+      feedback:
+        correct: "To'g'ri: inkor shaklidagi shart bilan ishlash qiyin; uning inkori esa aniq tenglik beradi."
+        incorrect: "„$n = 2k$” — tayyor tenglik, u bilan to'g'ridan-to'g'ri ishlash oson."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [contraposition]
+      prompt: "9-misol ($n^2$ toq $\\Rightarrow n$ toq) uchun to'g'ridan-to'g'ri urinish nega to'xtab qoladi?"
+      options:
+        - {text: "$n^2 = 2k + 1$ dan $n = \\pm\\sqrt{2k + 1}$ chiqadi — bu $n$ ning juft-toqligi haqida hech narsa demaydi", correct: true}
+        - {text: "Chunki teorema yolg'on"}
+        - {text: "Chunki $n^2$ har doim juft"}
+        - {text: "Chunki toq son ta'rifi yo'q"}
+      feedback:
+        correct: "To'g'ri: shuning uchun kontrapozitsiya olinadi: $n = 2k \\Rightarrow n^2 = 2(2k^2)$ juft."
+        incorrect: "9-misolning birinchi xatboshisini qayta o'qing."
+  summary: "To'g'ridan-to'g'ri yo'l boshi berk bo'lsa (ildiz chiqadi, „yoki” yoki inkor shart), kontrapozitsiyani sinang. 4-misol: $a > \\sqrt n$ va $b > \\sqrt n \\Rightarrow ab > n$. 9-misol: $n$ juft $\\Rightarrow n^2$ juft."
+
+M07-SEG-08:
+  objective: "Bo'sh (shart yolg'on) va trivial (xulosa rost) isbotlarni tanish va qo'llash."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.6::**BO'SH VA TRIVIAL ISBOTLAR**"
+      - "M07-L-7.1.6::Agar biz $q$ xulosaning to'g'ri ekanligini bilsak"
+    blocks: [M07-L-EX-7.1-06, M07-L-EX-7.1-07]
+  worked_example: M07-L-EX-7.1-05
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [vacuous_trivial]
+      prompt: "Qaysi isbot turi? (Ma'ruzadagi 5–7-misollar va 7.1-mashqlar 19, 21.)"
+      categories: ["bo'sh isbot", "trivial isbot"]
+      items:
+        - {text: "$P(0)$: „Agar $0 > 1$ bo'lsa, $0^2 > 0$” (5-misol)", answer: "bo'sh isbot"}
+        - {text: "„$10 \\le n \\le 15$ bo'lgan to'la kvadrat $n$ to'la kub ham” (6-misol)", answer: "bo'sh isbot"}
+        - {text: "$P(0)$: „Agar $a \\ge b$ bo'lsa, $a^0 \\ge b^0$” (7-misol)", answer: "trivial isbot"}
+        - {text: "$P(1)$: „$a, b > 0$ bo'lsa, $(a + b)^1 \\ge a^1 + b^1$” (21-mashq)", answer: "trivial isbot"}
+      feedback:
+        correct: "To'g'ri: shart yolg'on — bo'sh isbot; xulosa rost (shartga qaramay) — trivial isbot."
+        incorrect: "Qaysi qism yolg'on yoki rost ekanini tekshiring: shartmi yoki xulosami?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [vacuous_trivial]
+      prompt: "6-misol: $10 \\le n \\le 15$ oraliqda nechta to'la kvadrat bor?"
+      answer: 0
+      check: {kind: num_count_true, claim: "square(n)", var: n, from: 10, to: 15}
+      feedback:
+        correct: "To'g'ri: $3^2 = 9$, $4^2 = 16$ — oraliqda kvadrat yo'q, shart doim yolg'on, tasdiq bo'shdan rost."
+        incorrect: "$3^2$ va $4^2$ qayerda joylashgan?"
+    - id: E3
+      level: transfer
+      type: true_false
+      requires: [vacuous_trivial, implication]
+      prompt: "Bo'sh va trivial isbotlar matematik induksiyaning asos qadamida tez-tez uchraydi (S15)."
+      answer: true
+      feedback:
+        correct: "To'g'ri: masalan $P(0)$ ko'pincha shu yo'l bilan tekshiriladi."
+        incorrect: "S15 dagi oxirgi gapni ko'ring."
+  summary: "Shart $p$ yolg'on bo'lsa, $p \\rightarrow q$ avtomatik rost — bo'sh isbot. Xulosa $q$ rost bo'lsa, $p \\rightarrow q$ rost — trivial isbot (shart kerak emas). Ikkalasi ham induksiya asosida ko'p uchraydi."
+
+M07-SEG-09:
+  objective: "∀x(P(x) → Q(x)) uchun to'g'ridan-to'g'ri isbot yoki kontrapozitsiyani tanlash strategiyasi."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.6::**KICHIK ISBOTLASH STRATEGIYASI**"
+      - "M07-L-7.1.6::Siz $\\forall x(P(x) \\rightarrow Q(x))$ ko'rinishidagi tasdiqni"
+      - "M07-L-7.1.6::(Mantiqiy xulosa chiqarish qiyin bo'lgan"
+      - "M07-L-7.1.6::Eslatib o'tamiz, kontrapozitsiya yordamida isbotlashda"
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [proof_strategy, direct_proof, contraposition]
+      prompt: "Qaysi usul bilan boshlash qulayroq?"
+      categories: ["to'g'ridan-to'g'ri", "kontrapozitsiya"]
+      items:
+        - {text: "Juft sonning kvadrati juft (7.1-mashq, 3)", answer: "to'g'ridan-to'g'ri"}
+        - {text: "$n^3 + 5$ toq bo'lsa, $n$ juft (7.1-mashq, 17a)", answer: "kontrapozitsiya"}
+        - {text: "Ikki toq sonning ko'paytmasi toq (7.1-mashq, 6)", answer: "to'g'ridan-to'g'ri"}
+        - {text: "$x + y \\ge 2$ bo'lsa, $x \\ge 1$ yoki $y \\ge 1$ (7.1-mashq, 15)", answer: "kontrapozitsiya"}
+      feedback:
+        correct: "To'g'ri: shart tayyor ko'rinishni bersa — to'g'ridan-to'g'ri; shartdan $n$ ni topish qiyin yoki xulosa „yoki” bo'lsa — kontrapozitsiya."
+        incorrect: "Shartdagi ta'rifni yoyganda $n$ haqida aniq tenglik chiqadimi? Chiqmasa, kontrapozitsiyani sinang."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [proof_strategy, contraposition]
+      prompt: "7.1-mashq 15: kontrapozitsiya uchun qaysi farazdan boshlaysiz?"
+      options:
+        - {text: "$x < 1$ va $y < 1$", correct: true}
+        - {text: "$x + y < 2$"}
+        - {text: "$x < 1$ yoki $y < 1$"}
+        - {text: "$x \\ge 1$ va $y \\ge 1$"}
+      feedback:
+        correct: "To'g'ri: keyin $x + y < 1 + 1 = 2$, ya'ni shart inkori chiqadi."
+        incorrect: "Xulosa „$x \\ge 1$ yoki $y \\ge 1$”; uning inkori — De Morgan bo'yicha."
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [proof_strategy]
+      prompt: "Strategiya: avval to'g'ridan-to'g'ri isbotni baholang, u hech qayerga olib bormasa — kontrapozitsiyani sinang."
+      answer: true
+      feedback:
+        correct: "To'g'ri (7.1.6, „Kichik isbotlash strategiyasi”)."
+        incorrect: "7.1.6 dagi strategiya xatboshisini qayta o'qing."
+  summary: "Avval ta'riflarni yoyib, to'g'ridan-to'g'ri yo'lni baholang. U boshi berk bo'lsa (inkor shakldagi shart, ildiz, „yoki” xulosa) — kontrapozitsiya: xulosaning inkoridan shart inkorini chiqaring."
+
+M07-SEG-10:
+  objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-1: to'g'ridan-to'g'ri va kontrapozitsiya isbotlari, bo'sh va trivial isbot (faqat video)."
+
+M07-SEG-11:
+  objective: "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyilini qo'llash."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.7::Faraz qilaylik, biz $p$ tasdiqning to'g'ri ekanligini"
+      - "M07-L-7.1.7::Har qanday $r$ mulohaza uchun"
+    blocks: [M07-L-EX-7.1-10]
+    paragraphs_after:
+      - "M07-L-7.1.7::Qarama-qarshilik yordamida isbotlash usulidan shartli"
+      - "M07-L-7.1.7::Shuni ta'kidlash kerakki, shartli tasdiqning kontrapozitsiya"
+  worked_example: M07-L-EX-7.1-12
+  formulas:
+    - {latex: "(p \\rightarrow q) \\equiv ((p \\wedge \\neg q) \\rightarrow \\mathbf F)", label: "Shartli tasdiqni qarama-qarshilik bilan isbotlash", check: {a: "p → q", b: "(p ∧ ¬q) → F"}}
+    - {latex: "(\\neg p \\rightarrow (r \\wedge \\neg r)) \\rightarrow p", label: "Qarama-qarshilik usuli — tavtologiya", check: {a: "(¬p → (r ∧ ¬r)) → p", b: "T"}}
+  components: [M07-IC-02]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [pigeonhole, contradiction_proof]
+      prompt: "7.1-mashq 23: ixtiyoriy 64 kunning kamida nechtasi haftaning bir xil kuniga to'g'ri keladi?"
+      answer: 10
+      check: {kind: num_value, expr: "ceil(64/7)"}
+      feedback:
+        correct: "To'g'ri: har kunga ko'pi bilan 9 tadan desak, jami $\\le 7 \\cdot 9 = 63 < 64$ — ziddiyat."
+        incorrect: "Faraz qiling: har bir hafta kuniga ko'pi bilan $m - 1$ ta kun. Jami nechta bo'ladi?"
+    - id: E2
+      level: solve
+      type: numeric
+      requires: [pigeonhole, contradiction_proof]
+      prompt: "7.1-mashq 22: faqat ko'k va qora paypoqlar bor tortmadan kamida nechta paypoq olsangiz, albatta bir juft bir xil rangli paypoq bo'ladi?"
+      answer: 3
+      check: {kind: num_value, expr: "2 + 1"}
+      feedback:
+        correct: "To'g'ri: 2 ta „quti” (rang); 3 ta paypoqdan kamida $\\lceil 3/2 \\rceil = 2$ tasi bir rangda. 2 ta paypoq yetmaydi (ko'k + qora)."
+        incorrect: "Ranglar — qutilar (2 ta). Nechta paypoqda ikkitasi bir qutiga tushishi shart?"
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [contradiction_proof]
+      prompt: "Qarama-qarshilik yordamida $p$ ni isbotlashning mantiqiy asosi nima?"
+      options:
+        - {text: "$\\neg p \\rightarrow (r \\wedge \\neg r)$ rost, $r \\wedge \\neg r$ esa doim yolg'on — demak $\\neg p$ yolg'on, $p$ rost", correct: true}
+        - {text: "$p \\rightarrow q$ va $q$ dan $p$ kelib chiqadi"}
+        - {text: "$\\neg p$ rost bo'lsa, $p$ ham rost"}
+        - {text: "$p$ ni ko'p misolda tekshirish"}
+      feedback:
+        correct: "To'g'ri: modus tollens — ziddiyatga olib kelgan faraz yolg'on."
+        incorrect: "7.1.7 ning birinchi ikki xatboshisi: $q$ (ziddiyat) yolg'on, $\\neg p \\rightarrow q$ rost bo'lsa, $\\neg p$ ga nima bo'ladi?"
+  summary: "$p$ ni isbotlash uchun $\\neg p$ ni faraz qilib ziddiyat ($r \\wedge \\neg r$) topamiz. Dirixle tamoyili: $n$ obyekt $k$ qutiga joylansa, biror qutida kamida $\\lceil n/k \\rceil$ ta obyekt bor (22 kun → kamida 4 tasi bir hafta kunida). Shartli tasdiq uchun $p$ va $\\neg q$ ni birga faraz qilib ziddiyat izlanadi."
+
+M07-SEG-12:
+  objective: "√2 ning irratsionalligi isbotini qadamma-qadam tushunish."
+  theory: {}
+  worked_example: M07-L-EX-7.1-11
+  formulas:
+    - {latex: "2b^2 = a^2,\\ a = 2c \\Rightarrow b^2 = 2c^2", label: "11-misol", check: {num_a: "(2(b^2) - (2c)^2)/2", num_b: "b^2 - 2c^2"}}
+  exercises:
+    - id: E1
+      level: solve
+      type: order_steps
+      requires: [sqrt2, contradiction_proof]
+      prompt: "√2 irratsional ekanligi isbotining qadamlarini tartiblang (11-misol, S21)."
+      steps:
+        - {text: "Faraz: $\\sqrt2 = a/b$, kasr qisqarmas ($b \\ne 0$)"}
+        - {text: "Kvadratga ko'taramiz: $2b^2 = a^2$, demak $a^2$ juft, shuning uchun $a$ juft: $a = 2c$"}
+        - {text: "$2b^2 = 4c^2 \\Rightarrow b^2 = 2c^2$, demak $b$ ham juft"}
+        - {text: "$a$ va $b$ ikkalasi 2 ga bo'linadi — „qisqarmas” shartiga zid"}
+        - {text: "Demak, faraz yolg'on: $\\sqrt2$ irratsional"}
+      feedback:
+        correct: "To'g'ri: $\\neg p \\rightarrow (r \\wedge \\neg r)$, bu yerda $r$: „2 soni $a$ va $b$ ning umumiy bo'luvchisi”."
+        incorrect: "Isbot farazdan boshlanadi va ziddiyat bilan tugaydi."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [sqrt2, contraposition]
+      prompt: "Isbotda „$a^2$ juft bo'lsa, $a$ juft” degan fakt ishlatiladi. U qanday isbotlanadi (7.1-mashq, 12)?"
+      options:
+        - {text: "Kontrapozitsiya bilan: $a$ toq bo'lsa, $a^2$ toq (1-misol)", correct: true}
+        - {text: "To'g'ridan-to'g'ri: $a = \\sqrt{a^2}$"}
+        - {text: "Kontrmisol bilan"}
+        - {text: "U isbotsiz qabul qilinadi (aksioma)"}
+      feedback:
+        correct: "To'g'ri: bu 9-misoldagi usulning „juft” varianti."
+        incorrect: "9-misolni eslang: $n^2$ toq $\\Rightarrow n$ toq kontrapozitsiya bilan isbotlangan."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [sqrt2]
+      prompt: "Isbotda „kasr qisqarmas” degan qo'shimcha faraz kerak emas — usiz ham ziddiyat chiqadi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: aynan shu shart buziladi; usiz „$a$ va $b$ juft” ziddiyat emas."
+        incorrect: "Ziddiyat qaysi shart bilan to'qnashadi? „2 soni $a$ ni ham, $b$ ni ham bo'ladi” nimaga zid?"
+  summary: "Faraz: $\\sqrt2 = a/b$ qisqarmas. $2b^2 = a^2 \\Rightarrow a = 2c \\Rightarrow b^2 = 2c^2 \\Rightarrow b$ juft. $a$ va $b$ ikkalasi juft — qisqarmaslikka zid, demak $\\sqrt2$ irratsional."
+
+M07-SEG-13:
+  objective: "Ritsarlar va yolg'onchilar jumbog'ini qarama-qarshilik usuli bilan yechish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.7::SMULLYAN JUMBOG'I: RITSARLAR VA YOLG'ONCHILAR"
+      - "M07-L-7.1.7::Shuni ham ta'kidlash kerakki, $p \\rightarrow q$ ning to'g'ri"
+  slides_note: "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+  components: [M07-IC-03]
+  exercises:
+    - id: E1
+      level: apply
+      type: mcq
+      requires: [knights_proof, knights_knaves]
+      prompt: "Boshqa orol: $A$ aytdi: „Ikkimiz ham yolg'onchimiz”. Qarama-qarshilik usuli bilan $A$ va $B$ kimligini toping."
+      options:
+        - {text: "$A$ — yolg'onchi, $B$ — ritsar", correct: true}
+        - {text: "$A$ — ritsar, $B$ — yolg'onchi"}
+        - {text: "Ikkalasi ham yolg'onchi"}
+        - {text: "Ikkalasi ham ritsar"}
+      feedback:
+        correct: "To'g'ri: $A$ ritsar bo'lsa, uning gapi rost — demak $A$ yolg'onchi: ziddiyat. $A$ yolg'onchi, gapi yolg'on — ikkalasi yolg'onchi emas, demak $B$ ritsar."
+        incorrect: "Faraz qiling: $A$ ritsar. Unda uning gapi rost bo'lishi kerak. Nima chiqadi?"
+    - id: E2
+      level: identify
+      type: true_false
+      requires: [knights_proof, contradiction_proof]
+      prompt: "Ma'ruzadagi yechimda „$A$ ritsar” farazi ziddiyatga olib keldi, shuning uchun $A$ yolg'onchi ekani isbotlandi."
+      answer: true
+      feedback:
+        correct: "To'g'ri: bu — qarama-qarshilik yordamida isbot."
+        incorrect: "Yechimning birinchi gapini qayta o'qing."
+  summary: "Ritsarlar doim rost, yolg'onchilar doim yolg'on gapiradi. Usul: bir shaxsni ritsar deb faraz qilamiz; ziddiyat chiqsa, u yolg'onchi. Oxirida javobni barcha gaplar bilan tekshiramiz."
+
+M07-SEG-14:
+  objective: "p ↔ q va bir nechta tasdiqlar ekvivalentligini implikatsiyalar zanjiri bilan isbotlash."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.7::**EKVIVALENTLIK ISBOTLARI**"
+    blocks: [M07-L-EX-7.1-13]
+    paragraphs_after:
+      - "M07-L-7.1.7::Ba'zida teorema bir nechta mulohazalar"
+      - "M07-L-7.1.7::Bu shuni ko'rsatadiki, agar $n$ ta shartli"
+      - "M07-L-7.1.7::Biz bir guruh tasdiqlarning ekvivalent ekanligini"
+  worked_example: M07-L-EX-7.1-14
+  slides_note: "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+  formulas:
+    - {latex: "(p \\leftrightarrow q) \\leftrightarrow ((p \\rightarrow q) \\wedge (q \\rightarrow p))", label: "Ekvivalentlik isboti — tavtologiya", check: {a: "p ↔ q", b: "(p → q) ∧ (q → p)"}}
+    - {latex: "(p_1 \\rightarrow p_2) \\wedge (p_2 \\rightarrow p_3) \\wedge (p_3 \\rightarrow p_1) \\Rightarrow p_1 \\leftrightarrow p_2", label: "Uch tasdiq zanjiri", check: {a: "((p → q) ∧ (q → r) ∧ (r → p)) → (p ↔ q)", b: "T"}}
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [equivalence_proof]
+      prompt: "$p_1, p_2, p_3, p_4$ ning ekvivalentligini barcha $p_i \\rightarrow p_j$ ($i \\ne j$) ni alohida isbotlab ko'rsatmoqchimiz. Nechta implikatsiya kerak bo'ladi?"
+      answer: 12
+      check: {kind: num_value, expr: "n^2 - n", env: {n: 4}}
+      feedback:
+        correct: "To'g'ri: $4^2 - 4 = 12$. Zanjir usulida esa atigi 4 ta ($p_1 \\rightarrow p_2 \\rightarrow p_3 \\rightarrow p_4 \\rightarrow p_1$)."
+        incorrect: "Har bir tartiblangan juft $(i, j)$, $i \\ne j$: $n^2 - n$ ta."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [equivalence_proof]
+      prompt: "$p_1, p_2, p_3$ ning ekvivalentligini isbotlash uchun qaysi implikatsiyalar to'plami yetarli?"
+      options:
+        - {text: "$p_1 \\rightarrow p_3$, $p_3 \\rightarrow p_2$, $p_2 \\rightarrow p_1$", correct: true}
+        - {text: "$p_1 \\rightarrow p_2$, $p_1 \\rightarrow p_3$"}
+        - {text: "$p_1 \\rightarrow p_2$, $p_2 \\rightarrow p_3$"}
+        - {text: "$p_2 \\rightarrow p_1$, $p_3 \\rightarrow p_1$"}
+      feedback:
+        correct: "To'g'ri: istalgan tasdiqdan boshqasiga zanjir orqali o'tish mumkin — tartib ixtiyoriy (7.1.7)."
+        incorrect: "Yopiq zanjir kerak: har bir tasdiqdan qolganlariga strelkalar bo'ylab yetib borish mumkin bo'lsin."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [equivalence_proof, parity]
+      prompt: "14-misolda $p_2 \\rightarrow p_3$: $n - 1 = 2k + 1$ bo'lsa, $n^2$ ni qanday yozamiz?"
+      options:
+        - {text: "$n^2 = 2(2k^2 + 4k + 2)$", expr: "2(2k^2 + 4k + 2)", correct: true}
+        - {text: "$n^2 = 2(2k^2 + 2k) + 1$", expr: "2(2k^2 + 2k) + 1"}
+        - {text: "$n^2 = 4k^2 + 4$", expr: "4k^2 + 4"}
+        - {text: "$n^2 = 2(k + 1)$", expr: "2(k + 1)"}
+      check: {kind: num_identity_options, target: "(2k + 2)^2", vars: [k]}
+      feedback:
+        correct: "To'g'ri: $n = 2k + 2$, $n^2 = 4k^2 + 8k + 4 = 2(2k^2 + 4k + 2)$ — juft."
+        incorrect: "$n = 2k + 2$; uni kvadratga ko'taring."
+  summary: "$p \\leftrightarrow q$ ni isbotlash uchun $p \\rightarrow q$ va $q \\rightarrow p$ ni isbotlaymiz (13-misol: 1- va 9-misollar). $p_1, \\dots, p_n$ ekvivalentligi uchun yopiq zanjir $p_1 \\rightarrow p_2 \\rightarrow \\dots \\rightarrow p_n \\rightarrow p_1$ yetarli ($n$ ta implikatsiya, barcha juftlar uchun esa $n^2 - n$)."
+
+M07-SEG-15:
+  objective: "Umumiy tasdiqni bitta kontrmisol bilan rad etish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.7::**KONTR MISOLLAR**"
+  worked_example: M07-L-EX-7.1-15
+  components: [M07-IC-01]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [counterexample_proof]
+      prompt: "S25: „Har bir tub son toq”. Eng kichik kontrmisolni kiriting."
+      answer: 2
+      check: {kind: num_first_false, claim: "prime(n) → odd(n)", var: n, from: 1, to: 50}
+      feedback:
+        correct: "To'g'ri: 2 — yagona juft tub son."
+        incorrect: "Tub sonlarni kichigidan boshlab sanang: 2, 3, 5, …"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [counterexample_proof]
+      prompt: "„$n^2 - n + 41$ har bir musbat butun $n$ da tub” tasdig'ining eng kichik kontrmisoli $n$ = ?"
+      answer: 41
+      check: {kind: num_first_false, claim: "prime(n^2 - n + 41)", var: n, from: 1, to: 60}
+      feedback:
+        correct: "To'g'ri: $41^2 - 41 + 41 = 41^2$. Kontrmisolni tasdiqning o'zidagi son ($41$) tez-tez ko'rsatadi."
+        incorrect: "Vidjetda tasdiqni o'zgartirib, $n = 1 \\dots 60$ ni tekshiring."
+    - id: E3
+      level: error_analysis
+      type: mcq
+      requires: [counterexample_proof, quantifier_de_morgan]
+      prompt: "Nima uchun $\\forall x\\,P(x)$ ni rad etish uchun bitta kontrmisol yetarli?"
+      options:
+        - {text: "$\\neg\\forall x\\,P(x) \\equiv \\exists x\\,\\neg P(x)$ — bitta $x$ da $P(x)$ yolg'on bo'lishi kifoya", correct: true}
+        - {text: "Chunki bitta misol hamma narsani isbotlaydi"}
+        - {text: "Faqat chekli sohalarda shunday"}
+        - {text: "Bu kelishuv, mantiqiy asosi yo'q"}
+      feedback:
+        correct: "To'g'ri: 6-mavzudagi kvantorlar uchun De Morgan qonuni."
+        incorrect: "6-mavzu: $\\neg\\forall$ ni ichkariga kiritsak nima hosil bo'ladi?"
+  summary: "$\\forall x\\,P(x)$ yolg'on $\\iff \\exists x\\,\\neg P(x)$: bitta kontrmisol yetarli. 15-misol: 3 ni ikki kvadrat yig'indisi qilib bo'lmaydi ($0, 1$ dan $3$ chiqmaydi). Ko'p misolda rost bo'lish — isbot emas, bitta kontrmisol — rad etish."
+
+M07-SEG-16:
+  objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-2: qarama-qarshilik, ekvivalentlik zanjiri va kontrmisollar (faqat video)."
+
+M07-SEG-17:
+  objective: "Algebraik isbotdagi xatoni (nolga bo'lish) topish."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.8::Matematik isbotlarni qurishda yo'l qo'yiladigan"
+      - "M07-L-7.1.8::Matematik isbotning har bir qadami to'g'ri bo'lishi"
+  worked_example: M07-L-EX-7.1-16
+  exercises:
+    - id: E1
+      level: error_analysis
+      type: mcq
+      requires: [algebra_error]
+      prompt: "16-misoldagi „$1 = 2$ isboti”ning qaysi qadami noto'g'ri?"
+      options:
+        - {text: "5-qadam: $a - b$ ga bo'lish", correct: true}
+        - {text: "2-qadam: $a$ ga ko'paytirish"}
+        - {text: "4-qadam: ko'paytuvchilarga ajratish"}
+        - {text: "7-qadam: $b$ ga bo'lish"}
+      feedback:
+        correct: "To'g'ri: $a = b$ bo'lgani uchun $a - b = 0$; nolga bo'lish mumkin emas."
+        incorrect: "Har bir bo'lish qadamida maxraj nolga tengmi-yo'qmi, tekshiring."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [algebra_error]
+      prompt: "16-misolda $a = b = 3$ bo'lsin. 5-qadamda bo'linayotgan $a - b$ son nimaga teng?"
+      answer: 0
+      check: {kind: num_value, expr: "a - b", env: {a: 3, b: 3}}
+      feedback:
+        correct: "To'g'ri: 4-qadamdagi $(a - b)(a + b) = b(a - b)$ — bu $0 = 0$; undan $a + b = b$ kelib chiqmaydi."
+        incorrect: "$a = b$ bo'lsa, $a - b$ = ?"
+    - id: E3
+      level: transfer
+      type: mcq
+      requires: [algebra_error]
+      prompt: "7.1-mashq 35: $\\sqrt{x + 3} = 3 - x$ ni kvadratga ko'tarib, $x = 1$ yoki $x = 6$ topildi. Qaysi xulosa to'g'ri?"
+      options:
+        - {text: "Kvadratga ko'tarish chet ildiz qo'shishi mumkin: $x = 6$ asl tenglamani qanoatlantirmaydi ($3 \\ne -3$), yechim faqat $x = 1$", correct: true}
+        - {text: "Ikkala qiymat ham yechim"}
+        - {text: "Faqat $x = 6$ yechim"}
+        - {text: "Yechim yo'q"}
+      feedback:
+        correct: "To'g'ri: $x = 1$: $\\sqrt4 = 2 = 3 - 1$; $x = 6$: $\\sqrt9 = 3$, lekin $3 - 6 = -3$."
+        incorrect: "Topilgan qiymatlarni asl tenglamaga qo'yib tekshiring."
+  summary: "Isbotning har bir qadami oldingilaridan mantiqan kelib chiqishi kerak. „$1 = 2$” isbotida xato — $a - b = 0$ ga bo'lish. Kodda ham bo'lishdan oldin maxraj $\\ne 0$ ekanini tekshiring."
+
+M07-SEG-18:
+  objective: "Xulosani tasdiqlash, gipotezani inkor etish va aylanma mantiq xatolarini aniqlash."
+  theory:
+    paragraphs:
+      - "M07-L-7.1.8::Va nihoyat, biz ayniqsa qo'pol bo'lgan bir xato turini"
+    blocks: [M07-L-EX-7.1-17, M07-L-EX-7.1-18, M07-L-EX-7.1-19]
+    paragraphs_after:
+      - "M07-L-7.1.8::Isbotlarda xato qilish"
+      - "M07-L-7.1.9::Biz endi isbotlash usullarining asosiy arsenalini"
+  formulas:
+    - {latex: "((p \\rightarrow q) \\wedge q) \\rightarrow p", label: "Xulosani tasdiqlash — tavtologiya emas", check: {a: "((p → q) ∧ q) → p", b: "p ∨ ¬q"}}
+    - {latex: "((p \\rightarrow q) \\wedge \\neg q) \\rightarrow \\neg p", label: "Modus tollens — tavtologiya", check: {a: "((p → q) ∧ ¬q) → ¬p", b: "T"}}
+  exercises:
+    - id: E1
+      level: error_analysis
+      type: classify
+      requires: [logical_fallacy]
+      prompt: "Har bir „isbot”dagi xato turini aniqlang."
+      categories: ["xulosani tasdiqlash", "gipotezani inkor etish", "aylanma mantiq"]
+      items:
+        - {text: "„$n > 0 \\Rightarrow n^2 > 0$; $n^2 > 0$, demak $n > 0$”", answer: "xulosani tasdiqlash"}
+        - {text: "„$n > 0 \\Rightarrow n^2 > 0$; $n \\le 0$, demak $n^2 \\le 0$”", answer: "gipotezani inkor etish"}
+        - {text: "„$n^2 = 2k$. $n = 2l$ bo'lsin, demak $n$ juft”", answer: "aylanma mantiq"}
+        - {text: "„Agar dastur to'g'ri bo'lsa, testlar o'tadi; testlar o'tdi, demak dastur to'g'ri”", answer: "xulosani tasdiqlash"}
+      feedback:
+        correct: "To'g'ri: $p \\rightarrow q$ va $q$ dan $p$ chiqmaydi; $p \\rightarrow q$ va $\\neg p$ dan $\\neg q$ chiqmaydi; isbotlanayotgan narsani dalil qilish — aylanma mantiq."
+        incorrect: "S30: qaysi qism (shart yoki xulosa) berilgan va qaysi biri „chiqarilmoqda”?"
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [logical_fallacy, counterexample_proof]
+      prompt: "17-misoldagi „teorema” (agar $n^2$ musbat bo'lsa, $n$ musbat) uchun ma'ruzada keltirilgan kontrmisol $n$ = ?"
+      answer: -1
+      check: {kind: num_value, expr: "-1"}
+      feedback:
+        correct: "To'g'ri: $(-1)^2 = 1 > 0$, lekin $-1$ musbat emas."
+        incorrect: "Kvadrati musbat, o'zi esa manfiy bo'lgan son toping."
+    - id: E3
+      level: identify
+      type: multi
+      requires: [logical_fallacy, implication]
+      prompt: "Qaysilari to'g'ri xulosa chiqarish shakllari?"
+      options:
+        - {text: "$p$, $p \\rightarrow q$ $\\vdash$ $q$ (modus ponens)", correct: true}
+        - {text: "$\\neg q$, $p \\rightarrow q$ $\\vdash$ $\\neg p$ (modus tollens)", correct: true}
+        - {text: "$q$, $p \\rightarrow q$ $\\vdash$ $p$"}
+        - {text: "$\\neg p$, $p \\rightarrow q$ $\\vdash$ $\\neg q$"}
+      feedback:
+        correct: "To'g'ri (S30): qolgan ikkitasi — mashhur mantiqiy xatolar."
+        incorrect: "Har bir shakl uchun kontrmisol izlang: $n = -1$ va $p$: „$n > 0$”, $q$: „$n^2 > 0$”."
+  summary: "Xulosani tasdiqlash: $p \\rightarrow q$, $q \\nvdash p$. Gipotezani inkor etish: $p \\rightarrow q$, $\\neg p \\nvdash \\neg q$. Aylanma mantiq: isbotlanayotgan tasdiq (yoki unga teng kuchlisi) dalil sifatida ishlatiladi. To'g'ri shakllar: modus ponens va modus tollens."
+
+M07-SEG-19:
+  objective: "Tasdiqqa qarab eng qulay isbot usulini tanlash."
+  theory: {}
+  slides_note: "„Aqliy hujum” (S31) faqat slaydda; tasdiqlar 7.1-mashqlardan olingan (7.1.10)."
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [method_choice]
+      prompt: "Har bir tasdiq uchun eng qulay usulni tanlang (7.1-mashqlar)."
+      categories: ["to'g'ridan-to'g'ri", "kontrapozitsiya", "qarama-qarshilik", "ikki yo'nalish (↔)", "kontrmisol"]
+      items:
+        - {text: "Ikki juft sonning yig'indisi juft (2)", answer: "to'g'ridan-to'g'ri"}
+        - {text: "$mn$ juft bo'lsa, $m$ juft yoki $n$ juft (16)", answer: "kontrapozitsiya"}
+        - {text: "$r^3 + r + 1 = 0$ ning ratsional ildizi yo'q (25)", answer: "qarama-qarshilik"}
+        - {text: "$n$ toq $\\iff$ $5n + 6$ toq (27)", answer: "ikki yo'nalish (↔)"}
+        - {text: "„$mn = 1$ bo'lsa, $m = n = 1$” (29)", answer: "kontrmisol"}
+      feedback:
+        correct: "To'g'ri: 29-mashqdagi tasdiq yolg'on — $m = n = -1$ kontrmisol."
+        incorrect: "S31 dagi javoblar tartibini eslang: ta'rif ishlasa — to'g'ridan-to'g'ri; „yoki” xulosa — kontrapozitsiya; „mavjud emas” — qarama-qarshilik; „faqat va faqat” — ikki yo'nalish; yolg'on tasdiq — kontrmisol."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [method_choice, contradiction_proof, rational]
+      prompt: "25-mashq ($r^3 + r + 1 = 0$ ning ratsional ildizi yo'q) uchun qarama-qarshilik isboti qanday faraz bilan boshlanadi?"
+      options:
+        - {text: "$r = a/b$ qisqarmas kasr ildiz deb faraz qilinadi", correct: true}
+        - {text: "$r$ irratsional deb faraz qilinadi"}
+        - {text: "$r = 0$ deb faraz qilinadi"}
+        - {text: "$r^3 + r + 1 \\ne 0$ deb faraz qilinadi"}
+      feedback:
+        correct: "To'g'ri: so'ng $a^3 + ab^2 + b^3 = 0$ dan juft-toqlik bo'yicha ziddiyat chiqadi."
+        incorrect: "Qarama-qarshilikda isbotlanayotgan „mavjud emas” tasdig'ining inkori faraz qilinadi."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [counterexample_proof]
+      prompt: "29-mashq: $mn = 1$ bo'lsa, $m = 1$ va $n = 1$ deyish noto'g'ri. Kontrmisoldagi $m$ qiymati (manfiy)?"
+      answer: -1
+      check: {kind: num_value, expr: "-1"}
+      feedback:
+        correct: "To'g'ri: $(-1)(-1) = 1$. Mashqdagi to'liq tasdiq ikki holni ham sanaydi va u rost."
+        incorrect: "Ko'paytmasi 1 ga teng bo'lgan ikki manfiy butun son toping."
+  summary: "Usul tanlash — tajriba: ta'riflar to'g'ridan-to'g'ri ishlasa — to'g'ridan-to'g'ri; shartda inkor yoki xulosada „yoki” — kontrapozitsiya; „mavjud emas”, irratsionallik — qarama-qarshilik; „faqat va faqat” — ikki yo'nalish; tasdiq yolg'on bo'lsa — kontrmisol."
+
+M07-SEG-20:
+  objective: "Matematik induksiya g'oyasini cheksiz narvon va dominolar orqali tushunish."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.1::Faraz qilaylik, 7.2.1-rasmda ko'rsatilganidek"
+      - "M07-L-7.2.1::Biz har bir pog'onaga chiqa olamiz deb xulosa"
+      - "M07-L-7.2.1::Masalan, (2)-shartni 100 marta"
+      - "M07-L-7.2.1::Javob — ha. Buni biz **matematik induksiya**"
+      - "M07-L-7.2.1::Ushbu bo'limda biz matematik induksiyaning"
+      - "M07-L-7.2.2::Matematik induksiya prinsipini tasvirlashning yana bir"
+  components: [M07-IC-04]
+  exercises:
+    - id: E1
+      level: identify
+      type: classify
+      requires: [induction_idea]
+      prompt: "Narvon va domino o'xshatishlarini induksiya qismlariga moslang."
+      categories: ["induksiya asosi", "induktiv qadam"]
+      items:
+        - {text: "Birinchi pog'onaga chiqa olamiz", answer: "induksiya asosi"}
+        - {text: "$k$-pog'onaga chiqqan bo'lsak, $(k+1)$-pog'onaga ham chiqamiz", answer: "induktiv qadam"}
+        - {text: "Birinchi domino yiqiladi", answer: "induksiya asosi"}
+        - {text: "Har bir yiqilgan domino keyingisini yiqitadi", answer: "induktiv qadam"}
+      feedback:
+        correct: "To'g'ri: ikkalasi birga barcha pog'onalarni (dominolarni) kafolatlaydi."
+        incorrect: "Asos — boshlang'ich holat; qadam — har bir holatdan keyingisiga o'tish."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [induction_idea]
+      prompt: "Vidjetda asos rost, lekin $P(k) \\rightarrow P(k+1)$ $k = 3$ da yolg'on. Qaysi dominolar albatta yiqiladi (asos $b = 1$)?"
+      options:
+        - {text: "Faqat 1, 2, 3, 4", correct: true}
+        - {text: "Hammasi"}
+        - {text: "Faqat 1"}
+        - {text: "Hech biri"}
+      feedback:
+        correct: "To'g'ri: 3 → 4 o'tish ishlaydi ($k = 3$ da $P(3) \\rightarrow P(4)$ yolg'on bo'lsa — $P(4)$ yolg'on). Aniqrog'i, zanjir $k = 3$ da uziladi: 1, 2, 3 yiqiladi, 4 dan boshlab kafolat yo'q."
+        incorrect: "Zanjir buzilgan joydan keyingi dominolar haqida hech narsa deya olmaymiz."
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [induction_idea]
+      prompt: "Matematik induksiya yangi formulalarni kashf qilish vositasi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: induksiya faqat avval topilgan (taxmin qilingan) tasdiqni isbotlaydi (7.2.1)."
+        incorrect: "7.2.1 ning oxirgi xatboshisi: induksiya formulalarni kashf qilish vositasi emas."
+  summary: "Induksiya: (1) birinchi pog'onaga chiqa olamiz (asos), (2) har bir pog'onadan keyingisiga o'ta olamiz (qadam) — demak barcha pog'onalarga chiqamiz. Dominolar: birinchisi yiqiladi va har biri keyingisini yiqitadi. Induksiya isbotlaydi, kashf qilmaydi."
+
+M07-SEG-21:
+  objective: "Matematik induksiya prinsipini va uning to'la tartiblanganlik xossasi bilan bog'liqligini bilish."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.2::Umuman olganda, matematik induksiya"
+      - "M07-L-7.2.2::> **MATEMATIK INDUKSIYA PRINSIPI**"
+      - "M07-L-7.2.2::Matematik induksiya prinsipi yordamida isbotning induktiv"
+      - "M07-L-7.2.2::Mantiqiy xulosa qoidasi sifatida ifodalanganda"
+      - "M07-L-7.2.2::$$(P(1) \\wedge"
+      - "M07-L-7.2.3::Nima uchun matematik induksiya isbotlashning asosli"
+      - "M07-L-7.2.3::***Izoh:***"
+  exercises:
+    - id: E1
+      level: identify
+      type: mcq
+      requires: [induction_principle]
+      prompt: "Induktiv faraz (IH) nima?"
+      options:
+        - {text: "Ixtiyoriy $k$ uchun $P(k)$ rost degan faraz", correct: true}
+        - {text: "$P(k+1)$ rost degan faraz"}
+        - {text: "Barcha $n$ uchun $P(n)$ rost degan faraz"}
+        - {text: "$P(1)$ rost degan faraz"}
+      feedback:
+        correct: "To'g'ri: shu faraz ostida $P(k+1)$ isbotlanadi."
+        incorrect: "7.2.2: „$P(k)$ to'g'ri degan faraz induktiv faraz deb ataladi”."
+    - id: E2
+      level: identify
+      type: mcq
+      requires: [induction_principle]
+      prompt: "7.2.3 da induksiyaning asosliligi qaysi xossa yordamida isbotlanadi?"
+      options:
+        - {text: "Musbat butun sonlarning har bir bo'sh bo'lmagan to'plamida eng kichik element bor (to'la tartiblanganlik)", correct: true}
+        - {text: "Har bir butun son juft yoki toq"}
+        - {text: "Haqiqiy sonlar to'plami cheksiz"}
+        - {text: "Har bir chekli to'plamda eng katta element bor"}
+      feedback:
+        correct: "To'g'ri: $P$ yolg'on bo'lgan eng kichik $m > 1$ olinsa, $P(m-1)$ rost va $P(m-1) \\rightarrow P(m)$ — ziddiyat."
+        incorrect: "7.2.3 dagi $S$ to'plam va uning eng kichik elementi $m$ haqidagi mulohazani qayta o'qing."
+    - id: E3
+      level: error_analysis
+      type: true_false
+      requires: [induction_principle]
+      prompt: "Induktiv qadamda $P(k+1)$ ni faraz qilib, undan $P(k+1)$ ni chiqarish mumkin."
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu aylanma mantiq; faqat $P(k)$ faraz qilinadi (S43)."
+        incorrect: "Isbotlanayotgan narsani faraz qilish — aylanma mantiq."
+  summary: "Prinsip: $P(1)$ va $\\forall k\\,(P(k) \\rightarrow P(k+1))$ dan $\\forall n\\,P(n)$. $P(k)$ — induktiv faraz (IH). Asosliligi musbat butun sonlarning to'la tartiblanganligidan kelib chiqadi (ular ekvivalent). Induksiya — deduktiv usul."
+
+M07-SEG-22:
+  objective: "Induksiya bo'yicha isbot shablonini qo'llash."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.5::1–7-misollar turli xil teoremalar"
+      - "M07-L-7.2.5::O'quvchilar shablonda tasvirlangan qadamlar"
+      - "M07-L-7.2.7::**INDUKTIV FARAZ QAYERDA QO'LLANILGANINI KO'RISH**"
+  worked_example: M07-L-EX-7.2-01
+  formulas:
+    - {latex: "\\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}", label: "1-misol: induktiv qadam", check: {num_a: "k(k+1)/2 + (k+1)", num_b: "(k+1)(k+2)/2"}}
+    - {latex: "1 + 2 + \\dots + n = \\frac{n(n+1)}{2}", label: "1-misol (n = 1…40 da ham tekshirildi)", check: {claim: "sum(i, 1, n, i) = n(n+1)/2", var: n, from: 1, to: 40}}
+  exercises:
+    - id: E1
+      level: apply
+      type: order_steps
+      requires: [induction_template]
+      prompt: "Shablon qadamlarini tartiblang (7.2.5, S35)."
+      steps:
+        - {text: "Tasdiqni „barcha $n \\ge b$ uchun $P(n)$” ko'rinishida yozish"}
+        - {text: "Induksiya asosi: $P(b)$ ni tekshirish"}
+        - {text: "Induktiv faraz: „$P(k)$ rost bo'lsin, $k \\ge b$”"}
+        - {text: "$P(k+1)$ nima deyishini aniq yozish"}
+        - {text: "IH dan foydalanib $P(k+1)$ ni isbotlash"}
+        - {text: "Xulosa: induksiyaga ko'ra barcha $n \\ge b$ uchun $P(n)$"}
+      feedback:
+        correct: "To'g'ri: eng qiyin qism — IH dan foydalanib $P(k+1)$ ni isbotlash."
+        incorrect: "Avval nima isbotlanayotgani aniq yoziladi, so'ng asos, keyin qadam."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [induction_template]
+      prompt: "7.2-mashq 1: $P(n)$: $1^2 + 2^2 + \\dots + n^2 = \\frac{n(n+1)(2n+1)}{6}$. $P(k+1)$ ning o'ng tomoni qaysi?"
+      options:
+        - {text: "$\\dfrac{(k+1)(k+2)(2k+3)}{6}$", expr: "(k+1)(k+2)(2k+3)/6", correct: true}
+        - {text: "$\\dfrac{k(k+1)(2k+1)}{6} + 1$", expr: "k(k+1)(2k+1)/6 + 1"}
+        - {text: "$\\dfrac{(k+1)(k+2)(2k+1)}{6}$", expr: "(k+1)(k+2)(2k+1)/6"}
+        - {text: "$\\dfrac{(k+1)^2(2k+3)}{6}$", expr: "(k+1)^2 (2k+3)/6"}
+      check: {kind: num_identity_options, target: "k(k+1)(2k+1)/6 + (k+1)^2", vars: [k]}
+      feedback:
+        correct: "To'g'ri: $n$ o'rniga $k+1$ qo'yiladi; IH bilan $\\frac{k(k+1)(2k+1)}{6} + (k+1)^2$ aynan shunga teng."
+        incorrect: "Formulada $n$ ni $k + 1$ bilan almashtiring: $2n + 1 \\to 2k + 3$."
+    - id: E3
+      level: apply
+      type: numeric
+      requires: [induction_template]
+      prompt: "Shu mashqda asos $P(1)$: o'ng tomon $\\frac{1 \\cdot 2 \\cdot 3}{6}$ nimaga teng?"
+      answer: 1
+      check: {kind: num_value, expr: "n(n+1)(2n+1)/6", env: {n: 1}}
+      feedback:
+        correct: "To'g'ri: chap tomon ham $1^2 = 1$, asos bajarildi."
+        incorrect: "$1 \\cdot 2 \\cdot 3 = 6$, $6/6$ = ?"
+  summary: "Shablon: (1) „barcha $n \\ge b$ uchun $P(n)$”; (2) asos $P(b)$; (3) IH: $P(k)$; (4) $P(k+1)$ ni yozish; (5) IH bilan $P(k+1)$ ni isbotlash; (6) qadam yakuni; (7) xulosa. 1-misol: $\\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}$."
+
+M07-SEG-23:
+  objective: "Yig'indi formulasini kichik qiymatlardan taxmin qilish va uni induksiya bilan isbotlash."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.7::**YIG'INDI FORMULALARINI ISBOTLASH**"
+      - "M07-L-7.2.7::Yig'indi formulasini isbotlash uchun matematik induksiyadan"
+      - "M07-L-7.2.6::DIQQAT"
+      - "M07-L-7.2.6::Uning qo'llanilishini o'rganishni boshlashdan"
+  worked_example: M07-L-EX-7.2-02
+  formulas:
+    - {latex: "k^2 + (2k+1) = (k+1)^2", label: "2-misol: induktiv qadam", check: {num_a: "k^2 + (2k + 1)", num_b: "(k + 1)^2"}}
+  components: [M07-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [induction_sums]
+      prompt: "7.2-mashq 6: dastlabki $n$ ta juft musbat sonlar yig'indisi. $2 + 4 + 6 + 8 + 10$ = ?"
+      answer: 30
+      check: {kind: num_value, expr: "sum(i, 1, 5, 2i)"}
+      feedback:
+        correct: "To'g'ri: 2, 6, 12, 20, 30 — bular $n(n+1)$ ga o'xshaydi."
+        incorrect: "Qo'shib chiqing: 2 + 4 + 6 + 8 + 10."
+    - id: E2
+      level: apply
+      type: mcq
+      requires: [induction_sums]
+      prompt: "Qaysi formula $2 + 4 + \\dots + 2n$ ning qiymatini barcha $n = 1, \\dots, 30$ da to'g'ri beradi (taxmin)?"
+      options:
+        - {text: "$n(n+1)$", claim: "sum(i, 1, n, 2i) = n(n+1)", correct: true}
+        - {text: "$n^2$", claim: "sum(i, 1, n, 2i) = n^2"}
+        - {text: "$2n^2$", claim: "sum(i, 1, n, 2i) = 2n^2"}
+        - {text: "$n(n+1)/2$", claim: "sum(i, 1, n, 2i) = n(n+1)/2"}
+      check: {kind: num_true_options, var: n, from: 1, to: 30}
+      feedback:
+        correct: "To'g'ri — bu taxmin. Isbot: asos $2 = 1 \\cdot 2$; qadam $k(k+1) + 2(k+1) = (k+1)(k+2)$."
+        incorrect: "$n = 1, 2, 3$ uchun yig'indilar: 2, 6, 12. Qaysi formula shu qiymatlarni beradi?"
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [induction_sums]
+      prompt: "Formulaning $n = 1, \\dots, 30$ da to'g'ri chiqishi uning barcha $n$ uchun isboti bo'ladi."
+      answer: false
+      feedback:
+        correct: "To'g'ri: bu faqat taxmin uchun asos; isbot — induksiya (yoki boshqa usul)."
+        incorrect: "Euler ko'phadini eslang: 40 ta tekshiruv ham isbot emas."
+  summary: "Avval kichik $n$ larda hisoblab formula taxmin qilinadi ($1 + 3 + 5 + \\dots + (2n-1) = n^2$), so'ng induksiya bilan isbotlanadi: $[1 + \\dots + (2k-1)] + (2k+1) \\overset{IH}{=} k^2 + 2k + 1 = (k+1)^2$. Induksiya „nima uchun” degan savolga har doim javob bermaydi."
+
+M07-SEG-24:
+  objective: "Geometrik progressiya yig'indisini va tengsizliklarni induksiya bilan isbotlash; asosni to'g'ri tanlash."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.4::Matematik induksiya “$P(n)$ barcha musbat butun"
+      - "M07-L-7.2.4::Biz bu tushunchani 3-misolda"
+    blocks: [M07-L-EX-7.2-03, M07-L-EX-7.2-04, M07-L-EX-7.2-05]
+  worked_example: M07-L-EX-7.2-06
+  formulas:
+    - {latex: "\\frac{ar^{k+1}-a}{r-1} + ar^{k+1} = \\frac{ar^{k+2}-a}{r-1}", label: "4-misol: induktiv qadam", check: {num_a: "(a r^(k+1) - a)/(r - 1) + a r^(k+1)", num_b: "(a r^(k+2) - a)/(r - 1)", vars: [a, r, k]}}
+    - {latex: "2^n < n!\\ (n \\ge 4)", label: "6-misol (n = 4…40 da ham tekshirildi)", check: {claim: "2^n < n!", var: n, from: 4, to: 40}}
+  components: [M07-IC-05]
+  exercises:
+    - id: E1
+      level: solve
+      type: numeric
+      requires: [induction_base]
+      prompt: "7.2-mashq 8: $3^n < n!$ tengsizlik qaysi eng kichik $n$ dan boshlab barcha $n$ uchun o'rinli (induksiya asosi)?"
+      answer: 7
+      check: {kind: num_least_base, claim: "3^n < n!", var: n, from: 1, to: 40}
+      feedback:
+        correct: "To'g'ri: $3^6 = 729 > 720 = 6!$, $3^7 = 2187 < 5040 = 7!$."
+        incorrect: "Kichik $n$ lar uchun jadval tuzing (vidjet yordam beradi)."
+    - id: E2
+      level: apply
+      type: numeric
+      requires: [induction_base]
+      prompt: "Vidjetdagi $n^3 < 3^n$ tengsizlik: qaysi $n$ da (musbat butunlar orasida) yolg'on?"
+      answer: 3
+      check: {kind: num_first_false, claim: "n^3 < 3^n", var: n, from: 1, to: 40}
+      feedback:
+        correct: "To'g'ri: $3^3 = 27 = 3^3$ — qat'iy tengsizlik bajarilmaydi. Shuning uchun asos $n = 4$ dan olinadi."
+        incorrect: "$n = 1, 2, 3, 4$ uchun $n^3$ va $3^n$ ni solishtiring."
+    - id: E3
+      level: apply
+      type: mcq
+      requires: [induction_base]
+      prompt: "7.2-mashq 3: $1 + 3 + \\dots + 3^n = \\frac{3^{n+1} - 1}{2}$ barcha nomanfiy $n$ uchun. Induksiya asosi qaysi?"
+      options:
+        - {text: "$P(0)$: $1 = \\frac{3 - 1}{2}$", correct: true}
+        - {text: "$P(1)$: $1 + 3 = \\frac{9 - 1}{2}$"}
+        - {text: "$P(-1)$"}
+        - {text: "Asos kerak emas"}
+      feedback:
+        correct: "To'g'ri: „barcha nomanfiy $n$” — asos $n = 0$ (3-misoldagi kabi)."
+        incorrect: "7.2.4: tasdiq qaysi $b$ dan boshlansa, asos $P(b)$ bo'ladi."
+  summary: "Asos tasdiq boshlanadigan $b$ da tekshiriladi: „nomanfiy $n$” — $P(0)$; $2^n < n!$ — $P(4)$ ($n = 1, 2, 3$ da yolg'on). Geometrik progressiya: $\\sum_{j=0}^{n} ar^j = \\frac{ar^{n+1} - a}{r - 1}$. Asosni tanlashdan oldin kichik $n$ larni jadval qilib tekshiring."
+
+M07-SEG-25:
+  objective: "Bo'linuvchanlikni induksiya bilan isbotlash va noto'g'ri induksiya isbotidagi xatoni topish."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.7::**BO'LINUVCHANLIK NATIJALARI**"
+    blocks: [M07-L-EX-7.2-07]
+    paragraphs_after:
+      - "M07-L-7.2.7::**NOTO'G'RI INDUKSIYA ISBOTLARI**"
+  worked_example: M07-L-EX-7.2-08
+  formulas:
+    - {latex: "(k+1)^3 - (k+1) = (k^3 - k) + 3(k^2 + k)", label: "7-misol: induktiv qadam", check: {num_a: "(k+1)^3 - (k+1)", num_b: "(k^3 - k) + 3(k^2 + k)"}}
+  exercises:
+    - id: E1
+      level: solve
+      type: mcq
+      requires: [induction_divisibility]
+      prompt: "7.2-mashq 10: $4 \\mid 5^n - 1$. Induktiv qadamda $5^{k+1} - 1$ ni qanday yozamiz?"
+      options:
+        - {text: "$5(5^k - 1) + 4$", expr: "5(5^k - 1) + 4", correct: true}
+        - {text: "$5(5^k - 1)$", expr: "5(5^k - 1)"}
+        - {text: "$(5^k - 1) + 4$", expr: "(5^k - 1) + 4"}
+        - {text: "$5^k \\cdot 4 + 1$", expr: "5^k · 4 + 1"}
+      check: {kind: num_identity_options, target: "5^(k+1) - 1", vars: [k]}
+      feedback:
+        correct: "To'g'ri: IH bo'yicha $4 \\mid 5^k - 1$, $4 \\mid 4$, demak $4 \\mid 5^{k+1} - 1$."
+        incorrect: "$5^{k+1} = 5 \\cdot 5^k$; $5 \\cdot 5^k - 1 = 5(5^k - 1) + 5 - 1$."
+    - id: E2
+      level: error_analysis
+      type: numeric
+      requires: [induction_error]
+      prompt: "7.2-mashq 13: „$1 + 2 + \\dots + n = \\frac{n^2 + n + 2}{2}$” — induktiv qadam to'g'ri bajarilgan. $n = 1$ da o'ng tomon nimaga teng?"
+      answer: 2
+      check: {kind: num_value, expr: "(n^2 + n + 2)/2", env: {n: 1}}
+      feedback:
+        correct: "To'g'ri: chap tomon $1$, o'ng tomon $2$ — asos yolg'on! Asossiz qadam hech narsani isbotlamaydi (vidjetdagi „noto'g'ri formula” presetini ko'ring)."
+        incorrect: "$(1 + 1 + 2)/2$ ni hisoblang."
+    - id: E3
+      level: identify
+      type: true_false
+      requires: [induction_divisibility]
+      prompt: "7-misol eslatmasi: $n^3 - n = (n - 1)n(n + 1)$ — ketma-ket uch son ko'paytmasi, shuning uchun induksiyasiz ham $3 \\mid n^3 - n$ ko'rinadi."
+      answer: true
+      feedback:
+        correct: "To'g'ri: bu isbot natija nima uchun to'g'riligini tushuntiradi."
+        incorrect: "Ketma-ket uchta butun sondan biri albatta 3 ga bo'linadi."
+  summary: "Bo'linuvchanlik: $P(k+1)$ ifodasini „IH dagi ifoda + ko'rinib turgan karrali” shaklida yozamiz: $(k+1)^3 - (k+1) = (k^3 - k) + 3(k^2 + k)$. Noto'g'ri induksiya: asos tekshirilmagan yoki qadam kichik $k$ da ishlamaydi (otlar „isboti”da $k = 1$)."
+
+M07-SEG-26:
+  objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
+  video_only: true
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  summary: "V-3: matematik induksiya qadamlari va xato isbotlar (faqat video)."
+
+M07-SEG-27:
+  objective: "Sikl invarianti yordamida dastur to'g'riligini induksiya bilan asoslash."
+  theory:
+    paragraphs:
+      - "M07-L-7.2.8::Matematik induksiya kompyuter fanlarida"
+      - "M07-L-7.2.8::**Sikl invarianti.**"
+  slides_note: "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+  exercises:
+    - id: E1
+      level: apply
+      type: numeric
+      requires: [loop_invariant]
+      prompt: "`s = 0; for (i = 1; i <= n; i++) s = s + i;` — 6-takrorlashdan keyin $s$ = ?"
+      answer: 21
+      check: {kind: num_value, expr: "sum(i, 1, 6, i)"}
+      feedback:
+        correct: "To'g'ri: invariant $s = \\frac{i(i+1)}{2} = \\frac{6 \\cdot 7}{2} = 21$."
+        incorrect: "$1 + 2 + \\dots + 6$ yoki $\\frac{6 \\cdot 7}{2}$."
+    - id: E2
+      level: transfer
+      type: mcq
+      requires: [loop_invariant]
+      prompt: "7.2-mashq 14: `p = 1; for (i = 1; i <= n; i++) p = 2 * p;` uchun qaysi sikl invarianti to'g'ri?"
+      options:
+        - {text: "$i$-takrorlashdan keyin $p = 2^i$", correct: true}
+        - {text: "$i$-takrorlashdan keyin $p = 2i$"}
+        - {text: "$i$-takrorlashdan keyin $p = 2^{i+1}$"}
+        - {text: "$p = 2^n$ har doim"}
+      feedback:
+        correct: "To'g'ri: asos $p = 2 = 2^1$; qadam $2 \\cdot 2^k = 2^{k+1}$; sikl $i = n$ da tugaydi — $p = 2^n$."
+        incorrect: "1-takrorlashdan keyin $p$ nimaga teng? 2-dan keyin-chi?"
+    - id: E3
+      level: identify
+      type: mcq
+      requires: [loop_invariant]
+      prompt: "Testlash va induksiya bilan isbotlashning farqi nimada (S41)?"
+      options:
+        - {text: "Test faqat tanlangan $n$ larni tekshiradi; induksiya barcha $n$ uchun kafolat beradi", correct: true}
+        - {text: "Test har doim ishonchliroq"}
+        - {text: "Induksiya faqat kichik $n$ larda ishlaydi"}
+        - {text: "Farqi yo'q"}
+      feedback:
+        correct: "To'g'ri: shuning uchun muhim dasturlar uchun formal verifikatsiya qo'llaniladi."
+        incorrect: "7.2.8 ning birinchi xatboshisini qayta o'qing."
+  summary: "Sikl invarianti — har bir takrorlashdan keyin rost bo'lib qoladigan tasdiq. $P(i)$: „$i$-takrorlashdan keyin $s = \\frac{i(i+1)}{2}$” induksiya bilan isbotlanadi va sikl tugaganda $s = \\frac{n(n+1)}{2}$ — dastur har qanday $n$ uchun to'g'ri."
+
+M07-SEG-28:
+  objective: "Isbot usullarini umumlashtirish va o'zini tekshirish."
+  theory: {}
+  slides_note: "Xulosa jadvali (S42) va „O'zingizni tekshiring” (S43) slaydda. S44 (test oldidan nazorat ro'yxati) — faqat videoda."
+  components: [M07-IC-04]
+  exercises:
+    - id: E1
+      level: apply
+      type: classify
+      requires: [method_choice, induction_principle]
+      prompt: "Usulni uning sxemasiga moslang (S42)."
+      categories: ["to'g'ridan-to'g'ri", "kontrapozitsiya", "qarama-qarshilik", "induksiya"]
+      items:
+        - {text: "$p \\Rightarrow \\dots \\Rightarrow q$", answer: "to'g'ridan-to'g'ri"}
+        - {text: "$\\neg q \\Rightarrow \\dots \\Rightarrow \\neg p$", answer: "kontrapozitsiya"}
+        - {text: "$\\neg p \\Rightarrow r \\wedge \\neg r$", answer: "qarama-qarshilik"}
+        - {text: "$P(b)$ va $P(k) \\rightarrow P(k+1)$", answer: "induksiya"}
+      feedback:
+        correct: "To'g'ri: S42 dagi xarita."
+        incorrect: "Har bir sxema qaysi farazdan boshlanadi?"
+    - id: E2
+      level: apply
+      type: formula_input
+      requires: [contradiction_proof]
+      prompt: "S43: $\\neg p \\rightarrow \\mathbf F$ isbotlangan. $p$ haqida nima deyish mumkin? Ifoda bilan yozing ($p$ yoki $\\neg p$)."
+      formula: "¬p → F"
+      answer: "p"
+      feedback:
+        correct: "To'g'ri: $\\neg p \\rightarrow \\mathbf F \\equiv p$ — $p$ rost."
+        incorrect: "$\\neg p \\rightarrow \\mathbf F$ qachon rost? Implikatsiya jadvalini eslang."
+    - id: E3
+      level: apply
+      type: formula_input
+      requires: [contraposition]
+      prompt: "S43: $p$: „$n^2$ juft”, $q$: „$n$ juft”. $p \\rightarrow q$ ning kontrapozitivini $p$ va $q$ bilan yozing, so'ng u „$n$ toq bo'lsa, $n^2$ toq” ekanini tekshiring."
+      answer: "¬q → ¬p"
+      match: structure
+      feedback:
+        correct: "To'g'ri: $\\neg q$: „$n$ toq”, $\\neg p$: „$n^2$ toq”."
+        incorrect: "Kontrapozitiv: $\\neg(\\text{xulosa}) \\rightarrow \\neg(\\text{shart})$."
+  summary: "To'g'ridan-to'g'ri: $p \\Rightarrow q$; kontrapozitsiya: $\\neg q \\Rightarrow \\neg p$; bo'sh/trivial: $p$ yolg'on / $q$ rost; qarama-qarshilik: $\\neg p \\Rightarrow r \\wedge \\neg r$; ekvivalentlik: ikki yo'nalish; kontrmisol: $\\exists x\\,\\neg P(x)$; induksiya: $P(b)$ va $P(k) \\rightarrow P(k+1)$."

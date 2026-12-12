@@ -1,6 +1,6 @@
 {
   "module": "M05",
-  "generated": "2026-12-11T14:28:54+00:00",
+  "generated": "2026-12-11T14:49:02+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
@@ -573,7 +573,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M05-ML-02: formula 'Birlashtirish (S05)' is a valid equivalence",
+      "check": "M05-ML-02: formula 'Birlashtirish (S05)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -628,7 +628,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M05-ML-05: formula '2-misol (c)' is a valid equivalence",
+      "check": "M05-ML-05: formula '2-misol (c)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -698,7 +698,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M05-ML-09: formula '3-misol (d)' is a valid equivalence",
+      "check": "M05-ML-09: formula '3-misol (d)' is verified by the engine",
       "status": "pass",
       "detail": ""
     },
@@ -743,7 +743,7 @@
       "detail": "untaught: []"
     },
     {
-      "check": "M05-ML-12: formula '4-misol (c) javobi' is a valid equivalence",
+      "check": "M05-ML-12: formula '4-misol (c) javobi' is verified by the engine",
       "status": "pass",
       "detail": ""
     },

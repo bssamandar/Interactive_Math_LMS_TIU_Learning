@@ -11,6 +11,7 @@ from typing import Dict, List, Tuple
 
 from . import logic as L
 from . import predlogic as P
+from . import numexpr as NX
 
 TV = {"T": True, "F": False, True: True, False: False, 1: True, 0: False, "1": True, "0": False}
 
@@ -151,6 +152,15 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                               if P.value(chk["formula"], chk["domain"], chk.get("defs"), dict(zip(vs_, t))))
                 elif chk["kind"] == "pred_value":
                     val = int(P.value(chk["formula"], chk["domain"], chk.get("defs")))
+                elif chk["kind"] == "num_value":
+                    v = NX.value(chk["expr"], chk.get("env"))
+                    val = v if not isinstance(v, bool) else f"{chk['expr']} is a claim, not a number"
+                elif chk["kind"] == "num_first_false":
+                    val = NX.first_false(chk["claim"], chk.get("var", "n"), chk["from"], chk["to"])
+                elif chk["kind"] == "num_least_base":
+                    val = NX.least_base(chk["claim"], chk.get("var", "n"), chk["from"], chk["to"])
+                elif chk["kind"] == "num_count_true":
+                    val = sum(NX.holds_range(chk["claim"], chk.get("var", "n"), chk["from"], chk["to"]))
                 elif chk["kind"] == "symmetric_count":
                     val = _count_functions(int(chk["n"]), chk["relation"])
                 else:
@@ -172,6 +182,10 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                 got = P.value(chk["formula"], chk["domain"], chk.get("defs"), chk.get("env"))
                 if got != bool(ex["answer"]):
                     errs.append(f"true_false: engine says {got} for {chk['formula']} on {chk['domain']}")
+            elif chk and chk["kind"] == "num_claim":
+                got = _num_claim(chk["claim"], chk)
+                if got != bool(ex["answer"]):
+                    errs.append(f"true_false: engine says {got} for {chk['claim']}")
             elif chk and chk["kind"] == "pred_equivalent":
                 got = P.equivalent(chk["a"], chk["b"])
                 if got != bool(ex["answer"]):
@@ -190,6 +204,11 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                     want = cats[0] if got else cats[1]
                     if it["answer"] != want:
                         errs.append(f"classify: engine says {want!r} for {it['formula']}")
+            elif chk and chk["kind"] == "num_claims":
+                for it in ex["items"]:
+                    want = cats[0] if _num_claim(it["claim"], {**chk, **{k: it[k] for k in ("env", "var", "from", "to") if k in it}}) else cats[1]
+                    if it["answer"] != want:
+                        errs.append(f"classify: engine says {want!r} for {it['claim']}")
             elif chk and chk["kind"] == "pred_equivalence_pairs":
                 for it in ex["items"]:
                     want = cats[0] if P.equivalent(it["a"], it["b"]) else cats[1]
@@ -229,7 +248,8 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
                         errs.append(f"classify: item {it['text']!r} disagrees with the truth table")
         elif t == "order_steps":
             key = {"order": list(range(len(ex["steps"])))}
-            errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
+            if all("expr" in s for s in ex["steps"]):      # proof steps written in words have no formula chain
+                errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
         elif t == "equivalence_chain":
             errs += check_chain([s["expr"] for s in ex["steps"]], dialect)
             key = {"steps": [s["expr"] for s in ex["steps"]]}
@@ -239,7 +259,7 @@ def build_key(ex: Dict, dialect: str = "logic") -> Tuple[Dict, List[str]]:
             key = {"manual": True}
         else:
             errs.append(f"unknown exercise type {t}")
-    except (L.LogicSyntaxError, KeyError, ValueError) as e:
+    except (L.LogicSyntaxError, NX.NumError, KeyError, ValueError) as e:
         errs.append(f"{t}: {e}")
     return key, errs
 
@@ -291,6 +311,14 @@ def _check_choice(ex: Dict, correct: List[int], dialect) -> List[str]:
         truth = [i for i, o in enumerate(ex["options"]) if P.equivalent_on(o["formula"], chk["target"], chk["domain"])]
         if truth != correct:
             errs.append(f"pred_domain_equiv_options: engine says {truth} (≡ {chk['target']} on {chk['domain']}), keyed {correct}")
+    elif k == "num_identity_options":
+        truth = [i for i, o in enumerate(ex["options"]) if NX.identical(o["expr"], chk["target"], chk.get("vars"))]
+        if truth != correct:
+            errs.append(f"num_identity_options: engine says {truth} (= {chk['target']}), keyed {correct}")
+    elif k == "num_true_options":
+        truth = [i for i, o in enumerate(ex["options"]) if _num_claim(o["claim"], {**chk, **{x: o[x] for x in ("env", "var", "from", "to") if x in o}})]
+        if truth != correct:
+            errs.append(f"num_true_options: engine says {truth}, keyed {correct}")
     elif k == "pred_equiv_options":
         truth = [i for i, o in enumerate(ex["options"]) if P.equivalent(o["formula"], chk["target"])]
         if truth != correct:
@@ -462,3 +490,13 @@ def _pred_formula_key(ex: Dict) -> Tuple[Dict, List[str]]:
         # (e.g. ∀x (x² ≥ 0) and T), so the quantifier make-up must match as well
         key["quantifiers"] = P.quantifiers(ans)
     return key, errs
+
+
+def _num_claim(claim: str, chk: Dict) -> bool:
+    """A numexpr claim: at a point (`env`) or for every `var` in [`from`, `to`]."""
+    if "var" in chk and "from" in chk:
+        return all(NX.holds_range(claim, chk["var"], chk["from"], chk["to"], chk.get("env")))
+    v = NX.evaluate(claim, chk.get("env"))
+    if not isinstance(v, bool):
+        raise NX.NumError(f"{claim} is not a claim")
+    return v

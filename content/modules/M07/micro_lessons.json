@@ -1,0 +1,2465 @@
+{
+  "module": "M07",
+  "lessons": [
+    {
+      "id": "M07-ML-01",
+      "segment_id": "M07-SEG-01",
+      "order": 1,
+      "title": "Kirish: nega „ko'p misolda tekshirdim” — isbot emas?",
+      "video_only": false,
+      "objective": "Isbot nima ekanini va nega ko'p misolda tekshirish isbot bo'lmasligini tushunish.",
+      "learning_outcomes": [
+        "M07-LO1",
+        "M07-LO4"
+      ],
+      "concepts": [
+        "proof_concept"
+      ],
+      "slide_range": [
+        "M07-S01",
+        "M07-S04"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limda biz isbot tushunchasini kiritamiz va isbotlarni qurish usullarini tasvirlaymiz. Isbot – bu matematik tasdiqning haqiqiyligini asoslovchi qat’iy (mantiqan to’g’ri) argument. Isbot teoremada berilgan shartlardan (gipotezalardan), agar mavjud bo’lsa, to’g’ri deb qabul qilingan aksiomalardan va avval isbotlangan teoremalardan foydalanishi mumkin. Ushbu tarkibiy qismlar va xulosa chiqarish qoidalari (rules of inference)dan foydalangan holda, isbotning oxirgi qadami isbotlanayotgan tasdiqning haqiqiyligini o’rnatadi."
+            },
+            {
+              "ref": "M07-L-7.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "O’z muhokamamizda biz teoremalarning rasmiy isbotlaridan norasmiyroq isbotlarga o’tamiz. Xulosa chiqarish qoidalari yordamida qurilgan argumentlar **rasmiy isbotlar** hisoblanadi: ularda barcha qadamlar keltiriladi va argumentdagi har bir qadam uchun qo’llanilgan qoida ko’rsatiladi. Biroq, foydali teoremalarning rasmiy isbotlari juda uzun va kuzatish qiyin bo’lishi mumkin. Amalda, insonlar o’qib tushunishi uchun mo’ljallangan teoremalarning isbotlari deyarli har doim **norasmiy isbotlar** hisoblanadi, bunda har bir qadamda birdan ortiq xulosa chiqarish qoidasi qo’llanilishi mumkin, qadamlar tashlab ketilishi mumkin, shuningdek qabul qilinayotgan aksiomalar va foydalanilgan xulosa chiqarish qoidalari ochiq-oydin ko’rsatilmaydi. Norasmiy isbotlar ko’pincha insonlarga teoremalar nima uchun to’g’ri ekanligini tushuntirib bera oladi, kompyuterlar esa avtomatlashtirilgan mulohaza yuritish tizimlari yordamida rasmiy isbotlarni ishlab chiqarishdan to’la qoniqadi."
+            },
+            {
+              "ref": "M07-L-7.1.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bobda muhokama qilingan isbotlash usullari nafaqat matematik teoremalarni isbotlashda qo’llanilishi, balki kompyuter fanlarida ham ko’plab tatbiqlarga ega bo’lganligi sababli muhimdir. Bu tatbiqlar kompyuter dasturlarining to’g’riligini tekshirish, operatsion tizimlarning xavfsizligini asoslash, sun’iy intellektda xulosalar chiqarish, tizim spetsifikatsiyalarining ziddiyatsizligini ko’rsatish va hokazolarni o’z ichiga oladi. Natijada, isbotlarda qo’llaniladigan usullarni tushunish ham matematika, ham kompyuter fanlarida o’ta muhim ahamiyatga ega."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S01",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 1,
+              "image": null
+            },
+            {
+              "id": "M07-S02",
+              "title": "Video dars qanday tashkil etilgan?",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M07-S03",
+              "title": "Reja",
+              "video_only": false,
+              "student_pdf_frame": 2,
+              "image": null
+            },
+            {
+              "id": "M07-S04",
+              "title": "Nega „ko'p misolda tekshirdim” — isbot emas?",
+              "video_only": false,
+              "student_pdf_frame": 3,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-01",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-01-E1",
+            "M07-ML-01-E2",
+            "M07-ML-01-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Isbot — tasdiqning har bir holda to'g'riligini asoslovchi qat'iy argument. Ko'p misolda tekshirish isbot emas ($n^2 + n + 41$ 40 ta $n$ da tub, $n = 40$ da emas), bitta kontrmisol esa umumiy tasdiqni rad etadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-02"
+        }
+      ],
+      "notes_for_reviewers": "Euler ko'phadi $n^2 + n + 41$ misoli (S04) faqat slaydda. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "id": "M07-ML-02",
+      "segment_id": "M07-SEG-02",
+      "order": 2,
+      "title": "Asosiy atamalar: teorema, aksioma, lemma, natija, gipoteza",
+      "video_only": false,
+      "objective": "Teorema, aksioma, lemma, natija va gipoteza atamalarini farqlash; rasmiy va norasmiy isbotni ajratish.",
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "concepts": [
+        "proof_terms"
+      ],
+      "slide_range": [
+        "M07-S05",
+        "M07-S07"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Rasmiy ravishda, **teorema** — bu to’g’riligini ko’rsatish mumkin bo’lgan tasdiqdir. Matematik yozishmalarda teorema atamasi odatda hech bo’lmaganda ma’lum darajada muhim deb hisoblangan tasdiqlar uchun saqlanadi. Kamroq ahamiyatga ega bo’lgan teoremalar ba’zan **tasdiqlar** deb ataladi. (Teoremalar, shuningdek, **faktlar** yoki **natijalar** deb ham atalishi mumkin.) Teorema bir yoki bir nechta shartlar (premises) va xulosadan iborat shartli tasdiqning umumiy kvantifikatsiyasi bo’lishi mumkin. Biroq, ushbu bobdagi keyingi misollar ko’rsatganidek, u boshqa turdagi mantiqiy tasdiq ham bo’lishi mumkin. Biz teoremaning to’g’riligini **isbot** yordamida namoyish qilamiz. Isbot — bu teoremaning haqiqiyligini o’rnatuvchi asosli (mantiqan to’g’ri) argumentdir. Isbotda foydalaniladigan tasdiqlar o’z ichiga biz to’g’ri deb qabul qiladigan tasdiqlar bo’lgan **aksiomalar**ni (yoki **postulatlar**ni) (masalan, haqiqiy sonlar arifmetikasi aksiomalari va tekislik geometriyasi aksiomalari), teoremaning shartlarini (agar mavjud bo’lsa) va avval isbotlangan teoremalarni olishi mumkin. Aksiomalar ta’rif talab qilmaydigan boshlang’ich atamalar yordamida ifodalanishi mumkin, ammo teoremalar va ularning isbotlarida ishlatiladigan barcha boshqa atamalar ta’riflanishi kerak. Xulosa chiqarish qoidalari, atamalarning ta’riflari bilan birgalikda, isbot qadamlarini o’zaro bog’lab, boshqa tasdiqlardan xulosalar chiqarish uchun ishlatiladi. Amaliyotda, isbotning oxirgi qadami odatda teoremaning xulosasidan iborat bo’ladi. Biroq, tushunarli bo’lishi uchun, isbotning oxirgi qadami sifatida biz ko’pincha teorema tasdiqini qayta keltiramiz."
+            },
+            {
+              "ref": "M07-L-7.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Boshqa natijalarni isbotlashda yordam beradigan, unchalik muhim bo’lmagan teorema **lemma** (ko’plikda *lemmalar*) deb ataladi. Murakkab isbotlarni, har bir lemma alohida isbotlanadigan lemmalar ketma-ketligi yordamida isbotlash odatda tushunishni osonlashtiradi. **Natija** (xulosa) — bu isbotlangan teoremadan bevosita kelib chiqadigan teoremadir. **Gipoteza** — bu odatda qisman dalillar, evristik argumentlar yoki mutaxassisning intuitsiyasi asosida to’g’ri deb taklif qilinayotgan tasdiqdir. Gipotezaning isboti topilganda, u teoremaga aylanadi. Ko’p hollarda gipotezalar noto’g’ri ekanligi ko’rsatiladi, shuning uchun ular teorema hisoblanmaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S05",
+              "title": "1-QISM. Isbot va asosiy atamalar",
+              "video_only": false,
+              "student_pdf_frame": 4,
+              "image": null
+            },
+            {
+              "id": "M07-S06",
+              "title": "Asosiy atamalar",
+              "video_only": false,
+              "student_pdf_frame": 5,
+              "image": null
+            },
+            {
+              "id": "M07-S07",
+              "title": "Aristotel: deduktiv isbot g'oyasining asoschisi",
+              "video_only": false,
+              "student_pdf_frame": 6,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-02",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-02-E1",
+            "M07-ML-02-E2",
+            "M07-ML-02-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Teorema — isbotlangan muhim tasdiq; aksioma — isbotsiz qabul qilinadi; lemma — yordamchi teorema; natija — teoremadan bevosita kelib chiqadi; gipoteza — hali isbotlanmagan taxmin. Isbot shartlar, aksiomalar, ta'riflar, avvalgi teoremalar va xulosa chiqarish qoidalariga tayanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-03"
+        }
+      ],
+      "notes_for_reviewers": "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+    },
+    {
+      "id": "M07-ML-03",
+      "segment_id": "M07-SEG-03",
+      "order": 3,
+      "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
+      "video_only": false,
+      "objective": "Teoremadagi yashirin umumiylik kvantorini ko'rish va ∀x(P(x) → Q(x)) ni isbotlash rejasini bilish.",
+      "learning_outcomes": [
+        "M07-LO1"
+      ],
+      "concepts": [
+        "hidden_quantifier"
+      ],
+      "slide_range": [
+        "M07-S08",
+        "M07-S08"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Teoremalarni isbotlash usullarini kiritishdan oldin, biz ko’plab matematik teoremalar qanday ifodalanishini tushunishimiz kerak. Ko’pgina teoremalar biror xossa butun sonlar yoki haqiqiy sonlar kabi aniqlanish sohasidagi (domain) barcha elementlar uchun o’rinli ekanligini ta’kidlaydi. Garchi bunday teoremalarning qat’iy ifodasi umumiylik kvantorini o’z ichiga olishi kerak bo’lsa-da, matematikadagi standart kelishuvga ko’ra u tushirib qoldiriladi. Masalan,"
+            },
+            {
+              "ref": "M07-L-7.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "> “Agar $x > y$ bo’lsa, bu yerda $x$ va $y$ musbat haqiqiy sonlar, u holda $x^2 > y^2$”"
+            },
+            {
+              "ref": "M07-L-7.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "> “Barcha musbat $x$ va $y$ haqiqiy sonlari uchun, agar $x > y$ bo’lsa, u holda $x^2 > y^2$.”"
+            },
+            {
+              "ref": "M07-L-7.1.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Bundan tashqari, ushbu turdagi teoremalar isbotlanganda, isbotning birinchi qadami odatda aniqlanish sohasidan ixtiyoriy umumiy elementni tanlashni o’z ichiga oladi. Keyingi qadamlar ushbu element qaralayotgan xossaga ega ekanligini ko’rsatadi. Va nihoyat, umumiy umumlashtirish (universal generalization) teorema aniqlanish sohasining barcha a’zolari uchun o’rinli ekanligini bildiradi."
+            },
+            {
+              "ref": "M07-L-7.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "$\\forall x(P(x) \\rightarrow Q(x))$ ko’rinishidagi teoremani isbotlash uchun bizning maqsadimiz $P(c) \\rightarrow Q(c)$ to’g’ri ekanligini ko’rsatishdir, bu yerda $c$ aniqlanish sohasining ixtiyoriy elementi hisoblanadi, va keyin umumiy umumlashtirishni (universal generalization) qo’llashdir. Ushbu isbotda biz shartli tasdiq to’g’ri ekanligini ko’rsatishimiz kerak. Shu sababli, biz endi shartli tasdiqlar to’g’ri ekanligini ko’rsatuvchi usullarga e’tibor qaratamiz. Eslatib o’tamiz, $p \\rightarrow q$ to’g’ri bo’ladi, faqat $p$ to’g’ri va $q$ noto’g’ri bo’lgan holatdan tashqari. E’tibor bering, $p \\rightarrow q$ tasdig’ini isbotlash uchun biz faqat $p$ to’g’ri bo’lganda $q$ ham to’g’ri ekanligini ko’rsatishimiz kifoya. Quyidagi muhokamada shartli tasdiqlarni isbotlash uchun eng ko’p tarqalgan usullar keltiriladi. Keyinroq boshqa turdagi tasdiqlarni isbotlash usullarini muhokama qilamiz. Ushbu bo’limda biz juda ko’p turli xil teoremalarni isbotlash uchun ishlatilishi mumkin bo’lgan isbotlash usullarining katta arsenalini ishlab chiqamiz."
+            },
+            {
+              "ref": "M07-L-7.1.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Isbotlarni o’qiyotganingizda, ko’pincha “aniqki” (obviously) yoki “ravshanki” (clearly) so’zlarini uchratasiz. Bu so’zlar muallif o’quvchi o’zi to’ldira oladi deb kutgan qadamlar tushirib qoldirilganligini bildiradi. Afsuski, bu faraz ko’pincha o’zini oqlamaydi va o’quvchilar bo’shluqlarni qanday to’ldirishni umuman bilishmaydi. Biz ushbu so’zlarni ishlatishdan qat’iy ravishda qochishga va juda ko’p qadamlarni tushirib qoldirmaslikka harakat qilamiz. Biroq, agar biz isbotlarga barcha qadamlarni kiritganimizda, bizning isbotlarimiz ko’pincha haddan tashqari uzun bo’lib ketar edi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S08",
+              "title": "Teoremalar qanday ifodalanadi: yashirin kvantor",
+              "video_only": false,
+              "student_pdf_frame": 7,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-03",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-03-E1",
+            "M07-ML-03-E2",
+            "M07-ML-03-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "„Agar $x > y$ bo'lsa, $x^2 > y^2$” aslida $\\forall x\\,\\forall y\\,((x > y) \\rightarrow (x^2 > y^2))$. Uni isbotlash uchun ixtiyoriy $c$ olinadi, $P(c) \\rightarrow Q(c)$ isbotlanadi va umumlashtiriladi. „Aniqki”, „ravshanki” so'zlari — tashlab ketilgan qadamlar belgisi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-04"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-04",
+      "segment_id": "M07-SEG-04",
+      "order": 4,
+      "title": "To'g'ridan-to'g'ri isbot",
+      "video_only": false,
+      "objective": "Juft/toq ta'riflaridan foydalanib to'g'ridan-to'g'ri isbot qurish.",
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "concepts": [
+        "direct_proof",
+        "parity"
+      ],
+      "slide_range": [
+        "M07-S09",
+        "M07-S10"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.5",
+              "origin": "lecture_verbatim",
+              "markdown": "$p \\rightarrow q$ shartli tasdiqning **to’g’ridan-to’g’ri isboti** birinchi qadamda $p$ to’g’ri deb faraz qilish bilan quriladi; keyingi qadamlar xulosa chiqarish qoidalaridan foydalangan holda quriladi va oxirgi qadam $q$ ning ham to’g’ri bo’lishi kerakligini ko’rsatadi. To’g’ridan-to’g’ri isbot $p \\rightarrow q$ shartli tasdiqning to’g’riligini, agar $p$ to’g’ri bo’lsa, $q$ ham to’g’ri bo’lishi kerakligini ko’rsatish orqali isbotlaydi, shuning uchun $p$ to’g’ri va $q$ noto’g’ri bo’lgan holat hech qachon yuz bermaydi. To’g’ridan-to’g’ri isbotda biz $p$ to’g’ri deb faraz qilamiz va aksiomalar, ta’riflar va avval isbotlangan teoremalardan xulosa chiqarish qoidalari bilan birgalikda foydalanib, $q$ ning ham to’g’ri bo’lishi kerakligini ko’rsatamiz. Ko’pgina natijalarning to’g’ridan-to’g’ri isbotlari ancha sodda ekanligini ko’rasiz. Gipotezadan boshlab, xulosaga olib borishda, keyingi qadam asosan o’sha qadamdagi mavjud shartlar orqali belgilanadi. Biroq, to’g’ridan-to’g’ri isbotlar ba’zan o’ziga xos ziyraklikni talab qiladi va ancha murakkab bo’lishi mumkin. Biz bu yerda keltiradigan birinchi to’g’ridan-to’g’ri isbotlar ancha sodda; keyinroq matnda bir oz ziyraklik talab qiladiganlarini ko’rasiz."
+            },
+            {
+              "ref": "M07-L-DEF-01",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 1.**\n>\n> Agar $n = 2k$ bo’ladigan $k$ butun son mavjud bo’lsa, $n$ butun son *juft* bo’ladi va agar $n = 2k + 1$ bo’ladigan $k$ butun son mavjud bo’lsa, $n$ *toq* bo’ladi. (E’tibor bering, har bir butun son yo juft, yo toq bo’ladi va hech bir butun son ham juft, ham toq bo’lmaydi.) Ikkita butun son ikkalasi ham juft yoki ikkalasi ham toq bo’lsa, *bir xil juftlikka* (parity) ega bo’ladi; biri juft va ikkinchisi toq bo’lsa, ular *qarama-qarshi juftlikka* ega bo’ladi.\n>"
+            },
+            {
+              "ref": "M07-L-EX-7.1-02",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 2**\n\nAgar $m$ va $n$ ikkalasi ham to’la kvadrat bo’lsa, u holda $mn$ ham to’la kvadrat ekanligining to’g’ridan-to’g’ri isbotini keltiring. (Agar $a = b^2$ bo’ladigan $b$ butun son mavjud bo’lsa, $a$ butun son **to’la kvadrat** bo’ladi.)\n\n*Yechilishi:* Ushbu teoremaning to’g’ridan-to’g’ri isbotini keltirish uchun biz ushbu shartli tasdiqning gipotezasini to’g’ri deb faraz qilamiz, ya’ni $m$ va $n$ ikkalasi ham to’la kvadrat deb faraz qilamiz. To’la kvadratning ta’rifiga ko’ra, $m = s^2$ va $n = t^2$ bo’ladigan $s$ va $t$ butun sonlari mavjud bo’ladi. Isbotning maqsadi $m$ va $n$ to’la kvadrat bo’lganda $mn$ ham to’la kvadrat bo’lishi kerakligini ko’rsatishdir; oldinga qarab, biz $mn$ da $m$ o’rniga $s^2$ va $n$ o’rniga $t^2$ ni qo’yish orqali buni qanday ko’rsatishimiz mumkinligini ko’ramiz. Bu bizga $mn = s^2t^2$ ekanligini bildiradi. Shunday qilib, ko’paytirishning o’rin almashtirish va guruhlash (commutativity and associativity) xossalaridan foydalanib, $mn = s^2t^2 = (ss)(tt) = (st)(st) = (st)^2$ ga ega bo’lamiz. To’la kvadratning ta’rifiga ko’ra, $mn$ ham to’la kvadrat ekanligi kelib chiqadi, chunki u $st$ butun sonning kvadrati hisoblanadi. Biz agar $m$ va $n$ ikkalasi ham to’la kvadrat bo’lsa, u holda $mn$ ham to’la kvadrat ekanligini isbotladik."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S09",
+              "title": "2-QISM. To'g'ridan-to'g'ri isbot",
+              "video_only": false,
+              "student_pdf_frame": 8,
+              "image": null
+            },
+            {
+              "id": "M07-S10",
+              "title": "To'g'ridan-to'g'ri isbot: $p$ dan $q$ ga yo'l",
+              "video_only": false,
+              "student_pdf_frame": 9,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-04",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(2k+1)^2 = 2(2k^2+2k)+1",
+              "label": "1-misol: toq sonning kvadrati",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "mn = s^2t^2 = (st)^2",
+              "label": "2-misol: to'la kvadratlar ko'paytmasi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\n“Agar $n$ toq butun son bo’lsa, u holda $n^2$ toqdir” teoremasining to’g’ridan-to’g’ri isbotini keltiring.\n\n*Yechilishi:* E’tibor bering, bu teorema $\\forall n(P(n) \\rightarrow Q(n))$ ekanligini ta’kidlaydi, bu yerda $P(n)$ – “$n$ toq butun son” va $Q(n)$ – “$n^2$ toq”. Aytganimizdek, biz matematik isbotlardagi odatiy kelishuvga amal qilib, umumiylik kvantorini ochiq-oydin ishlatmasdan $P(n)$ dan $Q(n)$ kelib chiqishini ko’rsatamiz. Ushbu teoremaning to’g’ridan-to’g’ri isbotini boshlash uchun biz ushbu shartli tasdiqning gipotezasi to’g’ri deb faraz qilamiz, ya’ni $n$ toq deb faraz qilamiz. Toq butun sonning ta’rifiga ko’ra, $n = 2k + 1$ kelib chiqadi, bu yerda $k$ qandaydir butun son. Biz $n^2$ ham toq ekanligini ko’rsatmoqchimiz. Biz $n^2$ ni ifodalovchi yangi ifodani hosil qilish uchun $n = 2k + 1$ tenglikning ikkala tomonini kvadratga ko’tarishimiz mumkin. Buni bajarganimizda, biz $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$ ekanligini topamiz. Toq butun sonning ta’rifiga ko’ra, biz $n^2$ toq butun son degan xulosaga kelishimiz mumkin (u butun sonning ikkilanganidan birga ortiq). Natijada, biz agar $n$ toq butun son bo’lsa, u holda $n^2$ toq butun son ekanligini isbotladik.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-04-E1",
+            "M07-ML-04-E2",
+            "M07-ML-04-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'g'ridan-to'g'ri isbot: $p$ ni faraz qilamiz va ta'riflar orqali $q$ ga yetamiz. Juft: $n = 2k$, toq: $n = 2k + 1$. Masalan, $n = 2k + 1 \\Rightarrow n^2 = 2(2k^2 + 2k) + 1$ — toq. Har bir yangi son uchun yangi o'zgaruvchi oling."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-05"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-05",
+      "segment_id": "M07-SEG-05",
+      "order": 5,
+      "title": "Misol: ikki ratsional sonning yig'indisi",
+      "video_only": false,
+      "objective": "Ratsional son ta'rifidan foydalanib to'g'ridan-to'g'ri isbot qurish.",
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "concepts": [
+        "rational"
+      ],
+      "slide_range": [
+        "M07-S11",
+        "M07-S11"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-DEF-02",
+              "origin": "lecture_verbatim",
+              "markdown": "> **Ta'rif 2.**\n>\n> Agar $r = p/q$ bo’ladigan $p$ va $q \\neq 0$ butun sonlari mavjud bo’lsa, $r$ haqiqiy son *ratsional* deyiladi. Ratsional bo’lmagan haqiqiy son *irratsional* deyiladi.\n>"
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S11",
+              "title": "Misol: ikki ratsional sonning yig'indisi",
+              "video_only": false,
+              "student_pdf_frame": 10,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-05",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\frac{p}{q} + \\frac{t}{u} = \\frac{pu + qt}{qu}",
+              "label": "8-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\nIkkita ratsional sonning yig’indisi ratsional ekanligini isbotlang. (E’tibor bering, agar biz bu yerda yashirin kvantorlarni kiritsak, biz isbotlamoqchi bo’lgan teorema quyidagicha bo’ladi: “Har bir $r$ haqiqiy son va har bir $s$ haqiqiy son uchun, agar $r$ va $s$ ratsional sonlar bo’lsa, u holda $r + s$ ratsionaldir.”)\n\n*Yechilishi:* Biz dastlab to’g’ridan-to’g’ri isbotlashga urinib ko’ramiz. Boshlash uchun, faraz qilaylik, $r$ va $s$ ratsional sonlar bo’lsin. Ratsional sonning ta’rifiga ko’ra, $r = p/q$ bo’ladigan $p$ va $q \\neq 0$ butun sonlari hamda $s = t/u$ bo’ladigan $t$ va $u \\neq 0$ butun sonlari mavjud. Ushbu ma’lumotdan foydalanib $r + s$ ratsional ekanligini ko’rsata olamizmi? Ya’ni, biz $r + s = v/w$ va $w \\neq 0$ bo’ladigan $v$ va $w$ butun sonlarini topa olamizmi?\n\nUshbu $v$ va $w$ butun sonlarini topish maqsadida biz $r = p/q$ va $s = t/u$ ni $qu$ umumiy maxrajdan foydalanib qo’shamiz. Shunda biz quyidagini topamiz: $$r + s = \\frac{p}{q} + \\frac{t}{u} = \\frac{pu + qt}{qu}.$$\n\n$q \\neq 0$ va $u \\neq 0$ bo’lganligi sababli, $qu \\neq 0$ ekanligi kelib chiqadi. Natijada, biz $r + s$ ni ikkita butun sonning nisbati sifatida ifodaladik, $v = pu + qt$ va $w = qu$, bu yerda $w \\neq 0$. Bu $r + s$ ning ratsional ekanligini anglatadi. Biz ikkita ratsional sonning yig’indisi ratsional ekanligini isbotladik; to’g’ridan-to’g’ri isbotni topishga bo’lgan urinishimiz muvaffaqiyatli yakunlandi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-05-E1",
+            "M07-ML-05-E2",
+            "M07-ML-05-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$r$ ratsional $\\iff r = p/q$, $p, q$ butun, $q \\ne 0$. Yig'indi: $\\frac pq + \\frac tu = \\frac{pu + qt}{qu}$ — surat va maxraj butun, $qu \\ne 0$, demak ratsional."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-06"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-06",
+      "segment_id": "M07-SEG-06",
+      "order": 6,
+      "title": "Kontrapozitsiya yordamida isbotlash",
+      "video_only": false,
+      "objective": "Kontrapozitsiya yordamida isbotlash: ¬q dan ¬p ni chiqarish.",
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "concepts": [
+        "contraposition"
+      ],
+      "slide_range": [
+        "M07-S12",
+        "M07-S13"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "To’g’ridan-to’g’ri isbotlar teoremaning shartlaridan boshlanib, deduksiyalar ketma-ketligi bilan davom etadi va xulosa bilan yakunlanadi. Biroq, to’g’ridan-to’g’ri isbotlashga bo’lgan urinishlar ko’pincha boshi berk ko’chaga kirib qolishini ko’ramiz. Bizga $\\forall x(P(x) \\rightarrow Q(x))$ ko’rinishidagi teoremalarni isbotlash uchun boshqa usullar kerak. Bunday turdagi teoremalarning to’g’ridan-to’g’ri bo’lmagan, ya’ni shartlardan boshlanib xulosa bilan tugamaydigan isbotlari **bilvosita isbotlar** deb ataladi."
+            },
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Bilvosita isbotlashning juda foydali turlaridan biri bu **kontrapozitsiya yordamida isbotlash** (proof by contraposition) deb ataladi. Kontrapozitsiya yordamida isbotlar $p \\rightarrow q$ shartli tasdiqning o’zining kontrapozitividan, ya’ni $\\neg q \\rightarrow \\neg p$ dan ekvivalent ekanligi haqidagi faktdan foydalanadi. Bu shuni anglatadiki, $p \\rightarrow q$ shartli tasdiqni uning kontrapozitivi bo’lgan $\\neg q \\rightarrow \\neg p$ ning to’g’riligini ko’rsatish orqali isbotlash mumkin. $p \\rightarrow q$ ning kontrapozitsiya yordamidagi isbotida biz $\\neg q$ ni shart (premise) sifatida qabul qilamiz va aksiomalar, ta’riflar, avval isbotlangan teoremalar hamda xulosa chiqarish qoidalaridan foydalanib, $\\neg p$ kelib chiqishi kerakligini ko’rsatamiz. Biz kontrapozitsiya yordamida isbotlashni ikkita misol yordamida tasvirlaymiz. Ushbu misollar shuni ko’rsatadiki, to’g’ridan-to’g’ri isbotni topish qiyin bo’lganda kontrapozitsiya orqali isbotlash muvaffaqiyatli bo’lishi mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S12",
+              "title": "3-QISM. Kontrapozitsiya, bo'sh va trivial isbot",
+              "video_only": false,
+              "student_pdf_frame": 11,
+              "image": null
+            },
+            {
+              "id": "M07-S13",
+              "title": "Kontrapozitsiya yordamida isbotlash",
+              "video_only": false,
+              "student_pdf_frame": 12,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-06",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(p \\rightarrow q) \\equiv (\\neg q \\rightarrow \\neg p)",
+              "label": "Kontrapozitiv ekvivalentligi",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "3(2k) + 2 = 2(3k+1)",
+              "label": "3-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-03",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 3**\n\nAgar $n$ butun son va $3n + 2$ toq bo’lsa, u holda $n$ toq ekanligini isbotlang.\n\n*Yechilishi:* Biz dastlab to’g’ridan-to’g’ri isbotlashga urinib ko’ramiz. To’g’ridan-to’g’ri isbotni qurish uchun avval $3n + 2$ toq butun son deb faraz qilamiz. Toq butun sonning ta’rifidan bilamizki, qandaydir $k$ butun son uchun $3n + 2 = 2k + 1$ bo’ladi. Ushbu faktdan foydalanib $n$ ning toq ekanligini ko’rsata olamizmi? Biz $3n + 1 = 2k$ ekanligini ko’ramiz, lekin bu yerdan $n$ toq ekanligi haqida xulosa chiqarishning to’g’ridan-to’g’ri yo’li yo’qdek ko’rinadi. To’g’ridan-to’g’ri isbotga bo’lgan urinishimiz muvaffaqiyatsizlikka uchragani sababli, keyingi qadamda kontrapozitsiya yordamida isbotlashni sinab ko’ramiz.\n\nKontrapozitsiya yordamida isbotlashning birinchi qadami \"Agar $3n + 2$ toq bo’lsa, u holda $n$ toq\" shartli tasdig’ining xulosasini noto’g’ri deb faraz qilishdir; ya’ni $n$ juft deb faraz qilish. U holda, juft butun sonning ta’rifiga ko’ra, qandaydir $k$ butun son uchun $n = 2k$ bo’ladi. $n$ o’rniga $2k$ ni qo’ysak, $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1)$ ekanligini topamiz. Bu bizga $3n + 2$ juft ekanligini (chunki u $2$ ga karrali) va shuning uchun toq emasligini bildiradi. Bu teoremaning shartini inkor etishdir. Shartli tasdiq xulosasining inkori gipotezaning inkorini keltirib chiqargani uchun, dastlabki shartli tasdiq to’g’ridir. Kontrapozitsiya orqali isbotimiz muvaffaqiyatli bo’ldi; biz \"Agar $3n + 2$ toq bo’lsa, u holda $n$ toq\" teoremasini isbotladik.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-06-E1",
+            "M07-ML-06-E2",
+            "M07-ML-06-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p \\rightarrow q \\equiv \\neg q \\rightarrow \\neg p$. Kontrapozitsiya isbotida $\\neg q$ ni faraz qilib, $\\neg p$ ni chiqaramiz. 3-misol: $n$ juft $\\Rightarrow 3n + 2 = 2(3k + 1)$ juft, demak „$3n + 2$ toq $\\Rightarrow n$ toq”."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-07"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-07",
+      "segment_id": "M07-SEG-07",
+      "order": 7,
+      "title": "Qachon kontrapozitsiya qulay?",
+      "video_only": false,
+      "objective": "To'g'ridan-to'g'ri isbot „boshi berk” bo'lganda kontrapozitsiyani tanlash.",
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M07-S14",
+        "M07-S14"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Shartli tasdiq xulosasining inkori gipotezaning inkorini keltirib chiqargani uchun, dastlabki shartli tasdiq to’g’ri bo’ladi. Kontrapozitsiya orqali isbotimiz muvaffaqiyatli bo’ldi; biz isbotladikki, agar $a$ va $b$ musbat butun sonlar uchun $n = ab$ bo’lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$."
+            },
+            {
+              "ref": "M07-L-EX-7.1-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\nAgar musbat butun $a$ va $b$ sonlari uchun $n = ab$ bo’lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$ ekanligini isbotlang.\n\n*Yechilishi:* $n = ab$ (bu yerda $a$ va $b$ musbat butun sonlar) tenglamasidan to’g’ridan-to’g’ri $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$ ekanligini ko’rsatishning aniq yo’li bo’lmagani uchun, biz kontrapozitsiya yordamida isbotlashga urinib ko’ramiz.\n\nKontrapozitsiya yordamida isbotlashning birinchi qadami \"Agar $a$ va $b$ musbat butun sonlar uchun $n = ab$ bo’lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$\" shartli tasdig’ining xulosasini noto’g’ri deb faraz qilishdir. Ya’ni, $(a \\le \\sqrt{n}) \\vee (b \\le \\sqrt{n})$ tasdig’ini noto’g’ri deb faraz qilamiz. De Morgan qonuni hamda dizyunksiya ma’nosidan foydalanib, bu $a \\le \\sqrt{n}$ va $b \\le \\sqrt{n}$ tasdiqlarining ikkalasi ham noto’g’ri ekanligini anglatadi. Bu esa $a > \\sqrt{n}$ va $b > \\sqrt{n}$ ekanligini keltirib chiqaradi. Biz ushbu tengsizliklarni ko’paytirib (agar $0 < s < t$ va $0 < u < v$ bo’lsa, $su < tv$ ekanligi faktidan foydalanib), $ab > \\sqrt{n} \\cdot \\sqrt{n} = n$ ni hosil qilamiz. Bu $ab \\neq n$ ekanligini ko’rsatadi, va bu $n = ab$ tasdig’iga ziddir.\n\nShartli tasdiq xulosasining inkori gipotezaning inkorini keltirib chiqargani uchun, dastlabki shartli tasdiq to’g’ri bo’ladi. Kontrapozitsiya orqali isbotimiz muvaffaqiyatli bo’ldi; biz isbotladikki, agar $a$ va $b$ musbat butun sonlar uchun $n = ab$ bo’lsa, u holda $a \\le \\sqrt{n}$ yoki $b \\le \\sqrt{n}$."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S14",
+              "title": "Yana ikki misol: qachon kontrapozitsiya qulay?",
+              "video_only": false,
+              "student_pdf_frame": 13,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-07",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-09",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 9**\n\nAgar $n$ butun son va $n^2$ toq bo’lsa, u holda $n$ toq ekanligini isbotlang.\n\n*Yechilishi:* Biz avval to’g’ridan-to’g’ri isbotlashga urinib ko’ramiz. Faraz qilaylik, $n$ butun son va $n^2$ toq bo’lsin. Toq butun sonning ta’rifidan kelib chiqadiki, $n^2 = 2k + 1$ bo’ladigan $k$ butun son mavjud. Biz ushbu ma’lumotdan $n$ toq ekanligini ko’rsatish uchun foydalana olamizmi? $n$ toq ekanligini ko’rsatishning aniq yo’li yo’qdek ko’rinadi, chunki $n$ uchun tenglamani yechish $n = \\pm \\sqrt{2k + 1}$ ni beradi, bu esa unchalik foydali emas.\n\nTo’g’ridan-to’g’ri isbotdan foydalanish bo’yicha bu urinish samara bermagani uchun, biz keyingi qadamda kontrapozitsiya orqali isbotlashga urinib ko’ramiz. Biz $n$ toq emas degan tasdiqni gipoteza sifatida qabul qilamiz. Har bir butun son toq yoki juft bo’lganligi sababli, bu $n$ juft ekanligini anglatadi. Bu esa $n = 2k$ bo’ladigan $k$ butun son mavjudligini bildiradi. Teoremani isbotlash uchun ushbu gipoteza $n^2$ toq emas degan xulosani keltirib chiqarishini, ya’ni $n^2$ juft ekanligini ko’rsatishimiz kerak. Bunga erishish uchun biz $n = 2k$ tenglamasidan foydalana olamizmi? Ushbu tenglamaning ikkala tomonini kvadratga ko’tarib, $n^2 = 4k^2 = 2(2k^2)$ ni hosil qilamiz, bu esa $n^2$ ham juft ekanligini anglatadi, chunki $n^2 = 2t$, bu yerda $t = 2k^2$. Biz isbotladikki, agar $n$ butun son bo’lsa va $n^2$ toq bo’lsa, u holda $n$ toq bo’ladi. Kontrapozitsiya yordamida isbotni topishga bo’lgan urinishimiz muvaffaqiyatli yakunlandi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-07-E1",
+            "M07-ML-07-E2",
+            "M07-ML-07-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'g'ridan-to'g'ri yo'l boshi berk bo'lsa (ildiz chiqadi, „yoki” yoki inkor shart), kontrapozitsiyani sinang. 4-misol: $a > \\sqrt n$ va $b > \\sqrt n \\Rightarrow ab > n$. 9-misol: $n$ juft $\\Rightarrow n^2$ juft."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-08"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-08",
+      "segment_id": "M07-SEG-08",
+      "order": 8,
+      "title": "Bo'sh va trivial isbotlar",
+      "video_only": false,
+      "objective": "Bo'sh (shart yolg'on) va trivial (xulosa rost) isbotlarni tanish va qo'llash.",
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "concepts": [
+        "vacuous_trivial"
+      ],
+      "slide_range": [
+        "M07-S15",
+        "M07-S15"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "**BO’SH VA TRIVIAL ISBOTLAR** Biz $p$ noto’g’ri ekanligini bilgan holda $p \\rightarrow q$ shartli tasdiq to’g’ri ekanligini tezda isbotlashimiz mumkin, chunki $p$ noto’g’ri bo’lganda $p \\rightarrow q$ to’g’ri bo’lishi kerak. Natijada, agar biz $p$ ning noto’g’ri ekanligini ko’rsata olsak, biz $p \\rightarrow q$ shartli tasdiqning **bo’sh isbotiga** (vacuous proof) ega bo’lamiz. Bo’sh isbotlar ko’pincha barcha musbat butun sonlar uchun shartli tasdiq to’g’ri ekanligini ta’kidlaydigan teoremalarning maxsus holatlarini o’rnatish uchun ishlatiladi [ya’ni, $P(n)$ mulohazaviy funksiya (propositional function) bo’lgan $\\forall n P(n)$ ko’rinishidagi teorema]. Bunday turdagi teoremalarni isbotlash usuli — matematik induksiya — 7.2-paragrafda ko’riladi."
+            },
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Agar biz $q$ xulosaning to’g’ri ekanligini bilsak, $p \\rightarrow q$ shartli tasdiqni ham tezda isbotlashimiz mumkin. $q$ ning to’g’ri ekanligini ko’rsatish orqali, $p \\rightarrow q$ ning ham to’g’ri bo’lishi kerakligi kelib chiqadi. $q$ ning to’g’ri ekanligi faktidan foydalanadigan $p \\rightarrow q$ ning isboti **trivial isbot** deb ataladi. Trivial isbotlar ko’pincha teoremalarning maxsus holatlari isbotlanganda va 7.2-paragrafda ko’riladigan matematik induksiyada muhim ahamiyatga ega."
+            },
+            {
+              "ref": "M07-L-EX-7.1-06",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 6**\n\nAgar $n$ soni $10 \\le n \\le 15$ bo’lgan to’la kvadrat butun son bo’lsa, u holda $n$ to’la kub ham ekanligini isbotlang.\n\n*Yechilishi:* E’tibor bering, $10 \\le n \\le 15$ bo’lgan to’la kvadrat $n$ sonlari yo’q, chunki $3^2 = 9$ va $4^2 = 16$. Shuning uchun, $n$ sonining $10 \\le n \\le 15$ oraliqdagi to’la kvadrat butun son ekanligi haqidagi tasdiq barcha $n$ butun sonlar uchun noto’g’ridir. Natijada, isbotlanishi kerak bo’lgan tasdiq barcha $n$ butun sonlar uchun to’g’ri bo’ladi."
+            },
+            {
+              "ref": "M07-L-EX-7.1-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\nAniqlanish sohasi barcha manfiy bo’lmagan butun sonlardan iborat bo’lsin va $P(n)$ “Agar $a$ va $b$ musbat butun sonlar va $a \\ge b$ bo’lsa, u holda $a^n \\ge b^n$” bo’lsin. $P(0)$ to’g’ri ekanligini ko’rsating.\n\n*Yechilishi:* $P(0)$ mulohaza “Agar $a \\ge b$ bo’lsa, u holda $a^0 \\ge b^0$” dir. $a^0 = b^0 = 1$ bo’lganligi sababli, “Agar $a \\ge b$ bo’lsa, u holda $a^0 \\ge b^0$” shartli tasdig’ining xulosasi to’g’ridir. Shuning uchun, $P(0)$ bo’lgan ushbu shartli tasdiq to’g’ri. Bu trivial isbotga misoldir. E’tibor bering, “$a \\ge b$” tasdig’i bo’lgan gipoteza ushbu isbotda kerak bo’lmadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S15",
+              "title": "Bo'sh va trivial isbotlar",
+              "video_only": false,
+              "student_pdf_frame": 14,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-08",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-05",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 5**\n\nAgar aniqlanish sohasi barcha butun sonlardan iborat bo’lsa va $P(n)$ “Agar $n > 1$ bo’lsa, u holda $n^2 > n$” bo’lsa, $P(0)$ mulohazaning to’g’ri ekanligini ko’rsating.\n\n*Yechilishi:* E’tibor bering, $P(0)$ – bu “Agar $0 > 1$ bo’lsa, u holda $0^2 > 0$”. Biz $P(0)$ ni bo’sh isbot yordamida ko’rsatishimiz mumkin. Haqiqatan ham, $0 > 1$ gipotezasi noto’g’ri. Bu bizga $P(0)$ ning avtomatik ravishda to’g’ri ekanligini bildiradi.\n\n***Eslatma:*** Ushbu shartli tasdiq xulosasi bo’lgan $0^2 > 0$ ning noto’g’riligi, shartli tasdiqning rostlik qiymatiga ta’sir qilmaydi, chunki noto’g’ri gipotezaga ega shartli tasdiq har doim to’g’ri bo’lishi kafolatlanadi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-08-E1",
+            "M07-ML-08-E2",
+            "M07-ML-08-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Shart $p$ yolg'on bo'lsa, $p \\rightarrow q$ avtomatik rost — bo'sh isbot. Xulosa $q$ rost bo'lsa, $p \\rightarrow q$ rost — trivial isbot (shart kerak emas). Ikkalasi ham induksiya asosida ko'p uchraydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-09"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-09",
+      "segment_id": "M07-SEG-09",
+      "order": 9,
+      "title": "Kichik isbotlash strategiyasi",
+      "video_only": false,
+      "objective": "∀x(P(x) → Q(x)) uchun to'g'ridan-to'g'ri isbot yoki kontrapozitsiyani tanlash strategiyasi.",
+      "learning_outcomes": [
+        "M07-LO2"
+      ],
+      "concepts": [
+        "proof_strategy"
+      ],
+      "slide_range": [
+        "M07-S16",
+        "M07-S16"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "**KICHIK ISBOTLASH STRATEGIYASI** Biz $\\forall x(P(x) \\rightarrow Q(x))$ ko’rinishidagi teoremalarni isbotlashning ikkita muhim yondashuvini tasvirladik: to’g’ridan-to’g’ri isbotlash va kontrapozitsiya yordamida isbotlash. Biz, shuningdek, ularning har biri qanday ishlatilishini ko’rsatuvchi misollar keltirdik. Biroq, sizga $\\forall x(P(x) \\rightarrow Q(x))$ ko’rinishidagi teorema berilganda, uni isbotlashga urinish uchun qaysi usuldan foydalanishingiz kerak? Biz bu yerda ba’zi amaliy qoidalarni keltiramiz."
+            },
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Siz $\\forall x(P(x) \\rightarrow Q(x))$ ko’rinishidagi tasdiqni isbotlamoqchi bo’lganingizda, avvalo to’g’ridan-to’g’ri isbot umidbaxsh ko’rinishini baholang. Gipotezalardagi ta’riflarni yoyib yozishdan boshlang. Ushbu gipotezalar, shuningdek aksiomalar va mavjud teoremalardan foydalanib fikr yuritishni boshlang. Agar to’g’ridan-to’g’ri isbot hech qayerga olib bormayotgandek tuyulsa, masalan, 3 va 4-misollardagi kabi xulosaga kelish uchun gipotezalardan foydalanishning aniq yo’li bo’lmasa, xuddi shu narsani kontrapozitsiya yordamida isbotlash bilan sinab ko’ring."
+            },
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "(Mantiqiy xulosa chiqarish qiyin bo’lgan “$x$ irratsional” yoki “$x \\neq 0$” kabi gipotezalar bilvosita isbot eng yaxshi tanlov bo’lishi mumkinligiga ishoradir.)"
+            },
+            {
+              "ref": "M07-L-7.1.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Eslatib o’tamiz, kontrapozitsiya yordamida isbotlashda siz shartli tasdiqning xulosasini noto’g’ri deb faraz qilasiz va bu gipotezaning ham noto’g’ri bo’lishi kerakligini bildirishini ko’rsatish uchun to’g’ridan-to’g’ri isbotdan foydalanasiz. Ko’pincha, kontrapozitsiya yordamida isbotlash xulosaning inkoridan osongina qurilishini ko’rasiz. Biz ushbu strategiyani 8 va 9-misollarda tasvirlaymiz. Har bir misolda, to’g’ridan-to’g’ri isbotni taqdim etishning aniq yo’li bo’lmagan holda, kontrapozitsiya yordamida isbotlash qanchalik oson ekanligiga e’tibor bering."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S16",
+              "title": "Kichik isbotlash strategiyasi",
+              "video_only": false,
+              "student_pdf_frame": 15,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-09",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-09-E1",
+            "M07-ML-09-E2",
+            "M07-ML-09-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Avval ta'riflarni yoyib, to'g'ridan-to'g'ri yo'lni baholang. U boshi berk bo'lsa (inkor shakldagi shart, ildiz, „yoki” xulosa) — kontrapozitsiya: xulosaning inkoridan shart inkorini chiqaring."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-10"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-10",
+      "segment_id": "M07-SEG-10",
+      "order": 10,
+      "title": "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari (faqat video)",
+      "video_only": true,
+      "objective": "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M07-S17",
+        "M07-S18"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S17",
+              "title": "V-1. To'g'ridan-to'g'ri va kontrapozitsiya isbotlari",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M07-S18",
+              "title": "V-1 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-10",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-1: to'g'ridan-to'g'ri va kontrapozitsiya isbotlari, bo'sh va trivial isbot (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-11"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M07-ML-11",
+      "segment_id": "M07-SEG-11",
+      "order": 11,
+      "title": "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyili",
+      "video_only": false,
+      "objective": "Qarama-qarshilik yordamida isbotlash va Dirixle tamoyilini qo'llash.",
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "concepts": [
+        "contradiction_proof",
+        "pigeonhole"
+      ],
+      "slide_range": [
+        "M07-S19",
+        "M07-S20"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, biz $p$ tasdiqning to’g’ri ekanligini isbotlamoqchimiz. Bundan tashqari, shunday $q$ qarama-qarshilikni (ziddiyatni) topishimiz mumkinki, natijada $\\neg p \\rightarrow q$ to’g’ri bo’lsin. $q$ noto’g’ri, lekin $\\neg p \\rightarrow q$ to’g’ri bo’lganligi sababli, biz $\\neg p$ noto’g’ri degan xulosaga kelishimiz mumkin, bu esa $p$ ning to’g’ri ekanligini anglatadi. $p$ to’g’ri ekanligini isbotlashga yordam beradigan $q$ qarama-qarshilikni bu tarzda qanday topishimiz mumkin?"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Har qanday $r$ mulohaza uchun $r \\wedge \\neg r$ tasdiq qarama-qarshilik bo’lganligi sababli, agar qandaydir $r$ mulohaza uchun $\\neg p \\rightarrow (r \\wedge \\neg r)$ to’g’ri ekanligini ko’rsata olsak, $p$ ning to’g’ri ekanligini isbotlashimiz mumkin. Bunday turdagi isbotlar **qarama-qarshilik yordamida isbotlash** deb ataladi. Qarama-qarshilik yordamida isbotlash natijani to’g’ridan-to’g’ri isbotlamagani uchun, u bilvosita isbotning yana bir turi hisoblanadi. Biz qarama-qarshilik yordamida isbotlashning uchta misolini keltiramiz. Birinchisi kombinatorikaning muhim usuli — **Dirixle tamoyili**ni qo’llashga misoldir."
+            },
+            {
+              "ref": "M07-L-EX-7.1-10",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 10**\n\nIxtiyoriy tanlangan 22 kunning kamida to’rttasi haftaning bir xil kuniga to’g’ri kelishini ko’rsating.\n\n*Yechilishi:* $p$ mulohaza “Tanlangan 22 kunning kamida to’rttasi haftaning bir xil kuniga to’g’ri keladi” bo’lsin. Faraz qilaylik, $\\neg p$ to’g’ri bo’lsin. Bu shuni anglatadiki, 22 kunning ko’pi bilan uchtasi haftaning bir xil kuniga to’g’ri keladi. Haftada yetti kun bo’lganligi sababli, bu ko’pi bilan 21 kun tanlanishi mumkinligini bildiradi, chunki haftaning har bir kuni uchun tanlangan kunlarning ko’pi bilan uchtasi o’sha kunga to’g’ri kelishi mumkin. Bu bizda 22 kun ko’rib chiqilayotgani haqidagi shartga zid. Ya’ni, agar $r$ tasdiq 22 kun tanlanganligini bildirsa, biz $\\neg p \\rightarrow (r \\wedge \\neg r)$ ekanligini ko’rsatdik. Natijada, biz $p$ ning to’g’ri ekanligini bilamiz. Biz ixtiyoriy tanlangan 22 kunning kamida to’rttasi haftaning bir xil kuniga to’g’ri kelishini isbotladik."
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Qarama-qarshilik yordamida isbotlash usulidan shartli tasdiqlarni isbotlash uchun foydalanish mumkin. Bunday isbotlarda biz avvalo xulosaning inkorini to’g’ri deb faraz qilamiz. So’ngra, qarama-qarshilikka (ziddiyatga) kelish uchun teoremaning shartlari va xulosaning inkoridan foydalanamiz. (Bunday isbotlarning o’rinli bo’lishiga sabab $p \\rightarrow q$ va $(p \\wedge \\neg q) \\rightarrow \\mathbf{F}$ larning mantiqiy ekvivalentligiga asoslanadi. Ushbu tasdiqlarning ekvivalent ekanligini ko’rish uchun, har ikkalasi ham faqat bitta holatda, ya’ni $p$ to’g’ri va $q$ noto’g’ri bo’lganda yolg’on bo’lishiga e’tibor berish kifoya.)"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Shuni ta’kidlash kerakki, shartli tasdiqning kontrapozitsiya yordamidagi isbotini qarama-qarshilik yordamidagi isbot sifatida qayta yozishimiz mumkin. $p \\rightarrow q$ ni kontrapozitsiya yordamida isbotlashda biz $\\neg q$ ni to’g’ri deb faraz qilamiz. Keyin esa $\\neg p$ ham to’g’ri bo’lishi kerakligini ko’rsatamiz. $p \\rightarrow q$ ning kontrapozitsiya yordamidagi isbotini qarama-qarshilik yordamidagi isbot sifatida qayta yozish uchun, $p$ va $\\neg q$ larning ikkalasi ham to’g’ri deb faraz qilamiz. So’ngra, $\\neg q \\rightarrow \\neg p$ ning isbotidagi qadamlardan foydalanib, $\\neg p$ to’g’ri ekanligini ko’rsatamiz. Bu esa $p \\wedge \\neg p$ qarama-qarshiligiga olib keladi va isbotni yakunlaydi. 12-misol shartli tasdiqning kontrapozitsiya orqali isbotini qanday qilib qarama-qarshilik orqali isbotga aylantirish mumkinligini ko’rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S19",
+              "title": "4-QISM. Qarama-qarshilik, ekvivalentlik, kontrmisol",
+              "video_only": false,
+              "student_pdf_frame": 16,
+              "image": null
+            },
+            {
+              "id": "M07-S20",
+              "title": "Qarama-qarshilik yordamida isbotlash",
+              "video_only": false,
+              "student_pdf_frame": 17,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-11",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(p \\rightarrow q) \\equiv ((p \\wedge \\neg q) \\rightarrow \\mathbf F)",
+              "label": "Shartli tasdiqni qarama-qarshilik bilan isbotlash",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "(\\neg p \\rightarrow (r \\wedge \\neg r)) \\rightarrow p",
+              "label": "Qarama-qarshilik usuli — tavtologiya",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-12",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 12**\n\n“Agar $3n + 2$ toq bo’lsa, u holda $n$ toq” teoremasining qarama-qarshilik yordamida isbotini keltiring.\n\n*Yechilishi:* $p$ mulohaza “$3n + 2$ toq” va $q$ mulohaza “$n$ toq” bo’lsin. Qarama-qarshilik yordamida isbot qurish uchun $p$ va $\\neg q$ larning ikkalasi ham to’g’ri deb faraz qiling. Ya’ni, $3n + 2$ toq va $n$ toq emas deb faraz qiling. $n$ toq bo’lmagani uchun, uning juft ekanligini bilamiz. $n$ juft bo’lganligi sababli, $n = 2k$ bo’ladigan $k$ butun son mavjud. Bundan kelib chiqadiki, $3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1)$. $3n + 2$ soni $2t$ ga teng bo’lganligi uchun (bu yerda $t = 3k + 1$), $3n + 2$ juftdir. E’tibor bering, “$3n + 2$ juft” tasdig’i $\\neg p$ tasdig’iga ekvivalent, chunki butun son faqat va faqat toq bo’lmagandagina juft bo’ladi. $p$ va $\\neg p$ ikkalasi ham to’g’ri bo’lib qolgani uchun, biz qarama-qarshilikka keldik. Bu qarama-qarshilik orqali isbotni yakunlaydi va agar $3n + 2$ toq bo’lsa, $n$ toq ekanligini isbotlaydi.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-02"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-11-E1",
+            "M07-ML-11-E2",
+            "M07-ML-11-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p$ ni isbotlash uchun $\\neg p$ ni faraz qilib ziddiyat ($r \\wedge \\neg r$) topamiz. Dirixle tamoyili: $n$ obyekt $k$ qutiga joylansa, biror qutida kamida $\\lceil n/k \\rceil$ ta obyekt bor (22 kun → kamida 4 tasi bir hafta kunida). Shartli tasdiq uchun $p$ va $\\neg q$ ni birga faraz qilib ziddiyat izlanadi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-12"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-12",
+      "segment_id": "M07-SEG-12",
+      "order": 12,
+      "title": "Klassika: √2 irratsional",
+      "video_only": false,
+      "objective": "√2 ning irratsionalligi isbotini qadamma-qadam tushunish.",
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "concepts": [
+        "sqrt2"
+      ],
+      "slide_range": [
+        "M07-S21",
+        "M07-S21"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S21",
+              "title": "Klassika: $\\sqrt2$ irratsional (11-misol)",
+              "video_only": false,
+              "student_pdf_frame": 18,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-12",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "2b^2 = a^2,\\ a = 2c \\Rightarrow b^2 = 2c^2",
+              "label": "11-misol",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-11",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 11**\n\n$\\sqrt{2}$ ning irratsional ekanligini qarama-qarshilik yordamida isbotlang.\n\n*Yechilishi:* $p$ mulohaza “$\\sqrt{2}$ irratsional” bo’lsin. Qarama-qarshilik yordamida isbotlashni boshlash uchun biz $\\neg p$ ni to’g’ri deb faraz qilamiz. E’tibor bering, $\\neg p$ bu “$\\sqrt{2}$ ning irratsional ekanligi noto’g’ri” degan tasdiq bo’lib, u $\\sqrt{2}$ ning ratsional ekanligini bildiradi. Biz $\\neg p$ to’g’ri degan faraz qarama-qarshilikka olib kelishini ko’rsatamiz.\n\nAgar $\\sqrt{2}$ ratsional bo’lsa, u holda $\\sqrt{2} = a/b$ bo’ladigan $a$ va $b$ butun sonlari mavjud bo’ladi, bu yerda $b \\neq 0$ hamda $a$ va $b$ umumiy ko’paytuvchilarga ega emas (ya’ni $a/b$ kasr qisqarmas holatda bo’ladi). (Bu yerda biz har bir ratsional sonni qisqarmas holatda yozish mumkinligi faktidan foydalanyapmiz.) $\\sqrt{2} = a/b$ bo’lganligi sababli, ushbu tenglamaning ikkala tomoni kvadratga ko’tarilganda, quyidagi kelib chiqadi: $$2 = \\frac{a^2}{b^2}.$$\n\nDemak, $$2b^2 = a^2.$$\n\nJuft butun sonning ta’rifiga ko’ra $a^2$ juft ekanligi kelib chiqadi. Biz keyingi o’rinda agar $a^2$ juft bo’lsa, $a$ ham juft bo’lishi kerakligi faktidan foydalanamiz, bu 9-misoldagi kabi kontrapozitsiya orqali isbotlanadi (12-mashqqa qarang). Bundan tashqari, $a$ juft bo’lganligi sababli, juft butun sonning ta’rifiga ko’ra, qandaydir $c$ butun son uchun $a = 2c$ bo’ladi. Shunday qilib, $$2b^2 = 4c^2.$$\n\nUshbu tenglamaning ikkala tomonini $2$ ga bo’lish natijasida quyidagi hosil bo’ladi: $$b^2 = 2c^2.$$\n\nJuft sonning ta’rifiga ko’ra, bu $b^2$ ning juft ekanligini anglatadi. Yana butun sonning kvadrati juft bo’lsa, butun sonning o’zi ham juft bo’lishi kerakligi faktidan foydalanib, biz $b$ ham juft bo’lishi kerak degan xulosaga kelamiz.\n\nBiz endi $\\neg p$ farazi $a$ va $b$ umumiy ko’paytuvchilarga ega bo’lmagan $\\sqrt{2} = a/b$ tenglamasiga olib kelishini ko’rsatdik, biroq bunda $a$ ham, $b$ ham juft ekanligi kelib chiqdi, ya’ni $2$ soni $a$ ni ham, $b$ ni ham bo’ladi. E’tibor bering, $\\sqrt{2} = a/b$ va bu yerda $a$ va $b$ umumiy ko’paytuvchilarga ega emas degan tasdiq, xususan, $2$ soni $a$ ni ham, $b$ ni ham bo’lmasligini anglatadi. Bizning $\\neg p$ farazimiz $2$ soni $a$ ni ham, $b$ ni ham bo’ladi va $2$ soni $a$ ni ham, $b$ ni ham bo’lmaydi degan qarama-qarshilikka (ziddiyatga) olib kelganligi sababli, $\\neg p$ noto’g’ri bo’lishi kerak. Ya’ni, $p$ mulohaza, “$\\sqrt{2}$ irratsional”, to’g’ri. Biz $\\sqrt{2}$ irratsional ekanligini isbotladik.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-12-E1",
+            "M07-ML-12-E2",
+            "M07-ML-12-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Faraz: $\\sqrt2 = a/b$ qisqarmas. $2b^2 = a^2 \\Rightarrow a = 2c \\Rightarrow b^2 = 2c^2 \\Rightarrow b$ juft. $a$ va $b$ ikkalasi juft — qisqarmaslikka zid, demak $\\sqrt2$ irratsional."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-13"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-13",
+      "segment_id": "M07-SEG-13",
+      "order": 13,
+      "title": "Raymond Smullyan va ritsarlar oroli",
+      "video_only": false,
+      "objective": "Ritsarlar va yolg'onchilar jumbog'ini qarama-qarshilik usuli bilan yechish.",
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "concepts": [
+        "knights_proof"
+      ],
+      "slide_range": [
+        "M07-S22",
+        "M07-S22"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "SMULLYAN JUMBOG’I: RITSARLAR VA YOLG’ONCHILAR Orolda ikki toifa odamlar yashaydi: **ritsarlar** doim rost gapiradi, **yolg’onchilar** doim yolg’on gapiradi. $A$ aytdi: ,,$B$ — ritsar”. $B$ aytdi: ,,Biz ikkimiz har xil toifadamiz”. $A$ va $B$ kimlar?"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Shuni ham ta’kidlash kerakki, $p \\rightarrow q$ ning to’g’ri ekanligini $p$ va $\\neg q$ to’g’ri deb faraz qilib, so’ngra $q$ ham to’g’ri bo’lishi kerakligini ko’rsatish orqali qarama-qarshilik yordamida isbotlashimiz mumkin. Bu esa $\\neg q$ va $q$ larning ikkalasi ham to’g’ri ekanligini keltirib chiqaradi, bu qarama-qarshilikdir. Ushbu kuzatuv bizga to’g’ridan-to’g’ri isbotni qarama-qarshilik yordamidagi isbotga aylantirish mumkinligini aytadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S22",
+              "title": "Raymond Smullyan va ritsarlar oroli",
+              "video_only": false,
+              "student_pdf_frame": 19,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-13",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-03"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-13-E1",
+            "M07-ML-13-E2"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Ritsarlar doim rost, yolg'onchilar doim yolg'on gapiradi. Usul: bir shaxsni ritsar deb faraz qilamiz; ziddiyat chiqsa, u yolg'onchi. Oxirida javobni barcha gaplar bilan tekshiramiz."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-14"
+        }
+      ],
+      "notes_for_reviewers": "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "id": "M07-ML-14",
+      "segment_id": "M07-SEG-14",
+      "order": 14,
+      "title": "Ekvivalentlik isbotlari",
+      "video_only": false,
+      "objective": "p ↔ q va bir nechta tasdiqlar ekvivalentligini implikatsiyalar zanjiri bilan isbotlash.",
+      "learning_outcomes": [
+        "M07-LO3"
+      ],
+      "concepts": [
+        "equivalence_proof"
+      ],
+      "slide_range": [
+        "M07-S23",
+        "M07-S24"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**EKVIVALENTLIK ISBOTLARI** Ikki tomonlama shartli (biconditional) tasdiq bo’lgan, ya’ni $p \\leftrightarrow q$ ko’rinishidagi teoremani isbotlash uchun biz $p \\rightarrow q$ va $q \\rightarrow p$ larning ikkalasi ham to’g’ri ekanligini ko’rsatamiz. Ushbu yondashuvning to’g’riligi $$(p \\leftrightarrow q) \\leftrightarrow ((p \\rightarrow q) \\wedge (q \\rightarrow p)).$$ tavtologiyasiga asoslanadi."
+            },
+            {
+              "ref": "M07-L-EX-7.1-13",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 13**\n\n“Agar $n$ butun son bo’lsa, u holda $n$ toq bo’ladi faqat va faqat shu holdaki, agar $n^2$ toq bo’lsa” teoremasini isbotlang.\n\n*Yechilishi:* Ushbu teorema “$p$ faqat va faqat $q$ bo’lganda” ko’rinishiga ega, bu yerda $p$ – “$n$ toq” va $q$ – “$n^2$ toq”. (Odatdagidek, biz umumiylik kvantorini ochiq-oydin yozib o’tirmaymiz.) Ushbu teoremani isbotlash uchun biz $p \\rightarrow q$ va $q \\rightarrow p$ lar to’g’ri ekanligini ko’rsatishimiz kerak.\n\nBiz $p \\rightarrow q$ to’g’ri ekanligini (1-misolda) va $q \\rightarrow p$ to’g’ri ekanligini (9-misolda) avvalroq ko’rsatganmiz.\n\nBiz $p \\rightarrow q$ va $q \\rightarrow p$ larning ikkalasi ham to’g’ri ekanligini ko’rsatganimiz sababli, teoremaning to’g’ri ekanligini isbotladik."
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Ba’zida teorema bir nechta mulohazalar ekvivalent ekanligini ta’kidlaydi. Bunday teorema $p_1, p_2, p_3, \\dots, p_n$ mulohazalar ekvivalent ekanligini bildiradi. Buni quyidagicha yozish mumkin: $$p_1 \\leftrightarrow p_2 \\leftrightarrow \\dots \\leftrightarrow p_n,$$ bu esa barcha $n$ ta mulohaza bir xil rostlik qiymatlariga ega ekanligini va natijada $1 \\le i \\le n$ va $1 \\le j \\le n$ bo’lgan barcha $i$ va $j$ lar uchun $p_i$ va $p_j$ ekvivalent ekanligini bildiradi. Bularning o’zaro ekvivalent ekanligini isbotlashning bir usuli quyidagi tavtologiyadan foydalanishdir: $$p_1 \\leftrightarrow p_2 \\leftrightarrow \\dots \\leftrightarrow p_n \\leftrightarrow (p_1 \\rightarrow p_2) \\wedge (p_2 \\rightarrow p_3) \\wedge \\dots \\wedge (p_n \\rightarrow p_1).$$"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Bu shuni ko’rsatadiki, agar $n$ ta shartli tasdiqlar $p_1 \\rightarrow p_2, p_2 \\rightarrow p_3, \\dots, p_n \\rightarrow p_1$ to’g’ri ekanligi ko’rsatilsa, u holda $p_1, p_2, \\dots, p_n$ mulohazalarning barchasi ekvivalent bo’ladi. Bu $1 \\le i \\le n$ va $1 \\le j \\le n$ bo’lgan barcha $i \\neq j$ lar uchun $p_i \\rightarrow p_j$ ekanligini isbotlashdan ko’ra ancha samaralidir. (E’tibor bering, bunday shartli tasdiqlarning soni $n^2 - n$ ta.)"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz bir guruh tasdiqlarning ekvivalent ekanligini isbotlaganimizda, ushbu tasdiqlarning ixtiyoriy biridan boshqasiga zanjir orqali o’tish imkoni bo’lsagina, biz o’zimiz xohlagan har qanday shartli tasdiqlar zanjirini qurishimiz mumkin. Masalan, biz $p_1, p_2,$ va $p_3$ ekvivalent ekanligini $p_1 \\rightarrow p_3, p_3 \\rightarrow p_2,$ va $p_2 \\rightarrow p_1$ ekanligini ko’rsatish orqali isbotlashimiz mumkin."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S23",
+              "title": "Ekvivalentlik isbotlari",
+              "video_only": false,
+              "student_pdf_frame": 20,
+              "image": null
+            },
+            {
+              "id": "M07-S24",
+              "title": "George Boole: mantiqdan algebraga",
+              "video_only": false,
+              "student_pdf_frame": 21,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-14",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(p \\leftrightarrow q) \\leftrightarrow ((p \\rightarrow q) \\wedge (q \\rightarrow p))",
+              "label": "Ekvivalentlik isboti — tavtologiya",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "(p_1 \\rightarrow p_2) \\wedge (p_2 \\rightarrow p_3) \\wedge (p_3 \\rightarrow p_1) \\Rightarrow p_1 \\leftrightarrow p_2",
+              "label": "Uch tasdiq zanjiri",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-14",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 14**\n\n$n$ butun soniga oid quyidagi tasdiqlar ekvivalent ekanligini ko’rsating: $$\\begin{aligned}\np_1 &: \\text{$n$ juft.} \\\\\np_2 &: \\text{$n - 1$ toq.} \\\\\np_3 &: \\text{$n^2$ juft.}\n\\end{aligned}$$\n\n*Yechilishi:* Biz ushbu uchta tasdiq ekvivalent ekanligini $p_1 \\rightarrow p_2$, $p_2 \\rightarrow p_3$ va $p_3 \\rightarrow p_1$ shartli tasdiqlar to’g’ri ekanligini ko’rsatish orqali isbotlaymiz.\n\nBiz $p_1 \\rightarrow p_2$ ekanligini ko’rsatish uchun to’g’ridan-to’g’ri isbotdan foydalanamiz. Faraz qilaylik, $n$ juft bo’lsin. U holda qandaydir $k$ butun son uchun $n = 2k$ bo’ladi. Natijada, $n - 1 = 2k - 1 = 2(k - 1) + 1$. Bu shuni anglatadiki, $n - 1$ toq, chunki u $2m + 1$ ko’rinishida, bu yerda $m = k - 1$ butun son.\n\nBiz, shuningdek, $p_2 \\rightarrow p_3$ ekanligini ko’rsatish uchun ham to’g’ridan-to’g’ri isbotdan foydalanamiz. Endi faraz qilaylik, $n - 1$ toq bo’lsin. U holda qandaydir $k$ butun son uchun $n - 1 = 2k + 1$ bo’ladi. Demak, $n = 2k + 2$ bo’lib, bundan $n^2 = (2k + 2)^2 = 4k^2 + 8k + 4 = 2(2k^2 + 4k + 2)$ kelib chiqadi. Bu shuni anglatadiki, $n^2$ soni $2k^2 + 4k + 2$ butun sonining ikkilanganiga teng va shuning uchun u juftdir.\n\n$p_3 \\rightarrow p_1$ ni isbotlash uchun biz kontrapozitsiya yordamida isbotlashdan foydalanamiz. Ya’ni, biz agar $n$ juft bo’lmasa, u holda $n^2$ ham juft bo’lmasligini isbotlaymiz. Bu agar $n$ toq bo’lsa, u holda $n^2$ toq bo’lishini isbotlash bilan bir xil, buni esa biz allaqachon 1-misolda bajarganmiz. Bu isbotni yakunlaydi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-14-E1",
+            "M07-ML-14-E2",
+            "M07-ML-14-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$p \\leftrightarrow q$ ni isbotlash uchun $p \\rightarrow q$ va $q \\rightarrow p$ ni isbotlaymiz (13-misol: 1- va 9-misollar). $p_1, \\dots, p_n$ ekvivalentligi uchun yopiq zanjir $p_1 \\rightarrow p_2 \\rightarrow \\dots \\rightarrow p_n \\rightarrow p_1$ yetarli ($n$ ta implikatsiya, barcha juftlar uchun esa $n^2 - n$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-15"
+        }
+      ],
+      "notes_for_reviewers": "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "id": "M07-ML-15",
+      "segment_id": "M07-SEG-15",
+      "order": 15,
+      "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
+      "video_only": false,
+      "objective": "Umumiy tasdiqni bitta kontrmisol bilan rad etish.",
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "concepts": [
+        "counterexample_proof"
+      ],
+      "slide_range": [
+        "M07-S25",
+        "M07-S25"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**KONTR MISOLLAR** 6-mavzuda (predikatlar va kvantorlar) biz $\\forall xP(x)$ ko’rinishidagi tasdiqning noto’g’ri ekanligini ko’rsatish uchun faqatgina bitta **qarshi misol** topishimiz kifoya ekanligini ta’kidlagan edik, ya’ni $P(x)$ noto’g’ri bo’ladigan $x$ ga misol topish. Biz noto’g’ri deb hisoblaydigan yoki barcha isbotlash urinishlari muvaffaqiyatsizlikka uchragan $\\forall xP(x)$ ko’rinishidagi tasdiqqa duch kelganimizda, biz qarshi misol qidiramiz. Biz 15-misolda qarshi misollardan qanday foydalanishni ko’rsatamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S25",
+              "title": "Kontrmisollar: rad etish uchun bittasi yetarli",
+              "video_only": false,
+              "student_pdf_frame": 22,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-15",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-15",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 15**\n\n“Har bir musbat butun son ikkita butun sonning kvadratlari yig’indisidir” degan tasdiq noto’g’ri ekanligini ko’rsating.\n\n*Yechilishi:* Ushbu tasdiq noto’g’ri ekanligini ko’rsatish uchun biz qarshi misol qidiramiz, ya’ni ikkita butun sonning kvadratlari yig’indisi bo’lmagan ma’lum bir butun sonni topishimiz kerak. Qarshi misolni topish ko’p vaqt talab qilmaydi, chunki $3$ sonini ikkita butun sonning kvadratlari yig’indisi sifatida yozib bo’lmaydi. Buni ko’rsatish uchun shunga e’tibor beringki, $3$ dan oshmaydigan yagona to’la kvadratlar bu $0^2 = 0$ va $1^2 = 1$. Bundan tashqari, har biri $0$ yoki $1$ bo’lgan ikkita hadning yig’indisi sifatida $3$ ni hosil qilishning hech qanday iloji yo’q. Natijada, biz “Har bir musbat butun son ikkita butun sonning kvadratlari yig’indisidir” tasdig’i noto’g’ri ekanligini ko’rsatdik.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-01"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-15-E1",
+            "M07-ML-15-E2",
+            "M07-ML-15-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "$\\forall x\\,P(x)$ yolg'on $\\iff \\exists x\\,\\neg P(x)$: bitta kontrmisol yetarli. 15-misol: 3 ni ikki kvadrat yig'indisi qilib bo'lmaydi ($0, 1$ dan $3$ chiqmaydi). Ko'p misolda rost bo'lish — isbot emas, bitta kontrmisol — rad etish."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-16"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-16",
+      "segment_id": "M07-SEG-16",
+      "order": 16,
+      "title": "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol (faqat video)",
+      "video_only": true,
+      "objective": "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M07-S26",
+        "M07-S27"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S26",
+              "title": "V-2. Qarama-qarshilik, ekvivalentlik, kontrmisol",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M07-S27",
+              "title": "V-2 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-16",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-2: qarama-qarshilik, ekvivalentlik zanjiri va kontrmisollar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-17"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M07-ML-17",
+      "segment_id": "M07-SEG-17",
+      "order": 17,
+      "title": "„1 = 2” isboti: xato qayerda?",
+      "video_only": false,
+      "objective": "Algebraik isbotdagi xatoni (nolga bo'lish) topish.",
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "concepts": [
+        "algebra_error"
+      ],
+      "slide_range": [
+        "M07-S28",
+        "M07-S29"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik isbotlarni qurishda yo’l qo’yiladigan ko’plab keng tarqalgan xatolar mavjud. Biz bu yerda ularning ba’zilarini qisqacha ta’riflaymiz. Eng ko’p uchraydigan xatolar qatoriga arifmetika va elementar algebradagi xatolar kiradi. Hatto professional matematiklar ham, ayniqsa murakkab formulalar bilan ishlashda bunday xatolarga yo’l qo’yishadi. Qachonki siz bunday hisob-kitoblardan foydalansangiz, ularni iloji boricha diqqat bilan tekshirishingiz kerak. (Shuningdek, elementar algebraning muammoli jihatlarini, ayniqsa 7.2-paragrafni o’rganishdan oldin, takrorlab olishingiz kerak.)"
+            },
+            {
+              "ref": "M07-L-7.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik isbotning har bir qadami to’g’ri bo’lishi va xulosa undan oldingi qadamlardan mantiqiy ravishda kelib chiqishi kerak. Ko’pgina xatolar oldingi qadamlardan mantiqan kelib chiqmaydigan qadamlarning kiritilishi natijasida yuzaga keladi. Bu 16–18-misollarda ko’rsatilgan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S28",
+              "title": "5-QISM. Isbotlardagi xatolar",
+              "video_only": false,
+              "student_pdf_frame": 23,
+              "image": null
+            },
+            {
+              "id": "M07-S29",
+              "title": "„$1=2$” isboti: xato qayerda? (16-misol)",
+              "video_only": false,
+              "student_pdf_frame": 24,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-17",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.1-16",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 16**\n\n$1 = 2$ ekanligini ko’rsatuvchi ushbu mashhur, go’yoki “isbot”dagi xato nima?\n\n*“Isbot”*: Biz quyidagi qadamlardan foydalanamiz, bu yerda $a$ va $b$ ikkita o’zaro teng musbat butun sonlar.\n\n|                                 |                                                                                       |\n|:--------------------------------|:--------------------------------------------------------------------------------------|\n| **Qadam**                       | **Sabab**                                                                             |\n| 1\\. $a = b$                     | Berilgan                                                                              |\n| 2\\. $a^2 = ab$                  | \\(1\\) ning ikkala tomonini $a$ ga ko’paytirish                                        |\n| 3\\. $a^2 - b^2 = ab - b^2$      | \\(2\\) ning ikkala tomonidan $b^2$ ni ayirish                                          |\n| 4\\. $(a - b)(a + b) = b(a - b)$ | \\(3\\) ning ikkala tomonini ko’paytuvchilarga ajratish                                 |\n| 5\\. $a + b = b$                 | \\(4\\) ning ikkala tomonini $a - b$ ga bo’lish                                         |\n| 6\\. $2b = b$                    | $a = b$ bo’lganligi sababli (5) da $a$ ning o’rniga $b$ ni qo’yish va soddalashtirish |\n| 7\\. $2 = 1$                     | \\(6\\) ning ikkala tomonini $b$ ga bo’lish                                             |\n\n*Yechilishi:* Ikkala tomonni $a - b$ ga bo’lgan 5-qadamdan tashqari barcha qadamlar to’g’ri. Xato shundaki, $a - b$ nolga teng; tenglamaning ikkala tomonini bir xil miqdorga bo’lish, agar ushbu miqdor nolga teng bo’lmasa, o’rinli hisoblanadi.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-17-E1",
+            "M07-ML-17-E2",
+            "M07-ML-17-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Isbotning har bir qadami oldingilaridan mantiqan kelib chiqishi kerak. „$1 = 2$” isbotida xato — $a - b = 0$ ga bo'lish. Kodda ham bo'lishdan oldin maxraj $\\ne 0$ ekanini tekshiring."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-18"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-18",
+      "segment_id": "M07-SEG-18",
+      "order": 18,
+      "title": "Mantiqiy xatolar va aylanma mantiq",
+      "video_only": false,
+      "objective": "Xulosani tasdiqlash, gipotezani inkor etish va aylanma mantiq xatolarini aniqlash.",
+      "learning_outcomes": [
+        "M07-LO4"
+      ],
+      "concepts": [
+        "logical_fallacy"
+      ],
+      "slide_range": [
+        "M07-S30",
+        "M07-S30"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Va nihoyat, biz ayniqsa qo’pol bo’lgan bir xato turini qisqacha muhokama qilamiz. Ko’pgina noto’g’ri argumentlar **masalani chetlab o’tish** (begging the question) deb ataladigan mantiqiy xatoga asoslanadi. Bu xatolik isbotning bir yoki bir nechta qadamlari isbotlanayotgan tasdiqning to’g’riligiga asoslanganda yuzaga keladi. Boshqacha aytganda, ushbu xatolik tasdiqning o’zidan yoki unga ekvivalent bo’lgan tasdiqdan foydalanib isbotlanganda kelib chiqadi. Shuning uchun ham bu mantiqiy xato **aylanma mantiq** (circular reasoning) deb ham ataladi."
+            },
+            {
+              "ref": "M07-L-EX-7.1-17",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 17**\n\nUshbu “isbot”dagi xato nima?\n\n“Teorema”: Agar $n^2$ musbat bo’lsa, u holda $n$ musbat.\n\n*“Isbot”*: Faraz qilaylik, $n^2$ musbat bo’lsin. “Agar $n$ musbat bo’lsa, u holda $n^2$ musbat bo’ladi” shartli tasdig’i to’g’ri bo’lganligi sababli, biz $n$ musbat degan xulosaga kelishimiz mumkin.\n\n*Yechilishi:* $P(n)$ – “$n$ musbat” va $Q(n)$ – “$n^2$ musbat” bo’lsin. U holda bizning gipotezamiz $Q(n)$ bo’ladi. “Agar $n$ musbat bo’lsa, u holda $n^2$ musbat” tasdig’i bu $\\forall n(P(n) \\rightarrow Q(n))$ tasdig’idir. $Q(n)$ gipotezasi va $\\forall n(P(n) \\rightarrow Q(n))$ tasdig’idan biz $P(n)$ xulosasini chiqara olmaymiz, chunki biz to’g’ri xulosa chiqarish qoidasidan foydalanmayapmiz. Buning o’rniga, bu xulosani tasdiqlash mantiqiy xatosiga (fallacy of affirming the conclusion) misoldir. Qarshi misol sifatida $n = -1$ ni olish mumkin, uning uchun $n^2 = 1$ musbat, ammo $n$ ning o’zi manfiy."
+            },
+            {
+              "ref": "M07-L-EX-7.1-18",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 18**\n\nUshbu “isbot”dagi xato nima?\n\n“Teorema”: Agar $n$ musbat bo’lmasa, u holda $n^2$ musbat emas. (Bu 17-misoldagi “teorema”ning kontrapozitividir.)\n\n*“Isbot”*: Faraz qilaylik, $n$ musbat bo’lmasin. “Agar $n$ musbat bo’lsa, u holda $n^2$ musbat bo’ladi” shartli tasdig’i to’g’ri bo’lganligi sababli, biz $n^2$ musbat emas degan xulosaga kelishimiz mumkin.\n\n*Yechilishi:* $P(n)$ va $Q(n)$ tasdiqlar 17-misol yechimidagi kabi bo’lsin. U holda bizning gipotezamiz $\\neg P(n)$ bo’ladi va “Agar $n$ musbat bo’lsa, u holda $n^2$ musbat bo’ladi” tasdig’i $\\forall n(P(n) \\rightarrow Q(n))$ tasdig’idir. $\\neg P(n)$ gipotezasi va $\\forall n(P(n) \\rightarrow Q(n))$ tasdig’idan biz $\\neg Q(n)$ xulosasini chiqara olmaymiz, chunki biz to’g’ri xulosa chiqarish qoidasidan foydalanmayapmiz. Buning o’rniga, bu gipotezani inkor etish mantiqiy xatosiga (fallacy of denying the hypothesis) misoldir. 17-misoldagi kabi $n = -1$ holati qarshi misol bo’ladi."
+            },
+            {
+              "ref": "M07-L-EX-7.1-19",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 19**\n\nQuyidagi argument to’g’rimi? U qachonki $n^2$ juft butun son bo’lsa, $n$ ham juft butun son bo’lishini ko’rsatishi kutilgan.\n\nFaraz qilaylik, $n^2$ juft bo’lsin. U holda qandaydir $k$ butun son uchun $n^2 = 2k$ bo’ladi. Qandaydir $l$ butun son uchun $n = 2l$ bo’lsin. Bu $n$ ning juft ekanligini ko’rsatadi.\n\n*Yechilishi:* Ushbu argument noto’g’ri. Isbotda “qandaydir $l$ butun son uchun $n = 2l$ bo’lsin” degan tasdiq uchraydi. Biroq, $n$ ni qandaydir $l$ butun son uchun $2l$ ko’rinishida yozish mumkinligini ko’rsatuvchi hech qanday asos (argument) keltirilmagan. Bu aylanma mantiqdir, chunki ushbu tasdiq isbotlanishi kerak bo’lgan tasdiqqa, ya’ni “$n$ juft” degan tasdiqqa ekvivalentdir. Natijaning o’zi to’g’ri; faqatgina isbotlash usuli noto’g’ri."
+            },
+            {
+              "ref": "M07-L-7.1.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Isbotlarda xato qilish — bu o’rganish jarayonining bir qismidir. Siz yo’l qo’ygan xatoni boshqa birov topganda, qayerda xato qilganingizni diqqat bilan tahlil qilishingiz va xuddi shu xatoni qayta takrorlamasligingizga ishonch hosil qilishingiz kerak. Hatto professional matematiklar ham isbotlarda xatolarga yo’l qo’yishadi. Muhim natijalarning bir nechta noto’g’ri isbotlari ulardagi nozik xatolar topilguniga qadar ko’p yillar davomida odamlarni adashtirib kelgan."
+            },
+            {
+              "ref": "M07-L-7.1.9",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz endi isbotlash usullarining asosiy arsenalini ishlab chiqdik. Keyingi paragrafda barcha musbat butun sonlar uchun o’rinli bo’lgan natijalarni isbotlashning asosiy vositasi — **matematik induksiya**ni kiritamiz."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S30",
+              "title": "Mantiqiy xatolar (17–19-misollar)",
+              "video_only": false,
+              "student_pdf_frame": 25,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-18",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "((p \\rightarrow q) \\wedge q) \\rightarrow p",
+              "label": "Xulosani tasdiqlash — tavtologiya emas",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "((p \\rightarrow q) \\wedge \\neg q) \\rightarrow \\neg p",
+              "label": "Modus tollens — tavtologiya",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-18-E1",
+            "M07-ML-18-E2",
+            "M07-ML-18-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Xulosani tasdiqlash: $p \\rightarrow q$, $q \\nvdash p$. Gipotezani inkor etish: $p \\rightarrow q$, $\\neg p \\nvdash \\neg q$. Aylanma mantiq: isbotlanayotgan tasdiq (yoki unga teng kuchlisi) dalil sifatida ishlatiladi. To'g'ri shakllar: modus ponens va modus tollens."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-19"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-19",
+      "segment_id": "M07-SEG-19",
+      "order": 19,
+      "title": "Aqliy hujum: qaysi usul?",
+      "video_only": false,
+      "objective": "Tasdiqqa qarab eng qulay isbot usulini tanlash.",
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO4"
+      ],
+      "concepts": [
+        "method_choice"
+      ],
+      "slide_range": [
+        "M07-S31",
+        "M07-S31"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S31",
+              "title": "Aqliy hujum: qaysi usul?",
+              "video_only": false,
+              "student_pdf_frame": 26,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-19",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-19-E1",
+            "M07-ML-19-E2",
+            "M07-ML-19-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Usul tanlash — tajriba: ta'riflar to'g'ridan-to'g'ri ishlasa — to'g'ridan-to'g'ri; shartda inkor yoki xulosada „yoki” — kontrapozitsiya; „mavjud emas”, irratsionallik — qarama-qarshilik; „faqat va faqat” — ikki yo'nalish; tasdiq yolg'on bo'lsa — kontrmisol."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-20"
+        }
+      ],
+      "notes_for_reviewers": "„Aqliy hujum” (S31) faqat slaydda; tasdiqlar 7.1-mashqlardan olingan (7.1.10)."
+    },
+    {
+      "id": "M07-ML-20",
+      "segment_id": "M07-SEG-20",
+      "order": 20,
+      "title": "Cheksiz narvon va dominolar",
+      "video_only": false,
+      "objective": "Matematik induksiya g'oyasini cheksiz narvon va dominolar orqali tushunish.",
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "concepts": [
+        "induction_idea"
+      ],
+      "slide_range": [
+        "M07-S32",
+        "M07-S33"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Faraz qilaylik, 7.2.1-rasmda ko’rsatilganidek, bizda cheksiz narvon bor va biz ushbu narvonning har bir pog’onasiga chiqa olish-olmasligimizni bilmoqchimiz. Bizga ikkita narsa ma’lum:"
+            },
+            {
+              "ref": "M07-L-7.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz har bir pog’onaga chiqa olamiz deb xulosa qila olamiz-mi? (1) ga ko’ra, biz narvonning birinchi pog’onasiga chiqa olishimizni bilamiz. Bundan tashqari, birinchi pog’onaga chiqa olganimiz sababli, (2) ga ko’ra, biz ikkinchi pog’onaga ham chiqa olamiz; u birinchi pog’onadan keyingi pog’onadir. (2) ni yana bir bor qo’llab, ikkinchi pog’onaga chiqa olganimiz uchun uchinchi pog’onaga ham chiqa olishimizni ko’rsatish mumkin. Shu tarzda davom etib, biz to’rtinchi, beshinchi va hokazo pog’onalarga chiqa olishimizni ko’rsata olamiz."
+            },
+            {
+              "ref": "M07-L-7.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Masalan, (2)-shartni 100 marta qo’llaganimizdan so’ng, biz 101-pog’onaga chiqa olishimizni bilib olamiz. Ammo biz ushbu cheksiz narvonning **har bir** pog’onasiga chiqa olishimiz haqida xulosa qila olamiz-mi?"
+            },
+            {
+              "ref": "M07-L-7.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Javob — ha. Buni biz **matematik induksiya** deb ataladigan muhim isbotlash usuli yordamida tekshirishimiz mumkin. Ya’ni, biz narvonning $n$-pog’onasiga chiqa olishimiz haqidagi tasdiq barcha musbat butun $n$ sonlari uchun o’rinli ekanligini ko’rsatishimiz mumkin."
+            },
+            {
+              "ref": "M07-L-7.2.1",
+              "origin": "lecture_verbatim",
+              "markdown": "Ushbu bo’limda biz matematik induksiyaning qanday qo’llanilishini va nima uchun u asosli isbotlash usuli ekanligini bayon qilamiz. Shuni ta’kidlash juda muhimki, matematik induksiya faqat boshqa usul bilan olingan natijalarni isbotlash uchungina ishlatilishi mumkin. U formulalar yoki teoremalarni *kashf qilish* vositasi *emas*."
+            },
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik induksiya prinsipini tasvirlashning yana bir usuli — $1, 2, 3, \\dots, n, \\dots$ deb belgilangan va har biri tik turgan cheksiz dominolar qatorini tasavvur qilishdir. Aytaylik, $P(n)$ — $n$-chi domino ag’darilganligi haqidagi mulohaza bo’lsin. Agar birinchi domino ag’darilsa — ya’ni, agar $P(1)$ to’g’ri bo’lsa — va agar har gal $k$-chi domino ag’darilganda, u o’zidan keyingi $(k+1)$-chi dominoni ham ag’darib yuborsa — ya’ni, barcha musbat butun $k$ sonlari uchun $P(k) \\to P(k+1)$ to’g’ri bo’lsa — u holda barcha dominolar ag’dariladi. Bu 7.2.2-rasmda tasvirlangan."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S32",
+              "title": "6-QISM. Matematik induksiya",
+              "video_only": false,
+              "student_pdf_frame": 27,
+              "image": null
+            },
+            {
+              "id": "M07-S33",
+              "title": "Cheksiz narvon va dominolar",
+              "video_only": false,
+              "student_pdf_frame": 28,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-20",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-20-E1",
+            "M07-ML-20-E2",
+            "M07-ML-20-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Induksiya: (1) birinchi pog'onaga chiqa olamiz (asos), (2) har bir pog'onadan keyingisiga o'ta olamiz (qadam) — demak barcha pog'onalarga chiqamiz. Dominolar: birinchisi yiqiladi va har biri keyingisini yiqitadi. Induksiya isbotlaydi, kashf qilmaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-21"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-21",
+      "segment_id": "M07-SEG-21",
+      "order": 21,
+      "title": "Matematik induksiya prinsipi",
+      "video_only": false,
+      "objective": "Matematik induksiya prinsipini va uning to'la tartiblanganlik xossasi bilan bog'liqligini bilish.",
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "concepts": [
+        "induction_principle"
+      ],
+      "slide_range": [
+        "M07-S34",
+        "M07-S34"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Umuman olganda, matematik induksiya [^1] barcha musbat butun $n$ sonlari uchun $P(n)$ mulohazasi to’g’ri ekanligini isbotlash uchun ishlatilishi mumkin, bu yerda $P(n)$ — mulohazaviy funksiya. Matematik induksiya orqali isbotlash ikki qismdan iborat: **induksiya asosi (bazasi)**, bunda biz $P(1)$ ning to’g’riligini ko’rsatamiz, va **induktiv qadam**, bunda biz barcha musbat butun $k$ sonlari uchun, agar $P(k)$ to’g’ri bo’lsa, u holda $P(k+1)$ ham to’g’ri ekanligini ko’rsatamiz."
+            },
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "> **MATEMATIK INDUKSIYA PRINSIPI**  \n> Barcha musbat butun $n$ sonlari uchun $P(n)$ to’g’ri ekanligini isbotlash uchun (bu yerda $P(n)$ — mulohazaviy funksiya), biz ikki bosqichni bajaramiz:\n>\n> **INDUKSIYA ASOSI:** Biz $P(1)$ ning to’g’riligini tekshiramiz.\n>\n> **INDUKTIV QADAM:** Biz barcha musbat butun $k$ sonlari uchun $P(k) \\to P(k+1)$ shartli mulohazasi to’g’ri ekanligini ko’rsatamiz."
+            },
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik induksiya prinsipi yordamida isbotning induktiv qadamini yakunlash uchun biz ixtiyoriy musbat butun $k$ uchun $P(k)$ to’g’ri deb faraz qilamiz va ushbu faraz ostida $P(k+1)$ ham to’g’ri bo’lishi kerakligini ko’rsatamiz. $P(k)$ to’g’ri degan faraz **induktiv faraz** deb ataladi."
+            },
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Mantiqiy xulosa qoidasi sifatida ifodalanganda, ushbu isbotlash usulini quyidagicha yozish mumkin:"
+            },
+            {
+              "ref": "M07-L-7.2.2",
+              "origin": "lecture_verbatim",
+              "markdown": "$$(P(1) \\wedge \\forall k(P(k) \\to P(k+1))) \\to \\forall n P(n)$$"
+            },
+            {
+              "ref": "M07-L-7.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "Nima uchun matematik induksiya isbotlashning asosli usuli hisoblanadi? Buning sababi musbat butun sonlar to’plami uchun aksioma sifatida qabul qilinadigan **to’la tartiblanganlik xossasi** bilan bog’liq bo’lib, u musbat butun sonlar to’plamining har qanday bo’sh bo’lmagan qism to’plami eng kichik elementga ega ekanligini ta’kidlaydi. Shunday qilib, faraz qilaylik, biz $P(1)$ to’g’ri ekanligini va $P(k) \\to P(k + 1)$ mulohazasi barcha musbat butun $k$ sonlari uchun to’g’riligini bilamiz. $P(n)$ barcha musbat butun $n$ sonlari uchun to’g’ri bo’lishi kerakligini ko’rsatish uchun, $P(n)$ yolg’on bo’ladigan kamida bitta musbat butun $n$ soni mavjud deb faraz qilaylik. U holda $P(n)$ yolg’on bo’ladigan musbat butun $n$ sonlarining $S$ to’plami bo’sh emas. Shunday qilib, to’la tartiblanganlik xossasiga ko’ra, $S$ eng kichik elementga ega, uni $m$ deb belgilaymiz. Bizga ma’lumki, $m$ $1$ bo’la olmaydi, chunki $P(1)$ to’g’ri. $m$ musbat va $1$ dan katta bo’lganligi sababli, $m - 1$ musbat butun sondir. Bundan tashqari, $m - 1$ soni $m$ dan kichik bo’lganligi sababli, u $S$ da emas, shuning uchun $P(m - 1)$ to’g’ri bo’lishi kerak. $P(m - 1) \\to P(m)$ shartli mulohazasi ham to’g’ri bo’lganligi sababli, $P(m)$ to’g’ri bo’lishi shart. Bu $m$ ning tanlanishiga zid keladi. Demak, $P(n)$ har bir musbat butun $n$ soni uchun to’g’ri bo’lishi kerak."
+            },
+            {
+              "ref": "M07-L-7.2.3",
+              "origin": "lecture_verbatim",
+              "markdown": "***Izoh:*** Biz musbat butun sonlar uchun to’la tartiblanganlik xossasini aksioma sifatida qabul qilamiz. Biz matematik induksiya asosli isbotlash usuli ekanligini isbotladik. Buning o’rniga biz matematik induksiya prinsipini aksioma sifatida olib, musbat butun sonlar to’la tartiblangan ekanligini isbotlashimiz mumkin edi. Ya’ni, musbat butun sonlar uchun to’la tartiblanganlik xossasi va matematik induksiya prinsipi ekvivalentdir."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S34",
+              "title": "Matematik induksiya prinsipi",
+              "video_only": false,
+              "student_pdf_frame": 29,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-21",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-21-E1",
+            "M07-ML-21-E2",
+            "M07-ML-21-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Prinsip: $P(1)$ va $\\forall k\\,(P(k) \\rightarrow P(k+1))$ dan $\\forall n\\,P(n)$. $P(k)$ — induktiv faraz (IH). Asosliligi musbat butun sonlarning to'la tartiblanganligidan kelib chiqadi (ular ekvivalent). Induksiya — deduktiv usul."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-22"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-22",
+      "segment_id": "M07-SEG-22",
+      "order": 22,
+      "title": "Induksiya bo'yicha isbot shabloni",
+      "video_only": false,
+      "objective": "Induksiya bo'yicha isbot shablonini qo'llash.",
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "concepts": [
+        "induction_template"
+      ],
+      "slide_range": [
+        "M07-S35",
+        "M07-S35"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "1–7-misollar turli xil teoremalar to’plamini isbotlash uchun matematik induksiyadan qanday foydalanishni ko’rsatib beradi. Ushbu misollarning har biri matematik induksiya yordamida isbotlash uchun zarur bo’lgan barcha elementlarni o’z ichiga oladi. Shuningdek, biz matematik induksiya yordamida qilingan xato isbot misolini ham keltiramiz. Ushbu isbotlarni berishdan oldin, biz matematik induksiya yordamida to’g’ri isbotlarni tuzish uchun ba’zi foydali ko’rsatmalarni taqdim etamiz."
+            },
+            {
+              "ref": "M07-L-7.2.5",
+              "origin": "lecture_verbatim",
+              "markdown": "O’quvchilar shablonda tasvirlangan qadamlar misollarning har birida qanday bajarilganligini ko’rishni foydali deb topadilar. Shuningdek, matematik induksiya yordamida isbotlashni talab qiladigan mashqlarning yechimlarida ushbu ko’rsatmalarga amal qilish foydali bo’ladi. Biz taqdim etgan ko’rsatmalar mashqlarda va ushbu bobning davomida biz kiritadigan matematik induksiyaning har bir varianti uchun moslashtirilishi mumkin."
+            },
+            {
+              "ref": "M07-L-7.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**INDUKTIV FARAZ QAYERDA QO’LLANILGANINI KO’RISH** O’quvchiga ushbu bo’limdagi matematik induksiya isbotlarining har birini tushunishga yordam berish uchun, biz induktiv faraz qayerda qo’llanilganini qayd etamiz. Biz ushbu foydalanishni uch xil usulda ko’rsatamiz: matnda aniq eslatib o’tish orqali, tenglik belgisi yoki tengsizlik belgisi ustiga IH (inglizcha inductive hypothesis - induktiv faraz qisqartmasi) qisqartmasini kiritish orqali, yoki ko’p qatorli tasvirlashdagi qadam sababi sifatida induktiv farazni ko’rsatish orqali."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S35",
+              "title": "Induksiya bo'yicha isbot shabloni",
+              "video_only": false,
+              "student_pdf_frame": 30,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-22",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}",
+              "label": "1-misol: induktiv qadam",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "1 + 2 + \\dots + n = \\frac{n(n+1)}{2}",
+              "label": "1-misol (n = 1…40 da ham tekshirildi)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.2-01",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 1**\n\nAgar $n$ musbat butun son bo’lsa, u holda quyidagisini ko’rsating:\n\n$$1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}.$$\n\n*Yechilishi:* $P(n)$ — dastlabki $n$ ta musbat butun sonlarning yig’indisi, $1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}$, ya’ni $n(n + 1)/2$ ga teng ekanligi haqidagi mulohaza bo’lsin. $P(n)$ ning $n = 1, 2, 3, \\dots$ uchun to’g’ri ekanligini isbotlash uchun biz ikkita narsani qilishimiz kerak. Ya’ni, biz $P(1)$ to’g’ri ekanligini va $P(k)$ bo’lganda $P(k + 1)$ kelib chiqishi shartli mulohazasi $k = 1, 2, 3, \\dots$ uchun to’g’ri ekanligini ko’rsatishimiz kerak.\n\n**INDUKSIYA ASOSI:** $P(1)$ to’g’ri, chunki $1 = \\frac{1(1 + 1)}{2}$. (Ushbu tenglamaning chap tomoni 1 ga teng, chunki 1 birinchi musbat butun sonning yig’indisidir. O’ng tomoni esa $n(n + 1)/2$ ifodada $n$ ning o’rniga 1 qo’yish orqali topiladi.)\n\n**INDUKTIV QADAM:** Induktiv faraz uchun biz ixtiyoriy musbat butun $k$ soni uchun $P(k)$ o’rinli deb faraz qilamiz. Ya’ni, quyidagicha faraz qilamiz:\n\n$$1 + 2 + \\dots + k = \\frac{k(k + 1)}{2}.$$\n\nUshbu faraz ostida, $P(k + 1)$ ham to’g’ri ekanligini, ya’ni\n\n$$1 + 2 + \\dots + k + (k + 1) = \\frac{(k + 1)[(k + 1) + 1]}{2} = \\frac{(k + 1)(k + 2)}{2}$$ ham to’g’ri ekanligini ko’rsatish kerak.\n\nEndi $P(k)$ to’g’ri degan faraz ostida $P(k + 1)$ ning o’rinli ekanligini qanday isbotlashimiz mumkinligini ko’rib chiqamiz. $P(k + 1)$ ning chap tomonidagi yig’indi $P(k)$ ning chap tomonidagi yig’indidan $k + 1$ ga ko’p ekanligini kuzatamiz. Bizning strategiyamiz induktiv qadamni yakunlash uchun $P(k)$ tenglamasining har ikki tomoniga $k + 1$ ni qo’shish va natijani algebraik soddalashtirish bo’ladi.\n\nEndi induktiv qadam isbotiga qaytamiz. $P(k)$ tenglamasining har ikki tomoniga $k + 1$ qo’shsak, quyidagini olamiz:\n\n$$\\begin{aligned}\n1 + 2 + \\dots + k + (k + 1) &\\stackrel{\\text{IH}}{=} \\frac{k(k + 1)}{2} + (k + 1) \\\\\n&= \\frac{k(k + 1) + 2(k + 1)}{2} \\\\\n&= \\frac{(k + 1)(k + 2)}{2}.\n\\end{aligned}$$\n\nBu so’nggi tenglama $P(k)$ to’g’ri degan faraz ostida $P(k + 1)$ ham to’g’ri ekanligini ko’rsatadi. Bu induktiv qadamni yakunlaydi.\n\nBiz induksiya asosi va induktiv qadamni bajardik, shuning uchun matematik induksiyaga ko’ra $P(n)$ barcha musbat butun $n$ sonlari uchun to’g’ri ekanligini bilamiz. Ya’ni, biz barcha musbat butun $n$ sonlari uchun $1 + 2 + \\dots + n = n(n + 1)/2$ ekanligini isbotladik.",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-22-E1",
+            "M07-ML-22-E2",
+            "M07-ML-22-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Shablon: (1) „barcha $n \\ge b$ uchun $P(n)$”; (2) asos $P(b)$; (3) IH: $P(k)$; (4) $P(k+1)$ ni yozish; (5) IH bilan $P(k+1)$ ni isbotlash; (6) qadam yakuni; (7) xulosa. 1-misol: $\\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-23"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-23",
+      "segment_id": "M07-SEG-23",
+      "order": 23,
+      "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz",
+      "video_only": false,
+      "objective": "Yig'indi formulasini kichik qiymatlardan taxmin qilish va uni induksiya bilan isbotlash.",
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "concepts": [
+        "induction_sums"
+      ],
+      "slide_range": [
+        "M07-S36",
+        "M07-S36"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**YIG’INDI FORMULALARINI ISBOTLASH** Biz matematik induksiyadan bir nechta yig’indi formulalarini isbotlash uchun foydalanishdan boshlaymiz. Ko’rib turganimizdek, matematik induksiya bunday formulalarning o’rinli ekanligini isbotlash uchun juda mos keladi. Biroq, yig’indi formulalarini boshqa yo’llar bilan ham isbotlash mumkin. Bu ajablanarli emas, chunki teoremani isbotlashning ko’pincha turli xil usullari mavjud."
+            },
+            {
+              "ref": "M07-L-7.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Yig’indi formulasini isbotlash uchun matematik induksiyadan foydalanishning asosiy kamchiligi shundaki, siz undan ushbu formulani keltirib chiqarish uchun ishlata olmaysiz. Ya’ni, uni matematik induksiya bilan isbotlashga urinishdan oldin formula sizda allaqachon mavjud bo’lishi kerak."
+            },
+            {
+              "ref": "M07-L-7.2.6",
+              "origin": "lecture_verbatim",
+              "markdown": "DIQQAT Siz teorema *nima uchun* to’g’ri ekanligi haqida zarracha tasavvurga ega bo’lmasangiz ham, uni matematik induksiya yordamida isbotlashingiz mumkin!"
+            },
+            {
+              "ref": "M07-L-7.2.6",
+              "origin": "lecture_verbatim",
+              "markdown": "Uning qo’llanilishini o’rganishni boshlashdan oldin matematik induksiya haqida muhim bir jihatni ta’kidlash kerak. Matematik induksiyaning yaxshi tomoni shundaki, undan gipoteza ilgari surilgandan so’ng (va u to’g’ri bo’lsa) uni isbotlash uchun foydalanish mumkin. Uning yomon tomoni shundaki, undan yangi teoremalarni topish uchun foydalanib bo’lmaydi. Matematiklar ba’zida matematik induksiya orqali qilingan isbotlarni qoniqarsiz deb hisoblaydilar, chunki ular teoremalar nima uchun to’g’ri ekanligi haqida tushuncha bermaydi. Ko’pgina teoremalarni ko’p usullar bilan isbotlash mumkin, shu jumladan matematik induksiya bilan ham. Ushbu teoremalarning matematik induksiyadan boshqa usullar bilan isbotlari ko’pincha afzal ko’riladi, chunki ular olib keladigan tushunchalar mavjud."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S36",
+              "title": "Formulani avval taxmin qilamiz, keyin isbotlaymiz (2-misol)",
+              "video_only": false,
+              "student_pdf_frame": 31,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-23",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "k^2 + (2k+1) = (k+1)^2",
+              "label": "2-misol: induktiv qadam",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.2-02",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 2**\n\nDastlabki $n$ ta toq musbat butun sonlarning yig’indisi uchun formula faraz qiling. Keyin farazingizni matematik induksiya yordamida isbotlang.\n\n*Yechilishi:* $n = 1, 2, 3, 4, 5$ uchun dastlabki $n$ ta toq musbat butun sonlarning yig’indilari quyidagicha:\n\n$$\\begin{aligned}\n1 &= 1, & 1 + 3 &= 4, & 1 + 3 + 5 &= 9, \\\\\n1 + 3 + 5 + 7 &= 16, & 1 + 3 + 5 + 7 + 9 &= 25.\n\\end{aligned}$$\n\nUshbu qiymatlardan dastlabki $n$ ta toq musbat butun sonlarning yig’indisi $n^2$ ga teng ekanligini, ya’ni $1 + 3 + 5 + \\dots + (2n - 1) = n^2$ ekanligini faraz qilish mantiqan to’g’ri. Bizga ushbu farazning to’g’ri ekanligini isbotlash uchun usul kerak, agar u haqiqatan ham to’g’ri bo’lsa.\n\n$P(n)$ bilan dastlabki $n$ ta toq musbat butun sonlarning yig’indisi $n^2$ ekanligi haqidagi mulohazani belgilaylik. Bizning farazimiz $P(n)$ barcha musbat butun $n$ sonlari uchun to’g’ri ekanligidan iborat. Ushbu farazni isbotlashda matematik induksiyadan foydalanish uchun biz avvalo induksiya asosini bajarishimiz kerak; ya’ni $P(1)$ to’g’ri ekanligini ko’rsatishimiz kerak. Keyin induktiv qadamni bajarishimiz kerak; ya’ni $P(k)$ to’g’ri deb faraz qilinganda $P(k + 1)$ ham to’g’ri ekanligini ko’rsatishimiz kerak. Endi biz ushbu ikkita qadamni bajarishga harakat qilamiz.\n\n**INDUKSIYA ASOSI:** $P(1)$ birinchi (bitta) toq musbat butun sonning yig’indisi $1^2$ ekanligini ta’kidlaydi. Bu to’g’ri, chunki birinchi toq musbat butun sonning yig’indisi 1 ga teng. Induksiya asosi tugallandi.\n\n**INDUKTIV QADAM:** Induktiv qadamni yakunlash uchun biz $P(k) \\to P(k + 1)$ mulohazasi har bir musbat butun $k$ soni uchun to’g’ri ekanligini ko’rsatishimiz kerak. Buni amalga oshirish uchun avvalo induktiv farazni qabul qilamiz. Induktiv faraz — bu $P(k)$ ixtiyoriy musbat butun $k$ soni uchun to’g’ri ekanligi haqidagi tasdiqdir, ya’ni,\n\n$$1 + 3 + 5 + \\dots + (2k - 1) = k^2.$$\n\n(E’tibor bering, $k$-chi toq musbat butun son $(2k - 1)$ ga teng, chunki bu butun son 1 ga 2 ni jami $k - 1$ marta qo’shish orqali hosil qilinadi.)\n\n$\\forall k(P(k) \\to P(k+1))$ to’g’ri ekanligini ko’rsatish uchun, agar $P(k)$ to’g’ri bo’lsa (induktiv faraz), u holda $P(k+1)$ ham to’g’ri ekanligini ko’rsatishimiz kerak. E’tibor bering, $P(k+1)$ quyidagi mulohazadir:\n\n$$1 + 3 + 5 + \\dots + (2k - 1) + (2k + 1) = (k + 1)^2.$$\n\nInduktiv qadamni tugatishdan oldin, biz strategiyani aniqlab olish uchun biroz to’xtalib o’tamiz. Matematik induksiya isbotining ushbu bosqichida $P(k+1)$ to’g’ri ekanligini ko’rsatish uchun induktiv farazdan foydalanish yo’lini izlash vaqti keldi. Bu yerda biz $1 + 3 + 5 + \\dots + (2k - 1) + (2k + 1)$ ifoda o’zining dastlabki $k$ ta hadi $1 + 3 + 5 + \\dots + (2k - 1)$ va oxirgi $2k + 1$ hadining yig’indisi ekanligini kuzatamiz. Shunday qilib, biz $1 + 3 + 5 + \\dots + (2k - 1)$ qismini $k^2$ bilan almashtirish uchun induktiv farazimizdan foydalanishimiz mumkin.\n\nEndi isbotimizga qaytamiz. Biz quyidagini ko’ramiz:\n\n$$\\begin{aligned}\n&1 + 3 + \\dots + (2k - 1) + (2k + 1) \\\\\n&\\quad= [1 + 3 + \\dots + (2k - 1)] + (2k + 1) \\\\\n&\\quad\\stackrel{\\text{IH}}{=} k^2 + (2k + 1) = k^2 + 2k + 1 = (k + 1)^2.\n\\end{aligned}$$\n\nBu $P(k+1)$ tasdig’i $P(k)$ dan kelib chiqishini ko’rsatadi. E’tibor bering, biz dastlabki $k$ ta toq musbat butun sonlarning yig’indisini $k^2$ ga almashtirish uchun ikkinchi tenglikda $P(k)$ induktiv farazdan foydalandik.\n\nBiz endi induksiya asosi va induktiv qadamni ham yakunladik. Ya’ni, biz $P(1)$ to’g’ri ekanligini va $P(k) \\to P(k+1)$ shartli mulohazasi barcha musbat butun $k$ sonlari uchun to’g’ri ekanligini ko’rsatdik. Natijada, matematik induksiya prinsipiga ko’ra, barcha musbat butun $n$ sonlari uchun $P(n)$ to’g’ri degan xulosaga kelishimiz mumkin. Ya’ni, barcha musbat butun $n$ sonlari uchun $1 + 3 + 5 + \\dots + (2n - 1) = n^2$ ekanligini bilamiz.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-23-E1",
+            "M07-ML-23-E2",
+            "M07-ML-23-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Avval kichik $n$ larda hisoblab formula taxmin qilinadi ($1 + 3 + 5 + \\dots + (2n-1) = n^2$), so'ng induksiya bilan isbotlanadi: $[1 + \\dots + (2k-1)] + (2k+1) \\overset{IH}{=} k^2 + 2k + 1 = (k+1)^2$. Induksiya „nima uchun” degan savolga har doim javob bermaydi."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-24"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-24",
+      "segment_id": "M07-SEG-24",
+      "order": 24,
+      "title": "Geometrik progressiya va tengsizliklar",
+      "video_only": false,
+      "objective": "Geometrik progressiya yig'indisini va tengsizliklarni induksiya bilan isbotlash; asosni to'g'ri tanlash.",
+      "learning_outcomes": [
+        "M07-LO5"
+      ],
+      "concepts": [
+        "induction_base"
+      ],
+      "slide_range": [
+        "M07-S37",
+        "M07-S37"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik induksiya “$P(n)$ barcha musbat butun $n$ sonlari uchun to’g’ri” ko’rinishidagidan boshqa teoremalarni isbotlash uchun ham ishlatilishi mumkin. Ko’pincha biz $P(n)$ ning $n = b, b+1, b+2, \\dots$ uchun to’g’riligini ko’rsatishimiz kerak bo’ladi, bu yerda $b$ soni $1$ dan farqli butun son. Buni amalga oshirish uchun matematik induksiyadan foydalanishimiz mumkin, modomiki induksiya asosida $P(1)$ ni $P(b)$ ga almashtirsak. Boshqacha aytganda, $1$ dan farqli butun $b$ soni uchun $P(n)$ ning $n = b, b+1, b+2, \\dots$ larda to’g’riligini ko’rsatishda matematik induksiyadan foydalanish uchun biz induksiya asosi qadamida $P(b)$ to’g’riligini ko’rsatamiz. Induktiv qadamda esa $P(k) \\to P(k+1)$ shartli mulohazasi $k = b, b+1, b+2, \\dots$ uchun to’g’ri ekanligini ko’rsatamiz. E’tibor bering, $b$ manfiy, nol yoki musbat bo’lishi mumkin. Oldin ishlatganimiz domino o’xshatishiga asoslanib, biz $b$-chi dominoni yiqitishdan (induksiya asosi) boshlaymiz deb tasavvur qiling va har bir domino yiqilganda, u keyingi dominoni yiqitadi (induktiv qadam)."
+            },
+            {
+              "ref": "M07-L-7.2.4",
+              "origin": "lecture_verbatim",
+              "markdown": "Biz bu tushunchani 3-misolda ko’rsatib o’tamiz, unda yig’indi formulasi barcha nomanfiy butun sonlar uchun o’rinli ekanligi ta’kidlanadi. Ushbu misolda biz $P(n)$ $n = 0, 1, 2, \\dots$ uchun to’g’ri ekanligini isbotlashimiz kerak. Shuning uchun, 3-misoldagi induksiya asosi qadami $P(0)$ to’g’ri ekanligini ko’rsatadi."
+            },
+            {
+              "ref": "M07-L-EX-7.2-03",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 3**\n\nMatematik induksiyadan foydalanib quyidagini ko’rsating: $$1 + 2 + 2^2 + \\dots + 2^n = 2^{n+1} - 1$$ barcha nomanfiy butun $n$ sonlari uchun.\n\n*Yechilishi:* $P(n)$ butun $n$ soni uchun $1 + 2 + 2^2 + \\dots + 2^n = 2^{n+1} - 1$ ekanligi haqidagi mulohaza bo’lsin.\n\n**INDUKSIYA ASOSI:** $P(0)$ to’g’ri, chunki $2^0 = 1 = 2^1 - 1$. Bu induksiya asosini yakunlaydi.\n\n**INDUKTIV QADAM:** Induktiv faraz uchun biz ixtiyoriy nomanfiy butun $k$ soni uchun $P(k)$ to’g’ri deb faraz qilamiz. Ya’ni, biz quyidagicha faraz qilamiz: $$1 + 2 + 2^2 + \\dots + 2^k = 2^{k+1} - 1.$$\n\nUshbu farazdan foydalanib induktiv qadamni bajarish uchun biz $P(k)$ to’g’ri deb faraz qilganimizda $P(k + 1)$ ham to’g’ri bo’lishini ko’rsatishimiz kerak. Ya’ni, biz quyidagini ko’rsatishimiz kerak: $$1 + 2 + 2^2 + \\dots + 2^k + 2^{k+1} = 2^{(k+1)+1} - 1 = 2^{k+2} - 1$$ induktiv faraz $P(k)$ ga tayangan holda. $P(k)$ farazi ostida biz quyidagini ko’ramiz: $$\\begin{aligned}\n1 + 2 + 2^2 + \\dots + 2^k + 2^{k+1} &= (1 + 2 + 2^2 + \\dots + 2^k) + 2^{k+1} \\\\\n&\\stackrel{\\text{IH}}{=} (2^{k+1} - 1) + 2^{k+1} \\\\\n&= 2 \\cdot 2^{k+1} - 1 \\\\\n&= 2^{k+2} - 1.\n\\end{aligned}$$\n\nE’tibor bering, biz ushbu tengliklar zanjiridagi ikkinchi tenglamada $1 + 2 + 2^2 + \\dots + 2^k$ ni $2^{k+1} - 1$ bilan almashtirish uchun induktiv farazdan foydalandik. Biz induktiv qadamni yakunladik.\n\nBiz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko’ra biz $P(n)$ barcha nomanfiy butun $n$ sonlari uchun to’g’ri ekanligini bilamiz. Ya’ni, barcha nomanfiy butun $n$ sonlari uchun $1 + 2 + \\dots + 2^n = 2^{n+1} - 1$."
+            },
+            {
+              "ref": "M07-L-EX-7.2-04",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 4**\n\n**Geometrik progressiyalar yig’indisi.** Matematik induksiyadan foydalanib, birinchi hadi $a$ va maxraji $r$ bo’lgan geometrik progressiyaning chekli sondagi hadlari yig’indisi uchun ushbu formulani isbotlang:\n\n$$\\sum_{j=0}^{n} ar^j = a + ar + ar^2 + \\dots + ar^n = \\frac{ar^{n+1} - a}{r - 1}, \\quad \\text{agar } r \\neq 1 \\text{ bo'lsa,}$$ bu yerda $n$ — nomanfiy butun son.\n\n*Yechilishi:* Ushbu formulani matematik induksiya yordamida isbotlash uchun, $P(n)$ geometrik progressiyaning birinchi $n + 1$ ta hadi yig’indisi haqidagi ushbu formula to’g’ri ekanligi haqidagi mulohaza bo’lsin.\n\n**INDUKSIYA ASOSI:** $P(0)$ to’g’ri, chunki $$\\frac{ar^{0+1} - a}{r - 1} = \\frac{ar - a}{r - 1} = \\frac{a(r - 1)}{r - 1} = a.$$\n\n**INDUKTIV QADAM:** Induktiv faraz — bu $P(k)$ to’g’ri ekanligi haqidagi tasdiqdir, bu yerda $k$ — ixtiyoriy nomanfiy butun son. Ya’ni, $P(k)$ quyidagi mulohazadir: $$a + ar + ar^2 + \\dots + ar^k = \\frac{ar^{k+1} - a}{r - 1}.$$\n\nInduktiv qadamni yakunlash uchun biz shuni ko’rsatishimiz kerakki, agar $P(k)$ to’g’ri bo’lsa, u holda $P(k + 1)$ ham to’g’ri bo’ladi. Buning uchun biz avvalo $P(k)$ tomonidan ta’kidlangan tenglikning har ikki tomoniga $ar^{k+1}$ ni qo’shamiz. Shuni topamizki: $$a + ar + ar^2 + \\dots + ar^k + ar^{k+1} \\stackrel{\\text{IH}}{=} \\frac{ar^{k+1} - a}{r - 1} + ar^{k+1}.$$\n\nUshbu tenglamaning o’ng tomonini qayta yozish quyidagini ko’rsatadi: $$\\begin{aligned}\n\\frac{ar^{k+1} - a}{r - 1} + ar^{k+1} &= \\frac{ar^{k+1} - a}{r - 1} + \\frac{ar^{k+2} - ar^{k+1}}{r - 1} \\\\\n&= \\frac{ar^{k+2} - a}{r - 1}.\n\\end{aligned}$$\n\nUshbu so’nggi ikki tenglamani birlashtirish quyidagini beradi: $$a + ar + ar^2 + \\dots + ar^k + ar^{k+1} = \\frac{ar^{k+2} - a}{r - 1}.$$\n\nBu shuni ko’rsatadiki, agar $P(k)$ induktiv faraz to’g’ri bo’lsa, u holda $P(k + 1)$ ham to’g’ri bo’lishi shart. Bu induktiv isbotni yakunlaydi.\n\nBiz induksiya asosi va induktiv qadamni yakunladik, shuning uchun matematik induksiyaga ko’ra $P(n)$ barcha nomanfiy butun $n$ sonlari uchun to’g’ri. Bu geometrik qator hadlari yig’indisi uchun formula to’g’ri ekanligini ko’rsatadi."
+            },
+            {
+              "ref": "M07-L-EX-7.2-05",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 5**\n\nMatematik induksiya yordamida $n < 2^n$ tengsizligi barcha musbat butun $n$ sonlari uchun o’rinli ekanligini isbotlang.\n\n*Yechilishi:* $P(n)$ — $n < 2^n$ tengsizligi haqidagi mulohaza bo’lsin.\n\n**INDUKSIYA ASOSI:** $P(1)$ to’g’ri, chunki $1 < 2^1 = 2$. Bu induksiya asosini yakunlaydi.\n\n**INDUKTIV QADAM:** Induktiv faraz uchun $P(k)$ ixtiyoriy musbat butun $k$ soni uchun to’g’ri deb faraz qilamiz. Ya’ni, induktiv faraz: $$k < 2^k.$$\n\nUshbu faraz ostida $P(k + 1)$ ham to’g’ri bo’lishini ko’rsatishimiz kerak. Ya’ni, quyidagini ko’rsatishimiz kerak: $$k + 1 < 2^{k+1}.$$\n\nInduktiv farazning har ikki tomoniga 1 qo’shsak va $1 \\le 2^k$ ekanligini hisobga olsak (chunki $k \\ge 1$), quyidagiga ega bo’lamiz: $$\\begin{aligned}\nk + 1 &\\stackrel{\\text{IH}}{<} 2^k + 1 \\\\\n&\\le 2^k + 2^k \\\\\n&= 2 \\cdot 2^k \\\\\n&= 2^{k+1}.\n\\end{aligned}$$\n\nBu shuni ko’rsatadiki, $P(k + 1)$ to’g’ri. Bu induktiv qadamni yakunlaydi.\n\nBiz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko’ra $n < 2^n$ tengsizligi barcha musbat butun $n$ sonlari uchun o’rinli ekanligini isbotladik."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S37",
+              "title": "Geometrik progressiya va tengsizliklar",
+              "video_only": false,
+              "student_pdf_frame": 32,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-24",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "\\frac{ar^{k+1}-a}{r-1} + ar^{k+1} = \\frac{ar^{k+2}-a}{r-1}",
+              "label": "4-misol: induktiv qadam",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            },
+            {
+              "latex": "2^n < n!\\ (n \\ge 4)",
+              "label": "6-misol (n = 4…40 da ham tekshirildi)",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.2-06",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 6**\n\nMatematik induksiya yordamida $2^n < n!$ tengsizligi barcha $n \\ge 4$ bo’lgan butun sonlar uchun o’rinli ekanligini isbotlang.\n\n*Yechilishi:* $P(n)$ — $2^n < n!$ tengsizligi haqidagi mulohaza bo’lsin.\n\n**INDUKSIYA ASOSI:** Biz $n \\ge 4$ bo’lgan barcha butun sonlar uchun $P(n)$ ni isbotlamoqchi bo’lganimiz sababli, induksiya asosi $n = 4$ holatidir. $P(4)$ to’g’ri, chunki $2^4 = 16 < 4! = 24$. Bu induksiya asosini yakunlaydi.\n\n**INDUKTIV QADAM:** Induktiv faraz uchun $P(k)$ ixtiyoriy $k \\ge 4$ bo’lgan butun son uchun to’g’ri deb faraz qilamiz. Ya’ni, induktiv faraz: $$2^k < k!.$$\n\nUshbu faraz ostida $P(k + 1)$ ham to’g’ri bo’lishini ko’rsatishimiz kerak. Ya’ni, quyidagini ko’rsatishimiz kerak: $$2^{k+1} < (k + 1)!.$$\n\nInduktiv farazdan foydalanib, quyidagiga ega bo’lamiz: $$\\begin{aligned}\n2^{k+1} &= 2 \\cdot 2^k \\\\\n&\\stackrel{\\text{IH}}{<} 2 \\cdot k! \\\\\n&< (k + 1)k! \\quad (\\text{chunki } k \\ge 4 \\text{ bo'lgani uchun } 2 < k + 1) \\\\\n&= (k + 1)!.\n\\end{aligned}$$\n\nBu shuni ko’rsatadiki, $P(k + 1)$ to’g’ri. Bu induktiv qadamni yakunlaydi.\n\nBiz induksiya asosi va induktiv qadamni yakunlaganimiz sababli, matematik induksiyaga ko’ra $2^n < n!$ tengsizligi barcha $n \\ge 4$ bo’lgan butun sonlar uchun o’rinli ekanligini isbotladik.",
+          "slides": []
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-05"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-24-E1",
+            "M07-ML-24-E2",
+            "M07-ML-24-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Asos tasdiq boshlanadigan $b$ da tekshiriladi: „nomanfiy $n$” — $P(0)$; $2^n < n!$ — $P(4)$ ($n = 1, 2, 3$ da yolg'on). Geometrik progressiya: $\\sum_{j=0}^{n} ar^j = \\frac{ar^{n+1} - a}{r - 1}$. Asosni tanlashdan oldin kichik $n$ larni jadval qilib tekshiring."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-25"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-25",
+      "segment_id": "M07-SEG-25",
+      "order": 25,
+      "title": "Bo'linuvchanlik va xato induksiya",
+      "video_only": false,
+      "objective": "Bo'linuvchanlikni induksiya bilan isbotlash va noto'g'ri induksiya isbotidagi xatoni topish.",
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "concepts": [
+        "induction_divisibility",
+        "induction_error"
+      ],
+      "slide_range": [
+        "M07-S38",
+        "M07-S38"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**BO’LINUVCHANLIK NATIJALARI** Keyingi misolda biz matematik induksiyadan foydalanib, $n$ butun son bo’lganda ma’lum bir ifoda ma’lum bir butun songa bo’linishini isbotlaymiz."
+            },
+            {
+              "ref": "M07-L-EX-7.2-07",
+              "origin": "lecture_verbatim",
+              "markdown": "**MISOL 7**\n\nMatematik induksiyadan foydalanib, $n$ musbat butun son bo’lganda $n^3 - n$ soni $3$ ga bo’linishini isbotlang.\n\n*Yechilishi:* $P(n)$ — ,,$n^3 - n$ soni $3$ ga bo’linadi” degan mulohaza bo’lsin.\n\n**INDUKSIYA ASOSI:** $P(1)$ to’g’ri, chunki $1^3 - 1 = 0$ soni $3$ ga bo’linadi. Bu induksiya asosini yakunlaydi.\n\n**INDUKTIV QADAM:** Induktiv faraz uchun ixtiyoriy musbat butun $k$ soni uchun $P(k)$ to’g’ri, ya’ni $k^3 - k$ soni $3$ ga bo’linadi deb faraz qilamiz. Bu faraz ostida $P(k+1)$ ni, ya’ni $(k+1)^3 - (k+1)$ ning $3$ ga bo’linishini ko’rsatishimiz kerak. Hisoblaymiz: $$\\begin{aligned}\n(k+1)^3 - (k+1) &= (k^3 + 3k^2 + 3k + 1) - (k + 1)\\\\\n&= (k^3 - k) + 3(k^2 + k).\n\\end{aligned}$$ Induktiv farazga ko’ra birinchi qo’shiluvchi $k^3 - k$ soni $3$ ga bo’linadi, ikkinchi qo’shiluvchi esa $3$ ga karrali. Demak, ularning yig’indisi ham $3$ ga bo’linadi, ya’ni $P(k+1)$ to’g’ri. Bu induktiv qadamni yakunlaydi.\n\nMatematik induksiyaga ko’ra, barcha musbat butun $n$ sonlari uchun $n^3 - n$ soni $3$ ga bo’linadi.\n\n***Eslatma:*** Bu natijani induksiyasiz ham ko’rsatish mumkin: $n^3 - n = (n-1)n(n+1)$ — ketma-ket uchta butun sonning ko’paytmasi, ularning biri albatta $3$ ga bo’linadi. Bu isbot natija *nima uchun* to’g’ri ekanligini ham tushuntiradi."
+            },
+            {
+              "ref": "M07-L-7.2.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**NOTO’G’RI INDUKSIYA ISBOTLARI** Induktiv qadamdagi xato ko’pincha $k$ ning kichik qiymatlarida (masalan, $k = b$ da) isbot ishlamasligidan kelib chiqadi. Quyidagi mashhur misol buni ko’rsatadi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S38",
+              "title": "Bo'linuvchanlik va xato induksiya",
+              "video_only": false,
+              "student_pdf_frame": 33,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-25",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "formulas",
+          "items": [
+            {
+              "latex": "(k+1)^3 - (k+1) = (k^3 - k) + 3(k^2 + k)",
+              "label": "7-misol: induktiv qadam",
+              "origin": "authored_from_source",
+              "engine_verified": true
+            }
+          ]
+        },
+        {
+          "kind": "worked_example",
+          "ref": "M07-L-EX-7.2-08",
+          "origin": "lecture_verbatim",
+          "markdown": "**MISOL 8**\n\nUshbu ,,isbot”dagi xato nima?\n\n,,Teorema”: Har qanday $n$ ta otdan iborat to’plamdagi barcha otlar bir xil rangda.\n\n,,Isbot”: $P(n)$ — ,,har qanday $n$ ta otdan iborat to’plamdagi barcha otlar bir xil rangda” degan mulohaza bo’lsin. *Induksiya asosi:* $P(1)$ to’g’ri, chunki bitta otdan iborat to’plamda barcha otlar bir xil rangda. *Induktiv qadam:* $P(k)$ to’g’ri deb faraz qilaylik va $k+1$ ta otni $1, 2, \\dots, k+1$ deb raqamlaylik. Induktiv farazga ko’ra $1, \\dots, k$ otlar bir xil rangda, shuningdek $2, \\dots, k+1$ otlar ham bir xil rangda. Bu ikki to’plam umumiy otlarga ega bo’lgani uchun barcha $k+1$ ta ot bir xil rangda.\n\n*Yechilishi:* Induksiya asosi to’g’ri, ammo induktiv qadam $k = 1$ uchun ishlamaydi. $k = 1$ bo’lganda $\\{1\\}$ va $\\{2\\}$ to’plamlar **umumiy elementga ega emas**, shuning uchun ,,ikki to’plam umumiy otlarga ega” degan dalil noto’g’ri. Demak, $P(1) \\to P(2)$ isbotlanmagan va butun argument qulaydi. Bu xato isbotni $k$ ning eng kichik qiymatida ham tekshirish naqadar muhimligini ko’rsatadi (shablonning 5-bandiga qarang).",
+          "slides": []
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-25-E1",
+            "M07-ML-25-E2",
+            "M07-ML-25-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Bo'linuvchanlik: $P(k+1)$ ifodasini „IH dagi ifoda + ko'rinib turgan karrali” shaklida yozamiz: $(k+1)^3 - (k+1) = (k^3 - k) + 3(k^2 + k)$. Noto'g'ri induksiya: asos tekshirilmagan yoki qadam kichik $k$ da ishlamaydi (otlar „isboti”da $k = 1$)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-26"
+        }
+      ],
+      "notes_for_reviewers": null
+    },
+    {
+      "id": "M07-ML-26",
+      "segment_id": "M07-SEG-26",
+      "order": 26,
+      "title": "V-3. Matematik induksiya (faqat video)",
+      "video_only": true,
+      "objective": "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
+      "learning_outcomes": [
+        "M07-LO5",
+        "M07-LO6"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M07-S39",
+        "M07-S40"
+      ],
+      "parts": [
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S39",
+              "title": "V-3. Matematik induksiya",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M07-S40",
+              "title": "V-3 yechimi",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-26",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "V-3: matematik induksiya qadamlari va xato isbotlar (faqat video)."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-27"
+        }
+      ],
+      "notes_for_reviewers": null,
+      "student_instructions": "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+    },
+    {
+      "id": "M07-ML-27",
+      "segment_id": "M07-SEG-27",
+      "order": 27,
+      "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+      "video_only": false,
+      "objective": "Sikl invarianti yordamida dastur to'g'riligini induksiya bilan asoslash.",
+      "learning_outcomes": [
+        "M07-LO6"
+      ],
+      "concepts": [
+        "loop_invariant"
+      ],
+      "slide_range": [
+        "M07-S41",
+        "M07-S41"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": [
+            {
+              "ref": "M07-L-7.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "Matematik induksiya kompyuter fanlarida dasturlarning to’g’riligini isbotlashning asosiy vositasidir. Test qilish faqat tanlangan kirish qiymatlarini tekshiradi, induksiya esa **barcha** $n$ lar uchun kafolat beradi. Quyidagi sikl $1$ dan $n$ gacha bo’lgan sonlar yig’indisini hisoblaydi:"
+            },
+            {
+              "ref": "M07-L-7.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**Sikl invarianti.** $P(i)$: ,,$i$-takrorlashdan keyin $s = 1 + 2 + \\dots + i = \\dfrac{i(i+1)}{2}$”. *Asos:* birinchi takrorlashdan keyin $s = 1 = \\dfrac{1\\cdot 2}{2}$. *Induktiv qadam:* $k$-takrorlashdan keyin $s = \\dfrac{k(k+1)}{2}$ bo’lsa, $(k+1)$-takrorlash $s$ ga $k+1$ ni qo’shadi va $s = \\dfrac{k(k+1)}{2} + (k+1) = \\dfrac{(k+1)(k+2)}{2}$ hosil bo’ladi (1-misol). Demak, sikl tugaganda ($i = n$) $s = \\dfrac{n(n+1)}{2}$ — dastur har qanday $n$ uchun to’g’ri ishlaydi."
+            }
+          ]
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S41",
+              "title": "Amaliy keys: dastur to'g'riligini isbotlash",
+              "video_only": false,
+              "student_pdf_frame": 34,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-27",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-27-E1",
+            "M07-ML-27-E2",
+            "M07-ML-27-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "Sikl invarianti — har bir takrorlashdan keyin rost bo'lib qoladigan tasdiq. $P(i)$: „$i$-takrorlashdan keyin $s = \\frac{i(i+1)}{2}$” induksiya bilan isbotlanadi va sikl tugaganda $s = \\frac{n(n+1)}{2}$ — dastur har qanday $n$ uchun to'g'ri."
+        },
+        {
+          "kind": "next",
+          "lesson_id": "M07-ML-28"
+        }
+      ],
+      "notes_for_reviewers": "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+    },
+    {
+      "id": "M07-ML-28",
+      "segment_id": "M07-SEG-28",
+      "order": 28,
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false,
+      "objective": "Isbot usullarini umumlashtirish va o'zini tekshirish.",
+      "learning_outcomes": [
+        "M07-LO2",
+        "M07-LO3",
+        "M07-LO5"
+      ],
+      "concepts": [],
+      "slide_range": [
+        "M07-S42",
+        "M07-S45"
+      ],
+      "parts": [
+        {
+          "kind": "theory",
+          "items": []
+        },
+        {
+          "kind": "slides",
+          "frames": [
+            {
+              "id": "M07-S42",
+              "title": "Xulosa: isbot usullari xaritasi",
+              "video_only": false,
+              "student_pdf_frame": 35,
+              "image": null
+            },
+            {
+              "id": "M07-S43",
+              "title": "O'zingizni tekshiring",
+              "video_only": false,
+              "student_pdf_frame": 36,
+              "image": null
+            },
+            {
+              "id": "M07-S44",
+              "title": "Testga tayyorgarlik: nazorat ro'yxati",
+              "video_only": true,
+              "student_pdf_frame": null,
+              "image": null
+            },
+            {
+              "id": "M07-S45",
+              "title": "",
+              "video_only": false,
+              "student_pdf_frame": 37,
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "video_id": "M07-VID-28",
+          "status": "pending_owner_upload"
+        },
+        {
+          "kind": "interactive",
+          "components": [
+            "M07-IC-04"
+          ]
+        },
+        {
+          "kind": "exercises",
+          "ids": [
+            "M07-ML-28-E1",
+            "M07-ML-28-E2",
+            "M07-ML-28-E3"
+          ]
+        },
+        {
+          "kind": "summary",
+          "origin": "authored",
+          "text": "To'g'ridan-to'g'ri: $p \\Rightarrow q$; kontrapozitsiya: $\\neg q \\Rightarrow \\neg p$; bo'sh/trivial: $p$ yolg'on / $q$ rost; qarama-qarshilik: $\\neg p \\Rightarrow r \\wedge \\neg r$; ekvivalentlik: ikki yo'nalish; kontrmisol: $\\exists x\\,\\neg P(x)$; induksiya: $P(b)$ va $P(k) \\rightarrow P(k+1)$."
+        },
+        {
+          "kind": "next",
+          "lesson_id": null
+        }
+      ],
+      "notes_for_reviewers": "Xulosa jadvali (S42) va „O'zingizni tekshiring” (S43) slaydda. S44 (test oldidan nazorat ro'yxati) — faqat videoda."
+    }
+  ]
+}
