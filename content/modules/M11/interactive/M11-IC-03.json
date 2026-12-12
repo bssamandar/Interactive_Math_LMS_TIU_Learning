@@ -1,0 +1,80 @@
+{
+  "id": "M11-IC-03",
+  "type": "congruence-lab",
+  "title": "Taqqoslamalar va taqqoslama sinflari",
+  "purpose": "m modul bo'yicha butun sonlar m ta sinfga bo'linadi: bir sinfdagi sonlar m ga bo'lganda bir xil qoldiq beradi. a va b ni kiriting: a − b ni m bo'lsa, ular bir sinfda (sariq) va a ≡ b (mod m).",
+  "config": {
+    "m": 4,
+    "lo": -8,
+    "hi": 12,
+    "a": 9,
+    "b": -3,
+    "presets": [
+      {
+        "label": "S19: m = 4 dagi to'rt sinf",
+        "m": 4,
+        "lo": -8,
+        "hi": 12,
+        "a": 9,
+        "b": -3,
+        "expect": {
+          "congruent": true,
+          "class_a": 1
+        }
+      },
+      {
+        "label": "5-misol: 17 ≡ 5 (mod 6)",
+        "m": 6,
+        "lo": -6,
+        "hi": 30,
+        "a": 17,
+        "b": 5,
+        "expect": {
+          "congruent": true
+        }
+      },
+      {
+        "label": "5-misol: 24 va 14 (mod 6)",
+        "m": 6,
+        "lo": -6,
+        "hi": 30,
+        "a": 24,
+        "b": 14,
+        "expect": {
+          "congruent": false
+        }
+      },
+      {
+        "label": "34-mashq: 66 va 3 (mod 7)",
+        "m": 7,
+        "lo": -20,
+        "hi": 70,
+        "a": 66,
+        "b": 3,
+        "expect": {
+          "congruent": true
+        }
+      },
+      {
+        "label": "32-mashq: 12 modul, 4 ning sinfi",
+        "m": 12,
+        "lo": -24,
+        "hi": 52,
+        "a": 40,
+        "b": 4,
+        "expect": {
+          "congruent": true,
+          "class_a": 4
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S17",
+    "M11-S18",
+    "M11-S19",
+    "M11-L-DEF-03",
+    "M11-L-EX-11.2-05",
+    "M11-L-11.2.3"
+  ]
+}

@@ -1,0 +1,1210 @@
+{
+  "module": "M11",
+  "generated": "2026-12-12T06:40:25+00:00",
+  "checks": [
+    {
+      "check": "slides: overlay pages of the video build match the rendered deck",
+      "status": "pass",
+      "detail": "parsed 69 pages, rendered deck has 69"
+    },
+    {
+      "check": "segment M11-SEG-01: frame S01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: frame S02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: frame S03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: frame S04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: lecture ref M11-L-CH11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: lecture ref M11-L-11.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-01: lecture ref M11-L-11.1.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-02: frame S05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-02: frame S06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-02: lecture ref M11-L-11.1.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-02: lecture ref M11-L-DEF-01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-02: lecture ref M11-L-EX-11.1-01 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-03: frame S07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-03: lecture ref M11-L-EX-11.1-02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-03: lecture ref M11-L-FIG-11.1.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-04: frame S08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-04: lecture ref M11-L-11.1.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-05: frame S09 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-05: frame S10 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-05: lecture ref M11-L-11.1.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-05: lecture ref M11-L-DEF-02 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-06: frame S11 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-06: lecture ref M11-L-EX-11.1-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-06: lecture ref M11-L-EX-11.1-04 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-07: frame S12 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-07: lecture ref M11-L-11.1.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-08: frame S13 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-09: frame S14 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-09: frame S15 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-10: frame S16 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-10: frame S17 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-10: lecture ref M11-L-11.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-10: lecture ref M11-L-11.2.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-10: lecture ref M11-L-DEF-03 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-11: frame S18 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-11: lecture ref M11-L-EX-11.2-05 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-12: frame S19 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-12: lecture ref M11-L-11.2.1 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-13: frame S20 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-13: lecture ref M11-L-EX-11.2-06 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-14: frame S21 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-14: lecture ref M11-L-EX-11.2-07 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-15: frame S22 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-16: frame S23 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-16: frame S24 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-17: frame S25 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-17: frame S26 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-17: lecture ref M11-L-11.2.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-17: lecture ref M11-L-EX-11.2-08 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-18: frame S27 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-18: lecture ref M11-L-11.2.2 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-19: frame S28 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-20: frame S29 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-20: frame S30 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-21: frame S31 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-21: frame S32 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-21: frame S33 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-21: frame S34 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "segment M11-SEG-21: lecture ref M11-L-11.2.3 exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "every slide frame belongs to exactly one segment",
+      "status": "pass",
+      "detail": "unassigned: []"
+    },
+    {
+      "check": "concept number_theory_intro declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept divides_def declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept divides_vs_fraction declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept count_multiples declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept divisibility_props declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept linear_combination declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept division_algorithm declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept div_mod declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept negative_dividend declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept programming_mod declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept divmod_procedure declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept congruence_def declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept congruence_vs_mod declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept gauss declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept congruence_k declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept congruence_classes declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept congruence_arith declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept no_division declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept mod_reduction declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept power_cycles declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept clock_calendar declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept zm_ops declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept zm_properties declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept zm_inverses declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept commutative_ring declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "concept check_digit declared",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "component M11-IC-01: 2-misol: 100 gacha 7 ga karralilar: count = 14",
+      "status": "pass",
+      "detail": "engine 14"
+    },
+    {
+      "check": "component M11-IC-01: 2-misol: 100 gacha 7 ga karralilar: divides = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-01: 1-misol: 3 ∤ 7: count = 10",
+      "status": "pass",
+      "detail": "engine 10"
+    },
+    {
+      "check": "component M11-IC-01: 1-misol: 3 ∤ 7: divides = False",
+      "status": "pass",
+      "detail": "engine False"
+    },
+    {
+      "check": "component M11-IC-01: S06: −5 | 35: count = 7",
+      "status": "pass",
+      "detail": "engine 7"
+    },
+    {
+      "check": "component M11-IC-01: S06: −5 | 35: divides = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-01: S06: 7 | 0: count = 5",
+      "status": "pass",
+      "detail": "engine 5"
+    },
+    {
+      "check": "component M11-IC-01: S06: 7 | 0: divides = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-01: 1-mashq: 17 | 357?: count = 21",
+      "status": "pass",
+      "detail": "engine 21"
+    },
+    {
+      "check": "component M11-IC-01: 1-mashq: 17 | 357?: divides = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-02: 3-misol: 101 va 11: q = 9",
+      "status": "pass",
+      "detail": "engine 9"
+    },
+    {
+      "check": "component M11-IC-02: 3-misol: 101 va 11: r = 2",
+      "status": "pass",
+      "detail": "engine 2"
+    },
+    {
+      "check": "component M11-IC-02: 3-misol: 101 va 11: trunc_r = 2",
+      "status": "pass",
+      "detail": "engine 2"
+    },
+    {
+      "check": "component M11-IC-02: 4-misol: −11 va 3: q = -4",
+      "status": "pass",
+      "detail": "engine -4"
+    },
+    {
+      "check": "component M11-IC-02: 4-misol: −11 va 3: r = 1",
+      "status": "pass",
+      "detail": "engine 1"
+    },
+    {
+      "check": "component M11-IC-02: 4-misol: −11 va 3: trunc_r = -2",
+      "status": "pass",
+      "detail": "engine -2"
+    },
+    {
+      "check": "component M11-IC-02: S12: −17 va 5: q = -4",
+      "status": "pass",
+      "detail": "engine -4"
+    },
+    {
+      "check": "component M11-IC-02: S12: −17 va 5: r = 3",
+      "status": "pass",
+      "detail": "engine 3"
+    },
+    {
+      "check": "component M11-IC-02: S12: −17 va 5: trunc_r = -2",
+      "status": "pass",
+      "detail": "engine -2"
+    },
+    {
+      "check": "component M11-IC-02: S13: −123 va 19: q = -7",
+      "status": "pass",
+      "detail": "engine -7"
+    },
+    {
+      "check": "component M11-IC-02: S13: −123 va 19: r = 10",
+      "status": "pass",
+      "detail": "engine 10"
+    },
+    {
+      "check": "component M11-IC-02: S13: 777 va 21: q = 37",
+      "status": "pass",
+      "detail": "engine 37"
+    },
+    {
+      "check": "component M11-IC-02: S13: 777 va 21: r = 0",
+      "status": "pass",
+      "detail": "engine 0"
+    },
+    {
+      "check": "component M11-IC-02: 13-mashq: −1 va 3: q = -1",
+      "status": "pass",
+      "detail": "engine -1"
+    },
+    {
+      "check": "component M11-IC-02: 13-mashq: −1 va 3: r = 2",
+      "status": "pass",
+      "detail": "engine 2"
+    },
+    {
+      "check": "component M11-IC-03: S19: m = 4 dagi to'rt sinf: congruent = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-03: S19: m = 4 dagi to'rt sinf: class_a = 1",
+      "status": "pass",
+      "detail": "engine 1"
+    },
+    {
+      "check": "component M11-IC-03: 5-misol: 17 ≡ 5 (mod 6): congruent = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-03: 5-misol: 24 va 14 (mod 6): congruent = False",
+      "status": "pass",
+      "detail": "engine False"
+    },
+    {
+      "check": "component M11-IC-03: 34-mashq: 66 va 3 (mod 7): congruent = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-03: 32-mashq: 12 modul, 4 ning sinfi: congruent = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-03: 32-mashq: 12 modul, 4 ning sinfi: class_a = 4",
+      "status": "pass",
+      "detail": "engine 4"
+    },
+    {
+      "check": "component M11-IC-04: S22: 8:00 + 145 soat: value = 9",
+      "status": "pass",
+      "detail": "engine 9"
+    },
+    {
+      "check": "component M11-IC-04: S22: chorshanba + 2026 kun: value = 5",
+      "status": "pass",
+      "detail": "engine 5"
+    },
+    {
+      "check": "component M11-IC-04: S04: 23:00 + 5 soat: value = 4",
+      "status": "pass",
+      "detail": "engine 4"
+    },
+    {
+      "check": "component M11-IC-04: 15-mashq: 11:00 + 80 soat (12 soatlik): value = 7",
+      "status": "pass",
+      "detail": "engine 7"
+    },
+    {
+      "check": "component M11-IC-04: 16-mashq: 12:00 dan 45 soat oldin: value = 15",
+      "status": "pass",
+      "detail": "engine 15"
+    },
+    {
+      "check": "component M11-IC-04: 55-mashq: dushanba + 1000 kun: value = 6",
+      "status": "pass",
+      "detail": "engine 6"
+    },
+    {
+      "check": "component M11-IC-05: S21: 3¹⁰⁰ mod 7: value = 4",
+      "status": "pass",
+      "detail": "engine 4"
+    },
+    {
+      "check": "component M11-IC-05: S21: 3¹⁰⁰ mod 7: period = 6",
+      "status": "pass",
+      "detail": "engine 6"
+    },
+    {
+      "check": "component M11-IC-05: S21: 3¹⁰⁰ mod 7: pre = 0",
+      "status": "pass",
+      "detail": "engine 0"
+    },
+    {
+      "check": "component M11-IC-05: 7-misol: 8⁴ mod 23: value = 2",
+      "status": "pass",
+      "detail": "engine 2"
+    },
+    {
+      "check": "component M11-IC-05: S33: 2²⁰²⁶ mod 9: period = 6",
+      "status": "pass",
+      "detail": "engine 6"
+    },
+    {
+      "check": "component M11-IC-05: 10 ning darajalari mod 9: value = 1",
+      "status": "pass",
+      "detail": "engine 1"
+    },
+    {
+      "check": "component M11-IC-05: 10 ning darajalari mod 9: period = 1",
+      "status": "pass",
+      "detail": "engine 1"
+    },
+    {
+      "check": "component M11-IC-05: 6 ning darajalari mod 12: value = 0",
+      "status": "pass",
+      "detail": "engine 0"
+    },
+    {
+      "check": "component M11-IC-05: 6 ning darajalari mod 12: pre = 1",
+      "status": "pass",
+      "detail": "engine 1"
+    },
+    {
+      "check": "component M11-IC-06: S26: Z₅, ko'paytirish: units = [1, 2, 3, 4]",
+      "status": "pass",
+      "detail": "engine [1, 2, 3, 4]"
+    },
+    {
+      "check": "component M11-IC-06: S26: Z₅, ko'paytirish: zero_divisors = []",
+      "status": "pass",
+      "detail": "engine []"
+    },
+    {
+      "check": "component M11-IC-06: S27: Z₆, ko'paytirish: units = [1, 5]",
+      "status": "pass",
+      "detail": "engine [1, 5]"
+    },
+    {
+      "check": "component M11-IC-06: S27: Z₆, ko'paytirish: zero_divisors = [2, 3, 4]",
+      "status": "pass",
+      "detail": "engine [2, 3, 4]"
+    },
+    {
+      "check": "component M11-IC-06: Z₁₀, ko'paytirish: units = [1, 3, 7, 9]",
+      "status": "pass",
+      "detail": "engine [1, 3, 7, 9]"
+    },
+    {
+      "check": "component M11-IC-06: Z₁₁, ko'paytirish: zero_divisors = []",
+      "status": "pass",
+      "detail": "engine []"
+    },
+    {
+      "check": "component M11-IC-07: S28: 0-07-288008-?: check = 2",
+      "status": "pass",
+      "detail": "engine 2"
+    },
+    {
+      "check": "component M11-IC-07: S28: to'liq raqamni tekshirish: valid = True",
+      "status": "pass",
+      "detail": "engine True"
+    },
+    {
+      "check": "component M11-IC-07: Xato raqam: 0-07-288080-2: valid = False",
+      "status": "pass",
+      "detail": "engine False"
+    },
+    {
+      "check": "component M11-IC-07: Nazorat raqami X bo'lgan holat: check = 10",
+      "status": "pass",
+      "detail": "engine 10"
+    },
+    {
+      "check": "M11-ML-01-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-01-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-01-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-02: component M11-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-02-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-02-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-02-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-03: formula 'Karralilar soni (2-misol)' is verified by the engine",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-03: component M11-IC-01 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-03-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-03-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-03-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-04-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-04-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-04-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-04-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-05: formula 'Bo'linish algoritmi (2-teorema, S10)' is verified by the engine",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-05: component M11-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-05-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-05-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-05-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-06: component M11-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-06-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-06-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-06-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-06-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-07: component M11-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-07-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-07-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-07-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-07-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-08: component M11-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-08-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-08-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-08-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-08-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-10: formula 'Taqqoslama va 3-teorema (S17)' is verified by the engine",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-10: component M11-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-10-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-10-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-10-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-11: component M11-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-11-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-11-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-11-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-11-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-12: component M11-IC-03 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-12-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-12-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-12-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-12-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-13-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-13-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-13-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-13-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-14: formula '2-xulosa (S21)' is verified by the engine",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-14: component M11-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-14-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-14-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-14-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-14-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-15: component M11-IC-04 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-15-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-15-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-15-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-15-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-17: component M11-IC-06 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-17-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-17-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-17-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-17-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-18: component M11-IC-06 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-18-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-18-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-18-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-18-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-19: component M11-IC-07 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-19-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-19-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-19-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-19-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-21: component M11-IC-02 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-21: component M11-IC-05 defined",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "M11-ML-21-E1: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-21-E2: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-21-E3: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "M11-ML-21-E4: requires only concepts taught so far",
+      "status": "pass",
+      "detail": "untaught: []"
+    },
+    {
+      "check": "assessment: every item recomputed by the engine",
+      "status": "pass",
+      "detail": "23 items"
+    },
+    {
+      "check": "public package does not contain video-only slide content or control codes",
+      "status": "pass",
+      "detail": "leaks: []"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "M11-ML-15: no lecture text for this segment (slide-only content)",
+    "M11-ML-19: no lecture text for this segment (slide-only content)",
+    "M11-ML-21: no lecture text for this segment (slide-only content)"
+  ],
+  "missing_content": [
+    {
+      "what": "lecture_pdf",
+      "impact": ""
+    },
+    {
+      "what": "slides_text",
+      "impact": ""
+    },
+    {
+      "what": "syllabus",
+      "impact": "sillabus bilan moslash (SOURCE ALIGNMENT 1-band) bajarilmadi"
+    },
+    {
+      "what": "textbook_original",
+      "impact": "original darslik paragraflari bilan solishtirish bajarilmadi"
+    },
+    {
+      "what": "video_full",
+      "impact": "transkripsiya, taymkodlar, kesish bajarilmadi"
+    }
+  ],
+  "limitations": [
+    "Videolar hali yuklanmagan: transkripsiya, slide→taymkod moslash va kesish bajarilmagan; taymkodlar null.",
+    "Mikrodars nazariyasi ma'ruzadan so'zma-so'z olingan; slaydlarda bor, ma'ruzada yo'q mazmun 'notes_for_reviewers' da ko'rsatilgan.",
+    "Avtomatik matematik tekshiruv formula/jadval/bit/qiymat turidagi kalitlarni qamraydi; matnli variantlar mazmuni pedagogik ekspertizada ko'rilishi kerak."
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "checks": 233,
+    "checks_failed": 0
+  }
+}

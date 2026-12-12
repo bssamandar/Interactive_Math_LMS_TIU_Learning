@@ -1,0 +1,917 @@
+{
+  "module": "M11",
+  "segments": [
+    {
+      "segment_id": "M11-SEG-01",
+      "lesson_id": "M11-ML-01",
+      "title": "Kirish: qoldiqlar hamma joyda",
+      "slides": [
+        "M11-S01",
+        "M11-S02",
+        "M11-S03",
+        "M11-S04"
+      ],
+      "lecture_refs": [
+        "M11-L-CH11",
+        "M11-L-11.1",
+        "M11-L-11.1.1"
+      ],
+      "concepts": [
+        "number_theory_intro"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-01",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-01-E1",
+        "M11-ML-01-E2",
+        "M11-ML-01-E3"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-02",
+      "lesson_id": "M11-ML-02",
+      "title": "Bo'linuvchanlik tushunchasi",
+      "slides": [
+        "M11-S05",
+        "M11-S06"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.2",
+        "M11-L-DEF-01",
+        "M11-L-EX-11.1-01"
+      ],
+      "concepts": [
+        "divides_def",
+        "divides_vs_fraction"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-02",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-02-E1",
+        "M11-ML-02-E2",
+        "M11-ML-02-E3"
+      ],
+      "components": [
+        "M11-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-03",
+      "lesson_id": "M11-ML-03",
+      "title": "n dan oshmaydigan karralilar soni",
+      "slides": [
+        "M11-S07"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.1-02",
+        "M11-L-FIG-11.1.1"
+      ],
+      "concepts": [
+        "count_multiples"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-03",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-03-E1",
+        "M11-ML-03-E2",
+        "M11-ML-03-E3"
+      ],
+      "components": [
+        "M11-IC-01"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-04",
+      "lesson_id": "M11-ML-04",
+      "title": "Bo'linuvchanlik xossalari",
+      "slides": [
+        "M11-S08"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.2"
+      ],
+      "concepts": [
+        "divisibility_props",
+        "linear_combination"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-04",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-04-E1",
+        "M11-ML-04-E2",
+        "M11-ML-04-E3",
+        "M11-ML-04-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-05",
+      "lesson_id": "M11-ML-05",
+      "title": "Bo'linish algoritmi",
+      "slides": [
+        "M11-S09",
+        "M11-S10"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.3",
+        "M11-L-DEF-02"
+      ],
+      "concepts": [
+        "division_algorithm",
+        "div_mod"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-05",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-05-E1",
+        "M11-ML-05-E2",
+        "M11-ML-05-E3"
+      ],
+      "components": [
+        "M11-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-06",
+      "lesson_id": "M11-ML-06",
+      "title": "Musbat va manfiy bo'linuvchi",
+      "slides": [
+        "M11-S11"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.1-03",
+        "M11-L-EX-11.1-04"
+      ],
+      "concepts": [
+        "negative_dividend"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-06",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-06-E1",
+        "M11-ML-06-E2",
+        "M11-ML-06-E3",
+        "M11-ML-06-E4"
+      ],
+      "components": [
+        "M11-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-07",
+      "lesson_id": "M11-ML-07",
+      "title": "Dasturlash tillarida % operatori",
+      "slides": [
+        "M11-S12"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.3"
+      ],
+      "concepts": [
+        "programming_mod"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-07",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-07-E1",
+        "M11-ML-07-E2",
+        "M11-ML-07-E3",
+        "M11-ML-07-E4"
+      ],
+      "components": [
+        "M11-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-08",
+      "lesson_id": "M11-ML-08",
+      "title": "div va mod ni hisoblash",
+      "slides": [
+        "M11-S13"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "divmod_procedure"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-08",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-08-E1",
+        "M11-ML-08-E2",
+        "M11-ML-08-E3",
+        "M11-ML-08-E4"
+      ],
+      "components": [
+        "M11-IC-02"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-09",
+      "lesson_id": "M11-ML-09",
+      "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish (faqat video)",
+      "slides": [
+        "M11-S14",
+        "M11-S15"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-09",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M11-SEG-10",
+      "lesson_id": "M11-ML-10",
+      "title": "Taqqoslama tushunchasi",
+      "slides": [
+        "M11-S16",
+        "M11-S17"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2",
+        "M11-L-11.2.1",
+        "M11-L-DEF-03"
+      ],
+      "concepts": [
+        "congruence_def",
+        "congruence_vs_mod"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-10",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-10-E1",
+        "M11-ML-10-E2",
+        "M11-ML-10-E3"
+      ],
+      "components": [
+        "M11-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-11",
+      "lesson_id": "M11-ML-11",
+      "title": "5-misol va Gauss",
+      "slides": [
+        "M11-S18"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-05"
+      ],
+      "concepts": [
+        "gauss"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-11",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-11-E1",
+        "M11-ML-11-E2",
+        "M11-ML-11-E3",
+        "M11-ML-11-E4"
+      ],
+      "components": [
+        "M11-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-12",
+      "lesson_id": "M11-ML-12",
+      "title": "Taqqoslamaning ekvivalent tavsifi va sinflar",
+      "slides": [
+        "M11-S19"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.1"
+      ],
+      "concepts": [
+        "congruence_k",
+        "congruence_classes"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-12",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-12-E1",
+        "M11-ML-12-E2",
+        "M11-ML-12-E3",
+        "M11-ML-12-E4"
+      ],
+      "components": [
+        "M11-IC-03"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-13",
+      "lesson_id": "M11-ML-13",
+      "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+      "slides": [
+        "M11-S20"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-06"
+      ],
+      "concepts": [
+        "congruence_arith",
+        "no_division"
+      ],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-13",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-13-E1",
+        "M11-ML-13-E2",
+        "M11-ML-13-E3",
+        "M11-ML-13-E4"
+      ],
+      "components": [],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-14",
+      "lesson_id": "M11-ML-14",
+      "title": "Katta sonlar bilan hisoblash",
+      "slides": [
+        "M11-S21"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-07"
+      ],
+      "concepts": [
+        "mod_reduction",
+        "power_cycles"
+      ],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-14",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-14-E1",
+        "M11-ML-14-E2",
+        "M11-ML-14-E3",
+        "M11-ML-14-E4"
+      ],
+      "components": [
+        "M11-IC-05"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-15",
+      "lesson_id": "M11-ML-15",
+      "title": "Keys: kalendar va soat",
+      "slides": [
+        "M11-S22"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "clock_calendar"
+      ],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-15",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-15-E1",
+        "M11-ML-15-E2",
+        "M11-ML-15-E3",
+        "M11-ML-15-E4"
+      ],
+      "components": [
+        "M11-IC-04"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-16",
+      "lesson_id": "M11-ML-16",
+      "title": "V-2. Taqqoslamalar (faqat video)",
+      "slides": [
+        "M11-S23",
+        "M11-S24"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M11-LO3",
+        "M11-LO4"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-16",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M11-SEG-17",
+      "lesson_id": "M11-ML-17",
+      "title": "m modul bo'yicha arifmetika",
+      "slides": [
+        "M11-S25",
+        "M11-S26"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.2",
+        "M11-L-EX-11.2-08"
+      ],
+      "concepts": [
+        "zm_ops"
+      ],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-17",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-17-E1",
+        "M11-ML-17-E2",
+        "M11-ML-17-E3",
+        "M11-ML-17-E4"
+      ],
+      "components": [
+        "M11-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-18",
+      "lesson_id": "M11-ML-18",
+      "title": "Z_m amallarining xossalari",
+      "slides": [
+        "M11-S27"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.2"
+      ],
+      "concepts": [
+        "zm_properties",
+        "zm_inverses",
+        "commutative_ring"
+      ],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-18",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-18-E1",
+        "M11-ML-18-E2",
+        "M11-ML-18-E3",
+        "M11-ML-18-E4"
+      ],
+      "components": [
+        "M11-IC-06"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-19",
+      "lesson_id": "M11-ML-19",
+      "title": "Keys: nazorat raqami",
+      "slides": [
+        "M11-S28"
+      ],
+      "lecture_refs": [],
+      "concepts": [
+        "check_digit"
+      ],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-19",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-19-E1",
+        "M11-ML-19-E2",
+        "M11-ML-19-E3",
+        "M11-ML-19-E4"
+      ],
+      "components": [
+        "M11-IC-07"
+      ],
+      "video_only": false
+    },
+    {
+      "segment_id": "M11-SEG-20",
+      "lesson_id": "M11-ML-20",
+      "title": "V-3. Z_m da arifmetika (faqat video)",
+      "slides": [
+        "M11-S29",
+        "M11-S30"
+      ],
+      "lecture_refs": [],
+      "concepts": [],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-20",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [],
+      "components": [],
+      "video_only": true
+    },
+    {
+      "segment_id": "M11-SEG-21",
+      "lesson_id": "M11-ML-21",
+      "title": "Xulosa va mustaqil ish",
+      "slides": [
+        "M11-S31",
+        "M11-S32",
+        "M11-S33",
+        "M11-S34"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.3"
+      ],
+      "concepts": [],
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2",
+        "M11-LO3",
+        "M11-LO4",
+        "M11-LO5"
+      ],
+      "examples": [],
+      "video": {
+        "video_id": "M11-VID-21",
+        "start": null,
+        "end": null,
+        "status": "pending_owner_upload"
+      },
+      "exercises": [
+        "M11-ML-21-E1",
+        "M11-ML-21-E2",
+        "M11-ML-21-E3",
+        "M11-ML-21-E4"
+      ],
+      "components": [
+        "M11-IC-02",
+        "M11-IC-05"
+      ],
+      "video_only": false
+    }
+  ],
+  "lecture_index": {
+    "sections": [
+      {
+        "id": "M11-L-11.1",
+        "label": "11.1-§",
+        "title": "Bo'linish va bo'linish algoritmi",
+        "level": 2
+      },
+      {
+        "id": "M11-L-11.1.1",
+        "label": "11.1.1",
+        "title": "Kirish",
+        "level": 3
+      },
+      {
+        "id": "M11-L-11.1.2",
+        "label": "11.1.2",
+        "title": "Bo'linish",
+        "level": 3
+      },
+      {
+        "id": "M11-L-11.1.3",
+        "label": "11.1.3",
+        "title": "Bo'linish algoritmi",
+        "level": 3
+      },
+      {
+        "id": "M11-L-11.2",
+        "label": "11.2-§",
+        "title": "Modulli arifmetika",
+        "level": 2
+      },
+      {
+        "id": "M11-L-11.2.1",
+        "label": "11.2.1",
+        "title": "Taqqoslamalar",
+        "level": 3
+      },
+      {
+        "id": "M11-L-11.2.2",
+        "label": "11.2.2",
+        "title": "$m$ modul bo'yicha arifmetika",
+        "level": 3
+      },
+      {
+        "id": "M11-L-11.2.3",
+        "label": "11.2.3",
+        "title": "Mashqlar",
+        "level": 3
+      }
+    ],
+    "definitions": [
+      {
+        "id": "M11-L-DEF-01",
+        "number": "1",
+        "section": "11.1",
+        "subsection": "11.1.2",
+        "text": "Agar $a$ va $b$ butun sonlar bo'lib, $a \\neq 0$ bo'lsa, u holda shunday $c$ butun son topilib, $b = ac$ (yoki teng kuchli ravishda $\\frac{b}{a}$ butun son) bo'lsa, $a$ soni $b$ ni bo'ladi deymiz. Agar $a$ soni $b$ ni bo'lsa, $a$ soni $b$ ning faktori yoki bo'luvchisi, $b$ esa $a$ ning karralisi deyiladi. $a \\mid b$ belgilash $a$ soni $b$ ni bo'lishini bildiradi. Agar $a$ soni $b$ ni bo'lmasa, $a \\nmid b$ deb yozamiz."
+      },
+      {
+        "id": "M11-L-DEF-02",
+        "number": "2",
+        "section": "11.1",
+        "subsection": "11.1.3",
+        "text": "Bo'linish algoritmida keltirilgan tenglikda, $d$ bo'luvchi, $a$ bo'linuvchi, $q$ bo'linma va $r$ qoldiq deb ataladi. Quyidagi belgilash bo'linma va qoldiqni ifodalash uchun ishlatiladi: $$q = a \\textbf{ div } d, \\quad r = a \\textbf{ mod } d$$"
+      },
+      {
+        "id": "M11-L-DEF-03",
+        "number": "3",
+        "section": "11.2",
+        "subsection": "11.2.1",
+        "text": "Agar $a$ va $b$ butun sonlar va $m$ musbat butun son bo'lsa, u holda agar $m$ soni $a - b$ ni bo'lsa, $a$ soni $b$ ga $m$ modul bo'yicha taqqoslanadi (yoki kongruent) deymiz. $a$ sonining $b$ ga $m$ modul bo'yicha taqqoslanishini ko'rsatish uchun $a \\equiv b \\pmod m$ belgilashidan foydalanamiz. Biz $a \\equiv b \\pmod m$ ni taqqoslama va $m$ ni uning moduli (ko'plikda modullar) deb ataymiz. Agar $a$ va $b$ lar $m$ modul bo'yicha taqqoslanmasa, $a \\not\\equiv b \\pmod m$ deb yozamiz."
+      }
+    ],
+    "examples": [
+      {
+        "id": "M11-L-EX-11.1-01",
+        "number": "1",
+        "section": "11.1",
+        "subsection": "11.1.2",
+        "text": "$3 \\mid 7$ va $3 \\mid 12$ o'rinli ekanligini aniqlang. Yechim: Biz $3 \\nmid 7$ ekanligini ko'ramiz, chunki $7/3$ butun son emas. Boshqa tomondan, $3 \\mid 12$, chunki $12/3 = 4$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.1-02",
+        "number": "2",
+        "section": "11.1",
+        "subsection": "11.1.2",
+        "text": "$n$ va $d$ musbat butun sonlar bo'lsin. $n$ dan oshmaydigan qancha musbat butun son $d$ ga bo'linadi? Yechim: $d$ ga bo'linadigan musbat butun sonlarning barchasi $dk$ ko'rinishida bo'ladi, bu yerda $k$ musbat butun son. Shuning uchun, $n$ dan oshmaydigan va $d$ ga bo'linadigan musbat butun sonlar soni $0 < dk \\le n$, ya'ni $0 < k \\le n/d$ shartni qanoatlantiruvchi $k$ butun sonlar soniga teng. Demak, $n$ dan oshmaydigan va $d$ ga bo'linadigan $\\lfloor n/d\\rfloor$ ta musbat butun son mavjud. Masalan, 100 dan oshmaydigan 7 ga karrali sonlar $\\lfloor 100/7\\rfloor=14$ ta. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.1-03",
+        "number": "3",
+        "section": "11.1",
+        "subsection": "11.1.3",
+        "text": "101 soni 11 ga bo'linganda bo'linma va qoldiq nimaga teng? Yechim: Bizda quyidagicha tenglik mavjud: $$101 = 11 \\cdot 9 + 2.$$ Shuning uchun, 101 sonini 11 ga bo'lgandagi bo'linma $9 = 101 \\textbf{ div } 11$ ga, qoldiq esa $2 = 101 \\textbf{ mod } 11$ ga teng. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.1-04",
+        "number": "4",
+        "section": "11.1",
+        "subsection": "11.1.3",
+        "text": "$-11$ soni 3 ga bo'linganda bo'linma va qoldiq nimaga teng? Yechim: Bizda quyidagicha tenglik mavjud: $$-11 = 3(-4) + 1.$$ Shuning uchun, $-11$ sonini 3 ga bo'lgandagi bo'linma $-4 = -11 \\textbf{ div } 3$ ga, qoldiq esa $1 = -11 \\textbf{ mod } 3$ ga teng. E'tibor bering, qoldiq manfiy bo'lishi mumkin emas. Natijada, $$-11 = 3(-3) - 2,$$ bo'lishiga qaramay, qoldiq $-2$ emas, chunki $r = -2$ qiymat $0 \\le r < 3$ shartni qanoatlantirmaydi. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.2-05",
+        "number": "5",
+        "section": "11.2",
+        "subsection": "11.2.1",
+        "text": "17 soni 5 ga 6 modul bo'yicha taqqoslanishi yoki taqqoslanmasligini va 24 hamda 14 sonlari 6 modul bo'yicha taqqoslanishi yoki taqqoslanmasligini aniqlang. Yechim: 6 soni $17 - 5 = 12$ ni bo'lganligi sababli, biz $17 \\equiv 5 \\pmod 6$ ekanligini ko'ramiz. Biroq, $24 - 14 = 10$ soni 6 ga bo'linmagani uchun, $24 \\not\\equiv 14 \\pmod 6$ ekanligini ko'ramiz. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.2-06",
+        "number": "6",
+        "section": "11.2",
+        "subsection": "11.2.1",
+        "text": "$7 \\equiv 2 \\pmod 5$ va $11 \\equiv 1 \\pmod 5$ bo'lganligi sababli, 5-teoremadan kelib chiqadiki, $$18 = 7 + 11 \\equiv 2 + 1 = 3 \\pmod 5$$ va $$77 = 7 \\cdot 11 \\equiv 2 \\cdot 1 = 2 \\pmod 5.$$ $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.2-07",
+        "number": "7",
+        "section": "11.2",
+        "subsection": "11.2.1",
+        "text": "$(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23$ ning qiymatini toping. Yechim: $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23$ ni hisoblash uchun dastlab biz $19^3 \\textbf{ mod } 31$ ni hisoblaymiz. $19^3 = 6859$ va $6859 = 221 \\cdot 31 + 8$ bo'lganligi sababli, bizda $19^3 \\textbf{ mod } 31 = 6859 \\textbf{ mod } 31 = 8$ hosil bo'ladi. Shunday qilib, $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23 = 8^4 \\textbf{ mod } 23$. Keyin, $8^4 = 4096$ ekanligiga e'tibor bering. $4096 = 178 \\cdot 23 + 2$ bo'lganligi sababli, bizda $4096 \\textbf{ mod } 23 = 2$ hosil bo'ladi. Demak, $(19^3 \\textbf{ mod } 31)^4 \\textbf{ mod } 23 = 2$. $\\blacktriangleleft$"
+      },
+      {
+        "id": "M11-L-EX-11.2-08",
+        "number": "8",
+        "section": "11.2",
+        "subsection": "11.2.2",
+        "text": "$7 +_{11} 9$ va $7 \\cdot_{11} 9$ ni topish uchun $\\mathbf{Z}_m$ da qo'shish va ko'paytirish ta'rifidan foydalaning. Yechim: 11 modul bo'yicha qo'shish ta'rifidan foydalanib, quyidagini topamiz: $$7 +_{11} 9 = (7 + 9) \\textbf{ mod } 11 = 16 \\textbf{ mod } 11 = 5,$$ va $$7 \\cdot_{11} 9 = (7 \\cdot 9) \\textbf{ mod } 11 = 63 \\textbf{ mod } 11 = 8.$$ Demak, $7 +_{11} 9 = 5$ va $7 \\cdot_{11} 9 = 8$. $\\blacktriangleleft$"
+      }
+    ],
+    "tables": [],
+    "figures": [
+      {
+        "id": "M11-L-FIG-11.1.1",
+        "number": "11.1.1",
+        "caption": "Musbat $d$ butun soniga bo'linadigan butun sonlar.",
+        "illustration": "illustrations/M11-L-FIG-11.1.1.svg"
+      }
+    ],
+    "margin_links": [],
+    "exercises": [],
+    "images_missing": [
+      "1.png"
+    ]
+  },
+  "slide_lecture_links": [],
+  "unmapped_lecture_blocks": [],
+  "slide_only_content": [
+    {
+      "segment": "M11-SEG-01",
+      "note": "S03 (reja) va S04 (soat, hafta, nazorat raqamlari, xesh-jadval misollari) — slayd asosida. S02 (video dars tuzilishi) — faqat videoda."
+    },
+    {
+      "segment": "M11-SEG-02",
+      "note": "S06 dagi qo'shimcha misollar ($-5 \\mid 35$, $7 \\mid 0$, $1 \\mid b$) va „$a \\mid b$ — mulohaza, $a/b$ — son” izohi slayd asosida."
+    },
+    {
+      "segment": "M11-SEG-03",
+      "note": "Ma'ruzadagi 11.1.1-rasm chizmasi hali SVG ko'rinishida yo'q; uning o'rniga M11-IC-01 sonlar o'qini chizadi."
+    },
+    {
+      "segment": "M11-SEG-04",
+      "note": "S08 dagi $7 \\mid (3 \\cdot 21 - 2 \\cdot 35)$ misoli slayd asosida."
+    },
+    {
+      "segment": "M11-SEG-07",
+      "note": "S12 dagi tillar jadvali (Python, C/C++/Java, JavaScript) va `((a % d) + d) % d` tuzatishi slayd asosida."
+    },
+    {
+      "segment": "M11-SEG-08",
+      "note": "S13 dagi divmod psevdokodi, uning $O(q)$ bahosi va to'ldiriladigan jadval — slayd asosida (ma'ruzada yo'q)."
+    },
+    {
+      "segment": "M11-SEG-11",
+      "note": "Gauss biografiyasi ma'ruzadan (11.2.1); slayddagi portret fayli yo'q (M11-GAP-01)."
+    },
+    {
+      "segment": "M11-SEG-12",
+      "note": "S19 dagi $m = 4$ uchun to'rtta sinf jadvali slayd asosida (M11-IC-03 da ham bor)."
+    },
+    {
+      "segment": "M11-SEG-13",
+      "note": "S20 dagi $14 \\equiv 8 \\pmod 6$ ⇒ $7 \\not\\equiv 4$ ogohlantirishi slayd asosida; ma'ruzadagi „Diqqat” izohi ham shu haqda."
+    },
+    {
+      "segment": "M11-SEG-14",
+      "note": "S21 dagi $3^{100} \\textbf{ mod } 7$ misoli (daraja qoldiqlarining davri 6) slayd asosida."
+    },
+    {
+      "segment": "M11-SEG-15",
+      "note": "S22 dagi kalendar (chorshanba + 2026 kun) va soat (8:00 + 145 soat) keyslari slayd asosida; ma'ruzaning 11.2.1 kirish qismi (50 soat misoli) va 15, 16, 55-mashqlar shu mavzuda."
+    },
+    {
+      "segment": "M11-SEG-17",
+      "note": "S26 dagi $\\mathbf Z_5$ ko'paytirish jadvali slayd asosida (M11-IC-06 da ham bor)."
+    },
+    {
+      "segment": "M11-SEG-18",
+      "note": "S27 dagi $\\mathbf Z_6$ misollari ($2 \\cdot_6 x = 1$ yechimsiz, $2 \\cdot_6 3 = 0$) slayd asosida. Ma'ruzadagi „36-mashqda” havolasi mashqlar raqamlariga mos emas (M11-CONS-01)."
+    },
+    {
+      "segment": "M11-SEG-19",
+      "note": "S28 dagi ISBN-10 keysi (0-07-288008-?) slayd asosida; ma'ruzada nazorat raqamlari faqat tatbiq sifatida tilga olinadi (11.1.1)."
+    },
+    {
+      "segment": "M11-SEG-21",
+      "note": "S32 (xulosa) va S33 (mustaqil ish) — slayd asosida. S34 (o'qituvchi uchun javoblar) — faqat videoda. Ma'ruzaning 11.2.3 mashqlari — mustaqil ish uchun."
+    }
+  ]
+}

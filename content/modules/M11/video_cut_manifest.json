@@ -1,0 +1,625 @@
+{
+  "module": "M11",
+  "original_video": {
+    "id": "M11-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M11-SEG-01",
+      "video_id": "M11-VID-01",
+      "title": "Kirish: qoldiqlar hamma joyda",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S01",
+        "M11-S02",
+        "M11-S03",
+        "M11-S04"
+      ],
+      "lecture_refs": [
+        "M11-L-CH11",
+        "M11-L-11.1",
+        "M11-L-11.1.1"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-01.vtt",
+      "exercise_ids": [
+        "M11-ML-01-E1",
+        "M11-ML-01-E2",
+        "M11-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-02",
+      "video_id": "M11-VID-02",
+      "title": "Bo'linuvchanlik tushunchasi",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S05",
+        "M11-S06"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.2",
+        "M11-L-DEF-01",
+        "M11-L-EX-11.1-01"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-02.vtt",
+      "exercise_ids": [
+        "M11-ML-02-E1",
+        "M11-ML-02-E2",
+        "M11-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-03",
+      "video_id": "M11-VID-03",
+      "title": "n dan oshmaydigan karralilar soni",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S07"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.1-02",
+        "M11-L-FIG-11.1.1"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-03.vtt",
+      "exercise_ids": [
+        "M11-ML-03-E1",
+        "M11-ML-03-E2",
+        "M11-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-04",
+      "video_id": "M11-VID-04",
+      "title": "Bo'linuvchanlik xossalari",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S08"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.2"
+      ],
+      "learning_outcomes": [
+        "M11-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-04.vtt",
+      "exercise_ids": [
+        "M11-ML-04-E1",
+        "M11-ML-04-E2",
+        "M11-ML-04-E3",
+        "M11-ML-04-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-05",
+      "video_id": "M11-VID-05",
+      "title": "Bo'linish algoritmi",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S09",
+        "M11-S10"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.3",
+        "M11-L-DEF-02"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-05.vtt",
+      "exercise_ids": [
+        "M11-ML-05-E1",
+        "M11-ML-05-E2",
+        "M11-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-06",
+      "video_id": "M11-VID-06",
+      "title": "Musbat va manfiy bo'linuvchi",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S11"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.1-03",
+        "M11-L-EX-11.1-04"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-06.vtt",
+      "exercise_ids": [
+        "M11-ML-06-E1",
+        "M11-ML-06-E2",
+        "M11-ML-06-E3",
+        "M11-ML-06-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-07",
+      "video_id": "M11-VID-07",
+      "title": "Dasturlash tillarida % operatori",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S12"
+      ],
+      "lecture_refs": [
+        "M11-L-11.1.3"
+      ],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-07.vtt",
+      "exercise_ids": [
+        "M11-ML-07-E1",
+        "M11-ML-07-E2",
+        "M11-ML-07-E3",
+        "M11-ML-07-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-08",
+      "video_id": "M11-VID-08",
+      "title": "div va mod ni hisoblash",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S13"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-08.vtt",
+      "exercise_ids": [
+        "M11-ML-08-E1",
+        "M11-ML-08-E2",
+        "M11-ML-08-E3",
+        "M11-ML-08-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-09",
+      "video_id": "M11-VID-09",
+      "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish (faqat video)",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S14",
+        "M11-S15"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-09.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M11-SEG-10",
+      "video_id": "M11-VID-10",
+      "title": "Taqqoslama tushunchasi",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S16",
+        "M11-S17"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2",
+        "M11-L-11.2.1",
+        "M11-L-DEF-03"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-10.vtt",
+      "exercise_ids": [
+        "M11-ML-10-E1",
+        "M11-ML-10-E2",
+        "M11-ML-10-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-11",
+      "video_id": "M11-VID-11",
+      "title": "5-misol va Gauss",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S18"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-05"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-11.vtt",
+      "exercise_ids": [
+        "M11-ML-11-E1",
+        "M11-ML-11-E2",
+        "M11-ML-11-E3",
+        "M11-ML-11-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-12",
+      "video_id": "M11-VID-12",
+      "title": "Taqqoslamaning ekvivalent tavsifi va sinflar",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S19"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.1"
+      ],
+      "learning_outcomes": [
+        "M11-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-12.vtt",
+      "exercise_ids": [
+        "M11-ML-12-E1",
+        "M11-ML-12-E2",
+        "M11-ML-12-E3",
+        "M11-ML-12-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-13",
+      "video_id": "M11-VID-13",
+      "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S20"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-06"
+      ],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-13.vtt",
+      "exercise_ids": [
+        "M11-ML-13-E1",
+        "M11-ML-13-E2",
+        "M11-ML-13-E3",
+        "M11-ML-13-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-14",
+      "video_id": "M11-VID-14",
+      "title": "Katta sonlar bilan hisoblash",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S21"
+      ],
+      "lecture_refs": [
+        "M11-L-EX-11.2-07"
+      ],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-14.vtt",
+      "exercise_ids": [
+        "M11-ML-14-E1",
+        "M11-ML-14-E2",
+        "M11-ML-14-E3",
+        "M11-ML-14-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-15",
+      "video_id": "M11-VID-15",
+      "title": "Keys: kalendar va soat",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S22"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-15.vtt",
+      "exercise_ids": [
+        "M11-ML-15-E1",
+        "M11-ML-15-E2",
+        "M11-ML-15-E3",
+        "M11-ML-15-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-16",
+      "video_id": "M11-VID-16",
+      "title": "V-2. Taqqoslamalar (faqat video)",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S23",
+        "M11-S24"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO3",
+        "M11-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-16.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M11-SEG-17",
+      "video_id": "M11-VID-17",
+      "title": "m modul bo'yicha arifmetika",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S25",
+        "M11-S26"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.2",
+        "M11-L-EX-11.2-08"
+      ],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-17.vtt",
+      "exercise_ids": [
+        "M11-ML-17-E1",
+        "M11-ML-17-E2",
+        "M11-ML-17-E3",
+        "M11-ML-17-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-18",
+      "video_id": "M11-VID-18",
+      "title": "Z_m amallarining xossalari",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S27"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.2"
+      ],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-18.vtt",
+      "exercise_ids": [
+        "M11-ML-18-E1",
+        "M11-ML-18-E2",
+        "M11-ML-18-E3",
+        "M11-ML-18-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-19",
+      "video_id": "M11-VID-19",
+      "title": "Keys: nazorat raqami",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S28"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-19.vtt",
+      "exercise_ids": [
+        "M11-ML-19-E1",
+        "M11-ML-19-E2",
+        "M11-ML-19-E3",
+        "M11-ML-19-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M11-SEG-20",
+      "video_id": "M11-VID-20",
+      "title": "V-3. Z_m da arifmetika (faqat video)",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S29",
+        "M11-S30"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M11-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-20.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M11-SEG-21",
+      "video_id": "M11-VID-21",
+      "title": "Xulosa va mustaqil ish",
+      "source_video": "M11-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M11-S31",
+        "M11-S32",
+        "M11-S33",
+        "M11-S34"
+      ],
+      "lecture_refs": [
+        "M11-L-11.2.3"
+      ],
+      "learning_outcomes": [
+        "M11-LO1",
+        "M11-LO2",
+        "M11-LO3",
+        "M11-LO4",
+        "M11-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M11-VID-21.vtt",
+      "exercise_ids": [
+        "M11-ML-21-E1",
+        "M11-ML-21-E2",
+        "M11-ML-21-E3",
+        "M11-ML-21-E4"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "M11-IC-02",
+  "type": "divmod-lab",
+  "title": "Bo'linish algoritmi: a = dq + r",
+  "purpose": "a va d ni kiriting: sonlar o'qida d ning karralilari ko'k, a esa yashil. q·d — a dan oshmaydigan eng katta karrali, r — undan a gacha masofa (0 ≤ r < d). Jadval matematik mod ni C/Java dagi % bilan solishtiradi.",
+  "config": {
+    "a": 101,
+    "d": 11,
+    "presets": [
+      {
+        "label": "3-misol: 101 va 11",
+        "a": 101,
+        "d": 11,
+        "expect": {
+          "q": 9,
+          "r": 2,
+          "trunc_r": 2
+        }
+      },
+      {
+        "label": "4-misol: −11 va 3",
+        "a": -11,
+        "d": 3,
+        "expect": {
+          "q": -4,
+          "r": 1,
+          "trunc_r": -2
+        }
+      },
+      {
+        "label": "S12: −17 va 5",
+        "a": -17,
+        "d": 5,
+        "expect": {
+          "q": -4,
+          "r": 3,
+          "trunc_r": -2
+        }
+      },
+      {
+        "label": "S13: −123 va 19",
+        "a": -123,
+        "d": 19,
+        "expect": {
+          "q": -7,
+          "r": 10
+        }
+      },
+      {
+        "label": "S13: 777 va 21",
+        "a": 777,
+        "d": 21,
+        "expect": {
+          "q": 37,
+          "r": 0
+        }
+      },
+      {
+        "label": "13-mashq: −1 va 3",
+        "a": -1,
+        "d": 3,
+        "expect": {
+          "q": -1,
+          "r": 2
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M11-S10",
+    "M11-S11",
+    "M11-S12",
+    "M11-S13",
+    "M11-L-EX-11.1-03",
+    "M11-L-EX-11.1-04"
+  ]
+}

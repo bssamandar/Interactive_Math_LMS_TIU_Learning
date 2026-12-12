@@ -1,0 +1,1230 @@
+{
+  "module": "M11",
+  "source": "11-mavzu_Taqdimot_Bolinish_va_modulli_arifmetika.tex",
+  "numbering": "video build (\\videotrue); student_frame = \\videofalse build",
+  "video_pages": 69,
+  "student_pages": 46,
+  "rendered_deck_pages": 69,
+  "frames": [
+    {
+      "kind": "frame",
+      "title": "",
+      "options": "plain",
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "tiu_logo.jpg[height=1.3cm, keepaspectratio]tiu_logo.jpg\n[0.6em]\nAniq fanlar va raqamli texnologiyalar kafedrasi\n[0.2em]\n0.752pt\n[3mm]\nDISKRET TUZILMALAR VA SONLAR NAZARIYASI\n[2mm]\n11-Mavzu: Bo'linish\n[1mm]\nva modulli arifmetika\n[5mm]\nDSc, dotsent Babayev Samandar Samiyevich\n[3mm]\n0.752pt\n[2mm]\nToshkent — 2026-yil",
+      "video_frame": 1,
+      "student_frame": 1,
+      "id": "M11-S01",
+      "segment_id": "M11-SEG-01",
+      "image": "presentations/slides/M11-S01.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Video dars qanday tashkil etilgan?",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 2,
+      "student_frame": null,
+      "id": "M11-S02",
+      "segment_id": "M11-SEG-01",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "Reja",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA — OLDINGI MAVZU",
+          "label": "— OLDINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Algoritmlar va ularning murakkabligi.\n[1mm]\nBugun: algoritmlarning eng ko'p ishlatiladigan „g'ishtchasi” — qoldiqli bo'lish. Har bir xesh-jadval, tasodifiy son generatori va shifrlash undan boshlanadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Sonlar nazariyasi nima va u nega kerak?\n• Bo'linuvchanlik: $a\\mid b$ va uning xossalari\n• Bo'linish algoritmi: $\\mathbf{div}$ va $\\mathbf{mod}$\n• Taqqoslamalar: $a\\equiv b \\pmod m$\n• Qoldiqlar bilan arifmetika\n• $\\mathbf{Z}_m$ to'plamida arifmetika\nAlgoritmlar va ularning murakkabligi.\n[1mm]\nBugun: algoritmlarning eng ko'p ishlatiladigan „g'ishtchasi” — qoldiqli bo'lish. Har bir xesh-jadval, tasodifiy son generatori va shifrlash undan boshlanadi.",
+      "video_frame": 3,
+      "student_frame": 2,
+      "id": "M11-S03",
+      "segment_id": "M11-SEG-01",
+      "image": "presentations/slides/M11-S03.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Qoldiqlar hamma joyda",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": null,
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAYOTDA",
+          "label": "— HAYOTDA",
+          "appears_at_step": 1,
+          "text": "• soat: 23:00 dan 5 soat keyin — 4:00, ya'ni $28 \\md 24$;\n• hafta: bugundan 100 kun keyin — $100 \\md 7 = 2$ kun keyingi kun;\n• bank kartasi, ISBN, pasport raqamlaridagi nazorat raqamlari;\n• xesh-jadval: kalit $k$ — $k \\md m$ katakka."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 2,
+          "text": "„Soat arifmetikasi” — sonlarni ma'lum songa bo'lgandagi qoldiq bo'yicha qo'shish va ko'paytirish. Bugun uni qat'iy matematik tilda quramiz."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• soat: 23:00 dan 5 soat keyin — 4:00, ya'ni $28 \\md 24$;\n• hafta: bugundan 100 kun keyin — $100 \\md 7 = 2$ kun keyingi kun;\n• bank kartasi, ISBN, pasport raqamlaridagi nazorat raqamlari;\n• xesh-jadval: kalit $k$ — $k \\md m$ katakka.\n[rasm]\n„Soat arifmetikasi” — sonlarni ma'lum songa bo'lgandagi qoldiq bo'yicha qo'shish va ko'paytirish. Bugun uni qat'iy matematik tilda quramiz.",
+      "video_frame": 4,
+      "student_frame": 3,
+      "id": "M11-S04",
+      "segment_id": "M11-SEG-01",
+      "image": "presentations/slides/M11-S04.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "1-QISM. Bo'linuvchanlik",
+      "video_frame": 5,
+      "student_frame": 4,
+      "video_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bo'linuvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "1-QISM\nBo'linuvchanlik",
+      "id": "M11-S05",
+      "segment_id": "M11-SEG-02",
+      "image": "presentations/slides/M11-S05.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bo'linuvchanlik tushunchasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bo'linuvchanlik"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — 1-TA'RIF",
+          "label": "— 1-TA'RIF",
+          "appears_at_step": 1,
+          "text": "$a\\neq 0$ va $b$ butun sonlar bo'lsin. Agar $b = ac$ bo'ladigan $c$ butun son mavjud bo'lsa, $a$ soni $b$ ni bo'ladi deyiladi va $a\\mid b$ kabi yoziladi. Bunda $a$ — $b$ ning bo'luvchisi (faktori), $b$ — $a$ ga karrali. Aks holda $a\\nmid b$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 1-MISOL",
+          "label": "— 1-MISOL",
+          "appears_at_step": 1,
+          "text": "$3\\mid 12$, chunki $12=3\\cdot 4$.\n$3\\nmid 7$, chunki $7/3$ butun emas.\n$-5\\mid 35$, \\ $7\\mid 0$, \\ $1\\mid b$ (har qanday $b$)."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — CHALKASHTIRMANG",
+          "label": "— CHALKASHTIRMANG",
+          "appears_at_step": 1,
+          "text": "$a\\mid b$ — bu mulohaza (rost yoki yolg'on), $a/b$ — bu son.\n$3\\mid 12$ rost, $12\\mid 3$ yolg'on; $\\ 12/3=4$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a\\neq 0$ va $b$ butun sonlar bo'lsin. Agar $b = ac$ bo'ladigan $c$ butun son mavjud bo'lsa, $a$ soni $b$ ni bo'ladi deyiladi va $a\\mid b$ kabi yoziladi. Bunda $a$ — $b$ ning bo'luvchisi (faktori), $b$ — $a$ ga karrali. Aks holda $a\\nmid b$.\n$3\\mid 12$, chunki $12=3\\cdot 4$.\n$3\\nmid 7$, chunki $7/3$ butun emas.\n$-5\\mid 35$, \\ $7\\mid 0$, \\ $1\\mid b$ (har qanday $b$).\n$a\\mid b$ — bu mulohaza (rost yoki yolg'on), $a/b$ — bu son.\n$3\\mid 12$ rost, $12\\mid 3$ yolg'on; $\\ 12/3=4$.",
+      "video_frame": 6,
+      "student_frame": 5,
+      "id": "M11-S06",
+      "segment_id": "M11-SEG-02",
+      "image": "presentations/slides/M11-S06.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$n$ dan oshmaydigan karralilar soni",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bo'linuvchanlik"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 2-MISOL",
+          "label": "— 2-MISOL",
+          "appears_at_step": 1,
+          "text": "$n$ va $d$ musbat butun sonlar. $n$ dan oshmaydigan nechta musbat butun son $d$ ga bo'linadi?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bunday sonlar $dk$ ko'rinishida: $0<dk\\le n \\iff 0<k\\le n/d$. Demak, ularning soni\n\\[\nn/d.\n\\]\nMasalan, 100 dan oshmaydigan 7 ga karralilar: $\\lfloor 100/7\\rfloor=14$ ta ($7,14,\\dots,98$)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$n$ va $d$ musbat butun sonlar. $n$ dan oshmaydigan nechta musbat butun son $d$ ga bo'linadi?\n[rasm]\nBunday sonlar $dk$ ko'rinishida: $0<dk\\le n \\iff 0<k\\le n/d$. Demak, ularning soni\n\\[\nn/d.\n\\]\nMasalan, 100 dan oshmaydigan 7 ga karralilar: $\\lfloor 100/7\\rfloor=14$ ta ($7,14,\\dots,98$).",
+      "video_frame": 7,
+      "student_frame": 6,
+      "id": "M11-S07",
+      "segment_id": "M11-SEG-03",
+      "image": "presentations/slides/M11-S07.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bo'linuvchanlik xossalari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 1,
+        "title": "Bo'linuvchanlik"
+      },
+      "overlays": 3,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-TEOREMA",
+          "label": "— 1-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$a\\neq 0$, $b$, $c$ butun sonlar bo'lsin. U holda\n• $a\\mid b$ va $a\\mid c$ bo'lsa, $a\\mid (b+c)$;\n• $a\\mid b$ bo'lsa, ixtiyoriy $c$ uchun $a\\mid bc$;\n• $a\\mid b$ va $b\\mid c$ bo'lsa, $a\\mid c$ \\ (tranzitivlik)."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM — (i) NING ISBOTI",
+          "label": "— (i) NING ISBOTI",
+          "appears_at_step": 1,
+          "text": "$b=as$, $c=at$ bo'lsin ($s,t\\in\\mathbf Z$). U holda\n\\[\nb+c = as+at = a(s+t_ Z),\n\\]\nya'ni $a\\mid(b+c)$. $\\square$"
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 1-XULOSA",
+          "label": "— 1-XULOSA",
+          "appears_at_step": 1,
+          "text": "$a\\mid b$ va $a\\mid c$ bo'lsa, ixtiyoriy $m,n\\in\\mathbf Z$ uchun\n\\[\na (mb+nc).\n\\]"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$7\\mid 21$, $7\\mid 35$ $\\Rightarrow$ $7\\mid(3\\cdot21-2\\cdot35)=-7$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a\\neq 0$, $b$, $c$ butun sonlar bo'lsin. U holda\n• $a\\mid b$ va $a\\mid c$ bo'lsa, $a\\mid (b+c)$;\n• $a\\mid b$ bo'lsa, ixtiyoriy $c$ uchun $a\\mid bc$;\n• $a\\mid b$ va $b\\mid c$ bo'lsa, $a\\mid c$ \\ (tranzitivlik).\n$b=as$, $c=at$ bo'lsin ($s,t\\in\\mathbf Z$). U holda\n\\[\nb+c = as+at = a(s+t_ Z),\n\\]\nya'ni $a\\mid(b+c)$. $\\square$\n$a\\mid b$ va $a\\mid c$ bo'lsa, ixtiyoriy $m,n\\in\\mathbf Z$ uchun\n\\[\na (mb+nc).\n\\]\n$7\\mid 21$, $7\\mid 35$ $\\Rightarrow$ $7\\mid(3\\cdot21-2\\cdot35)=-7$.",
+      "video_frame": 8,
+      "student_frame": 7,
+      "id": "M11-S08",
+      "segment_id": "M11-SEG-04",
+      "image": "presentations/slides/M11-S08.png"
+    },
+    {
+      "kind": "section_divider",
+      "title": "2-QISM. Bo'linish algoritmi",
+      "video_frame": 9,
+      "student_frame": 8,
+      "video_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "2-QISM\nBo'linish algoritmi",
+      "id": "M11-S09",
+      "segment_id": "M11-SEG-05",
+      "image": "presentations/slides/M11-S09.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Bo'linish algoritmi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 2-TEOREMA (BO'LINISH ALGORITMI)",
+          "label": "— 2-TEOREMA (BO'LINISH ALGORITMI)",
+          "appears_at_step": 1,
+          "text": "$a$ butun son, $d$ musbat butun son bo'lsin. Shunday yagona $q$ va $r$ butun sonlar mavjudki,\n\\[\na = dq + r, 0 r< d.\n\\]"
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — 2-TA'RIF",
+          "label": "— 2-TA'RIF",
+          "appears_at_step": 1,
+          "text": "$d$ — bo'luvchi, $a$ — bo'linuvchi, $q$ — bo'linma, $r$ — qoldiq:\n\\[\nq = a d = a/d, r = a d = a - d a/d .\n\\]"
+        },
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Asosiy shart — $\\mathbf{0\\le r<d}$. Qoldiq hech qachon manfiy bo'lmaydi, hatto $a<0$ bo'lsa ham. Isbot: $q=\\lfloor a/d\\rfloor$ olinadi; yagonalik — ikki ifodani ayirish orqali."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a$ butun son, $d$ musbat butun son bo'lsin. Shunday yagona $q$ va $r$ butun sonlar mavjudki,\n\\[\na = dq + r, 0 r< d.\n\\]\n$d$ — bo'luvchi, $a$ — bo'linuvchi, $q$ — bo'linma, $r$ — qoldiq:\n\\[\nq = a d = a/d, r = a d = a - d a/d .\n\\]\nAsosiy shart — $\\mathbf{0\\le r<d}$. Qoldiq hech qachon manfiy bo'lmaydi, hatto $a<0$ bo'lsa ham. Isbot: $q=\\lfloor a/d\\rfloor$ olinadi; yagonalik — ikki ifodani ayirish orqali.",
+      "video_frame": 10,
+      "student_frame": 9,
+      "id": "M11-S10",
+      "segment_id": "M11-SEG-05",
+      "image": "presentations/slides/M11-S10.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Musbat va manfiy bo'linuvchi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 5,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 3-MISOL",
+          "label": "— 3-MISOL",
+          "appears_at_step": 1,
+          "text": "101 ni 11 ga bo'lgandagi bo'linma va qoldiq?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$101 = 11\\cdot 9 + 2$, \\ $0\\le2<11$.\n[1mm]\n$101\\dv 11=\\hl{9}$, $101\\md 11=\\hl{2}$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 4-MISOL",
+          "label": "— 4-MISOL",
+          "appears_at_step": 1,
+          "text": "$-11$ ni 3 ga bo'lgandagi bo'linma va qoldiq?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$-11 = 3\\cdot(-4) + 1$, \\ $0\\le1<3$.\n[1mm]\n$-11\\dv 3=\\hl{-4}$, $-11\\md 3=\\hl{1}$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — TIPIK XATO",
+          "label": "— TIPIK XATO",
+          "appears_at_step": 1,
+          "text": "$-11 = 3\\cdot(-3) - 2$ deb, qoldiqni $-2$ deyish noto'g'ri: $r=-2$ shartni ($0\\le r$) buzadi. To'g'ri yo'l: bo'linmani pastga yaxlitlash, $\\lfloor -11/3\\rfloor=\\lfloor -3{,}67\\rfloor = -4$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "101 ni 11 ga bo'lgandagi bo'linma va qoldiq?\n$101 = 11\\cdot 9 + 2$, \\ $0\\le2<11$.\n[1mm]\n$101\\dv 11=\\hl{9}$, $101\\md 11=\\hl{2}$.\n$-11$ ni 3 ga bo'lgandagi bo'linma va qoldiq?\n$-11 = 3\\cdot(-4) + 1$, \\ $0\\le1<3$.\n[1mm]\n$-11\\dv 3=\\hl{-4}$, $-11\\md 3=\\hl{1}$.\n$-11 = 3\\cdot(-3) - 2$ deb, qoldiqni $-2$ deyish noto'g'ri: $r=-2$ shartni ($0\\le r$) buzadi. To'g'ri yo'l: bo'linmani pastga yaxlitlash, $\\lfloor -11/3\\rfloor=\\lfloor -3{,}67\\rfloor = -4$.",
+      "video_frame": 11,
+      "student_frame": 10,
+      "id": "M11-S11",
+      "segment_id": "M11-SEG-06",
+      "image": "presentations/slides/M11-S11.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Dasturlash tillarida \\% operatori",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — QIZIQARLI FAKT",
+          "label": "— QIZIQARLI FAKT",
+          "appears_at_step": 1,
+          "text": "Matematikada $-17\\md 5 = 3$, chunki $-17 = 5\\cdot(-4)+3$.\nTil | -17 \\% 5\nPython | 3\nC, C++, Java | -2\nJavaScript | -2"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — AMALIY MASLAHAT",
+          "label": "— AMALIY MASLAHAT",
+          "appears_at_step": 1,
+          "text": "C/C++/Java da \\% bo'linmani nolga qarab yaxlitlaydi, shuning uchun qoldiq manfiy chiqishi mumkin. Matematik $\\mathbf{mod}$ kerak bo'lsa:\nr = ((a \\% d) + d) \\% d;"
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Xesh-jadvalda manfiy indeks — dastur qulashining klassik sababi!"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Matematikada $-17\\md 5 = 3$, chunki $-17 = 5\\cdot(-4)+3$.\nTil | -17 \\% 5\nPython | 3\nC, C++, Java | -2\nJavaScript | -2\nC/C++/Java da \\% bo'linmani nolga qarab yaxlitlaydi, shuning uchun qoldiq manfiy chiqishi mumkin. Matematik $\\mathbf{mod}$ kerak bo'lsa:\nr = ((a \\% d) + d) \\% d;\nXesh-jadvalda manfiy indeks — dastur qulashining klassik sababi!",
+      "video_frame": 12,
+      "student_frame": 11,
+      "id": "M11-S12",
+      "segment_id": "M11-SEG-07",
+      "image": "presentations/slides/M11-S12.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$\\mathbf{div}$ va $\\mathbf{mod}$ ni hisoblash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "eslatma",
+          "heading": "ESLATMA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bu sodda variant $O(q)$ qadam talab qiladi. Ustun bilan bo'lish (maktab usuli) — $O(\\log^2 a)$."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — MASHQ",
+          "label": "— MASHQ",
+          "appears_at_step": 1,
+          "text": "Jadvalni to'ldiring:\n$a$ | $d$ | $a\\dv d$ | $a\\md d$\n44 | 8 | 5 | 4\n777 | 21 | 37 | 0\n$-123$ | 19 | $-7$ | 10\n$-1$ | 23 | $-1$ | 22\n0 | 19 | 0 | 0"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "procedure divmod($a$: butun, $d$: musbat)\n$q:=0$; \\ $r:=a$\nwhile $r\\ge d$\n$r:=r-d$; \\ $q:=q+1$\nreturn $(q,r)$\nBu sodda variant $O(q)$ qadam talab qiladi. Ustun bilan bo'lish (maktab usuli) — $O(\\log^2 a)$.\nJadvalni to'ldiring:\n$a$ | $d$ | $a\\dv d$ | $a\\md d$\n44 | 8 | 5 | 4\n777 | 21 | 37 | 0\n$-123$ | 19 | $-7$ | 10\n$-1$ | 23 | $-1$ | 22\n0 | 19 | 0 | 0",
+      "video_frame": 13,
+      "student_frame": 12,
+      "id": "M11-S13",
+      "segment_id": "M11-SEG-08",
+      "image": "presentations/slides/M11-S13.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-1. Bo'linuvchanlik va qoldiqli bo'lish",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 14,
+      "student_frame": null,
+      "id": "M11-S14",
+      "segment_id": "M11-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-1 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 2,
+        "title": "Bo'linish algoritmi"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 15,
+      "student_frame": null,
+      "id": "M11-S15",
+      "segment_id": "M11-SEG-09",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "3-QISM. Taqqoslamalar",
+      "video_frame": 16,
+      "student_frame": 13,
+      "video_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "3-QISM\nTaqqoslamalar",
+      "id": "M11-S16",
+      "segment_id": "M11-SEG-10",
+      "image": "presentations/slides/M11-S16.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Taqqoslama tushunchasi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — 3-TA'RIF",
+          "label": "— 3-TA'RIF",
+          "appears_at_step": 1,
+          "text": "$a$, $b$ butun sonlar, $m$ musbat butun son bo'lsin. Agar $m\\mid(a-b)$ bo'lsa, $a$ soni $b$ ga $m$ modul bo'yicha taqqoslanadi deyiladi va\n\\[\na b m\n\\]\nkabi yoziladi. $m$ — modul. Aks holda $a\\not\\equiv b\\pmod m$."
+        },
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 3-TEOREMA",
+          "label": "— 3-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$a\\equiv b \\pmod m \\iff a\\md m = b\\md m$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — FARQ",
+          "label": "— FARQ",
+          "appears_at_step": 1,
+          "text": "$a\\equiv b\\pmod m$ — munosabat;\n$a\\md m=b$ — funksiya qiymati."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a$, $b$ butun sonlar, $m$ musbat butun son bo'lsin. Agar $m\\mid(a-b)$ bo'lsa, $a$ soni $b$ ga $m$ modul bo'yicha taqqoslanadi deyiladi va\n\\[\na b m\n\\]\nkabi yoziladi. $m$ — modul. Aks holda $a\\not\\equiv b\\pmod m$.\n$a\\equiv b \\pmod m \\iff a\\md m = b\\md m$.\n$a\\equiv b\\pmod m$ — munosabat;\n$a\\md m=b$ — funksiya qiymati.",
+      "video_frame": 17,
+      "student_frame": 14,
+      "id": "M11-S17",
+      "segment_id": "M11-SEG-10",
+      "image": "presentations/slides/M11-S17.png"
+    },
+    {
+      "kind": "frame",
+      "title": "5-misol va Gauss",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "misol",
+          "heading": "MISOL — 5-MISOL",
+          "label": "— 5-MISOL",
+          "appears_at_step": 1,
+          "text": "$17\\equiv 5 \\pmod 6$ mi? \\ $24\\equiv 14\\pmod 6$ mi?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$17-5=12$, \\ $6\\mid12$ \\ $\\Rightarrow$ \\ $17\\equiv5\\pmod6$\n$24-14=10$, \\ $6\\nmid10$ \\ $\\Rightarrow$ \\ $24\\not\\equiv14\\pmod6$.\n[1mm]\nTekshirish (3-teorema): $17\\md6=5=5\\md6$; \\ $24\\md6=0\\ne2=14\\md6$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$17\\equiv 5 \\pmod 6$ mi? \\ $24\\equiv 14\\pmod 6$ mi?\n$17-5=12$, \\ $6\\mid12$ \\ $\\Rightarrow$ \\ $17\\equiv5\\pmod6$\n$24-14=10$, \\ $6\\nmid10$ \\ $\\Rightarrow$ \\ $24\\not\\equiv14\\pmod6$.\n[1mm]\nTekshirish (3-teorema): $17\\md6=5=5\\md6$; \\ $24\\md6=0\\ne2=14\\md6$.\n[portret: K.F. Gauss\n(rasm)]\n[1mm]\nKarl Fridrix Gauss\n(1777–1855)\n[0.5mm]\n„Arifmetik tadqiqotlar” (1801) — $\\equiv$ belgisi shu yerda paydo bo'lgan",
+      "video_frame": 18,
+      "student_frame": 15,
+      "id": "M11-S18",
+      "segment_id": "M11-SEG-11",
+      "image": "presentations/slides/M11-S18.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Taqqoslamaning ekvivalent tavsifi",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 4-TEOREMA",
+          "label": "— 4-TEOREMA",
+          "appears_at_step": 1,
+          "text": "$a\\equiv b\\pmod m$ \\ $\\iff$ \\ $a = b+km$ bo'ladigan $k$ butun son mavjud."
+        },
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — TAQQOSLAMA SINFI",
+          "label": "— TAQQOSLAMA SINFI",
+          "appears_at_step": 1,
+          "text": "$a$ ga $m$ modul bo'yicha taqqoslanadigan barcha sonlar to'plami:\n\\[\n[a]_m=\\a+km \\,:\\, k Z\\=\\,a-m,\\,a,\\,a+m,\\.\n\\]"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$m=4$ da to'rtta sinf:\n[1mm]\n$[0]=\\{\\dots,-4,0,4,8,\\dots\\}$\n$[1]=\\{\\dots,-3,1,5,9,\\dots\\}$\n$[2]=\\{\\dots,-2,2,6,10,\\dots\\}$\n$[3]=\\{\\dots,-1,3,7,11,\\dots\\}$"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$m$ modul bo'yicha taqqoslama — ekvivalentlik munosabati; u $\\mathbf Z$ ni rosa $m$ ta sinfga ajratadi (munosabatlar mavzusini eslang)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$a\\equiv b\\pmod m$ \\ $\\iff$ \\ $a = b+km$ bo'ladigan $k$ butun son mavjud.\n$a$ ga $m$ modul bo'yicha taqqoslanadigan barcha sonlar to'plami:\n\\[\n[a]_m=\\a+km \\,:\\, k Z\\=\\,a-m,\\,a,\\,a+m,\\.\n\\]\n$m=4$ da to'rtta sinf:\n[1mm]\n$[0]=\\{\\dots,-4,0,4,8,\\dots\\}$\n$[1]=\\{\\dots,-3,1,5,9,\\dots\\}$\n$[2]=\\{\\dots,-2,2,6,10,\\dots\\}$\n$[3]=\\{\\dots,-1,3,7,11,\\dots\\}$\n$m$ modul bo'yicha taqqoslama — ekvivalentlik munosabati; u $\\mathbf Z$ ni rosa $m$ ta sinfga ajratadi (munosabatlar mavzusini eslang).",
+      "video_frame": 19,
+      "student_frame": 16,
+      "id": "M11-S19",
+      "segment_id": "M11-SEG-12",
+      "image": "presentations/slides/M11-S19.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Taqqoslamalarni qo'shish va ko'paytirish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 5-TEOREMA",
+          "label": "— 5-TEOREMA",
+          "appears_at_step": 1,
+          "text": "Agar $a\\equiv b\\pmod m$ va $c\\equiv d\\pmod m$ bo'lsa, u holda\n\\[\na+c b+d m, ac bd m.\n\\]"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM — ISBOT",
+          "label": "— ISBOT",
+          "appears_at_step": 1,
+          "text": "$b=a+sm$, $d=c+tm$. U holda\n$b+d=(a+c)+(s+t)m$,\n$bd=ac+m(at+cs+stm)$. $\\square$"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 6-MISOL",
+          "label": "— 6-MISOL",
+          "appears_at_step": 1,
+          "text": "$7\\equiv2$, $11\\equiv1 \\pmod5$:\n$18=7+11\\equiv 2+1=3\\pmod5$,\n$77=7\\cdot11\\equiv 2\\cdot1=2\\pmod5$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — DIQQAT: BO'LISH MUMKIN EMAS!",
+          "label": "— DIQQAT: BO'LISH MUMKIN EMAS!",
+          "appears_at_step": 1,
+          "text": "$14\\equiv 8\\pmod 6$, lekin ikkala tomonni 2 ga bo'lsak: $7\\not\\equiv 4\\pmod6$.\nQo'shish, ayirish, ko'paytirish va natural darajaga ko'tarish mumkin — bo'lish esa umuman olganda yo'q."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Agar $a\\equiv b\\pmod m$ va $c\\equiv d\\pmod m$ bo'lsa, u holda\n\\[\na+c b+d m, ac bd m.\n\\]\n$b=a+sm$, $d=c+tm$. U holda\n$b+d=(a+c)+(s+t)m$,\n$bd=ac+m(at+cs+stm)$. $\\square$\n$7\\equiv2$, $11\\equiv1 \\pmod5$:\n$18=7+11\\equiv 2+1=3\\pmod5$,\n$77=7\\cdot11\\equiv 2\\cdot1=2\\pmod5$.\n$14\\equiv 8\\pmod 6$, lekin ikkala tomonni 2 ga bo'lsak: $7\\not\\equiv 4\\pmod6$.\nQo'shish, ayirish, ko'paytirish va natural darajaga ko'tarish mumkin — bo'lish esa umuman olganda yo'q.",
+      "video_frame": 20,
+      "student_frame": 17,
+      "id": "M11-S20",
+      "segment_id": "M11-SEG-13",
+      "image": "presentations/slides/M11-S20.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Katta sonlar bilan hisoblash",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — 2-XULOSA",
+          "label": "— 2-XULOSA",
+          "appears_at_step": 1,
+          "text": "(a+b) m | = ((a m)+(b m)) m,\nab m | = ((a m)(b m)) m."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 7-MISOL",
+          "label": "— 7-MISOL",
+          "appears_at_step": 1,
+          "text": "$(19^3\\md 31)^4\\md 23$ = ?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$19^3=6859=221\\cdot31+8$ \\ $\\Rightarrow$ $19^3\\md31=8$.\n$8^4=4096=178\\cdot23+2$ \\ $\\Rightarrow$ javob 2."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — KATTA DARAJA",
+          "label": "— KATTA DARAJA",
+          "appears_at_step": 1,
+          "text": "$3^{100}\\md 7$ = ?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$3^1\\equiv3,\\ 3^2\\equiv2,\\ 3^3\\equiv6,\\ 3^4\\equiv4,\\ 3^5\\equiv5,\\ 3^6\\equiv1$.\n$100=6\\cdot16+4$ \\ $\\Rightarrow$ \\ $3^{100}=(3^6)^{16}\\cdot3^4\\equiv 1\\cdot 4$.\nJavob: 4."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "(a+b) m | = ((a m)+(b m)) m,\nab m | = ((a m)(b m)) m.\n$(19^3\\md 31)^4\\md 23$ = ?\n$19^3=6859=221\\cdot31+8$ \\ $\\Rightarrow$ $19^3\\md31=8$.\n$8^4=4096=178\\cdot23+2$ \\ $\\Rightarrow$ javob 2.\n$3^{100}\\md 7$ = ?\n$3^1\\equiv3,\\ 3^2\\equiv2,\\ 3^3\\equiv6,\\ 3^4\\equiv4,\\ 3^5\\equiv5,\\ 3^6\\equiv1$.\n$100=6\\cdot16+4$ \\ $\\Rightarrow$ \\ $3^{100}=(3^6)^{16}\\cdot3^4\\equiv 1\\cdot 4$.\nJavob: 4.",
+      "video_frame": 21,
+      "student_frame": 18,
+      "id": "M11-S21",
+      "segment_id": "M11-SEG-14",
+      "image": "presentations/slides/M11-S21.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: kalendar va soat",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 4,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — HAFTA KUNI",
+          "label": "— HAFTA KUNI",
+          "appears_at_step": 1,
+          "text": "Bugun chorshanba. 2026 kundan keyin haftaning qaysi kuni bo'ladi?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Kunlarni raqamlaymiz: Du=0, Se=1, Chor=2, , Ya=6.\n$2026 = 7\\cdot289+3$ \\ $\\Rightarrow$ \\ $(2+3)\\md7=5$: \\ shanba."
+        },
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — POMODORO",
+          "label": "— POMODORO",
+          "appears_at_step": 1,
+          "text": "Talaba soat 8:00 da 145 soat davom etadigan o'qish rejasini boshladi. U qachon tugaydi (soat necha)?"
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$145=24\\cdot6+1$; \\ $(8+145)\\md 24 = 153\\md24 = 9$.\nRosa 6 sutka va 1 soatdan keyin — soat 9:00."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Bugun chorshanba. 2026 kundan keyin haftaning qaysi kuni bo'ladi?\nKunlarni raqamlaymiz: Du=0, Se=1, Chor=2, , Ya=6.\n$2026 = 7\\cdot289+3$ \\ $\\Rightarrow$ \\ $(2+3)\\md7=5$: \\ shanba.\nTalaba soat 8:00 da 145 soat davom etadigan o'qish rejasini boshladi. U qachon tugaydi (soat necha)?\n$145=24\\cdot6+1$; \\ $(8+145)\\md 24 = 153\\md24 = 9$.\nRosa 6 sutka va 1 soatdan keyin — soat 9:00.",
+      "video_frame": 22,
+      "student_frame": 19,
+      "id": "M11-S22",
+      "segment_id": "M11-SEG-15",
+      "image": "presentations/slides/M11-S22.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-2. Taqqoslamalar",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 23,
+      "student_frame": null,
+      "id": "M11-S23",
+      "segment_id": "M11-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-2 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 3,
+        "title": "Taqqoslamalar"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 24,
+      "student_frame": null,
+      "id": "M11-S24",
+      "segment_id": "M11-SEG-16",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "4-QISM. $\\mathbf{Z}_m$ da arifmetika",
+      "video_frame": 25,
+      "student_frame": 20,
+      "video_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "4-QISM\n$\\mathbf{Z}_m$ da arifmetika",
+      "id": "M11-S25",
+      "segment_id": "M11-SEG-17",
+      "image": "presentations/slides/M11-S25.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$m$ modul bo'yicha arifmetika",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — $\\mathbf Z_m$ TO'PLAMI VA AMALLAR",
+          "label": "— $\\mathbf Z_m$ TO'PLAMI VA AMALLAR",
+          "appears_at_step": 1,
+          "text": "$\\mathbf Z_m=\\{0,1,\\dots,m-1\\}$. Unda qo'shish va ko'paytirish:\n\\[\na+_m b = (a+b) m, a_m b=(a b) m.\n\\]"
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL — 8-MISOL",
+          "label": "— 8-MISOL",
+          "appears_at_step": 1,
+          "text": "$7+_{11}9 = 16\\md 11=\\hl{5}$,\n[1mm]\n$7\\cdot_{11}9 = 63\\md 11=\\hl{8}$."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "$\\mathbf Z_m=\\{0,1,\\dots,m-1\\}$. Unda qo'shish va ko'paytirish:\n\\[\na+_m b = (a+b) m, a_m b=(a b) m.\n\\]\n$7+_{11}9 = 16\\md 11=\\hl{5}$,\n[1mm]\n$7\\cdot_{11}9 = 63\\md 11=\\hl{8}$.\n$\\mathbf Z_5$ da ko'paytirish jadvali\n[1mm]\n$\\cdot_5$ | 0 | 1 | 2 | 3 | 4\n0 | 0 | 0 | 0 | 0 | 0\n1 | 0 | 1 | 2 | 3 | 4\n2 | 0 | 2 | 4 | 1 | 3\n3 | 0 | 3 | 1 | 4 | 2\n4 | 0 | 4 | 3 | 2 | 1",
+      "video_frame": 26,
+      "student_frame": 21,
+      "id": "M11-S26",
+      "segment_id": "M11-SEG-17",
+      "image": "presentations/slides/M11-S26.png"
+    },
+    {
+      "kind": "frame",
+      "title": "$\\mathbf Z_m$ amallarining xossalari",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "teorema",
+          "heading": "TEOREMA — XOSSALAR",
+          "label": "— XOSSALAR",
+          "appears_at_step": 1,
+          "text": "• Yopiqlik: $a+_mb,\\ a\\cdot_mb\\in\\mathbf Z_m$;\n• Assotsiativlik va kommutativlik;\n• Neytral elementlar: $a+_m0=a$, \\ $a\\cdot_m1=a$;\n• Qo'shishga teskari: $a\\ne0$ uchun $m-a$, \\ $a+_m(m-a)=0$;\n• Distributivlik: $a\\cdot_m(b+_mc)=(a\\cdot_mb)+_m(a\\cdot_mc)$."
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT — KO'PAYTIRISHGA TESKARI",
+          "label": "— KO'PAYTIRISHGA TESKARI",
+          "appears_at_step": 1,
+          "text": "Har doim ham mavjud emas! $\\mathbf Z_6$ da $2\\cdot_6 x=1$ ning yechimi yo'q ($2x\\md6\\in\\{0,2,4\\}$).\nBundan tashqari $2\\cdot_6 3=0$ — noldan farqli sonlar ko'paytmasi nol!"
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\mathbf Z_m$, $+_m$ bilan — kommutativ guruh; $+_m$ va $\\cdot_m$ bilan — kommutativ halqa. $m$ tub bo'lsa, har bir $a\\ne0$ ning teskarisi bor (12–13-mavzular)."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• Yopiqlik: $a+_mb,\\ a\\cdot_mb\\in\\mathbf Z_m$;\n• Assotsiativlik va kommutativlik;\n• Neytral elementlar: $a+_m0=a$, \\ $a\\cdot_m1=a$;\n• Qo'shishga teskari: $a\\ne0$ uchun $m-a$, \\ $a+_m(m-a)=0$;\n• Distributivlik: $a\\cdot_m(b+_mc)=(a\\cdot_mb)+_m(a\\cdot_mc)$.\nHar doim ham mavjud emas! $\\mathbf Z_6$ da $2\\cdot_6 x=1$ ning yechimi yo'q ($2x\\md6\\in\\{0,2,4\\}$).\nBundan tashqari $2\\cdot_6 3=0$ — noldan farqli sonlar ko'paytmasi nol!\n$\\mathbf Z_m$, $+_m$ bilan — kommutativ guruh; $+_m$ va $\\cdot_m$ bilan — kommutativ halqa. $m$ tub bo'lsa, har bir $a\\ne0$ ning teskarisi bor (12–13-mavzular).",
+      "video_frame": 27,
+      "student_frame": 22,
+      "id": "M11-S27",
+      "segment_id": "M11-SEG-18",
+      "image": "presentations/slides/M11-S27.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Keys: nazorat raqami",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 2,
+      "boxes": [
+        {
+          "type": "keys",
+          "heading": "AMALIY KEYS — ISBN-10",
+          "label": "— ISBN-10",
+          "appears_at_step": 1,
+          "text": "Kitob raqami $x_1x_2\\dots x_{10}$ to'g'ri, agar\n\\[\n_i=1^10 i x_i 0 11.\n\\]\n$x_{10}=10$ bo'lsa, X deb yoziladi."
+        },
+        {
+          "type": "misol",
+          "heading": "MISOL",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$0\\text{-}07\\text{-}288008\\text{-}?$ raqamidagi oxirgi raqamni toping."
+        },
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "$\\sum_{i=1}^9 ix_i = 0+0+21+8+40+48+0+0+72=189$.\n$189+10x_{10}\\equiv0$; \\ $189\\equiv2$, \\ $10\\equiv-1 \\pmod{11}$\n$\\Rightarrow$ $2-x_{10}\\equiv0$, \\ $x_{10}=\\hl{2}$."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA",
+          "label": null,
+          "appears_at_step": 1,
+          "text": "Bitta raqamdagi xato yoki qo'shni ikki raqamning o'rin almashishi summani o'zgartiradi — xato albatta aniqlanadi."
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "Kitob raqami $x_1x_2\\dots x_{10}$ to'g'ri, agar\n\\[\n_i=1^10 i x_i 0 11.\n\\]\n$x_{10}=10$ bo'lsa, X deb yoziladi.\n$0\\text{-}07\\text{-}288008\\text{-}?$ raqamidagi oxirgi raqamni toping.\n$\\sum_{i=1}^9 ix_i = 0+0+21+8+40+48+0+0+72=189$.\n$189+10x_{10}\\equiv0$; \\ $189\\equiv2$, \\ $10\\equiv-1 \\pmod{11}$\n$\\Rightarrow$ $2-x_{10}\\equiv0$, \\ $x_{10}=\\hl{2}$.\nBitta raqamdagi xato yoki qo'shni ikki raqamning o'rin almashishi summani o'zgartiradi — xato albatta aniqlanadi.",
+      "video_frame": 28,
+      "student_frame": 23,
+      "id": "M11-S28",
+      "segment_id": "M11-SEG-19",
+      "image": "presentations/slides/M11-S28.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-3. $\\mathbf Z_m$ da arifmetika",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [
+        "<restricted>"
+      ],
+      "text": null,
+      "video_frame": 29,
+      "student_frame": null,
+      "id": "M11-S29",
+      "segment_id": "M11-SEG-20",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "frame",
+      "title": "V-3 yechimi",
+      "options": "t",
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 4,
+        "title": "$\\mathbf{Z}_m$ da arifmetika"
+      },
+      "overlays": 6,
+      "boxes": [
+        {
+          "type": "yechimblok",
+          "heading": "YECHIM"
+        },
+        {
+          "type": "xato",
+          "heading": "DIQQAT"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 30,
+      "student_frame": null,
+      "id": "M11-S30",
+      "segment_id": "M11-SEG-20",
+      "image": null,
+      "redacted": true
+    },
+    {
+      "kind": "section_divider",
+      "title": "5-QISM. Xulosa",
+      "video_frame": 31,
+      "student_frame": 24,
+      "video_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "control_codes": [],
+      "text": "5-QISM\nXulosa",
+      "id": "M11-S31",
+      "segment_id": "M11-SEG-21",
+      "image": "presentations/slides/M11-S31.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Xulosa",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "tarif",
+          "heading": "TA'RIF — ASOSIY G'OYALAR",
+          "label": "— ASOSIY G'OYALAR",
+          "appears_at_step": 1,
+          "text": "• $a\\mid b \\iff b=ac$, $c\\in\\mathbf Z$;\n• $a=dq+r$, \\ $0\\le r<d$: \\ $q=a\\dv d$, \\ $r=a\\md d$;\n• $a\\equiv b\\pmod m\\iff m\\mid(a-b)\\iff a\\md m=b\\md m$;\n• taqqoslamalarni qo'shish, ko'paytirish, darajaga ko'tarish mumkin, bo'lish — yo'q;\n• $\\mathbf Z_m$: $+_m$, $\\cdot_m$ — kommutativ halqa."
+        },
+        {
+          "type": "goya",
+          "heading": "ODDIY TILDA — KEYINGI MAVZU",
+          "label": "— KEYINGI MAVZU",
+          "appears_at_step": 1,
+          "text": "Butun sonlarning turli asoslarda tasvirlanishi, butun sonlar algoritmlari, modulli darajaga ko'tarish, tub sonlar, EKUB va Yevklid algoritmi."
+        },
+        {
+          "type": "inter",
+          "heading": "INTERAKTIV — O'YLAB KO'RING",
+          "label": "— O'YLAB KO'RING",
+          "appears_at_step": 1,
+          "text": "Nima uchun $10\\equiv1\\pmod9$ dan „son 9 ga bo'linadi $\\iff$ raqamlari yig'indisi 9 ga bo'linadi” degan qoida kelib chiqadi?"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $a\\mid b \\iff b=ac$, $c\\in\\mathbf Z$;\n• $a=dq+r$, \\ $0\\le r<d$: \\ $q=a\\dv d$, \\ $r=a\\md d$;\n• $a\\equiv b\\pmod m\\iff m\\mid(a-b)\\iff a\\md m=b\\md m$;\n• taqqoslamalarni qo'shish, ko'paytirish, darajaga ko'tarish mumkin, bo'lish — yo'q;\n• $\\mathbf Z_m$: $+_m$, $\\cdot_m$ — kommutativ halqa.\nButun sonlarning turli asoslarda tasvirlanishi, butun sonlar algoritmlari, modulli darajaga ko'tarish, tub sonlar, EKUB va Yevklid algoritmi.\nNima uchun $10\\equiv1\\pmod9$ dan „son 9 ga bo'linadi $\\iff$ raqamlari yig'indisi 9 ga bo'linadi” degan qoida kelib chiqadi?",
+      "video_frame": 32,
+      "student_frame": 25,
+      "id": "M11-S32",
+      "segment_id": "M11-SEG-21",
+      "image": "presentations/slides/M11-S32.png"
+    },
+    {
+      "kind": "frame",
+      "title": "Mustaqil ish",
+      "options": null,
+      "video_only": false,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": "• $a\\mid b$ va $b\\mid a$ bo'lsa, $a=\\pm b$ ekanini isbotlang.\n• $1000$ dan oshmaydigan nechta son 7 ga bo'linadi, lekin 11 ga bo'linmaydi?\n• $-111\\md 99$, \\ $-9999\\md 101$, \\ $10299\\dv 999$.\n• $a\\equiv 11$, $b\\equiv3\\pmod{19}$: $(13a)\\md19$, $(a^2-b^2)\\md19$.\nenumi4\n• $n$ butun son bo'lsa, $6\\mid n^3-n$ ekanini isbotlang.\n• $\\mathbf Z_7$ uchun ko'paytirish jadvalini tuzing.\n• $2^{2026}\\md 9$ ni toping.\n• $0\\text{-}321\\text{-}50033\\text{-}?$ ISBN nazorat raqami.",
+      "video_frame": 33,
+      "student_frame": 26,
+      "id": "M11-S33",
+      "segment_id": "M11-SEG-21",
+      "image": "presentations/slides/M11-S33.png"
+    },
+    {
+      "kind": "frame",
+      "title": "V-slaydlar javoblari (o'qituvchi uchun)",
+      "options": null,
+      "video_only": true,
+      "student_only": false,
+      "section": {
+        "number": 5,
+        "title": "Xulosa"
+      },
+      "overlays": 1,
+      "boxes": [
+        {
+          "type": "videoblok",
+          "heading": "FAQAT VIDEODA"
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "control_codes": [],
+      "text": null,
+      "video_frame": 34,
+      "student_frame": null,
+      "id": "M11-S34",
+      "segment_id": "M11-SEG-21",
+      "image": null,
+      "redacted": true
+    }
+  ],
+  "slide_lecture_links": []
+}
