@@ -631,9 +631,9 @@
       "id": "M09-ML-07",
       "segment_id": "M09-SEG-07",
       "order": 7,
-      "title": "Ustiga funksiya (syuryeksiya)",
+      "title": "Ustiga funksiya (sur'eksiya)",
       "video_only": false,
-      "objective": "Syuryektiv (ustiga) funksiyani ta'riflash va tekshirish; qiymatlar sohasining rolini tushunish.",
+      "objective": "Sur'ektiv (ustiga) funksiyani ta'riflash va tekshirish; qiymatlar sohasining rolini tushunish.",
       "learning_outcomes": [
         "M09-LO2"
       ],
@@ -702,7 +702,7 @@
           "items": [
             {
               "latex": "\\forall b \\in B\\;\\exists a \\in A\\;(f(a) = b)",
-              "label": "Syuryektivlik (7-ta'rif)",
+              "label": "Sur'ektivlik (7-ta'rif)",
               "origin": "authored_from_source",
               "engine_verified": false
             }
@@ -732,7 +732,7 @@
         {
           "kind": "summary",
           "origin": "authored",
-          "text": "Syuryektiv: har bir $b \\in B$ ga kamida bitta strelka keladi, ya'ni $f(A) = B$. Rad etish — erishilmaydigan bitta $b$. Xossa qiymatlar sohasiga bog'liq: funksiya qiymatlar sohasi bilan birga beriladi."
+          "text": "Sur'ektiv: har bir $b \\in B$ ga kamida bitta strelka keladi, ya'ni $f(A) = B$. Rad etish — erishilmaydigan bitta $b$. Xossa qiymatlar sohasiga bog'liq: funksiya qiymatlar sohasi bilan birga beriladi."
         },
         {
           "kind": "next",
@@ -747,7 +747,7 @@
       "order": 8,
       "title": "Biyeksiya va to'rt holat",
       "video_only": false,
-      "objective": "Biyeksiyani tanish, to'rt holatni (inyektiv/syuryektiv kombinatsiyalari) farqlash va chekli to'plam uchun natijani bilish.",
+      "objective": "Biyeksiyani tanish, to'rt holatni (inyektiv/sur'ektiv kombinatsiyalari) farqlash va chekli to'plam uchun natijani bilish.",
       "learning_outcomes": [
         "M09-LO2"
       ],
@@ -827,7 +827,7 @@
         {
           "kind": "summary",
           "origin": "authored",
-          "text": "Biyeksiya = inyektiv + syuryektiv (o'zaro bir qiymatli moslik). Misol: ayniyat funksiyasi $\\iota_A(x) = x$. Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ syuryektiv; cheksizda bu buziladi ($n \\mapsto n + 1$ on $\\mathbf N$)."
+          "text": "Biyeksiya = inyektiv + sur'ektiv (o'zaro bir qiymatli moslik). Misol: ayniyat funksiyasi $\\iota_A(x) = x$. Chekli $A$ da $f : A \\to A$ uchun inyektiv ⇔ sur'ektiv; cheksizda bu buziladi ($n \\mapsto n + 1$ on $\\mathbf N$)."
         },
         {
           "kind": "next",
@@ -840,9 +840,9 @@
       "id": "M09-ML-09",
       "segment_id": "M09-SEG-09",
       "order": 9,
-      "title": "Inyektiv va syuryektivlikni isbotlash yo'riqnomasi",
+      "title": "Inyektiv va sur'ektivlikni isbotlash yo'riqnomasi",
       "video_only": false,
-      "objective": "Funksiyaning inyektiv / syuryektiv ekanini isbotlash yoki rad etish yo'riqnomasini qo'llash.",
+      "objective": "Funksiyaning inyektiv / sur'ektiv ekanini isbotlash yoki rad etish yo'riqnomasini qo'llash.",
       "learning_outcomes": [
         "M09-LO2"
       ],
@@ -902,7 +902,7 @@
         {
           "kind": "summary",
           "origin": "authored",
-          "text": "Inyektiv — ixtiyoriy $x, y$: $f(x) = f(y) \\Rightarrow x = y$; rad — bitta juftlik. Syuryektiv — ixtiyoriy $y$: $f(x) = y$ ni yechib, $x \\in A$; rad — erishilmaydigan bitta $y$."
+          "text": "Inyektiv — ixtiyoriy $x, y$: $f(x) = f(y) \\Rightarrow x = y$; rad — bitta juftlik. Sur'ektiv — ixtiyoriy $y$: $f(x) = y$ ni yechib, $x \\in A$; rad — erishilmaydigan bitta $y$."
         },
         {
           "kind": "next",
@@ -915,7 +915,7 @@
       "id": "M09-ML-10",
       "segment_id": "M09-SEG-10",
       "order": 10,
-      "title": "V-1. Funksiya, inyeksiya, syuryeksiya (faqat video)",
+      "title": "V-1. Funksiya, inyeksiya, sur'eksiya (faqat video)",
       "video_only": true,
       "objective": "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi).",
       "learning_outcomes": [
@@ -955,7 +955,7 @@
         {
           "kind": "summary",
           "origin": "authored",
-          "text": "V-1: o'zgarish sohasi va tasvir, inyektiv/syuryektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
+          "text": "V-1: o'zgarish sohasi va tasvir, inyektiv/sur'ektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
         },
         {
           "kind": "next",
@@ -2712,7 +2712,7 @@
         {
           "kind": "summary",
           "origin": "authored",
-          "text": "Funksiya — har bir $a$ ga aynan bitta $b$; inyektiv, syuryektiv, biyeksiya (faqat u teskarilanuvchi); $f \\circ g$ — avval $g$; $\\lfloor x \\rfloor$, $\\lceil x \\rceil$; rekurrent munosabat + boshlang'ich shartlar; $\\sum$ va geometrik yig'indi formulasi."
+          "text": "Funksiya — har bir $a$ ga aynan bitta $b$; inyektiv, sur'ektiv, biyeksiya (faqat u teskarilanuvchi); $f \\circ g$ — avval $g$; $\\lfloor x \\rfloor$, $\\lceil x \\rceil$; rekurrent munosabat + boshlang'ich shartlar; $\\sum$ va geometrik yig'indi formulasi."
         },
         {
           "kind": "next",

@@ -1,6 +1,6 @@
 {
   "module": "M03",
-  "generated": "2026-12-11T19:07:11+00:00",
+  "generated": "2026-12-12T04:28:16+00:00",
   "checks": [
     {
       "check": "slides: overlay pages of the video build match the rendered deck",

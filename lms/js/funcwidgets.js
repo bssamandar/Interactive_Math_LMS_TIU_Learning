@@ -98,8 +98,8 @@
       lines.push(h('div', { class: 'qline mono' }, `o‘zgarish sohasi ${name}(${name === 'f' && Cc ? 'B' : 'A'}) = ${setText(im)}`));
       lines.push(h('div', { class: 'qline' }, p.injective ? `✔ inyektiv: har bir qiymatga ko‘pi bilan bitta strelka.`
         : `✘ inyektiv emas: ${name}(${p.clash[0]}) = ${name}(${p.clash[1]}) = ${p.clash[2]}.`));
-      lines.push(h('div', { class: 'qline' }, p.surjective ? `✔ syuryektiv: o‘zgarish sohasi = qiymatlar sohasi.`
-        : `✘ syuryektiv emas: ${p.unreached.join(', ')} ga hech qanday strelka kelmaydi.`));
+      lines.push(h('div', { class: 'qline' }, p.surjective ? `✔ sur'ektiv: o‘zgarish sohasi = qiymatlar sohasi.`
+        : `✘ sur'ektiv emas: ${p.unreached.join(', ')} ga hech qanday strelka kelmaydi.`));
       lines.push(h('div', { class: 'verdict ' + (p.bijective ? 'ok' : '') }, p.bijective ? `${name} — biyeksiya, teskarisi mavjud.` : `${name} biyeksiya emas — teskarisi yo‘q.`));
       return { p, lines };
     }
