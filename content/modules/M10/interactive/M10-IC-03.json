@@ -1,0 +1,120 @@
+{
+  "id": "M10-IC-03",
+  "type": "algo-tracer",
+  "title": "Pufakchali va kiritish saralashi",
+  "purpose": "Pufakchali saralashda qo'shni juftliklar taqqoslanadi va kerak bo'lsa almashtiriladi; kiritish saralashida navbatdagi element saralangan qismdagi o'z joyiga qo'yiladi. Taqqoslash va almashtirishlar sonini inversiyalar bilan solishtiring.",
+  "config": {
+    "mode": "bubble",
+    "list": [
+      3,
+      2,
+      4,
+      1,
+      5
+    ],
+    "presets": [
+      {
+        "label": "Pufakchali: 3, 2, 4, 1, 5 (4-misol)",
+        "mode": "bubble",
+        "list": [
+          3,
+          2,
+          4,
+          1,
+          5
+        ],
+        "expect": {
+          "comparisons": 10,
+          "swaps": 4,
+          "inversions": 4
+        }
+      },
+      {
+        "label": "Kiritish: 3, 2, 4, 1, 5 (5-misol)",
+        "mode": "insertion",
+        "list": [
+          3,
+          2,
+          4,
+          1,
+          5
+        ],
+        "expect": {
+          "result": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "places": [
+            1,
+            3,
+            1,
+            5
+          ]
+        }
+      },
+      {
+        "label": "Pufakchali: 6, 2, 3, 1, 5, 4",
+        "mode": "bubble",
+        "list": [
+          6,
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        "expect": {
+          "comparisons": 15,
+          "swaps": 8
+        }
+      },
+      {
+        "label": "Kiritish: 6, 2, 3, 1, 5, 4",
+        "mode": "insertion",
+        "list": [
+          6,
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        "expect": {
+          "result": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "label": "Teskari tartib: 5, 4, 3, 2, 1",
+        "mode": "bubble",
+        "list": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "expect": {
+          "swaps": 10,
+          "comparisons": 10
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S14",
+    "M10-S15",
+    "M10-S16",
+    "M10-L-EX-10.1-04",
+    "M10-L-EX-10.1-05"
+  ]
+}

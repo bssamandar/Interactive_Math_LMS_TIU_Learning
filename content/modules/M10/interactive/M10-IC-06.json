@@ -1,0 +1,124 @@
+{
+  "id": "M10-IC-06",
+  "type": "lecture-scheduler",
+  "title": "Ma'ruzalarni rejalashtirish: qaysi ochko'z mezon?",
+  "purpose": "Uch mezonni sinab ko'ring: eng erta boshlanuvchi, eng qisqa va eng erta tugaydigan. Yashil — tanlangan ma'ruzalar; natija haqiqiy maksimum bilan solishtiriladi.",
+  "config": {
+    "rule": "earliest_start",
+    "talks": [
+      {
+        "name": "1",
+        "s": 8,
+        "e": 12
+      },
+      {
+        "name": "2",
+        "s": 9,
+        "e": 10
+      },
+      {
+        "name": "3",
+        "s": 11,
+        "e": 12
+      }
+    ],
+    "presets": [
+      {
+        "label": "7-misol: eng erta boshlanuvchi xato",
+        "talks": [
+          {
+            "name": "1",
+            "s": 8,
+            "e": 12
+          },
+          {
+            "name": "2",
+            "s": 9,
+            "e": 10
+          },
+          {
+            "name": "3",
+            "s": 11,
+            "e": 12
+          }
+        ],
+        "rule": "earliest_start",
+        "expect": {
+          "count": 1,
+          "optimal": 2
+        },
+        "expect_rules": {
+          "earliest_end": 2,
+          "shortest": 2
+        }
+      },
+      {
+        "label": "7-misol: eng qisqa xato",
+        "talks": [
+          {
+            "name": "1",
+            "s": 8,
+            "e": 9.25
+          },
+          {
+            "name": "2",
+            "s": 9,
+            "e": 10
+          },
+          {
+            "name": "3",
+            "s": 9.75,
+            "e": 11
+          }
+        ],
+        "rule": "shortest",
+        "expect": {
+          "count": 1,
+          "optimal": 2
+        },
+        "expect_rules": {
+          "earliest_end": 2
+        }
+      },
+      {
+        "label": "Besh ma'ruza",
+        "talks": [
+          {
+            "name": "A",
+            "s": 9,
+            "e": 11
+          },
+          {
+            "name": "B",
+            "s": 10,
+            "e": 13
+          },
+          {
+            "name": "C",
+            "s": 11,
+            "e": 12
+          },
+          {
+            "name": "D",
+            "s": 12,
+            "e": 15
+          },
+          {
+            "name": "E",
+            "s": 13,
+            "e": 14
+          }
+        ],
+        "rule": "earliest_end",
+        "expect": {
+          "count": 3,
+          "optimal": 3
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S20",
+    "M10-L-EX-10.1-07"
+  ]
+}

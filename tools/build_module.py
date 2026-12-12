@@ -34,11 +34,19 @@ from lmslib import predlogic as PL
 from lmslib import numexpr as NX  # noqa: E402
 from lmslib import sets as ST
 from lmslib import funcs as FN  # noqa: E402
+from lmslib import algos as AL  # noqa: E402
+from lmslib import growth as GR  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _frac(v):
+    """1/4 or 0.25 or 3 (YAML) → float-able number."""
+    from fractions import Fraction
+    return Fraction(str(v))
 PIPELINE = ["SOURCE_INVENTORY", "SOURCE_ALIGNMENT", "VIDEO_TRANSCRIPTION", "SLIDE_MAPPING", "SEMANTIC_SEGMENTATION",
             "VIDEO_CUT_MANIFEST", "VIDEO_PROCESSING", "MICROLESSON_DESIGN", "INTERACTIVE_EXERCISES", "ASSESSMENT",
             "MATHEMATICAL_VALIDATION", "PEDAGOGICAL_REVIEW", "LMS_STAGING", "FINAL_APPROVAL", "PRODUCTION_RELEASE"]
@@ -329,6 +337,46 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     got = FN.props(A_, B_, m)
                     check(f"component {cid}: {p_.get('label')} has properties {p_['expect']}",
                           all(got[k] == v for k, v in p_["expect"].items()))
+        if c["type"] in ("algo-tracer", "string-matcher", "greedy-change", "lecture-scheduler"):
+            cfg = c["config"]
+            algo_of = {"string-matcher": "match", "greedy-change": "change", "lecture-scheduler": "schedule"}
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                inp = {**{k: v for k, v in cfg.items() if k not in ("presets", "label")}, **p_}
+                algo = inp.get("mode") if c["type"] == "algo-tracer" else algo_of[c["type"]]
+                try:
+                    if c["type"] == "algo-tracer" and algo not in ("max", "linear", "binary", "bubble", "insertion"):
+                        raise AL.AlgoError(f"unknown mode {algo}")
+                    got = AL.run(algo, inp)
+                    for k, v in (p_.get("expect") or {}).items():
+                        check(f"component {cid}: {p_.get('label', 'config')}: {k} = {v}", got.get(k) == v, f"engine {got.get(k)}")
+                    if c["type"] == "lecture-scheduler" and "expect_rules" in p_:
+                        for r, n_ in p_["expect_rules"].items():
+                            got_n = len(AL.schedule(inp["talks"], r))
+                            check(f"component {cid}: {p_.get('label')}: rule {r} picks {n_}", got_n == n_, f"engine {got_n}")
+                    if c["type"] == "greedy-change" and "expect_fails_upto_200" in p_:
+                        check(f"component {cid}: {p_.get('label')}: greedy is optimal on 1..200 = {not p_['expect_fails_upto_200']}",
+                              bool(AL.greedy_fails(inp["coins"], 200)) == p_["expect_fails_upto_200"])
+                except (AL.AlgoError, KeyError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
+        if c["type"] in ("growth-lab", "witness-tester"):
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                try:
+                    if c["type"] == "growth-lab":
+                        fs = [f if isinstance(f, str) else f["f"] for f in (p_.get("functions") or [])]
+                        for f in fs:
+                            GR.value(f, 2)
+                        if p_.get("expect_increasing"):
+                            check(f"component {cid}: {p_.get('label', 'config')}: functions listed from slowest to fastest",
+                                  GR.strictly_increasing_order(fs))
+                    else:
+                        if not (p_.get("f") and p_.get("g")):
+                            continue
+                        r = GR.witness_holds(p_["f"], p_["g"], float(_frac(p_["C"])), float(_frac(p_["k"])), p_.get("rel", cfg.get("rel", "O")))
+                        if "expect_holds" in p_:
+                            check(f"component {cid}: {p_.get('label', 'config')}: witnesses hold = {p_['expect_holds']}", r["holds"] == p_["expect_holds"])
+                except (GR.GrowthError, KeyError, ValueError) as err:
+                    qa["errors"].append(f"component {cid}: {p_.get('label', 'config')}: {err}")
         if c["type"] in ("floor-ceil", "sequence-lab", "sum-lab"):
             cfg = c["config"]
             for p_ in [cfg] + list(cfg.get("presets") or []):
@@ -454,6 +502,11 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                         ok = ST.identical(c_["set_a"], c_["set_b"])
                     elif "set_claim" in c_:  # claim about concrete sets
                         ok = ST.value(c_["set_claim"], c_.get("env")) is True
+                    elif "growth_f" in c_:   # f = O / Ω / Θ (g), decided numerically (growth)
+                        from lmslib.exercises import growth_claim
+                        ok = growth_claim(c_["growth_f"], c_["growth_g"], c_.get("rel", "O"))
+                    elif "witness_f" in c_:  # |f| ≤ C|g| (or ≥) for x > k, sampled (growth)
+                        ok = GR.witness_holds(c_["witness_f"], c_["witness_g"], float(_frac(c_["C"])), float(_frac(c_["k"])), c_.get("rel", "O"))["holds"]
                     elif "claim" in c_:      # numeric claim on a range of n
                         ok = all(NX.holds_range(c_["claim"], c_.get("var", "n"), c_["from"], c_["to"]))
                     else:

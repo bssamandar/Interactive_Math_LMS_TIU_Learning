@@ -86,8 +86,11 @@
     {
       "id": "M10",
       "week": 10,
-      "title": "10-mavzu",
-      "status": "in_preparation"
+      "title": "Algoritmlar va funksiyalarning o'sishi",
+      "status": "ready",
+      "lessons": 29,
+      "exercises": 78,
+      "qa": null
     },
     {
       "id": "M11",

@@ -128,3 +128,37 @@ body.exam-mode .topbar{display:none}
 body.exam-mode main{user-select:none;-webkit-user-select:none}body.exam-mode input,body.exam-mode textarea{user-select:text}
 .card.ex.saved{border-color:#9db7e5}
 img.snap{width:96px;border-radius:4px}.risk-yuqori{color:var(--bad)}.risk-orta{color:var(--warn)}.risk-past{color:var(--ok)}
+
+/* module 10: algorithm traces, string matcher, scheduler, growth plots */
+.arr { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.arr-c { display: flex; flex-direction: column; align-items: center; min-width: 2.4em; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 2px 4px; }
+.arr-c .arr-i { font-size: 11px; color: #64748b; }
+.arr-c .arr-v { font: 600 15px ui-monospace, monospace; }
+.arr-c.cur { background: #fde68a; border-color: #b45309; }
+.arr-c.hit { background: #bbf7d0; border-color: #15803d; }
+.arr-c.rng { background: #dbeafe; }
+ol.tracelog { font-size: 13px; margin: 4px 0 4px 1.2em; }
+.sm { font: 15px ui-monospace, monospace; margin: 6px 0; }
+.sm-row { white-space: pre; line-height: 1.7; }
+.sm-s { display: inline-block; width: 4.2em; color: #475569; }
+.sm-c { display: inline-block; width: 1.3em; text-align: center; border-bottom: 2px solid transparent; }
+.sm-c.ok { background: #bbf7d0; border-bottom-color: #15803d; }
+.sm-c.bad { background: #fecaca; border-bottom-color: #b91c1c; }
+.sm-c.pend { background: #f1f5f9; }
+.sm-note { font: 13px system-ui, sans-serif; color: #64748b; }
+.sm-note.ok { color: var(--ok); font-weight: 600; }
+svg.sched, svg.gplot { max-width: 100%; height: auto; }
+.sched-g { stroke: #e2e8f0; }
+.sched-t { font: 12px system-ui, sans-serif; fill: #475569; }
+.sched-b { fill: #e2e8f0; stroke: #64748b; }
+.sched-b.on { fill: #86efac; stroke: #15803d; stroke-width: 2; }
+.sched-l { font: 11px ui-monospace, monospace; fill: #0f172a; pointer-events: none; }
+.gp-grid { stroke: #eef2f7; }
+.gp-axis { stroke: #64748b; }
+.gp-t { font: 11px system-ui, sans-serif; fill: #475569; }
+.gp-line { fill: none; stroke-width: 2; }
+.gp-lab { font: 12px ui-monospace, monospace; }
+.wt-zone { fill: #f0fdf4; }
+.wt-k { stroke: #94a3b8; stroke-dasharray: 4 3; }
+.wt-f { stroke: #2563eb; } .wt-g { stroke: #dc2626; stroke-dasharray: 6 3; }
+.wt-ft { fill: #2563eb; } .wt-gt { fill: #dc2626; }

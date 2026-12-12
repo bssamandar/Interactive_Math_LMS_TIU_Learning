@@ -1,0 +1,68 @@
+{
+  "id": "M10-IC-04",
+  "type": "string-matcher",
+  "title": "Sodda satr moslashtiruvchi",
+  "purpose": "Matn T va andoza P ni kiriting. Har bir s = 0, 1, …, n − m siljishda belgilar chapdan taqqoslanadi: yashil — mos, qizil — birinchi mos kelmagan belgi. To'g'ri siljishlar ro'yxati pastda.",
+  "config": {
+    "text": "eceyeye",
+    "pattern": "eye",
+    "presets": [
+      {
+        "label": "eye / eceyeye (S18)",
+        "text": "eceyeye",
+        "pattern": "eye",
+        "expect": {
+          "shifts": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "label": "101 / 11001011",
+        "text": "11001011",
+        "pattern": "101",
+        "expect": {
+          "shifts": [
+            4
+          ]
+        }
+      },
+      {
+        "label": "CAG / CATCACAGAGA (DNK)",
+        "text": "CATCACAGAGA",
+        "pattern": "CAG",
+        "expect": {
+          "shifts": [
+            5
+          ]
+        }
+      },
+      {
+        "label": "111 / 110110001101 (yo'q)",
+        "text": "110110001101",
+        "pattern": "111",
+        "expect": {
+          "shifts": []
+        }
+      },
+      {
+        "label": "Ustma-ust: aa / aaaa",
+        "text": "aaaa",
+        "pattern": "aa",
+        "expect": {
+          "shifts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M10-S18",
+    "M10-L-10.1.4",
+    "M10-L-FIG-10.1.2"
+  ]
+}
