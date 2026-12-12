@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lmslib import logic as L  # noqa: E402
 from lmslib import predlogic as PL
 from lmslib import numexpr as NX  # noqa: E402
+from lmslib import sets as ST  # noqa: E402
 from lmslib.exercises import build_key  # noqa: E402
 from lmslib.texlecture import convert_lecture  # noqa: E402
 from lmslib.texslides import parse_slides  # noqa: E402
@@ -281,6 +282,38 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                         check(f"component {cid}: {p_['claim']} holds on [{lo}, {hi}] = {p_['expect_all']}", all(vals) == p_["expect_all"])
                 except NX.NumError as err:
                     qa["errors"].append(f"component {cid}: {p_.get('claim')!r}: {err}")
+        if c["type"] in ("venn-lab", "set-calculator"):
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                env = {**(cfg.get("sets") or {}), **(p_.get("sets") or {})}
+                for k in ("expr", "compare"):
+                    if not (isinstance(p_.get(k), str) and p_[k].strip()):
+                        continue
+                    try:
+                        if c["type"] == "venn-lab":
+                            extra = set(ST.set_vars(p_[k])) - set(cfg["names"])
+                            if extra:
+                                qa["errors"].append(f"component {cid}: {p_[k]!r} uses sets {sorted(extra)} not drawn")
+                            ST.regions(p_[k], cfg["names"])
+                        if env:
+                            ST.value(p_[k], env)
+                    except ST.SetError as err:
+                        qa["errors"].append(f"component {cid}: {p_[k]!r}: {err}")
+                if "expect" in p_:
+                    got = ST.show(ST.value(p_["expr"], env))
+                    want = ST.show(ST.value(p_["expect"], env))
+                    check(f"component {cid}: {p_['expr']} = {want}", got == want)
+                if "expect_identical" in p_:
+                    check(f"component {cid}: {p_['expr']} = {p_['compare']} is an identity: {p_['expect_identical']}",
+                          ST.identical(p_["expr"], p_["compare"]) == p_["expect_identical"])
+        if c["type"] == "inclusion-exclusion":
+            cfg = c["config"]
+            for p_ in [cfg] + list(cfg.get("presets") or []):
+                if "expect_union" in p_:
+                    check(f"component {cid}: |A ∪ B| = {p_['a']} + {p_['b']} − {p_['ab']} = {p_['expect_union']}",
+                          p_["a"] + p_["b"] - p_["ab"] == p_["expect_union"])
+                ok = 0 <= p_["ab"] <= min(p_["a"], p_["b"]) and ("total" not in p_ or p_["a"] + p_["b"] - p_["ab"] <= p_["total"])
+                check(f"component {cid}: counts {p_.get('label', '')} are consistent", ok)
         if c["type"] == "pigeonhole":
             cfg = c["config"]
             for p_ in [cfg] + list(cfg.get("presets") or []):
@@ -358,6 +391,10 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
                     c_ = fo["check"]
                     if "num_a" in c_:        # algebraic identity, checked at sample points (numexpr)
                         ok = NX.identical(c_["num_a"], c_["num_b"], c_.get("vars"))
+                    elif "set_a" in c_:      # set identity, checked by membership tables (sets)
+                        ok = ST.identical(c_["set_a"], c_["set_b"])
+                    elif "set_claim" in c_:  # claim about concrete sets
+                        ok = ST.value(c_["set_claim"], c_.get("env")) is True
                     elif "claim" in c_:      # numeric claim on a range of n
                         ok = all(NX.holds_range(c_["claim"], c_.get("var", "n"), c_["from"], c_["to"]))
                     else:

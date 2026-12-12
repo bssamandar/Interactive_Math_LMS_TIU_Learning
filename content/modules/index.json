@@ -68,8 +68,11 @@
     {
       "id": "M08",
       "week": 8,
-      "title": "8-mavzu",
-      "status": "in_preparation"
+      "title": "To'plamlar va ular ustida amallar",
+      "status": "ready",
+      "lessons": 27,
+      "exercises": 72,
+      "qa": null
     },
     {
       "id": "M09",

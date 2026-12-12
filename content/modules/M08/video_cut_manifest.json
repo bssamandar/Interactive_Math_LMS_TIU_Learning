@@ -1,0 +1,836 @@
+{
+  "module": "M08",
+  "original_video": {
+    "id": "M08-VID-FULL",
+    "file": null,
+    "status": "pending_owner_upload",
+    "note": "Egasi videoni o'zi kesib yuklaydi. Taymkodlar videoni tahlil qilmasdan kiritilmaydi."
+  },
+  "policy": {
+    "timecodes": "null until measured from the real file (tools/register_videos.py)",
+    "reencode": "libx264 crf 18 / aac 192k when frame-accurate cut is needed",
+    "outputs": [
+      "mp4 (faststart)",
+      "hls (6 s segments)"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "M08-SEG-01",
+      "video_id": "M08-VID-01",
+      "title": "Kirish: nega to'plamlar?",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S01",
+        "M08-S02",
+        "M08-S03",
+        "M08-S04"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1",
+        "M08-L-8.1.1"
+      ],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-01.vtt",
+      "exercise_ids": [
+        "M08-ML-01-E1",
+        "M08-ML-01-E2",
+        "M08-ML-01-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-02",
+      "video_id": "M08-VID-02",
+      "title": "To'plam va uning elementlari",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S05",
+        "M08-S06"
+      ],
+      "lecture_refs": [
+        "M08-L-DEF-8.1-01",
+        "M08-L-EX-8.1-01",
+        "M08-L-EX-8.1-02",
+        "M08-L-EX-8.1-03",
+        "M08-L-EX-8.1-04"
+      ],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-02.vtt",
+      "exercise_ids": [
+        "M08-ML-02-E1",
+        "M08-ML-02-E2",
+        "M08-ML-02-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-03",
+      "video_id": "M08-VID-03",
+      "title": "To'plam quruvchi (xossa orqali berish)",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S07"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-03.vtt",
+      "exercise_ids": [
+        "M08-ML-03-E1",
+        "M08-ML-03-E2",
+        "M08-ML-03-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-04",
+      "video_id": "M08-VID-04",
+      "title": "Oraliqlar va „tur” tushunchasi",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S08"
+      ],
+      "lecture_refs": [
+        "M08-L-EX-8.1-05"
+      ],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-04.vtt",
+      "exercise_ids": [
+        "M08-ML-04-E1",
+        "M08-ML-04-E2",
+        "M08-ML-04-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-05",
+      "video_id": "M08-VID-05",
+      "title": "Teng to'plamlar. Bo'sh to'plam",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S09"
+      ],
+      "lecture_refs": [
+        "M08-L-DEF-8.1-02",
+        "M08-L-EX-8.1-06"
+      ],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-05.vtt",
+      "exercise_ids": [
+        "M08-ML-05-E1",
+        "M08-ML-05-E2",
+        "M08-ML-05-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-06",
+      "video_id": "M08-VID-06",
+      "title": "Georg Kantor va Rassel paradoksi",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S10",
+        "M08-S11"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO1"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-06.vtt",
+      "exercise_ids": [
+        "M08-ML-06-E1",
+        "M08-ML-06-E2",
+        "M08-ML-06-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-07",
+      "video_id": "M08-VID-07",
+      "title": "V-1. To'plam tushunchasi (faqat video)",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S12",
+        "M08-S13"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO1",
+        "M08-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-07.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M08-SEG-08",
+      "video_id": "M08-VID-08",
+      "title": "Qismto'plam",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S14",
+        "M08-S15"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.3",
+        "M08-L-DEF-8.1-03",
+        "M08-L-EX-8.1-08",
+        "M08-L-EX-8.1-09",
+        "M08-L-FIG-8.1.2"
+      ],
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-08.vtt",
+      "exercise_ids": [
+        "M08-ML-08-E1",
+        "M08-ML-08-E2",
+        "M08-ML-08-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-09",
+      "video_id": "M08-VID-09",
+      "title": "∈ va ⊆: farqni his qilamiz",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S16"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-09.vtt",
+      "exercise_ids": [
+        "M08-ML-09-E1",
+        "M08-ML-09-E2",
+        "M08-ML-09-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-10",
+      "video_id": "M08-VID-10",
+      "title": "To'plam quvvati",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S17"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.4",
+        "M08-L-DEF-8.1-04",
+        "M08-L-DEF-8.1-05",
+        "M08-L-EX-8.1-10",
+        "M08-L-EX-8.1-11",
+        "M08-L-EX-8.1-12",
+        "M08-L-EX-8.1-13"
+      ],
+      "learning_outcomes": [
+        "M08-LO2"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-10.vtt",
+      "exercise_ids": [
+        "M08-ML-10-E1",
+        "M08-ML-10-E2",
+        "M08-ML-10-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-11",
+      "video_id": "M08-VID-11",
+      "title": "Daraja to'plami 𝒫(S)",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S18"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.5",
+        "M08-L-DEF-8.1-06",
+        "M08-L-EX-8.1-14",
+        "M08-L-EX-8.1-15"
+      ],
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-11.vtt",
+      "exercise_ids": [
+        "M08-ML-11-E1",
+        "M08-ML-11-E2",
+        "M08-ML-11-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-12",
+      "video_id": "M08-VID-12",
+      "title": "Tartiblangan n-liklar va Dekart ko'paytma",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S19"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.6",
+        "M08-L-DEF-8.1-07",
+        "M08-L-DEF-8.1-08",
+        "M08-L-DEF-8.1-09",
+        "M08-L-EX-8.1-17",
+        "M08-L-EX-8.1-18",
+        "M08-L-EX-8.1-19",
+        "M08-L-EX-8.1-20"
+      ],
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-12.vtt",
+      "exercise_ids": [
+        "M08-ML-12-E1",
+        "M08-ML-12-E2",
+        "M08-ML-12-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-13",
+      "video_id": "M08-VID-13",
+      "title": "Rene Dekart va amaliy keys",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S20"
+      ],
+      "lecture_refs": [
+        "M08-L-EX-8.1-16",
+        "M08-L-EX-8.1-21"
+      ],
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-13.vtt",
+      "exercise_ids": [
+        "M08-ML-13-E1",
+        "M08-ML-13-E2",
+        "M08-ML-13-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-14",
+      "video_id": "M08-VID-14",
+      "title": "Kvantorlar va rostlik to'plamlari",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S21"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.7",
+        "M08-L-8.1.8",
+        "M08-L-EX-8.1-22",
+        "M08-L-EX-8.1-23",
+        "M08-L-EX-8.1-24"
+      ],
+      "learning_outcomes": [
+        "M08-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-14.vtt",
+      "exercise_ids": [
+        "M08-ML-14-E1",
+        "M08-ML-14-E2",
+        "M08-ML-14-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-15",
+      "video_id": "M08-VID-15",
+      "title": "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma (faqat video)",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S22",
+        "M08-S23"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO2",
+        "M08-LO3"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-15.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M08-SEG-16",
+      "video_id": "M08-VID-16",
+      "title": "Birlashma va kesishma",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S24",
+        "M08-S25"
+      ],
+      "lecture_refs": [
+        "M08-L-8.2",
+        "M08-L-8.2.1",
+        "M08-L-DEF-8.2-01",
+        "M08-L-DEF-8.2-02",
+        "M08-L-DEF-8.2-03",
+        "M08-L-EX-8.2-01",
+        "M08-L-EX-8.2-02",
+        "M08-L-EX-8.2-03",
+        "M08-L-EX-8.2-04",
+        "M08-L-EX-8.2-05",
+        "M08-L-FIG-8.2.1",
+        "M08-L-FIG-8.2.2"
+      ],
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-16.vtt",
+      "exercise_ids": [
+        "M08-ML-16-E1",
+        "M08-ML-16-E2",
+        "M08-ML-16-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-17",
+      "video_id": "M08-VID-17",
+      "title": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S26"
+      ],
+      "lecture_refs": [
+        "M08-L-DEF-8.2-04",
+        "M08-L-DEF-8.2-05",
+        "M08-L-EX-8.2-06",
+        "M08-L-EX-8.2-07",
+        "M08-L-EX-8.2-08",
+        "M08-L-EX-8.2-09",
+        "M08-L-FIG-8.2.3",
+        "M08-L-FIG-8.2.4"
+      ],
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-17.vtt",
+      "exercise_ids": [
+        "M08-ML-17-E1",
+        "M08-ML-17-E2",
+        "M08-ML-17-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-18",
+      "video_id": "M08-VID-18",
+      "title": "Jon Venn va diagrammalar",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S27"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.2",
+        "M08-L-EX-8.1-07",
+        "M08-L-FIG-8.1.1"
+      ],
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-18.vtt",
+      "exercise_ids": [
+        "M08-ML-18-E1",
+        "M08-ML-18-E2",
+        "M08-ML-18-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-19",
+      "video_id": "M08-VID-19",
+      "title": "Kiritish–chiqarish formulasi",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S28"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO4"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-19.vtt",
+      "exercise_ids": [
+        "M08-ML-19-E1",
+        "M08-ML-19-E2",
+        "M08-ML-19-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-20",
+      "video_id": "M08-VID-20",
+      "title": "Asosiy to'plam ayniyatlari",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S29",
+        "M08-S30"
+      ],
+      "lecture_refs": [
+        "M08-L-8.2.2",
+        "M08-L-TAB-8.2.1"
+      ],
+      "learning_outcomes": [
+        "M08-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-20.vtt",
+      "exercise_ids": [
+        "M08-ML-20-E1",
+        "M08-ML-20-E2",
+        "M08-ML-20-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-21",
+      "video_id": "M08-VID-21",
+      "title": "Ayniyatni isbotlashning uch usuli",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S31"
+      ],
+      "lecture_refs": [
+        "M08-L-EX-8.2-10",
+        "M08-L-EX-8.2-11",
+        "M08-L-EX-8.2-12",
+        "M08-L-EX-8.2-13",
+        "M08-L-EX-8.2-14",
+        "M08-L-TAB-8.2.2",
+        "M08-L-TAB-8.2.3"
+      ],
+      "learning_outcomes": [
+        "M08-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-21.vtt",
+      "exercise_ids": [
+        "M08-ML-21-E1",
+        "M08-ML-21-E2",
+        "M08-ML-21-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-22",
+      "video_id": "M08-VID-22",
+      "title": "Umumlashgan birlashma va kesishma",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S32"
+      ],
+      "lecture_refs": [
+        "M08-L-8.2.3",
+        "M08-L-EX-8.2-15",
+        "M08-L-EX-8.2-16",
+        "M08-L-EX-8.2-17",
+        "M08-L-DEF-8.2-06",
+        "M08-L-DEF-8.2-07",
+        "M08-L-FIG-8.2.5"
+      ],
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-22.vtt",
+      "exercise_ids": [
+        "M08-ML-22-E1",
+        "M08-ML-22-E2",
+        "M08-ML-22-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-23",
+      "video_id": "M08-VID-23",
+      "title": "To'plamlarni kompyuterda tasvirlash: bit satrlari",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S33"
+      ],
+      "lecture_refs": [
+        "M08-L-8.2.4",
+        "M08-L-EX-8.2-18",
+        "M08-L-EX-8.2-19",
+        "M08-L-EX-8.2-20"
+      ],
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-23.vtt",
+      "exercise_ids": [
+        "M08-ML-23-E1",
+        "M08-ML-23-E2",
+        "M08-ML-23-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-24",
+      "video_id": "M08-VID-24",
+      "title": "Keys: foydalanuvchi huquqlari bit maskasi sifatida",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S34"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-24.vtt",
+      "exercise_ids": [
+        "M08-ML-24-E1",
+        "M08-ML-24-E2",
+        "M08-ML-24-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-25",
+      "video_id": "M08-VID-25",
+      "title": "Multito'plamlar",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S35"
+      ],
+      "lecture_refs": [
+        "M08-L-8.2.5",
+        "M08-L-EX-8.2-21"
+      ],
+      "learning_outcomes": [
+        "M08-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-25.vtt",
+      "exercise_ids": [
+        "M08-ML-25-E1",
+        "M08-ML-25-E2",
+        "M08-ML-25-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    },
+    {
+      "segment_id": "M08-SEG-26",
+      "video_id": "M08-VID-26",
+      "title": "V-3. To'plamlar ustida amallar (faqat video)",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S36",
+        "M08-S37"
+      ],
+      "lecture_refs": [],
+      "learning_outcomes": [
+        "M08-LO4",
+        "M08-LO6"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-26.vtt",
+      "exercise_ids": [],
+      "video_only": true,
+      "access": "restricted"
+    },
+    {
+      "segment_id": "M08-SEG-27",
+      "video_id": "M08-VID-27",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "source_video": "M08-VID-FULL",
+      "start": null,
+      "end": null,
+      "duration": null,
+      "status": "pending_owner_upload",
+      "slides": [
+        "M08-S38",
+        "M08-S39",
+        "M08-S40",
+        "M08-S41"
+      ],
+      "lecture_refs": [
+        "M08-L-8.1.9",
+        "M08-L-8.2.6"
+      ],
+      "learning_outcomes": [
+        "M08-LO2",
+        "M08-LO3",
+        "M08-LO4",
+        "M08-LO5"
+      ],
+      "transcript": null,
+      "subtitle_file": "subtitles/M08-VID-27.vtt",
+      "exercise_ids": [
+        "M08-ML-27-E1",
+        "M08-ML-27-E2",
+        "M08-ML-27-E3"
+      ],
+      "video_only": false,
+      "access": "public"
+    }
+  ]
+}

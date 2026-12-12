@@ -1,0 +1,81 @@
+{
+  "id": "M08-IC-01",
+  "type": "set-calculator",
+  "title": "To'plam kalkulyatori: ro'yxat, quruvchi va tenglik",
+  "purpose": "To'plamlarni ro'yxat yoki to'plam quruvchi usulida yozing va solishtiring: tartib va takrorlanish ahamiyatsiz, ikkita yozuv bir xil elementlarni bersa — to'plamlar teng.",
+  "config": {
+    "sets": {
+      "A": "{1, 3, 5, 7, 9}",
+      "B": "{x ∈ {1..30} | odd(x) and x < 10}"
+    },
+    "expr": "A = B",
+    "presets": [
+      {
+        "label": "O: ro'yxat = quruvchi",
+        "expr": "A = B",
+        "sets": {
+          "A": "{1, 3, 5, 7, 9}",
+          "B": "{x ∈ {1..30} | odd(x) and x < 10}"
+        }
+      },
+      {
+        "label": "{1, 3, 5} va {3, 5, 1}",
+        "expr": "A = B",
+        "sets": {
+          "A": "{1, 3, 5}",
+          "B": "{3, 5, 1}"
+        }
+      },
+      {
+        "label": "takrorlanish: {a, b, b, c}",
+        "expr": "A = B",
+        "sets": {
+          "A": "{a, b, b, c}",
+          "B": "{c, a, b}"
+        }
+      },
+      {
+        "label": "3 ga karralilar ≤ 12",
+        "expr": "B",
+        "sets": {
+          "A": "{0, 3, 6, 9, 12}",
+          "B": "{x ∈ {0..30} | 3 | x and x ≤ 12}"
+        }
+      },
+      {
+        "label": "rostlik to'plami |x| = 1",
+        "expr": "B",
+        "sets": {
+          "A": "{-1, 1}",
+          "B": "{x ∈ {-10..10} | abs(x) = 1}"
+        }
+      },
+      {
+        "label": "rostlik to'plami x² = 2",
+        "expr": "B",
+        "sets": {
+          "A": "∅",
+          "B": "{x ∈ {-10..10} | x^2 = 2}"
+        }
+      },
+      {
+        "label": "∅ va {∅}",
+        "expr": "A = B",
+        "sets": {
+          "A": "∅",
+          "B": "{∅}"
+        }
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S06",
+    "M08-S07",
+    "M08-S09",
+    "M08-S21",
+    "M08-L-8.1.1",
+    "M08-L-EX-8.1-02",
+    "M08-L-EX-8.1-06",
+    "M08-L-EX-8.1-23"
+  ]
+}

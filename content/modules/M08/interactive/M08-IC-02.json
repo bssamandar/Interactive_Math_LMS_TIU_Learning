@@ -1,0 +1,50 @@
+{
+  "id": "M08-IC-02",
+  "type": "set-calculator",
+  "title": "∈ yoki ⊆? Elementlari to'plam bo'lgan to'plam",
+  "purpose": "x ∈ A — x A ning ro'yxatidagi bitta yozuv; X ⊆ A — X ning har bir elementi A ning ro'yxatida bor. Tasdiqlarni o'zgartirib, T/F qanday chiqishini kuzating.",
+  "config": {
+    "sets": {
+      "A": "{∅, {a}, {b}, {a, b}}"
+    },
+    "expr": "{a} ∈ A",
+    "presets": [
+      {
+        "label": "{a} ∈ A",
+        "expr": "{a} ∈ A"
+      },
+      {
+        "label": "a ∈ A",
+        "expr": "a ∈ A"
+      },
+      {
+        "label": "{a} ⊆ A",
+        "expr": "{a} ⊆ A"
+      },
+      {
+        "label": "{{a}} ⊆ A",
+        "expr": "{{a}} ⊆ A"
+      },
+      {
+        "label": "∅ ∈ A",
+        "expr": "∅ ∈ A"
+      },
+      {
+        "label": "∅ ⊆ A",
+        "expr": "∅ ⊆ A"
+      },
+      {
+        "label": "A = P({a, b})",
+        "expr": "A = P({a, b})"
+      },
+      {
+        "label": "|A|",
+        "expr": "|A|"
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S16",
+    "M08-L-8.1.3"
+  ]
+}

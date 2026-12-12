@@ -1,0 +1,47 @@
+{
+  "id": "M08-IC-07",
+  "type": "set-calculator",
+  "title": "Bit satrlari: to'plam amallari = bitli OR, AND, NOT, XOR",
+  "purpose": "U = {1, …, 10} tartiblangan; har bir qismto'plam 10 bitli satr. Ifodani o'zgartiring va natija satrini A, B satrlari bilan bitma-bit solishtiring.",
+  "config": {
+    "bits": true,
+    "sets": {
+      "U": "{1..10}",
+      "A": "{1, 2, 3, 4, 5}",
+      "B": "{1, 3, 5, 7, 9}"
+    },
+    "expr": "A ∪ B",
+    "presets": [
+      {
+        "label": "A ∪ B (OR)",
+        "expr": "A ∪ B",
+        "expect": "{1, 2, 3, 4, 5, 7, 9}"
+      },
+      {
+        "label": "A ∩ B (AND)",
+        "expr": "A ∩ B",
+        "expect": "{1, 3, 5}"
+      },
+      {
+        "label": "B' (NOT)",
+        "expr": "B'",
+        "expect": "{2, 4, 6, 8, 10}"
+      },
+      {
+        "label": "A ⊕ B (XOR)",
+        "expr": "A ⊕ B"
+      },
+      {
+        "label": "A − B",
+        "expr": "A − B"
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S33",
+    "M08-L-8.2.4",
+    "M08-L-EX-8.2-18",
+    "M08-L-EX-8.2-19",
+    "M08-L-EX-8.2-20"
+  ]
+}

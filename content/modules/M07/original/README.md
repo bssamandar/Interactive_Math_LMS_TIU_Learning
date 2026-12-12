@@ -14,4 +14,4 @@ Ular `restricted/sources/M07/` da saqlanadi; quyida inventar va SHA-256 (o'zgarm
 | textbook_original | — | yo‘q |  |
 | video_full | — | yo‘q |  |
 
-Ma'ruzada havola qilingan, lekin yuklanmagan rasmlar: yo'q
+Ma'ruzada havola qilingan, lekin yuklanmagan rasmlar: 1.png, 3.png, 2.png, 4.png
