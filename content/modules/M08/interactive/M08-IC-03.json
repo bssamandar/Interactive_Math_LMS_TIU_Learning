@@ -1,0 +1,56 @@
+{
+  "id": "M08-IC-03",
+  "type": "set-calculator",
+  "title": "Daraja to'plami va Dekart ko'paytma",
+  "purpose": "𝒫(S) — barcha qismto'plamlar, A × B — barcha tartiblangan juftliklar. Natijani va elementlar sonini ko'ring: |𝒫(S)| = 2ⁿ, |A × B| = |A|·|B|, A × B ≠ B × A.",
+  "config": {
+    "sets": {
+      "A": "{1, 2}",
+      "B": "{a, b, c}"
+    },
+    "expr": "A × B",
+    "presets": [
+      {
+        "label": "A × B",
+        "expr": "A × B"
+      },
+      {
+        "label": "B × A",
+        "expr": "B × A"
+      },
+      {
+        "label": "A × B = B × A ?",
+        "expr": "A × B = B × A"
+      },
+      {
+        "label": "A × A × A",
+        "expr": "A × A × A"
+      },
+      {
+        "label": "𝒫({0, 1, 2})",
+        "expr": "P({0, 1, 2})",
+        "expect": "{∅, {0}, {1}, {2}, {0, 1}, {0, 2}, {1, 2}, {0, 1, 2}}"
+      },
+      {
+        "label": "𝒫(A)",
+        "expr": "P(A)"
+      },
+      {
+        "label": "|𝒫({0, 1, 2, 3, 4})|",
+        "expr": "|P({0, 1, 2, 3, 4})|"
+      },
+      {
+        "label": "𝒫(∅)",
+        "expr": "P(∅)"
+      }
+    ]
+  },
+  "source_refs": [
+    "M08-S18",
+    "M08-S19",
+    "M08-L-EX-8.1-14",
+    "M08-L-EX-8.1-17",
+    "M08-L-EX-8.1-18",
+    "M08-L-EX-8.1-20"
+  ]
+}

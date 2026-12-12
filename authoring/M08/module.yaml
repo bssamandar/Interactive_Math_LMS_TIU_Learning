@@ -1,0 +1,103 @@
+# Authoring source of truth for module M08 (same standard as M01–M07).
+id: M08
+slug: toplamlar-va-amallar
+week: 8
+course: "Diskret tuzilmalar va sonlar nazariyasi"
+department: "Aniq fanlar va raqamli texnologiyalar kafedrasi"
+title: "To'plamlar va ular ustida amallar"
+lecturer: "DSc, dotsent Babayev Samandar Samiyevich"
+lecture_authors: null       # the lecture .tex does not name its authors
+language: uz-Latn
+textbook_sections: ["8.1", "8.2"]   # numbering of the lecture .tex itself (\setcounter{chapter}{7} → 8-BOB)
+dialect: logic              # formula items use propositional logic; sets use tools/lmslib/sets.py
+
+sources:
+  lecture_tex: "8-mavzu_Toplamlar_va_amallar_tahrirlangan.tex"
+  lecture_pdf: null
+  slides_tex: "8-mavzu_Taqdimot_Toplamlar_va_amallar.tex"
+  slides_text: null
+  slides_pdf: "8-mavzu_Taqdimot_Toplamlar_va_amallar.pdf"   # video build (contains V-slides)
+  syllabus: null
+  textbook_original: null
+  video_full: null
+
+# Concepts of modules 1, 2, 6 and 7 that module 8 builds on.
+prior_concepts: [proposition, truth_value, negation, conjunction, disjunction, xor, implication, biconditional, bits, bitwise_ops,
+                 logical_equivalence, de_morgan, equivalence_laws, predicate, domain, universal_quantifier, existential_quantifier,
+                 restricted_quantifier, counterexample, direct_proof, vacuous_trivial, contradiction_proof]
+
+learning_outcomes:
+  - id: M08-LO1
+    text: "To'plamni ro'yxat va to'plam quruvchi usulida yozadi; muhim sonli to'plamlar va oraliqlarni biladi; teng to'plamlar, bo'sh to'plam va singltonni farqlaydi."
+  - id: M08-LO2
+    text: "∈ va ⊆ munosabatlarini farqlaydi, qismto'plam va xos qismto'plamni aniqlaydi, chekli to'plam quvvatini (ichki to'plamlar bilan ham) topadi."
+  - id: M08-LO3
+    text: "Daraja to'plamini va Dekart ko'paytmani yozadi, |𝒫(S)| = 2ⁿ va |A × B| = |A|·|B| formulalarini qo'llaydi; rostlik to'plamini kvantorlar bilan bog'laydi."
+  - id: M08-LO4
+    text: "Birlashma, kesishma, ayirma, to'ldiruvchi va simmetrik ayirmani hisoblaydi, Venn diagrammasida ko'rsatadi va kiritish–chiqarish formulasini qo'llaydi."
+  - id: M08-LO5
+    text: "To'plam ayniyatlarini qismto'plam usuli, mansublik jadvali va ma'lum ayniyatlar zanjiri bilan isbotlaydi; ularni mantiqiy teng kuchliliklar bilan bog'laydi."
+  - id: M08-LO6
+    text: "To'plamlarni bit satrlari bilan tasvirlaydi va amallarni bitli OR/AND/NOT/XOR bilan bajaradi; umumlashgan birlashma/kesishma va multito'plamlar bilan ishlaydi."
+
+concepts:
+  set_motivation: "Nega to'plamlar: diskret tuzilmalar poydevori"
+  set_element: "To'plam va element, a ∈ A"
+  roster: "Ro'yxat usuli va ko'p nuqta"
+  set_builder: "To'plam quruvchi usuli"
+  number_sets: "N, Z, Z⁺, Q, R, R⁺, C"
+  intervals: "Oraliqlar: yopiq va ochiq"
+  sets_of_sets: "Elementlari to'plam bo'lgan to'plamlar"
+  set_equality: "Teng to'plamlar"
+  empty_set: "Bo'sh to'plam va singlton"
+  naive_set_theory: "Naiv to'plamlar nazariyasi va Rassel paradoksi"
+  subset: "Qismto'plam va xos qismto'plam"
+  element_vs_subset: "∈ va ⊆ farqi"
+  cardinality: "Chekli to'plam quvvati"
+  power_set: "Daraja to'plami 𝒫(S)"
+  ordered_tuple: "Tartiblangan n-lik"
+  cartesian_product: "Dekart ko'paytma"
+  relation_intro: "Munosabat — Dekart ko'paytmaning qismto'plami"
+  truth_set: "Rostlik to'plami va kvantorlar"
+  union_intersection: "Birlashma va kesishma; dizyunkt to'plamlar"
+  difference_complement: "Ayirma, to'ldiruvchi, simmetrik ayirma"
+  venn_diagram: "Venn diagrammasi"
+  inclusion_exclusion: "Kiritish–chiqarish formulasi (ikki to'plam)"
+  set_identities: "To'plam ayniyatlari"
+  identity_proofs: "Ayniyatni isbotlash usullari; mansublik jadvali"
+  generalized_ops: "Umumlashgan birlashma va kesishma"
+  bit_strings: "To'plamlarni bit satrlari bilan tasvirlash"
+  bitmask_case: "Bit maskasi: foydalanuvchi huquqlari"
+  multiset: "Multito'plamlar"
+
+segments:
+  - {id: M08-SEG-01, title: "Kirish: nega to'plamlar?", frames: [1, 4], teaches: [set_motivation], lecture: [M08-L-8.1, M08-L-8.1.1], objectives: [M08-LO1]}
+  - {id: M08-SEG-02, title: "To'plam va uning elementlari", frames: [5, 6], teaches: [set_element, roster], lecture: [M08-L-DEF-8.1-01, M08-L-EX-8.1-01, M08-L-EX-8.1-02, M08-L-EX-8.1-03, M08-L-EX-8.1-04], objectives: [M08-LO1]}
+  - {id: M08-SEG-03, title: "To'plam quruvchi (xossa orqali berish)", frames: [7, 7], teaches: [set_builder, number_sets], lecture: [], objectives: [M08-LO1]}
+  - {id: M08-SEG-04, title: "Oraliqlar va „tur” tushunchasi", frames: [8, 8], teaches: [intervals, sets_of_sets], lecture: [M08-L-EX-8.1-05], objectives: [M08-LO1]}
+  - {id: M08-SEG-05, title: "Teng to'plamlar. Bo'sh to'plam", frames: [9, 9], teaches: [set_equality, empty_set], lecture: [M08-L-DEF-8.1-02, M08-L-EX-8.1-06], objectives: [M08-LO1]}
+  - {id: M08-SEG-06, title: "Georg Kantor va Rassel paradoksi", frames: [10, 11], teaches: [naive_set_theory], lecture: [], objectives: [M08-LO1]}
+  - {id: M08-SEG-07, title: "V-1. To'plam tushunchasi (faqat video)", frames: [12, 13], teaches: [], video_only: true, lecture: [], objectives: [M08-LO1, M08-LO2]}
+  - {id: M08-SEG-08, title: "Qismto'plam", frames: [14, 15], teaches: [subset], lecture: [M08-L-8.1.3, M08-L-DEF-8.1-03, M08-L-EX-8.1-08, M08-L-EX-8.1-09, M08-L-FIG-8.1.2], objectives: [M08-LO2]}
+  - {id: M08-SEG-09, title: "∈ va ⊆: farqni his qilamiz", frames: [16, 16], teaches: [element_vs_subset], lecture: [], objectives: [M08-LO2]}
+  - {id: M08-SEG-10, title: "To'plam quvvati", frames: [17, 17], teaches: [cardinality], lecture: [M08-L-8.1.4, M08-L-DEF-8.1-04, M08-L-DEF-8.1-05, M08-L-EX-8.1-10, M08-L-EX-8.1-11, M08-L-EX-8.1-12, M08-L-EX-8.1-13], objectives: [M08-LO2]}
+  - {id: M08-SEG-11, title: "Daraja to'plami 𝒫(S)", frames: [18, 18], teaches: [power_set], lecture: [M08-L-8.1.5, M08-L-DEF-8.1-06, M08-L-EX-8.1-14, M08-L-EX-8.1-15], objectives: [M08-LO3]}
+  - {id: M08-SEG-12, title: "Tartiblangan n-liklar va Dekart ko'paytma", frames: [19, 19], teaches: [ordered_tuple, cartesian_product], lecture: [M08-L-8.1.6, M08-L-DEF-8.1-07, M08-L-DEF-8.1-08, M08-L-DEF-8.1-09, M08-L-EX-8.1-17, M08-L-EX-8.1-18, M08-L-EX-8.1-19, M08-L-EX-8.1-20], objectives: [M08-LO3]}
+  - {id: M08-SEG-13, title: "Rene Dekart va amaliy keys", frames: [20, 20], teaches: [relation_intro], lecture: [M08-L-EX-8.1-16, M08-L-EX-8.1-21], objectives: [M08-LO3]}
+  - {id: M08-SEG-14, title: "Kvantorlar va rostlik to'plamlari", frames: [21, 21], teaches: [truth_set], lecture: [M08-L-8.1.7, M08-L-8.1.8, M08-L-EX-8.1-22, M08-L-EX-8.1-23, M08-L-EX-8.1-24], objectives: [M08-LO3]}
+  - {id: M08-SEG-15, title: "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma (faqat video)", frames: [22, 23], teaches: [], video_only: true, lecture: [], objectives: [M08-LO2, M08-LO3]}
+  - {id: M08-SEG-16, title: "Birlashma va kesishma", frames: [24, 25], teaches: [union_intersection], lecture: [M08-L-8.2, M08-L-8.2.1, M08-L-DEF-8.2-01, M08-L-DEF-8.2-02, M08-L-DEF-8.2-03, M08-L-EX-8.2-01, M08-L-EX-8.2-02, M08-L-EX-8.2-03, M08-L-EX-8.2-04, M08-L-EX-8.2-05, M08-L-FIG-8.2.1, M08-L-FIG-8.2.2], objectives: [M08-LO4]}
+  - {id: M08-SEG-17, title: "Ayirma, to'ldiruvchi, simmetrik ayirma", frames: [26, 26], teaches: [difference_complement], lecture: [M08-L-DEF-8.2-04, M08-L-DEF-8.2-05, M08-L-EX-8.2-06, M08-L-EX-8.2-07, M08-L-EX-8.2-08, M08-L-EX-8.2-09, M08-L-FIG-8.2.3, M08-L-FIG-8.2.4], objectives: [M08-LO4]}
+  - {id: M08-SEG-18, title: "Jon Venn va diagrammalar", frames: [27, 27], teaches: [venn_diagram], lecture: [M08-L-8.1.2, M08-L-EX-8.1-07, M08-L-FIG-8.1.1], objectives: [M08-LO4]}
+  - {id: M08-SEG-19, title: "Kiritish–chiqarish formulasi", frames: [28, 28], teaches: [inclusion_exclusion], lecture: [], objectives: [M08-LO4]}
+  - {id: M08-SEG-20, title: "Asosiy to'plam ayniyatlari", frames: [29, 30], teaches: [set_identities], lecture: [M08-L-8.2.2, M08-L-TAB-8.2.1], objectives: [M08-LO5]}
+  - {id: M08-SEG-21, title: "Ayniyatni isbotlashning uch usuli", frames: [31, 31], teaches: [identity_proofs], lecture: [M08-L-EX-8.2-10, M08-L-EX-8.2-11, M08-L-EX-8.2-12, M08-L-EX-8.2-13, M08-L-EX-8.2-14, M08-L-TAB-8.2.2, M08-L-TAB-8.2.3], objectives: [M08-LO5]}
+  - {id: M08-SEG-22, title: "Umumlashgan birlashma va kesishma", frames: [32, 32], teaches: [generalized_ops], lecture: [M08-L-8.2.3, M08-L-EX-8.2-15, M08-L-EX-8.2-16, M08-L-EX-8.2-17, M08-L-DEF-8.2-06, M08-L-DEF-8.2-07, M08-L-FIG-8.2.5], objectives: [M08-LO6]}
+  - {id: M08-SEG-23, title: "To'plamlarni kompyuterda tasvirlash: bit satrlari", frames: [33, 33], teaches: [bit_strings], lecture: [M08-L-8.2.4, M08-L-EX-8.2-18, M08-L-EX-8.2-19, M08-L-EX-8.2-20], objectives: [M08-LO6]}
+  - {id: M08-SEG-24, title: "Keys: foydalanuvchi huquqlari bit maskasi sifatida", frames: [34, 34], teaches: [bitmask_case], lecture: [], objectives: [M08-LO6]}
+  - {id: M08-SEG-25, title: "Multito'plamlar", frames: [35, 35], teaches: [multiset], lecture: [M08-L-8.2.5, M08-L-EX-8.2-21], objectives: [M08-LO6]}
+  - {id: M08-SEG-26, title: "V-3. To'plamlar ustida amallar (faqat video)", frames: [36, 37], teaches: [], video_only: true, lecture: [], objectives: [M08-LO4, M08-LO6]}
+  - {id: M08-SEG-27, title: "Xulosa va o'zingizni tekshiring", frames: [38, 41], teaches: [], lecture: [M08-L-8.1.9, M08-L-8.2.6], objectives: [M08-LO2, M08-LO3, M08-LO4, M08-LO5]}
+
+# The slide parts 1–2 follow §8.1 of the lecture, parts 3–4 follow §8.2.
+slide_example_map: {"1": "8.1", "2": "8.1", "3": "8.2", "4": "8.2"}

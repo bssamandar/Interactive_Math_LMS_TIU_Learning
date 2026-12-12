@@ -48,9 +48,58 @@ def _replace_cmd(s: str, cmd: str, fn) -> str:
         i = end
 
 
+def _expand_boxes(body: str) -> str:
+    """Biography boxes keep their title and text (pandoc drops unknown macros and box options):
+    \\biografiya{TITLE}{image}{TEXT} (lectures 7+) and \\begin{tcolorbox}[..., title={TITLE}] (lecture 6)."""
+    out, i = [], 0
+    rx = re.compile(r"\\biografiya\s*\{")
+    while True:
+        m = rx.search(body, i)
+        if not m:
+            out.append(body[i:])
+            break
+        e1 = _balanced(body, m.end() - 1)
+        j = body.index("{", e1)
+        e2 = _balanced(body, j)
+        k = body.index("{", e2)
+        e3 = _balanced(body, k)
+        title, img, text = body[m.end():e1 - 1], body[j + 1:e2 - 1], body[k + 1:e3 - 1]
+        out.append(body[i:m.start()])
+        out.append(f"\n\n\\textbf{{{title}}}\n\n\\includegraphics{{{img}}}\n\n{text}\n\n")
+        i = e3
+    body = "".join(out)
+    out, i = [], 0
+    rx = re.compile(r"\\begin\{tcolorbox\}\[")
+    while True:
+        m = rx.search(body, i)
+        if not m:
+            out.append(body[i:])
+            break
+        depth, j = 0, m.end()
+        while j < len(body):
+            c = body[j]
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            elif c == "]" and depth == 0:
+                break
+            j += 1
+        opts = body[m.end():j]
+        t = re.search(r"title\s*=\s*\{", opts)
+        out.append(body[i:m.start()] + "\\begin{tcolorbox}")
+        if t:
+            te = _balanced(opts, t.end() - 1)
+            title = re.sub(r"\\(?:sffamily|bfseries|small)\b\s*", "", opts[t.end():te - 1]).strip()
+            out.append(f"\n\n\\textbf{{{title}}}\n\n")
+        i = j + 1
+    return "".join(out)
+
+
 def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     body = tex[tex.find("\\begin{document}") + len("\\begin{document}"): tex.rfind("\\end{document}")]
     body = strip_comments(body)
+    body = _expand_boxes(body)
     # bibliography: \cite{k} -> [n] in \bibitem order, and the list as a numbered "Adabiyotlar" block
     keys = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", body)
     if keys:
@@ -67,12 +116,16 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
     chapter = 0
     m = re.search(r"\\setcounter\{chapter\}\{(\d+)\}", body)
     tokens = re.compile(
-        r"\\setcounter\{(?:chapter|section)\}\{(\d+)\}|\\chapter\*?\{|\\section(\*?)\{|\\subsection(\*?)\{|"
+        r"\\setcounter\{(?:chapter|section)\}\{(\d+)\}|\\chapter\*?(?:\[[^\]]*\])?\{|\\section(\*?)\{|\\subsection(\*?)\{|"
         r"\\begin\{definitionbox\}\{([^}]*)\}|\\begin\{examplebox\}\{([^}]*)\}|"
         r"\\captionof\{(table|figure)\}|\\caption(\*?)(?=\{)|\\marginlink\{|\\includegraphics(\[[^\]]*\])?\{([^}]*)\}|"
         r"\\begin\{(tikzpicture|circuitikz)\}|\\begin\{definition\}")
     sec = sub = 0
     tab = fig = 0
+    # definitionbox numbers restart in every section in some lectures (M08: 1–9, then 1–7):
+    # then every definition id carries its section, e.g. M08-L-DEF-8.2-03
+    _dnums = re.findall(r"\\begin\{definitionbox\}\{([^}]*)\}", body)
+    def_by_section = len(_dnums) != len(set(_dnums))
     plain_def = 0          # \begin{definition} (theorem-style, numbered per chapter: "3.1", "3.2")
     in_exercises = None
     out: List[str] = []
@@ -145,6 +198,8 @@ def convert_lecture(tex: str, module_id: str) -> Tuple[str, Dict]:
         if g.startswith("\\begin{definitionbox}"):
             n = mt.group(4)
             did = f"{module_id}-L-DEF-{int(n):02d}" if n.isdigit() else f"{module_id}-L-DEF-{n}"
+            if def_by_section:
+                did = f"{module_id}-L-DEF-{label(sec)}-{int(n):02d}" if n.isdigit() else f"{module_id}-L-DEF-{label(sec)}-{n}"
             close = body.find("\\end{definitionbox}", mt.end())
             index["definitions"].append({"id": did, "number": n, "section": label(sec), "subsection": label(sec, sub) if sub else None,
                                          "text": _plain(body[mt.end():close])})

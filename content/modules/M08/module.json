@@ -1,0 +1,532 @@
+{
+  "id": "M08",
+  "slug": "toplamlar-va-amallar",
+  "week": 8,
+  "title": "To'plamlar va ular ustida amallar",
+  "course": "Diskret tuzilmalar va sonlar nazariyasi",
+  "department": "Aniq fanlar va raqamli texnologiyalar kafedrasi",
+  "lecturer": "DSc, dotsent Babayev Samandar Samiyevich",
+  "lecture_authors": null,
+  "language": "uz-Latn",
+  "textbook_sections": [
+    "8.1",
+    "8.2"
+  ],
+  "dialect": "logic",
+  "content_standard_version": "1.0",
+  "learning_outcomes": [
+    {
+      "id": "M08-LO1",
+      "text": "To'plamni ro'yxat va to'plam quruvchi usulida yozadi; muhim sonli to'plamlar va oraliqlarni biladi; teng to'plamlar, bo'sh to'plam va singltonni farqlaydi."
+    },
+    {
+      "id": "M08-LO2",
+      "text": "∈ va ⊆ munosabatlarini farqlaydi, qismto'plam va xos qismto'plamni aniqlaydi, chekli to'plam quvvatini (ichki to'plamlar bilan ham) topadi."
+    },
+    {
+      "id": "M08-LO3",
+      "text": "Daraja to'plamini va Dekart ko'paytmani yozadi, |𝒫(S)| = 2ⁿ va |A × B| = |A|·|B| formulalarini qo'llaydi; rostlik to'plamini kvantorlar bilan bog'laydi."
+    },
+    {
+      "id": "M08-LO4",
+      "text": "Birlashma, kesishma, ayirma, to'ldiruvchi va simmetrik ayirmani hisoblaydi, Venn diagrammasida ko'rsatadi va kiritish–chiqarish formulasini qo'llaydi."
+    },
+    {
+      "id": "M08-LO5",
+      "text": "To'plam ayniyatlarini qismto'plam usuli, mansublik jadvali va ma'lum ayniyatlar zanjiri bilan isbotlaydi; ularni mantiqiy teng kuchliliklar bilan bog'laydi."
+    },
+    {
+      "id": "M08-LO6",
+      "text": "To'plamlarni bit satrlari bilan tasvirlaydi va amallarni bitli OR/AND/NOT/XOR bilan bajaradi; umumlashgan birlashma/kesishma va multito'plamlar bilan ishlaydi."
+    }
+  ],
+  "concepts": {
+    "set_motivation": "Nega to'plamlar: diskret tuzilmalar poydevori",
+    "set_element": "To'plam va element, a ∈ A",
+    "roster": "Ro'yxat usuli va ko'p nuqta",
+    "set_builder": "To'plam quruvchi usuli",
+    "number_sets": "N, Z, Z⁺, Q, R, R⁺, C",
+    "intervals": "Oraliqlar: yopiq va ochiq",
+    "sets_of_sets": "Elementlari to'plam bo'lgan to'plamlar",
+    "set_equality": "Teng to'plamlar",
+    "empty_set": "Bo'sh to'plam va singlton",
+    "naive_set_theory": "Naiv to'plamlar nazariyasi va Rassel paradoksi",
+    "subset": "Qismto'plam va xos qismto'plam",
+    "element_vs_subset": "∈ va ⊆ farqi",
+    "cardinality": "Chekli to'plam quvvati",
+    "power_set": "Daraja to'plami 𝒫(S)",
+    "ordered_tuple": "Tartiblangan n-lik",
+    "cartesian_product": "Dekart ko'paytma",
+    "relation_intro": "Munosabat — Dekart ko'paytmaning qismto'plami",
+    "truth_set": "Rostlik to'plami va kvantorlar",
+    "union_intersection": "Birlashma va kesishma; dizyunkt to'plamlar",
+    "difference_complement": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+    "venn_diagram": "Venn diagrammasi",
+    "inclusion_exclusion": "Kiritish–chiqarish formulasi (ikki to'plam)",
+    "set_identities": "To'plam ayniyatlari",
+    "identity_proofs": "Ayniyatni isbotlash usullari; mansublik jadvali",
+    "generalized_ops": "Umumlashgan birlashma va kesishma",
+    "bit_strings": "To'plamlarni bit satrlari bilan tasvirlash",
+    "bitmask_case": "Bit maskasi: foydalanuvchi huquqlari",
+    "multiset": "Multito'plamlar"
+  },
+  "lessons": [
+    {
+      "id": "M08-ML-01",
+      "title": "Kirish: nega to'plamlar?",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-02",
+      "title": "To'plam va uning elementlari",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-03",
+      "title": "To'plam quruvchi (xossa orqali berish)",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-04",
+      "title": "Oraliqlar va „tur” tushunchasi",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-05",
+      "title": "Teng to'plamlar. Bo'sh to'plam",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-06",
+      "title": "Georg Kantor va Rassel paradoksi",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-07",
+      "title": "V-1. To'plam tushunchasi (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M08-ML-08",
+      "title": "Qismto'plam",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-09",
+      "title": "∈ va ⊆: farqni his qilamiz",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-10",
+      "title": "To'plam quvvati",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-11",
+      "title": "Daraja to'plami 𝒫(S)",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-12",
+      "title": "Tartiblangan n-liklar va Dekart ko'paytma",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-13",
+      "title": "Rene Dekart va amaliy keys",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-14",
+      "title": "Kvantorlar va rostlik to'plamlari",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-15",
+      "title": "V-2. Qismto'plam, daraja to'plami, Dekart ko'paytma (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M08-ML-16",
+      "title": "Birlashma va kesishma",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-17",
+      "title": "Ayirma, to'ldiruvchi, simmetrik ayirma",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-18",
+      "title": "Jon Venn va diagrammalar",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-19",
+      "title": "Kiritish–chiqarish formulasi",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-20",
+      "title": "Asosiy to'plam ayniyatlari",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-21",
+      "title": "Ayniyatni isbotlashning uch usuli",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-22",
+      "title": "Umumlashgan birlashma va kesishma",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-23",
+      "title": "To'plamlarni kompyuterda tasvirlash: bit satrlari",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-24",
+      "title": "Keys: foydalanuvchi huquqlari bit maskasi sifatida",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-25",
+      "title": "Multito'plamlar",
+      "video_only": false
+    },
+    {
+      "id": "M08-ML-26",
+      "title": "V-3. To'plamlar ustida amallar (faqat video)",
+      "video_only": true
+    },
+    {
+      "id": "M08-ML-27",
+      "title": "Xulosa va o'zingizni tekshiring",
+      "video_only": false
+    }
+  ],
+  "end_of_module": {
+    "summary_lecture": "lecture.md",
+    "key_formulas": [
+      {
+        "latex": "\\{1, 3, 5\\} = \\{5, 1, 3\\}",
+        "label": "Tartib ahamiyatsiz",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A = B \\iff \\forall x\\,(x \\in A \\leftrightarrow x \\in B)",
+        "label": "Teng to'plamlar (2-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\{a, b, b, c\\} = \\{c, a, b\\}",
+        "label": "Takrorlanish ahamiyatsiz",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\subseteq B \\iff \\forall x\\,(x \\in A \\rightarrow x \\in B)",
+        "label": "Qismto'plam (3-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\emptyset \\subseteq S,\\quad S \\subseteq S",
+        "label": "1-teorema (S = {1, 2} da tekshirildi)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "|\\{1, \\{1, 2\\}, \\{1, 2, 3\\}\\}| = 3",
+        "label": "Ichki to'plam — bitta element (S17)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "|S| = n \\Rightarrow |\\mathcal P(S)| = 2^n",
+        "label": "Daraja to'plami quvvati (n = 5 da tekshirildi)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\times B = \\{(a, b) \\mid a \\in A \\wedge b \\in B\\}",
+        "label": "Dekart ko'paytma (8-ta'rif)",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "|A \\times B| = |A| \\cdot |B|",
+        "label": "A = {0, 1, 2}, B = {p, q} da tekshirildi",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cup B = \\{x \\mid x \\in A \\vee x \\in B\\}",
+        "label": "Birlashma",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "A \\cap B = \\{x \\mid x \\in A \\wedge x \\in B\\}",
+        "label": "Kesishma",
+        "origin": "authored_from_source",
+        "engine_verified": false
+      },
+      {
+        "latex": "\\{1, 3, 5\\} \\cup \\{1, 2, 3\\} = \\{1, 2, 3, 5\\}",
+        "label": "1-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A - B = A \\cap \\overline{B}",
+        "label": "Ayirma to'ldiruvchi orqali",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\oplus B = (A - B) \\cup (B - A)",
+        "label": "Simmetrik ayirma (S26)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "|A \\cup B| = |A| + |B| - |A \\cap B|",
+        "label": "Kiritish–chiqarish (A = {1, 2, 3, 4}, B = {3, 4, 5} da tekshirildi)",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\overline{A \\cap B} = \\overline A \\cup \\overline B",
+        "label": "De Morgan",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\overline{A \\cup B} = \\overline A \\cap \\overline B",
+        "label": "De Morgan",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)",
+        "label": "Distributivlik",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cup (A \\cap B) = A",
+        "label": "Yutilish",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cup \\overline A = U,\\quad A \\cap \\overline A = \\emptyset",
+        "label": "To'ldiruvchi qonunlari",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "\\overline{A \\cup (B \\cap C)} = (\\overline C \\cup \\overline B) \\cap \\overline A",
+        "label": "14-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cup B \\cup C = \\{0, 1, 2, 3, 4, 6, 8, 9\\}",
+        "label": "15-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      },
+      {
+        "latex": "A \\cap B \\cap C = \\{0\\}",
+        "label": "15-misol",
+        "origin": "authored_from_source",
+        "engine_verified": true
+      }
+    ],
+    "practice": [
+      "M08-ML-01-E3",
+      "M08-ML-04-E3",
+      "M08-ML-06-E3",
+      "M08-ML-13-E3",
+      "M08-ML-18-E3",
+      "M08-ML-19-E2",
+      "M08-ML-21-E3",
+      "M08-ML-24-E3",
+      "M08-ML-27-E3"
+    ],
+    "independent_work": [],
+    "assessment": "assessment.json",
+    "review_recommendations": "computed in the LMS from exercise results per learning outcome",
+    "full_video": "M08-VID-FULL"
+  },
+  "sources": [
+    {
+      "role": "lecture_tex",
+      "file": "8-mavzu_Toplamlar_va_amallar_tahrirlangan.tex",
+      "present": true,
+      "bytes": 92585,
+      "sha256": "13387c3ea6f382d5bc6f80762ef0abdc20a56dd2de8b8b5ce35ef0ebd2bc0a44",
+      "stored": "restricted/sources/M08/8-mavzu_Toplamlar_va_amallar_tahrirlangan.tex"
+    },
+    {
+      "role": "lecture_pdf",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_tex",
+      "file": "8-mavzu_Taqdimot_Toplamlar_va_amallar.tex",
+      "present": true,
+      "bytes": 61167,
+      "sha256": "c1213d1bb40210fec5732686aff34e59089e847e7dca70c14c9c056cc4ae69ed",
+      "stored": "restricted/sources/M08/8-mavzu_Taqdimot_Toplamlar_va_amallar.tex"
+    },
+    {
+      "role": "slides_text",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "slides_pdf",
+      "file": "8-mavzu_Taqdimot_Toplamlar_va_amallar.pdf",
+      "present": true,
+      "bytes": 517661,
+      "sha256": "d1aad97f77b0bd450ee493c47cef0352ec97ebe905889efac4a1a6d5b264e6e8",
+      "stored": "restricted/sources/M08/8-mavzu_Taqdimot_Toplamlar_va_amallar.pdf"
+    },
+    {
+      "role": "syllabus",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "textbook_original",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    },
+    {
+      "role": "video_full",
+      "file": null,
+      "present": false,
+      "note": "not supplied by the owner yet"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "SOURCE_INVENTORY",
+      "status": "done",
+      "artifact": "original/README.md"
+    },
+    {
+      "stage": "SOURCE_ALIGNMENT",
+      "status": "done",
+      "artifact": "source_alignment.json"
+    },
+    {
+      "stage": "VIDEO_TRANSCRIPTION",
+      "status": "blocked",
+      "artifact": "full_transcript.txt — video not uploaded"
+    },
+    {
+      "stage": "SLIDE_MAPPING",
+      "status": "partial",
+      "artifact": "slides_manifest.json — slide→segment done; slide→timecode needs video"
+    },
+    {
+      "stage": "SEMANTIC_SEGMENTATION",
+      "status": "planned",
+      "artifact": "segments derived from slides; to be confirmed against video"
+    },
+    {
+      "stage": "VIDEO_CUT_MANIFEST",
+      "status": "planned",
+      "artifact": "video_cut_manifest.json — timecodes null"
+    },
+    {
+      "stage": "VIDEO_PROCESSING",
+      "status": "blocked",
+      "artifact": "videos/ — owner uploads cut files"
+    },
+    {
+      "stage": "MICROLESSON_DESIGN",
+      "status": "done",
+      "artifact": "micro_lessons.json"
+    },
+    {
+      "stage": "INTERACTIVE_EXERCISES",
+      "status": "done",
+      "artifact": "exercises.json, interactive_components.json"
+    },
+    {
+      "stage": "ASSESSMENT",
+      "status": "done",
+      "artifact": "assessment.json (blueprint) + restricted"
+    },
+    {
+      "stage": "MATHEMATICAL_VALIDATION",
+      "status": "pass",
+      "artifact": "qa_report.json"
+    },
+    {
+      "stage": "PEDAGOGICAL_REVIEW",
+      "status": "pending",
+      "artifact": "external AI reviewer"
+    },
+    {
+      "stage": "LMS_STAGING",
+      "status": "done",
+      "artifact": "lms/ staging viewer"
+    },
+    {
+      "stage": "FINAL_APPROVAL",
+      "status": "pending",
+      "artifact": "owner"
+    },
+    {
+      "stage": "PRODUCTION_RELEASE",
+      "status": "not_started",
+      "artifact": "only after owner approval"
+    }
+  ],
+  "files": [
+    "module.json",
+    "source_alignment.json",
+    "lecture.md",
+    "slides_manifest.json",
+    "full_transcript.txt",
+    "video_cut_manifest.json",
+    "video_segments.json",
+    "micro_lessons.json",
+    "exercises.json",
+    "interactive_components.json",
+    "assessment.json",
+    "glossary.json",
+    "qa_report.json",
+    "math_errors_report.json"
+  ],
+  "stats": {
+    "segments": 27,
+    "lessons": 27,
+    "exercises": 72,
+    "exercise_levels": {
+      "identify": 19,
+      "apply": 40,
+      "solve": 2,
+      "error_analysis": 4,
+      "transfer": 7
+    },
+    "components": 8,
+    "glossary_terms": 30,
+    "slide_frames": 41
+  }
+}

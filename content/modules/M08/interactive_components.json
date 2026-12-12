@@ -1,0 +1,503 @@
+{
+  "module": "M08",
+  "components": [
+    {
+      "id": "M08-IC-01",
+      "type": "set-calculator",
+      "title": "To'plam kalkulyatori: ro'yxat, quruvchi va tenglik",
+      "purpose": "To'plamlarni ro'yxat yoki to'plam quruvchi usulida yozing va solishtiring: tartib va takrorlanish ahamiyatsiz, ikkita yozuv bir xil elementlarni bersa — to'plamlar teng.",
+      "config": {
+        "sets": {
+          "A": "{1, 3, 5, 7, 9}",
+          "B": "{x ∈ {1..30} | odd(x) and x < 10}"
+        },
+        "expr": "A = B",
+        "presets": [
+          {
+            "label": "O: ro'yxat = quruvchi",
+            "expr": "A = B",
+            "sets": {
+              "A": "{1, 3, 5, 7, 9}",
+              "B": "{x ∈ {1..30} | odd(x) and x < 10}"
+            }
+          },
+          {
+            "label": "{1, 3, 5} va {3, 5, 1}",
+            "expr": "A = B",
+            "sets": {
+              "A": "{1, 3, 5}",
+              "B": "{3, 5, 1}"
+            }
+          },
+          {
+            "label": "takrorlanish: {a, b, b, c}",
+            "expr": "A = B",
+            "sets": {
+              "A": "{a, b, b, c}",
+              "B": "{c, a, b}"
+            }
+          },
+          {
+            "label": "3 ga karralilar ≤ 12",
+            "expr": "B",
+            "sets": {
+              "A": "{0, 3, 6, 9, 12}",
+              "B": "{x ∈ {0..30} | 3 | x and x ≤ 12}"
+            }
+          },
+          {
+            "label": "rostlik to'plami |x| = 1",
+            "expr": "B",
+            "sets": {
+              "A": "{-1, 1}",
+              "B": "{x ∈ {-10..10} | abs(x) = 1}"
+            }
+          },
+          {
+            "label": "rostlik to'plami x² = 2",
+            "expr": "B",
+            "sets": {
+              "A": "∅",
+              "B": "{x ∈ {-10..10} | x^2 = 2}"
+            }
+          },
+          {
+            "label": "∅ va {∅}",
+            "expr": "A = B",
+            "sets": {
+              "A": "∅",
+              "B": "{∅}"
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S06",
+        "M08-S07",
+        "M08-S09",
+        "M08-S21",
+        "M08-L-8.1.1",
+        "M08-L-EX-8.1-02",
+        "M08-L-EX-8.1-06",
+        "M08-L-EX-8.1-23"
+      ]
+    },
+    {
+      "id": "M08-IC-02",
+      "type": "set-calculator",
+      "title": "∈ yoki ⊆? Elementlari to'plam bo'lgan to'plam",
+      "purpose": "x ∈ A — x A ning ro'yxatidagi bitta yozuv; X ⊆ A — X ning har bir elementi A ning ro'yxatida bor. Tasdiqlarni o'zgartirib, T/F qanday chiqishini kuzating.",
+      "config": {
+        "sets": {
+          "A": "{∅, {a}, {b}, {a, b}}"
+        },
+        "expr": "{a} ∈ A",
+        "presets": [
+          {
+            "label": "{a} ∈ A",
+            "expr": "{a} ∈ A"
+          },
+          {
+            "label": "a ∈ A",
+            "expr": "a ∈ A"
+          },
+          {
+            "label": "{a} ⊆ A",
+            "expr": "{a} ⊆ A"
+          },
+          {
+            "label": "{{a}} ⊆ A",
+            "expr": "{{a}} ⊆ A"
+          },
+          {
+            "label": "∅ ∈ A",
+            "expr": "∅ ∈ A"
+          },
+          {
+            "label": "∅ ⊆ A",
+            "expr": "∅ ⊆ A"
+          },
+          {
+            "label": "A = P({a, b})",
+            "expr": "A = P({a, b})"
+          },
+          {
+            "label": "|A|",
+            "expr": "|A|"
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S16",
+        "M08-L-8.1.3"
+      ]
+    },
+    {
+      "id": "M08-IC-03",
+      "type": "set-calculator",
+      "title": "Daraja to'plami va Dekart ko'paytma",
+      "purpose": "𝒫(S) — barcha qismto'plamlar, A × B — barcha tartiblangan juftliklar. Natijani va elementlar sonini ko'ring: |𝒫(S)| = 2ⁿ, |A × B| = |A|·|B|, A × B ≠ B × A.",
+      "config": {
+        "sets": {
+          "A": "{1, 2}",
+          "B": "{a, b, c}"
+        },
+        "expr": "A × B",
+        "presets": [
+          {
+            "label": "A × B",
+            "expr": "A × B"
+          },
+          {
+            "label": "B × A",
+            "expr": "B × A"
+          },
+          {
+            "label": "A × B = B × A ?",
+            "expr": "A × B = B × A"
+          },
+          {
+            "label": "A × A × A",
+            "expr": "A × A × A"
+          },
+          {
+            "label": "𝒫({0, 1, 2})",
+            "expr": "P({0, 1, 2})",
+            "expect": "{∅, {0}, {1}, {2}, {0, 1}, {0, 2}, {1, 2}, {0, 1, 2}}"
+          },
+          {
+            "label": "𝒫(A)",
+            "expr": "P(A)"
+          },
+          {
+            "label": "|𝒫({0, 1, 2, 3, 4})|",
+            "expr": "|P({0, 1, 2, 3, 4})|"
+          },
+          {
+            "label": "𝒫(∅)",
+            "expr": "P(∅)"
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S18",
+        "M08-S19",
+        "M08-L-EX-8.1-14",
+        "M08-L-EX-8.1-17",
+        "M08-L-EX-8.1-18",
+        "M08-L-EX-8.1-20"
+      ]
+    },
+    {
+      "id": "M08-IC-04",
+      "type": "venn-lab",
+      "title": "Venn diagrammasi: ∪, ∩, −, to'ldiruvchi, ⊕",
+      "purpose": "Ifodani yozing yoki tanlang: diagrammada mos sohalar bo'yaladi, elementlar o'z sohasida ko'rinadi, pastda natija va mansublik jadvali (1 — tegishli, 0 — tegishli emas).",
+      "config": {
+        "names": [
+          "A",
+          "B"
+        ],
+        "sets": {
+          "U": "{1..9}",
+          "A": "{1, 3, 5}",
+          "B": "{1, 2, 3}"
+        },
+        "expr": "A ∪ B",
+        "presets": [
+          {
+            "label": "A ∪ B",
+            "expr": "A ∪ B",
+            "expect": "{1, 2, 3, 5}"
+          },
+          {
+            "label": "A ∩ B",
+            "expr": "A ∩ B",
+            "expect": "{1, 3}"
+          },
+          {
+            "label": "A − B",
+            "expr": "A − B",
+            "expect": "{5}"
+          },
+          {
+            "label": "B − A",
+            "expr": "B − A",
+            "expect": "{2}"
+          },
+          {
+            "label": "A ⊕ B",
+            "expr": "A ⊕ B",
+            "expect": "{2, 5}"
+          },
+          {
+            "label": "A'",
+            "expr": "A'"
+          },
+          {
+            "label": "A ∩ B'",
+            "expr": "A ∩ B'"
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S25",
+        "M08-S26",
+        "M08-S27",
+        "M08-L-EX-8.2-01",
+        "M08-L-EX-8.2-03",
+        "M08-L-EX-8.2-06",
+        "M08-L-FIG-8.2.1",
+        "M08-L-FIG-8.2.2",
+        "M08-L-FIG-8.2.3",
+        "M08-L-FIG-8.2.4"
+      ]
+    },
+    {
+      "id": "M08-IC-05",
+      "type": "inclusion-exclusion",
+      "title": "Kiritish–chiqarish: |A ∪ B| = |A| + |B| − |A ∩ B|",
+      "purpose": "Sonlarni o'zgartiring: |A| + |B| kesishmani ikki marta sanaydi, shuning uchun |A ∩ B| bir marta ayiriladi. Diagrammada har bir sohadagi elementlar soni ko'rinadi.",
+      "config": {
+        "total": 40,
+        "a": 25,
+        "b": 18,
+        "ab": 10,
+        "labels": {
+          "A": "Matematika",
+          "B": "Fizika",
+          "item": "talaba"
+        },
+        "presets": [
+          {
+            "label": "40 talaba: matematika / fizika",
+            "total": 40,
+            "a": 25,
+            "b": 18,
+            "ab": 10,
+            "labels": {
+              "A": "Matematika",
+              "B": "Fizika",
+              "item": "talaba"
+            },
+            "expect_union": 33
+          },
+          {
+            "label": "200 talaba: ingliz / nemis tili",
+            "total": 200,
+            "a": 120,
+            "b": 90,
+            "ab": 40,
+            "labels": {
+              "A": "Ingliz",
+              "B": "Nemis",
+              "item": "talaba"
+            },
+            "expect_union": 170
+          },
+          {
+            "label": "|A| = 4, |B| = 6, |A ∩ B| = 2",
+            "a": 4,
+            "b": 6,
+            "ab": 2,
+            "labels": {
+              "A": "A",
+              "B": "B",
+              "item": "element"
+            },
+            "expect_union": 8
+          },
+          {
+            "label": "dizyunkt: |A ∩ B| = 0",
+            "a": 5,
+            "b": 5,
+            "ab": 0,
+            "labels": {
+              "A": "A",
+              "B": "B",
+              "item": "element"
+            },
+            "expect_union": 10
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S28",
+        "M08-L-8.2.1"
+      ]
+    },
+    {
+      "id": "M08-IC-06",
+      "type": "venn-lab",
+      "title": "Ayniyatmi? Ikki ifodani Venn va mansublik jadvali bilan solishtirish",
+      "purpose": "Ikki ifodaning bo'yalgan sohalari (va jadval ustunlari) har bir qatorda bir xil bo'lsa — bu ayniyat. Bitta qator farq qilsa — ayniyat emas va o'sha qator kontrmisol beradi.",
+      "config": {
+        "names": [
+          "A",
+          "B",
+          "C"
+        ],
+        "expr": "A ∩ (B ∪ C)",
+        "compare": "(A ∩ B) ∪ (A ∩ C)",
+        "expect_identical": true,
+        "presets": [
+          {
+            "label": "distributivlik (13-misol)",
+            "expr": "A ∩ (B ∪ C)",
+            "compare": "(A ∩ B) ∪ (A ∩ C)",
+            "expect_identical": true
+          },
+          {
+            "label": "De Morgan",
+            "expr": "(A ∩ B)'",
+            "compare": "A' ∪ B'",
+            "expect_identical": true
+          },
+          {
+            "label": "14-misol",
+            "expr": "(A ∪ (B ∩ C))'",
+            "compare": "(C' ∪ B') ∩ A'",
+            "expect_identical": true
+          },
+          {
+            "label": "yutilish",
+            "expr": "A ∪ (A ∩ B)",
+            "compare": "A",
+            "expect_identical": true
+          },
+          {
+            "label": "xato: (A ∪ B)' = A' ∪ B' ?",
+            "expr": "(A ∪ B)'",
+            "compare": "A' ∪ B'",
+            "expect_identical": false
+          },
+          {
+            "label": "xato: A − (B − C) = (A − B) − C ?",
+            "expr": "A − (B − C)",
+            "compare": "(A − B) − C",
+            "expect_identical": false
+          },
+          {
+            "label": "A − B = A ∩ B'",
+            "expr": "A − B",
+            "compare": "A ∩ B'",
+            "expect_identical": true
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S30",
+        "M08-S31",
+        "M08-L-TAB-8.2.1",
+        "M08-L-EX-8.2-13",
+        "M08-L-EX-8.2-14",
+        "M08-L-TAB-8.2.2"
+      ]
+    },
+    {
+      "id": "M08-IC-07",
+      "type": "set-calculator",
+      "title": "Bit satrlari: to'plam amallari = bitli OR, AND, NOT, XOR",
+      "purpose": "U = {1, …, 10} tartiblangan; har bir qismto'plam 10 bitli satr. Ifodani o'zgartiring va natija satrini A, B satrlari bilan bitma-bit solishtiring.",
+      "config": {
+        "bits": true,
+        "sets": {
+          "U": "{1..10}",
+          "A": "{1, 2, 3, 4, 5}",
+          "B": "{1, 3, 5, 7, 9}"
+        },
+        "expr": "A ∪ B",
+        "presets": [
+          {
+            "label": "A ∪ B (OR)",
+            "expr": "A ∪ B",
+            "expect": "{1, 2, 3, 4, 5, 7, 9}"
+          },
+          {
+            "label": "A ∩ B (AND)",
+            "expr": "A ∩ B",
+            "expect": "{1, 3, 5}"
+          },
+          {
+            "label": "B' (NOT)",
+            "expr": "B'",
+            "expect": "{2, 4, 6, 8, 10}"
+          },
+          {
+            "label": "A ⊕ B (XOR)",
+            "expr": "A ⊕ B"
+          },
+          {
+            "label": "A − B",
+            "expr": "A − B"
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S33",
+        "M08-L-8.2.4",
+        "M08-L-EX-8.2-18",
+        "M08-L-EX-8.2-19",
+        "M08-L-EX-8.2-20"
+      ]
+    },
+    {
+      "id": "M08-IC-08",
+      "type": "set-calculator",
+      "title": "Keys: chmod huquqlari to'plam sifatida",
+      "purpose": "U = {r, w, x}. Egasi (E), guruh (G) va boshqalar (O) huquqlarini o'zgartiring; bit satri — chmod raqamining ikkilik yozuvi.",
+      "config": {
+        "bits": true,
+        "sets": {
+          "U": "{r, w, x}",
+          "E": "{r, w, x}",
+          "G": "{r, x}",
+          "O": "{r}"
+        },
+        "expr": "G ∩ O",
+        "presets": [
+          {
+            "label": "754: G ∩ O",
+            "expr": "G ∩ O",
+            "sets": {
+              "E": "{r, w, x}",
+              "G": "{r, x}",
+              "O": "{r}"
+            },
+            "expect": "{r}"
+          },
+          {
+            "label": "754: G ∪ O",
+            "expr": "G ∪ O",
+            "sets": {
+              "E": "{r, w, x}",
+              "G": "{r, x}",
+              "O": "{r}"
+            }
+          },
+          {
+            "label": "640: E − G",
+            "expr": "E − G",
+            "sets": {
+              "E": "{r, w}",
+              "G": "{r}",
+              "O": "∅"
+            }
+          },
+          {
+            "label": "640: O'",
+            "expr": "O'",
+            "sets": {
+              "E": "{r, w}",
+              "G": "{r}",
+              "O": "∅"
+            }
+          }
+        ]
+      },
+      "source_refs": [
+        "M08-S34"
+      ]
+    }
+  ]
+}

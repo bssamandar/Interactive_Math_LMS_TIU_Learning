@@ -134,6 +134,16 @@
               "ref": "M07-L-7.1.2",
               "origin": "lecture_verbatim",
               "markdown": "Boshqa natijalarni isbotlashda yordam beradigan, unchalik muhim bo’lmagan teorema **lemma** (ko’plikda *lemmalar*) deb ataladi. Murakkab isbotlarni, har bir lemma alohida isbotlanadigan lemmalar ketma-ketligi yordamida isbotlash odatda tushunishni osonlashtiradi. **Natija** (xulosa) — bu isbotlangan teoremadan bevosita kelib chiqadigan teoremadir. **Gipoteza** — bu odatda qisman dalillar, evristik argumentlar yoki mutaxassisning intuitsiyasi asosida to’g’ri deb taklif qilinayotgan tasdiqdir. Gipotezaning isboti topilganda, u teoremaga aylanadi. Ko’p hollarda gipotezalar noto’g’ri ekanligi ko’rsatiladi, shuning uchun ular teorema hisoblanmaydi."
+            },
+            {
+              "ref": "M07-L-7.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "**ARISTOTEL (mil. av. 384–322)**"
+            },
+            {
+              "ref": "M07-L-7.1.2",
+              "origin": "lecture_verbatim",
+              "markdown": "Aristotel Shimoliy Yunonistondagi Stagira shahrida tug’ilgan. 17 yoshida Afinaga kelib, Platon Akademiyasida taxminan 20 yil tahsil olgan va dars bergan. Keyinchalik yosh Iskandar Zulqarnaynning (Makedoniyalik Aleksandr) ustozi bo’lgan, so’ng Afinada o’z maktabi — Litseyni asos solgan. Aristotelning mantiqqa oid asarlari keyinchalik *,,Organon”* (,,qurol”) nomi bilan to’plangan. Unda u **sillogizmlar** nazariyasini yaratgan: ma’lum shakldagi ikki asosdan xulosa *albatta* kelib chiqadigan mulohaza yuritish qoidalari. Bu — deduktiv isbot g’oyasining birinchi tizimli bayoni bo’lib, ikki ming yildan ortiq vaqt davomida mantiqning asosi bo’lib qolgan."
             }
           ]
         },
@@ -186,7 +196,7 @@
           "lesson_id": "M07-ML-03"
         }
       ],
-      "notes_for_reviewers": "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+      "notes_for_reviewers": "Aristotel biografiyasi ma'ruzadan olindi (slaydda S07); portret fayli (1.png) yo'q (M07-GAP-02)."
     },
     {
       "id": "M07-ML-03",
@@ -1095,6 +1105,16 @@
               "ref": "M07-L-7.1.7",
               "origin": "lecture_verbatim",
               "markdown": "Shuni ham ta’kidlash kerakki, $p \\rightarrow q$ ning to’g’ri ekanligini $p$ va $\\neg q$ to’g’ri deb faraz qilib, so’ngra $q$ ham to’g’ri bo’lishi kerakligini ko’rsatish orqali qarama-qarshilik yordamida isbotlashimiz mumkin. Bu esa $\\neg q$ va $q$ larning ikkalasi ham to’g’ri ekanligini keltirib chiqaradi, bu qarama-qarshilikdir. Ushbu kuzatuv bizga to’g’ridan-to’g’ri isbotni qarama-qarshilik yordamidagi isbotga aylantirish mumkinligini aytadi."
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**RAYMOND SMULLYAN (1919–2017)**"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "Raymond Smullyan Nyu-York yaqinidagi Far Rockaway shaharchasida tug’ilgan. Yoshligida maktabni bir necha bor tashlab, matematikani mustaqil o’rgangan; bir vaqtlar pianinochi va professional fokuschi (sehrgar) bo’lib ishlagan. 1959-yilda Prinston universitetida Alonzo Church rahbarligida doktorlik dissertatsiyasini himoya qilgan, keyinchalik Yeshiva, Nyu-York shahar universiteti va Indiana universitetlarida dars bergan. U matematik mantiq, ayniqsa Gyodelning to’liqsizlik teoremalari bo’yicha ilmiy ishlar qilgan. Keng kitobxonlarga esa mantiqiy jumboqlar kitoblari — *What Is the Name of This Book?* (1978), *The Lady or the Tiger?*, *To Mock a Mockingbird* (1985) orqali tanilgan. Uning ,,ritsarlar va yolg’onchilar” jumboqlari qarama-qarshilik yordamida isbotlashni mashq qilish uchun ajoyib vosita."
             }
           ]
         },
@@ -1138,7 +1158,7 @@
           "lesson_id": "M07-ML-14"
         }
       ],
-      "notes_for_reviewers": "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+      "notes_for_reviewers": "Raymond Smullyan biografiyasi ma'ruzadan olindi (slaydda S22); portret fayli (3.png) yo'q (M07-GAP-02)."
     },
     {
       "id": "M07-ML-14",
@@ -1185,6 +1205,16 @@
               "ref": "M07-L-7.1.7",
               "origin": "lecture_verbatim",
               "markdown": "Biz bir guruh tasdiqlarning ekvivalent ekanligini isbotlaganimizda, ushbu tasdiqlarning ixtiyoriy biridan boshqasiga zanjir orqali o’tish imkoni bo’lsagina, biz o’zimiz xohlagan har qanday shartli tasdiqlar zanjirini qurishimiz mumkin. Masalan, biz $p_1, p_2,$ va $p_3$ ekvivalent ekanligini $p_1 \\rightarrow p_3, p_3 \\rightarrow p_2,$ va $p_2 \\rightarrow p_1$ ekanligini ko’rsatish orqali isbotlashimiz mumkin."
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "**GEORGE BOOLE (1815–1864)**"
+            },
+            {
+              "ref": "M07-L-7.1.7",
+              "origin": "lecture_verbatim",
+              "markdown": "George Boole Angliyaning Linkoln shahrida kambag’al poyabzalchi oilasida tug’ilgan. Oilaviy sharoit tufayli rasmiy ta’limi cheklangan bo’lib, lotin, yunon tillarini va matematikani asosan mustaqil o’rgangan; 16 yoshidan o’qituvchilik qilib oilasini boqqan, keyin o’z maktabini ochgan. 1847-yilda *The Mathematical Analysis of Logic* asarini nashr etib, mantiqiy mulohazalarni **algebraik amallar** orqali ifodalash mumkinligini ko’rsatgan. 1849-yilda Irlandiyadagi Kork shahridagi Queen’s College professori bo’lgan va 1854-yilda mashhur *An Investigation of the Laws of Thought* kitobini yozgan. Boole yaratgan ,,mantiq algebrasi” (Bul algebrasi) yordamida tavtologiyalar va ekvivalentliklarni hisoblash yo’li bilan tekshirish mumkin; bugungi raqamli sxemalar va kompyuterlar ham aynan shu algebraga tayanadi."
             }
           ]
         },
@@ -1254,7 +1284,7 @@
           "lesson_id": "M07-ML-15"
         }
       ],
-      "notes_for_reviewers": "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+      "notes_for_reviewers": "George Boole biografiyasi ma'ruzadan olindi (slaydda S24); portret fayli (2.png) yo'q (M07-GAP-02)."
     },
     {
       "id": "M07-ML-15",
@@ -2335,6 +2365,16 @@
               "ref": "M07-L-7.2.8",
               "origin": "lecture_verbatim",
               "markdown": "**Sikl invarianti.** $P(i)$: ,,$i$-takrorlashdan keyin $s = 1 + 2 + \\dots + i = \\dfrac{i(i+1)}{2}$”. *Asos:* birinchi takrorlashdan keyin $s = 1 = \\dfrac{1\\cdot 2}{2}$. *Induktiv qadam:* $k$-takrorlashdan keyin $s = \\dfrac{k(k+1)}{2}$ bo’lsa, $(k+1)$-takrorlash $s$ ga $k+1$ ni qo’shadi va $s = \\dfrac{k(k+1)}{2} + (k+1) = \\dfrac{(k+1)(k+2)}{2}$ hosil bo’ladi (1-misol). Demak, sikl tugaganda ($i = n$) $s = \\dfrac{n(n+1)}{2}$ — dastur har qanday $n$ uchun to’g’ri ishlaydi."
+            },
+            {
+              "ref": "M07-L-7.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "**JOHN WILDER TUKEY (1915–2000)**"
+            },
+            {
+              "ref": "M07-L-7.2.8",
+              "origin": "lecture_verbatim",
+              "markdown": "John Tukey Massachusets shtatining Nyu-Bedford shahrida tug’ilgan va boshlang’ich ta’limni uyda olgan. Braun universitetida kimyo bo’yicha o’qigan, so’ng Prinston universitetida 1939-yilda matematika bo’yicha doktorlik darajasini olgan. Ikkinchi jahon urushi yillarida statistika bilan shug’ullanib, keyinchalik XX asrning eng yirik statistiklaridan biriga aylangan; Prinston universiteti va Bell Labs da ishlagan. Tukey ikkilik raqam uchun **,,bit”** (*binary digit*) atamasini taklif qilgan va **,,software”** (dasturiy ta’minot) so’zini nashrda birinchilardan bo’lib ishlatgan (1958). U J. Cooley bilan birga tez Furye almashtirishi (FFT, 1965) algoritmini ishlab chiqqan va ,,razvedkaviy ma’lumotlar tahlili” (*exploratory data analysis*) yo’nalishiga asos solgan. Dasturiy ta’minot hayotimizning ajralmas qismiga aylangan bugungi kunda dasturlarning to’g’riligini isbotlash — jumladan induksiya yordamida — alohida ahamiyat kasb etadi."
             }
           ]
         },
@@ -2373,7 +2413,7 @@
           "lesson_id": "M07-ML-28"
         }
       ],
-      "notes_for_reviewers": "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+      "notes_for_reviewers": "John W. Tukey biografiyasi ma'ruzadan olindi (slaydda S41); portret fayli (4.png) yo'q (M07-GAP-02)."
     },
     {
       "id": "M07-ML-28",

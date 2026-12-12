@@ -60,7 +60,9 @@ M07-SEG-02:
     paragraphs:
       - "M07-L-7.1.2::Rasmiy ravishda, **teorema**"
       - "M07-L-7.1.2::Boshqa natijalarni isbotlashda yordam beradigan"
-  slides_note: "Aristotel haqidagi slayd (S07) va uning portreti (1.png) — faqat slaydda; portret fayli yo'q (M07-GAP-02)."
+      - "M07-L-7.1.2::**ARISTOTEL (mil"
+      - "M07-L-7.1.2::Aristotel Shimoliy Yunonistondagi"
+  slides_note: "Aristotel biografiyasi ma'ruzadan olindi (slaydda S07); portret fayli (1.png) yo'q (M07-GAP-02)."
   exercises:
     - id: E1
       level: identify
@@ -548,7 +550,9 @@ M07-SEG-13:
     paragraphs:
       - "M07-L-7.1.7::SMULLYAN JUMBOG'I: RITSARLAR VA YOLG'ONCHILAR"
       - "M07-L-7.1.7::Shuni ham ta'kidlash kerakki, $p \\rightarrow q$ ning to'g'ri"
-  slides_note: "Raymond Smullyan haqidagi ma'lumot (S22) — faqat slaydda; portret fayli (3.png) yo'q (M07-GAP-02)."
+      - "M07-L-7.1.7::**RAYMOND SMULLYAN (1919"
+      - "M07-L-7.1.7::Raymond Smullyan Nyu-York"
+  slides_note: "Raymond Smullyan biografiyasi ma'ruzadan olindi (slaydda S22); portret fayli (3.png) yo'q (M07-GAP-02)."
   components: [M07-IC-03]
   exercises:
     - id: E1
@@ -585,8 +589,10 @@ M07-SEG-14:
       - "M07-L-7.1.7::Ba'zida teorema bir nechta mulohazalar"
       - "M07-L-7.1.7::Bu shuni ko'rsatadiki, agar $n$ ta shartli"
       - "M07-L-7.1.7::Biz bir guruh tasdiqlarning ekvivalent ekanligini"
+      - "M07-L-7.1.7::**GEORGE BOOLE (1815"
+      - "M07-L-7.1.7::George Boole Angliyaning"
   worked_example: M07-L-EX-7.1-14
-  slides_note: "George Boole haqidagi slayd (S24) — faqat slaydda; portret fayli (2.png) yo'q (M07-GAP-02)."
+  slides_note: "George Boole biografiyasi ma'ruzadan olindi (slaydda S24); portret fayli (2.png) yo'q (M07-GAP-02)."
   formulas:
     - {latex: "(p \\leftrightarrow q) \\leftrightarrow ((p \\rightarrow q) \\wedge (q \\rightarrow p))", label: "Ekvivalentlik isboti — tavtologiya", check: {a: "p ↔ q", b: "(p → q) ∧ (q → p)"}}
     - {latex: "(p_1 \\rightarrow p_2) \\wedge (p_2 \\rightarrow p_3) \\wedge (p_3 \\rightarrow p_1) \\Rightarrow p_1 \\leftrightarrow p_2", label: "Uch tasdiq zanjiri", check: {a: "((p → q) ∧ (q → r) ∧ (r → p)) → (p ↔ q)", b: "T"}}
@@ -1129,7 +1135,9 @@ M07-SEG-27:
     paragraphs:
       - "M07-L-7.2.8::Matematik induksiya kompyuter fanlarida"
       - "M07-L-7.2.8::**Sikl invarianti.**"
-  slides_note: "John W. Tukey haqidagi ma'lumot (S41) — faqat slaydda; portret fayli (4.png) yo'q (M07-GAP-02)."
+      - "M07-L-7.2.8::**JOHN WILDER TUKEY (1915"
+      - "M07-L-7.2.8::John Tukey Massachusets"
+  slides_note: "John W. Tukey biografiyasi ma'ruzadan olindi (slaydda S41); portret fayli (4.png) yo'q (M07-GAP-02)."
   exercises:
     - id: E1
       level: apply
