@@ -21,7 +21,7 @@ Muhim: yakuniy test kalitlari hech qachon talaba brauzeriga yuborilmaydi. Talaba
    `postgresql://neondb_owner:...@ep-...-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require`
    Bu satr — parol. Hech kimga yubormang, repoga qo'ymang.
 
-Jadval yaratish shart emas: sayt birinchi marta ishga tushganda jadvallarni o'zi yaratadi (`db/migrations/`).
+Jadval yaratish shart emas: sayt birinchi marta ishga tushganda jadvallarni o'zi yaratadi (`api/_lib/migrations.js`).
 
 ## 2. Vercel hisobi va loyiha
 
@@ -51,7 +51,7 @@ Neon'ni Vercel ichidan ham ulash mumkin (Vercel → **Storage → Neon**): u hol
 Admin panelda har bir mikrodarsga video ikki xil biriktiriladi:
 
 - **Havola**: YouTube (“Ro'yxatga kiritilmagan / Unlisted” qilib yuklang) yoki istalgan `https://…mp4`. Bepul va trafik cheklovi yo'q — 15 haftalik kurs uchun tavsiya etiladi.
-- **Fayl yuklash** (Vercel Blob): Vercel → loyiha → **Storage → Create → Blob** → loyihaga ulang. `BLOB_READ_WRITE_TOKEN` o'zi qo'shiladi, keyin **Redeploy**. Bepul tarifda Blob hajmi va oylik trafigi cheklangan; ko'p talaba ko'radigan videolar uchun narxini Vercel → Usage sahifasida kuzating.
+- **Fayl yuklash** (Vercel Blob): Vercel → loyiha → **Storage → Create → Blob** → loyihaga ulang, keyin **Redeploy**. Yangi ulanishda Vercel `BLOB_STORE_ID` va `BLOB_WEBHOOK_PUBLIC_KEY` qo'shadi — token kerak emas, sayt Vercel'ning OIDC kaliti bilan ishlaydi. Eski usuldagi `BLOB_READ_WRITE_TOKEN` ham qo'llab-quvvatlanadi. Store „Private” bo'lsa ham ishlaydi: talabalarga video 6 soatlik imzolangan havola orqali beriladi. Bepul tarifda Blob hajmi va oylik trafigi cheklangan; ko'p talaba ko'radigan videolar uchun narxini Vercel → Usage sahifasida kuzating.
 
 ## 5. Testlarni bazaga yuklash
 

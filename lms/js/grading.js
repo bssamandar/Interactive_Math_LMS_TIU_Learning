@@ -19,12 +19,12 @@
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
-  const eng = (name, file) => (isNode ? require('./' + file) : root[name]);
-  const L = () => eng('Logic', 'logic.js');
-  const P = () => eng('PredLogic', 'predlogic.js');
-  const S = () => eng('Sets', 'sets.js');
-  const N = () => eng('NTheory', 'ntheory.js');
-  const R = () => eng('Recursion', 'recursion.js');
+  // static require() calls so serverless bundlers (Vercel nft) include the engines
+  const L = () => (isNode ? require('./logic.js') : root.Logic);
+  const P = () => (isNode ? require('./predlogic.js') : root.PredLogic);
+  const S = () => (isNode ? require('./sets.js') : root.Sets);
+  const N = () => (isNode ? require('./ntheory.js') : root.NTheory);
+  const R = () => (isNode ? require('./recursion.js') : root.Recursion);
 
   const norm = (s) => String(s ?? '').trim().replace(/\s+/g, ' ');
   const str = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));

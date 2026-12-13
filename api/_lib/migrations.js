@@ -1,3 +1,10 @@
+// Database migrations, applied in order by api/_lib/schema.js. Kept as JS (not
+// .sql files read at runtime) so the serverless bundle always contains them.
+// Never edit an applied migration: add a new entry instead.
+module.exports = [
+  {
+    version: '001_init.sql',
+    sql: `
 -- TIU LMS production schema (Neon Postgres). Applied by tools/db/migrate.js.
 -- Test keys live only in the assessments table (never in the public repo).
 
@@ -63,3 +70,6 @@ CREATE TABLE IF NOT EXISTS attempts (
 );
 CREATE INDEX IF NOT EXISTS attempts_module_idx ON attempts (module_id, started_at DESC);
 CREATE INDEX IF NOT EXISTS attempts_token_idx ON attempts (token_hash);
+`,
+  },
+];
