@@ -1,4 +1,4 @@
-<!-- Generated from 13-mavzu_Rekursiv_tariflar_va_algoritmlar_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 13-mavzu_Rekursiv_tariflar_va_algoritmlar_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M13/errata.yaml): M13-CONS-01, M13-CONS-02. -->
 
 # 13-BOB. Rekursiv ta’riflar va rekursiv algoritmlar <a id="M13-L-CH13"></a>
 
@@ -104,7 +104,7 @@ r_{n-2} &\ge r_{n-1} + r_n \ge f_3 + f_2 = f_4, \\
 &\;\,\vdots \\
 r_2 &\ge r_3 + r_4 \ge f_{n-1} + f_{n-2} = f_n, \\
 b &= r_1 \ge r_2 + r_3 \ge f_n + f_{n-1} = f_{n+1}.
-\end{aligned}$$ Demak, algoritm $n$ ta bo’lish bajarsa, $b \ge f_{n+1}$. 4-misolga ko’ra $n > 2$ uchun $f_{n+1} > \alpha^{n-1}$, shuning uchun $b > \alpha^{n-1}$. $\log_{10} \alpha \approx 0{,}209 > 1/5$ bo’lgani uchun $$\log_{10} b > (n-1)\log_{10} \alpha > (n-1)/5.$$ Demak, $n-1 < 5 \log_{10} b$. Agar $b$ ning o’nlik yozuvida $k$ ta raqam bo’lsa, $b < 10^k$, $\log_{10} b < k$, ya’ni $n-1 < 5k$, butun sonlar uchun esa $n \le 5k$.
+\end{aligned}$$ Demak, algoritm $n$ ta bo’lish bajarsa, $b \ge f_{n+1}$. 4-misolga ko’ra $n \ge 2$ uchun $f_{n+1} > \alpha^{n-1}$, shuning uchun $b > \alpha^{n-1}$. $\log_{10} \alpha \approx 0{,}209 > 1/5$ bo’lgani uchun $$\log_{10} b > (n-1)\log_{10} \alpha > (n-1)/5.$$ Demak, $n-1 < 5 \log_{10} b$. Agar $b$ ning o’nlik yozuvida $k$ ta raqam bo’lsa, $b < 10^k$, $\log_{10} b < k$, ya’ni $n-1 < 5k$, butun sonlar uchun esa $n \le 5k$.
 
 $b$ ning raqamlari soni $\lfloor \log_{10} b \rfloor + 1 \le \log_{10} b + 1$ bo’lgani uchun Lame teoremasidan bo’lishlar soni $5(\log_{10} b + 1)$ dan oshmasligi kelib chiqadi. Bu ifoda $O(\log b)$, ya’ni Yevklid algoritmi $O(\log b)$ ta bo’lish bajaradi.
 
@@ -685,7 +685,7 @@ Har bir taqqoslashdan keyin $L$ ga bitta element qo’shiladi; ro’yxatlardan b
 
 11. Faqat qo’shishdan foydalanib, musbat butun $n$ va butun $x$ uchun $nx$ ni hisoblovchi rekursiv algoritm tuzing.
 
-12. $a^n \textbf{ mod } m$ ni $b^n \textbf{ mod } m = (b \cdot (b^{n-1} \textbf{ mod } m)) \textbf{ mod } m$ ga asoslanib hisoblovchi rekursiv algoritm tuzing.
+12. $b^n \textbf{ mod } m$ ni $b^n \textbf{ mod } m = (b \cdot (b^{n-1} \textbf{ mod } m)) \textbf{ mod } m$ ga asoslanib hisoblovchi rekursiv algoritm tuzing.
 
 13. Dastlabki $n$ ta musbat butun sonning yig’indisini topuvchi rekursiv algoritm tuzing.
 

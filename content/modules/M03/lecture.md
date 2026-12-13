@@ -1,4 +1,4 @@
-<!-- Generated from 3-mavzu_Bul_algebrasi_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 3-mavzu_Bul_algebrasi_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M03/errata.yaml): M03-MATH-01, M03-MATH-02, M03-MATH-03, M03-MATH-04, M03-NOT-02, M03-NOT-02b, M03-NOT-02c. -->
 
 # 3-BOB. Bul algebrasi <a id="M03-L-CH3"></a>
 
@@ -246,7 +246,7 @@ x(x + y)
 
 ### 3.1.4 Duallik <a id="M03-L-3.1.4"></a>
 
-3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonuni hamda birlik va nol xossalaridan tashqari). Har bir juftlikdagi ikki ayniyatlik orasidagi bog‘lanishni tushuntirish uchun biz *dual* tushunchasidan foydalanamiz. Bul ifodasining duali Bul yig‘indilarini Bul ko‘paytmalari bilan va 0 hamda 1 ni o‘zaro almashtirish orqali hosil qilinadi.
+3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonunidan tashqari; birlik xossasi $x+\overline{x}=1$ va nol xossasi $x\cdot\overline{x}=0$ ham o‘zaro dual juftlik hosil qiladi). Har bir juftlikdagi ikki ayniyatlik orasidagi bog‘lanishni tushuntirish uchun biz *dual* tushunchasidan foydalanamiz. Bul ifodasining duali Bul yig‘indilarini Bul ko‘paytmalari bilan va 0 hamda 1 ni o‘zaro almashtirish orqali hosil qilinadi.
 
 <a id="M03-L-EX-3.1-11"></a>
 **MISOL 11**
@@ -259,7 +259,7 @@ $x(y + 0)$ va $\bar{x} \cdot 1 + (\bar{y} + z)$ ifodalarining dualini toping.
 
 ---
 
-Bul funksiyasi $F$ ning Bul ifodasi orqali berilgan duali — bu shu ifodaning duali orqali berilgan funksiya hisoblanadi. Bu dual funksiya $F^d$ bilan belgilanadi va $F$ ni ifodalash uchun ishlatilgan aniq Bul ifodasiga bog‘liq emas. Bul ifodalar orqali berilgan funksiyalar orasidagi ayniyatlik, agar ayniyatlikning ikkala tomonining ham duali olinsa, saqlanib qoladi. (Buning sababi uchun 30-mashqqa qarang.) Ushbu natija *duallik prinsipi* deb ataladi va yangi ayniyatlarni hosil qilishda foydalidir.
+Bul funksiyasi $F$ ning Bul ifodasi orqali berilgan duali — bu shu ifodaning duali orqali berilgan funksiya hisoblanadi. Bu dual funksiya $F^d$ bilan belgilanadi va $F$ ni ifodalash uchun ishlatilgan aniq Bul ifodasiga bog‘liq emas. Bul ifodalar orqali berilgan funksiyalar orasidagi ayniyatlik, agar ayniyatlikning ikkala tomonining ham duali olinsa, saqlanib qoladi. (Buning sababi uchun 33-mashqqa qarang.) Ushbu natija *duallik prinsipi* deb ataladi va yangi ayniyatlarni hosil qilishda foydalidir.
 
 <a id="M03-L-EX-3.1-12"></a>
 **MISOL 12**
@@ -308,7 +308,7 @@ Bul algebralari turli usullarda ta’riflanishi mumkin. Eng keng tarqalgan usul 
 >
 
 
-3.1-ta’rifda berilgan qonunlardan foydalanib, har bir Bul algebrasi uchun to‘g‘ri bo‘lgan ko‘plab boshqa qonunlarni, masalan, idempotent va dominantlik qonunlarini isbotlash mumkin. (35–42-mashqlarga qarang.)
+3.1-ta’rifda berilgan qonunlardan foydalanib, har bir Bul algebrasi uchun to‘g‘ri bo‘lgan ko‘plab boshqa qonunlarni, masalan, idempotent va dominantlik qonunlarini isbotlash mumkin. (26–32-mashqlarga qarang.)
 
 Oldingi muhokamadan ko‘rinadiki, $B=\{0,1\}$ to‘plami $\lor$ va $\land$ amallari hamda komplement amali bilan birgalikda Bul algebrasining barcha xossalarini qanoatlantiradi. $n$ ta o‘zgaruvchili mulohazalar to‘plami $\lor$ va $\land$ amallari hamda $\neg$, $F$, va $T$ bilan Bul algebrasi hosil qiladi (1.3.6-jadvalga qarang). Xuddi shuningdek, universal $U$ to‘plamining barcha qism to‘plamlari to‘plami birlashma va kesishma amallari, bo‘sh to‘plam va $U$ ning o‘zi hamda to‘ldiruvchi amali bilan Bul algebrasini hosil qiladi (2.2-bo‘limga qarang). Demak, Bul ifodalari, mulohazalar va to‘plamlar haqidagi natijalarni isbotlash uchun abstrakt Bul algebralari haqidagi natijalarni isbotlash kifoya.
 
@@ -376,7 +376,7 @@ x \land \bar{x} = 0.$$ Ikkinchidan, u distributiv bo‘lishi kerak, ya’ni barc
 
 10. 7-darajali nechta turli Bul funksiyalar mavjud?
 
-11. 5-jadvaldagi boshqa qonunlardan foydalanib, yutilish qonuni $x+xy=x$ ni isbotlang.
+11. 3.1.5-jadvaldagi boshqa qonunlardan foydalanib, yutilish qonuni $x+xy=x$ ni isbotlang.
 
 12. $F(x,y,z)=xy+xz+yz$ funksiyasi faqat $x,y,z$ o‘zgaruvchilardan kamida ikkitasi $1$ qiymatga ega bo‘lgandagina $1$ qiymat olishini ko‘rsating.
 
@@ -416,7 +416,7 @@ x \land \bar{x} = 0.$$ Ikkinchidan, u distributiv bo‘lishi kerak, ya’ni barc
 
 16. Quyidagi ayniyatlar bajarilishini ko‘rsating.
 
-    1.  $x\oplus y=(x+\overline{y})(\overline{x}+y)$
+    1.  $x\oplus y=(x+y)(\overline{x}+\overline{y})$
 
     2.  $x\oplus y=\overline{x}y+x\overline{y}$
 
@@ -456,7 +456,7 @@ x \land \bar{x} = 0.$$ Ikkinchidan, u distributiv bo‘lishi kerak, ya’ni barc
 
 26. 3.1-ta’rifdagi qonunlardan foydalanib, har qanday Bul algebrasida idempotent qonunlar bajarilishini ko‘rsating: $$x \vee x = x \quad \text{va} \quad x \wedge x = x$$ har bir $x$ elementi uchun.
 
-27. Har qanday Bul algebrasida har bir $x$ elementi uchun komplementning yagona ekanligini ko‘rsating: $$x \vee \overline{x}=1 \quad \text{va} \quad x \wedge \overline{x}=0.$$
+27. Har qanday Bul algebrasida har bir $x$ elementi uchun komplementning yagona ekanligini ko‘rsating: agar biror $y$ element uchun $$x \vee y=1 \quad \text{va} \quad x \wedge y=0$$ bo‘lsa, u holda $y=\overline{x}$.
 
 28. Bul algebrasida $0$ ning komplementi $1$ ekanini va aksincha, $1$ ning komplementi $0$ ekanini ko‘rsating.
 
@@ -627,7 +627,7 @@ O‘quvchi ushbu ayniyatlarni tekshirishi kerak (14-mashqqa qarang). $\{\downarr
 
 6.  $F(x_1,x_2,x_3,x_4,x_5)$ Bul funksiyasining yig‘indi-ko‘paytma yoyilmasini toping, agar va faqat agar $x_1,x_2,x_3,x_4,x_5$ o‘zgaruvchilardan kamida uchtasi $1$ ga teng bo‘lsa.
 
-7.  Tarkibida $x$ yoki $\overline{x}$, $y$ yoki $\overline{y}$, hamda $z$ yoki $\overline{z}$ bo‘lgan shunday Bul yig‘indini topingki, u faqat quyidagi hollarda $1$ ga teng bo‘lsin:
+7.  Tarkibida $x$ yoki $\overline{x}$, $y$ yoki $\overline{y}$, hamda $z$ yoki $\overline{z}$ bo‘lgan shunday Bul yig‘indini topingki, u faqat quyidagi hollarda $0$ ga teng bo‘lsin:
 
     1.  $x=y=1,\ z=0$.
 

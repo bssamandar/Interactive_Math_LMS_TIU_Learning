@@ -1,4 +1,4 @@
-<!-- Generated from 11-mavzu_Bolinish_va_modulli_arifmetika_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 11-mavzu_Bolinish_va_modulli_arifmetika_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M11/errata.yaml): M11-CONS-01. -->
 
 # 11-BOB. Bo’linish va modulli arifmetika <a id="M11-L-CH11"></a>
 
@@ -254,7 +254,7 @@ Ushbu xossalar butun sonlarning xossalari bilan birgalikda $m$ modul bo’yicha 
 
 ***Eslatma:*** $\mathbf{Z}_m$ to’plami $m$ modul bo’yicha qo’shish va ko’paytirish amallari bilan sanab o’tilgan xossalarni qanoatlantirganligi sababli, $\mathbf{Z}_m$ to’plami modulyar qo’shish amali bilan **kommutativ gruppa** va ushbu ikkala amal bilan birgalikda esa **kommutativ halqa** deb ataladi. E’tibor bering, butun sonlar to’plami odatiy qo’shish va ko’paytirish amallari bilan ham kommutativ halqa tashkil qiladi. Gruppalar va halqalar mavhum algebrani o’z ichiga olgan kurslarda o’rganiladi.
 
-***Eslatma:*** 36-mashqda va keyingi bo’limlarda, qachonki biz $\mathbf{Z}_m$ bilan ishlaganimizda $+_m$ va $\cdot_m$ amallari uchun operator belgisida $m$ indeksiz $+$ va $\cdot$ belgilashlaridan foydalanamiz.
+***Eslatma:*** 51–52-mashqlarda va keyingi bo’limlarda, qachonki biz $\mathbf{Z}_m$ bilan ishlaganimizda $+_m$ va $\cdot_m$ amallari uchun operator belgisida $m$ indeksiz $+$ va $\cdot$ belgilashlaridan foydalanamiz.
 
 ### 11.2.3 Mashqlar <a id="M11-L-11.2.3"></a>
 

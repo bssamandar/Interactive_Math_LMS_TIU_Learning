@@ -1,0 +1,203 @@
+/* Teacher / admin panel: attach a video to every micro-lesson slot, open and
+ * close thematic control, read results and proctoring reports.
+ * Talks to /api/admin (cookie session) and /api/upload (Vercel Blob tokens).
+ */
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  const CONTENT = '../content/modules';
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return e;
+  };
+  async function api(action, body, q = '') {
+    const r = await fetch(`/api/admin?action=${action}${q}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+    if (r.status === 401 && action !== 'login') { login(); throw new Error(j.error); }
+    if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+  const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
+  const fmt = (t) => (t ? new Date(t).toLocaleString('uz-UZ', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+  const mb = (n) => (n ? (n / 1048576).toFixed(1) + ' MB' : '');
+  let me = { admin: false, blob: false };
+  let index = null;
+
+  // ------------------------------------------------------------ login
+  function login(err) {
+    document.getElementById('logout').style.display = 'none';
+    const pw = h('input', { type: 'password', placeholder: 'Parol', autocomplete: 'current-password' });
+    const msg = h('div', { class: 'feedback' + (err ? ' bad' : '') }, err || '');
+    const go = async () => {
+      try { await api('login', { password: pw.value }); await boot(); } catch (e) { msg.className = 'feedback bad'; msg.textContent = e.message; }
+    };
+    pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    app.replaceChildren(h('div', { class: 'card', style: 'max-width:420px;margin:40px auto' }, h('h2', {}, 'O\'qituvchi paneli'), h('div', { class: 'row' }, pw, h('button', { type: 'button', onclick: go }, 'Kirish')), msg));
+    pw.focus();
+  }
+
+  // ------------------------------------------------------------ shell
+  let tab = 'videos', mod = 'M01';
+  async function boot() {
+    try { me = await api('me'); } catch (e) { app.replaceChildren(h('div', { class: 'card msg bad' }, 'Server bilan aloqa yo\'q: ' + e.message)); return; }
+    if (!me.admin) return login();
+    document.getElementById('logout').style.display = '';
+    index = index || await getJSON(`${CONTENT}/index.json`);
+    draw();
+  }
+  document.getElementById('logout').onclick = async (e) => { e.preventDefault(); await api('logout', {}); login(); };
+
+  function draw() {
+    const tabs = h('div', { class: 'tabs' }, [['videos', 'Videolar'], ['exams', 'Testlar'], ['results', 'Natijalar']].map(([k, t]) =>
+      h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; draw(); } }, t)));
+    const sel = h('select', { onchange: () => { mod = sel.value; draw(); } }, index.modules.map((m) => h('option', { value: m.id, selected: m.id === mod ? '' : null }, `${m.id} · ${m.week}-hafta: ${m.title}`)));
+    const body = h('div');
+    app.replaceChildren(...[h('h1', {}, 'O\'qituvchi paneli'), tabs, tab === 'exams' ? null : h('div', { class: 'row' }, 'Modul: ', sel), body].filter(Boolean));
+    ({ videos: drawVideos, exams: drawExams, results: drawResults })[tab](body).catch((e) => body.replaceChildren(h('div', { class: 'card msg bad' }, e.message)));
+  }
+
+  // ------------------------------------------------------------ videos
+  async function drawVideos(box) {
+    box.replaceChildren(h('p', { class: 'muted' }, 'Yuklanmoqda…'));
+    const d = `${CONTENT}/${mod}`;
+    const [segs, lessons, module, saved] = await Promise.all([getJSON(`${d}/video_segments.json`), getJSON(`${d}/micro_lessons.json`), getJSON(`${d}/module.json`), api('videos', null, `&module=${mod}`)]);
+    const byVid = Object.fromEntries(saved.videos.map((v) => [v.video_id, v]));
+    const lessonOf = Object.fromEntries(lessons.lessons.map((l) => [l.id, l]));
+    const slots = segs.segments.map((s) => ({ video_id: s.video_id, label: lessonOf[s.lesson_id] ? `${lessonOf[s.lesson_id].order}. ${lessonOf[s.lesson_id].title}` : s.segment_id, lesson: s.lesson_id }));
+    const full = segs.full ? segs.full.video_id : (module.end_of_module || {}).full_video;
+    if (full) slots.push({ video_id: full, label: 'To\'liq asl video (modul yakuni)' });
+    const done = slots.filter((s) => byVid[s.video_id]).length;
+    box.replaceChildren(
+      h('div', { class: 'note' }, h('b', {}, `${done} / ${slots.length}`), ' ta video biriktirilgan. ',
+        me.blob ? 'Faylni to\'g\'ridan-to\'g\'ri yuklashingiz (Vercel Blob) yoki tayyor havola (YouTube “Ro\'yxatga kiritilmagan”, boshqa https mp4) qo\'yishingiz mumkin.' : 'Vercel Blob ulanmagan: faqat havola qo\'yish mumkin (YouTube yoki https mp4). Fayl yuklash uchun loyihaga Blob store ulang.'),
+      h('div', { class: 'card' }, slots.map((s) => slot(s, byVid[s.video_id]))));
+  }
+
+  function slot(s, v) {
+    const url = h('input', { type: 'url', placeholder: 'https://youtu.be/… yoki https://…/video.mp4', value: v ? v.url : '' });
+    const file = h('input', { type: 'file', accept: 'video/mp4,video/webm,video/quicktime', style: 'display:none' });
+    const bar = h('div', { class: 'prog', style: 'display:none' }, h('div'));
+    const msg = h('div', { class: 'small' });
+    const status = h('div', { class: 'small ' + (v ? 'ok' : 'muted') }, v ? `✓ ${v.kind}${v.size_bytes ? ' · ' + mb(v.size_bytes) : ''} · ${fmt(v.updated_at)}` : 'video yo\'q');
+    const save = async (u, extra = {}) => {
+      msg.className = 'small muted'; msg.textContent = 'Saqlanmoqda…';
+      try {
+        const r = await api('video', Object.assign({ module: mod, video_id: s.video_id, url: u, title: s.label }, extra));
+        v = r.video; url.value = v.url;
+        status.className = 'small ok'; status.textContent = `✓ ${v.kind}${v.size_bytes ? ' · ' + mb(v.size_bytes) : ''} · ${fmt(v.updated_at)}`;
+        msg.textContent = 'Saqlandi.';
+      } catch (e) { msg.className = 'small bad'; msg.textContent = e.message; }
+    };
+    file.onchange = async () => {
+      const f = file.files[0];
+      if (!f) return;
+      bar.style.display = ''; msg.className = 'small muted'; msg.textContent = `${f.name} yuklanmoqda (${mb(f.size)})…`;
+      try {
+        const ext = (f.name.match(/\.\w+$/) || ['.mp4'])[0].toLowerCase();
+        const blob = await VercelBlobClient.upload(`videos/${mod}/${s.video_id}${ext}`, f, {
+          access: 'public', handleUploadUrl: '/api/upload', multipart: f.size > 50 * 1048576, contentType: f.type || 'video/mp4',
+          onUploadProgress: (p) => { bar.firstChild.style.width = Math.round(p.percentage) + '%'; },
+        });
+        await save(blob.url, { blob_path: blob.pathname, size_bytes: f.size });
+      } catch (e) { msg.className = 'small bad'; msg.textContent = 'Yuklashda xato: ' + e.message; }
+      bar.style.display = 'none'; file.value = '';
+    };
+    const del = async () => {
+      if (!v) return;
+      const alsoFile = v.kind === 'blob' && confirm('Faylni Blob omboridan ham o\'chiraymi? (Bekor qilish — faqat darsdan uziladi)');
+      try { await api('video_delete', { module: mod, video_id: s.video_id, delete_file: alsoFile }); v = null; url.value = ''; status.className = 'small muted'; status.textContent = 'video yo\'q'; msg.textContent = 'O\'chirildi.'; } catch (e) { msg.className = 'small bad'; msg.textContent = e.message; }
+    };
+    return h('div', { class: 'slot' },
+      h('div', {}, h('b', {}, s.video_id), status),
+      h('div', {}, h('div', { class: 'small' }, s.label), url, bar, msg),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', onclick: () => url.value.trim() && save(url.value.trim()) }, 'Havolani saqlash'),
+        me.blob ? h('button', { type: 'button', class: 'secondary', onclick: () => file.click() }, 'Fayl yuklash') : null, file,
+        v ? h('a', { href: v.url, target: '_blank', rel: 'noopener', class: 'small' }, 'ko\'rish') : null,
+        h('button', { type: 'button', class: 'secondary', onclick: del }, 'O\'chirish')));
+  }
+
+  // ------------------------------------------------------------ exams
+  function importBox(box) {
+    const file = h('input', { type: 'file', accept: '.json,application/json', multiple: '' });
+    const log = h('div', { class: 'small' });
+    file.onchange = async () => {
+      log.replaceChildren();
+      for (const f of file.files) {
+        const line = h('div', {}, `${f.name}: …`); log.append(line);
+        try {
+          const data = JSON.parse(await f.text());
+          const mod = await getJSON(`${CONTENT}/${data.module}/module.json`).catch(() => ({}));
+          const r = await api('import_assessment', { data, dialect: mod.dialect || 'logic' });
+          line.className = 'ok'; line.textContent = `✓ ${r.imported.module}: ${r.imported.items} savol yuklandi`;
+        } catch (e) { line.className = 'bad'; line.textContent = `✗ ${f.name}: ${e.message}`; }
+      }
+      file.value = '';
+      drawExams(box);
+    };
+    return h('div', { class: 'card' }, h('b', {}, 'Test fayllarini yuklash'),
+      h('p', { class: 'small muted' }, 'Yopiq papkadagi M01…M15 assessment.json fayllarini tanlang (bir nechtasini birdaniga). Kalitlar faqat bazaga yoziladi; qayta yuklash eski testni yangilaydi, talabalar natijalari saqlanib qoladi.'),
+      file, log);
+  }
+
+  async function drawExams(box) {
+    const { exams } = await api('exams');
+    if (!exams.length) { box.replaceChildren(h('div', { class: 'note' }, 'Bazada hali test yo\'q. Quyida test fayllarini yuklang.'), importBox(box)); return; }
+    const rows = exams.map((e) => {
+      const open = h('input', { type: 'checkbox', checked: e.is_open ? '' : null });
+      const code = h('input', { type: 'text', class: 'short', placeholder: 'kod (ixtiyoriy)', value: e.access_code || '' });
+      const att = h('input', { type: 'number', min: 1, max: 20, class: 'short', style: 'width:60px', placeholder: String(e.settings.attempts || 1), value: e.attempts ?? '' });
+      const tl = h('input', { type: 'number', min: 1, max: 300, class: 'short', style: 'width:70px', placeholder: String(e.settings.time_limit_min || ''), value: e.time_limit_min ?? '' });
+      const pp = h('input', { type: 'number', min: 1, max: 100, class: 'short', style: 'width:60px', placeholder: String(e.settings.pass_percent || 60), value: e.pass_percent ?? '' });
+      const msg = h('span', { class: 'small' });
+      const save = async () => {
+        try { await api('exam_settings', { module: e.module_id, is_open: open.checked, access_code: code.value, attempts: att.value, time_limit_min: tl.value, pass_percent: pp.value }); msg.className = 'small ok'; msg.textContent = '✓ saqlandi'; } catch (x) { msg.className = 'small bad'; msg.textContent = x.message; }
+      };
+      return h('tr', {}, h('td', {}, h('b', {}, e.module_id)), h('td', {}, e.items), h('td', {}, h('label', {}, open, ' ochiq')), h('td', {}, code), h('td', {}, att), h('td', {}, tl), h('td', {}, pp),
+        h('td', {}, `${e.attempts_total}${e.running ? ` (${e.running} davom etmoqda)` : ''}`), h('td', { class: 'small muted' }, fmt(e.imported_at)),
+        h('td', {}, h('button', { type: 'button', onclick: save }, 'Saqlash'), ' ', msg));
+    });
+    box.replaceChildren(
+      h('p', { class: 'muted' }, 'Test faqat “ochiq” belgilanganda boshlanadi. Kirish kodini darsda aytsangiz, testni faqat auditoriyadagilar boshlay oladi. Bo\'sh maydon — import qilingan sozlama (kulrang raqam).'),
+      h('table', { class: 'tbl' }, h('tr', {}, ['Modul', 'Savol', 'Holat', 'Kirish kodi', 'Urinish', 'Daqiqa', 'O\'tish %', 'Urinishlar', 'Import', ''].map((x) => h('th', {}, x))), rows),
+      importBox(box));
+  }
+
+  // ------------------------------------------------------------ results
+  async function drawResults(box) {
+    const { attempts } = await api('attempts', null, `&module=${mod}`);
+    const csv = () => {
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [['talaba', 'guruh', 'talaba_id', 'modul', 'urinish', 'ball', 'jami', 'foiz', 'otdi', 'xavf', 'yakun', 'boshlandi', 'tugadi', 'ip'].join(',')]
+        .concat(attempts.map((a) => [a.student_name, a.student_group, a.student_id, a.module_id, a.attempt_no, a.score, a.total, a.percent, a.passed, a.risk_level, a.finish_reason, a.started_at, a.finished_at, a.client_ip].map(q).join(',')));
+      const a = h('a', { href: URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })), download: `${mod}_natijalar.csv` });
+      document.body.append(a); a.click(); a.remove();
+    };
+    const report = async (a) => {
+      const { attempt } = await api('attempt', null, `&id=${a.id}`);
+      if (!attempt.proctor_report) return alert('Bu urinish uchun nazorat hisoboti yo\'q.');
+      const r = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(attempt.proctor_report, null, 1)], { type: 'application/json' })), download: `${a.module_id}_${a.student_name.replace(/[^\p{L}\p{N}]+/gu, '_')}_${a.attempt_no}-urinish.json` });
+      document.body.append(r); r.click(); r.remove();
+    };
+    const act = async (name, a, ask) => { if (ask && !confirm(ask)) return; try { await api(name, { id: a.id }); drawResults(box); } catch (e) { alert(e.message); } };
+    box.replaceChildren(
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'secondary', onclick: csv }, 'CSV yuklab olish'), h('button', { type: 'button', class: 'secondary', onclick: () => drawResults(box) }, 'Yangilash'),
+        h('a', { href: './#/proctor', class: 'small' }, 'Hisobot butunligini tekshirish sahifasi')),
+      attempts.length ? h('table', { class: 'tbl' }, h('tr', {}, ['Talaba', 'Guruh', 'ID', 'Urinish', 'Ball', 'Xavf', 'Yakun', 'Boshlandi', 'Javoblar', ''].map((x) => h('th', {}, x))),
+        attempts.map((a) => h('tr', { class: a.risk_level === 'yuqori' ? 'weak' : '' },
+          h('td', {}, a.student_name), h('td', {}, a.student_group), h('td', {}, a.student_id || ''), h('td', {}, a.attempt_no),
+          h('td', {}, a.finished_at ? `${Number(a.score)}/${Number(a.total)} (${a.percent}%) ${a.passed ? '✓' : '✗'}` : 'davom etmoqda'),
+          h('td', {}, a.risk_level || '—'), h('td', {}, a.finish_reason || '—'), h('td', { class: 'small' }, fmt(a.started_at)), h('td', {}, a.answered),
+          h('td', { class: 'row' },
+            a.finished_at ? h('button', { type: 'button', class: 'secondary', onclick: () => report(a) }, 'Hisobot') : h('button', { type: 'button', class: 'secondary', onclick: () => act('attempt_finish', a, 'Urinishni hozir yakunlab, saqlangan javoblarni baholaymi?') }, 'Yakunlash'),
+            h('button', { type: 'button', class: 'secondary', onclick: () => act('attempt_delete', a, `${a.student_name} ning ${a.attempt_no}-urinishini butunlay o'chiraymi? Talaba testni qayta topshira oladi.`) }, 'O\'chirish'))))) : h('p', { class: 'muted' }, 'Hali urinish yo\'q.'));
+  }
+
+  boot();
+})();

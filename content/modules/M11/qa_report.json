@@ -1,7 +1,17 @@
 {
   "module": "M11",
-  "generated": "2026-12-12T06:40:25+00:00",
+  "generated": "2026-12-13T05:27:44+00:00",
   "checks": [
+    {
+      "check": "public math_notes.yaml has no restricted (video-only) findings",
+      "status": "pass",
+      "detail": "move to restricted/authoring/M11/math_notes.yaml: []"
+    },
+    {
+      "check": "errata M11-CONS-01 (lecture_tex) applies exactly once",
+      "status": "pass",
+      "detail": "found 1 times"
+    },
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
       "status": "pass",
@@ -1204,7 +1214,7 @@
   "summary": {
     "errors": 0,
     "warnings": 3,
-    "checks": 233,
+    "checks": 235,
     "checks_failed": 0
   }
 }

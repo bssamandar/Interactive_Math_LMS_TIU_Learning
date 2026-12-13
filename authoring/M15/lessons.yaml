@@ -338,7 +338,7 @@ M15-SEG-08:
   formulas:
     - {latex: "S_j \\to S_i \\iff S_j \\text{ operator } S_i \\text{ dan oldin bajarilishi shart}", label: "ustuvorlik grafi"}
   components: [M15-IC-02]
-  slides_note: "S12 dagi dastur va ustuvorlik grafi ma'ruzaning 8-misoli va 15.1.7-rasmi bilan bir xil (rasmda „oldin bajarilishi shart” bo'lgan barcha juftliklar yoy bilan ko'rsatilgan)."
+  slides_note: "S12 dagi dastur va ustuvorlik grafi ma'ruzaning 8-misoli va 15.1.7-rasmi bilan bir xil. Tuzatish (M15-CONS-01): S5 va S6 ikkalasi ham e ga yozgani uchun S5 → S6 yoyi ham bor; slayd va videoda bu yoy chizilmagan."
   exercises:
     - id: E1
       level: apply

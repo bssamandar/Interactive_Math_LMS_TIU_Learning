@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>O'qituvchi paneli — TIU interaktiv kurs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .tabs{display:flex;gap:6px;margin:12px 0}.tabs button{background:#e7ecf5;color:#16213a}.tabs button.on{background:var(--acc);color:#fff}
+    .slot{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+    .slot .url{font-size:13px;word-break:break-all}.slot input[type=url]{width:100%}
+    .prog{height:6px;background:#e7ecf5;border-radius:3px;overflow:hidden;margin-top:4px}.prog>div{height:100%;background:var(--acc);width:0}
+    .ok{color:#1d7a46}.bad{color:#b42318}
+    table.tbl td,table.tbl th{font-size:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  </style>
+  <script src="vendor/vercel-blob/client.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><a href="./">TIU · Diskret tuzilmalar</a><span>O'qituvchi paneli</span><a href="#" id="logout" class="small" style="margin-left:auto;font-weight:400;display:none">Chiqish</a></div>
+  <main id="app"><p class="muted">Yuklanmoqda…</p></main>
+</body>
+</html>

@@ -12,7 +12,9 @@
         ]
       },
       "finding": "13.2.5 dagi 12-mashq: „$a^n \\textbf{ mod } m$ ni $b^n \\textbf{ mod } m = (b \\cdot (b^{n-1} \\textbf{ mod } m)) \\textbf{ mod } m$ ga asoslanib hisoblovchi rekursiv algoritm tuzing” — bitta jumlada asos goh $a$, goh $b$ deb belgilangan.",
-      "suggested_fix": "Ikkala joyda ham $b^n \\textbf{ mod } m$ deb yozish (4-algoritmdagi belgilash)."
+      "suggested_fix": "Ikkala joyda ham $b^n \\textbf{ mod } m$ deb yozish (4-algoritmdagi belgilash).",
+      "status": "fixed",
+      "fix": "12-mashq: asos bitta harf bilan ($b$) belgilandi."
     },
     {
       "id": "M13-CONS-02",
@@ -24,7 +26,9 @@
         ]
       },
       "finding": "Lame teoremasining isbotida „4-misolga ko'ra $n > 2$ uchun $f_{n+1} > \\alpha^{n-1}$” deyilgan. 4-misol $f_{n+1} > \\alpha^{n-1}$ ni $n + 1 \\ge 3$, ya'ni $n \\ge 2$ uchun beradi; $n \\le 2$ hollar ($n \\le 5k$ o'z-o'zidan bajariladi) isbotda alohida aytilmagan. Xulosa to'g'ri.",
-      "suggested_fix": "„$n \\ge 2$ uchun” deb yozish va $n = 1$ holini bir jumla bilan izohlash."
+      "suggested_fix": "„$n \\ge 2$ uchun” deb yozish va $n = 1$ holini bir jumla bilan izohlash.",
+      "status": "fixed",
+      "fix": "4-misol $f_{n+1} > \\alpha^{n-1}$ ni $n \\ge 2$ uchun beradi; isbotdagi chegara aniqlashtirildi."
     },
     {
       "id": "M13-CONS-03",

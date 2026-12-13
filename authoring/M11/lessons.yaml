@@ -886,9 +886,9 @@ M11-SEG-18:
       - "M11-L-11.2.2::Distributivlik Agar"
       - "M11-L-11.2.2::Ushbu xossalar butun sonlarning xossalari"
       - "M11-L-11.2.2::Eslatma: $\\mathbf{Z}_m$ to'plami"
-      - "M11-L-11.2.2::Eslatma: 36-mashqda va keyingi"
+      - "M11-L-11.2.2::Eslatma: 51–52-mashqlarda va keyingi"
   components: [M11-IC-06]
-  slides_note: "S27 dagi $\\mathbf Z_6$ misollari ($2 \\cdot_6 x = 1$ yechimsiz, $2 \\cdot_6 3 = 0$) slayd asosida. Ma'ruzadagi „36-mashqda” havolasi mashqlar raqamlariga mos emas (M11-CONS-01)."
+  slides_note: "S27 dagi $\\mathbf Z_6$ misollari ($2 \\cdot_6 x = 1$ yechimsiz, $2 \\cdot_6 3 = 0$) slayd asosida. Ma'ruzadagi havola 51–52-mashqlarga tuzatildi (M11-CONS-01; asl matnda „36-mashqda”)."
   exercises:
     - id: E1
       level: identify

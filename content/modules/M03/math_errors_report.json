@@ -12,7 +12,9 @@
         ]
       },
       "finding": "3.1-mashqlar, 16(a): „x ⊕ y = (x + ȳ)(x̄ + y)” ayniyat sifatida isbotlashga berilgan, lekin u noto'g'ri: (x + ȳ)(x̄ + y) = xy + x̄ȳ — bu x ⊕ y ning komplementi (masalan, x = y = 0 da chap tomon 0, o'ng tomon 1). Dastur bilan tekshirildi.",
-      "suggested_fix": "Darslikdagi kabi „x ⊕ y = (x + y)·(xy)‾” yoki „x ⊕ y = (x + y)(x̄ + ȳ)” deb tuzatish."
+      "suggested_fix": "Darslikdagi kabi „x ⊕ y = (x + y)·(xy)‾” yoki „x ⊕ y = (x + y)(x̄ + ȳ)” deb tuzatish.",
+      "status": "fixed",
+      "fix": "3.1-mashq 16(a): (x + ȳ)(x̄ + y) = xy + x̄ȳ — bu x ⊕ y ning komplementi. Ayniyat to'g'ri ko'rinishga keltirildi: x ⊕ y = (x + y)(x̄ + ȳ)."
     },
     {
       "id": "M03-MATH-02",
@@ -25,7 +27,9 @@
         ]
       },
       "finding": "3.2-mashqlar, 7: „x yoki x̄, y yoki ȳ, z yoki z̄ dan tuzilgan Bul yig'indisi faqat quyidagi hollarda 1 ga teng bo'lsin” — bunday yig'indi (maksterm) 8 holatdan 7 tasida 1, faqat bittasida 0 bo'ladi, shuning uchun shart bajarib bo'lmaydi. 8-mashq va ko'rsatmasi 7-mashqni „0 ga teng” ma'nosida ishlatadi.",
-      "suggested_fix": "7-mashq shartini „faqat quyidagi hollarda 0 ga teng bo'lsin” deb tuzatish."
+      "suggested_fix": "7-mashq shartini „faqat quyidagi hollarda 0 ga teng bo'lsin” deb tuzatish.",
+      "status": "fixed",
+      "fix": "3.2-mashq 7: literallar yig'indisi (maksterm) faqat bitta holatda 0 bo'ladi, shuning uchun „1 ga teng” → „0 ga teng” (8-mashq ko'rsatmasi shu ma'noda ishlatadi)."
     },
     {
       "id": "M03-MATH-03",
@@ -37,7 +41,9 @@
         ]
       },
       "finding": "„3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonuni hamda birlik va nol xossalaridan tashqari)”. Birlik xossasi x + x̄ = 1 va nol xossasi x·x̄ = 0 bir-birining duali, ya'ni ular ham juftlik hosil qiladi; jufti yo'q (o'z-o'ziga dual) faqat ikki karra komplement qonuni. Jadvalda ular alohida qatorlarda berilgani chalkashlik tug'diradi.",
-      "suggested_fix": "„(ikki karra komplement qonunidan tashqari; birlik va nol xossalari esa o'zaro dual)” deb yozish yoki jadvalda ularni bitta juftlik qilib berish."
+      "suggested_fix": "„(ikki karra komplement qonunidan tashqari; birlik va nol xossalari esa o'zaro dual)” deb yozish yoki jadvalda ularni bitta juftlik qilib berish.",
+      "status": "fixed",
+      "fix": "Birlik va nol xossalari bir-birining duali; jufti yo'q (o'z-o'ziga dual) faqat ikki karra komplement qonuni."
     },
     {
       "id": "M03-MATH-04",
@@ -49,7 +55,9 @@
         ]
       },
       "finding": "27-mashq „komplementning yagonaligini ko'rsating: x ∨ x̄ = 1 va x ∧ x̄ = 0” — bu yerda faqat aksioma qayta yozilgan; isbotlanadigan tasdiq (agar x ∨ y = 1 va x ∧ y = 0 bo'lsa, y = x̄) yo'q.",
-      "suggested_fix": "Shartni „agar x ∨ y = 1 va x ∧ y = 0 bo'lsa, y = x̄ ekanini ko'rsating” deb to'ldirish."
+      "suggested_fix": "Shartni „agar x ∨ y = 1 va x ∧ y = 0 bo'lsa, y = x̄ ekanini ko'rsating” deb to'ldirish.",
+      "status": "fixed",
+      "fix": "3.1-mashq 27: isbotlanadigan tasdiq (x ∨ y = 1 va x ∧ y = 0 ⇒ y = x̄) qo'shildi; avval faqat aksioma qayta yozilgan edi."
     },
     {
       "id": "M03-NOT-01",
@@ -80,7 +88,9 @@
         ]
       },
       "finding": "Ichki havolalar darslik raqamlarida qolgan: „30-mashqqa qarang” (duallik prinsipi) — bu ma'ruzada mos mashq 33; „35–42-mashqlarga qarang” (idempotent va dominatsiya qonunlari) — mos mashqlar 26–32; 11-mashqda „5-jadval” — to'g'risi 3.1.5-jadval.",
-      "suggested_fix": "Havolalarni ma'ruza raqamlariga moslash."
+      "suggested_fix": "Havolalarni ma'ruza raqamlariga moslash.",
+      "status": "fixed",
+      "fix": "Ichki havolalar ma'ruzadagi mashqlar raqamiga keltirildi: duallik prinsipi — 33-mashq, idempotent qonunlar — 26–32-mashqlar, „5-jadval” — 3.1.5-jadval."
     },
     {
       "id": "M03-NOT-04",

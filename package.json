@@ -1,0 +1,20 @@
+{
+  "name": "tiu-interactive-math-lms",
+  "private": true,
+  "description": "TIU interactive math LMS: static course + Vercel functions (Neon Postgres, Vercel Blob)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "db:migrate": "node tools/db/migrate.js",
+    "db:import": "node tools/db/import_assessments.js",
+    "build:vendor": "esbuild tools/db/blob_client_entry.js --bundle --minify --platform=browser --format=iife --global-name=VercelBlobClient --outfile=lms/vendor/vercel-blob/client.js",
+    "test:js": "node tests/js_grading_runner.js content/modules/M*/exercises.json && node tests/api_smoke.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@vercel/blob": "^2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "pg": "^8.13.0"
+  }
+}

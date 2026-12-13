@@ -1,23 +1,7 @@
 # Findings about the ORIGINAL sources (they are not edited; the owner decides).
 # category: math_error | notation_consistency | content_gap | historical | linguistic
 # severity: high (wrong result taught) | medium (wrong step / misleading) | low (cosmetic)
-# restricted: true → details only in the restricted report (concerns video-only slides)
-- id: M01-MATH-01
-  category: math_error
-  severity: medium
-  restricted: true
-  location: {slide: M01-S47, box: "V-2 yechimi, 5-band jadvali"}
-  finding: >-
-    Ritsar–firibgar jadvalida A ning „B firibgar” gapi qiymati ikki satrda noto'g'ri.
-    F–R satrida (A firibgar, B ritsar) bu gap yolg'on (B ritsar), slaydda „rost ×” deyilgan;
-    aslida A uchun mos (✓), satr B ning gapi tufayli chiqib ketadi. F–F satrida gap rost
-    (B haqiqatan firibgar), slaydda „yolg'on ✓” deyilgan; aslida A firibgar bo'lgani uchun
-    mos emas (×). Yakuniy javob (A ritsar, B firibgar) to'g'ri.
-  suggested_fix: "F–R: „yolg'on ✓ | rost ×”; F–F: „rost × | rost ×”."
-  verify:
-    kind: knights_table
-    people: {A: a, B: b}
-    statements: {A: "¬b", B: "a ↔ b"}
+# Findings about video-only slides are kept in restricted/authoring/<MOD>/math_notes.yaml (never in this public file).
 - id: M01-NOT-01
   category: notation_consistency
   severity: low

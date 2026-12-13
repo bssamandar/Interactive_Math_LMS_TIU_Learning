@@ -327,6 +327,12 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     gloss_src = yaml.safe_load((A / "glossary.yaml").read_text(encoding="utf-8")) or []
     extra_lesson = A / "math_notes.yaml"
     math_notes = yaml.safe_load(extra_lesson.read_text(encoding="utf-8")) if extra_lesson.exists() else []
+    # findings about video-only slides live only in the restricted folder (the repo is public)
+    public_restricted = [n["id"] for n in math_notes if n.get("restricted")]
+    rnotes = ROOT / "restricted" / "authoring" / mod / "math_notes.yaml"
+    if rnotes.exists():
+        math_notes += [dict(n, restricted=True) for n in (yaml.safe_load(rnotes.read_text(encoding="utf-8")) or [])]
+    errata = _load_errata(mod)
     src_dir = ROOT / "restricted" / "sources" / mod
     rauth = ROOT / "restricted" / "authoring" / mod / "assessment.yaml"
     dialect = meta.get("dialect", "logic")
@@ -343,6 +349,8 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
         qa["checks"].append({"check": name, "status": "pass" if ok else "fail", "detail": detail})
         if not ok:
             qa["errors"].append(f"{name}: {detail}")
+    check("public math_notes.yaml has no restricted (video-only) findings", not public_restricted,
+          f"move to restricted/authoring/{mod}/math_notes.yaml: {public_restricted}")
 
     # ---- sources ----------------------------------------------------------
     srcs = meta["sources"]
@@ -361,6 +369,20 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
 
     slides_tex = (src_dir / srcs["slides_tex"]).read_text(encoding="utf-8")
     lecture_tex = (src_dir / srcs["lecture_tex"]).read_text(encoding="utf-8")
+    # owner-approved corrections of mathematical errors (authoring/<MOD>/errata.yaml,
+    # restricted/authoring/<MOD>/errata.yaml for video-only slides). The originals stay
+    # untouched; corrected copies go to restricted/sources/<MOD>/tuzatilgan/.
+    lecture_tex = _apply_errata(lecture_tex, errata, "lecture_tex", check)
+    slides_tex = _apply_errata(slides_tex, errata, "slides_tex", check)
+    for target, text in (("lecture_tex", lecture_tex), ("slides_tex", slides_tex)):
+        if any(e["target"] == target for e in errata):
+            (src_dir / "tuzatilgan").mkdir(exist_ok=True)
+            (src_dir / "tuzatilgan" / srcs[target]).write_text(text, encoding="utf-8")
+    fixed = {e["id"]: e for e in errata}
+    for n in math_notes:
+        if n["id"] in fixed:
+            n["status"] = "fixed"
+            n["fix"] = fixed[n["id"]]["why"]
     deck = parse_slides(slides_tex, mod)
     frames = deck["frames"]
     fmap = {f["video_frame"]: f for f in frames if f["video_frame"]}
@@ -1011,8 +1033,10 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     # ---- write public ----------------------------------------------------------
     dump(out / "module.json", module)
     dump(out / "source_alignment.json", alignment)
+    lec_fixed = sorted({e["id"] for e in errata if e["target"] == "lecture_tex"})
     (out / "lecture.md").write_text(
-        f"<!-- Generated from {srcs['lecture_tex']} by tools/build_module.py. Wording is the source's; do not edit here. -->\n\n" + md,
+        f"<!-- Generated from {srcs['lecture_tex']} by tools/build_module.py. Wording is the source's; do not edit here."
+        + (f" Owner-approved corrections applied (authoring/{mod}/errata.yaml): {', '.join(lec_fixed)}." if lec_fixed else "") + " -->\n\n" + md,
         encoding="utf-8")
     dump(out / "slides_manifest.json", slides_manifest)
     (out / "full_transcript.txt").write_text(
@@ -1031,6 +1055,7 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     for n in math_notes:
         if n.get("restricted"):
             public_findings.append({"id": n["id"], "category": n["category"], "severity": n["severity"], "restricted": True,
+                                    **({"status": "fixed"} if n.get("status") == "fixed" else {}),
                                     "location": {"slide_kind": "video_only"},
                                     "finding": "Video-only slayddagi topilma; tafsilotlar cheklangan hisobotda (restricted/build/" + mod + "/math_errors_report.json)."})
         else:
@@ -1052,13 +1077,36 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     return qa
 
 
+def _load_errata(mod):
+    out = []
+    for p in (ROOT / "authoring" / mod / "errata.yaml", ROOT / "restricted" / "authoring" / mod / "errata.yaml"):
+        if p.exists():
+            for e in yaml.safe_load(p.read_text(encoding="utf-8")) or []:
+                assert e.get("target") in ("lecture_tex", "slides_tex") and e.get("find") and "replace" in e and e.get("why"), f"{p}: bad entry {e.get('id')}"
+                out.append(e)
+    return out
+
+
+def _apply_errata(text, errata, target, check):
+    for e in errata:
+        if e["target"] != target:
+            continue
+        n = text.count(e["find"])
+        check(f"errata {e['id']} ({target}) applies exactly once", n == 1, f"found {n} times")
+        if n == 1:
+            text = text.replace(e["find"], e["replace"])
+    return text
+
+
 def _math_md(mod, findings):
     out = [f"# {mod} — manbalardagi matematik va izchillik topilmalari", "",
-           "Asl manbalar o'zgartirilmagan. Har bir topilma bo'yicha qaror loyiha egasiniki.", "",
-           "| ID | Turkum | Darajasi | Joyi | Topilma | Taklif |", "|---|---|---|---|---|---|"]
+           "Asl manbalar o'zgartirilmagan. Egasi tasdiqlagan tuzatishlar (`authoring/<MOD>/errata.yaml`) build vaqtida qo'llanadi;",
+           "„tuzatildi” holatidagi topilmalar LMS matnida tuzatilgan. Qolganlari bo'yicha qaror loyiha egasiniki.", "",
+           "| ID | Turkum | Darajasi | Holat | Joyi | Topilma | Taklif / tuzatish |", "|---|---|---|---|---|---|---|"]
     for n in findings:
         loc = ", ".join(f"{k}: {v}" for k, v in n.get("location", {}).items())
-        out.append(f"| {n['id']} | {n['category']} | {n['severity']} | {loc} | {n['finding'].strip()} | {n.get('suggested_fix', '')} |")
+        st = "tuzatildi" if n.get("status") == "fixed" else "ochiq"
+        out.append(f"| {n['id']} | {n['category']} | {n['severity']} | {st} | {loc} | {n['finding'].strip()} | {n.get('fix') or n.get('suggested_fix', '')} |")
     return "\n".join(out) + "\n"
 
 

@@ -22,6 +22,17 @@
   const app = document.getElementById('app');
   const cache = {};
 
+  // ------------------------------------------------------------ server (Vercel functions), when deployed
+  // Without /api (static staging, local file server) everything works as before.
+  let apiCfg;
+  const apiConfig = () => (apiCfg ||= fetch('/api/public?action=config').then((r) => (r.ok ? r.json() : null)).then((c) => (c && c.api ? c : null)).catch(() => null));
+  async function apiExam(action, body) {
+    const r = await fetch(`/api/exam?action=${action}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+    if (!r.ok) throw Object.assign(new Error(j.error || `HTTP ${r.status}`), { status: r.status });
+    return j;
+  }
+
   // ------------------------------------------------------------ data
   async function getJSON(url, optional = false) {
     if (url in cache) return cache[url];
@@ -43,6 +54,13 @@
     const vidById = Object.fromEntries(videos.segments.map((v) => [v.video_id, v]));
     if (videos.full) vidById[videos.full.video_id] = videos.full;
     const slideById = Object.fromEntries((slides.frames || []).filter((f) => f.id).map((f) => [f.id, f]));
+    // videos attached by the teacher in the admin panel (stored in the database)
+    if (await apiConfig()) {
+      try {
+        const r = await fetch(`/api/public?action=videos&module=${id}`);
+        if (r.ok) for (const v of (await r.json()).videos) vidById[v.video_id] = Object.assign({}, vidById[v.video_id], { video_id: v.video_id, status: 'ready', url: v.url, kind: v.kind, title: v.title });
+      } catch (e) { console.warn('videos', e); }
+    }
     return { id, dir: d, module, lessons: lessons.lessons, exercises: exercises.exercises, exById, icById, vidById, slideById, glossary: glossary.terms };
   }
 
@@ -95,10 +113,12 @@
   const md = (text, tag = 'div', cls = '') => { const e = h(tag, { class: ('md ' + cls).trim() }, text); return e; };
 
   // ------------------------------------------------------------ views
+  let apiCfgSync = null;
   async function viewHome() {
+    apiCfgSync = await apiConfig();
     const idx = await getJSON(`${BASE}/index.json`);
     app.replaceChildren(
-      h('header', { class: 'hero' }, h('h1', {}, idx.course), h('p', {}, idx.department), h('p', { class: 'muted' }, 'Staging ko\'rinishi — ishlab chiqarishga import faqat egasining yakuniy tasdig\'idan keyin.')),
+      h('header', { class: 'hero' }, h('h1', {}, idx.course), h('p', {}, idx.department), apiCfgSync && apiCfgSync.env === 'production' ? null : h('p', { class: 'muted' }, 'Staging ko\'rinishi — ishlab chiqarishga import faqat egasining yakuniy tasdig\'idan keyin.')),
       h('div', { class: 'grid' }, idx.modules.map((m) => h('a', { class: 'card mod ' + (m.status || ''), href: m.status === 'ready' ? `#/m/${m.id}` : null },
         h('div', { class: 'week' }, `${m.week}-hafta`), h('h3', {}, m.title),
         h('div', { class: 'muted' }, m.status === 'ready' ? `${m.lessons} mikrodars · ${m.exercises} mashq` : m.status === 'in_preparation' ? 'Tayyorlanmoqda' : 'Manbalar kutilmoqda')))));
@@ -137,10 +157,21 @@
   const tile = (href, title, sub) => h('a', { class: 'card tile', href }, h('b', {}, title), h('div', { class: 'muted' }, sub));
   const videoStatus = (M, vid) => { const v = M.vidById[vid]; return v && v.status === 'ready' ? 'Mavjud' : 'Video yuklanishi kutilmoqda'; };
 
+  function youtubeEmbed(url) {
+    try {
+      const u = new URL(url);
+      const id = u.hostname.endsWith('youtu.be') ? u.pathname.slice(1) : u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1];
+      return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : null;
+    } catch (e) { return null; }
+  }
   function videoPart(M, vid) {
     const v = M.vidById[vid];
+    if (v && v.status === 'ready' && v.kind === 'youtube') {
+      const src = youtubeEmbed(v.url);
+      if (src) return h('div', { class: 'video yt' }, h('iframe', { src, title: v.title || vid, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: '', loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
+    }
     if (v && v.status === 'ready') {
-      const src = `${M.dir}/${v.mp4}`;
+      const src = v.url || `${M.dir}/${v.mp4}`;
       const video = h('video', { controls: '', preload: 'metadata', src, poster: v.poster ? `${M.dir}/${v.poster}` : null });
       if (v.subtitles) for (const s of v.subtitles) video.append(h('track', { kind: 'subtitles', src: `${M.dir}/${s.src}`, srclang: s.lang, label: s.label || s.lang }));
       return h('div', { class: 'video' }, video);
@@ -247,7 +278,72 @@
   const fmtTime = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
   let activeExam = null; // {mid, session}
 
+  function examRules(s, cfg) {
+    return [
+      cfg.fullscreen && 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.',
+      'Boshqa tab, oyna yoki ilovaga o\'tish, nusxa olish/qo\'yish, o\'ng tugma, chop etish qayd etiladi va bloklanadi.',
+      cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi; faqat qoidabuzarlik paytida kichik surat hisobotga qo'shiladi.`,
+      cfg.microphone !== 'off' && 'Mikrofon: faqat ovoz darajasi o\'lchanadi (gapirish aniqlanadi), ovoz yozilmaydi.',
+      `Vaqt: ${s.time_limit_min || '—'} daqiqa. Sahifani yangilash vaqtni to'xtatmaydi.`,
+      cfg.max_violations > 0 && `${cfg.max_violations} ta jiddiy qoidabuzarlikdan keyin test avtomatik topshiriladi.`,
+      cfg.away_autosubmit_s > 0 && `Test oynasidan ${cfg.away_autosubmit_s} soniyadan ko'p chiqib ketilsa, test avtomatik topshiriladi.`,
+      'Test natijasi va nazorat hisoboti o\'qituvchiga topshiriladi; yakuniy qarorni o\'qituvchi qabul qiladi.',
+    ].filter(Boolean);
+  }
+  const TOKEN_KEY = (mid) => 'tiu-exam-token-' + mid;
+
+  function examResult(M, res, reason, report) {
+    const why = { submit: 'Siz testni topshirdingiz.', timeout: 'Vaqt tugadi — test avtomatik topshirildi.', violations: 'Qoidabuzarliklar chegarasidan oshdi — test avtomatik topshirildi.', away: 'Test oynasidan uzoq vaqt chiqib ketildi — test avtomatik topshirildi.', teacher: 'Testni o\'qituvchi yakunladi.' }[reason] || reason;
+    const s = res.settings || {};
+    return [crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Test yakunlandi'),
+      h('div', { class: 'card msg ' + (reason === 'submit' || reason === 'timeout' ? '' : 'bad') }, why),
+      res.score != null ? h('div', { class: 'score' }, `Ball: ${res.score} / ${res.total} (${res.percent}%) — ${res.passed ? 'o\'tdi' : 'o\'tmadi'}${s.pass_percent ? ` · chegarasi ${s.pass_percent}%` : ''}`) : null,
+      report ? h('p', {}, 'Nazorat xavfi: ', h('b', { class: 'risk-' + report.risk.level.replace(/\W/g, '') }, report.risk.level), ` (${report.risk.score} ball).`) : null,
+      h('div', { class: 'note' }, 'Natija va nazorat hisoboti o\'qituvchiga yuborildi.')];
+  }
+
+  async function viewTestServer(M) {
+    const head = [crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Mavzuviy nazorat')];
+    if (activeExam && activeExam.mid === M.id) return;
+    const token = localStorage.getItem(TOKEN_KEY(M.id));
+    if (token) {
+      try {
+        const st = await apiExam('state', { token });
+        if (st.finished) { localStorage.removeItem(TOKEN_KEY(M.id)); app.replaceChildren(...examResult(M, st, st.reason)); return; }
+        return runExam(M, null, Proctor.config(st.settings), st.student, null, null, null, { token, paper: st });
+      } catch (e) { if (e.status === 401) localStorage.removeItem(TOKEN_KEY(M.id)); else throw e; }
+    }
+    const info = await apiExam('info&module=' + M.id);
+    if (!info.available) { app.replaceChildren(...head, h('div', { class: 'note' }, 'Bu modul uchun test hali tizimga yuklanmagan.')); return; }
+    if (!info.open) { app.replaceChildren(...head, h('div', { class: 'note' }, 'Test hozir yopiq. O\'qituvchi testni ochganda shu sahifaga qayting.'), h('p', { class: 'muted' }, `${info.items} savol · ${info.settings.time_limit_min || '—'} daqiqa · ${info.settings.attempts || 1} urinish`)); return; }
+    const s = info.settings, cfg = Proctor.config(s);
+    const name = h('input', { type: 'text', placeholder: 'Familiya Ism', autocomplete: 'name' });
+    const group = h('input', { type: 'text', placeholder: 'Guruh', class: 'short' });
+    const sid = h('input', { type: 'text', placeholder: 'Talaba ID', class: 'short' });
+    const code = info.needs_code ? h('input', { type: 'text', placeholder: 'Kirish kodi', class: 'short', autocomplete: 'off' }) : null;
+    const agree = h('input', { type: 'checkbox' });
+    const msg = h('div', { class: 'feedback' });
+    const startBtn = h('button', { type: 'button' }, 'Kamerani yoqish va testni boshlash');
+    startBtn.onclick = async () => {
+      if (!name.value.trim() || !group.value.trim() || !sid.value.trim()) { msg.className = 'feedback warn'; msg.textContent = 'Ism-familiya, guruh va talaba ID ni kiriting.'; return; }
+      if (code && !code.value.trim()) { msg.className = 'feedback warn'; msg.textContent = 'O\'qituvchi bergan kirish kodini kiriting.'; return; }
+      if (!agree.checked) { msg.className = 'feedback warn'; msg.textContent = 'Nazorat shartlariga rozilik bering.'; return; }
+      startBtn.disabled = true; msg.className = 'feedback info'; msg.textContent = 'Kamera va yuz aniqlash yuklanmoqda…';
+      const student = { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() };
+      runExam(M, null, cfg, student, null, msg, startBtn, { start: () => apiExam('start', { module: M.id, student, access_code: code ? code.value.trim() : null }) });
+    };
+    app.replaceChildren(...head,
+      h('div', { class: 'card proctor-intro' },
+        h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, examRules(s, cfg).map((r) => h('li', {}, r))),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('div', { class: 'form-row' }, name, group, sid, code),
+        h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
+        h('div', { class: 'muted' }, `${info.items} savol · urinishlar soni: ${s.attempts || 1}`),
+        h('div', { class: 'actions' }, startBtn), msg));
+  }
+
   async function viewTest(M) {
+    if (await apiConfig()) return viewTestServer(M);
     const restricted = await getJSON(`${RESTRICTED}/${M.id}/assessment.json`, true);
     const head = [crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Mavzuviy nazorat')];
     if (!restricted) {
@@ -262,16 +358,7 @@
     const pending = Proctor.pending(M.id);
     if (pending) return runExam(M, restricted, cfg, null, pending);
     const used = attemptsUsed(M.id), max = s.attempts || 1;
-    const rules = [
-      cfg.fullscreen && 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.',
-      'Boshqa tab, oyna yoki ilovaga o\'tish, nusxa olish/qo\'yish, o\'ng tugma, chop etish qayd etiladi va bloklanadi.',
-      cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi; faqat qoidabuzarlik paytida kichik surat hisobotga qo'shiladi.`,
-      cfg.microphone !== 'off' && 'Mikrofon: faqat ovoz darajasi o\'lchanadi (gapirish aniqlanadi), ovoz yozilmaydi.',
-      `Vaqt: ${s.time_limit_min || '—'} daqiqa. Sahifani yangilash vaqtni to'xtatmaydi.`,
-      cfg.max_violations > 0 && `${cfg.max_violations} ta jiddiy qoidabuzarlikdan keyin test avtomatik topshiriladi.`,
-      cfg.away_autosubmit_s > 0 && `Test oynasidan ${cfg.away_autosubmit_s} soniyadan ko'p chiqib ketilsa, test avtomatik topshiriladi.`,
-      'Test natijasi va nazorat hisoboti o\'qituvchiga topshiriladi; yakuniy qarorni o\'qituvchi qabul qiladi.',
-    ].filter(Boolean);
+    const rules = examRules(s, cfg);
     const name = h('input', { type: 'text', placeholder: 'Familiya Ism' });
     const group = h('input', { type: 'text', placeholder: 'Guruh', class: 'short' });
     const sid = h('input', { type: 'text', placeholder: 'Talaba ID (ixtiyoriy)', class: 'short' });
@@ -295,13 +382,16 @@
         h('div', { class: 'actions' }, startBtn), msg));
   }
 
-  async function runExam(M, restricted, cfg, student, resume, msg, startBtn) {
-    const s = restricted.settings || {};
-    const attempt = resume ? resume.attempt : attemptsUsed(M.id) + 1;
-    const seed = resume ? resume.seed : Math.floor(Math.random() * 100000);
-    let items = restricted.items.slice();
-    let order = resume ? resume.order : items.map((i) => i.id);
-    if (!resume && cfg.shuffle_questions) { let x = seed || 7; for (let i = order.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor((x / 233280) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
+  // remote (server-graded): {start: () => paper} for a new attempt, or {token, paper} to continue one
+  async function runExam(M, restricted, cfg, student, resume, msg, startBtn, remote) {
+    let paper = remote && remote.paper;
+    if (paper) { const p = Proctor.pending(M.id); resume = p && p.attempt === paper.attempt && p.server === paper.attempt_id ? p : null; }
+    let s = paper ? paper.settings : restricted ? restricted.settings || {} : {};
+    let attempt = paper ? paper.attempt : resume ? resume.attempt : attemptsUsed(M.id) + 1;
+    let seed = paper ? paper.seed : resume ? resume.seed : Math.floor(Math.random() * 100000);
+    let items = paper ? paper.items.slice() : restricted ? restricted.items.slice() : [];
+    let order = paper ? paper.order : resume ? resume.order : items.map((i) => i.id);
+    if (!remote && !resume && cfg.shuffle_questions) { let x = seed || 7; for (let i = order.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor((x / 233280) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
     const byId = Object.fromEntries(items.map((i) => [i.id, i]));
     items = order.map((id) => byId[id]).filter(Boolean);
     const camBox = h('div', { class: 'proctor-cambox' });
@@ -318,34 +408,55 @@
       onAutoSubmit: (reason) => finish(reason),
       onFaces: (n) => { faceEl.textContent = n === 1 ? 'yuz: ✓' : n === 0 ? 'yuz ko\'rinmayapti' : `${n} ta yuz!`; faceEl.className = 'pill ' + (n === 1 ? 'ok' : 'bad'); },
     });
-    if (!resume) { session.state.seed = seed; bumpAttempt(M.id); }
+    if (!resume && !remote) { session.state.seed = seed; bumpAttempt(M.id); }
     if (!session.camera.ok) {
       session.stop(); localStorage.removeItem('tiu-proctor-active-v1');
-      const a = JSON.parse(localStorage.getItem(AKEY) || '{}'); a[M.id] = Math.max(0, (a[M.id] || 1) - 1); localStorage.setItem(AKEY, JSON.stringify(a));
+      if (!remote) { const a = JSON.parse(localStorage.getItem(AKEY) || '{}'); a[M.id] = Math.max(0, (a[M.id] || 1) - 1); localStorage.setItem(AKEY, JSON.stringify(a)); }
       if (msg) { msg.className = 'feedback bad'; msg.textContent = `Kamera ishlamadi (${session.camera.error}). Bu test uchun kamera majburiy: brauzerda kameraga ruxsat bering va qayta urinib ko'ring.`; }
       if (startBtn) startBtn.disabled = false;
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       return;
     }
     if (!session.microphone.ok) { session.stop(); localStorage.removeItem('tiu-proctor-active-v1'); if (msg) { msg.className = 'feedback bad'; msg.textContent = 'Mikrofonga ruxsat berilmadi; bu test uchun u majburiy.'; } if (startBtn) startBtn.disabled = false; return; }
+    if (remote && !paper) {
+      // camera and microphone are ready: only now start the clock on the server
+      try { paper = await remote.start(); } catch (e) {
+        session.stop(); localStorage.removeItem('tiu-proctor-active-v1');
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        if (msg) { msg.className = 'feedback bad'; msg.textContent = e.message; }
+        if (startBtn) startBtn.disabled = false;
+        return;
+      }
+      attempt = paper.attempt; seed = paper.seed; order = paper.order; items = paper.items.slice(); s = paper.settings;
+      Object.assign(session.state, { attempt, seed, order, student: paper.student, server: paper.attempt_id });
+    }
+    if (remote) localStorage.setItem(TOKEN_KEY(M.id), paper.token);
     if (cfg.webcam === 'off') camBox.remove(); else if (!session.camera.video) faceEl.textContent = 'kamerasiz';
     activeExam = { mid: M.id, session };
     document.body.classList.add('exam-mode');
 
     const sec = h('section');
-    const savedIds = new Set(Object.keys(session.state.answers));
+    const savedIds = new Set(paper ? paper.saved : Object.keys(session.state.answers));
+    const onAnswer = paper ? async (id, value, raw) => {
+      let r;
+      try { r = await apiExam('answer', { token: paper.token, item: id, value }); } catch (e) { if (e.status === 409) finish('timeout'); throw e; }
+      if (!r.saved) return null;
+      savedIds.add(id); session.saveAnswer(id, null, raw);
+      return r;
+    } : null;
     items.forEach((it, k) => {
       const wrap = h('div', { class: 'exam-item' }, h('div', { class: 'muted small' }, `${k + 1}-savol · ${it.points || 0} ball`, savedIds.has(it.id) ? ' · avval saqlangan javob bor' : ''));
       sec.append(wrap);
       Exercises.render(wrap, Object.assign({ level: 'test', feedback: { correct: '', incorrect: '' }, seed }, it),
-        { dialect: M.module.dialect, renderMath, exam: true, onResult: (id, ok, raw) => session.saveAnswer(id, ok, raw) });
+        { dialect: M.module.dialect, renderMath, exam: true, onAnswer, onResult: (id, ok, raw) => session.saveAnswer(id, ok, raw) });
     });
     const total = items.reduce((a, i) => a + (i.points || 0), 0);
-    const deadline = session.state.t0 + (s.time_limit_min || 0) * 60000;
+    // server mode: the server's deadline, corrected for this computer's clock
+    const deadline = paper ? (paper.deadline_at ? Date.parse(paper.deadline_at) + (Date.now() - Date.parse(paper.server_now)) : 0) : session.state.t0 + (s.time_limit_min || 0) * 60000;
     const confirmBox = h('div', { class: 'actions' });
     const submitBtn = h('button', { type: 'button' }, 'Testni topshirish');
     submitBtn.onclick = () => {
-      const n = Object.keys(session.state.answers).length;
+      const n = paper ? savedIds.size : Object.keys(session.state.answers).length;
       confirmBox.replaceChildren(h('span', {}, `${n} / ${items.length} savolga javob saqlangan. Topshirasizmi? `),
         h('button', { type: 'button', onclick: () => finish('submit') }, 'Ha, topshiraman'), ' ',
         h('button', { type: 'button', class: 'secondary', onclick: () => confirmBox.replaceChildren() }, 'Bekor qilish'));
@@ -355,7 +466,7 @@
       h('button', { type: 'button', onclick: () => session.requestFullscreen() }, 'To\'liq ekranga o\'tish')));
     const tick = () => {
       if (finishing) return;
-      if (s.time_limit_min) { const left = Math.round((deadline - Date.now()) / 1000); timerEl.textContent = '⏱ ' + fmtTime(left); timerEl.classList.toggle('bad', left < 120); if (left <= 0) return finish('timeout'); }
+      if (deadline && s.time_limit_min) { const left = Math.round((deadline - Date.now()) / 1000); timerEl.textContent = '⏱ ' + fmtTime(left); timerEl.classList.toggle('bad', left < 120); if (left <= 0) return finish('timeout'); }
       else timerEl.textContent = '⏱ ' + fmtTime(session.elapsed());
       fsCover.classList.toggle('on', cfg.fullscreen && !session.isFull());
     };
@@ -366,6 +477,7 @@
 
     async function finish(reason) {
       if (finishing) return; finishing = true; clearInterval(timer);
+      if (paper) return finishRemote(reason);
       const ans = session.state.answers;
       const score = items.reduce((a, i) => a + (ans[i.id] && ans[i.id].ok ? i.points || 0 : 0), 0);
       const percent = total ? Math.round((100 * score) / total) : 0;
@@ -381,6 +493,30 @@
         h('div', { class: 'note' }, 'Nazorat hisobotini yuklab oling va o\'qituvchiga topshiring (o\'qituvchi uni “Nazorat hisobotlari” sahifasida tekshiradi).'),
         h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => download(reportName(report), JSON.stringify(report, null, 1)) }, 'Hisobotni yuklab olish (.json)'), ' ',
           h('a', { class: 'btn secondary', href: '#/proctor' }, 'Hisobotlar sahifasi')));
+    }
+
+    async function finishRemote(reason) {
+      const report = await session.finish(reason, { answered: savedIds.size, items: items.length, graded_by: 'server' });
+      keepReport(report);
+      activeExam = null;
+      document.body.classList.remove('exam-mode');
+      const out = h('div');
+      app.replaceChildren(crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Test topshirilmoqda…'), out);
+      const send = async () => {
+        out.replaceChildren(h('p', { class: 'muted' }, 'Natija serverga yuborilmoqda…'));
+        for (let i = 0; i < 4; i++) {
+          try {
+            const res = await apiExam('submit', { token: paper.token, reason, report });
+            localStorage.removeItem(TOKEN_KEY(M.id));
+            app.replaceChildren(...examResult(M, Object.assign({ settings: s }, res), res.reason || reason, report));
+            return;
+          } catch (e) { if (e.status && e.status < 500) { out.replaceChildren(h('div', { class: 'card msg bad' }, e.message)); return; } await new Promise((r) => setTimeout(r, 1500 * (i + 1))); }
+        }
+        out.replaceChildren(h('div', { class: 'card msg bad' }, 'Internet aloqasi yo\'q: natija hali yuborilmadi. Javoblaringiz serverda saqlangan.'),
+          h('div', { class: 'actions' }, h('button', { type: 'button', onclick: send }, 'Qayta yuborish'), ' ',
+            h('button', { type: 'button', class: 'secondary', onclick: () => download(reportName(report), JSON.stringify(report, null, 1)) }, 'Hisobotni yuklab olish')));
+      };
+      await send();
     }
   }
 
@@ -501,5 +637,10 @@
     }
   }
   window.addEventListener('hashchange', route);
+  apiConfig().then((c) => {
+    const tag = document.querySelector('.topbar .stage');
+    if (c && tag) { if (c.env === 'production') tag.remove(); else tag.textContent = c.env; }
+    if (c) { const a = document.querySelector('.topbar a[href="#/proctor"]'); if (a) { a.href = 'admin.html'; a.textContent = 'O\'qituvchi paneli'; } }
+  });
   route();
 })();

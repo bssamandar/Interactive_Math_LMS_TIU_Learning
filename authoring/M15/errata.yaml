@@ -1,0 +1,26 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M15-CONS-01
+  target: lecture_tex
+  find: dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (\ref{R15_7}-rasm, o'ngda).
+  replace: 'dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (\ref{R15_7}-rasm, o''ngda). $S_5$ va $S_6$ ikkalasi ham $e$ ga qiymat yozadi: $e$ ning yakuniy qiymati $S_6$ niki bo''lishi
+    uchun $S_5$ ni $S_6$ dan oldin bajarish shart, shuning uchun grafda $S_5$ dan $S_6$ ga ham yoy bor.'
+  why: 'Ustuvorlik grafi ta''rifiga ko''ra yozish–yozish bog''liqligi ham hisobga olinadi: S5 → S6 yoyi qo''shildi (rasm va matn).'
+- id: M15-CONS-01b
+  target: lecture_tex
+  find: \draw[->] (S4)--(S5); \draw[->] (S4)--(S6);
+  replace: \draw[->] (S4)--(S5); \draw[->] (S4)--(S6); \draw[->] (S5)--(S6);
+  why: M15-CONS-01 ning davomi (15.1.7-rasm).
+- id: M15-CONS-02
+  target: lecture_tex
+  find: 'Oddiy yo''naltirilgan graf & yo''naltirilgan & yo''q & yo''q\\
+
+    '
+  replace: 'Oddiy yo''naltirilgan graf & yo''naltirilgan & yo''q & yo''q\\
+
+    Yo''naltirilgan graf & yo''naltirilgan & yo''q & ha\\
+
+    '
+  why: 15.1.1-jadvalga sirtmoqli, karrali yoysiz „Yo'naltirilgan graf (digraf)” qatori qo'shildi (3-mashqdagi „digraf” turi shu).

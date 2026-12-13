@@ -1,0 +1,9 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M14-CONS-01
+  target: lecture_tex
+  find: $R_1 = \{(a, b) \mid a \text{ bo'ladi } b\}$
+  replace: $R_1 = \{(a, b) \mid a \text{ soni } b \text{ sonini bo'ladi}\}$
+  why: '42-mashq: to''liq bo''lmagan jumla 4-misoldagi ta''rif bilan bir xil qilindi („a soni b sonini bo''ladi”).'

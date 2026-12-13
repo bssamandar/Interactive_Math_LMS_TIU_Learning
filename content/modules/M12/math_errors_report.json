@@ -12,7 +12,9 @@
         ]
       },
       "finding": "9-misolda „foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ikki baravar kam bo'ladi” deyilgan. Har bir o'rinda ikkita bit qo'shilishi bajariladi, demak umumiy son bitlar sonidan ko'pi bilan ikki baravar KO'P (≤ 2n); xulosa O(n) to'g'ri.",
-      "suggested_fix": "„… bitlar sonining ko'pi bilan ikki barobariga teng bo'ladi” deb yozish."
+      "suggested_fix": "„… bitlar sonining ko'pi bilan ikki barobariga teng bo'ladi” deb yozish.",
+      "status": "fixed",
+      "fix": "9-misol: har bir o'rinda ikkita bit qo'shilishi bajariladi, demak jami ≤ 2n („ikki baravar kam” emas). Xulosa O(n) o'zgarmaydi."
     },
     {
       "id": "M12-CONS-01",
@@ -53,7 +55,9 @@
         ]
       },
       "finding": "Mashqlarga havolalar asl darslik raqamlashidan qolgan: 12.1.4 da „64-mashqqa qarang” (12.1.5 da 30 ta mashq bor); 12.2.4 da „9-mashqqa qarang” ($2^n - 1$ tub ⇒ $n$ tub — bu 12.2.9 dagi 19-mashq) va „54 va 55-mashqlarda” (12.2.9 da 39 ta mashq bor).",
-      "suggested_fix": "Havolalarni 19-mashqqa almashtirish, mavjud bo'lmaganlarini olib tashlash."
+      "suggested_fix": "Havolalarni 19-mashqqa almashtirish, mavjud bo'lmaganlarini olib tashlash.",
+      "status": "fixed",
+      "fix": "„2ⁿ − 1 tub ⇒ n tub” — 12.2.9 dagi 19-mashq. Boshqa ikki havola (64-, 54–55-mashqlar) ma'ruzada mos mashq yo'qligi uchun ochiq qoldirildi."
     },
     {
       "id": "M12-CONS-04",
