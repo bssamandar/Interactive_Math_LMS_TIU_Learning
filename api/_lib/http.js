@@ -29,7 +29,7 @@ function cookies(req) {
 const query = (req) => new URL(req.url, 'http://x').searchParams;
 
 // wraps a handler: {GET: fn, POST: fn}[action] -> json, errors -> {error}
-function handler(routes) {
+function handler(routes, opts = {}) {
   return async (req, res) => {
     try {
       const q = query(req);
@@ -37,7 +37,7 @@ function handler(routes) {
       const fn = routes[key];
       if (!fn) throw new HttpError(404, `unknown route ${key}`);
       const b = req.method === 'GET' ? {} : await body(req);
-      if (!routes.noDb) await require('./schema.js').ensure();
+      if (!(opts.noDb || []).includes(key)) await require('./schema.js').ensure();
       const out = await fn({ req, res, q, body: b });
       if (!res.writableEnded) send(res, 200, out === undefined ? { ok: true } : out);
     } catch (e) {

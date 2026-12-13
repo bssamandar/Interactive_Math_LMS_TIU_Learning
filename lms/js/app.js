@@ -638,8 +638,9 @@
   }
   window.addEventListener('hashchange', route);
   apiConfig().then((c) => {
+    // the badge shows only outside production (static staging copy, or LMS_ENV=staging)
     const tag = document.querySelector('.topbar .stage');
-    if (c && tag) { if (c.env === 'production') tag.remove(); else tag.textContent = c.env; }
+    if (tag) { if (c && c.env === 'production') tag.remove(); else { tag.textContent = c ? c.env : 'staging'; tag.hidden = false; } }
     if (c) { const a = document.querySelector('.topbar a[href="#/proctor"]'); if (a) { a.href = 'admin.html'; a.textContent = 'O\'qituvchi paneli'; } }
   });
   route();

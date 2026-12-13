@@ -3,6 +3,7 @@ const { handler, HttpError } = require('./_lib/http.js');
 const auth = require('./_lib/auth.js');
 const db = require('./_lib/db.js');
 const exam = require('./_lib/exam.js');
+const blob = require('./_lib/blob.js');
 
 const MOD = /^M\d\d$/;
 const VID = /^M\d\d-[A-Z]+-\d+$|^M\d\d-[A-Z0-9-]+$/;
@@ -13,6 +14,7 @@ function videoKind(url) {
   try { u = new URL(url); } catch (e) { throw new HttpError(400, 'Havola noto\'g\'ri'); }
   if (u.protocol !== 'https:') throw new HttpError(400, 'Faqat https:// havola');
   if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname)) return 'youtube';
+  if (/\.private\.blob\.vercel-storage\.com$/.test(u.hostname)) return 'blob-private';
   if (/\.blob\.vercel-storage\.com$/.test(u.hostname)) return 'blob';
   if (/\.m3u8$/i.test(u.pathname)) return 'hls';
   return 'file';
@@ -25,7 +27,7 @@ module.exports = handler({
     return { ok: true };
   },
   'POST logout': ({ res }) => { auth.clear(res); return { ok: true }; },
-  'GET me': ({ req }) => ({ admin: auth.isAdmin(req), blob: !!process.env.BLOB_READ_WRITE_TOKEN }),
+  'GET me': ({ req }) => ({ admin: auth.isAdmin(req), blob: blob.mode() }),
 
   // ---------------------------------------------------------------- videos
   'GET videos': async ({ req, q }) => {
@@ -38,6 +40,7 @@ module.exports = handler({
     const { module, video_id, url, title, blob_path, size_bytes } = body;
     if (!MOD.test(module) || !VID.test(String(video_id)) || !String(video_id).startsWith(module)) throw new HttpError(400, 'Modul yoki video ID noto\'g\'ri');
     const kind = videoKind(url);
+    if (kind === 'blob-private' && !blob_path) throw new HttpError(400, 'Yopiq Blob fayli uchun blob_path kerak');
     const row = await db.one(
       `INSERT INTO videos (module_id, video_id, url, kind, blob_path, title, size_bytes, updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7, now())
        ON CONFLICT (module_id, video_id) DO UPDATE SET url = EXCLUDED.url, kind = EXCLUDED.kind, blob_path = EXCLUDED.blob_path,
@@ -48,10 +51,7 @@ module.exports = handler({
   'POST video_delete': async ({ req, body }) => {
     auth.requireAdmin(req);
     const row = await db.one('DELETE FROM videos WHERE module_id = $1 AND video_id = $2 RETURNING *', [body.module, body.video_id]);
-    if (row && row.kind === 'blob' && process.env.BLOB_READ_WRITE_TOKEN && body.delete_file) {
-      const { del } = require('@vercel/blob');
-      await del(row.url).catch(() => {});
-    }
+    if (row && /^blob/.test(row.kind) && blob.mode() && body.delete_file) await blob.remove(row.url, req).catch((e) => console.error('blob del', e.message));
     return { deleted: !!row };
   },
 
@@ -116,4 +116,4 @@ module.exports = handler({
     const row = await db.one('DELETE FROM attempts WHERE id = $1 RETURNING id', [body.id]);
     return { deleted: !!row };
   },
-});
+}, { noDb: ['POST login', 'POST logout', 'GET me'] });

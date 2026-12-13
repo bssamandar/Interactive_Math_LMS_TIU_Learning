@@ -100,10 +100,18 @@
       bar.style.display = ''; msg.className = 'small muted'; msg.textContent = `${f.name} yuklanmoqda (${mb(f.size)})…`;
       try {
         const ext = (f.name.match(/\.\w+$/) || ['.mp4'])[0].toLowerCase();
-        const blob = await VercelBlobClient.upload(`videos/${mod}/${s.video_id}${ext}`, f, {
-          access: 'public', handleUploadUrl: '/api/upload', multipart: f.size > 50 * 1048576, contentType: f.type || 'video/mp4',
+        // new Blob stores (BLOB_STORE_ID) use presigned uploads, older ones a client token;
+        // a private store refuses public blobs, so retry as private (students then get signed links)
+        const fn = me.blob === 'oidc' ? VercelBlobClient.uploadPresigned : VercelBlobClient.upload;
+        const go = (access) => fn(`videos/${mod}/${s.video_id}${ext}`, f, {
+          access, handleUploadUrl: '/api/upload', multipart: f.size > 50 * 1048576, contentType: f.type || 'video/mp4',
           onUploadProgress: (p) => { bar.firstChild.style.width = Math.round(p.percentage) + '%'; },
         });
+        let blob;
+        try { blob = await go('public'); } catch (e) {
+          if (!/private|access/i.test(e.message)) throw e;
+          bar.firstChild.style.width = '0'; blob = await go('private');
+        }
         await save(blob.url, { blob_path: blob.pathname, size_bytes: f.size });
       } catch (e) { msg.className = 'small bad'; msg.textContent = 'Yuklashda xato: ' + e.message; }
       bar.style.display = 'none'; file.value = '';

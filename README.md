@@ -14,7 +14,7 @@ Asosiy tamoyil: yangi kontent o'ylab topilmaydi. Nazariya ma'ruzadan so'zma-so'z
 | `content/modules/index.json` | Kurs reyestri (15 hafta) |
 | `lms/` | LMS (HTML/JS), dvigatel `lms/js/logic.js` — Python dvigatelining aynan nusxasi; `lms/admin.html` — o'qituvchi paneli |
 | `api/` | Vercel funksiyalari: test (serverda baholash), videolar, admin panel |
-| `db/migrations/` | Neon Postgres sxemasi |
+| `api/_lib/migrations.js` | Neon Postgres sxemasi (migratsiyalar) |
 | `tests/` | Python↔JS dvigatel mosligi, build va maxfiylik testlari |
 | `docs/` | Kontent standarti va ekspertiza qo'llanmasi |
 | `restricted/` | **Repoga kirmaydi** (`.gitignore`): asl manbalar, V-slaydlar, test kalitlari |
