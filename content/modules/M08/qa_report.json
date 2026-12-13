@@ -1,7 +1,12 @@
 {
   "module": "M08",
-  "generated": "2026-12-12T09:37:38+00:00",
+  "generated": "2026-12-13T05:27:42+00:00",
   "checks": [
+    {
+      "check": "public math_notes.yaml has no restricted (video-only) findings",
+      "status": "pass",
+      "detail": "move to restricted/authoring/M08/math_notes.yaml: []"
+    },
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
       "status": "pass",
@@ -1508,7 +1513,7 @@
   "summary": {
     "errors": 0,
     "warnings": 2,
-    "checks": 294,
+    "checks": 295,
     "checks_failed": 0
   }
 }

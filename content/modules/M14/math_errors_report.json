@@ -12,7 +12,9 @@
         ]
       },
       "finding": "14.1.6 dagi 42-mashq: „$R_1 = \\{(a, b) \\mid a \\text{ bo'ladi } b\\}$” — jumla to'liq emas („bo'ladi” fe'lining to'ldiruvchisi yo'q). Ma'ruzaning 4-misolida xuddi shu munosabat „$a$ soni $b$ sonini bo'ladi” deb yozilgan.",
-      "suggested_fix": "„$a$ soni $b$ ni bo'ladi” (yoki $a \\mid b$) deb yozish."
+      "suggested_fix": "„$a$ soni $b$ ni bo'ladi” (yoki $a \\mid b$) deb yozish.",
+      "status": "fixed",
+      "fix": "42-mashq: to'liq bo'lmagan jumla 4-misoldagi ta'rif bilan bir xil qilindi („a soni b sonini bo'ladi”)."
     },
     {
       "id": "M14-TEST-01",

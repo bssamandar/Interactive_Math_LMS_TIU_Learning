@@ -1,0 +1,53 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M03-MATH-01
+  target: lecture_tex
+  find: \item $x\oplus y=(x+\overline{y})(\overline{x}+y)$
+  replace: \item $x\oplus y=(x+y)(\overline{x}+\overline{y})$
+  why: '3.1-mashq 16(a): (x + ȳ)(x̄ + y) = xy + x̄ȳ — bu x ⊕ y ning komplementi. Ayniyat to''g''ri ko''rinishga keltirildi: x ⊕ y = (x + y)(x̄ + ȳ).'
+- id: M03-MATH-02
+  target: lecture_tex
+  find: 'Bul yig‘indini topingki, u faqat quyidagi hollarda $1$ ga teng bo‘lsin:'
+  replace: 'Bul yig‘indini topingki, u faqat quyidagi hollarda $0$ ga teng bo‘lsin:'
+  why: '3.2-mashq 7: literallar yig''indisi (maksterm) faqat bitta holatda 0 bo''ladi, shuning uchun „1 ga teng” → „0 ga teng” (8-mashq ko''rsatmasi shu ma''noda ishlatadi).'
+- id: M03-MATH-03
+  target: lecture_tex
+  find: (ikkilamchi inkor qonuni hamda birlik va nol xossalaridan tashqari)
+  replace: (ikkilamchi inkor qonunidan tashqari; birlik xossasi $x+\overline{x}=1$ va nol xossasi $x\cdot\overline{x}=0$ ham o‘zaro dual juftlik hosil qiladi)
+  why: Birlik va nol xossalari bir-birining duali; jufti yo'q (o'z-o'ziga dual) faqat ikki karra komplement qonuni.
+- id: M03-MATH-04
+  target: lecture_tex
+  find: 'komplementning yagona ekanligini ko‘rsating:
+
+    \[
+
+    x \vee \overline{x}=1 \quad \text{va} \quad x \wedge \overline{x}=0.
+
+    \]'
+  replace: 'komplementning yagona ekanligini ko‘rsating: agar biror $y$ element uchun
+
+    \[
+
+    x \vee y=1 \quad \text{va} \quad x \wedge y=0
+
+    \]
+
+    bo‘lsa, u holda $y=\overline{x}$.'
+  why: '3.1-mashq 27: isbotlanadigan tasdiq (x ∨ y = 1 va x ∧ y = 0 ⇒ y = x̄) qo''shildi; avval faqat aksioma qayta yozilgan edi.'
+- id: M03-NOT-02
+  target: lecture_tex
+  find: (Buning sababi uchun 30-mashqqa qarang.)
+  replace: (Buning sababi uchun 33-mashqqa qarang.)
+  why: 'Ichki havolalar ma''ruzadagi mashqlar raqamiga keltirildi: duallik prinsipi — 33-mashq, idempotent qonunlar — 26–32-mashqlar, „5-jadval” — 3.1.5-jadval.'
+- id: M03-NOT-02b
+  target: lecture_tex
+  find: (35–42-mashqlarga qarang.)
+  replace: (26–32-mashqlarga qarang.)
+  why: M03-NOT-02 ning davomi.
+- id: M03-NOT-02c
+  target: lecture_tex
+  find: \item 5-jadvaldagi boshqa qonunlardan
+  replace: \item \ref{T_ayn}-jadvaldagi boshqa qonunlardan
+  why: M03-NOT-02 ning davomi.

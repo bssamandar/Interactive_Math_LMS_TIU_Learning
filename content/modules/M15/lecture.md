@@ -1,4 +1,4 @@
-<!-- Generated from 15-mavzu_Graflar_va_daraxtlarga_kirish_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 15-mavzu_Graflar_va_daraxtlarga_kirish_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M15/errata.yaml): M15-CONS-01, M15-CONS-01b, M15-CONS-02. -->
 
 # 15-BOB. Graflar va daraxtlarga kirish <a id="M15-L-CH15"></a>
 
@@ -77,6 +77,7 @@ Yoyning yo’nalishi strelka bilan ko’rsatiladi. Yo’naltirilgan grafda sirtm
 | Multigraf                 | yo’naltirilmagan |      ha      |     yo’q     |
 | Psevdograf                | yo’naltirilmagan |      ha      |      ha      |
 | Oddiy yo’naltirilgan graf |  yo’naltirilgan  |     yo’q     |     yo’q     |
+| Yo’naltirilgan graf       |  yo’naltirilgan  |     yo’q     |      ha      |
 | Yo’naltirilgan multigraf  |  yo’naltirilgan  |      ha      |      ha      |
 | Aralash graf              |   ikkalasi ham   |      ha      |      ha      |
 
@@ -172,7 +173,7 @@ Bu savollarga javob modellashtirilayotgan jarayonni tushunishni talab qiladi. Ke
 <a id="M15-L-EX-15.1-08"></a>
 **MISOL 8**
 
-**Ustuvorlik graflari va parallel hisoblash.** Kompyuter dasturidagi ba’zi operatorlarni faqat boshqalari bajarilgandan keyin bajarish mumkin. Har bir operator uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo’lsa, $S_j$ dan $S_i$ ga yoy. Bunday graf **ustuvorlik grafi** deyiladi. Masalan, $$\begin{gathered}S_1: a:=0;\quad S_2: b:=1;\quad S_3: c:=a+1;\\ S_4: d:=b+a;\quad S_5: e:=d+1;\quad S_6: e:=c+d\end{gathered}$$ dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (15.1.7-rasm, o’ngda). Bog’liq bo’lmagan operatorlarni parallel bajarish mumkin.
+**Ustuvorlik graflari va parallel hisoblash.** Kompyuter dasturidagi ba’zi operatorlarni faqat boshqalari bajarilgandan keyin bajarish mumkin. Har bir operator uch; $S_j$ operator $S_i$ dan oldin bajarilishi shart bo’lsa, $S_j$ dan $S_i$ ga yoy. Bunday graf **ustuvorlik grafi** deyiladi. Masalan, $$\begin{gathered}S_1: a:=0;\quad S_2: b:=1;\quad S_3: c:=a+1;\\ S_4: d:=b+a;\quad S_5: e:=d+1;\quad S_6: e:=c+d\end{gathered}$$ dasturda $S_5$ ni $S_1$, $S_2$ va $S_4$ dan keyin bajarish kerak (15.1.7-rasm, o’ngda). $S_5$ va $S_6$ ikkalasi ham $e$ ga qiymat yozadi: $e$ ning yakuniy qiymati $S_6$ niki bo’lishi uchun $S_5$ ni $S_6$ dan oldin bajarish shart, shuning uchun grafda $S_5$ dan $S_6$ ga ham yoy bor. Bog’liq bo’lmagan operatorlarni parallel bajarish mumkin.
 
 ---
 

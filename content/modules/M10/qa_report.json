@@ -1,7 +1,12 @@
 {
   "module": "M10",
-  "generated": "2026-12-12T06:21:36+00:00",
+  "generated": "2026-12-13T05:27:43+00:00",
   "checks": [
+    {
+      "check": "public math_notes.yaml has no restricted (video-only) findings",
+      "status": "pass",
+      "detail": "move to restricted/authoring/M10/math_notes.yaml: []"
+    },
     {
       "check": "slides: overlay pages of the video build match the rendered deck",
       "status": "pass",
@@ -1573,7 +1578,7 @@
   "summary": {
     "errors": 0,
     "warnings": 2,
-    "checks": 307,
+    "checks": 308,
     "checks_failed": 0
   }
 }

@@ -1,0 +1,14 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M12-ERR-01
+  target: lecture_tex
+  find: foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ikki baravar kam bo'ladi.
+  replace: foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ko'pi bilan ikki baravar ko'p bo'ladi.
+  why: '9-misol: har bir o''rinda ikkita bit qo''shilishi bajariladi, demak jami ≤ 2n („ikki baravar kam” emas). Xulosa O(n) o''zgarmaydi.'
+- id: M12-CONS-03
+  target: lecture_tex
+  find: tub son bo'la olmaydi; 9-mashqqa qarang.)
+  replace: tub son bo'la olmaydi; 19-mashqqa qarang.)
+  why: „2ⁿ − 1 tub ⇒ n tub” — 12.2.9 dagi 19-mashq. Boshqa ikki havola (64-, 54–55-mashqlar) ma'ruzada mos mashq yo'qligi uchun ochiq qoldirildi.

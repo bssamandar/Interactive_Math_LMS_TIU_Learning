@@ -44,7 +44,9 @@
         ]
       },
       "finding": "11.2.2 dagi eslatmada „36-mashqda va keyingi bo'limlarda … +ₘ va ·ₘ uchun indeksiz + va · ishlatamiz” deyilgan, lekin 36-mashq mod hisoblashi haqida; Zₘ jadvallari 51–52-mashqlarda. Havola asl darslik raqamlashidan qolgan.",
-      "suggested_fix": "Havolani „51–52-mashqlarda” ga almashtirish."
+      "suggested_fix": "Havolani „51–52-mashqlarda” ga almashtirish.",
+      "status": "fixed",
+      "fix": "Zₘ jadvallari 51–52-mashqlarda; 36-mashq mod hisoblash haqida (havola asl darslik raqamlashidan qolgan edi)."
     },
     {
       "id": "M11-LING-01",

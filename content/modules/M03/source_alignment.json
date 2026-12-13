@@ -1051,7 +1051,7 @@
         "id": "M03-L-MSQ-3.1-11",
         "number": 11,
         "section": "3.1",
-        "text": "5-jadvaldagi boshqa qonunlardan foydalanib, yutilish qonuni $x+xy=x$ ni isbotlang."
+        "text": "3.1.5-jadvaldagi boshqa qonunlardan foydalanib, yutilish qonuni $x+xy=x$ ni isbotlang."
       },
       {
         "id": "M03-L-MSQ-3.1-12",
@@ -1147,7 +1147,7 @@
         "id": "M03-L-MSQ-3.1-27",
         "number": 27,
         "section": "3.1",
-        "text": "Har qanday Bul algebrasida har bir $x$ elementi uchun komplementning yagona ekanligini ko‘rsating: $$x \\vee \\overline{x}=1 \\quad \\text{va} \\quad x \\wedge \\overline{x}=0.$$"
+        "text": "Har qanday Bul algebrasida har bir $x$ elementi uchun komplementning yagona ekanligini ko‘rsating: agar biror $y$ element uchun $$x \\vee y=1 \\quad \\text{va} \\quad x \\wedge y=0$$ bo‘lsa, u holda $y=\\overline{x}$."
       },
       {
         "id": "M03-L-MSQ-3.1-28",
@@ -1231,7 +1231,7 @@
         "id": "M03-L-MSQ-3.2-07",
         "number": 7,
         "section": "3.2",
-        "text": "Tarkibida $x$ yoki $\\overline{x}$, $y$ yoki $\\overline{y}$, hamda $z$ yoki $\\overline{z}$ bo‘lgan shunday Bul yig‘indini topingki, u faqat quyidagi hollarda $1$ ga teng bo‘lsin:"
+        "text": "Tarkibida $x$ yoki $\\overline{x}$, $y$ yoki $\\overline{y}$, hamda $z$ yoki $\\overline{z}$ bo‘lgan shunday Bul yig‘indini topingki, u faqat quyidagi hollarda $0$ ga teng bo‘lsin:"
       },
       {
         "id": "M03-L-MSQ-3.2-08",

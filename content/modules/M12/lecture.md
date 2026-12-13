@@ -1,4 +1,4 @@
-<!-- Generated from 12-mavzu_Butun_sonlar_tub_sonlar_EKUB_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 12-mavzu_Butun_sonlar_tub_sonlar_EKUB_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M12/errata.yaml): M12-CONS-03, M12-ERR-01. -->
 
 # 12-BOB. Butun sonlarni tasvirlash, tub sonlar va EKUB <a id="M12-L-CH12"></a>
 
@@ -228,7 +228,7 @@ Keyin, 2-algoritmda foydalanilgan bitlar qo’shilishlari soni tahlil qilinadi.
 
 Ikkilik tasvirlarida $n$ bitga (yoki undan kam) ega bo’lgan ikkita butun sonni qo’shish uchun 2-algoritmdan foydalanishda nechta bitlar qo’shilishi talab qilinadi?
 
-***Yechim:*** Ikkita butun son bitlar juftliklarini va, yuzaga kelganda, dildagi raqamni ketma-ket qo’shish orqali qo’shiladi. Har bir juftlik bitlarni va dildagi raqamni qo’shish ikkita bitlar qo’shilishini talab qiladi. Shunday qilib, foydalanilgan bitlar qo’shilishlarining umumiy soni yoyilmadagi bitlar sonidan ikki baravar kam bo’ladi. Demak, ikkita $n$-bitli butun sonni qo’shish uchun 2-algoritmda foydalanilgan bitlar qo’shilishlari soni $O(n)$ ga teng. $\blacktriangleleft$
+***Yechim:*** Ikkita butun son bitlar juftliklarini va, yuzaga kelganda, dildagi raqamni ketma-ket qo’shish orqali qo’shiladi. Har bir juftlik bitlarni va dildagi raqamni qo’shish ikkita bitlar qo’shilishini talab qiladi. Shunday qilib, foydalanilgan bitlar qo’shilishlarining umumiy soni yoyilmadagi bitlar sonidan ko’pi bilan ikki baravar ko’p bo’ladi. Demak, ikkita $n$-bitli butun sonni qo’shish uchun 2-algoritmda foydalanilgan bitlar qo’shilishlari soni $O(n)$ ga teng. $\blacktriangleleft$
 
 ---
 
@@ -591,7 +591,7 @@ Ma’lumki, Eratosfen Misrdan g’arbdagi Yunoniston mustamlakasi Kirenada tug�
 
 ***Eslatma**:* E’tibor bering, ushbu isbotda biz $Q$ ni tub son deb ta’kidla*maymiz*! Bundan tashqari, ushbu isbotda biz har qanday $n$ ta tub son berilganda, ushbu ro’yxatda bo’lmagan tub son mavjudligining nokonstruktiv isbotini (nonconstructive existence proof) berdik. Bu isbot konstruktiv bo’lishi uchun biz $n$ ta tub sondan iborat asl ro’yxatimizda bo’lmagan tub sonni aniq ko’rsatishimiz kerak edi.
 
-Cheksiz ko’p tub sonlar mavjud bo’lganligi sababli, har qanday musbat butun son berilganda, bu butun sondan kattaroq tub sonlar mavjud bo’ladi. Kattaroq va kattaroq tub sonlarni kashf etish izlanishlari davom etmoqda; deyarli so’nggi 300 yil davomida ma’lum bo’lgan eng katta tub son $2^p - 1$ maxsus ko’rinishdagi butun son bo’lib kelgan, bu yerda $p$ ham tub son. (E’tibor bering, agar $n$ tub son bo’lmasa, $2^n - 1$ tub son bo’la olmaydi; 9-mashqqa qarang.) Bunday tub sonlar o’n yettinchi asrda ularni o’rgangan fransuz rohibi Marin Mersenn nomiga **Mersenn tub sonlari** deb ataladi. Ma’lum bo’lgan eng katta tub son odatda Mersenn tub soni bo’lishining sababi shundaki, $2^p - 1$ ning tub ekanligini aniqlash uchun Lukas–Lemer testi (Lucas–Lehmer test) deb nomlanuvchi o’ta samarali test mavjud. Bundan tashqari, hozirgi vaqtda ushbu yoki boshqa ma’lum maxsus shakllarga ega bo’lmagan sonlarning tub ekanligini aniqlash uchun ularni tezkorlik bilan tekshirishning iloji yo’q.
+Cheksiz ko’p tub sonlar mavjud bo’lganligi sababli, har qanday musbat butun son berilganda, bu butun sondan kattaroq tub sonlar mavjud bo’ladi. Kattaroq va kattaroq tub sonlarni kashf etish izlanishlari davom etmoqda; deyarli so’nggi 300 yil davomida ma’lum bo’lgan eng katta tub son $2^p - 1$ maxsus ko’rinishdagi butun son bo’lib kelgan, bu yerda $p$ ham tub son. (E’tibor bering, agar $n$ tub son bo’lmasa, $2^n - 1$ tub son bo’la olmaydi; 19-mashqqa qarang.) Bunday tub sonlar o’n yettinchi asrda ularni o’rgangan fransuz rohibi Marin Mersenn nomiga **Mersenn tub sonlari** deb ataladi. Ma’lum bo’lgan eng katta tub son odatda Mersenn tub soni bo’lishining sababi shundaki, $2^p - 1$ ning tub ekanligini aniqlash uchun Lukas–Lemer testi (Lucas–Lehmer test) deb nomlanuvchi o’ta samarali test mavjud. Bundan tashqari, hozirgi vaqtda ushbu yoki boshqa ma’lum maxsus shakllarga ega bo’lmagan sonlarning tub ekanligini aniqlash uchun ularni tezkorlik bilan tekshirishning iloji yo’q.
 
 <a id="M12-L-EX-12.2-05"></a>
 **MISOL 5**

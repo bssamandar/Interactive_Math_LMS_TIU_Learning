@@ -17,7 +17,9 @@
         ]
       },
       "finding": "8-misolda yoy „$S_j$ operator $S_i$ dan oldin bajarilishi shart” deb ta'riflangan, lekin 15.1.7-rasmdagi graf faqat o'qilgan qiymatlar bo'yicha bog'liqlikni ko'rsatadi. $S_5: e := d + 1$ va $S_6: e := c + d$ ikkalasi ham $e$ ga yozadi: agar $S_5$ $S_6$ dan keyin bajarilsa, $e$ ning oxirgi qiymati dastur matnidagidan farq qiladi ($d + 1$), demak ketma-ket bajarish ma'nosida $S_5 \\to S_6$ yoy ham kerak. 15.1.9 dagi 7-mashqda ham ($x$ uch marta, $y$ va $z$ ikki martadan yoziladi) javob qaysi bog'liqliklar hisobga olinishiga bog'liq.",
-      "suggested_fix": "Ta'rifga „faqat qiymat o'qish bog'liqligi hisobga olinadi” deb aniqlik kiritish yoki rasmga $S_5 \\to S_6$ yoyini qo'shish; 7-mashqda qaysi bog'liqliklar nazarda tutilganini aytish. LMS dagi M15-IC-02 ikkala rejimni ham ko'rsatadi."
+      "suggested_fix": "Ta'rifga „faqat qiymat o'qish bog'liqligi hisobga olinadi” deb aniqlik kiritish yoki rasmga $S_5 \\to S_6$ yoyini qo'shish; 7-mashqda qaysi bog'liqliklar nazarda tutilganini aytish. LMS dagi M15-IC-02 ikkala rejimni ham ko'rsatadi.",
+      "status": "fixed",
+      "fix": "Ustuvorlik grafi ta'rifiga ko'ra yozish–yozish bog'liqligi ham hisobga olinadi: S5 → S6 yoyi qo'shildi (rasm va matn)."
     },
     {
       "id": "M15-CONS-02",
@@ -33,7 +35,9 @@
         ]
       },
       "finding": "15.1.1-jadvalda sirtmoqli, lekin karrali yoysiz yo'naltirilgan graf uchun qator yo'q (oddiy yo'naltirilgan grafda sirtmoq yo'q, yo'naltirilgan multigrafda karrali yoy bor). 15.1.9 dagi 3-mashq esa javob variantlari orasida alohida „digraf” turini sanaydi.",
-      "suggested_fix": "Jadvalga „Yo'naltirilgan graf | yo'naltirilgan | yo'q | ha” qatorini qo'shish."
+      "suggested_fix": "Jadvalga „Yo'naltirilgan graf | yo'naltirilgan | yo'q | ha” qatorini qo'shish.",
+      "status": "fixed",
+      "fix": "15.1.1-jadvalga sirtmoqli, karrali yoysiz „Yo'naltirilgan graf (digraf)” qatori qo'shildi (3-mashqdagi „digraf” turi shu)."
     },
     {
       "id": "M15-GAP-01",

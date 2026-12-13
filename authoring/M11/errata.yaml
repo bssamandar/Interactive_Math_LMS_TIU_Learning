@@ -1,0 +1,9 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M11-CONS-01
+  target: lecture_tex
+  find: 36-mashqda va keyingi bo'limlarda
+  replace: 51–52-mashqlarda va keyingi bo'limlarda
+  why: Zₘ jadvallari 51–52-mashqlarda; 36-mashq mod hisoblash haqida (havola asl darslik raqamlashidan qolgan edi).

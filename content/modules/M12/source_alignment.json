@@ -949,7 +949,7 @@
         "number": "9",
         "section": "12.1",
         "subsection": "12.1.3",
-        "text": "Ikkilik tasvirlarida $n$ bitga (yoki undan kam) ega bo'lgan ikkita butun sonni qo'shish uchun 2-algoritmdan foydalanishda nechta bitlar qo'shilishi talab qilinadi? Yechim: Ikkita butun son bitlar juftliklarini va, yuzaga kelganda, dildagi raqamni ketma-ket qo'shish orqali qo'shiladi. Har bir juftlik bitlarni va dildagi raqamni qo'shish ikkita bitlar qo'shilishini talab qiladi. Shunday qilib, foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ikki baravar kam bo'ladi. Demak, ikkita $n$-bitli butun sonni qo'shish uchun 2-algoritmda foydalanilgan bitlar qo'shilishlari soni $O(n)$ ga teng. $\\blacktriangleleft$"
+        "text": "Ikkilik tasvirlarida $n$ bitga (yoki undan kam) ega bo'lgan ikkita butun sonni qo'shish uchun 2-algoritmdan foydalanishda nechta bitlar qo'shilishi talab qilinadi? Yechim: Ikkita butun son bitlar juftliklarini va, yuzaga kelganda, dildagi raqamni ketma-ket qo'shish orqali qo'shiladi. Har bir juftlik bitlarni va dildagi raqamni qo'shish ikkita bitlar qo'shilishini talab qiladi. Shunday qilib, foydalanilgan bitlar qo'shilishlarining umumiy soni yoyilmadagi bitlar sonidan ko'pi bilan ikki baravar ko'p bo'ladi. Demak, ikkita $n$-bitli butun sonni qo'shish uchun 2-algoritmda foydalanilgan bitlar qo'shilishlari soni $O(n)$ ga teng. $\\blacktriangleleft$"
       },
       {
         "id": "M12-L-EX-12.1-10",

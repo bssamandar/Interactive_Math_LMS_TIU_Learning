@@ -890,12 +890,12 @@
             {
               "ref": "M03-L-3.1.4",
               "origin": "lecture_verbatim",
-              "markdown": "3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonuni hamda birlik va nol xossalaridan tashqari). Har bir juftlikdagi ikki ayniyatlik orasidagi bog‘lanishni tushuntirish uchun biz *dual* tushunchasidan foydalanamiz. Bul ifodasining duali Bul yig‘indilarini Bul ko‘paytmalari bilan va 0 hamda 1 ni o‘zaro almashtirish orqali hosil qilinadi."
+              "markdown": "3.1.5-jadvaldagi ayniyatlar juftliklarda keladi (ikkilamchi inkor qonunidan tashqari; birlik xossasi $x+\\overline{x}=1$ va nol xossasi $x\\cdot\\overline{x}=0$ ham o‘zaro dual juftlik hosil qiladi). Har bir juftlikdagi ikki ayniyatlik orasidagi bog‘lanishni tushuntirish uchun biz *dual* tushunchasidan foydalanamiz. Bul ifodasining duali Bul yig‘indilarini Bul ko‘paytmalari bilan va 0 hamda 1 ni o‘zaro almashtirish orqali hosil qilinadi."
             },
             {
               "ref": "M03-L-3.1.4",
               "origin": "lecture_verbatim",
-              "markdown": "Bul funksiyasi $F$ ning Bul ifodasi orqali berilgan duali — bu shu ifodaning duali orqali berilgan funksiya hisoblanadi. Bu dual funksiya $F^d$ bilan belgilanadi va $F$ ni ifodalash uchun ishlatilgan aniq Bul ifodasiga bog‘liq emas. Bul ifodalar orqali berilgan funksiyalar orasidagi ayniyatlik, agar ayniyatlikning ikkala tomonining ham duali olinsa, saqlanib qoladi. (Buning sababi uchun 30-mashqqa qarang.) Ushbu natija *duallik prinsipi* deb ataladi va yangi ayniyatlarni hosil qilishda foydalidir."
+              "markdown": "Bul funksiyasi $F$ ning Bul ifodasi orqali berilgan duali — bu shu ifodaning duali orqali berilgan funksiya hisoblanadi. Bu dual funksiya $F^d$ bilan belgilanadi va $F$ ni ifodalash uchun ishlatilgan aniq Bul ifodasiga bog‘liq emas. Bul ifodalar orqali berilgan funksiyalar orasidagi ayniyatlik, agar ayniyatlikning ikkala tomonining ham duali olinsa, saqlanib qoladi. (Buning sababi uchun 33-mashqqa qarang.) Ushbu natija *duallik prinsipi* deb ataladi va yangi ayniyatlarni hosil qilishda foydalidir."
             },
             {
               "ref": "M03-L-EX-3.1-12",
@@ -1013,7 +1013,7 @@
             {
               "ref": "M03-L-3.1.5",
               "origin": "lecture_verbatim",
-              "markdown": "3.1-ta’rifda berilgan qonunlardan foydalanib, har bir Bul algebrasi uchun to‘g‘ri bo‘lgan ko‘plab boshqa qonunlarni, masalan, idempotent va dominantlik qonunlarini isbotlash mumkin. (35–42-mashqlarga qarang.)"
+              "markdown": "3.1-ta’rifda berilgan qonunlardan foydalanib, har bir Bul algebrasi uchun to‘g‘ri bo‘lgan ko‘plab boshqa qonunlarni, masalan, idempotent va dominantlik qonunlarini isbotlash mumkin. (26–32-mashqlarga qarang.)"
             },
             {
               "ref": "M03-L-3.1.5",

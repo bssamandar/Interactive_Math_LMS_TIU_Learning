@@ -12,7 +12,9 @@ Asosiy tamoyil: yangi kontent o'ylab topilmaydi. Nazariya ma'ruzadan so'zma-so'z
 | `tools/` | Build va tekshiruv: `build_module.py`, `build_all.py`, `register_videos.py`, `cut_video.py`, `lmslib/` (mantiq dvigateli, TeX parserlari, mashq kalitlari) |
 | `content/modules/<MOD>/` | **Generatsiya qilingan** modul paketi (qo'lda tahrirlanmaydi) |
 | `content/modules/index.json` | Kurs reyestri (15 hafta) |
-| `lms/` | Statik staging LMS (HTML/JS), dvigatel `lms/js/logic.js` — Python dvigatelining aynan nusxasi |
+| `lms/` | LMS (HTML/JS), dvigatel `lms/js/logic.js` — Python dvigatelining aynan nusxasi; `lms/admin.html` — o'qituvchi paneli |
+| `api/` | Vercel funksiyalari: test (serverda baholash), videolar, admin panel |
+| `db/migrations/` | Neon Postgres sxemasi |
 | `tests/` | Python↔JS dvigatel mosligi, build va maxfiylik testlari |
 | `docs/` | Kontent standarti va ekspertiza qo'llanmasi |
 | `restricted/` | **Repoga kirmaydi** (`.gitignore`): asl manbalar, V-slaydlar, test kalitlari |
@@ -21,7 +23,11 @@ Asosiy tamoyil: yangi kontent o'ylab topilmaydi. Nazariya ma'ruzadan so'zma-so'z
 
 `module.json, source_alignment.json, lecture.md, slides_manifest.json, full_transcript.txt, video_cut_manifest.json, video_segments.json, micro_lessons.json, exercises.json, interactive_components.json, assessment.json, glossary.json, qa_report.json` + papkalar `original/ videos/ subtitles/ presentations/ illustrations/ interactive/ assessments/`. Batafsil: [docs/CONTENT_STANDARD.md](docs/CONTENT_STANDARD.md).
 
-## Ishga tushirish
+## Ishlab chiqarish (Neon + Vercel)
+
+Joylash, muhit o'zgaruvchilari, testlarni bazaga yuklash va videolarni biriktirish: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Ishga tushirish (staging, serversiz)
 
 ```bash
 pip install pyyaml pytest          # pandoc ham kerak (ma'ruza .tex → markdown)
@@ -49,8 +55,12 @@ Mavzuviy nazorat to'liq ekran, tab/oyna almashtirish, nusxa olish, veb-kamera (b
 
 ## Maxfiylik
 
-Repo ochiq. Shuning uchun asl TeX/PDF, faqat videoda ko'rsatiladigan V-slaydlar mazmuni va yakuniy nazorat kalitlari repoga qo'yilmaydi; ular faqat loyiha papkasida saqlanadi. Build har safar ochiq paketda bunday ma'lumot yo'qligini tekshiradi.
+Repo ochiq. Shuning uchun asl TeX/PDF, faqat videoda ko'rsatiladigan V-slaydlar mazmuni va yakuniy nazorat kalitlari repoga qo'yilmaydi; ular faqat loyiha papkasida va ishlab chiqarishda Neon bazasida saqlanadi. Build har safar ochiq paketda bunday ma'lumot yo'qligini tekshiradi. Serverli rejimda test kalitlari talaba brauzeriga umuman yuborilmaydi.
+
+## Ma'ruzadagi xatolarni tuzatish
+
+Egasi tasdiqlagan tuzatishlar `authoring/<MOD>/errata.yaml` da (V-slaydlar uchun — yopiq papkada). Build ularni asl .tex matniga qo'llaydi (har biri aynan bir marta topilishi shart), tuzatilgan .tex nusxasi `restricted/sources/<MOD>/tuzatilgan/` ga yoziladi, asl fayl o'zgarmaydi.
 
 ## Holat
 
-Ishlab chiqarishga import faqat kurs egasining yakuniy tasdig'idan keyin. Joriy holat har modulning `module.json → pipeline` va `qa_report.json` faylida.
+Kurs egasi 2026-12-13 da real foydalanishga o'tishni tasdiqladi. Joriy holat har modulning `module.json → pipeline` va `qa_report.json` faylida.

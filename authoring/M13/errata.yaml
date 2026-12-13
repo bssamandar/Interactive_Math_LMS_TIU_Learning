@@ -1,0 +1,14 @@
+# Owner-approved corrections of mathematical errors in the lecture (approved 2026-12-13).
+# Applied by tools/build_module.py to the source text before conversion; the original
+# .tex stays untouched, a corrected copy is written to restricted/sources/<MOD>/tuzatilgan/.
+# Each `find` must occur exactly once in the source.
+- id: M13-CONS-01
+  target: lecture_tex
+  find: \item $a^n \textbf{ mod } m$ ni $b^n \textbf{ mod } m
+  replace: \item $b^n \textbf{ mod } m$ ni $b^n \textbf{ mod } m
+  why: '12-mashq: asos bitta harf bilan ($b$) belgilandi.'
+- id: M13-CONS-02
+  target: lecture_tex
+  find: 4-misolga ko'ra $n > 2$ uchun $f_{n+1} > \alpha^{n-1}$
+  replace: 4-misolga ko'ra $n \ge 2$ uchun $f_{n+1} > \alpha^{n-1}$
+  why: 4-misol $f_{n+1} > \alpha^{n-1}$ ni $n \ge 2$ uchun beradi; isbotdagi chegara aniqlashtirildi.

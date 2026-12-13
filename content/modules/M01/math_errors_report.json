@@ -3,16 +3,6 @@
   "policy": "Original sources are NOT modified. Findings are listed here for the owner.",
   "findings": [
     {
-      "id": "M01-MATH-01",
-      "category": "math_error",
-      "severity": "medium",
-      "restricted": true,
-      "location": {
-        "slide_kind": "video_only"
-      },
-      "finding": "Video-only slayddagi topilma; tafsilotlar cheklangan hisobotda (restricted/build/M01/math_errors_report.json)."
-    },
-    {
       "id": "M01-NOT-01",
       "category": "notation_consistency",
       "severity": "low",
@@ -135,6 +125,17 @@
         "slide": "M01-S26"
       },
       "finding": "Imlo izchil emas: ma'ruzada o' va g' uchun ' va ` aralash (masalan, „bo`lgandagina”, „O`zbek tili”); „bi-implikatsiya” (ma'ruza) va „biimplikatsiya” (slayd); „mantig'i” (sarlavha) va „mantiqi” (ma'ruza)."
+    },
+    {
+      "id": "M01-MATH-01",
+      "category": "math_error",
+      "severity": "medium",
+      "restricted": true,
+      "status": "fixed",
+      "location": {
+        "slide_kind": "video_only"
+      },
+      "finding": "Video-only slayddagi topilma; tafsilotlar cheklangan hisobotda (restricted/build/M01/math_errors_report.json)."
     }
   ],
   "counts": {

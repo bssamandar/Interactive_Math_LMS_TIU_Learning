@@ -1,4 +1,4 @@
-<!-- Generated from 14-mavzu_Munosabatlar_va_ekvivalentlik_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. -->
+<!-- Generated from 14-mavzu_Munosabatlar_va_ekvivalentlik_tahrirlangan.tex by tools/build_module.py. Wording is the source's; do not edit here. Owner-approved corrections applied (authoring/M14/errata.yaml): M14-CONS-01. -->
 
 # 14-BOB. Munosabatlar va ekvivalentlik munosabatlari <a id="M14-L-CH14"></a>
 
@@ -740,7 +740,7 @@ Teoremaning ,,faqat qachonki” (only if) qismini isbotlash uchun matematik indu
 
 41. $R$ doktorantura darajasiga ega shaxslar to’plamida shunday munosabatki, $(a, b) \in R$ faqat va faqat qachonki $a$ shaxs $b$ ning ilmiy rahbari bo’lgan bo’lsa. Qanday holatda $(a, b)$ tartiblangan juftligi $R^2$ ga kiradi? Qachon $(a, b)$ juftlik musbat butun son $n$ bo’lganda $R^n$ ga tegishli bo’ladi? (Doktorantura darajasiga ega bo’lgan har bir shaxs ilmiy rahbarga ega deb faraz qiling.)
 
-42. $R_1$ va $R_2$ mos ravishda barcha musbat butun sonlar to’plamidagi ,,bo’linadi” (divides) va ,,karrali bo’ladi” (is a multiple of) munosabatlari bo’lsin. Ya’ni, $R_1 = \{(a, b) \mid a \text{ bo'ladi } b\}$ va $R_2 = \{(a, b) \mid a \text{ soni } b \text{ ning karralisi}\}$. Quyidagilarni toping:
+42. $R_1$ va $R_2$ mos ravishda barcha musbat butun sonlar to’plamidagi ,,bo’linadi” (divides) va ,,karrali bo’ladi” (is a multiple of) munosabatlari bo’lsin. Ya’ni, $R_1 = \{(a, b) \mid a \text{ soni } b \text{ sonini bo'ladi}\}$ va $R_2 = \{(a, b) \mid a \text{ soni } b \text{ ning karralisi}\}$. Quyidagilarni toping:
 
     1.  $R_1 \cup R_2$
 

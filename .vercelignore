@@ -1,0 +1,9 @@
+# not needed on the server (build/authoring tools run on the owner's machine)
+restricted/
+authoring/
+tests/
+tools/
+docs/
+review/
+*.pyc
+__pycache__/
