@@ -28,6 +28,7 @@
   const mb = (n) => (n ? (n / 1048576).toFixed(1) + ' MB' : '');
   let me = { admin: false, blob: false };
   let index = null;
+  const blobDiag = () => { const d = me.blob_env || {}; return ['BLOB_STORE_ID', 'BLOB_READ_WRITE_TOKEN', 'BLOB_WEBHOOK_PUBLIC_KEY'].map((k) => k + (d[k] ? ' bor' : ' yo\'q')).join(', '); };
 
   // ------------------------------------------------------------ login
   function login(err) {
@@ -75,7 +76,7 @@
     const done = slots.filter((s) => byVid[s.video_id]).length;
     box.replaceChildren(
       h('div', { class: 'note' }, h('b', {}, `${done} / ${slots.length}`), ' ta video biriktirilgan. ',
-        me.blob ? 'Faylni to\'g\'ridan-to\'g\'ri yuklashingiz (Vercel Blob) yoki tayyor havola (YouTube “Ro\'yxatga kiritilmagan”, boshqa https mp4) qo\'yishingiz mumkin.' : 'Vercel Blob ulanmagan: faqat havola qo\'yish mumkin (YouTube yoki https mp4). Fayl yuklash uchun loyihaga Blob store ulang.'),
+        me.blob ? 'Faylni to\'g\'ridan-to\'g\'ri yuklashingiz (Vercel Blob) yoki tayyor havola (YouTube “Ro\'yxatga kiritilmagan”, boshqa https mp4) qo\'yishingiz mumkin.' : 'Vercel Blob serverda topilmadi (' + blobDiag() + '): hozircha faqat havola qo\'yish mumkin. Fayl yuklash uchun Blob store o\'zgaruvchilari Production muhitida bo\'lishi va loyiha qayta deploy qilinishi kerak.'),
       h('div', { class: 'card' }, slots.map((s) => slot(s, byVid[s.video_id]))));
   }
 
@@ -126,7 +127,11 @@
       h('div', {}, h('div', { class: 'small' }, s.label), url, bar, msg),
       h('div', { class: 'row' },
         h('button', { type: 'button', onclick: () => url.value.trim() && save(url.value.trim()) }, 'Havolani saqlash'),
-        me.blob ? h('button', { type: 'button', class: 'secondary', onclick: () => file.click() }, 'Fayl yuklash') : null, file,
+        h('button', { type: 'button', class: 'secondary', onclick: () => {
+          if (me.blob) return file.click();
+          msg.className = 'small bad';
+          msg.textContent = 'Fayl yuklash o\'chiq: serverda Vercel Blob topilmadi (' + blobDiag() + '). Vercel → Settings → Environment Variables da BLOB_STORE_ID “Production” uchun belgilanganini tekshiring, so\'ng Deployments → Redeploy qiling.';
+        } }, 'Fayl yuklash'), file,
         v ? h('a', { href: v.url, target: '_blank', rel: 'noopener', class: 'small' }, 'ko\'rish') : null,
         h('button', { type: 'button', class: 'secondary', onclick: del }, 'O\'chirish')));
   }

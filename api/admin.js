@@ -27,7 +27,12 @@ module.exports = handler({
     return { ok: true };
   },
   'POST logout': ({ res }) => { auth.clear(res); return { ok: true }; },
-  'GET me': ({ req }) => ({ admin: auth.isAdmin(req), blob: blob.mode() }),
+  'GET me': ({ req }) => {
+    const admin = auth.isAdmin(req);
+    // presence only (never values), so the panel can say why uploads are off
+    const blob_env = admin ? Object.fromEntries(['BLOB_STORE_ID', 'BLOB_READ_WRITE_TOKEN', 'BLOB_WEBHOOK_PUBLIC_KEY'].map((k) => [k, !!process.env[k]])) : undefined;
+    return { admin, blob: blob.mode(), blob_env };
+  },
 
   // ---------------------------------------------------------------- videos
   'GET videos': async ({ req, q }) => {
