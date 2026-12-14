@@ -8,4 +8,4 @@ module.exports = handler({
   'POST state': ({ body }) => exam.state(body.token),
   'POST answer': ({ body }) => exam.answer(body),
   'POST submit': ({ body }) => exam.submit(body),
-});
+}, { limits: { 'POST submit': 4.5 * 1024 * 1024 } }); // proctoring report with snapshots; Vercel's own cap is 4.5 MB

@@ -8,13 +8,35 @@ function send(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-async function body(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return req.body ? JSON.parse(req.body) : {};
-  const chunks = [];
-  for await (const c of req) chunks.push(c);
-  const s = Buffer.concat(chunks).toString('utf8');
-  return s ? JSON.parse(s) : {};
+// Request body as an object. Malformed JSON -> 400, too large -> 413 (TECH-16).
+// On Vercel req.body is parsed by the platform (its getter throws on bad JSON) and the
+// platform itself refuses bodies over 4.5 MB; locally the stream is read with a cap.
+const DEFAULT_LIMIT = 1024 * 1024;
+async function body(req, limit = DEFAULT_LIMIT) {
+  const parse = (s) => {
+    if (!s) return {};
+    let v;
+    try { v = JSON.parse(s); } catch (e) { throw new HttpError(400, 'So\'rov JSON formatida emas'); }
+    return v;
+  };
+  const tooBig = () => new HttpError(413, 'So\'rov hajmi juda katta');
+  const declared = Number(req.headers && req.headers['content-length']);
+  if (declared > limit) throw tooBig();
+  let pre;
+  try { pre = req.body; } catch (e) { throw new HttpError(400, 'So\'rov JSON formatida emas'); }
+  let v;
+  if (pre && typeof pre === 'object' && !Buffer.isBuffer(pre)) v = pre;
+  else if (typeof pre === 'string' || Buffer.isBuffer(pre)) {
+    if (pre.length > limit) throw tooBig();
+    v = parse(pre.toString('utf8'));
+  } else {
+    const chunks = [];
+    let n = 0;
+    for await (const c of req) { n += c.length; if (n > limit) throw tooBig(); chunks.push(c); }
+    v = parse(Buffer.concat(chunks).toString('utf8'));
+  }
+  if (v === null || typeof v !== 'object' || Array.isArray(v)) throw new HttpError(400, 'So\'rov tanasi JSON obyekt bo\'lishi kerak');
+  return v;
 }
 
 function cookies(req) {
@@ -36,7 +58,7 @@ function handler(routes, opts = {}) {
       const key = `${req.method} ${q.get('action') || ''}`;
       const fn = routes[key];
       if (!fn) throw new HttpError(404, `unknown route ${key}`);
-      const b = req.method === 'GET' ? {} : await body(req);
+      const b = req.method === 'GET' ? {} : await body(req, (opts.limits || {})[key] || DEFAULT_LIMIT);
       if (!(opts.noDb || []).includes(key)) await require('./schema.js').ensure();
       const out = await fn({ req, res, q, body: b });
       if (!res.writableEnded) send(res, 200, out === undefined ? { ok: true } : out);

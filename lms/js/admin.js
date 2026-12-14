@@ -119,8 +119,14 @@
     };
     const del = async () => {
       if (!v) return;
-      const alsoFile = v.kind === 'blob' && confirm('Faylni Blob omboridan ham o\'chiraymi? (Bekor qilish — faqat darsdan uziladi)');
-      try { await api('video_delete', { module: mod, video_id: s.video_id, delete_file: alsoFile }); v = null; url.value = ''; status.className = 'small muted'; status.textContent = 'video yo\'q'; msg.textContent = 'O\'chirildi.'; } catch (e) { msg.className = 'small bad'; msg.textContent = e.message; }
+      // blob and blob-private: the stored file can be removed too (TECH-14)
+      const alsoFile = /^blob/.test(v.kind) && confirm('Faylni Blob omboridan ham o\'chiraymi? (Bekor qilish — faqat darsdan uziladi)');
+      msg.className = 'small';
+      try {
+        const r = await api('video_delete', { module: mod, video_id: s.video_id, delete_file: alsoFile });
+        v = null; url.value = ''; status.className = 'small muted'; status.textContent = 'video yo\'q';
+        msg.textContent = r.file === 'deleted' ? 'Darsdan uzildi va fayl Blob omboridan o\'chirildi.' : r.file === 'kept' ? 'Darsdan uzildi. Fayl Blob omborida qoldi.' : 'Darsdan uzildi.';
+      } catch (e) { msg.className = 'small bad'; msg.textContent = e.message; }
     };
     return h('div', { class: 'slot' },
       h('div', {}, h('b', {}, s.video_id), status),
@@ -148,7 +154,7 @@
           const data = JSON.parse(await f.text());
           const mod = await getJSON(`${CONTENT}/${data.module}/module.json`).catch(() => ({}));
           const r = await api('import_assessment', { data, dialect: mod.dialect || 'logic' });
-          line.className = 'ok'; line.textContent = `✓ ${r.imported.module}: ${r.imported.items} savol yuklandi`;
+          line.className = 'ok'; line.textContent = `✓ ${r.imported.module}: ${r.imported.items} savol yuklandi${r.imported.running_attempts ? ` · davom etayotgan ${r.imported.running_attempts} ta urinish eski versiyada yakunlanadi` : ''}`;
         } catch (e) { line.className = 'bad'; line.textContent = `✗ ${f.name}: ${e.message}`; }
       }
       file.value = '';
@@ -195,7 +201,9 @@
     const report = async (a) => {
       const { attempt } = await api('attempt', null, `&id=${a.id}`);
       if (!attempt.proctor_report) return alert('Bu urinish uchun nazorat hisoboti yo\'q.');
-      const r = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(attempt.proctor_report, null, 1)], { type: 'application/json' })), download: `${a.module_id}_${a.student_name.replace(/[^\p{L}\p{N}]+/gu, '_')}_${a.attempt_no}-urinish.json` });
+      // the server's grade travels next to the report (outside its hash chain), so the report page shows it (TECH-12)
+      const rep = Object.assign({}, attempt.proctor_report, { server_result: { score: Number(attempt.score), total: Number(attempt.total), percent: attempt.percent, passed: attempt.passed, finish_reason: attempt.finish_reason } });
+      const r = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })), download: `${a.module_id}_${a.student_name.replace(/[^\p{L}\p{N}]+/gu, '_')}_${a.attempt_no}-urinish.json` });
       document.body.append(r); r.click(); r.remove();
     };
     const act = async (name, a, ask) => { if (ask && !confirm(ask)) return; try { await api(name, { id: a.id }); drawResults(box); } catch (e) { alert(e.message); } };

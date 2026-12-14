@@ -55,20 +55,33 @@ module.exports = handler({
   },
   'POST video_delete': async ({ req, body }) => {
     auth.requireAdmin(req);
-    const row = await db.one('DELETE FROM videos WHERE module_id = $1 AND video_id = $2 RETURNING *', [body.module, body.video_id]);
-    if (row && /^blob/.test(row.kind) && blob.mode() && body.delete_file) await blob.remove(row.url, req).catch((e) => console.error('blob del', e.message));
-    return { deleted: !!row };
+    // TECH-14: the file is removed from storage FIRST; if that fails the lesson link stays,
+    // so the teacher can retry (or unlink only). The answer reports both parts separately.
+    const cur = await db.one('SELECT * FROM videos WHERE module_id = $1 AND video_id = $2', [body.module, body.video_id]);
+    if (!cur) return { deleted: false, file: 'none' };
+    let file = 'kept';
+    if (body.delete_file && /^blob/.test(cur.kind)) {
+      if (!blob.mode()) throw new HttpError(409, 'Blob ombori ulanmagan: fayl o\'chirilmadi, video darsda qoldi. Faqat darsdan uzish mumkin.');
+      try { await blob.remove(cur.url, req); file = 'deleted'; } catch (e) {
+        console.error('blob del', e.message);
+        throw new HttpError(502, 'Faylni Blob omboridan o\'chirib bo\'lmadi (' + e.message + '). Video darsda qoldi; qayta urinib ko\'ring.');
+      }
+    } else if (!/^blob/.test(cur.kind)) file = 'none';
+    const row = await db.one('DELETE FROM videos WHERE module_id = $1 AND video_id = $2 RETURNING video_id', [body.module, body.video_id]);
+    return { deleted: !!row, file };
   },
 
   // ---------------------------------------------------------------- exams
   'GET exams': async ({ req }) => {
     auth.requireAdmin(req);
+    await exam.sweepExpired(null);
     const rows = await db.query(
       `SELECT a.module_id, jsonb_array_length(a.items) AS items, a.settings, a.source_sha256, a.imported_at,
               e.is_open, e.access_code, e.attempts, e.time_limit_min, e.pass_percent,
               (SELECT count(*)::int FROM attempts t WHERE t.module_id = a.module_id) AS attempts_total,
-              (SELECT count(*)::int FROM attempts t WHERE t.module_id = a.module_id AND t.finished_at IS NULL) AS running
-         FROM assessments a LEFT JOIN exam_settings e USING (module_id) ORDER BY a.module_id`);
+              (SELECT count(*)::int FROM attempts t WHERE t.module_id = a.module_id AND t.finished_at IS NULL
+                  AND (t.deadline_at IS NULL OR t.deadline_at > now() - make_interval(secs => $1::int))) AS running
+         FROM assessments a LEFT JOIN exam_settings e USING (module_id) ORDER BY a.module_id`, [exam.GRACE_MS / 1000]);
     return { exams: rows };
   },
   'POST exam_settings': async ({ req, body }) => {
@@ -94,6 +107,7 @@ module.exports = handler({
   'GET attempts': async ({ req, q }) => {
     auth.requireAdmin(req);
     const m = q.get('module');
+    await exam.sweepExpired(MOD.test(m) ? m : null);
     const rows = await db.query(
       `SELECT id, module_id, student_name, student_group, student_id, attempt_no, started_at, deadline_at, finished_at, finish_reason,
               score, total, percent, passed, risk_level, client_ip, (SELECT count(*)::int FROM jsonb_object_keys(answers)) AS answered
@@ -113,7 +127,7 @@ module.exports = handler({
     const att = await db.one('SELECT * FROM attempts WHERE id = $1', [body.id]);
     if (!att) throw new HttpError(404, 'Topilmadi');
     if (att.finished_at) return { attempt: att };
-    return { attempt: await exam.finalize(await exam.loadExam(att.module_id), att, 'teacher', null) };
+    return { attempt: await exam.finalize(await exam.loadExam(att.module_id, att.version_id), att, 'teacher', null) };
   },
   'POST attempt_delete': async ({ req, body }) => {
     // gives the student the attempt back (retake); the row is removed for good

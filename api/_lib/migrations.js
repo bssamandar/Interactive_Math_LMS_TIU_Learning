@@ -72,4 +72,35 @@ CREATE INDEX IF NOT EXISTS attempts_module_idx ON attempts (module_id, started_a
 CREATE INDEX IF NOT EXISTS attempts_token_idx ON attempts (token_hash);
 `,
   },
+  {
+    // TECH-03: every import is kept as an immutable version and each attempt is bound
+    // to the version it started with, so a re-import never changes a running test.
+    // Backfill: the current tests become version rows and the running attempts are
+    // bound to them (finished attempts keep NULL: they are already graded).
+    // Every statement is idempotent (see api/_lib/schema.js).
+    version: '002_assessment_versions.sql',
+    sql: `
+CREATE TABLE IF NOT EXISTS assessment_versions (
+  id             bigserial PRIMARY KEY,
+  module_id      text NOT NULL,
+  dialect        text NOT NULL DEFAULT 'logic',
+  settings       jsonb NOT NULL DEFAULT '{}'::jsonb,
+  items          jsonb NOT NULL,
+  source_sha256  text,
+  imported_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS assessment_versions_module_idx ON assessment_versions (module_id, id DESC);
+ALTER TABLE assessments ADD COLUMN IF NOT EXISTS version_id bigint;
+ALTER TABLE attempts ADD COLUMN IF NOT EXISTS version_id bigint;
+WITH ins AS (
+  INSERT INTO assessment_versions (module_id, dialect, settings, items, source_sha256, imported_at)
+  SELECT module_id, dialect, settings, items, source_sha256, imported_at FROM assessments WHERE version_id IS NULL
+  RETURNING id, module_id
+)
+UPDATE assessments a SET version_id = ins.id FROM ins WHERE a.module_id = ins.module_id;
+UPDATE attempts t SET version_id = a.version_id FROM assessments a
+ WHERE t.module_id = a.module_id AND t.version_id IS NULL AND t.finished_at IS NULL;
+CREATE INDEX IF NOT EXISTS attempts_open_idx ON attempts (module_id, deadline_at) WHERE finished_at IS NULL;
+`,
+  },
 ];

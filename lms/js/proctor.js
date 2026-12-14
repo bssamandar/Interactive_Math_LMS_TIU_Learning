@@ -97,17 +97,81 @@
     for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; }
     return 'fnv-' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
   }
-  const canon = (e) => JSON.stringify({ i: e.i, t: e.t, type: e.type, data: e.data || null, snap: e.snapshot ? e.snapshot.length : 0 });
+  // Report format 2 (chain.v = 2): canonical JSON with object keys sorted at every level,
+  // so a copy that went through PostgreSQL jsonb (which reorders keys) still verifies
+  // (TECH-01); a snapshot enters the chain by its own SHA-256 (snap_h), so dropping the
+  // picture to save space does not break the chain (TECH-13).
+  const CHAIN_V = 2;
+  function canonJSON(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
+    if (Array.isArray(v)) return '[' + v.map((x) => (x === undefined ? 'null' : canonJSON(x))).join(',') + ']';
+    return '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + canonJSON(v[k])).join(',') + '}';
+  }
+  const canon2 = (e) => canonJSON({ i: e.i, t: e.t, type: e.type, data: e.data || null, snap: e.snap_h || null });
+  // format 1 (reports made before format 2): insertion order; snapshot_len keeps the length of a dropped picture
+  const canon1 = (e, data) => JSON.stringify({ i: e.i, t: e.t, type: e.type, data: data === undefined ? e.data || null : data, snap: e.snapshot ? e.snapshot.length : e.snapshot_len || 0 });
+  const canon = (e, v) => (v >= 2 ? canon2(e) : canon1(e));
+
+  // Format-1 reports stored in jsonb lost their key order. The original order is recovered
+  // by trying the key permutations of each (small) object; capped so it cannot run away.
+  function* orders(v, budget) {
+    if (v === null || typeof v !== 'object') { yield v; return; }
+    if (Array.isArray(v)) {
+      const rec = function* (i, acc) { if (i === v.length) { yield acc.slice(); return; } for (const x of orders(v[i], budget)) { acc.push(x); yield* rec(i + 1, acc); acc.pop(); } };
+      yield* rec(0, []); return;
+    }
+    const keys = Object.keys(v);
+    const perms = function* (arr) { if (arr.length <= 1) { yield arr; return; } for (let i = 0; i < arr.length; i++) for (const p of perms(arr.slice(0, i).concat(arr.slice(i + 1)))) yield [arr[i]].concat(p); };
+    for (const ks of keys.length <= 6 ? perms(keys) : [keys]) {
+      const rec = function* (i, obj) {
+        if (budget.n-- <= 0) return;
+        if (i === ks.length) { yield Object.assign({}, obj); return; }
+        for (const x of orders(v[ks[i]], budget)) { obj[ks[i]] = x; yield* rec(i + 1, obj); delete obj[ks[i]]; }
+      };
+      yield* rec(0, {});
+    }
+  }
+  // the order in which this code built the result object, for format-1 results
+  const SNAP_TYPES = new Set(['reference_photo', 'tab_visible', 'camera_dark', 'no_face', 'multi_face', 'voice']);
+  const RESULT_ORDER = ['score', 'total', 'percent', 'passed', 'answered', 'items', 'graded_by', 'finish_reason', 'finished_at', 'duration_s'];
+  const inOrder = (o) => { const out = {}; RESULT_ORDER.filter((k) => k in o).forEach((k) => { out[k] = o[k]; }); Object.keys(o).filter((k) => !(k in out)).forEach((k) => { out[k] = o[k]; }); return out; };
 
   async function verify(report) {
-    let prev = report.chain && report.chain.genesis;
+    const chain = report.chain || {};
+    const v = chain.v || 1;
+    let prev = chain.genesis, reordered = false;
+    const unchecked = [];
     for (const e of report.events || []) {
-      const want = await sha256(prev + canon(e));
-      if (want !== e.h) return { ok: false, broken_at: e.i };
+      if (v >= 2) {
+        if (e.snapshot && e.snap_h !== (await sha256(e.snapshot))) return { ok: false, broken_at: e.i };
+        if ((await sha256(prev + canon2(e))) !== e.h) return { ok: false, broken_at: e.i };
+      } else if ((await sha256(prev + canon1(e))) !== e.h) {
+        let found = false;
+        if (e.data && typeof e.data === 'object') {
+          const budget = { n: 2000 };
+          for (const d of orders(e.data, budget)) { if ((await sha256(prev + canon1(e, d))) === e.h) { found = true; break; } }
+        }
+        if (!found && report.snapshots_dropped && !e.snapshot && !e.snapshot_len && SNAP_TYPES.has(e.type)) {
+          // an old server dropped this picture without keeping its length: this one event cannot be checked
+          unchecked.push(e.i); prev = e.h; continue;
+        }
+        if (!found) return { ok: false, broken_at: e.i };
+        reordered = true;
+      }
       prev = e.h;
     }
-    const fin = await sha256(prev + JSON.stringify(report.result || null));
-    return { ok: fin === (report.chain && report.chain.head), broken_at: fin === (report.chain && report.chain.head) ? null : 'result' };
+    const res = report.result || null;
+    let ok;
+    if (v >= 2) ok = (await sha256(prev + canonJSON(res))) === chain.head;
+    else {
+      ok = (await sha256(prev + JSON.stringify(res))) === chain.head;
+      if (!ok && res && typeof res === 'object') {
+        ok = (await sha256(prev + JSON.stringify(inOrder(res)))) === chain.head;
+        if (!ok) { const budget = { n: 5000 }; for (const r of orders(res, budget)) { if ((await sha256(prev + JSON.stringify(r))) === chain.head) { ok = true; break; } } }
+        if (ok) reordered = true;
+      }
+    }
+    return { ok, broken_at: ok ? null : 'result', reordered, unchecked, format: v };
   }
 
   function risk(events) {
@@ -148,14 +212,17 @@
       started_at: new Date().toISOString(), t0: Date.now(), config: cfg,
       events: [], answers: {}, order: opts.order || null, snapshots: 0,
     };
-    S.chain = S.chain || { algo: root.crypto && root.crypto.subtle ? 'SHA-256' : 'FNV-1a (xavfsiz bo\'lmagan kontekst)', genesis: null };
+    // a session resumed from before format 2 keeps hashing the old way (no chain.v)
+    S.chain = S.chain || { v: CHAIN_V, algo: root.crypto && root.crypto.subtle ? 'SHA-256' : 'FNV-1a (xavfsiz bo\'lmagan kontekst)', genesis: null };
+    const V = S.chain.v || 1;
     if (!S.chain.genesis) S.chain.genesis = await sha256(S.id + S.module + S.started_at);
     let head = S.events.length ? S.events[S.events.length - 1].h : S.chain.genesis;
     let queue = Promise.resolve();
     let stopped = false;
     const listeners = [];
     const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); listeners.push([t, ev, fn, o]); };
-    const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* quota: snapshots dropped below */ S.events.forEach((x) => { delete x.snapshot; }); try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e2) { /* ignore */ } } };
+    const dropSnapshot = (x) => { if (x.snapshot) { x.snapshot_len = x.snapshot.length; delete x.snapshot; } };
+    const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* quota: snapshots dropped, their hash stays */ S.events.forEach(dropSnapshot); try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e2) { /* ignore */ } } };
     const endpoint = root.LMS_PROCTOR_ENDPOINT;
 
     let video = null, stream = null, audioCtx = null;
@@ -174,7 +241,7 @@
       if (data) e.data = data;
       if (withSnap) { const sn = snapshot(); if (sn) e.snapshot = sn; }
       S.events.push(e);
-      queue = queue.then(async () => { e.h = await sha256(head + canon(e)); head = e.h; persist(); });
+      queue = queue.then(async () => { if (V >= 2 && e.snapshot) e.snap_h = await sha256(e.snapshot); e.h = await sha256(head + canon(e, V)); head = e.h; persist(); });
       if (endpoint) { try { navigator.sendBeacon(endpoint, JSON.stringify({ session: S.id, module: S.module, student: S.student, event: { i: e.i, t: e.t, at: e.at, type, data: e.data || null } })); } catch (x) { /* optional sink */ } }
       const w = (EVENTS[type] || [0])[0];
       if (opts.onEvent) opts.onEvent(e, w, label(type));
@@ -334,7 +401,7 @@
         summary: Object.entries(S.events.reduce((a, e) => ((a[e.type] = (a[e.type] || 0) + 1), a), {})).map(([type, n]) => ({ type, label: label(type), count: n })),
         risk: risk(S.events),
       };
-      report.chain = { algo: S.chain.algo, genesis: S.chain.genesis, head: await sha256(head + JSON.stringify(res)) };
+      report.chain = Object.assign(V >= 2 ? { v: V } : {}, { algo: S.chain.algo, genesis: S.chain.genesis, head: await sha256(head + (V >= 2 ? canonJSON(res) : JSON.stringify(res))) });
       localStorage.removeItem(STORE);
       return report;
     }
@@ -362,5 +429,16 @@
 
   const pending = (module) => { try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); return s && (!module || s.module === module) ? s : null; } catch (e) { return null; } };
 
-  root.Proctor = { defaults, EVENTS, config, start, verify, risk, label, pending, sha256 };
+  // fits a report into maxBytes (UTF-8 JSON) by dropping snapshots, newest first, the
+  // reference photo last; their hashes stay, so the chain still verifies (TECH-06)
+  function fitReport(report, maxBytes) {
+    const size = (r) => new Blob([JSON.stringify(r)]).size;
+    if (size(report) <= maxBytes) return report;
+    const r = Object.assign({}, report, { events: report.events.map((e) => Object.assign({}, e)), snapshots_dropped: true });
+    const withSnap = r.events.filter((e) => e.snapshot).sort((a, b) => (a.type === 'reference_photo') - (b.type === 'reference_photo') || b.i - a.i);
+    for (const e of withSnap) { e.snapshot_len = e.snapshot.length; delete e.snapshot; if (size(r) <= maxBytes) break; }
+    return r;
+  }
+
+  root.Proctor = { defaults, EVENTS, config, start, verify, risk, label, pending, sha256, canonJSON, fitReport };
 })(window);

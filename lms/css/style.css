@@ -300,6 +300,7 @@ body.exam-mode .topbar{display:none}
 .proctor-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:var(--bad);color:#fff;border-radius:8px;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none}.proctor-toast.on{opacity:1}
 body.exam-mode main{user-select:none;-webkit-user-select:none}body.exam-mode input,body.exam-mode textarea{user-select:text}
 .card.ex.saved{border-color:#9db7e5}
+.card.ex.dirty{border-color:#d9a441;box-shadow:0 0 0 1px #d9a441 inset}
 img.snap{width:96px;border-radius:4px}.risk-yuqori{color:var(--bad)}.risk-orta{color:var(--warn)}.risk-past{color:var(--ok)}
 
 /* module 10: algorithm traces, string matcher, scheduler, growth plots */

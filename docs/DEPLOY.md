@@ -94,3 +94,13 @@ LMS_TEST_URL=http://localhost:3000 LMS_TEST_KEYS=restricted/build node tests/api
 ```
 
 Oddiy Postgres bilan sinash uchun `DB_DRIVER=pg` qo'shing.
+
+Imtihon saqlanishi bo'yicha regressiya sinovlari (faqat **bir martalik mahalliy** baza bilan: undagi barcha jadvallar o'chiriladi; sintetik savollar ishlatiladi, haqiqiy kalitlar kerak emas):
+
+```bash
+LMS_TEST_DB_URL=postgres://postgres:parol@localhost/lms_test ADMIN_PASSWORD=... SESSION_SECRET=... npm run test:db
+```
+
+`tests/exam_regression.js` — parallel migratsiya, saqlash va yakunlash poygasi, faol urinish paytida qayta import, o'chirishdan keyingi urinish raqami, muddati o'tgan urinishlar. `tests/browser_exam.js` (Chromium, soxta kamera) — proktoring hisobotining jsonb orqali tekshiruvi, javobni tiklash, "saqlanmagan" belgisi, taymer, kamera rad etilganda davom ettirish, 413 va uzilishdan keyin hisobotni yuborish.
+
+Test versiyalari: har bir import `assessment_versions` jadvalida o'zgarmas nusxa sifatida saqlanadi va har bir urinish o'zi boshlangan versiyaga bog'lanadi. Shuning uchun test davom etayotganda qayta import qilish xavfsiz: yangi versiya faqat yangi urinishlarga beriladi.

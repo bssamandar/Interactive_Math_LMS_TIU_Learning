@@ -49,10 +49,20 @@
 
   G.true_false = (ex, v) => (typeof v !== 'boolean' ? null : { ok: v === ex.key.answer });
 
+  // A plain decimal number (TECH-18): optional sign (also the Unicode minus), decimal point or
+  // comma, digits grouped by spaces in threes (1 000 000). Not accepted: 0x…, 1e3, "1 2".
+  const DECIMAL = /^[+-]?(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)?(?:[.,]\d+)?$/;
+  function parseDecimal(v) {
+    const t = norm(v).replace(/[−–]/g, '-');
+    if (!/\d/.test(t) || !DECIMAL.test(t)) return NaN;
+    return Number(t.replace(/[ \u00a0\u202f]/g, '').replace(',', '.'));
+  }
   G.numeric = function (ex, v) {
     v = str(v);
     if (!norm(v)) return null;
-    return { ok: Number(v.replace(',', '.').replace(/−/g, '-').replace(/\s/g, '')) === Number(ex.key.answer) };
+    const x = parseDecimal(v);
+    if (!Number.isFinite(x)) return { ok: false, msg: 'Sonni oddiy o\'nlik ko\'rinishda yozing (masalan: 12, -3, 2,5).' };
+    return { ok: x === Number(ex.key.answer) };
   };
 
   G.set_input = function (ex, v) {
@@ -76,7 +86,13 @@
   G.base_input = function (ex, v) {
     v = norm(v);
     if (!v) return null;
-    v = v.replace(/^\((.*)\)\s*(_\{?\d+\}?|[₀-₉]+)?$/, '$1');
+    // (…)_k or (…)ₖ: the written base must be the one asked for (TECH-19)
+    const m = v.match(/^\((.*)\)\s*(?:_\{?(\d+)\}?|([₀-₉]+))?$/);
+    if (m) {
+      const sub = m[2] || (m[3] ? [...m[3]].map((c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('') : null);
+      if (sub !== null && Number(sub) !== Number(ex.key.base)) return { ok: false, msg: `Javob ${ex.key.base} asosda so'ralgan, siz ${sub} asosni ko'rsatdingiz.` };
+      v = m[1];
+    }
     const d = N().clean(v).replace(/^0+(?=.)/, '');
     try { N().fromBase(d, ex.key.base); } catch (e) { return { ok: false, msg: e.message }; }
     return { ok: d === ex.key.answer };
@@ -183,6 +199,20 @@
     return { ok: true };
   };
 
+  // the largest number of binary operators standing side by side in one bracket group
+  // (or at the top level), i.e. operators whose grouping comes from precedence alone
+  const BIN = new Set(['AND', 'OR', 'IMP', 'IFF', 'XOR', 'NAND', 'NOR']);
+  function maxOpsPerGroup(text, dialect) {
+    const stack = [0];
+    let max = 0;
+    for (const [kind] of L().tokenize(text, dialect)) {
+      if (kind === 'LP') stack.push(0);
+      else if (kind === 'RP') { max = Math.max(max, stack.pop()); if (!stack.length) stack.push(0); }
+      else if (BIN.has(kind)) stack[stack.length - 1]++;
+    }
+    return Math.max(max, ...stack);
+  }
+
   G.parenthesize = function (ex, val, dialect) {
     val = str(val);
     if (!norm(val)) return null;
@@ -192,7 +222,11 @@
       // explicit brackets are required: the written form must contain them, not rely on precedence
       const need = (ex.key.structure.match(/\(/g) || []).length;
       const have = (val.match(/\(/g) || []).length;
-      return have >= need ? { ok: true } : { ok: false, msg: 'Tuzilma to\'g\'ri, lekin barcha qavslarni yozing.' };
+      if (have < need) return { ok: false, msg: 'Tuzilma to\'g\'ri, lekin barcha qavslarni yozing.' };
+      // ...and in the right places (TECH-20): when the key itself gives every binary operation its
+      // own brackets, so must the answer; extra outer brackets cannot stand in for missing inner ones
+      if (dialect !== 'boolean' && maxOpsPerGroup(ex.key.structure, dialect) <= 1 && maxOpsPerGroup(val, dialect) > 1) return { ok: false, msg: 'Tuzilma to\'g\'ri, lekin har bir amalni alohida qavsga oling.' };
+      return { ok: true };
     } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
   };
 
@@ -237,6 +271,15 @@
     if (exprs.length < 3) return null;
     for (let i = 0; i + 1 < exprs.length; i++) {
       try { if (!L().equivalent(exprs[i], exprs[i + 1], dialect)) return { ok: false, msg: `${i + 1}-o'tish ekvivalent emas: ${exprs[i]}  ⇏  ${exprs[i + 1]}` }; } catch (e) { return { ok: false, msg: 'Sintaksis xatosi: ' + e.message }; }
+    }
+    // when the key has intermediate steps, the answer must make real ones (TECH-21): a step that
+    // only repeats the previous expression does not count, and at least one step must differ
+    // from both the start and the target
+    if (steps.length > 2) {
+      const shape = (x) => JSON.stringify(L().parse(x, dialect));
+      const sh = exprs.map(shape);
+      for (let i = 1; i < sh.length - 1; i++) if (sh[i] === sh[i - 1]) return { ok: false, msg: `${i}-qadam oldingi ifodani takrorlaydi; har qadamda bitta qonunni qo'llang.` };
+      if (!sh.slice(1, -1).some((x) => x !== sh[0] && x !== sh[sh.length - 1])) return { ok: false, msg: 'Kamida bitta oraliq almashtirish yozing.' };
     }
     return { ok: true };
   };
