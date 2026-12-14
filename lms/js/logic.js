@@ -373,7 +373,7 @@
 
   const tv = (b) => (b ? 'T' : 'F');
 
-  const api = { LogicSyntaxError, parse, evaluate, variables, assignments, toStr, subformulas, truthTable, column,
+  const api = { LogicSyntaxError, tokenize, parse, evaluate, variables, assignments, toStr, subformulas, truthTable, column,
     equivalent, isTautology, isContradiction, satisfyingAssignments, sameStructure, bitwise, tv, SYM,
     literalCount, normalFormProblem, onesIndex, primeImplicants, essentialPrimes, minimalCovers, minimalSop, patternTerm, covers };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

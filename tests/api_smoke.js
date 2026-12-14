@@ -16,6 +16,8 @@ const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); 
 
 (async () => {
   assert((await call('/api/public?action=config')).j.api, 'config');
+  const bad = await fetch(base + '/api/exam?action=answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad' });
+  assert(bad.status === 400, 'malformed JSON answered with 400');
   assert((await call('/api/admin?action=exams')).status === 401, 'admin needs login');
   assert((await call('/api/admin?action=login', { password: 'wrong-password' })).status === 401, 'wrong password refused');
   assert((await call('/api/admin?action=login', { password: process.env.ADMIN_PASSWORD })).status === 200, 'login');
