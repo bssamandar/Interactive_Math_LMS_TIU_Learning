@@ -15,7 +15,7 @@
     "presets": [
       "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z",
       "xyz + xy'z + x'yz + x'y'z + x'y'z'",
-      "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz"
+      "w'x'yz' + w'xyz' + wx'yz' + wxy'z + wxyz"
     ]
   },
   "source_refs": [

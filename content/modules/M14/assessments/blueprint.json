@@ -141,27 +141,6 @@
       "points": 1,
       "source_slide": "M14-S33",
       "band": 2
-    },
-    {
-      "id": "M14-AS-Q21",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M14-S16",
-      "band": null
-    },
-    {
-      "id": "M14-AS-Q22",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M14-S22",
-      "band": null
-    },
-    {
-      "id": "M14-AS-Q23",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M14-S33",
-      "band": null
     }
   ],
   "settings": {

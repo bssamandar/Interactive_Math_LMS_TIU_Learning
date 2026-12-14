@@ -127,27 +127,6 @@
       "points": 1,
       "source_slide": "M08-S36",
       "band": 5
-    },
-    {
-      "id": "M08-AS-Q19",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M08-S12",
-      "band": null
-    },
-    {
-      "id": "M08-AS-Q20",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M08-S22",
-      "band": null
-    },
-    {
-      "id": "M08-AS-Q21",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M08-S36",
-      "band": null
     }
   ],
   "settings": {

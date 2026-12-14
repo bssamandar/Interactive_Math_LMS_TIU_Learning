@@ -197,7 +197,7 @@
       "id": "M01-IC-09",
       "type": "circuit-sim",
       "title": "Kombinatorik sxema simulyatori",
-      "purpose": "Kirish bitlarini almashtirib, har bir element chiqishini kuzatish (1.2.2-rasm).",
+      "purpose": "Kirish bitlarini almashtirib, har bir element chiqishini kuzatish. Namuna sxema 10-misoldagidan boshqa: (p ∨ ¬q) ∧ r — 10-misol sxemasining jadvalini mashqda o'zingiz to'ldirasiz.",
       "config": {
         "inputs": [
           "p",
@@ -214,34 +214,26 @@
             "label": "¬q"
           },
           {
-            "id": "n2",
-            "type": "NOT",
+            "id": "o1",
+            "type": "OR",
             "in": [
-              "r"
+              "p",
+              "n1"
             ],
-            "label": "¬r"
+            "label": "p ∨ ¬q"
           },
           {
             "id": "a1",
             "type": "AND",
             "in": [
-              "p",
-              "n1"
+              "o1",
+              "r"
             ],
-            "label": "p ∧ ¬q"
-          },
-          {
-            "id": "o1",
-            "type": "OR",
-            "in": [
-              "a1",
-              "n2"
-            ],
-            "label": "(p ∧ ¬q) ∨ ¬r"
+            "label": "(p ∨ ¬q) ∧ r"
           }
         ],
-        "output": "o1",
-        "expected_formula": "(p ∧ ¬q) ∨ ¬r"
+        "output": "a1",
+        "expected_formula": "(p ∨ ¬q) ∧ r"
       },
       "source_refs": [
         "M01-S45",

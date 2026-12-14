@@ -314,24 +314,24 @@
         "kmap",
         "adjacency"
       ],
-      "prompt": "Ikki o'zgaruvchili K-xaritada $x\\overline{y}$ katagi qaysi kataklar bilan qo'shni?",
+      "prompt": "Ikki o'zgaruvchili K-xaritada $xy$ katagi qaysi kataklar bilan qo'shni?",
       "options": [
         {
-          "text": "$xy$ va $\\overline{x}\\,\\overline{y}$",
+          "text": "$\\overline{x}y$ va $x\\overline{y}$",
           "correct": true
         },
         {
-          "text": "Faqat $\\overline{x}y$"
+          "text": "Faqat $\\overline{x}\\,\\overline{y}$"
         },
         {
-          "text": "$\\overline{x}y$ va $xy$"
+          "text": "$\\overline{x}\\,\\overline{y}$ va $x\\overline{y}$"
         },
         {
           "text": "Barcha uchta katak bilan"
         }
       ],
       "feedback": {
-        "correct": "To'g'ri: ular $x\\overline{y}$ dan bitta literal bilan farq qiladi; $\\overline{x}y$ esa diagonalda (ikki literal farq).",
+        "correct": "To'g'ri: ular $xy$ dan bitta literal bilan farq qiladi; $\\overline{x}\\,\\overline{y}$ esa diagonalda (ikki literal farq).",
         "incorrect": "Qo'shni — mintermlar aynan bitta literalda farq qiladi."
       },
       "id": "M05-ML-04-E2",
@@ -595,16 +595,16 @@
       "requires": [
         "block_literals"
       ],
-      "prompt": "Uch o'zgaruvchili K-xaritada 4 katakli blok ($1\\times 4$ yoki $2\\times 2$) nechta literalli ko'paytmaga mos keladi?",
-      "answer": 1,
+      "prompt": "Uch o'zgaruvchili K-xaritada 2 katakli blok (ikki qo'shni katak) nechta literalli ko'paytmaga mos keladi?",
+      "answer": 2,
       "feedback": {
-        "correct": "To'g'ri: $4 = 2^2$, demak $3 - 2 = 1$ literal (masalan, $\\overline{z}$).",
-        "incorrect": "$2^k$ katakli blok $n - k$ literal beradi; bu yerda $n = 3$."
+        "correct": "To'g'ri: $2 = 2^1$, demak $3 - 1 = 2$ literal (masalan, $xz$).",
+        "incorrect": "$2^k$ katakli blok $n - k$ literal beradi; bu yerda $n = 3$, $k = 1$."
       },
       "id": "M05-ML-07-E2",
       "lesson_id": "M05-ML-07",
       "key": {
-        "answer": 1
+        "answer": 2
       },
       "origin": "authored",
       "engine_validated": false,

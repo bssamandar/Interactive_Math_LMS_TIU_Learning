@@ -296,7 +296,7 @@ M13-SEG-05:
 
 M13-SEG-06:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: rekursiv funksiya qiymatlari, Fibonachchi sonlari, Lame bahosi, ketma-ketlikning rekursiv ta'rifi (faqat video)."
 
 M13-SEG-07:
@@ -796,7 +796,7 @@ M13-SEG-14:
 
 M13-SEG-15:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: rekursiv to'plamlar, satrlar, to'la binar daraxtlar, formulalar va strukturaviy induksiya (faqat video)."
 
 M13-SEG-16:
@@ -1230,7 +1230,7 @@ M13-SEG-22:
 
 M13-SEG-23:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: faktorial, EKUB va modulli daraja algoritmlarini kuzatish, rekursiv va iterativ Fibonachchi, ro'yxatlarni qo'shish (faqat video)."
 
 M13-SEG-24:

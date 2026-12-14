@@ -288,7 +288,7 @@ M04-SEG-05:
 M04-SEG-06:
   video_only: true
   objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-1 topshirig'i sxemani o'qish, qiymat hisoblash va soddalashtirishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -459,7 +459,7 @@ M04-SEG-09:
 M04-SEG-10:
   video_only: true
   objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-2 topshirig'i ko'p kalitli chiroq funksiyalariga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -656,7 +656,7 @@ M04-SEG-13:
 M04-SEG-14:
   video_only: true
   objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-3 topshirig'i yarim va to'liq jamlovchilar hamda ikkilik qo'shishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."

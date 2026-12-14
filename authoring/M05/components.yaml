@@ -82,7 +82,7 @@ M05-IC-06:
     presets:
       - "wxyz' + wx'yz + wx'yz' + w'xyz + w'xy'z + w'x'yz + w'x'y'z"
       - "xyz + xy'z + x'yz + x'y'z + x'y'z'"
-      - "w'x'y'z + w'x'yz + w'xy'z + wx'y'z + wxyz"
+      - "w'x'yz' + w'xyz' + wx'yz' + wxy'z + wxyz"
   source_refs: [M05-L-EX-3.4-09, M05-L-EX-3.4-10, M05-L-TAB-3.4.1, M05-L-TAB-3.4.5, M05-L-TAB-3.4.6, M05-L-TAB-3.4.7]
 
 M05-IC-07:

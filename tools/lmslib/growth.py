@@ -281,9 +281,18 @@ def witness_holds(f, g, C: float, k: float, rel: str = "O") -> dict:
 _PTS = [1e10, 1e20, 1e50, 1e100, 1e200]
 
 
+# Exponentials such as 2^x reach ln|f| ≈ 7·10^199 at 10^200, where a factor x (ln x ≈ 460) is lost in
+# double precision (n·2^n would look like Θ(2^n)). When any ln|f|, ln|g| exceeds 1e12 the comparison
+# uses these smaller points instead; they still double ln x: e^8, e^16, e^32.
+_PTS_EXP = [math.exp(8), math.exp(16), math.exp(32)]
+
+
 def _ratio_logs(f, g):
     f, g = _as(f), _as(g)
-    return [_ln_abs(f, x) - _ln_abs(g, x) for x in _PTS]
+    pairs = [(_ln_abs(f, x), _ln_abs(g, x)) for x in _PTS]
+    if any(max(abs(a), abs(b)) > 1e12 for a, b in pairs):
+        return [_ln_abs(f, x) - _ln_abs(g, x) for x in _PTS_EXP]
+    return [a - b for a, b in pairs]
 
 
 def _unbounded(r):

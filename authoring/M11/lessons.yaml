@@ -449,7 +449,7 @@ M11-SEG-08:
 
 M11-SEG-09:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: karralilar soni, div va mod (manfiy son bilan ham), qoldiqlar bilan hisoblash (faqat video)."
 
 M11-SEG-10:
@@ -811,7 +811,7 @@ M11-SEG-15:
 
 M11-SEG-16:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: taqqoslama sinfidagi sonlar, qoldiqlar bilan hisoblash, daraja qoldig'i, soat masalasi, $\\mathbf Z_m$ dagi tenglama (faqat video)."
 
 M11-SEG-17:
@@ -999,7 +999,7 @@ M11-SEG-19:
 
 M11-SEG-20:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: $\\mathbf Z_m$ da amallar, qarama-qarshi va teskari elementlar, tenglama, qoldiqlar bilan hisoblash, kalendar (faqat video)."
 
 M11-SEG-21:

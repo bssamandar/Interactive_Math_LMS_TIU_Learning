@@ -355,7 +355,7 @@ M02-SEG-06:
 M02-SEG-07:
   video_only: true
   objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-1 topshirig'i ifoda turini aniqlash va De Morgan bilan inkor yozishni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -431,7 +431,7 @@ M02-SEG-08:
 M02-SEG-09:
   video_only: true
   objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-2 topshirig'i qonunlar zanjiri bilan soddalashtirish, kontrmisol va tavtologiya isbotini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -648,7 +648,7 @@ M02-SEG-13:
 M02-SEG-14:
   video_only: true
   objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-3 topshirig'i bajariluvchanlik va n-ferz modelini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."

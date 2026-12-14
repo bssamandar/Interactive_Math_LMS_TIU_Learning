@@ -416,7 +416,7 @@ M15-SEG-09:
 
 M15-SEG-10:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: graf turlari, oddiy grafdagi qirralar soni, turnirlar, ustuvorlik va qo'ng'iroqlar graflari (faqat video)."
 
 M15-SEG-11:
@@ -701,7 +701,7 @@ M15-SEG-16:
 
 M15-SEG-17:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: daraxt va o'rmondagi qirralar soni, ildizli daraxt terminologiyasi, balandlik, m-ar daraxt (faqat video)."
 
 M15-SEG-18:
@@ -875,7 +875,7 @@ M15-SEG-20:
 
 M15-SEG-21:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: to'la m-ar daraxt formulalari, zanjirli xat, barglar va balandlik chegaralari, turnir (faqat video)."
 
 M15-SEG-22:

@@ -106,27 +106,6 @@
       "points": 1,
       "source_slide": "M04-S36",
       "band": 5
-    },
-    {
-      "id": "M04-AS-Q16",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M04-S16",
-      "band": null
-    },
-    {
-      "id": "M04-AS-Q17",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M04-S25",
-      "band": null
-    },
-    {
-      "id": "M04-AS-Q18",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M04-S36",
-      "band": null
     }
   ],
   "settings": {

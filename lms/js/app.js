@@ -176,7 +176,7 @@
       if (v.subtitles) for (const s of v.subtitles) video.append(h('track', { kind: 'subtitles', src: `${M.dir}/${s.src}`, srclang: s.lang, label: s.label || s.lang }));
       return h('div', { class: 'video' }, video);
     }
-    return h('div', { class: 'video placeholder' }, h('div', {}, '▶'), h('div', {}, `Video: ${vid}`), h('div', { class: 'muted' }, 'O\'qituvchi videosi hali yuklanmagan (pending owner upload). Taymkodlar o\'ylab topilmaydi.'));
+    return h('div', { class: 'video placeholder' }, h('div', {}, '▶'), h('div', {}, `Video: ${vid}`), h('div', { class: 'muted' }, 'Bu qism videosi hali qo\'shilmagan. Hozircha nazariya, slaydlar va mashqlar bilan davom eting.'));
   }
 
   function slideCard(M, fr) {

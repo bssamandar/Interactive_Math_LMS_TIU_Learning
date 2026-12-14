@@ -285,7 +285,7 @@ M03-SEG-05:
 M03-SEG-06:
   video_only: true
   objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-1 topshirig'i Bul ifodasi qiymati, mantiqqa tarjima, funksiyaning 3-kubdagi tasviri, funksiyalar soni va dualni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -341,8 +341,9 @@ M03-SEG-07:
       level: apply
       type: truth_table
       requires: [boolean_identities]
-      prompt: "$x + yz = (x + y)(x + z)$ ni tekshirish uchun $(x + y)(x + z)$ ning qiymatlar jadvalini to'ldiring va $x + yz$ ustuni bilan solishtiring (8-misol kabi)."
+      prompt: "$x + yz = (x + y)(x + z)$ ni tekshirish uchun jadvalni to'ldiring: oraliq ustunlar, $x + yz$ ustuni va $(x + y)(x + z)$ ustuni (8-misol kabi). Oxirgi ikki ustunni solishtiring."
       formula: "(x + y)(x + z)"
+      extra_columns: ["x + yz"]
       feedback:
         correct: "To'g'ri: oxirgi ustun $x + yz$ bilan bir xil — ayniyat to'g'ri."
         incorrect: "Avval $x + y$ va $x + z$ ustunlarini, keyin ularning ko'paytmasini to'ldiring."
@@ -882,7 +883,7 @@ M03-SEG-15:
 M03-SEG-16:
   video_only: true
   objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, har bir soddalashtirish qadami yoniga qonun nomini yozing, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, har bir soddalashtirish qadami yoniga qonun nomini yozing, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-2 topshirig'i ayniyatlar bilan soddalashtirish, NAND/NOR hisoblash va DNSh ni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -950,7 +951,7 @@ M03-SEG-17:
 M03-SEG-18:
   video_only: true
   objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-3 topshirig'i mintermlar, DNSh va makstermni birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."

@@ -881,8 +881,11 @@
       "requires": [
         "boolean_identities"
       ],
-      "prompt": "$x + yz = (x + y)(x + z)$ ni tekshirish uchun $(x + y)(x + z)$ ning qiymatlar jadvalini to'ldiring va $x + yz$ ustuni bilan solishtiring (8-misol kabi).",
+      "prompt": "$x + yz = (x + y)(x + z)$ ni tekshirish uchun jadvalni to'ldiring: oraliq ustunlar, $x + yz$ ustuni va $(x + y)(x + z)$ ustuni (8-misol kabi). Oxirgi ikki ustunni solishtiring.",
       "formula": "(x + y)(x + z)",
+      "extra_columns": [
+        "x + yz"
+      ],
       "feedback": {
         "correct": "To'g'ri: oxirgi ustun $x + yz$ bilan bir xil — ayniyat to'g'ri.",
         "incorrect": "Avval $x + y$ va $x + z$ ustunlarini, keyin ularning ko'paytmasini to'ldiring."
@@ -961,6 +964,19 @@
               "T",
               "F",
               "T",
+              "F"
+            ]
+          },
+          {
+            "label": "x + yz",
+            "values": [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F",
               "F"
             ]
           },
