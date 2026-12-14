@@ -228,7 +228,7 @@
       ],
       "feedback": {
         "correct": "To'g'ri: to'plam — ixtiyoriy turli obyektlarning tartiblanmagan majmuasi.",
-        "incorrect": "3-misolni qayta o'qing."
+        "incorrect": "To'plam elementlari bir xil turda bo'lishi yoki bir-biriga bog'liq bo'lishi shart emas: harf, son va nom bitta to'plamda tura oladi. Muhimi — har bir obyekt to'plamga tegishli yoki tegishli emasligi aniq bo'lsin. Elementlar tartibi ham ahamiyatsiz (3-misol)."
       },
       "id": "M08-ML-02-E3",
       "lesson_id": "M08-ML-02",

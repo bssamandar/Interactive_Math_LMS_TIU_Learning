@@ -71,20 +71,6 @@
       "points": 1,
       "source_slide": "M01-S46",
       "band": 5
-    },
-    {
-      "id": "M01-AS-Q11",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M01-S32",
-      "band": null
-    },
-    {
-      "id": "M01-AS-Q12",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M01-S46",
-      "band": null
     }
   ],
   "settings": {

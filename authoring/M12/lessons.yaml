@@ -435,7 +435,7 @@ M12-SEG-07:
 
 M12-SEG-08:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: asoslar orasida o'tish, ikkilik qo'shish, tezkor modulli darajaga ko'tarish, bitlar soni (faqat video)."
 
 M12-SEG-09:
@@ -806,7 +806,7 @@ M12-SEG-14:
 
 M12-SEG-15:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: sinov bo'lishi, kanonik yoyilma, kichik tub sonlar, Mersenn sonlari, Goldbax yoyilmalari (faqat video)."
 
 M12-SEG-16:
@@ -1060,7 +1060,7 @@ M12-SEG-19:
 
 M12-SEG-20:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: Yevklid algoritmi va bo'lishlar soni, EKUB va EKUK, Bezu koeffitsiyentlari, kanonik yoyilma orqali EKUB (faqat video)."
 
 M12-SEG-21:

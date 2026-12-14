@@ -625,7 +625,7 @@ M10-SEG-12:
 
 M10-SEG-13:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: maksimum, binar qidiruv, pufakchali saralash, kassir algoritmi, satrlarni moslashtirish (faqat video)."
 
 M10-SEG-14:
@@ -1051,7 +1051,7 @@ M10-SEG-21:
 
 M10-SEG-22:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: guvohlarni topish, katta-O munosabatini tekshirish, murakkab ifoda bahosi, funksiyalarni tartiblash, kasr ifodaning darajasi (faqat video)."
 
 M10-SEG-23:
@@ -1309,7 +1309,7 @@ M10-SEG-27:
 
 M10-SEG-28:
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: katta-Ω guvohlari, katta-Θ guvohlari, tartibni aniqlash, ikki algoritmni solishtirish, ko'rsatkichli funksiyalar (faqat video)."
 
 M10-SEG-29:

@@ -148,14 +148,14 @@ M05-SEG-04:
       level: apply
       type: mcq
       requires: [kmap, adjacency]
-      prompt: "Ikki o'zgaruvchili K-xaritada $x\\overline{y}$ katagi qaysi kataklar bilan qo'shni?"
+      prompt: "Ikki o'zgaruvchili K-xaritada $xy$ katagi qaysi kataklar bilan qo'shni?"
       options:
-        - {text: "$xy$ va $\\overline{x}\\,\\overline{y}$", correct: true}
-        - {text: "Faqat $\\overline{x}y$"}
-        - {text: "$\\overline{x}y$ va $xy$"}
+        - {text: "$\\overline{x}y$ va $x\\overline{y}$", correct: true}
+        - {text: "Faqat $\\overline{x}\\,\\overline{y}$"}
+        - {text: "$\\overline{x}\\,\\overline{y}$ va $x\\overline{y}$"}
         - {text: "Barcha uchta katak bilan"}
       feedback:
-        correct: "To'g'ri: ular $x\\overline{y}$ dan bitta literal bilan farq qiladi; $\\overline{x}y$ esa diagonalda (ikki literal farq)."
+        correct: "To'g'ri: ular $xy$ dan bitta literal bilan farq qiladi; $\\overline{x}\\,\\overline{y}$ esa diagonalda (ikki literal farq)."
         incorrect: "Qo'shni — mintermlar aynan bitta literalda farq qiladi."
     - id: E3
       level: solve
@@ -227,7 +227,7 @@ M05-SEG-05:
 M05-SEG-06:
   video_only: true
   objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-1 topshirig'i ikki o'zgaruvchili K-xaritalar va birlashtirishga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -261,11 +261,11 @@ M05-SEG-07:
       level: apply
       type: numeric
       requires: [block_literals]
-      prompt: "Uch o'zgaruvchili K-xaritada 4 katakli blok ($1\\times 4$ yoki $2\\times 2$) nechta literalli ko'paytmaga mos keladi?"
-      answer: 1
+      prompt: "Uch o'zgaruvchili K-xaritada 2 katakli blok (ikki qo'shni katak) nechta literalli ko'paytmaga mos keladi?"
+      answer: 2
       feedback:
-        correct: "To'g'ri: $4 = 2^2$, demak $3 - 2 = 1$ literal (masalan, $\\overline{z}$)."
-        incorrect: "$2^k$ katakli blok $n - k$ literal beradi; bu yerda $n = 3$."
+        correct: "To'g'ri: $2 = 2^1$, demak $3 - 1 = 2$ literal (masalan, $xz$)."
+        incorrect: "$2^k$ katakli blok $n - k$ literal beradi; bu yerda $n = 3$, $k = 1$."
     - id: E3
       level: solve
       type: formula_input
@@ -399,7 +399,7 @@ M05-SEG-09:
 M05-SEG-10:
   video_only: true
   objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-2 topshirig'i uch o'zgaruvchili K-xaritada asosiy va zaruriy implikantlarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -740,7 +740,7 @@ M05-SEG-17:
 M05-SEG-18:
   video_only: true
   objective: "V-3 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Nazorat kodini daftaringizga yozib oling."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-3 topshirig'i to'rt o'zgaruvchili K-xarita va d-kataklarga bag'ishlangan. Yakuniy nazorat shu topshiriqqa tayanadi."

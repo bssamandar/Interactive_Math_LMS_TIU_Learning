@@ -141,27 +141,6 @@
       "points": 1,
       "source_slide": "M10-S42",
       "band": 5
-    },
-    {
-      "id": "M10-AS-Q21",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M10-S22",
-      "band": null
-    },
-    {
-      "id": "M10-AS-Q22",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M10-S34",
-      "band": null
-    },
-    {
-      "id": "M10-AS-Q23",
-      "type": "control_code",
-      "points": 0,
-      "source_slide": "M10-S42",
-      "band": null
     }
   ],
   "settings": {

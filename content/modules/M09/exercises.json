@@ -1885,7 +1885,7 @@
       "answer": 1250,
       "feedback": {
         "correct": "To'g'ri: $2 \\cdot 625 = 1250$.",
-        "incorrect": "$5^4 = 625$."
+        "incorrect": "Avval $5^4 = 625$ ni hisoblang, so'ng natijani formuladagi $2$ koeffitsiyentiga ko'paytiring: daraja faqat $5$ ga tegishli, $2 \\cdot 5^4 \\ne 10^4$."
       },
       "id": "M09-ML-18-E2",
       "lesson_id": "M09-ML-18",

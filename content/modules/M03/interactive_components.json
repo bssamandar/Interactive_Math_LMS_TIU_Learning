@@ -50,19 +50,19 @@
     {
       "id": "M03-IC-03",
       "type": "formula-compare",
-      "title": "Oddiy algebradan farqi: x + yz",
-      "purpose": "x + yz ni Bul taqsimot qonuni (x + y)(x + z) va tez-tez uchraydigan noto'g'ri variantlar bilan ustunma-ustun solishtirish.",
+      "title": "Oddiy algebradan farqi: x + y·z̄",
+      "purpose": "Bul taqsimot qonunini boshqa misolda ko'rish: x + y·z̄ ni (x + y)(x + z̄) va tez-tez uchraydigan noto'g'ri variantlar bilan ustunma-ustun solishtirish. x + yz holini mashqda o'zingiz tekshirasiz.",
       "config": {
         "dialect": "boolean",
-        "base": "x + yz",
+        "base": "x + yz'",
         "formulas": [
           {
             "label": "taqsimot (Bul)",
-            "formula": "(x + y)(x + z)"
+            "formula": "(x + y)(x + z')"
           },
           {
             "label": "noto'g'ri",
-            "formula": "(x + y)z"
+            "formula": "(x + y)z'"
           },
           {
             "label": "noto'g'ri",

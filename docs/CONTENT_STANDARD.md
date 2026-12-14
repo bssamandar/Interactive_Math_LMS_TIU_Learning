@@ -45,6 +45,8 @@ Darajalar: `identify`, `apply`, `solve`, `error_analysis`, `transfer`. Turlar: `
 
 V-slaydlar (`\ifvideo`) faqat videoda ko'rsatiladi va yakuniy test ularga asoslanadi. Ularning mazmuni, nazorat kodlari va test kalitlari ochiq paketga tushmaydi: ochiq `assessment.json` faqat tuzilma (ID, tur, ball, manba slayd). To'liq test `restricted/build/<MOD>/assessment.json` da. Build "fingerprint" va formulalar qayta ishlatilishini tekshiradi.
 
+Egasining qarori (2026-12-14): har bir test savoli V-slayddagi masala bandiga va darajasiga tayanadi, lekin masalaning aynan o'zi ochiq materialda (ma'ruza, mashqlar, ochiq slaydlar) yechimi yoki javobi bilan uchrasa, savol shu darajadagi yangi son/misol bilan beriladi. Videodagi nazorat kodini so'raydigan 0 balli savollar testlarda yo'q; kodlar faqat sizib chiqishni tekshirish uchun `restricted` faylda saqlanadi.
+
 ## 6. Video
 
 `video_cut_manifest.json` va `video_segments.json` da `start/end/duration` — `null`, toki haqiqiy fayl ro'yxatga olinmaguncha (`tools/register_videos.py`). Egasining taymkodlari `source: owner` bilan saqlanadi.

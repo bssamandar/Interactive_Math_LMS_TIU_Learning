@@ -100,7 +100,7 @@ M08-SEG-02:
         - {text: "Faqat tartib berilsa"}
       feedback:
         correct: "To'g'ri: to'plam — ixtiyoriy turli obyektlarning tartiblanmagan majmuasi."
-        incorrect: "3-misolni qayta o'qing."
+        incorrect: "To'plam elementlari bir xil turda bo'lishi yoki bir-biriga bog'liq bo'lishi shart emas: harf, son va nom bitta to'plamda tura oladi. Muhimi — har bir obyekt to'plamga tegishli yoki tegishli emasligi aniq bo'lsin. Elementlar tartibi ham ahamiyatsiz (3-misol)."
   summary: "To'plam — turli obyektlarning tartiblanmagan majmuasi; $a \\in A$ — „$a$ element $A$ ga tegishli”, $a \\notin A$ — tegishli emas. Ro'yxat usuli: $\\{a, e, i, o, u\\}$; qonuniyat aniq bo'lsa ko'p nuqta: $\\{1, 2, \\dots, 99\\}$."
 
 M08-SEG-03:
@@ -309,7 +309,7 @@ M08-SEG-06:
 M08-SEG-07:
   objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: to'plamni ro'yxat bilan yozish, bo'sh to'plamlar, tenglik, quvvat va ∈ (faqat video)."
 
 M08-SEG-08:
@@ -672,7 +672,7 @@ M08-SEG-14:
 M08-SEG-15:
   objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: qismto'plamlar soni, daraja to'plami va Dekart ko'paytma (faqat video)."
 
 M08-SEG-16:
@@ -1169,7 +1169,7 @@ M08-SEG-25:
 M08-SEG-26:
   objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: to'plamlar ustida amallar, kiritish–chiqarish va bit satrlari (faqat video)."
 
 M08-SEG-27:

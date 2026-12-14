@@ -547,7 +547,7 @@ M01-SEG-10:
 M01-SEG-11:
   video_only: true
   objective: "V-1 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Slayddagi nazorat kodini daftaringizga yozib oling — u yakuniy nazoratda so'raladi."
+  student_instructions: "Bu qism faqat videoda. Videoni to'xtatib, shartni daftaringizga ko'chiring, mustaqil yeching, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-1 topshirig'i ustuvorlik, chinlik jadvali va bit amallarini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."
@@ -776,7 +776,7 @@ M01-SEG-16:
 M01-SEG-17:
   video_only: true
   objective: "V-2 slaydidagi topshiriqni video orqali ko'chirib olish va o'qituvchi bilan birga yechish."
-  student_instructions: "Bu qism faqat videoda. Shartni (a), (b), (c) bandlari bilan ko'chiring, 5 ta savolga mustaqil javob bering, so'ng videodagi yechim bilan solishtiring. Nazorat kodini yozib oling."
+  student_instructions: "Bu qism faqat videoda. Shartni (a), (b), (c) bandlari bilan ko'chiring, 5 ta savolga mustaqil javob bering, so'ng videodagi yechim bilan solishtiring. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   components: []
   exercises: []
   summary: "V-2 topshirig'i tarjima, kontrapozitiv, spetsifikatsiya va ritsar–firibgar jumbog'ini birlashtiradi. Yakuniy nazorat shu topshiriqqa tayanadi."

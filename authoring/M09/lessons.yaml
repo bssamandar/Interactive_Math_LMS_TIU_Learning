@@ -468,7 +468,7 @@ M09-SEG-09:
 M09-SEG-10:
   objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: o'zgarish sohasi va tasvir, inyektiv/sur'ektivlikni tekshirish, teskari funksiya, funksiya bo'lmagan moslik (faqat video)."
 
 M09-SEG-11:
@@ -791,7 +791,7 @@ M09-SEG-16:
 M09-SEG-17:
   objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: kompozitsiya, teskari funksiya, floor/ceiling qiymatlari, baytlar soni, kontrmisol (faqat video)."
 
 M09-SEG-18:
@@ -828,7 +828,7 @@ M09-SEG-18:
       check: {kind: num_value, expr: "2*5^4"}
       feedback:
         correct: "To'g'ri: $2 \\cdot 625 = 1250$."
-        incorrect: "$5^4 = 625$."
+        incorrect: "Avval $5^4 = 625$ ni hisoblang, so'ng natijani formuladagi $2$ koeffitsiyentiga ko'paytiring: daraja faqat $5$ ga tegishli, $2 \\cdot 5^4 \\ne 10^4$."
     - id: E3
       level: apply
       type: numeric
@@ -1203,7 +1203,7 @@ M09-SEG-25:
 M09-SEG-26:
   objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: rekurrent munosabat va iteratsiya, Fibonachchi, murakkab foiz, yig'indilar (faqat video)."
 
 M09-SEG-27:

@@ -1,6 +1,6 @@
 {
   "module": "M03",
-  "generated": "2026-12-13T05:27:41+00:00",
+  "generated": "2026-12-14T06:53:55+00:00",
   "checks": [
     {
       "check": "public math_notes.yaml has no restricted (video-only) findings",
@@ -1030,7 +1030,7 @@
     {
       "check": "assessment: every item recomputed by the engine",
       "status": "pass",
-      "detail": "19 items"
+      "detail": "16 items"
     },
     {
       "check": "public package does not contain video-only slide content or control codes",

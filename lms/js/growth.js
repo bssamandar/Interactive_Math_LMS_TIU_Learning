@@ -142,7 +142,13 @@
     return { holds: true, x: null };
   }
   const PTS = [1e10, 1e20, 1e50, 1e100, 1e200];
-  const ratioLogs = (f, g) => { const F = as(f), G = as(g); return PTS.map((x) => lnAbs(F, x) - lnAbs(G, x)); };
+  // exponentials (2^x: ln ≈ 7e199 at 1e200) lose a factor x in double precision; then use e^8, e^16, e^32
+  const PTS_EXP = [Math.exp(8), Math.exp(16), Math.exp(32)];
+  const ratioLogs = (f, g) => {
+    const F = as(f), G = as(g), pairs = PTS.map((x) => [lnAbs(F, x), lnAbs(G, x)]);
+    if (pairs.some(([a, b]) => Math.max(Math.abs(a), Math.abs(b)) > 1e12)) return PTS_EXP.map((x) => lnAbs(F, x) - lnAbs(G, x));
+    return pairs.map(([a, b]) => a - b);
+  };
   // 10^50, 10^100, 10^200 double ln x: a ratio growing like a power of log x keeps its increments,
   // a convergent one (1 + 100/log n) loses at least half of them each step
   const unbounded = (r) => { const n = r.length, d1 = r[n - 2] - r[n - 3], d2 = r[n - 1] - r[n - 2]; return d1 > 0 && d2 > 0.05 && d2 >= 0.75 * d1; };

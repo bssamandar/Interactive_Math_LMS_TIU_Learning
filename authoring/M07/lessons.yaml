@@ -445,7 +445,7 @@ M07-SEG-09:
 M07-SEG-10:
   objective: "V-1 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-1: to'g'ridan-to'g'ri va kontrapozitsiya isbotlari, bo'sh va trivial isbot (faqat video)."
 
 M07-SEG-11:
@@ -682,7 +682,7 @@ M07-SEG-15:
 M07-SEG-16:
   objective: "V-2 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-2: qarama-qarshilik, ekvivalentlik zanjiri va kontrmisollar (faqat video)."
 
 M07-SEG-17:
@@ -1126,7 +1126,7 @@ M07-SEG-25:
 M07-SEG-26:
   objective: "V-3 masalalarini videodan ko'chirib yechish (yakuniy test manbasi)."
   video_only: true
-  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Slayddagi nazorat kodini ham yozib oling — u mavzuviy nazoratda so'raladi."
+  student_instructions: "Bu segment faqat videoda. Videoni to'xtatib, shartlarni daftaringizga ko'chiring va birga yeching. Yakuniy mavzuviy nazorat savollari shu segmentdagi masalalar darajasida tuziladi."
   summary: "V-3: matematik induksiya qadamlari va xato isbotlar (faqat video)."
 
 M07-SEG-27:

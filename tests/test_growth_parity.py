@@ -18,7 +18,8 @@ EXPRS = ["x^2 + 2x + 1", "n log n", "n^(5/2)", "8sqrt(n)", "(log n)^2", "1,1^n",
 BAD = ["n +", "y^2", "log(", "2 ** 3"]
 PAIRS = [("x^2 + 2x + 1", "x^2"), ("7x^2", "x^3"), ("x^3", "7x^2"), ("n^2", "n"), ("n!", "n^n"), ("3^(n+2)", "3^n"), ("3^(2n)", "3^n"),
          ("3x^2 + 8x log x", "x^2"), ("2^n", "3^n"), ("3^n", "2^n"), ("1.1^n", "n^2"), ("(log n)^2", "8sqrt(n)"),
-         ("log(n + 1)", "log n"), ("2^x + 17", "3^x"), ("x log x", "x^2"), ("1", "log n"), ("x^3", "x^2 + x^4")]
+         ("log(n + 1)", "log n"), ("2^x + 17", "3^x"), ("x log x", "x^2"), ("1", "log n"), ("x^3", "x^2 + x^4"),
+         ("n 2^n", "2^n"), ("n^2 2^n", "3^n"), ("2^n + n^5", "2^n")]
 WIT = [("x^2 + 2x + 1", "x^2", 4, 1, "O"), ("x^2 + 2x + 1", "x^2", 3, 1, "O"), ("x^2 + 2x + 1", "x^2", 3, 2, "O"),
        ("7x^2", "x^3", 1, 7, "O"), ("7x^2", "x^3", 1, 6, "O"), ("8x^3 + 5x^2 + 7", "x^3", 8, 1, "Omega"),
        ("3x^2 + 8x log x", "x^2", 11, 1, "O"), ("3x^2 + 8x log x", "x^2", 3, 1, "Omega"), ("n^2", "n", 100, 1, "O")]
@@ -79,3 +80,5 @@ def test_lecture_facts():
     assert G.strictly_increasing_order(["(log n)^2", "8sqrt(n)", "2n log n", "n^2", "1.1^n", "n!"])
     assert [G.relation(f, "x^" + d) for f, d in (("3x^8 + 10x^7 + 221x^2 + 1444", "8"), ("x^19 - 18x^4 - 10112", "19"),
                                                   ("-x^99 + 40001x^98 + 100003x", "99"))] == ["Theta"] * 3
+    # a polynomial factor of an exponential is not lost in floating point
+    assert G.relation("n 2^n", "2^n") == "Omega" and G.relation("2^(n+1)", "2^n") == "Theta" and not G.is_big_o("n^2 2^n", "2^n")
