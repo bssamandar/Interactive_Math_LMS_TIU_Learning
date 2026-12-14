@@ -1,6 +1,7 @@
 # Restricted material (test keys, video-only slide content, original sources).
 # Decision 2026-12-11: the repository is public, so these never go to git.
 restricted/
+restricted
 content/modules/*/original/*
 !content/modules/*/original/README.md
 content/modules/*/videos/*.mp4

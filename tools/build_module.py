@@ -757,9 +757,9 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
         for f in frame_list:
             ent = {"id": f["id"], "title": f["title"], "video_only": f["video_only"],
                    "student_pdf_frame": f["student_frame"], "image": None}
-            img = out / "presentations" / "slides" / f"{f['id']}.png"
-            if img.exists() and not f["video_only"]:
-                ent["image"] = f"presentations/slides/{f['id']}.png"
+            img = slide_image(out, f["id"])
+            if img and not f["video_only"]:
+                ent["image"] = img
             slides_part.append(ent)
         parts.append({"kind": "slides", "frames": slides_part})
         parts.append({"kind": "video", "video_id": f"{mod}-VID-{sid.split('-')[-1]}", "status": "pending_owner_upload"})
@@ -863,8 +863,8 @@ def build(mod: str, out_root: Path, restricted_root: Path) -> dict:
     for f in frames:
         pf = {k: v for k, v in f.items() if k != "tex_line"}
         pf["segment_id"] = seg_of_frame.get(f["video_frame"])
-        img = out / "presentations" / "slides" / f"{f['id']}.png"
-        pf["image"] = f"presentations/slides/{f['id']}.png" if img.exists() and not f["video_only"] else None
+        img = slide_image(out, f["id"])
+        pf["image"] = img if img and not f["video_only"] else None
         if f["video_only"]:
             pf.update({"text": None, "boxes": [{"type": b["type"], "heading": b["heading"].split(" — ")[0]} for b in f["boxes"]],
                        "control_codes": ["<restricted>"] * len(f["control_codes"]), "redacted": True})
@@ -1108,6 +1108,14 @@ def _math_md(mod, findings):
         st = "tuzatildi" if n.get("status") == "fixed" else "ochiq"
         out.append(f"| {n['id']} | {n['category']} | {n['severity']} | {st} | {loc} | {n['finding'].strip()} | {n.get('fix') or n.get('suggested_fix', '')} |")
     return "\n".join(out) + "\n"
+
+
+def slide_image(out, fid):
+    """Relative path of a rendered slide (WebP preferred, PNG for older renders), or None."""
+    for ext in ("webp", "png"):
+        if (out / "presentations" / "slides" / f"{fid}.{ext}").exists():
+            return f"presentations/slides/{fid}.{ext}"
+    return None
 
 
 def _impact(role):

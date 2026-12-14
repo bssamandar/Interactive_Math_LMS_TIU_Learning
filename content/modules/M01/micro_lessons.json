@@ -38,7 +38,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": null
+              "image": "presentations/slides/M01-S01.webp"
             },
             {
               "id": "M01-S02",
@@ -52,21 +52,21 @@
               "title": "Diskret matematika nima?",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": null
+              "image": "presentations/slides/M01-S03.webp"
             },
             {
               "id": "M01-S04",
               "title": "Nima uchun diskret matematikani o'rganish kerak?",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": null
+              "image": "presentations/slides/M01-S04.webp"
             },
             {
               "id": "M01-S05",
               "title": "Ma'ruza rejasi",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": null
+              "image": "presentations/slides/M01-S05.webp"
             }
           ]
         },
@@ -147,28 +147,28 @@
               "title": "1-QISM. Mulohazalar mantiqi",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": null
+              "image": "presentations/slides/M01-S06.webp"
             },
             {
               "id": "M01-S07",
               "title": "Mulohaza nima?",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": null
+              "image": "presentations/slides/M01-S07.webp"
             },
             {
               "id": "M01-S08",
               "title": "Mulohaza bo'lmagan gaplar",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": null
+              "image": "presentations/slides/M01-S08.webp"
             },
             {
               "id": "M01-S09",
               "title": "Belgilashlar va tarixiy eslatma: Aristotel",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": null
+              "image": "presentations/slides/M01-S09.webp"
             }
           ]
         },
@@ -258,14 +258,14 @@
               "title": "Inkor (NOT)",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": null
+              "image": "presentations/slides/M01-S10.webp"
             },
             {
               "id": "M01-S11",
               "title": "Inkor: misollar",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": null
+              "image": "presentations/slides/M01-S11.webp"
             }
           ]
         },
@@ -372,28 +372,28 @@
               "title": "Konyunksiya (AND)",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": null
+              "image": "presentations/slides/M01-S12.webp"
             },
             {
               "id": "M01-S13",
               "title": "Konyunksiya: misol",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": null
+              "image": "presentations/slides/M01-S13.webp"
             },
             {
               "id": "M01-S14",
               "title": "Dizyunksiya (OR)",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": null
+              "image": "presentations/slides/M01-S14.webp"
             },
             {
               "id": "M01-S15",
               "title": "Dizyunksiya: misollar",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": null
+              "image": "presentations/slides/M01-S15.webp"
             }
           ]
         },
@@ -501,21 +501,21 @@
               "title": "Eksklyuziv yoki (XOR)",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": null
+              "image": "presentations/slides/M01-S16.webp"
             },
             {
               "id": "M01-S17",
               "title": "Eksklyuziv yoki: misollar",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": null
+              "image": "presentations/slides/M01-S17.webp"
             },
             {
               "id": "M01-S18",
               "title": "Tarixiy ma'lumot: Jorj Bul",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": null
+              "image": "presentations/slides/M01-S18.webp"
             }
           ]
         },
@@ -629,35 +629,35 @@
               "title": "Shartli mulohaza (implikatsiya)",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": null
+              "image": "presentations/slides/M01-S19.webp"
             },
             {
               "id": "M01-S20",
               "title": "Shartli mulohaza — va'da (shartnoma) sifatida",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": null
+              "image": "presentations/slides/M01-S20.webp"
             },
             {
               "id": "M01-S21",
               "title": "$p\\rightarrow q$ ni turli iboralar bilan aytish",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": null
+              "image": "presentations/slides/M01-S21.webp"
             },
             {
               "id": "M01-S22",
               "title": "Shartli mulohaza: misol",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": null
+              "image": "presentations/slides/M01-S22.webp"
             },
             {
               "id": "M01-S23",
               "title": "Dasturlashdagi if–then",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": null
+              "image": "presentations/slides/M01-S23.webp"
             }
           ]
         },
@@ -760,14 +760,14 @@
               "title": "Teskari, kontrapozitiv va inversiya",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": null
+              "image": "presentations/slides/M01-S24.webp"
             },
             {
               "id": "M01-S25",
               "title": "Teskari, kontrapozitiv, inversiya: misol",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": null
+              "image": "presentations/slides/M01-S25.webp"
             }
           ]
         },
@@ -874,14 +874,14 @@
               "title": "Bishartli mulohaza (ekvivalentlik)",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": null
+              "image": "presentations/slides/M01-S26.webp"
             },
             {
               "id": "M01-S27",
               "title": "Bishartli mulohaza: misol va yashirin qo'llanish",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": null
+              "image": "presentations/slides/M01-S27.webp"
             }
           ]
         },
@@ -988,14 +988,14 @@
               "title": "Murakkab mulohazaning chinlik jadvali",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": null
+              "image": "presentations/slides/M01-S28.webp"
             },
             {
               "id": "M01-S29",
               "title": "Mantiqiy operatorlarning ustuvorlik tartibi",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": null
+              "image": "presentations/slides/M01-S29.webp"
             }
           ]
         },
@@ -1110,14 +1110,14 @@
               "title": "Mantiq va bit amallari",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": null
+              "image": "presentations/slides/M01-S30.webp"
             },
             {
               "id": "M01-S31",
               "title": "Bit amallari va bitlar satri",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": null
+              "image": "presentations/slides/M01-S31.webp"
             }
           ]
         },
@@ -1271,21 +1271,21 @@
               "title": "2-QISM. Mulohazalar mantiqining tatbiqlari",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": null
+              "image": "presentations/slides/M01-S34.webp"
             },
             {
               "id": "M01-S35",
               "title": "Tabiiy tilni mantiq tiliga tarjima qilish",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": null
+              "image": "presentations/slides/M01-S35.webp"
             },
             {
               "id": "M01-S36",
               "title": "Tarjima: ikkinchi misol",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": null
+              "image": "presentations/slides/M01-S36.webp"
             }
           ]
         },
@@ -1381,14 +1381,14 @@
               "title": "Tizim spetsifikatsiyalari",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": null
+              "image": "presentations/slides/M01-S37.webp"
             },
             {
               "id": "M01-S38",
               "title": "Spetsifikatsiyalar ziddiyatsizmi?",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": null
+              "image": "presentations/slides/M01-S38.webp"
             }
           ]
         },
@@ -1473,7 +1473,7 @@
               "title": "Bul qidiruvlari",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": null
+              "image": "presentations/slides/M01-S39.webp"
             }
           ]
         },
@@ -1558,28 +1558,28 @@
               "title": "Mantiqiy jumboqlar: xazina qaysi sandiqda?",
               "video_only": false,
               "student_pdf_frame": 37,
-              "image": null
+              "image": "presentations/slides/M01-S40.webp"
             },
             {
               "id": "M01-S41",
               "title": "Xazina jumbog'i: mulohazalar mantiqi bilan yechim",
               "video_only": false,
               "student_pdf_frame": 38,
-              "image": null
+              "image": "presentations/slides/M01-S41.webp"
             },
             {
               "id": "M01-S42",
               "title": "Ritsarlar va firibgarlar (R. Smullyan)",
               "video_only": false,
               "student_pdf_frame": 39,
-              "image": null
+              "image": "presentations/slides/M01-S42.webp"
             },
             {
               "id": "M01-S43",
               "title": "Loy peshonali bolalar jumbog'i",
               "video_only": false,
               "student_pdf_frame": 40,
-              "image": null
+              "image": "presentations/slides/M01-S43.webp"
             }
           ]
         },
@@ -1664,14 +1664,14 @@
               "title": "Mantiqiy sxemalar",
               "video_only": false,
               "student_pdf_frame": 41,
-              "image": null
+              "image": "presentations/slides/M01-S44.webp"
             },
             {
               "id": "M01-S45",
               "title": "Kombinatorik sxema: chiqishni aniqlash",
               "video_only": false,
               "student_pdf_frame": 42,
-              "image": null
+              "image": "presentations/slides/M01-S45.webp"
             }
           ]
         },
@@ -1798,28 +1798,28 @@
               "title": "Amaliy keys va aqliy hujum \\#1",
               "video_only": false,
               "student_pdf_frame": 43,
-              "image": null
+              "image": "presentations/slides/M01-S48.webp"
             },
             {
               "id": "M01-S49",
               "title": "Qisqa xulosa",
               "video_only": false,
               "student_pdf_frame": 44,
-              "image": null
+              "image": "presentations/slides/M01-S49.webp"
             },
             {
               "id": "M01-S50",
               "title": "Nazorat savollari",
               "video_only": false,
               "student_pdf_frame": 45,
-              "image": null
+              "image": "presentations/slides/M01-S50.webp"
             },
             {
               "id": "M01-S51",
               "title": "Mustaqil ish",
               "video_only": false,
               "student_pdf_frame": 46,
-              "image": null
+              "image": "presentations/slides/M01-S51.webp"
             },
             {
               "id": "M01-S52",
@@ -1833,7 +1833,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 47,
-              "image": null
+              "image": "presentations/slides/M01-S53.webp"
             }
           ]
         },

@@ -38,7 +38,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M04-S01.png"
+              "image": "presentations/slides/M04-S01.webp"
             },
             {
               "id": "M04-S02",
@@ -52,14 +52,14 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M04-S03.png"
+              "image": "presentations/slides/M04-S03.webp"
             },
             {
               "id": "M04-S04",
               "title": "Bugun nimani o'rganamiz?",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M04-S04.png"
+              "image": "presentations/slides/M04-S04.webp"
             }
           ]
         },
@@ -151,28 +151,28 @@
               "title": "1-QISM. Asosiy mantiqiy elementlar",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M04-S05.png"
+              "image": "presentations/slides/M04-S05.webp"
             },
             {
               "id": "M04-S06",
               "title": "Kombinatsion sxemalar",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M04-S06.png"
+              "image": "presentations/slides/M04-S06.webp"
             },
             {
               "id": "M04-S07",
               "title": "Uchta asosiy element",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M04-S07.png"
+              "image": "presentations/slides/M04-S07.webp"
             },
             {
               "id": "M04-S08",
               "title": "Chinlik jadvallari",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M04-S08.png"
+              "image": "presentations/slides/M04-S08.webp"
             }
           ]
         },
@@ -259,14 +259,14 @@
               "title": "$n$ kirishli AND va OR elementlari",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M04-S09.png"
+              "image": "presentations/slides/M04-S09.webp"
             },
             {
               "id": "M04-S10",
               "title": "Sinab ko'ring: element chiqishlari",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M04-S10.png"
+              "image": "presentations/slides/M04-S10.webp"
             }
           ]
         },
@@ -360,21 +360,21 @@
               "title": "2-QISM. Elementlar kombinatsiyasi",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M04-S11.png"
+              "image": "presentations/slides/M04-S11.webp"
             },
             {
               "id": "M04-S12",
               "title": "Bir xil sxemani ikki usulda chizish",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M04-S12.png"
+              "image": "presentations/slides/M04-S12.webp"
             },
             {
               "id": "M04-S13",
               "title": "Sxemani o'qish: chiqishdan ortga",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M04-S13.png"
+              "image": "presentations/slides/M04-S13.webp"
             }
           ]
         },
@@ -457,14 +457,14 @@
               "title": "Formuladan sxemaga: 1-misol",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M04-S14.png"
+              "image": "presentations/slides/M04-S14.webp"
             },
             {
               "id": "M04-S15",
               "title": "1-misol: sxemalar",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M04-S15.png"
+              "image": "presentations/slides/M04-S15.webp"
             }
           ]
         },
@@ -609,21 +609,21 @@
               "title": "3-QISM. Sxemalarga misollar",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M04-S18.png"
+              "image": "presentations/slides/M04-S18.webp"
             },
             {
               "id": "M04-S19",
               "title": "2-misol: ko'pchilik ovoz berish",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M04-S19.png"
+              "image": "presentations/slides/M04-S19.webp"
             },
             {
               "id": "M04-S20",
               "title": "2-misol: majoritar sxema",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M04-S20.png"
+              "image": "presentations/slides/M04-S20.webp"
             }
           ]
         },
@@ -735,14 +735,14 @@
               "title": "3-misol: ko'p kalitli chiroq",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M04-S21.png"
+              "image": "presentations/slides/M04-S21.webp"
             },
             {
               "id": "M04-S22",
               "title": "Ikki kalitli chiroq sxemasi",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M04-S22.png"
+              "image": "presentations/slides/M04-S22.webp"
             }
           ]
         },
@@ -844,14 +844,14 @@
               "title": "Uch kalit: jadval",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M04-S23.png"
+              "image": "presentations/slides/M04-S23.webp"
             },
             {
               "id": "M04-S24",
               "title": "Uch kalitli chiroq sxemasi",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M04-S24.png"
+              "image": "presentations/slides/M04-S24.webp"
             }
           ]
         },
@@ -1019,28 +1019,28 @@
               "title": "4-QISM. Jamlovchilar",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M04-S27.png"
+              "image": "presentations/slides/M04-S27.webp"
             },
             {
               "id": "M04-S28",
               "title": "Ikkilik qo'shish: kompyuter qanday hisoblaydi?",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M04-S28.png"
+              "image": "presentations/slides/M04-S28.webp"
             },
             {
               "id": "M04-S29",
               "title": "Yarim jamlovchi (half adder)",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M04-S29.png"
+              "image": "presentations/slides/M04-S29.webp"
             },
             {
               "id": "M04-S30",
               "title": "Nega „yarim”?",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M04-S30.png"
+              "image": "presentations/slides/M04-S30.webp"
             }
           ]
         },
@@ -1157,21 +1157,21 @@
               "title": "To'liq jamlovchi (full adder)",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M04-S31.png"
+              "image": "presentations/slides/M04-S31.webp"
             },
             {
               "id": "M04-S32",
               "title": "To'liq jamlovchi = 2 ta yarim jamlovchi + OR",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M04-S32.png"
+              "image": "presentations/slides/M04-S32.webp"
             },
             {
               "id": "M04-S33",
               "title": "To'liq jamlovchini tekshiramiz",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M04-S33.png"
+              "image": "presentations/slides/M04-S33.webp"
             }
           ]
         },
@@ -1265,14 +1265,14 @@
               "title": "Uch bitli sonlarni qo'shish",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M04-S34.png"
+              "image": "presentations/slides/M04-S34.webp"
             },
             {
               "id": "M04-S35",
               "title": "5-misol: $(110)_2+(011)_2$",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M04-S35.png"
+              "image": "presentations/slides/M04-S35.webp"
             }
           ]
         },
@@ -1433,21 +1433,21 @@
               "title": "5-QISM. Amaliy keys va yakun",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M04-S38.png"
+              "image": "presentations/slides/M04-S38.webp"
             },
             {
               "id": "M04-S39",
               "title": "Amaliy keys: „aqlli issiqxona”",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M04-S39.png"
+              "image": "presentations/slides/M04-S39.webp"
             },
             {
               "id": "M04-S40",
               "title": "Keysni rivojlantiring",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": "presentations/slides/M04-S40.png"
+              "image": "presentations/slides/M04-S40.webp"
             }
           ]
         },
@@ -1523,7 +1523,7 @@
               "title": "Universal elementlar: bitta element bilan hammasi",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": "presentations/slides/M04-S41.png"
+              "image": "presentations/slides/M04-S41.webp"
             }
           ]
         },
@@ -1605,14 +1605,14 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": "presentations/slides/M04-S42.png"
+              "image": "presentations/slides/M04-S42.webp"
             },
             {
               "id": "M04-S43",
               "title": "O'zingizni tekshiring",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": "presentations/slides/M04-S43.png"
+              "image": "presentations/slides/M04-S43.webp"
             },
             {
               "id": "M04-S44",
@@ -1626,7 +1626,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 37,
-              "image": "presentations/slides/M04-S45.png"
+              "image": "presentations/slides/M04-S45.webp"
             }
           ]
         },

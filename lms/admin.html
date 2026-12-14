@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .tabs{display:flex;gap:6px;margin:12px 0}.tabs button{background:#e7ecf5;color:#16213a}.tabs button.on{background:var(--acc);color:#fff}
+    .tabs{display:flex;gap:6px;margin:12px 0}.tabs{flex-wrap:wrap}.tabs button{background:#fff;color:var(--fg);border-color:var(--line2)}.tabs button.on{background:var(--acc);color:#fff}
     .slot{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
     .slot .url{font-size:13px;word-break:break-all}.slot input[type=url]{width:100%}
     .prog{height:6px;background:#e7ecf5;border-radius:3px;overflow:hidden;margin-top:4px}.prog>div{height:100%;background:var(--acc);width:0}
@@ -20,7 +20,7 @@
   <script src="js/admin.js" defer></script>
 </head>
 <body>
-  <div class="topbar"><a href="./">TIU · Diskret tuzilmalar</a><span>O'qituvchi paneli</span><a href="#" id="logout" class="small" style="margin-left:auto;font-weight:400;display:none">Chiqish</a></div>
+  <header class="topbar"><a href="./" class="brand"><span class="logo" aria-hidden="true">∑</span><span>TIU · Diskret tuzilmalar<small>O'qituvchi paneli</small></span></a><a href="#" id="logout" class="nav-link" style="display:none">Chiqish</a></header>
   <main id="app"><p class="muted">Yuklanmoqda…</p></main>
 </body>
 </html>

@@ -9,7 +9,7 @@ Ular `restricted/sources/M01/` da saqlanadi; quyida inventar va SHA-256 (o'zgarm
 | lecture_pdf | 1-mavzu_Mulohazalar_mantiqi_tahrirlangan.pdf | bor | 026978aececc4934 |
 | slides_tex | 1-mavzu_Taqdimot_mulohazalar_mantiqi.tex | bor | d91bdbb11face863 |
 | slides_text | 1-mavzu_Taqdimot_mulohazalar_mantiqi.pdf.txt | bor | 28fb91c1119cba62 |
-| slides_pdf | — | yo‘q |  |
+| slides_pdf | 1-mavzu_Taqdimot_mulohazalar_mantiqi.compiled.pdf | bor | a4182e28b906a987 |
 | syllabus | — | yo‘q |  |
 | textbook_original | — | yo‘q |  |
 | video_full | — | yo‘q |  |

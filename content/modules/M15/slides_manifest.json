@@ -23,7 +23,7 @@
       "student_frame": 1,
       "id": "M15-S01",
       "segment_id": "M15-SEG-01",
-      "image": "presentations/slides/M15-S01.png"
+      "image": "presentations/slides/M15-S01.webp"
     },
     {
       "kind": "frame",
@@ -75,7 +75,7 @@
       "student_frame": 2,
       "id": "M15-S03",
       "segment_id": "M15-SEG-01",
-      "image": "presentations/slides/M15-S03.png"
+      "image": "presentations/slides/M15-S03.webp"
     },
     {
       "kind": "frame",
@@ -109,7 +109,7 @@
       "student_frame": 3,
       "id": "M15-S04",
       "segment_id": "M15-SEG-01",
-      "image": "presentations/slides/M15-S04.png"
+      "image": "presentations/slides/M15-S04.webp"
     },
     {
       "kind": "section_divider",
@@ -128,7 +128,7 @@
       "text": "1-QISM\nGraflar va graf modellari",
       "id": "M15-S05",
       "segment_id": "M15-SEG-02",
-      "image": "presentations/slides/M15-S05.png"
+      "image": "presentations/slides/M15-S05.webp"
     },
     {
       "kind": "frame",
@@ -158,7 +158,7 @@
       "student_frame": 5,
       "id": "M15-S06",
       "segment_id": "M15-SEG-02",
-      "image": "presentations/slides/M15-S06.png"
+      "image": "presentations/slides/M15-S06.webp"
     },
     {
       "kind": "frame",
@@ -188,7 +188,7 @@
       "student_frame": 6,
       "id": "M15-S07",
       "segment_id": "M15-SEG-03",
-      "image": "presentations/slides/M15-S07.png"
+      "image": "presentations/slides/M15-S07.webp"
     },
     {
       "kind": "frame",
@@ -218,7 +218,7 @@
       "student_frame": 7,
       "id": "M15-S08",
       "segment_id": "M15-SEG-04",
-      "image": "presentations/slides/M15-S08.png"
+      "image": "presentations/slides/M15-S08.webp"
     },
     {
       "kind": "frame",
@@ -248,7 +248,7 @@
       "student_frame": 8,
       "id": "M15-S09",
       "segment_id": "M15-SEG-05",
-      "image": "presentations/slides/M15-S09.png"
+      "image": "presentations/slides/M15-S09.webp"
     },
     {
       "kind": "frame",
@@ -278,7 +278,7 @@
       "student_frame": 9,
       "id": "M15-S10",
       "segment_id": "M15-SEG-06",
-      "image": "presentations/slides/M15-S10.png"
+      "image": "presentations/slides/M15-S10.webp"
     },
     {
       "kind": "frame",
@@ -315,7 +315,7 @@
       "student_frame": 10,
       "id": "M15-S11",
       "segment_id": "M15-SEG-07",
-      "image": "presentations/slides/M15-S11.png"
+      "image": "presentations/slides/M15-S11.webp"
     },
     {
       "kind": "frame",
@@ -352,7 +352,7 @@
       "student_frame": 11,
       "id": "M15-S12",
       "segment_id": "M15-SEG-08",
-      "image": "presentations/slides/M15-S12.png"
+      "image": "presentations/slides/M15-S12.webp"
     },
     {
       "kind": "frame",
@@ -403,7 +403,7 @@
       "student_frame": 12,
       "id": "M15-S13",
       "segment_id": "M15-SEG-09",
-      "image": "presentations/slides/M15-S13.png"
+      "image": "presentations/slides/M15-S13.webp"
     },
     {
       "kind": "frame",
@@ -484,7 +484,7 @@
       "text": "2-QISM\nDaraxtlarga kirish",
       "id": "M15-S16",
       "segment_id": "M15-SEG-11",
-      "image": "presentations/slides/M15-S16.png"
+      "image": "presentations/slides/M15-S16.webp"
     },
     {
       "kind": "frame",
@@ -521,7 +521,7 @@
       "student_frame": 14,
       "id": "M15-S17",
       "segment_id": "M15-SEG-11",
-      "image": "presentations/slides/M15-S17.png"
+      "image": "presentations/slides/M15-S17.webp"
     },
     {
       "kind": "frame",
@@ -558,7 +558,7 @@
       "student_frame": 15,
       "id": "M15-S18",
       "segment_id": "M15-SEG-12",
-      "image": "presentations/slides/M15-S18.png"
+      "image": "presentations/slides/M15-S18.webp"
     },
     {
       "kind": "frame",
@@ -588,7 +588,7 @@
       "student_frame": 16,
       "id": "M15-S19",
       "segment_id": "M15-SEG-13",
-      "image": "presentations/slides/M15-S19.png"
+      "image": "presentations/slides/M15-S19.webp"
     },
     {
       "kind": "frame",
@@ -618,7 +618,7 @@
       "student_frame": 17,
       "id": "M15-S20",
       "segment_id": "M15-SEG-14",
-      "image": "presentations/slides/M15-S20.png"
+      "image": "presentations/slides/M15-S20.webp"
     },
     {
       "kind": "frame",
@@ -655,7 +655,7 @@
       "student_frame": 18,
       "id": "M15-S21",
       "segment_id": "M15-SEG-15",
-      "image": "presentations/slides/M15-S21.png"
+      "image": "presentations/slides/M15-S21.webp"
     },
     {
       "kind": "frame",
@@ -692,7 +692,7 @@
       "student_frame": 19,
       "id": "M15-S22",
       "segment_id": "M15-SEG-16",
-      "image": "presentations/slides/M15-S22.png"
+      "image": "presentations/slides/M15-S22.webp"
     },
     {
       "kind": "frame",
@@ -773,7 +773,7 @@
       "text": "3-QISM\nDaraxtlarning xossalari",
       "id": "M15-S25",
       "segment_id": "M15-SEG-18",
-      "image": "presentations/slides/M15-S25.png"
+      "image": "presentations/slides/M15-S25.webp"
     },
     {
       "kind": "frame",
@@ -810,7 +810,7 @@
       "student_frame": 21,
       "id": "M15-S26",
       "segment_id": "M15-SEG-18",
-      "image": "presentations/slides/M15-S26.png"
+      "image": "presentations/slides/M15-S26.webp"
     },
     {
       "kind": "frame",
@@ -847,7 +847,7 @@
       "student_frame": 22,
       "id": "M15-S27",
       "segment_id": "M15-SEG-19",
-      "image": "presentations/slides/M15-S27.png"
+      "image": "presentations/slides/M15-S27.webp"
     },
     {
       "kind": "frame",
@@ -898,7 +898,7 @@
       "student_frame": 23,
       "id": "M15-S28",
       "segment_id": "M15-SEG-20",
-      "image": "presentations/slides/M15-S28.png"
+      "image": "presentations/slides/M15-S28.webp"
     },
     {
       "kind": "frame",
@@ -979,7 +979,7 @@
       "text": "4-QISM\nXulosa",
       "id": "M15-S31",
       "segment_id": "M15-SEG-22",
-      "image": "presentations/slides/M15-S31.png"
+      "image": "presentations/slides/M15-S31.webp"
     },
     {
       "kind": "frame",
@@ -1023,7 +1023,7 @@
       "student_frame": 25,
       "id": "M15-S32",
       "segment_id": "M15-SEG-22",
-      "image": "presentations/slides/M15-S32.png"
+      "image": "presentations/slides/M15-S32.webp"
     },
     {
       "kind": "frame",
@@ -1045,7 +1045,7 @@
       "student_frame": 26,
       "id": "M15-S33",
       "segment_id": "M15-SEG-22",
-      "image": "presentations/slides/M15-S33.png"
+      "image": "presentations/slides/M15-S33.webp"
     },
     {
       "kind": "frame",

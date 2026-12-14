@@ -23,7 +23,7 @@
       "student_frame": 1,
       "id": "M04-S01",
       "segment_id": "M04-SEG-01",
-      "image": "presentations/slides/M04-S01.png"
+      "image": "presentations/slides/M04-S01.webp"
     },
     {
       "kind": "frame",
@@ -75,7 +75,7 @@
       "student_frame": 2,
       "id": "M04-S03",
       "segment_id": "M04-SEG-01",
-      "image": "presentations/slides/M04-S03.png"
+      "image": "presentations/slides/M04-S03.webp"
     },
     {
       "kind": "frame",
@@ -102,7 +102,7 @@
       "student_frame": 3,
       "id": "M04-S04",
       "segment_id": "M04-SEG-01",
-      "image": "presentations/slides/M04-S04.png"
+      "image": "presentations/slides/M04-S04.webp"
     },
     {
       "kind": "section_divider",
@@ -121,7 +121,7 @@
       "text": "1-QISM\nAsosiy mantiqiy elementlar",
       "id": "M04-S05",
       "segment_id": "M04-SEG-02",
-      "image": "presentations/slides/M04-S05.png"
+      "image": "presentations/slides/M04-S05.webp"
     },
     {
       "kind": "frame",
@@ -158,7 +158,7 @@
       "student_frame": 5,
       "id": "M04-S06",
       "segment_id": "M04-SEG-02",
-      "image": "presentations/slides/M04-S06.png"
+      "image": "presentations/slides/M04-S06.webp"
     },
     {
       "kind": "frame",
@@ -202,7 +202,7 @@
       "student_frame": 6,
       "id": "M04-S07",
       "segment_id": "M04-SEG-02",
-      "image": "presentations/slides/M04-S07.png"
+      "image": "presentations/slides/M04-S07.webp"
     },
     {
       "kind": "frame",
@@ -239,7 +239,7 @@
       "student_frame": 7,
       "id": "M04-S08",
       "segment_id": "M04-SEG-02",
-      "image": "presentations/slides/M04-S08.png"
+      "image": "presentations/slides/M04-S08.webp"
     },
     {
       "kind": "frame",
@@ -269,7 +269,7 @@
       "student_frame": 8,
       "id": "M04-S09",
       "segment_id": "M04-SEG-03",
-      "image": "presentations/slides/M04-S09.png"
+      "image": "presentations/slides/M04-S09.webp"
     },
     {
       "kind": "frame",
@@ -306,7 +306,7 @@
       "student_frame": 9,
       "id": "M04-S10",
       "segment_id": "M04-SEG-03",
-      "image": "presentations/slides/M04-S10.png"
+      "image": "presentations/slides/M04-S10.webp"
     },
     {
       "kind": "section_divider",
@@ -325,7 +325,7 @@
       "text": "2-QISM\nElementlar kombinatsiyasi",
       "id": "M04-S11",
       "segment_id": "M04-SEG-04",
-      "image": "presentations/slides/M04-S11.png"
+      "image": "presentations/slides/M04-S11.webp"
     },
     {
       "kind": "frame",
@@ -347,7 +347,7 @@
       "student_frame": 11,
       "id": "M04-S12",
       "segment_id": "M04-SEG-04",
-      "image": "presentations/slides/M04-S12.png"
+      "image": "presentations/slides/M04-S12.webp"
     },
     {
       "kind": "frame",
@@ -391,7 +391,7 @@
       "student_frame": 12,
       "id": "M04-S13",
       "segment_id": "M04-SEG-04",
-      "image": "presentations/slides/M04-S13.png"
+      "image": "presentations/slides/M04-S13.webp"
     },
     {
       "kind": "frame",
@@ -428,7 +428,7 @@
       "student_frame": 13,
       "id": "M04-S14",
       "segment_id": "M04-SEG-05",
-      "image": "presentations/slides/M04-S14.png"
+      "image": "presentations/slides/M04-S14.webp"
     },
     {
       "kind": "frame",
@@ -458,7 +458,7 @@
       "student_frame": 14,
       "id": "M04-S15",
       "segment_id": "M04-SEG-05",
-      "image": "presentations/slides/M04-S15.png"
+      "image": "presentations/slides/M04-S15.webp"
     },
     {
       "kind": "frame",
@@ -539,7 +539,7 @@
       "text": "3-QISM\nSxemalarga misollar",
       "id": "M04-S18",
       "segment_id": "M04-SEG-07",
-      "image": "presentations/slides/M04-S18.png"
+      "image": "presentations/slides/M04-S18.webp"
     },
     {
       "kind": "frame",
@@ -569,7 +569,7 @@
       "student_frame": 16,
       "id": "M04-S19",
       "segment_id": "M04-SEG-07",
-      "image": "presentations/slides/M04-S19.png"
+      "image": "presentations/slides/M04-S19.webp"
     },
     {
       "kind": "frame",
@@ -599,7 +599,7 @@
       "student_frame": 17,
       "id": "M04-S20",
       "segment_id": "M04-SEG-07",
-      "image": "presentations/slides/M04-S20.png"
+      "image": "presentations/slides/M04-S20.webp"
     },
     {
       "kind": "frame",
@@ -629,7 +629,7 @@
       "student_frame": 18,
       "id": "M04-S21",
       "segment_id": "M04-SEG-08",
-      "image": "presentations/slides/M04-S21.png"
+      "image": "presentations/slides/M04-S21.webp"
     },
     {
       "kind": "frame",
@@ -659,7 +659,7 @@
       "student_frame": 19,
       "id": "M04-S22",
       "segment_id": "M04-SEG-08",
-      "image": "presentations/slides/M04-S22.png"
+      "image": "presentations/slides/M04-S22.webp"
     },
     {
       "kind": "frame",
@@ -689,7 +689,7 @@
       "student_frame": 20,
       "id": "M04-S23",
       "segment_id": "M04-SEG-09",
-      "image": "presentations/slides/M04-S23.png"
+      "image": "presentations/slides/M04-S23.webp"
     },
     {
       "kind": "frame",
@@ -719,7 +719,7 @@
       "student_frame": 21,
       "id": "M04-S24",
       "segment_id": "M04-SEG-09",
-      "image": "presentations/slides/M04-S24.png"
+      "image": "presentations/slides/M04-S24.webp"
     },
     {
       "kind": "frame",
@@ -800,7 +800,7 @@
       "text": "4-QISM\nJamlovchilar",
       "id": "M04-S27",
       "segment_id": "M04-SEG-11",
-      "image": "presentations/slides/M04-S27.png"
+      "image": "presentations/slides/M04-S27.webp"
     },
     {
       "kind": "frame",
@@ -837,7 +837,7 @@
       "student_frame": 23,
       "id": "M04-S28",
       "segment_id": "M04-SEG-11",
-      "image": "presentations/slides/M04-S28.png"
+      "image": "presentations/slides/M04-S28.webp"
     },
     {
       "kind": "frame",
@@ -867,7 +867,7 @@
       "student_frame": 24,
       "id": "M04-S29",
       "segment_id": "M04-SEG-11",
-      "image": "presentations/slides/M04-S29.png"
+      "image": "presentations/slides/M04-S29.webp"
     },
     {
       "kind": "frame",
@@ -911,7 +911,7 @@
       "student_frame": 25,
       "id": "M04-S30",
       "segment_id": "M04-SEG-11",
-      "image": "presentations/slides/M04-S30.png"
+      "image": "presentations/slides/M04-S30.webp"
     },
     {
       "kind": "frame",
@@ -948,7 +948,7 @@
       "student_frame": 26,
       "id": "M04-S31",
       "segment_id": "M04-SEG-12",
-      "image": "presentations/slides/M04-S31.png"
+      "image": "presentations/slides/M04-S31.webp"
     },
     {
       "kind": "frame",
@@ -978,7 +978,7 @@
       "student_frame": 27,
       "id": "M04-S32",
       "segment_id": "M04-SEG-12",
-      "image": "presentations/slides/M04-S32.png"
+      "image": "presentations/slides/M04-S32.webp"
     },
     {
       "kind": "frame",
@@ -1015,7 +1015,7 @@
       "student_frame": 28,
       "id": "M04-S33",
       "segment_id": "M04-SEG-12",
-      "image": "presentations/slides/M04-S33.png"
+      "image": "presentations/slides/M04-S33.webp"
     },
     {
       "kind": "frame",
@@ -1045,7 +1045,7 @@
       "student_frame": 29,
       "id": "M04-S34",
       "segment_id": "M04-SEG-13",
-      "image": "presentations/slides/M04-S34.png"
+      "image": "presentations/slides/M04-S34.webp"
     },
     {
       "kind": "frame",
@@ -1082,7 +1082,7 @@
       "student_frame": 30,
       "id": "M04-S35",
       "segment_id": "M04-SEG-13",
-      "image": "presentations/slides/M04-S35.png"
+      "image": "presentations/slides/M04-S35.webp"
     },
     {
       "kind": "frame",
@@ -1163,7 +1163,7 @@
       "text": "5-QISM\nAmaliy keys va yakun",
       "id": "M04-S38",
       "segment_id": "M04-SEG-15",
-      "image": "presentations/slides/M04-S38.png"
+      "image": "presentations/slides/M04-S38.webp"
     },
     {
       "kind": "frame",
@@ -1200,7 +1200,7 @@
       "student_frame": 32,
       "id": "M04-S39",
       "segment_id": "M04-SEG-15",
-      "image": "presentations/slides/M04-S39.png"
+      "image": "presentations/slides/M04-S39.webp"
     },
     {
       "kind": "frame",
@@ -1237,7 +1237,7 @@
       "student_frame": 33,
       "id": "M04-S40",
       "segment_id": "M04-SEG-15",
-      "image": "presentations/slides/M04-S40.png"
+      "image": "presentations/slides/M04-S40.webp"
     },
     {
       "kind": "frame",
@@ -1267,7 +1267,7 @@
       "student_frame": 34,
       "id": "M04-S41",
       "segment_id": "M04-SEG-16",
-      "image": "presentations/slides/M04-S41.png"
+      "image": "presentations/slides/M04-S41.webp"
     },
     {
       "kind": "frame",
@@ -1297,7 +1297,7 @@
       "student_frame": 35,
       "id": "M04-S42",
       "segment_id": "M04-SEG-17",
-      "image": "presentations/slides/M04-S42.png"
+      "image": "presentations/slides/M04-S42.webp"
     },
     {
       "kind": "frame",
@@ -1327,7 +1327,7 @@
       "student_frame": 36,
       "id": "M04-S43",
       "segment_id": "M04-SEG-17",
-      "image": "presentations/slides/M04-S43.png"
+      "image": "presentations/slides/M04-S43.webp"
     },
     {
       "kind": "frame",
@@ -1377,7 +1377,7 @@
       "student_frame": 37,
       "id": "M04-S45",
       "segment_id": "M04-SEG-17",
-      "image": "presentations/slides/M04-S45.png"
+      "image": "presentations/slides/M04-S45.webp"
     }
   ],
   "slide_lecture_links": [

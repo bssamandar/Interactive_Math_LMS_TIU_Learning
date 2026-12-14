@@ -23,7 +23,7 @@
       "student_frame": 1,
       "id": "M12-S01",
       "segment_id": "M12-SEG-01",
-      "image": "presentations/slides/M12-S01.png"
+      "image": "presentations/slides/M12-S01.webp"
     },
     {
       "kind": "frame",
@@ -75,7 +75,7 @@
       "student_frame": 2,
       "id": "M12-S03",
       "segment_id": "M12-SEG-01",
-      "image": "presentations/slides/M12-S03.png"
+      "image": "presentations/slides/M12-S03.webp"
     },
     {
       "kind": "frame",
@@ -109,7 +109,7 @@
       "student_frame": 3,
       "id": "M12-S04",
       "segment_id": "M12-SEG-01",
-      "image": "presentations/slides/M12-S04.png"
+      "image": "presentations/slides/M12-S04.webp"
     },
     {
       "kind": "section_divider",
@@ -128,7 +128,7 @@
       "text": "1-QISM\nButun sonlarni tasvirlash",
       "id": "M12-S05",
       "segment_id": "M12-SEG-02",
-      "image": "presentations/slides/M12-S05.png"
+      "image": "presentations/slides/M12-S05.webp"
     },
     {
       "kind": "frame",
@@ -186,7 +186,7 @@
       "student_frame": 5,
       "id": "M12-S06",
       "segment_id": "M12-SEG-02",
-      "image": "presentations/slides/M12-S06.png"
+      "image": "presentations/slides/M12-S06.webp"
     },
     {
       "kind": "frame",
@@ -230,7 +230,7 @@
       "student_frame": 6,
       "id": "M12-S07",
       "segment_id": "M12-SEG-03",
-      "image": "presentations/slides/M12-S07.png"
+      "image": "presentations/slides/M12-S07.webp"
     },
     {
       "kind": "frame",
@@ -274,7 +274,7 @@
       "student_frame": 7,
       "id": "M12-S08",
       "segment_id": "M12-SEG-04",
-      "image": "presentations/slides/M12-S08.png"
+      "image": "presentations/slides/M12-S08.webp"
     },
     {
       "kind": "section_divider",
@@ -293,7 +293,7 @@
       "text": "2-QISM\nIkkilik arifmetika",
       "id": "M12-S09",
       "segment_id": "M12-SEG-05",
-      "image": "presentations/slides/M12-S09.png"
+      "image": "presentations/slides/M12-S09.webp"
     },
     {
       "kind": "frame",
@@ -337,7 +337,7 @@
       "student_frame": 9,
       "id": "M12-S10",
       "segment_id": "M12-SEG-05",
-      "image": "presentations/slides/M12-S10.png"
+      "image": "presentations/slides/M12-S10.webp"
     },
     {
       "kind": "frame",
@@ -381,7 +381,7 @@
       "student_frame": 10,
       "id": "M12-S11",
       "segment_id": "M12-SEG-06",
-      "image": "presentations/slides/M12-S11.png"
+      "image": "presentations/slides/M12-S11.webp"
     },
     {
       "kind": "section_divider",
@@ -400,7 +400,7 @@
       "text": "3-QISM\nModulli darajaga ko'tarish",
       "id": "M12-S12",
       "segment_id": "M12-SEG-07",
-      "image": "presentations/slides/M12-S12.png"
+      "image": "presentations/slides/M12-S12.webp"
     },
     {
       "kind": "frame",
@@ -437,7 +437,7 @@
       "student_frame": 12,
       "id": "M12-S13",
       "segment_id": "M12-SEG-07",
-      "image": "presentations/slides/M12-S13.png"
+      "image": "presentations/slides/M12-S13.webp"
     },
     {
       "kind": "frame",
@@ -518,7 +518,7 @@
       "text": "4-QISM\nTub sonlar",
       "id": "M12-S16",
       "segment_id": "M12-SEG-09",
-      "image": "presentations/slides/M12-S16.png"
+      "image": "presentations/slides/M12-S16.webp"
     },
     {
       "kind": "frame",
@@ -562,7 +562,7 @@
       "student_frame": 14,
       "id": "M12-S17",
       "segment_id": "M12-SEG-09",
-      "image": "presentations/slides/M12-S17.png"
+      "image": "presentations/slides/M12-S17.webp"
     },
     {
       "kind": "frame",
@@ -620,7 +620,7 @@
       "student_frame": 15,
       "id": "M12-S18",
       "segment_id": "M12-SEG-10",
-      "image": "presentations/slides/M12-S18.png"
+      "image": "presentations/slides/M12-S18.webp"
     },
     {
       "kind": "frame",
@@ -642,7 +642,7 @@
       "student_frame": 16,
       "id": "M12-S19",
       "segment_id": "M12-SEG-11",
-      "image": "presentations/slides/M12-S19.png"
+      "image": "presentations/slides/M12-S19.webp"
     },
     {
       "kind": "frame",
@@ -700,7 +700,7 @@
       "student_frame": 17,
       "id": "M12-S20",
       "segment_id": "M12-SEG-12",
-      "image": "presentations/slides/M12-S20.png"
+      "image": "presentations/slides/M12-S20.webp"
     },
     {
       "kind": "frame",
@@ -737,7 +737,7 @@
       "student_frame": 18,
       "id": "M12-S21",
       "segment_id": "M12-SEG-13",
-      "image": "presentations/slides/M12-S21.png"
+      "image": "presentations/slides/M12-S21.webp"
     },
     {
       "kind": "frame",
@@ -788,7 +788,7 @@
       "student_frame": 19,
       "id": "M12-S22",
       "segment_id": "M12-SEG-14",
-      "image": "presentations/slides/M12-S22.png"
+      "image": "presentations/slides/M12-S22.webp"
     },
     {
       "kind": "frame",
@@ -869,7 +869,7 @@
       "text": "5-QISM\nEKUB, EKUK va Yevklid algoritmi",
       "id": "M12-S25",
       "segment_id": "M12-SEG-16",
-      "image": "presentations/slides/M12-S25.png"
+      "image": "presentations/slides/M12-S25.webp"
     },
     {
       "kind": "frame",
@@ -927,7 +927,7 @@
       "student_frame": 21,
       "id": "M12-S26",
       "segment_id": "M12-SEG-16",
-      "image": "presentations/slides/M12-S26.png"
+      "image": "presentations/slides/M12-S26.webp"
     },
     {
       "kind": "frame",
@@ -978,7 +978,7 @@
       "student_frame": 22,
       "id": "M12-S27",
       "segment_id": "M12-SEG-17",
-      "image": "presentations/slides/M12-S27.png"
+      "image": "presentations/slides/M12-S27.webp"
     },
     {
       "kind": "frame",
@@ -1022,7 +1022,7 @@
       "student_frame": 23,
       "id": "M12-S28",
       "segment_id": "M12-SEG-18",
-      "image": "presentations/slides/M12-S28.png"
+      "image": "presentations/slides/M12-S28.webp"
     },
     {
       "kind": "frame",
@@ -1094,7 +1094,7 @@
       "student_frame": 24,
       "id": "M12-S29",
       "segment_id": "M12-SEG-19",
-      "image": "presentations/slides/M12-S29.png"
+      "image": "presentations/slides/M12-S29.webp"
     },
     {
       "kind": "frame",
@@ -1175,7 +1175,7 @@
       "text": "6-QISM\nXulosa",
       "id": "M12-S32",
       "segment_id": "M12-SEG-21",
-      "image": "presentations/slides/M12-S32.png"
+      "image": "presentations/slides/M12-S32.webp"
     },
     {
       "kind": "frame",
@@ -1219,7 +1219,7 @@
       "student_frame": 26,
       "id": "M12-S33",
       "segment_id": "M12-SEG-21",
-      "image": "presentations/slides/M12-S33.png"
+      "image": "presentations/slides/M12-S33.webp"
     },
     {
       "kind": "frame",
@@ -1241,7 +1241,7 @@
       "student_frame": 27,
       "id": "M12-S34",
       "segment_id": "M12-SEG-21",
-      "image": "presentations/slides/M12-S34.png"
+      "image": "presentations/slides/M12-S34.webp"
     },
     {
       "kind": "frame",

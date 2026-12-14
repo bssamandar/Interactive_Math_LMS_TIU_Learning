@@ -298,9 +298,11 @@
     },
     {
       "role": "slides_pdf",
-      "file": null,
-      "present": false,
-      "note": "not supplied by the owner yet"
+      "file": "1-mavzu_Taqdimot_mulohazalar_mantiqi.compiled.pdf",
+      "present": true,
+      "bytes": 696897,
+      "sha256": "a4182e28b906a9876f892ddb4b5ae64932e50170e2c78d9f5fc9647c13768192",
+      "stored": "restricted/sources/M01/1-mavzu_Taqdimot_mulohazalar_mantiqi.compiled.pdf"
     },
     {
       "role": "syllabus",

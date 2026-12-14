@@ -38,7 +38,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M05-S01.png"
+              "image": "presentations/slides/M05-S01.webp"
             },
             {
               "id": "M05-S02",
@@ -52,7 +52,7 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M05-S03.png"
+              "image": "presentations/slides/M05-S03.webp"
             }
           ]
         },
@@ -131,14 +131,14 @@
               "title": "1-QISM. Nega minimallashtirish kerak?",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M05-S04.png"
+              "image": "presentations/slides/M05-S04.webp"
             },
             {
               "id": "M05-S05",
               "title": "Bir xil ish — turli narx",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M05-S05.png"
+              "image": "presentations/slides/M05-S05.webp"
             }
           ]
         },
@@ -231,14 +231,14 @@
               "title": "Minimallashtirish nima?",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M05-S06.png"
+              "image": "presentations/slides/M05-S06.webp"
             },
             {
               "id": "M05-S07",
               "title": "Ikki usul va murakkablik",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M05-S07.png"
+              "image": "presentations/slides/M05-S07.webp"
             }
           ]
         },
@@ -318,21 +318,21 @@
               "title": "2-QISM. Ikki o'zgaruvchili K-xaritalar",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M05-S08.png"
+              "image": "presentations/slides/M05-S08.webp"
             },
             {
               "id": "M05-S09",
               "title": "K-xarita: mintermlar uchun „jadval”",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M05-S09.png"
+              "image": "presentations/slides/M05-S09.webp"
             },
             {
               "id": "M05-S10",
               "title": "1-misol: K-xaritalarni tuzish",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M05-S10.png"
+              "image": "presentations/slides/M05-S10.webp"
             }
           ]
         },
@@ -422,21 +422,21 @@
               "title": "Birlashtirish qoidasi",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M05-S11.png"
+              "image": "presentations/slides/M05-S11.webp"
             },
             {
               "id": "M05-S12",
               "title": "2-misol: soddalashtirish",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M05-S12.png"
+              "image": "presentations/slides/M05-S12.webp"
             },
             {
               "id": "M05-S13",
               "title": "Maurice Karnaugh (1924–2022)",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M05-S13.png"
+              "image": "presentations/slides/M05-S13.webp"
             }
           ]
         },
@@ -602,21 +602,21 @@
               "title": "3-QISM. Uch o'zgaruvchili K-xaritalar",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M05-S16.png"
+              "image": "presentations/slides/M05-S16.webp"
             },
             {
               "id": "M05-S17",
               "title": "Uch o'zgaruvchi: 8 katak",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M05-S17.png"
+              "image": "presentations/slides/M05-S17.webp"
             },
             {
               "id": "M05-S18",
               "title": "Bloklar va ular beradigan hadlar",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M05-S18.png"
+              "image": "presentations/slides/M05-S18.webp"
             }
           ]
         },
@@ -711,7 +711,7 @@
               "title": "Implikant, asosiy va zaruriy implikant",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M05-S19.png"
+              "image": "presentations/slides/M05-S19.webp"
             }
           ]
         },
@@ -775,14 +775,14 @@
               "title": "3-misol: shartlar",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M05-S20.png"
+              "image": "presentations/slides/M05-S20.webp"
             },
             {
               "id": "M05-S21",
               "title": "3-misol: yechim",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M05-S21.png"
+              "image": "presentations/slides/M05-S21.webp"
             }
           ]
         },
@@ -942,21 +942,21 @@
               "title": "4-QISM. To'rt va undan ko'p o'zgaruvchi",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M05-S24.png"
+              "image": "presentations/slides/M05-S24.webp"
             },
             {
               "id": "M05-S25",
               "title": "To'rt o'zgaruvchi: 16 katak",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M05-S25.png"
+              "image": "presentations/slides/M05-S25.webp"
             },
             {
               "id": "M05-S26",
               "title": "To'rt o'zgaruvchili bloklar",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M05-S26.png"
+              "image": "presentations/slides/M05-S26.webp"
             }
           ]
         },
@@ -1019,14 +1019,14 @@
               "title": "4-misol: shartlar",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M05-S27.png"
+              "image": "presentations/slides/M05-S27.webp"
             },
             {
               "id": "M05-S28",
               "title": "4-misol: yechim",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M05-S28.png"
+              "image": "presentations/slides/M05-S28.webp"
             }
           ]
         },
@@ -1127,7 +1127,7 @@
               "title": "$n$ o'zgaruvchi: Gray kodi",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M05-S29.png"
+              "image": "presentations/slides/M05-S29.webp"
             }
           ]
         },
@@ -1210,21 +1210,21 @@
               "title": "5-QISM. Ahamiyatsiz shartlar",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M05-S30.png"
+              "image": "presentations/slides/M05-S30.webp"
             },
             {
               "id": "M05-S31",
               "title": "Ahamiyatsiz shartlar (don't care)",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M05-S31.png"
+              "image": "presentations/slides/M05-S31.webp"
             },
             {
               "id": "M05-S32",
               "title": "8-misol: raqam $\\ge 5$ ni aniqlovchi sxema",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M05-S32.png"
+              "image": "presentations/slides/M05-S32.webp"
             }
           ]
         },
@@ -1339,21 +1339,21 @@
               "title": "6-QISM. Quine–McCluskey usuli",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M05-S33.png"
+              "image": "presentations/slides/M05-S33.webp"
             },
             {
               "id": "M05-S34",
               "title": "Nega boshqa usul kerak?",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M05-S34.png"
+              "image": "presentations/slides/M05-S34.webp"
             },
             {
               "id": "M05-S35",
               "title": "9-misol: 1-bosqich — birlashtirish",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M05-S35.png"
+              "image": "presentations/slides/M05-S35.webp"
             }
           ]
         },
@@ -1429,14 +1429,14 @@
               "title": "9-misol: 2-bosqich — qoplash jadvali",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M05-S36.png"
+              "image": "presentations/slides/M05-S36.webp"
             },
             {
               "id": "M05-S37",
               "title": "Quine–McCluskey algoritmi",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M05-S37.png"
+              "image": "presentations/slides/M05-S37.webp"
             }
           ]
         },
@@ -1520,14 +1520,14 @@
               "title": "10-misol: to'rt o'zgaruvchi",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": "presentations/slides/M05-S38.png"
+              "image": "presentations/slides/M05-S38.webp"
             },
             {
               "id": "M05-S39",
               "title": "10-misol: qoplash",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": "presentations/slides/M05-S39.png"
+              "image": "presentations/slides/M05-S39.webp"
             }
           ]
         },
@@ -1665,21 +1665,21 @@
               "title": "7-QISM. Amaliy keys va yakun",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": "presentations/slides/M05-S42.png"
+              "image": "presentations/slides/M05-S42.webp"
             },
             {
               "id": "M05-S43",
               "title": "Amaliy keys: „aqlli hovli” yoritish tizimi",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": "presentations/slides/M05-S43.png"
+              "image": "presentations/slides/M05-S43.webp"
             },
             {
               "id": "M05-S44",
               "title": "Keys: sxema",
               "video_only": false,
               "student_pdf_frame": 37,
-              "image": "presentations/slides/M05-S44.png"
+              "image": "presentations/slides/M05-S44.webp"
             }
           ]
         },
@@ -1755,14 +1755,14 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 38,
-              "image": "presentations/slides/M05-S45.png"
+              "image": "presentations/slides/M05-S45.webp"
             },
             {
               "id": "M05-S46",
               "title": "O'zingizni tekshiring",
               "video_only": false,
               "student_pdf_frame": 39,
-              "image": "presentations/slides/M05-S46.png"
+              "image": "presentations/slides/M05-S46.webp"
             },
             {
               "id": "M05-S47",
@@ -1776,7 +1776,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 40,
-              "image": "presentations/slides/M05-S48.png"
+              "image": "presentations/slides/M05-S48.webp"
             }
           ]
         },

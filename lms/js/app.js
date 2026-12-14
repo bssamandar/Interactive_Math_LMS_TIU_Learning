@@ -44,24 +44,29 @@
 
   async function loadModule(id) {
     const d = `${BASE}/${id}`;
-    const [module, lessons, exercises, components, glossary, videos, slides] = await Promise.all([
+    const videosPromise = apiConfig().then((c) => (c ? fetch(`/api/public?action=videos&module=${id}`).then((r) => (r.ok ? r.json() : { videos: [] })).then((j) => j.videos) : []))
+      .catch((e) => { console.warn('videos', e); return []; });
+    const [module, lessons, exercises, components, glossary, videos] = await Promise.all([
       getJSON(`${d}/module.json`), getJSON(`${d}/micro_lessons.json`), getJSON(`${d}/exercises.json`),
       getJSON(`${d}/interactive_components.json`), getJSON(`${d}/glossary.json`), getJSON(`${d}/video_segments.json`),
-      getJSON(`${d}/slides_manifest.json`),
     ]);
+    // the slide texts are needed only for slides without a rendered image (all modules have images now)
+    const needText = lessons.lessons.some((l) => l.parts.some((p) => p.kind === 'slides' && p.frames.some((f) => !f.image && !f.video_only)));
+    const slides = needText ? await getJSON(`${d}/slides_manifest.json`) : { frames: [] };
     const exById = Object.fromEntries(exercises.exercises.map((e) => [e.id, e]));
     const icById = Object.fromEntries((components.components || []).map((c) => [c.id, c]));
     const vidById = Object.fromEntries(videos.segments.map((v) => [v.video_id, v]));
     if (videos.full) vidById[videos.full.video_id] = videos.full;
     const slideById = Object.fromEntries((slides.frames || []).filter((f) => f.id).map((f) => [f.id, f]));
-    // videos attached by the teacher in the admin panel (stored in the database)
-    if (await apiConfig()) {
-      try {
-        const r = await fetch(`/api/public?action=videos&module=${id}`);
-        if (r.ok) for (const v of (await r.json()).videos) vidById[v.video_id] = Object.assign({}, vidById[v.video_id], { video_id: v.video_id, status: 'ready', url: v.url, kind: v.kind, title: v.title });
-      } catch (e) { console.warn('videos', e); }
-    }
-    return { id, dir: d, module, lessons: lessons.lessons, exercises: exercises.exercises, exById, icById, vidById, slideById, glossary: glossary.terms };
+    const M = { id, dir: d, module, lessons: lessons.lessons, exercises: exercises.exercises, exById, icById, vidById, slideById, glossary: glossary.terms, videosLoaded: false };
+    // videos attached by the teacher in the admin panel (stored in the database). Fetched in the background:
+    // pages render at once and video slots fill in when the answer arrives (a cold database no longer blocks the page).
+    M.videosReady = videosPromise.then((list) => {
+      for (const v of list || []) vidById[v.video_id] = Object.assign({}, vidById[v.video_id], { video_id: v.video_id, status: 'ready', url: v.url, kind: v.kind, title: v.title });
+      M.videosLoaded = true;
+      return M;
+    });
+    return M;
   }
 
   // ------------------------------------------------------------ progress
@@ -113,19 +118,45 @@
   const md = (text, tag = 'div', cls = '') => { const e = h(tag, { class: ('md ' + cls).trim() }, text); return e; };
 
   // ------------------------------------------------------------ views
-  let apiCfgSync = null;
+  // share of a module's exercises solved correctly in this browser (exercise ids start with the module id)
+  function moduleProgress(mid, total) {
+    if (!total) return 0;
+    let n = 0;
+    for (const k in progress) if (k.startsWith(mid + '-') && progress[k] && progress[k].correct) n++;
+    return Math.min(100, Math.round((100 * n) / total));
+  }
+  const LAST_KEY = 'tiu-lms-last-v1';
   async function viewHome() {
-    apiCfgSync = await apiConfig();
     const idx = await getJSON(`${BASE}/index.json`);
+    const ready = idx.modules.filter((m) => m.status === 'ready');
+    const sum = (k) => ready.reduce((a, m) => a + (m[k] || 0), 0);
+    let last = null; try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) { /* ignore */ }
+    const staging = h('p', { class: 'muted small', hidden: '' }, 'Staging ko\'rinishi — ishlab chiqarishga import faqat egasining yakuniy tasdig\'idan keyin.');
+    apiConfig().then((c) => { if (!(c && c.env === 'production')) staging.hidden = false; });
+    const first = ready[0];
     app.replaceChildren(
-      h('header', { class: 'hero' }, h('h1', {}, idx.course), h('p', {}, idx.department), apiCfgSync && apiCfgSync.env === 'production' ? null : h('p', { class: 'muted' }, 'Staging ko\'rinishi — ishlab chiqarishga import faqat egasining yakuniy tasdig\'idan keyin.')),
-      h('div', { class: 'grid' }, idx.modules.map((m) => h('a', { class: 'card mod ' + (m.status || ''), href: m.status === 'ready' ? `#/m/${m.id}` : null },
-        h('div', { class: 'week' }, `${m.week}-hafta`), h('h3', {}, m.title),
-        h('div', { class: 'muted' }, m.status === 'ready' ? `${m.lessons} mikrodars · ${m.exercises} mashq` : m.status === 'in_preparation' ? 'Tayyorlanmoqda' : 'Manbalar kutilmoqda')))));
+      h('header', { class: 'hero' },
+        h('div', { class: 'eyebrow' }, 'Interaktiv kurs · 15 hafta'),
+        h('h1', {}, idx.course), h('p', {}, idx.department), staging,
+        h('div', { class: 'stats' },
+          h('div', { class: 'stat' }, h('b', {}, String(ready.length)), h('span', {}, 'mavzu')),
+          h('div', { class: 'stat' }, h('b', {}, String(sum('lessons'))), h('span', {}, 'mikrodars')),
+          h('div', { class: 'stat' }, h('b', {}, String(sum('exercises'))), h('span', {}, 'interaktiv mashq'))),
+        h('div', { class: 'cta' },
+          last && last.href ? h('a', { class: 'btn', href: last.href }, `Davom ettirish: ${last.title} →`)
+            : first ? h('a', { class: 'btn', href: `#/m/${first.id}` }, 'O\'qishni boshlash →') : null)),
+      h('div', { class: 'section-head' }, h('h2', {}, 'Mavzular'), h('span', { class: 'muted small' }, 'Har hafta — bitta mavzu')),
+      h('div', { class: 'grid' }, idx.modules.map((m) => {
+        const pct = m.status === 'ready' ? moduleProgress(m.id, m.exercises) : 0;
+        return h('a', { class: 'card mod ' + (m.status || '') + (pct === 100 ? ' done' : ''), href: m.status === 'ready' ? `#/m/${m.id}` : null },
+          h('div', { class: 'week' }, h('span', { class: 'wk' }, String(m.week)), `${m.week}-hafta`), h('h3', {}, m.title),
+          h('div', { class: 'meta' }, h('span', {}, m.status === 'ready' ? `${m.lessons} mikrodars · ${m.exercises} mashq` : m.status === 'in_preparation' ? 'Tayyorlanmoqda' : 'Manbalar kutilmoqda'), pct ? h('span', {}, `${pct}%`) : null),
+          pct ? h('div', { class: 'bar' }, h('div', { style: `width:${pct}%` })) : null);
+      })));
   }
 
   function crumbs(M, ...rest) {
-    return h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, 'Kurs'), ' / ', h('a', { href: `#/m/${M.id}` }, `${M.module.week}-hafta: ${M.module.title}`), ...rest.flatMap((r) => [' / ', r]));
+    return h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, 'Kurs'), ' › ', h('a', { href: `#/m/${M.id}` }, `${M.module.week}-hafta: ${M.module.title}`), ...rest.flatMap((r) => [' › ', r]));
   }
 
   function viewModule(M) {
@@ -138,23 +169,32 @@
         l.video_only ? h('span', { class: 'badge video' }, 'faqat video') : null);
     }));
     const eom = mod.end_of_module || {};
+    const pct = Math.round((100 * done) / M.lessons.length);
+    const next = M.lessons.find((l) => lessonState(M, l) !== 'done' && !l.video_only) || M.lessons[0];
+    const vidTile = tile(`#/m/${M.id}/video`, '🎬', 'To\'liq asl video', M.videosLoaded ? videoStatus(M, eom.full_video) : 'Tekshirilmoqda…');
+    if (!M.videosLoaded) M.videosReady.then(() => { vidTile.querySelector('.muted').textContent = videoStatus(M, eom.full_video); });
     app.replaceChildren(
       crumbs(M),
-      h('header', { class: 'mod-head' }, h('h1', {}, mod.title), h('div', { class: 'muted' }, `${mod.lecturer} · ${mod.course}`),
-        h('div', { class: 'bar' }, h('div', { style: `width:${Math.round((100 * done) / M.lessons.length)}%` })), h('div', { class: 'muted' }, `${done} / ${M.lessons.length} mikrodars tugallandi`)),
-      h('section', {}, h('h2', {}, 'O\'quv natijalari'), h('ul', {}, mod.learning_outcomes.map((o) => h('li', {}, h('b', {}, o.id.split('-').pop() + ': '), o.text)))),
-      h('section', {}, h('h2', {}, 'Mikrodarslar'), path),
+      h('header', { class: 'mod-head' },
+        h('div', {}, h('div', { class: 'eyebrow' }, `${mod.week}-hafta · ${M.lessons.length} mikrodars`), h('h1', {}, mod.title), h('div', { class: 'muted' }, `${mod.lecturer} · ${mod.course}`),
+          next ? h('div', { class: 'actions' }, h('a', { class: 'btn', href: `#/m/${M.id}/l/${next.id}` }, done ? `Davom ettirish: ${next.order}-dars →` : 'Boshlash →'),
+            h('a', { class: 'btn secondary', href: `#/m/${M.id}/test` }, 'Mavzuviy nazorat')) : null),
+        h('div', { class: 'prog' }, h('b', {}, `${pct}%`), h('div', { class: 'bar' }, h('div', { style: `width:${pct}%` })), h('div', { class: 'muted small' }, `${done} / ${M.lessons.length} mikrodars tugallandi`))),
+      h('div', { class: 'mod-layout' },
+        h('section', {}, h('h2', {}, 'Mikrodarslar'), path),
+        h('aside', {},
+          h('h2', {}, 'O\'quv natijalari'), h('div', { class: 'card' }, h('ul', { class: 'outcomes' }, mod.learning_outcomes.map((o) => h('li', {}, h('span', { class: 'lo' }, o.id.split('-').pop()), h('span', {}, o.text))))))),
       h('section', { class: 'eom' }, h('h2', {}, 'Modul yakuni'), h('div', { class: 'grid small' },
-        tile(`#/m/${M.id}/lecture`, 'Xulosa: to\'liq ma\'ruza', 'Asl ma\'ruza matni (o\'zgartirilmagan)'),
-        tile(`#/m/${M.id}/formulas`, 'Asosiy formulalar', `${(eom.key_formulas || []).length} ta`),
-        tile(`#/m/${M.id}/practice`, 'Amaliyot va mustaqil ish', `${(eom.practice || []).length} mashq`),
-        tile(`#/m/${M.id}/test`, 'Mavzuviy nazorat', 'Yakuniy test'),
-        tile(`#/m/${M.id}/review`, 'Takrorlash tavsiyalari', 'Natijalaringiz bo\'yicha'),
-        tile(`#/m/${M.id}/glossary`, 'Glossariy', `${M.glossary.length} atama`),
-        tile(`#/m/${M.id}/video`, 'To\'liq asl video', videoStatus(M, eom.full_video)),
-        tile(`#/m/${M.id}/qa`, 'Sifat hisoboti (ekspertlar uchun)', 'QA + matematik xatolar'))));
+        tile(`#/m/${M.id}/lecture`, '📄', 'To\'liq ma\'ruza', 'Asl ma\'ruza matni (o\'zgartirilmagan)'),
+        tile(`#/m/${M.id}/formulas`, 'Σ', 'Asosiy formulalar', `${(eom.key_formulas || []).length} ta`),
+        tile(`#/m/${M.id}/practice`, '✍️', 'Amaliyot va mustaqil ish', `${(eom.practice || []).length} mashq`),
+        tile(`#/m/${M.id}/test`, '🛡️', 'Mavzuviy nazorat', 'Yakuniy test (kamera nazorati bilan)'),
+        tile(`#/m/${M.id}/review`, '🔁', 'Takrorlash tavsiyalari', 'Natijalaringiz bo\'yicha'),
+        tile(`#/m/${M.id}/glossary`, '📚', 'Glossariy', `${M.glossary.length} atama`),
+        vidTile,
+        tile(`#/m/${M.id}/qa`, '🧪', 'Sifat hisoboti', 'QA + matematik xatolar (ekspertlar uchun)'))));
   }
-  const tile = (href, title, sub) => h('a', { class: 'card tile', href }, h('b', {}, title), h('div', { class: 'muted' }, sub));
+  const tile = (href, ico, title, sub) => h('a', { class: 'card tile', href }, h('span', { class: 'ico' }, ico), h('b', {}, title), h('div', { class: 'muted' }, sub));
   const videoStatus = (M, vid) => { const v = M.vidById[vid]; return v && v.status === 'ready' ? 'Mavjud' : 'Video yuklanishi kutilmoqda'; };
 
   function youtubeEmbed(url) {
@@ -165,6 +205,11 @@
     } catch (e) { return null; }
   }
   function videoPart(M, vid) {
+    if (!M.videosLoaded) {
+      const box = h('div', { class: 'video loading', 'aria-busy': 'true' });
+      M.videosReady.then(() => box.replaceWith(videoPart(M, vid)));
+      return box;
+    }
     const v = M.vidById[vid];
     if (v && v.status === 'ready' && v.kind === 'youtube') {
       const src = youtubeEmbed(v.url);
@@ -179,32 +224,85 @@
     return h('div', { class: 'video placeholder' }, h('div', {}, '▶'), h('div', {}, `Video: ${vid}`), h('div', { class: 'muted' }, 'Bu qism videosi hali qo\'shilmagan. Hozircha nazariya, slaydlar va mashqlar bilan davom eting.'));
   }
 
-  function slideCard(M, fr) {
-    const full = M.slideById[fr.id] || {};
-    const img = fr.image ? h('img', { src: `${M.dir}/${fr.image}`, alt: fr.title, loading: 'lazy' }) : null;
-    return h('figure', { class: 'slide' + (fr.video_only ? ' vonly' : '') }, img || h('div', { class: 'slide-text' },
-      h('b', {}, fr.title || '(sarlavhasiz)'),
-      fr.video_only ? h('div', { class: 'muted' }, 'Bu slayd faqat videoda ko\'rsatiladi.') : h('div', { class: 'md small' }, (full.text || '').slice(0, 900))),
-    h('figcaption', {}, `${fr.id}${fr.student_pdf_frame ? ` · talaba PDF: ${fr.student_pdf_frame}-kadr` : ''}`));
+  // One large slide at a time: arrows, keyboard (←/→), swipe, numbered jump buttons, full screen.
+  // Only the visible slide's image is requested (plus the next one, preloaded), so long decks stay light.
+  function slideViewer(M, frames) {
+    if (!frames.length) return null;
+    let i = 0, touchX = null;
+    const stage = h('div', { class: 'slv-stage', tabindex: '0', role: 'region', 'aria-roledescription': 'slaydlar', 'aria-label': 'Slaydlar' });
+    const cap = h('div', { class: 'cap' }), cnt = h('span', { class: 'cnt' }), meta = h('div', { class: 'slv-meta' });
+    const prev = h('button', { type: 'button', class: 'slv-nav prev', 'aria-label': 'Oldingi slayd', onclick: () => go(i - 1) }, '‹');
+    const next = h('button', { type: 'button', class: 'slv-nav next', 'aria-label': 'Keyingi slayd', onclick: () => go(i + 1) }, '›');
+    const dots = frames.length > 1 ? h('div', { class: 'slv-dots' }, frames.map((f, k) => h('button', { type: 'button', class: f.video_only ? 'vo' : '', title: (f.title || f.id).replace(/\$([^$]*)\$/g, '$1').replace(/\\[a-z]+/gi, ' '), onclick: () => go(k) }, String(k + 1)))) : null;
+    const fullBtn = h('button', { type: 'button', title: 'To\'liq ekran (F)', onclick: () => toggleFull() }, '⛶ Kattalashtirish');
+    const root = h('div', { class: 'slv' }, stage, h('div', { class: 'slv-bar' }, cnt, cap, fullBtn), dots, meta);
+    const src = (f) => (f.image ? `${M.dir}/${f.image}` : null);
+    const preload = (f) => { if (f && src(f)) { const im = new Image(); im.decoding = 'async'; im.src = src(f); } };
+    function body(f) {
+      if (f.video_only) return h('div', { class: 'slv-text vonly' }, h('div', { class: 'ic' }, '🎬'), h('b', {}, f.title || 'Video slayd'), h('div', { class: 'muted' }, 'Bu slayd faqat video darsda ko\'rsatiladi.'));
+      if (src(f)) {
+        const im = h('img', { src: src(f), alt: f.title || `Slayd ${f.id}`, decoding: 'async', class: 'loading', draggable: 'false' });
+        im.addEventListener('load', () => im.classList.remove('loading'));
+        return im;
+      }
+      const full = M.slideById[f.id] || {};
+      const box = h('div', { class: 'slv-text' }, h('div', { class: 'st' }, f.title || ''), md(full.text || '', 'div', 'sb'));
+      renderMath(box);
+      return box;
+    }
+    function go(k) {
+      i = Math.max(0, Math.min(frames.length - 1, k));
+      const f = frames[i];
+      stage.replaceChildren(body(f), prev, next);
+      prev.disabled = i === 0; next.disabled = i === frames.length - 1;
+      cnt.textContent = `${i + 1} / ${frames.length}`;
+      cap.replaceChildren(md(f.title || '', 'span')); renderMath(cap);
+      meta.textContent = f.student_pdf_frame ? `Talaba PDF: ${f.student_pdf_frame}-kadr` : '';
+      if (dots) dots.querySelectorAll('button').forEach((b, k2) => { b.classList.toggle('on', k2 === i); if (k2 === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      preload(frames[i + 1]);
+    }
+    function toggleFull() {
+      const on = root.classList.toggle('full');
+      document.body.style.overflow = on ? 'hidden' : '';
+      fullBtn.textContent = on ? '✕ Yopish' : '⛶ Kattalashtirish';
+      if (on) stage.focus();
+    }
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
+      else if (e.key === 'Escape' && root.classList.contains('full')) toggleFull();
+      else if ((e.key === 'f' || e.key === 'F') && e.target === stage) toggleFull();
+    });
+    stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+    stage.addEventListener('dblclick', toggleFull);
+    go(0);
+    return root;
   }
 
   const PART_TITLES = { theory: 'Qisqa nazariya (ma\'ruzadan)', slides: 'Slaydlar', video: 'Video', formulas: 'Formulalar', worked_example: 'Ishlangan misol', interactive: 'Interaktiv vizualizatsiya', exercises: 'Mashqlar', summary: 'Xulosa', next: 'Keyingi qadam' };
+  const PART_SHORT = { theory: 'Nazariya', slides: 'Slaydlar', video: 'Video', formulas: 'Formulalar', worked_example: 'Ishlangan misol', interactive: 'Interaktiv', exercises: 'Mashqlar', summary: 'Xulosa' };
+  const PART_ICONS = { theory: '¶', slides: '▤', video: '▶', formulas: 'Σ', worked_example: '✎', interactive: '◈', exercises: '✓', summary: '★', next: '→' };
 
   function viewLesson(M, lid) {
     const l = M.lessons.find((x) => x.id === lid);
     if (!l) return notFound();
     progress['visit:' + l.id] = true; save();
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ href: `#/m/${M.id}/l/${l.id}`, title: `${M.module.week}-hafta, ${l.order}-dars` })); } catch (e) { /* ignore */ }
     const body = h('div', { class: 'lesson' });
-    body.append(h('h1', {}, l.title), h('div', { class: 'objective' }, h('b', {}, 'Maqsad: '), md(l.objective, 'span')));
+    body.append(h('div', { class: 'eyebrow' }, `Mikrodars ${l.order} / ${M.lessons.length}`), h('h1', {}, l.title), h('div', { class: 'objective' }, h('div', {}, h('b', {}, 'Maqsad: '), md(l.objective, 'span'))));
     if (l.student_instructions) body.append(h('div', { class: 'note' }, l.student_instructions));
     const nextLesson = M.lessons.find((x) => x.order === l.order + 1);
-    for (const p of l.parts) {
-      const sec = h('section', { class: 'part part-' + p.kind }, h('h2', {}, PART_TITLES[p.kind] || p.kind));
+    const toc = [];
+    l.parts.forEach((p, k) => {
+      const sid = `part-${k}-${p.kind}`;
+      const sec = h('section', { class: 'part part-' + p.kind, id: sid }, h('h2', {}, h('span', { class: 'pi', 'aria-hidden': 'true' }, PART_ICONS[p.kind] || '•'), PART_TITLES[p.kind] || p.kind));
+      if (PART_SHORT[p.kind] && !(p.kind === 'slides' && !p.frames.length)) toc.push([sid, PART_SHORT[p.kind]]);
       switch (p.kind) {
         case 'theory':
           p.items.forEach((it) => sec.append(h('div', { class: 'theory' }, md(it.markdown), h('a', { class: 'src', href: `#/m/${M.id}/lecture/${it.ref}` }, `manba: ${it.ref}`))));
           break;
-        case 'slides': sec.append(h('div', { class: 'slides' }, p.frames.map((f) => slideCard(M, f)))); break;
+        case 'slides': { const v = slideViewer(M, p.frames); if (!v) return; sec.append(v); break; }
         case 'video': sec.append(videoPart(M, p.video_id)); break;
         case 'formulas':
           sec.append(h('ul', { class: 'formulas' }, p.items.map((f) => h('li', {}, h('span', { class: 'lbl' }, f.label), md(`$$${f.latex}$$`), f.engine_verified ? h('span', { class: 'badge ok' }, 'dvigatel tekshirdi') : null))));
@@ -222,12 +320,26 @@
           break;
       }
       body.append(sec);
-    }
+    });
     const prev = M.lessons.find((x) => x.order === l.order - 1);
-    app.replaceChildren(crumbs(M, l.title), body, h('nav', { class: 'pager' },
-      prev ? h('a', { href: `#/m/${M.id}/l/${prev.id}` }, '← ' + prev.title) : h('span'),
-      nextLesson ? h('a', { href: `#/m/${M.id}/l/${nextLesson.id}` }, nextLesson.title + ' →') : h('span')));
+    body.append(h('nav', { class: 'pager' },
+      prev ? h('a', { href: `#/m/${M.id}/l/${prev.id}` }, h('small', {}, '← Oldingi'), prev.title) : h('span'),
+      nextLesson ? h('a', { class: 'nx', href: `#/m/${M.id}/l/${nextLesson.id}` }, h('small', {}, 'Keyingi →'), nextLesson.title) : h('a', { class: 'nx', href: `#/m/${M.id}` }, h('small', {}, 'Modul yakuni →'), M.module.title)));
+    const links = toc.map(([sid, label]) => h('a', { href: `#${sid}`, 'data-sid': sid, onclick: (e) => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth' }); } }, label));
+    const ex = exIds(l), solved = ex.filter((i) => progress[i] && progress[i].correct).length;
+    const aside = h('aside', { class: 'lesson-toc' }, h('span', { class: 'eyebrow' }, 'Bu darsda'), h('ol', {}, links.map((a) => h('li', {}, a))),
+      ex.length ? h('div', { class: 'mini' }, h('b', {}, `${solved} / ${ex.length}`), ' mashq bajarildi', h('div', { class: 'bar' }, h('div', { style: `width:${Math.round((100 * solved) / ex.length)}%` }))) : null);
+    app.replaceChildren(crumbs(M, `${l.order}-dars`), h('div', { class: 'lesson-wrap' }, aside, body));
     renderMath(app);
+    // highlight the section being read
+    if ('IntersectionObserver' in window && links.length) {
+      const io = new IntersectionObserver((ents) => {
+        for (const en of ents) if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.sid === en.target.id));
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      toc.forEach(([sid]) => io.observe(document.getElementById(sid)));
+      const stop = () => { io.disconnect(); window.removeEventListener('hashchange', stop); };
+      window.addEventListener('hashchange', stop);
+    }
   }
 
   async function viewLecture(M, anchor) {
@@ -612,6 +724,15 @@
         activeExam.session.log('blocked_key', { navigation: location.hash });
         location.hash = `#/m/${activeExam.mid}/test`; return;
       }
+      const slow = setTimeout(() => activeExam || app.replaceChildren(h('div', { class: 'loading-page' }, h('span', { class: 'spinner' }), 'Yuklanmoqda…')), 250);
+      try { return await dispatch(parts); } finally { clearTimeout(slow); }
+    } catch (e) {
+      console.error(e);
+      app.replaceChildren(h('div', { class: 'card msg bad' }, 'Yuklashda xato: ' + e.message, h('p', { class: 'muted' }, 'Internet aloqasini tekshirib, sahifani yangilang.')));
+    }
+  }
+  async function dispatch(parts) {
+    {
       if (!parts.length) return await viewHome();
       if (parts[0] === 'proctor') return await viewProctorReports();
       if (parts[0] !== 'm' || !parts[1]) return notFound();
@@ -631,9 +752,6 @@
         case 'video': return viewVideo(M);
         default: return notFound();
       }
-    } catch (e) {
-      console.error(e);
-      app.replaceChildren(h('div', { class: 'card msg bad' }, 'Yuklashda xato: ' + e.message, h('p', { class: 'muted' }, 'Sahifani statik server orqali oching: python3 -m http.server (repo ildizida), so\'ng /lms/ ga kiring.')));
     }
   }
   window.addEventListener('hashchange', route);

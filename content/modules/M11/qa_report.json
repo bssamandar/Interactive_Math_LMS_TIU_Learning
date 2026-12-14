@@ -1,6 +1,6 @@
 {
   "module": "M11",
-  "generated": "2026-12-14T06:53:58+00:00",
+  "generated": "2026-12-14T07:45:59+00:00",
   "checks": [
     {
       "check": "public math_notes.yaml has no restricted (video-only) findings",

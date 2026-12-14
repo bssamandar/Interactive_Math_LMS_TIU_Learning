@@ -16,7 +16,7 @@ sources:
   lecture_pdf: "1-mavzu_Mulohazalar_mantiqi_tahrirlangan.pdf"
   slides_tex: "1-mavzu_Taqdimot_mulohazalar_mantiqi.tex"
   slides_text: "1-mavzu_Taqdimot_mulohazalar_mantiqi.pdf.txt"   # text export of the video build PDF
-  slides_pdf: null          # the rendered slides PDF was not supplied for module 1
+  slides_pdf: "1-mavzu_Taqdimot_mulohazalar_mantiqi.compiled.pdf"   # compiled 2026-12-14 from the corrected slides .tex (tuzatilgan/, \videotrue, pdflatex, 139 pages); owner's own PDF not received
   syllabus: null            # not supplied yet
   textbook_original: null   # not supplied yet (lecture is a translation of the textbook, §1.1–1.2)
   video_full: null          # owner will upload cut segments
