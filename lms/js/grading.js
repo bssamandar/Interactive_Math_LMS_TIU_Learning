@@ -2,7 +2,9 @@
  * server (api/_lib/grade.js grades thematic-control answers so test keys never
  * reach the student's browser). No DOM here.
  *
- * Grading.grade(ex, value, dialect) -> {ok, msg?, manual?, wrong?} | null (incomplete)
+ * Grading.grade(ex, value, dialect) -> {ok, msg?, manual?, wrong?, format?} | null (incomplete)
+ * format: true = the answer could not be read at all (e.g. "0xC" for a number); the exam does not
+ * store such an answer and shows the message, instead of silently scoring it 0
  *
  * value by exercise type:
  *   mcq, multi                 array of chosen option indices (original order)
@@ -49,9 +51,10 @@
 
   G.true_false = (ex, v) => (typeof v !== 'boolean' ? null : { ok: v === ex.key.answer });
 
-  // A plain decimal number (TECH-18): optional sign (also the Unicode minus), decimal point or
-  // comma, digits grouped by spaces in threes (1 000 000). Not accepted: 0x…, 1e3, "1 2".
-  const DECIMAL = /^[+-]?(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)?(?:[.,]\d+)?$/;
+  // A plain decimal number (TECH-18): optional sign (also the Unicode minus, a space after it is
+  // fine: "- 7"), decimal point or comma (a trailing one too: "5."), digits grouped by spaces in
+  // threes (1 000 000). Not accepted: 0x…, 1e3, "1 2".
+  const DECIMAL = /^[+-]? ?(?:(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d*)?|[.,]\d+)$/;
   function parseDecimal(v) {
     const t = norm(v).replace(/[−–]/g, '-');
     if (!/\d/.test(t) || !DECIMAL.test(t)) return NaN;
@@ -61,7 +64,7 @@
     v = str(v);
     if (!norm(v)) return null;
     const x = parseDecimal(v);
-    if (!Number.isFinite(x)) return { ok: false, msg: 'Sonni oddiy o\'nlik ko\'rinishda yozing (masalan: 12, -3, 2,5).' };
+    if (!Number.isFinite(x)) return { ok: false, format: true, msg: 'Sonni oddiy o\'nlik ko\'rinishda yozing (masalan: 12, -3, 2,5).' };
     return { ok: x === Number(ex.key.answer) };
   };
 
@@ -69,7 +72,7 @@
     v = str(v);
     if (!norm(v)) return null;
     let node, val;
-    try { node = S().parse(v); } catch (e) { return { ok: false, msg: 'Yozuvda xato: ' + e.message }; }
+    try { node = S().parse(v); } catch (e) { return { ok: false, format: true, msg: 'Yozuvda xato: ' + e.message }; }
     if (!ex.key.allow_expr) {
       const ops = JSON.stringify(node).match(/"(union|inter|diff|xor|comp|power|prod|builder|card|rel)"/);
       const names = S().setVars(node).filter((n) => n in (ex.key.env || {}));
@@ -94,7 +97,7 @@
       v = m[1];
     }
     const d = N().clean(v).replace(/^0+(?=.)/, '');
-    try { N().fromBase(d, ex.key.base); } catch (e) { return { ok: false, msg: e.message }; }
+    try { N().fromBase(d, ex.key.base); } catch (e) { return { ok: false, format: true, msg: e.message }; }
     return { ok: d === ex.key.answer };
   };
 
@@ -102,7 +105,7 @@
     v = norm(v).replace(/−/g, '-');
     if (!v) return null;
     const toks = v.replace(/^[[({]|[\])}]$/g, '').split(/[,;\s]+/).filter(Boolean);
-    if (toks.some((t) => !/^[+-]?\d+$/.test(t))) return { ok: false, msg: 'Faqat butun sonlarni vergul bilan ajratib yozing.' };
+    if (toks.some((t) => !/^[+-]?\d+$/.test(t))) return { ok: false, format: true, msg: 'Faqat butun sonlarni vergul bilan ajratib yozing.' };
     const got = toks.map(Number), want = ex.key.answer;
     if (got.length !== want.length) return { ok: false, msg: `${want.length} ta son kutilgan, ${got.length} ta yozildi.` };
     return { ok: got.every((x, i) => x === want[i]) };

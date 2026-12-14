@@ -103,6 +103,10 @@ const card = (page, n) => page.locator('.card.ex').nth(n);
 
       const ids = await page.$$eval('.card.ex', (cs) => cs.map((c) => c.id));
       const answerFor = (id) => String(2 * Number(id.split('-').pop()));
+      await card(page, 0).locator('input').fill('0xC');
+      await card(page, 0).locator('text=Javobni saqlash').click();
+      await page.waitForSelector('.card.ex .feedback.warn');
+      ok(/Javob saqlanmadi/.test(await card(page, 0).textContent()) && !(await card(page, 0).evaluate((c) => c.classList.contains('saved'))), 'unreadable number: "not saved" with the reason, not "saved"');
       await card(page, 0).locator('input').fill(answerFor(ids[0]));
       await card(page, 0).locator('text=Javobni saqlash').click();
       await page.waitForSelector('.card.ex.saved');

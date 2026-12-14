@@ -218,6 +218,13 @@
         try {
           const r = await ctx.onAnswer(ex.id, value, rawAnswer(card));
           if (!r) { fb.className = 'feedback warn'; fb.textContent = 'Avval javobni to\'liq kiriting.'; return; }
+          if (r.saved === false) {
+            // the server could not read the answer: it is NOT saved (an earlier saved answer stays)
+            fb.className = 'feedback warn'; fb.replaceChildren(h('div', {}, 'Javob saqlanmadi: ' + (r.msg || 'yozuv formati noto\'g\'ri') + ' Tuzatib, qayta saqlang.'));
+            if (savedSnap !== null) { card.classList.add('dirty'); card.classList.remove('saved'); }
+            if (ctx.onDirty) ctx.onDirty(ex.id, true);
+            return;
+          }
           savedSnap = sent;
           showSaved();
           if (r.msg && /^Sintaksis/.test(r.msg)) fb.append(h('div', { class: 'detail' }, r.msg));
@@ -228,6 +235,7 @@
       }
       const r = G.grade(ex, value, ctx.dialect);
       if (!r) { fb.className = 'feedback warn'; fb.textContent = 'Avval javobni to\'liq kiriting.'; return; }
+      if (ctx.exam && r.format) { fb.className = 'feedback warn'; fb.textContent = 'Javob saqlanmadi: ' + r.msg; return; }
       if (ctx.exam) {
         // exam mode: never reveal correctness; keep the raw answer for the teacher's report
         fb.className = 'feedback info';

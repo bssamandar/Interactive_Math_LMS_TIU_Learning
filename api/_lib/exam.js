@@ -209,6 +209,8 @@ module.exports = {
     if (JSON.stringify(value ?? null).length > 4000) throw new HttpError(413, 'Javob juda uzun');
     const r = G.grade(it, value, exam.dialect);
     if (!r) return { saved: false, incomplete: true };
+    // unreadable format: not stored, the student is told what to fix (never whether it is right)
+    if (r.format) return { saved: false, format: true, msg: r.msg };
     const upd = await db.one(`UPDATE attempts SET answers = jsonb_set(answers, ARRAY[$2::text], $3::jsonb) WHERE id = $1 AND finished_at IS NULL RETURNING id`,
       [att.id, it.id, JSON.stringify({ value, t: Math.round((Date.now() - new Date(att.started_at).getTime()) / 1000) })]);
     // closed between the check above and this write: the answer was NOT stored

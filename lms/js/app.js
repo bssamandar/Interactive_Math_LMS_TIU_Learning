@@ -617,7 +617,7 @@
       const p = (async () => {
         let r;
         try { r = await apiExam('answer', { token: paper.token, item: id, value }); } catch (e) { if (e.status === 409) finish('timeout'); throw e; }
-        if (!r.saved) return null;
+        if (!r.saved) return r.format ? r : null;
         savedIds.add(id); session.saveAnswer(id, null, raw);
         return r;
       })();

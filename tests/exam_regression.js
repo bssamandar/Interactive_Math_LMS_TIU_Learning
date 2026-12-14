@@ -71,6 +71,9 @@ function migrateInChild() {
   await db.query('UPDATE exam_settings SET is_open = true WHERE module_id = $1', [MOD]);
   const p1 = await exam.start({ module: MOD, student: student('S1') }, meta);
   ok(p1.items.length === 1, 'student gets 1 question');
+  const bad = await exam.answer({ token: p1.token, item: `${MOD}-T-1`, value: '0x7' });
+  ok(bad.saved === false && bad.format && /o'nlik/.test(bad.msg), 'unreadable number is not stored and the student is told why');
+  ok((await exam.answer({ token: p1.token, item: `${MOD}-T-1`, value: '7.' })).saved, '"7." is accepted as a number');
   ok((await exam.answer({ token: p1.token, item: `${MOD}-T-1`, value: '7' })).saved, 'answer saved');
   const imp = await importOne(assessment([item(1, 7), item(2, 9)]), 'logic');
   ok(imp.running_attempts >= 1, `re-import reports running attempts (${imp.running_attempts})`);
