@@ -23,7 +23,7 @@
       "student_frame": 1,
       "id": "M01-S01",
       "segment_id": "M01-SEG-01",
-      "image": null
+      "image": "presentations/slides/M01-S01.webp"
     },
     {
       "kind": "frame",
@@ -82,7 +82,7 @@
       "student_frame": 2,
       "id": "M01-S03",
       "segment_id": "M01-SEG-01",
-      "image": null
+      "image": "presentations/slides/M01-S03.webp"
     },
     {
       "kind": "frame",
@@ -101,7 +101,7 @@
       "student_frame": 3,
       "id": "M01-S04",
       "segment_id": "M01-SEG-01",
-      "image": null
+      "image": "presentations/slides/M01-S04.webp"
     },
     {
       "kind": "frame",
@@ -120,7 +120,7 @@
       "student_frame": 4,
       "id": "M01-S05",
       "segment_id": "M01-SEG-01",
-      "image": null
+      "image": "presentations/slides/M01-S05.webp"
     },
     {
       "kind": "section_divider",
@@ -139,7 +139,7 @@
       "text": "1-QISM\nMulohazalar mantiqi",
       "id": "M01-S06",
       "segment_id": "M01-SEG-02",
-      "image": null
+      "image": "presentations/slides/M01-S06.webp"
     },
     {
       "kind": "frame",
@@ -183,7 +183,7 @@
       "student_frame": 6,
       "id": "M01-S07",
       "segment_id": "M01-SEG-02",
-      "image": null
+      "image": "presentations/slides/M01-S07.webp"
     },
     {
       "kind": "frame",
@@ -220,7 +220,7 @@
       "student_frame": 7,
       "id": "M01-S08",
       "segment_id": "M01-SEG-02",
-      "image": null
+      "image": "presentations/slides/M01-S08.webp"
     },
     {
       "kind": "frame",
@@ -250,7 +250,7 @@
       "student_frame": 8,
       "id": "M01-S09",
       "segment_id": "M01-SEG-02",
-      "image": null
+      "image": "presentations/slides/M01-S09.webp"
     },
     {
       "kind": "frame",
@@ -289,7 +289,7 @@
       "student_frame": 9,
       "id": "M01-S10",
       "segment_id": "M01-SEG-03",
-      "image": null
+      "image": "presentations/slides/M01-S10.webp"
     },
     {
       "kind": "frame",
@@ -333,7 +333,7 @@
       "student_frame": 10,
       "id": "M01-S11",
       "segment_id": "M01-SEG-03",
-      "image": null
+      "image": "presentations/slides/M01-S11.webp"
     },
     {
       "kind": "frame",
@@ -372,7 +372,7 @@
       "student_frame": 11,
       "id": "M01-S12",
       "segment_id": "M01-SEG-04",
-      "image": null
+      "image": "presentations/slides/M01-S12.webp"
     },
     {
       "kind": "frame",
@@ -409,7 +409,7 @@
       "student_frame": 12,
       "id": "M01-S13",
       "segment_id": "M01-SEG-04",
-      "image": null
+      "image": "presentations/slides/M01-S13.webp"
     },
     {
       "kind": "frame",
@@ -448,7 +448,7 @@
       "student_frame": 13,
       "id": "M01-S14",
       "segment_id": "M01-SEG-04",
-      "image": null
+      "image": "presentations/slides/M01-S14.webp"
     },
     {
       "kind": "frame",
@@ -485,7 +485,7 @@
       "student_frame": 14,
       "id": "M01-S15",
       "segment_id": "M01-SEG-04",
-      "image": null
+      "image": "presentations/slides/M01-S15.webp"
     },
     {
       "kind": "frame",
@@ -524,7 +524,7 @@
       "student_frame": 15,
       "id": "M01-S16",
       "segment_id": "M01-SEG-05",
-      "image": null
+      "image": "presentations/slides/M01-S16.webp"
     },
     {
       "kind": "frame",
@@ -561,7 +561,7 @@
       "student_frame": 16,
       "id": "M01-S17",
       "segment_id": "M01-SEG-05",
-      "image": null
+      "image": "presentations/slides/M01-S17.webp"
     },
     {
       "kind": "frame",
@@ -591,7 +591,7 @@
       "student_frame": 17,
       "id": "M01-S18",
       "segment_id": "M01-SEG-05",
-      "image": null
+      "image": "presentations/slides/M01-S18.webp"
     },
     {
       "kind": "frame",
@@ -630,7 +630,7 @@
       "student_frame": 18,
       "id": "M01-S19",
       "segment_id": "M01-SEG-06",
-      "image": null
+      "image": "presentations/slides/M01-S19.webp"
     },
     {
       "kind": "frame",
@@ -660,7 +660,7 @@
       "student_frame": 19,
       "id": "M01-S20",
       "segment_id": "M01-SEG-06",
-      "image": null
+      "image": "presentations/slides/M01-S20.webp"
     },
     {
       "kind": "frame",
@@ -690,7 +690,7 @@
       "student_frame": 20,
       "id": "M01-S21",
       "segment_id": "M01-SEG-06",
-      "image": null
+      "image": "presentations/slides/M01-S21.webp"
     },
     {
       "kind": "frame",
@@ -727,7 +727,7 @@
       "student_frame": 21,
       "id": "M01-S22",
       "segment_id": "M01-SEG-06",
-      "image": null
+      "image": "presentations/slides/M01-S22.webp"
     },
     {
       "kind": "frame",
@@ -757,7 +757,7 @@
       "student_frame": 22,
       "id": "M01-S23",
       "segment_id": "M01-SEG-06",
-      "image": null
+      "image": "presentations/slides/M01-S23.webp"
     },
     {
       "kind": "frame",
@@ -794,7 +794,7 @@
       "student_frame": 23,
       "id": "M01-S24",
       "segment_id": "M01-SEG-07",
-      "image": null
+      "image": "presentations/slides/M01-S24.webp"
     },
     {
       "kind": "frame",
@@ -824,7 +824,7 @@
       "student_frame": 24,
       "id": "M01-S25",
       "segment_id": "M01-SEG-07",
-      "image": null
+      "image": "presentations/slides/M01-S25.webp"
     },
     {
       "kind": "frame",
@@ -863,7 +863,7 @@
       "student_frame": 25,
       "id": "M01-S26",
       "segment_id": "M01-SEG-08",
-      "image": null
+      "image": "presentations/slides/M01-S26.webp"
     },
     {
       "kind": "frame",
@@ -900,7 +900,7 @@
       "student_frame": 26,
       "id": "M01-S27",
       "segment_id": "M01-SEG-08",
-      "image": null
+      "image": "presentations/slides/M01-S27.webp"
     },
     {
       "kind": "frame",
@@ -939,7 +939,7 @@
       "student_frame": 27,
       "id": "M01-S28",
       "segment_id": "M01-SEG-09",
-      "image": null
+      "image": "presentations/slides/M01-S28.webp"
     },
     {
       "kind": "frame",
@@ -971,7 +971,7 @@
       "student_frame": 28,
       "id": "M01-S29",
       "segment_id": "M01-SEG-09",
-      "image": null
+      "image": "presentations/slides/M01-S29.webp"
     },
     {
       "kind": "frame",
@@ -1001,7 +1001,7 @@
       "student_frame": 29,
       "id": "M01-S30",
       "segment_id": "M01-SEG-10",
-      "image": null
+      "image": "presentations/slides/M01-S30.webp"
     },
     {
       "kind": "frame",
@@ -1040,7 +1040,7 @@
       "student_frame": 30,
       "id": "M01-S31",
       "segment_id": "M01-SEG-10",
-      "image": null
+      "image": "presentations/slides/M01-S31.webp"
     },
     {
       "kind": "frame",
@@ -1121,7 +1121,7 @@
       "text": "2-QISM\nMulohazalar mantiqining tatbiqlari",
       "id": "M01-S34",
       "segment_id": "M01-SEG-12",
-      "image": null
+      "image": "presentations/slides/M01-S34.webp"
     },
     {
       "kind": "frame",
@@ -1158,7 +1158,7 @@
       "student_frame": 32,
       "id": "M01-S35",
       "segment_id": "M01-SEG-12",
-      "image": null
+      "image": "presentations/slides/M01-S35.webp"
     },
     {
       "kind": "frame",
@@ -1195,7 +1195,7 @@
       "student_frame": 33,
       "id": "M01-S36",
       "segment_id": "M01-SEG-12",
-      "image": null
+      "image": "presentations/slides/M01-S36.webp"
     },
     {
       "kind": "frame",
@@ -1232,7 +1232,7 @@
       "student_frame": 34,
       "id": "M01-S37",
       "segment_id": "M01-SEG-13",
-      "image": null
+      "image": "presentations/slides/M01-S37.webp"
     },
     {
       "kind": "frame",
@@ -1269,7 +1269,7 @@
       "student_frame": 35,
       "id": "M01-S38",
       "segment_id": "M01-SEG-13",
-      "image": null
+      "image": "presentations/slides/M01-S38.webp"
     },
     {
       "kind": "frame",
@@ -1299,7 +1299,7 @@
       "student_frame": 36,
       "id": "M01-S39",
       "segment_id": "M01-SEG-14",
-      "image": null
+      "image": "presentations/slides/M01-S39.webp"
     },
     {
       "kind": "frame",
@@ -1329,7 +1329,7 @@
       "student_frame": 37,
       "id": "M01-S40",
       "segment_id": "M01-SEG-15",
-      "image": null
+      "image": "presentations/slides/M01-S40.webp"
     },
     {
       "kind": "frame",
@@ -1359,7 +1359,7 @@
       "student_frame": 38,
       "id": "M01-S41",
       "segment_id": "M01-SEG-15",
-      "image": null
+      "image": "presentations/slides/M01-S41.webp"
     },
     {
       "kind": "frame",
@@ -1396,7 +1396,7 @@
       "student_frame": 39,
       "id": "M01-S42",
       "segment_id": "M01-SEG-15",
-      "image": null
+      "image": "presentations/slides/M01-S42.webp"
     },
     {
       "kind": "frame",
@@ -1433,7 +1433,7 @@
       "student_frame": 40,
       "id": "M01-S43",
       "segment_id": "M01-SEG-15",
-      "image": null
+      "image": "presentations/slides/M01-S43.webp"
     },
     {
       "kind": "frame",
@@ -1465,7 +1465,7 @@
       "student_frame": 41,
       "id": "M01-S44",
       "segment_id": "M01-SEG-16",
-      "image": null
+      "image": "presentations/slides/M01-S44.webp"
     },
     {
       "kind": "frame",
@@ -1497,7 +1497,7 @@
       "student_frame": 42,
       "id": "M01-S45",
       "segment_id": "M01-SEG-16",
-      "image": null
+      "image": "presentations/slides/M01-S45.webp"
     },
     {
       "kind": "frame",
@@ -1596,7 +1596,7 @@
       "student_frame": 43,
       "id": "M01-S48",
       "segment_id": "M01-SEG-18",
-      "image": null
+      "image": "presentations/slides/M01-S48.webp"
     },
     {
       "kind": "frame",
@@ -1618,7 +1618,7 @@
       "student_frame": 44,
       "id": "M01-S49",
       "segment_id": "M01-SEG-18",
-      "image": null
+      "image": "presentations/slides/M01-S49.webp"
     },
     {
       "kind": "frame",
@@ -1640,7 +1640,7 @@
       "student_frame": 45,
       "id": "M01-S50",
       "segment_id": "M01-SEG-18",
-      "image": null
+      "image": "presentations/slides/M01-S50.webp"
     },
     {
       "kind": "frame",
@@ -1662,7 +1662,7 @@
       "student_frame": 46,
       "id": "M01-S51",
       "segment_id": "M01-SEG-18",
-      "image": null
+      "image": "presentations/slides/M01-S51.webp"
     },
     {
       "kind": "frame",
@@ -1712,7 +1712,7 @@
       "student_frame": 47,
       "id": "M01-S53",
       "segment_id": "M01-SEG-18",
-      "image": null
+      "image": "presentations/slides/M01-S53.webp"
     }
   ],
   "slide_lecture_links": [

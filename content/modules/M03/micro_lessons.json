@@ -35,7 +35,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M03-S01.png"
+              "image": "presentations/slides/M03-S01.webp"
             },
             {
               "id": "M03-S02",
@@ -49,21 +49,21 @@
               "title": "Kalit va chiroq: Bul algebrasi qayerdan keladi?",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M03-S03.png"
+              "image": "presentations/slides/M03-S03.webp"
             },
             {
               "id": "M03-S04",
               "title": "Tarixiy ma'lumot: Klod Shennon",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M03-S04.png"
+              "image": "presentations/slides/M03-S04.webp"
             },
             {
               "id": "M03-S05",
               "title": "Ma'ruza rejasi",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M03-S05.png"
+              "image": "presentations/slides/M03-S05.webp"
             }
           ]
         },
@@ -135,21 +135,21 @@
               "title": "1-QISM. Bul funksiyalari",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M03-S06.png"
+              "image": "presentations/slides/M03-S06.webp"
             },
             {
               "id": "M03-S07",
               "title": "Bul algebrasining uchta asosiy amali",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M03-S07.png"
+              "image": "presentations/slides/M03-S07.webp"
             },
             {
               "id": "M03-S08",
               "title": "Misol 1: ifodaning qiymati",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M03-S08.png"
+              "image": "presentations/slides/M03-S08.webp"
             }
           ]
         },
@@ -258,7 +258,7 @@
               "title": "Bul algebrasi $\\longleftrightarrow$ mulohazalar mantiqi",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M03-S09.png"
+              "image": "presentations/slides/M03-S09.webp"
             }
           ]
         },
@@ -391,14 +391,14 @@
               "title": "Bul o'zgaruvchisi va Bul funksiyasi",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M03-S10.png"
+              "image": "presentations/slides/M03-S10.webp"
             },
             {
               "id": "M03-S11",
               "title": "Misol 5–6: $F(x,y,z)=xy+\\ov z$ — jadval va 3-kub",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M03-S11.png"
+              "image": "presentations/slides/M03-S11.webp"
             }
           ]
         },
@@ -521,7 +521,7 @@
               "title": "Funksiyalar ustida amallar va 2-darajali 16 funksiya",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M03-S12.png"
+              "image": "presentations/slides/M03-S12.webp"
             }
           ]
         },
@@ -672,14 +672,14 @@
               "title": "Bul algebrasining ayniyatlari",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M03-S15.png"
+              "image": "presentations/slides/M03-S15.webp"
             },
             {
               "id": "M03-S16",
               "title": "Misol 8: taqsimot qonunini jadval bilan tekshirish",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M03-S16.png"
+              "image": "presentations/slides/M03-S16.webp"
             }
           ]
         },
@@ -802,14 +802,14 @@
               "title": "Misol 9: bitta qonun — uchta tuzilma",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M03-S17.png"
+              "image": "presentations/slides/M03-S17.webp"
             },
             {
               "id": "M03-S18",
               "title": "Misol 10: yutilish qonunini ayniyatlar bilan isbotlash",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M03-S18.png"
+              "image": "presentations/slides/M03-S18.webp"
             }
           ]
         },
@@ -912,7 +912,7 @@
               "title": "Duallik",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M03-S19.png"
+              "image": "presentations/slides/M03-S19.webp"
             }
           ]
         },
@@ -1030,7 +1030,7 @@
               "title": "Bul algebrasining abstrakt ta'rifi",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M03-S20.png"
+              "image": "presentations/slides/M03-S20.webp"
             }
           ]
         },
@@ -1110,21 +1110,21 @@
               "title": "2-QISM. Bul funksiyalarini ifodalash",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M03-S21.png"
+              "image": "presentations/slides/M03-S21.webp"
             },
             {
               "id": "M03-S22",
               "title": "Ikki savol",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M03-S22.png"
+              "image": "presentations/slides/M03-S22.webp"
             },
             {
               "id": "M03-S23",
               "title": "Misol 13: jadvaldan formulaga",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M03-S23.png"
+              "image": "presentations/slides/M03-S23.webp"
             }
           ]
         },
@@ -1233,7 +1233,7 @@
               "title": "Literal, minterm va DNSh",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M03-S24.png"
+              "image": "presentations/slides/M03-S24.webp"
             }
           ]
         },
@@ -1330,7 +1330,7 @@
               "title": "Misol 15: $F=(x+y)\\ov z$ ning DNSh i — ikki usul",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M03-S25.png"
+              "image": "presentations/slides/M03-S25.webp"
             }
           ]
         },
@@ -1430,7 +1430,7 @@
               "title": "Funksional to'liqlik",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M03-S26.png"
+              "image": "presentations/slides/M03-S26.webp"
             }
           ]
         },
@@ -1523,14 +1523,14 @@
               "title": "NAND va NOR: bitta amal hammasiga yetadi",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M03-S27.png"
+              "image": "presentations/slides/M03-S27.webp"
             },
             {
               "id": "M03-S28",
               "title": "Nima uchun amalda NAND?",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M03-S28.png"
+              "image": "presentations/slides/M03-S28.webp"
             }
           ]
         },
@@ -1681,21 +1681,21 @@
               "title": "Keys: bank ombori xavfsizligi",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M03-S31.png"
+              "image": "presentations/slides/M03-S31.webp"
             },
             {
               "id": "M03-S32",
               "title": "Majoritar sxema: AND–OR va faqat NAND",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M03-S32.png"
+              "image": "presentations/slides/M03-S32.webp"
             },
             {
               "id": "M03-S33",
               "title": "Oldinga qarash: Karno xaritasi",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M03-S33.png"
+              "image": "presentations/slides/M03-S33.webp"
             }
           ]
         },
@@ -1832,21 +1832,21 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M03-S36.png"
+              "image": "presentations/slides/M03-S36.webp"
             },
             {
               "id": "M03-S37",
               "title": "Nazorat savollari",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M03-S37.png"
+              "image": "presentations/slides/M03-S37.webp"
             },
             {
               "id": "M03-S38",
               "title": "Mustaqil ish",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M03-S38.png"
+              "image": "presentations/slides/M03-S38.webp"
             },
             {
               "id": "M03-S39",
@@ -1860,7 +1860,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M03-S40.png"
+              "image": "presentations/slides/M03-S40.webp"
             }
           ]
         },

@@ -7,7 +7,12 @@ const blob = require('./_lib/blob.js');
 const lmsEnv = () => String(process.env.LMS_ENV || 'production').replace(/["'\s]/g, '').toLowerCase() || 'production';
 
 module.exports = handler({
-  'GET config': () => ({ api: true, env: lmsEnv(), blob: blob.mode() !== null }),
+  // no database; cached at the edge so a cold function start does not delay every first page view
+  'GET config': ({ res }) => {
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null }));
+  },
   'GET videos': async ({ q, res }) => {
     const m = q.get('module');
     if (!/^M\d\d$/.test(String(m))) throw new HttpError(400, 'Modul noto\'g\'ri');

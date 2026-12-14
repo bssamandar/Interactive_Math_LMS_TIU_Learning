@@ -38,7 +38,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M02-S01.png"
+              "image": "presentations/slides/M02-S01.webp"
             },
             {
               "id": "M02-S02",
@@ -52,14 +52,14 @@
               "title": "Nega ekvivalentlik kerak?",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M02-S03.png"
+              "image": "presentations/slides/M02-S03.webp"
             },
             {
               "id": "M02-S04",
               "title": "Ma'ruza rejasi",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M02-S04.png"
+              "image": "presentations/slides/M02-S04.webp"
             }
           ]
         },
@@ -130,21 +130,21 @@
               "title": "1-QISM. Tavtologiya va mantiqiy ekvivalentlik",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M02-S05.png"
+              "image": "presentations/slides/M02-S05.webp"
             },
             {
               "id": "M02-S06",
               "title": "Tavtologiya, ziddiyat, kontingensiya",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M02-S06.png"
+              "image": "presentations/slides/M02-S06.webp"
             },
             {
               "id": "M02-S07",
               "title": "Misol 1: eng sodda tavtologiya va ziddiyat",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M02-S07.png"
+              "image": "presentations/slides/M02-S07.webp"
             }
           ]
         },
@@ -259,21 +259,21 @@
               "title": "Mantiqiy ekvivalentlik",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M02-S08.png"
+              "image": "presentations/slides/M02-S08.webp"
             },
             {
               "id": "M02-S09",
               "title": "De Morgan qonunlari",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M02-S09.png"
+              "image": "presentations/slides/M02-S09.webp"
             },
             {
               "id": "M02-S10",
               "title": "Misol 2: De Morgan qonunini jadval bilan tekshirish",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M02-S10.png"
+              "image": "presentations/slides/M02-S10.webp"
             }
           ]
         },
@@ -393,14 +393,14 @@
               "title": "Misol 3: shartli–dizyunksiya ekvivalentligi",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M02-S11.png"
+              "image": "presentations/slides/M02-S11.webp"
             },
             {
               "id": "M02-S12",
               "title": "Uch o'zgaruvchi: Misol 4 — distributivlik",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M02-S12.png"
+              "image": "presentations/slides/M02-S12.webp"
             }
           ]
         },
@@ -527,21 +527,21 @@
               "title": "Muhim mantiqiy ekvivalentliklar",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M02-S13.png"
+              "image": "presentations/slides/M02-S13.webp"
             },
             {
               "id": "M02-S14",
               "title": "Shartli va bishartli mulohazalar uchun ekvivalentliklar",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M02-S14.png"
+              "image": "presentations/slides/M02-S14.webp"
             },
             {
               "id": "M02-S15",
               "title": "Umumlashgan De Morgan qonunlari",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M02-S15.png"
+              "image": "presentations/slides/M02-S15.webp"
             }
           ]
         },
@@ -636,21 +636,21 @@
               "title": "2-QISM. De Morgan qonunlari va yangi ekvivalentliklar",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M02-S16.png"
+              "image": "presentations/slides/M02-S16.webp"
             },
             {
               "id": "M02-S17",
               "title": "Tarixiy ma'lumot: Augustus De Morgan",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M02-S17.png"
+              "image": "presentations/slides/M02-S17.webp"
             },
             {
               "id": "M02-S18",
               "title": "Misol 5: De Morgan qonunlari bilan inkor yozish",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M02-S18.png"
+              "image": "presentations/slides/M02-S18.webp"
             }
           ]
         },
@@ -796,28 +796,28 @@
               "title": "Yangi ekvivalentliklarni qurish g'oyasi",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M02-S21.png"
+              "image": "presentations/slides/M02-S21.webp"
             },
             {
               "id": "M02-S22",
               "title": "Misol 6: $\\neg(p\\rightarrow q)\\equiv p\\wedge\\neg q$",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M02-S22.png"
+              "image": "presentations/slides/M02-S22.webp"
             },
             {
               "id": "M02-S23",
               "title": "Misol 7: ifodani soddalashtirish",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M02-S23.png"
+              "image": "presentations/slides/M02-S23.webp"
             },
             {
               "id": "M02-S24",
               "title": "Misol 8: tavtologiyani zanjir bilan isbotlash",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M02-S24.png"
+              "image": "presentations/slides/M02-S24.webp"
             }
           ]
         },
@@ -957,21 +957,21 @@
               "title": "3-QISM. Bajariluvchanlik",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M02-S27.png"
+              "image": "presentations/slides/M02-S27.webp"
             },
             {
               "id": "M02-S28",
               "title": "Bajariluvchanlik (satisfiability)",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M02-S28.png"
+              "image": "presentations/slides/M02-S28.webp"
             },
             {
               "id": "M02-S29",
               "title": "Misol 9: jadvalsiz mulohaza yuritish",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M02-S29.png"
+              "image": "presentations/slides/M02-S29.webp"
             }
           ]
         },
@@ -1089,21 +1089,21 @@
               "title": "Bajariluvchanlikning tatbiqlari",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M02-S30.png"
+              "image": "presentations/slides/M02-S30.webp"
             },
             {
               "id": "M02-S31",
               "title": "Misol 10: $n$-ferz masalasi",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M02-S31.png"
+              "image": "presentations/slides/M02-S31.webp"
             },
             {
               "id": "M02-S32",
               "title": "$n$-ferz: shartlar formulada",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M02-S32.png"
+              "image": "presentations/slides/M02-S32.webp"
             }
           ]
         },
@@ -1197,14 +1197,14 @@
               "title": "Misol 11: Sudoku — SAT modeli",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M02-S33.png"
+              "image": "presentations/slides/M02-S33.webp"
             },
             {
               "id": "M02-S34",
               "title": "Sudoku: cheklovlar",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M02-S34.png"
+              "image": "presentations/slides/M02-S34.webp"
             }
           ]
         },
@@ -1281,14 +1281,14 @@
               "title": "Nega rostlik jadvali yetarli emas?",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M02-S35.png"
+              "image": "presentations/slides/M02-S35.webp"
             },
             {
               "id": "M02-S36",
               "title": "Amaliy keys: „Aqlli uy” spetsifikatsiyasi",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M02-S36.png"
+              "image": "presentations/slides/M02-S36.webp"
             }
           ]
         },
@@ -1407,21 +1407,21 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M02-S39.png"
+              "image": "presentations/slides/M02-S39.webp"
             },
             {
               "id": "M02-S40",
               "title": "Nazorat savollari",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": "presentations/slides/M02-S40.png"
+              "image": "presentations/slides/M02-S40.webp"
             },
             {
               "id": "M02-S41",
               "title": "Mustaqil ish",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": "presentations/slides/M02-S41.png"
+              "image": "presentations/slides/M02-S41.webp"
             },
             {
               "id": "M02-S42",
@@ -1435,7 +1435,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": "presentations/slides/M02-S43.png"
+              "image": "presentations/slides/M02-S43.webp"
             }
           ]
         },

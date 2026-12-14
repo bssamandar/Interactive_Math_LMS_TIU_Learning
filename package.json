@@ -7,7 +7,8 @@
     "db:migrate": "node tools/db/migrate.js",
     "db:import": "node tools/db/import_assessments.js",
     "build:vendor": "esbuild tools/db/blob_client_entry.js --bundle --minify --platform=browser --format=iife --global-name=VercelBlobClient --outfile=lms/vendor/vercel-blob/client.js",
-    "test:js": "node tests/js_grading_runner.js content/modules/M*/exercises.json && node tests/api_smoke.js"
+    "build:web": "node tools/build_web.js",
+    "test:js": "node tools/build_web.js --check && node tests/js_grading_runner.js content/modules/M*/exercises.json && node tests/api_smoke.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

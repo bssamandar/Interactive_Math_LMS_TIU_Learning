@@ -43,7 +43,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M06-S01.png"
+              "image": "presentations/slides/M06-S01.webp"
             },
             {
               "id": "M06-S02",
@@ -57,14 +57,14 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M06-S03.png"
+              "image": "presentations/slides/M06-S03.webp"
             },
             {
               "id": "M06-S04",
               "title": "Nega mulohazalar mantiqi yetmaydi?",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M06-S04.png"
+              "image": "presentations/slides/M06-S04.webp"
             }
           ]
         },
@@ -143,14 +143,14 @@
               "title": "1-QISM. Predikatlar",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M06-S05.png"
+              "image": "presentations/slides/M06-S05.webp"
             },
             {
               "id": "M06-S06",
               "title": "Predikat va mulohazaviy funksiya",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M06-S06.png"
+              "image": "presentations/slides/M06-S06.webp"
             }
           ]
         },
@@ -245,7 +245,7 @@
               "title": "Ko'p o'rinli predikatlar",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M06-S07.png"
+              "image": "presentations/slides/M06-S07.webp"
             }
           ]
         },
@@ -329,14 +329,14 @@
               "title": "Predikatlar dasturlarda: pred- va postshartlar",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M06-S08.png"
+              "image": "presentations/slides/M06-S08.webp"
             },
             {
               "id": "M06-S09",
               "title": "Charles Sanders Peirce (1839–1914)",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M06-S09.png"
+              "image": "presentations/slides/M06-S09.webp"
             }
           ]
         },
@@ -445,21 +445,21 @@
               "title": "2-QISM. Kvantorlar",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M06-S10.png"
+              "image": "presentations/slides/M06-S10.webp"
             },
             {
               "id": "M06-S11",
               "title": "Umumiylik kvantori $\\forall$",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M06-S11.png"
+              "image": "presentations/slides/M06-S11.webp"
             },
             {
               "id": "M06-S12",
               "title": "Qiymat sohaga bog'liq",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M06-S12.png"
+              "image": "presentations/slides/M06-S12.webp"
             }
           ]
         },
@@ -566,7 +566,7 @@
               "title": "Mavjudlik kvantori $\\exists$ va yagonalik kvantori $\\exists!$",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M06-S13.png"
+              "image": "presentations/slides/M06-S13.webp"
             }
           ]
         },
@@ -655,7 +655,7 @@
               "title": "Chekli soha: kvantor = kon'yunksiya / diz'yunksiya",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M06-S14.png"
+              "image": "presentations/slides/M06-S14.webp"
             }
           ]
         },
@@ -765,7 +765,7 @@
               "title": "Cheklangan kvantorlar, ustunlik va bog'lash",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M06-S15.png"
+              "image": "presentations/slides/M06-S15.webp"
             }
           ]
         },
@@ -845,7 +845,7 @@
               "title": "Kvantorli ekvivalentlik",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M06-S16.png"
+              "image": "presentations/slides/M06-S16.webp"
             }
           ]
         },
@@ -1021,21 +1021,21 @@
               "title": "3-QISM. Inkor va tarjima",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M06-S19.png"
+              "image": "presentations/slides/M06-S19.webp"
             },
             {
               "id": "M06-S20",
               "title": "Kvantorlar uchun De Morgan qonunlari",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M06-S20.png"
+              "image": "presentations/slides/M06-S20.webp"
             },
             {
               "id": "M06-S21",
               "title": "Inkor: misollar",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M06-S21.png"
+              "image": "presentations/slides/M06-S21.webp"
             }
           ]
         },
@@ -1148,7 +1148,7 @@
               "title": "Tabiiy tildan tarjima",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M06-S22.png"
+              "image": "presentations/slides/M06-S22.webp"
             }
           ]
         },
@@ -1230,14 +1230,14 @@
               "title": "Tizim spetsifikatsiyalari",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M06-S23.png"
+              "image": "presentations/slides/M06-S23.webp"
             },
             {
               "id": "M06-S24",
               "title": "Lewis Carroll misollari",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M06-S24.png"
+              "image": "presentations/slides/M06-S24.webp"
             }
           ]
         },
@@ -1380,14 +1380,14 @@
               "title": "4-QISM. Ichma-ich kvantorlar",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M06-S27.png"
+              "image": "presentations/slides/M06-S27.webp"
             },
             {
               "id": "M06-S28",
               "title": "Ichma-ich kvantorlar",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M06-S28.png"
+              "image": "presentations/slides/M06-S28.webp"
             }
           ]
         },
@@ -1485,14 +1485,14 @@
               "title": "Kvantorlar tartibi muhim!",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M06-S29.png"
+              "image": "presentations/slides/M06-S29.webp"
             },
             {
               "id": "M06-S30",
               "title": "Ikki o'zgaruvchili kvantorlar: jadval",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M06-S30.png"
+              "image": "presentations/slides/M06-S30.webp"
             }
           ]
         },
@@ -1577,7 +1577,7 @@
               "title": "Matematik gaplarni tarjima qilish",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M06-S31.png"
+              "image": "presentations/slides/M06-S31.webp"
             }
           ]
         },
@@ -1667,14 +1667,14 @@
               "title": "Mantiqiy ifodadan tabiiy tilga",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M06-S32.png"
+              "image": "presentations/slides/M06-S32.webp"
             },
             {
               "id": "M06-S33",
               "title": "Tabiiy tildan ichma-ich kvantorlarga",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M06-S33.png"
+              "image": "presentations/slides/M06-S33.webp"
             }
           ]
         },
@@ -1743,7 +1743,7 @@
               "title": "Ichma-ich kvantorlarning inkori",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M06-S34.png"
+              "image": "presentations/slides/M06-S34.webp"
             }
           ]
         },
@@ -1890,14 +1890,14 @@
               "title": "5-QISM. Mantiqiy dasturlash va amaliy keys",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M06-S37.png"
+              "image": "presentations/slides/M06-S37.webp"
             },
             {
               "id": "M06-S38",
               "title": "Prolog: faktlar va qoidalar",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M06-S38.png"
+              "image": "presentations/slides/M06-S38.webp"
             }
           ]
         },
@@ -1964,14 +1964,14 @@
               "title": "Amaliy keys: LMS qoidalarini formallashtirish",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M06-S39.png"
+              "image": "presentations/slides/M06-S39.webp"
             },
             {
               "id": "M06-S40",
               "title": "Keys: tahlil vazifalari",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": "presentations/slides/M06-S40.png"
+              "image": "presentations/slides/M06-S40.webp"
             }
           ]
         },
@@ -2037,14 +2037,14 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": "presentations/slides/M06-S41.png"
+              "image": "presentations/slides/M06-S41.webp"
             },
             {
               "id": "M06-S42",
               "title": "O'zingizni tekshiring",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": "presentations/slides/M06-S42.png"
+              "image": "presentations/slides/M06-S42.webp"
             },
             {
               "id": "M06-S43",
@@ -2058,7 +2058,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": "presentations/slides/M06-S44.png"
+              "image": "presentations/slides/M06-S44.webp"
             }
           ]
         },

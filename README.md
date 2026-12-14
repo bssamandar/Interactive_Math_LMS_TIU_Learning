@@ -38,6 +38,19 @@ python3 -m http.server 8000        # so'ng: http://localhost:8000/lms/
 
 Asl manbalarsiz (ochiq repo klonida) build ishlamaydi, lekin `content/` dagi tayyor paketlar va LMS to'liq ishlaydi.
 
+### Front-end (dizayn va tezlik)
+
+`lms/index.html` barcha skriptlarni (`lms/js/*.js`, KaTeX, marked) va `lms/css/style.css` ni bitta minifikatsiyalangan,
+kontent-xeshli fayl sifatida `lms/dist/` dan yuklaydi (1 so'rov, CDN va brauzer abadiy keshlaydi). `lms/js` yoki
+`lms/css` o'zgarsa:
+
+```bash
+npm install && npm run build:web   # lms/dist/ va index.html dagi <!-- build:web --> blokini yangilaydi
+```
+
+`npm run test:js` bundle eskirgan bo'lsa xato beradi. Slayd rasmlari: `python3 tools/render_slides.py M02`
+(200 dpi WebP, `pdftoppm` + `cwebp` kerak), so'ng `tools/build_all.py`.
+
 ## Videolar
 
 Egasi videoni o'zi kesib `content/modules/<MOD>/videos/<MOD>-VID-NN.mp4` sifatida qo'yadi, so'ng:

@@ -47,7 +47,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M09-S01.png"
+              "image": "presentations/slides/M09-S01.webp"
             },
             {
               "id": "M09-S02",
@@ -61,14 +61,14 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M09-S03.png"
+              "image": "presentations/slides/M09-S03.webp"
             },
             {
               "id": "M09-S04",
               "title": "Funksiyalar hamma joyda",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M09-S04.png"
+              "image": "presentations/slides/M09-S04.webp"
             }
           ]
         },
@@ -149,14 +149,14 @@
               "title": "1-QISM. Funksiya va uning sohalari",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M09-S05.png"
+              "image": "presentations/slides/M09-S05.webp"
             },
             {
               "id": "M09-S06",
               "title": "Funksiya ta'rifi",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M09-S06.png"
+              "image": "presentations/slides/M09-S06.webp"
             }
           ]
         },
@@ -245,7 +245,7 @@
               "title": "Aniqlanish sohasi, qiymatlar sohasi, o'zgarish sohasi",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M09-S07.png"
+              "image": "presentations/slides/M09-S07.webp"
             }
           ]
         },
@@ -348,7 +348,7 @@
               "title": "Misollar: sohalarni aniqlaymiz",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M09-S08.png"
+              "image": "presentations/slides/M09-S08.webp"
             }
           ]
         },
@@ -447,7 +447,7 @@
               "title": "Qism to'plamning tasviri",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M09-S09.png"
+              "image": "presentations/slides/M09-S09.webp"
             }
           ]
         },
@@ -561,14 +561,14 @@
               "title": "2-QISM. Inyeksiya, syuryeksiya, biyeksiya",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M09-S10.png"
+              "image": "presentations/slides/M09-S10.webp"
             },
             {
               "id": "M09-S11",
               "title": "Birga-bir funksiya (inyeksiya)",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M09-S11.png"
+              "image": "presentations/slides/M09-S11.webp"
             }
           ]
         },
@@ -688,7 +688,7 @@
               "title": "Ustiga funksiya (syuryeksiya)",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M09-S12.png"
+              "image": "presentations/slides/M09-S12.webp"
             }
           ]
         },
@@ -794,7 +794,7 @@
               "title": "Biyeksiya va to'rt holat",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M09-S13.png"
+              "image": "presentations/slides/M09-S13.webp"
             }
           ]
         },
@@ -882,7 +882,7 @@
               "title": "Qanday isbotlanadi? — yo'riqnoma",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M09-S14.png"
+              "image": "presentations/slides/M09-S14.webp"
             }
           ]
         },
@@ -1037,14 +1037,14 @@
               "title": "3-QISM. Teskari funksiya, kompozitsiya, butun qism",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M09-S17.png"
+              "image": "presentations/slides/M09-S17.webp"
             },
             {
               "id": "M09-S18",
               "title": "Teskari funksiya",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M09-S18.png"
+              "image": "presentations/slides/M09-S18.webp"
             }
           ]
         },
@@ -1143,7 +1143,7 @@
               "title": "Funksiyalar kompozitsiyasi",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M09-S19.png"
+              "image": "presentations/slides/M09-S19.webp"
             }
           ]
         },
@@ -1259,7 +1259,7 @@
               "title": "Quyi va yuqori butun qism (floor, ceiling)",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M09-S20.png"
+              "image": "presentations/slides/M09-S20.webp"
             }
           ]
         },
@@ -1358,7 +1358,7 @@
               "title": "Floor va ceiling xossalari",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M09-S21.png"
+              "image": "presentations/slides/M09-S21.webp"
             }
           ]
         },
@@ -1470,7 +1470,7 @@
               "title": "Keys: baytlar, paketlar va tarmoq",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M09-S22.png"
+              "image": "presentations/slides/M09-S22.webp"
             }
           ]
         },
@@ -1579,7 +1579,7 @@
               "title": "Faktorial va Stirling formulasi",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M09-S23.png"
+              "image": "presentations/slides/M09-S23.webp"
             }
           ]
         },
@@ -1765,14 +1765,14 @@
               "title": "4-QISM. Ketma-ketliklar va yig'indilar",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M09-S26.png"
+              "image": "presentations/slides/M09-S26.webp"
             },
             {
               "id": "M09-S27",
               "title": "Ketma-ketlik — butun sonlarda aniqlangan funksiya",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M09-S27.png"
+              "image": "presentations/slides/M09-S27.webp"
             }
           ]
         },
@@ -1866,7 +1866,7 @@
               "title": "Rekurrent munosabatlar va iteratsiya",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M09-S28.png"
+              "image": "presentations/slides/M09-S28.webp"
             }
           ]
         },
@@ -1965,7 +1965,7 @@
               "title": "Fibonachchi sonlari",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M09-S29.png"
+              "image": "presentations/slides/M09-S29.webp"
             }
           ]
         },
@@ -2043,7 +2043,7 @@
               "title": "Keys: murakkab foiz",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M09-S30.png"
+              "image": "presentations/slides/M09-S30.webp"
             }
           ]
         },
@@ -2167,7 +2167,7 @@
               "title": "Ketma-ketlikni „taxmin qilish” va OEIS",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M09-S31.png"
+              "image": "presentations/slides/M09-S31.webp"
             }
           ]
         },
@@ -2291,7 +2291,7 @@
               "title": "Yig'indi belgisi $\\sum$",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M09-S32.png"
+              "image": "presentations/slides/M09-S32.webp"
             }
           ]
         },
@@ -2417,7 +2417,7 @@
               "title": "Geometrik progressiya yig'indisi (1-teorema)",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M09-S33.png"
+              "image": "presentations/slides/M09-S33.webp"
             }
           ]
         },
@@ -2524,7 +2524,7 @@
               "title": "Formulalardan foydalanish va ikki karrali yig'indi",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M09-S34.png"
+              "image": "presentations/slides/M09-S34.webp"
             }
           ]
         },
@@ -2664,14 +2664,14 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M09-S37.png"
+              "image": "presentations/slides/M09-S37.webp"
             },
             {
               "id": "M09-S38",
               "title": "O'zingizni tekshiring",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M09-S38.png"
+              "image": "presentations/slides/M09-S38.webp"
             },
             {
               "id": "M09-S39",
@@ -2685,7 +2685,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M09-S40.png"
+              "image": "presentations/slides/M09-S40.webp"
             }
           ]
         },

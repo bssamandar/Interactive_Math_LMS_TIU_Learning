@@ -47,7 +47,7 @@
               "title": "",
               "video_only": false,
               "student_pdf_frame": 1,
-              "image": "presentations/slides/M10-S01.png"
+              "image": "presentations/slides/M10-S01.webp"
             },
             {
               "id": "M10-S02",
@@ -61,14 +61,14 @@
               "title": "Reja",
               "video_only": false,
               "student_pdf_frame": 2,
-              "image": "presentations/slides/M10-S03.png"
+              "image": "presentations/slides/M10-S03.webp"
             },
             {
               "id": "M10-S04",
               "title": "Algoritmlar hamma joyda",
               "video_only": false,
               "student_pdf_frame": 3,
-              "image": "presentations/slides/M10-S04.png"
+              "image": "presentations/slides/M10-S04.webp"
             }
           ]
         },
@@ -159,14 +159,14 @@
               "title": "1-QISM. Algoritm tushunchasi",
               "video_only": false,
               "student_pdf_frame": 4,
-              "image": "presentations/slides/M10-S05.png"
+              "image": "presentations/slides/M10-S05.webp"
             },
             {
               "id": "M10-S06",
               "title": "Algoritm nima?",
               "video_only": false,
               "student_pdf_frame": 5,
-              "image": "presentations/slides/M10-S06.png"
+              "image": "presentations/slides/M10-S06.webp"
             }
           ]
         },
@@ -247,7 +247,7 @@
               "title": "Birinchi algoritm: eng katta elementni topish",
               "video_only": false,
               "student_pdf_frame": 6,
-              "image": "presentations/slides/M10-S07.png"
+              "image": "presentations/slides/M10-S07.webp"
             }
           ]
         },
@@ -360,7 +360,7 @@
               "title": "Algoritmlarning xususiyatlari",
               "video_only": false,
               "student_pdf_frame": 7,
-              "image": "presentations/slides/M10-S08.png"
+              "image": "presentations/slides/M10-S08.webp"
             }
           ]
         },
@@ -448,14 +448,14 @@
               "title": "2-QISM. Qidiruv algoritmlari",
               "video_only": false,
               "student_pdf_frame": 8,
-              "image": "presentations/slides/M10-S09.png"
+              "image": "presentations/slides/M10-S09.webp"
             },
             {
               "id": "M10-S10",
               "title": "Qidiruv muammosi va chiziqli qidiruv",
               "video_only": false,
               "student_pdf_frame": 9,
-              "image": "presentations/slides/M10-S10.png"
+              "image": "presentations/slides/M10-S10.webp"
             }
           ]
         },
@@ -546,14 +546,14 @@
               "title": "Binar qidiruv",
               "video_only": false,
               "student_pdf_frame": 10,
-              "image": "presentations/slides/M10-S11.png"
+              "image": "presentations/slides/M10-S11.webp"
             },
             {
               "id": "M10-S12",
               "title": "Binar qidiruv: 19 ni qidiramiz",
               "video_only": false,
               "student_pdf_frame": 11,
-              "image": "presentations/slides/M10-S12.png"
+              "image": "presentations/slides/M10-S12.webp"
             }
           ]
         },
@@ -653,21 +653,21 @@
               "title": "3-QISM. Saralash",
               "video_only": false,
               "student_pdf_frame": 12,
-              "image": "presentations/slides/M10-S13.png"
+              "image": "presentations/slides/M10-S13.webp"
             },
             {
               "id": "M10-S14",
               "title": "Saralash va pufakchali saralash",
               "video_only": false,
               "student_pdf_frame": 13,
-              "image": "presentations/slides/M10-S14.png"
+              "image": "presentations/slides/M10-S14.webp"
             },
             {
               "id": "M10-S15",
               "title": "Pufakchali saralash: $3,2,4,1,5$",
               "video_only": false,
               "student_pdf_frame": 14,
-              "image": "presentations/slides/M10-S15.png"
+              "image": "presentations/slides/M10-S15.webp"
             }
           ]
         },
@@ -766,7 +766,7 @@
               "title": "Kiritish saralashi",
               "video_only": false,
               "student_pdf_frame": 15,
-              "image": "presentations/slides/M10-S16.png"
+              "image": "presentations/slides/M10-S16.webp"
             }
           ]
         },
@@ -870,14 +870,14 @@
               "title": "4-QISM. Satrlar, ochko'z algoritmlar, to'xtash muammosi",
               "video_only": false,
               "student_pdf_frame": 16,
-              "image": "presentations/slides/M10-S17.png"
+              "image": "presentations/slides/M10-S17.webp"
             },
             {
               "id": "M10-S18",
               "title": "Satrlarni moslashtirish",
               "video_only": false,
               "student_pdf_frame": 17,
-              "image": "presentations/slides/M10-S18.png"
+              "image": "presentations/slides/M10-S18.webp"
             }
           ]
         },
@@ -964,7 +964,7 @@
               "title": "Ochko'z algoritmlar: kassir algoritmi",
               "video_only": false,
               "student_pdf_frame": 18,
-              "image": "presentations/slides/M10-S19.png"
+              "image": "presentations/slides/M10-S19.webp"
             }
           ]
         },
@@ -1078,7 +1078,7 @@
               "title": "Ochko'zlik har doim ham optimal emas",
               "video_only": false,
               "student_pdf_frame": 19,
-              "image": "presentations/slides/M10-S20.png"
+              "image": "presentations/slides/M10-S20.webp"
             }
           ]
         },
@@ -1197,7 +1197,7 @@
               "title": "To'xtash muammosi: hamma narsani hisoblab bo'lmaydi",
               "video_only": false,
               "student_pdf_frame": 20,
-              "image": "presentations/slides/M10-S21.png"
+              "image": "presentations/slides/M10-S21.webp"
             }
           ]
         },
@@ -1333,14 +1333,14 @@
               "title": "5-QISM. Katta-$O$ belgisi",
               "video_only": false,
               "student_pdf_frame": 21,
-              "image": "presentations/slides/M10-S24.png"
+              "image": "presentations/slides/M10-S24.webp"
             },
             {
               "id": "M10-S25",
               "title": "Nega „o'sish” muhim?",
               "video_only": false,
               "student_pdf_frame": 22,
-              "image": "presentations/slides/M10-S25.png"
+              "image": "presentations/slides/M10-S25.webp"
             }
           ]
         },
@@ -1447,7 +1447,7 @@
               "title": "Katta-$O$ ta'rifi",
               "video_only": false,
               "student_pdf_frame": 23,
-              "image": "presentations/slides/M10-S26.png"
+              "image": "presentations/slides/M10-S26.webp"
             }
           ]
         },
@@ -1570,14 +1570,14 @@
               "title": "Guvohlarni topish",
               "video_only": false,
               "student_pdf_frame": 24,
-              "image": "presentations/slides/M10-S27.png"
+              "image": "presentations/slides/M10-S27.webp"
             },
             {
               "id": "M10-S28",
               "title": "Katta-$O$ tarixi",
               "video_only": false,
               "student_pdf_frame": 25,
-              "image": "presentations/slides/M10-S28.png"
+              "image": "presentations/slides/M10-S28.webp"
             }
           ]
         },
@@ -1698,7 +1698,7 @@
               "title": "Ko'phadlar: bosh had hal qiladi",
               "video_only": false,
               "student_pdf_frame": 26,
-              "image": "presentations/slides/M10-S29.png"
+              "image": "presentations/slides/M10-S29.webp"
             }
           ]
         },
@@ -1792,7 +1792,7 @@
               "title": "Logarifm va eksponentaning o'rni",
               "video_only": false,
               "student_pdf_frame": 27,
-              "image": "presentations/slides/M10-S30.png"
+              "image": "presentations/slides/M10-S30.webp"
             }
           ]
         },
@@ -1894,7 +1894,7 @@
               "title": "Foydali solishtirishlar va tartiblash",
               "video_only": false,
               "student_pdf_frame": 28,
-              "image": "presentations/slides/M10-S31.png"
+              "image": "presentations/slides/M10-S31.webp"
             }
           ]
         },
@@ -2021,7 +2021,7 @@
               "title": "Yig'indi va ko'paytmaning o'sishi",
               "video_only": false,
               "student_pdf_frame": 29,
-              "image": "presentations/slides/M10-S32.png"
+              "image": "presentations/slides/M10-S32.webp"
             }
           ]
         },
@@ -2097,7 +2097,7 @@
               "title": "Teoremalarni qo'llash",
               "video_only": false,
               "student_pdf_frame": 30,
-              "image": "presentations/slides/M10-S33.png"
+              "image": "presentations/slides/M10-S33.webp"
             }
           ]
         },
@@ -2252,14 +2252,14 @@
               "title": "6-QISM. Katta-$\\Omega$ va katta-$\\Theta$",
               "video_only": false,
               "student_pdf_frame": 31,
-              "image": "presentations/slides/M10-S36.png"
+              "image": "presentations/slides/M10-S36.webp"
             },
             {
               "id": "M10-S37",
               "title": "Quyi chegara: katta-Omega",
               "video_only": false,
               "student_pdf_frame": 32,
-              "image": "presentations/slides/M10-S37.png"
+              "image": "presentations/slides/M10-S37.webp"
             }
           ]
         },
@@ -2359,7 +2359,7 @@
               "title": "Aniq tartib: katta-Teta",
               "video_only": false,
               "student_pdf_frame": 33,
-              "image": "presentations/slides/M10-S38.png"
+              "image": "presentations/slides/M10-S38.webp"
             }
           ]
         },
@@ -2456,7 +2456,7 @@
               "title": "Ko'phadning tartibi",
               "video_only": false,
               "student_pdf_frame": 34,
-              "image": "presentations/slides/M10-S39.png"
+              "image": "presentations/slides/M10-S39.webp"
             }
           ]
         },
@@ -2554,7 +2554,7 @@
               "title": "$O$, $\\Omega$, $\\Theta$: qaysi birini qachon?",
               "video_only": false,
               "student_pdf_frame": 35,
-              "image": "presentations/slides/M10-S40.png"
+              "image": "presentations/slides/M10-S40.webp"
             }
           ]
         },
@@ -2613,7 +2613,7 @@
               "title": "Amaliy keys: $n=10^6$ ma'lumot, $10^9$ amal/soniya",
               "video_only": false,
               "student_pdf_frame": 36,
-              "image": "presentations/slides/M10-S41.png"
+              "image": "presentations/slides/M10-S41.webp"
             }
           ]
         },
@@ -2735,14 +2735,14 @@
               "title": "Xulosa",
               "video_only": false,
               "student_pdf_frame": 37,
-              "image": "presentations/slides/M10-S44.png"
+              "image": "presentations/slides/M10-S44.webp"
             },
             {
               "id": "M10-S45",
               "title": "Mustaqil ish",
               "video_only": false,
               "student_pdf_frame": 38,
-              "image": "presentations/slides/M10-S45.png"
+              "image": "presentations/slides/M10-S45.webp"
             },
             {
               "id": "M10-S46",
