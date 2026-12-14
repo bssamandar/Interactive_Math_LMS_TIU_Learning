@@ -13,17 +13,19 @@ module.exports = handler({
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null }));
   },
-  'GET videos': async ({ q, res }) => {
+  'GET videos': async ({ q, req, res }) => {
     const m = q.get('module');
     if (!/^M\d\d$/.test(String(m))) throw new HttpError(400, 'Modul noto\'g\'ri');
     const rows = await db.query('SELECT video_id, url, kind, title, blob_path FROM videos WHERE module_id = $1', [m]);
     // private Blob stores: hand out short-lived signed links instead of the stored URL
     for (const r of rows) {
-      if (r.kind === 'blob-private') r.url = await blob.signedGetUrl(r.blob_path).catch((e) => { console.error('sign', e.message); return null; });
+      // a failed signature no longer hides the video silently: the student sees an error, the log says why
+      if (r.kind === 'blob-private') r.url = await blob.signedGetUrl(r.blob_path, req).catch((e) => { console.error('sign', r.video_id, e.message); r.error = 'sign'; return null; });
       delete r.blob_path;
     }
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+    // short edge cache: a video the teacher just attached shows up within a minute
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ module: m, videos: rows.filter((r) => r.url) }));
+    res.end(JSON.stringify({ module: m, videos: rows.filter((r) => r.url || r.error) }));
   },
 }, { noDb: ['GET config'] });

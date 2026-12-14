@@ -46,8 +46,6 @@
 
   async function loadModule(id) {
     const d = `${BASE}/${id}`;
-    const videosPromise = apiConfig().then((c) => (c ? fetch(`/api/public?action=videos&module=${id}`).then((r) => (r.ok ? r.json() : { videos: [] })).then((j) => j.videos) : []))
-      .catch((e) => { console.warn('videos', e); return []; });
     const [module, lessons, exercises, components, glossary, videos] = await Promise.all([
       getJSON(`${d}/module.json`), getJSON(`${d}/micro_lessons.json`), getJSON(`${d}/exercises.json`),
       getJSON(`${d}/interactive_components.json`), getJSON(`${d}/glossary.json`), getJSON(`${d}/video_segments.json`),
@@ -63,22 +61,23 @@
     const M = { id, dir: d, module, lessons: lessons.lessons, exercises: exercises.exercises, exById, icById, vidById, slideById, glossary: glossary.terms, videosLoaded: false };
     // videos attached by the teacher in the admin panel (stored in the database). Fetched in the background:
     // pages render at once and video slots fill in when the answer arrives (a cold database no longer blocks the page).
-    M.videosReady = videosPromise.then((list) => {
-      for (const v of list || []) vidById[v.video_id] = Object.assign({}, vidById[v.video_id], { video_id: v.video_id, status: 'ready', url: v.url, kind: v.kind, title: v.title });
-      M.videosLoaded = true; M.videosAt = Date.now();
-      return M;
-    });
+    M.baseVideos = Object.assign({}, vidById);
+    loadVideos(M);
     return M;
   }
-  // links to private Blob videos are signed for 6 hours: a page left open longer gets a
-  // fresh list before the next view (TECH-15)
-  const VIDEO_TTL_MS = 4 * 3600 * 1000;
-  async function freshModule(id) {
-    const M = cache['mod:' + id];
-    if (M && !(await M).videosAt) return M;
-    if (M && Date.now() - (await M).videosAt < VIDEO_TTL_MS) return M;
-    delete cache['mod:' + id];
-    return (cache['mod:' + id] = loadModule(id));
+  // Teacher videos from the database, refreshed when older than 20 seconds, so a video attached
+  // while a student's tab is open appears on the next page change without a reload.
+  function loadVideos(M) {
+    M.videosAt = Date.now();
+    const p = apiConfig().then((c) => (c ? fetch(`/api/public?action=videos&module=${M.id}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))).then((j) => j.videos) : []))
+      .then((list) => {
+        const by = Object.assign({}, M.baseVideos);
+        for (const v of list || []) by[v.video_id] = Object.assign({}, by[v.video_id], { video_id: v.video_id, status: v.url ? 'ready' : 'error', url: v.url, kind: v.kind, title: v.title });
+        M.vidById = by; M.videosLoaded = true; return M;
+      })
+      .catch((e) => { console.warn('videos', e); M.videosLoaded = true; M.videosAt = 0; return M; });
+    M.videosReady = p;
+    return p;
   }
 
   // ------------------------------------------------------------ progress
@@ -209,11 +208,13 @@
   const tile = (href, ico, title, sub) => h('a', { class: 'card tile', href }, h('span', { class: 'ico' }, ico), h('b', {}, title), h('div', { class: 'muted' }, sub));
   const videoStatus = (M, vid) => { const v = M.vidById[vid]; return v && v.status === 'ready' ? 'Mavjud' : 'Video yuklanishi kutilmoqda'; };
 
+  const hostOf = (url) => { try { return new URL(url).hostname; } catch (e) { return ''; } };
   function youtubeEmbed(url) {
     try {
       const u = new URL(url);
-      const id = u.hostname.endsWith('youtu.be') ? u.pathname.slice(1) : u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1];
-      return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : null;
+      const id = u.hostname.endsWith('youtu.be') ? u.pathname.split('/')[1] : u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live|v)\/([\w-]{6,})/) || [])[1];
+      const start = parseInt(u.searchParams.get('t') || u.searchParams.get('start') || '', 10);
+      return id && /^[\w-]{6,}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?rel=0${start > 0 ? '&start=' + start : ''}` : null;
     } catch (e) { return null; }
   }
   function videoPart(M, vid) {
@@ -223,15 +224,22 @@
       return box;
     }
     const v = M.vidById[vid];
-    if (v && v.status === 'ready' && v.kind === 'youtube') {
+    const problem = (text, url) => h('div', { class: 'video placeholder' }, h('div', {}, '⚠'), h('div', {}, text),
+      url ? h('div', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Videoni alohida oynada ochish ↗')) : null);
+    if (v && v.status === 'error') return problem('Video biriktirilgan, lekin hozir ochilmadi. Sahifani birozdan keyin yangilang; takrorlansa, o\'qituvchiga xabar bering.');
+    if (v && v.status === 'ready' && (v.kind === 'youtube' || /(^|\.)(youtube\.com|youtu\.be)$/.test(hostOf(v.url)))) {
       const src = youtubeEmbed(v.url);
       if (src) return h('div', { class: 'video yt' }, h('iframe', { src, title: v.title || vid, allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: '', loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
+      return problem('YouTube havolasidan video aniqlanmadi.', v.url);
     }
     if (v && v.status === 'ready') {
       const src = v.url || `${M.dir}/${v.mp4}`;
-      const video = h('video', { controls: '', preload: 'metadata', src, poster: v.poster ? `${M.dir}/${v.poster}` : null });
+      const video = h('video', { controls: '', preload: 'metadata', playsinline: '', src, poster: v.poster ? `${M.dir}/${v.poster}` : null });
       if (v.subtitles) for (const s of v.subtitles) video.append(h('track', { kind: 'subtitles', src: `${M.dir}/${s.src}`, srclang: s.lang, label: s.label || s.lang }));
-      return h('div', { class: 'video' }, video);
+      const box = h('div', { class: 'video' }, video);
+      // e.g. a link to a web page instead of a video file, or a format the browser cannot play
+      video.addEventListener('error', () => box.replaceWith(problem('Brauzer bu videoni o\'ynata olmadi (havola video fayl emas yoki format mos emas).', src)));
+      return box;
     }
     return h('div', { class: 'video placeholder' }, h('div', {}, '▶'), h('div', {}, `Video: ${vid}`), h('div', { class: 'muted' }, 'Bu qism videosi hali qo\'shilmagan. Hozircha nazariya, slaydlar va mashqlar bilan davom eting.'));
   }
@@ -829,7 +837,8 @@
       if (!parts.length) return await viewHome();
       if (parts[0] === 'proctor') return await viewProctorReports();
       if (parts[0] !== 'm' || !parts[1]) return notFound();
-      const M = await freshModule(parts[1]);
+      const M = await (cache['mod:' + parts[1]] ||= loadModule(parts[1]));
+      if (M.videosLoaded && Date.now() - M.videosAt > 20000) { M.videosLoaded = false; loadVideos(M); }
       const [, , what, arg] = parts;
       window.scrollTo(0, 0);
       switch (what) {
