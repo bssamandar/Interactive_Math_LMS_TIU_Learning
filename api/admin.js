@@ -4,9 +4,11 @@ const auth = require('./_lib/auth.js');
 const db = require('./_lib/db.js');
 const exam = require('./_lib/exam.js');
 const blob = require('./_lib/blob.js');
+const students = require('./_lib/students.js');
 
 const MOD = /^M\d\d$/;
 const VID = /^M\d\d-[A-Z]+-\d+$|^M\d\d-[A-Z0-9-]+$/;
+const uid = (v) => { if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v))) throw new HttpError(400, 'ID noto\'g\'ri'); return String(v); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function videoKind(url) {
@@ -133,6 +135,61 @@ module.exports = handler({
     // gives the student the attempt back (retake); the row is removed for good
     auth.requireAdmin(req);
     const row = await db.one('DELETE FROM attempts WHERE id = $1 RETURNING id', [body.id]);
+    return { deleted: !!row };
+  },
+  // ---------------------------------------------------------------- student accounts
+  'GET students': async ({ req, q }) => {
+    auth.requireAdmin(req);
+    const term = String(q.get('q') || '').trim().slice(0, 80);
+    const rows = await db.query(
+      `SELECT s.id, s.email, s.full_name, s.group_name, s.student_id, s.status, s.auth_provider, s.email_verified_at, s.created_at, s.last_login_at,
+              (SELECT count(*)::int FROM student_progress p WHERE p.student = s.id AND p.item_key NOT LIKE 'visit:%' AND p.correct) AS solved,
+              (SELECT count(*)::int FROM student_progress p WHERE p.student = s.id AND p.item_key LIKE 'visit:%') AS lessons,
+              (SELECT max(last_at) FROM student_progress p WHERE p.student = s.id) AS last_activity,
+              (SELECT count(*)::int FROM attempts t WHERE t.account_id = s.id) AS attempts
+         FROM students s
+        WHERE $1 = '' OR s.email ILIKE '%' || $1 || '%' OR s.full_name ILIKE '%' || $1 || '%' OR s.group_name ILIKE '%' || $1 || '%' OR s.student_id ILIKE '%' || $1 || '%'
+        ORDER BY s.created_at DESC LIMIT 3000`, [term]);
+    return { students: rows, accounts: students.enabled() };
+  },
+  'GET student': async ({ req, q }) => {
+    auth.requireAdmin(req);
+    const s = await db.one('SELECT * FROM students WHERE id = $1::uuid', [uid(q.get('id'))]);
+    if (!s) throw new HttpError(404, 'Topilmadi');
+    delete s.password_hash;
+    return { student: s, history: await students.history(s) };
+  },
+  'POST student_update': async ({ req, body }) => {
+    auth.requireAdmin(req);
+    const s = await db.one('SELECT * FROM students WHERE id = $1::uuid', [uid(body.id)]);
+    if (!s) throw new HttpError(404, 'Topilmadi');
+    const clean = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+    const name = body.name != null ? clean(body.name, 120) : s.full_name;
+    const group = body.group != null ? clean(body.group, 40) : s.group_name;
+    const sid = body.student_id != null ? clean(body.student_id, 40) : s.student_id;
+    const status = ['active', 'pending', 'disabled'].includes(body.status) ? body.status : s.status;
+    if (!name || !group || !sid) throw new HttpError(400, 'Ism, guruh va ID bo\'sh bo\'lmasin');
+    if (status === 'active' && (await students.sidTaken(sid, s.id))) throw new HttpError(409, 'Bu talaba ID boshqa faol hisobda bor');
+    const row = await db.one('UPDATE students SET full_name = $2, group_name = $3, student_id = $4, status = $5 WHERE id = $1 RETURNING *', [s.id, name, group, sid, status]);
+    if (status !== 'active') await db.query('DELETE FROM student_sessions WHERE student = $1', [s.id]);
+    if (status === 'active') await students.linkAttempts(row);
+    delete row.password_hash;
+    return { student: row };
+  },
+  'POST student_resend': async ({ req, body }) => {
+    auth.requireAdmin(req);
+    const s = await db.one('SELECT * FROM students WHERE id = $1::uuid', [uid(body.id)]);
+    if (!s) throw new HttpError(404, 'Topilmadi');
+    if (s.status === 'pending') await students.sendVerify(req, s);
+    else if (s.status === 'active') await students.sendReset(req, s);
+    else throw new HttpError(409, 'Hisob bloklangan');
+    return { ok: true, sent: s.status === 'pending' ? 'verify' : 'reset' };
+  },
+  'POST student_delete': async ({ req, body }) => {
+    // removes the account with its progress; exam attempts stay (only unlinked)
+    auth.requireAdmin(req);
+    await db.query('UPDATE attempts SET account_id = NULL WHERE account_id = $1::uuid', [uid(body.id)]);
+    const row = await db.one('DELETE FROM students WHERE id = $1::uuid RETURNING id', [body.id]);
     return { deleted: !!row };
   },
 }, { noDb: ['POST login', 'POST logout', 'GET me'] });
