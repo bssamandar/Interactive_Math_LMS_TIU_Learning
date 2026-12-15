@@ -11,7 +11,8 @@ module.exports = handler({
   'GET config': ({ res }) => {
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null }));
+    const S = require('./_lib/students.js');
+    res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null, accounts: S.enabled(), login_required: S.loginRequired(), email_domain: S.domains()[0] }));
   },
   'GET videos': async ({ q, req, res }) => {
     const m = q.get('module');

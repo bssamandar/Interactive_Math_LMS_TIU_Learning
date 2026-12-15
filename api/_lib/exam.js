@@ -141,7 +141,9 @@ module.exports = {
     if (!exam) throw new HttpError(404, 'Bu modul uchun test hali yuklanmagan');
     if (!exam.isOpen) throw new HttpError(403, 'Test hozir yopiq. O\'qituvchi ochganda qayta kiring.');
     if (exam.accessCode && clean(b.access_code, 60) !== exam.accessCode) throw new HttpError(403, 'Kirish kodi noto\'g\'ri');
-    const st = b.student || {};
+    // a logged-in student: name, group and ID come from the account, not from the form
+    const acct = meta.account || null;
+    const st = acct ? { name: acct.full_name, group: acct.group_name, id: acct.student_id } : b.student || {};
     const student = { name: clean(st.name), group: clean(st.group, 40), id: clean(st.id, 60) || null };
     if (!student.name || !student.group || !student.id) throw new HttpError(400, 'Ism-familiya, guruh va talaba ID majburiy');
     const key = studentKey(student);
@@ -152,7 +154,7 @@ module.exports = {
       if (expired(open)) await finalize(await loadExam(open.module_id, open.version_id) || exam, open, 'timeout', null);
       else {
         // same student on another tab/device: continue the running attempt with a fresh token
-        const att = await db.one('UPDATE attempts SET token_hash = $2 WHERE id = $1 RETURNING *', [open.id, sha(token)]);
+        const att = await db.one('UPDATE attempts SET token_hash = $2, account_id = COALESCE(account_id, $3::uuid) WHERE id = $1 RETURNING *', [open.id, sha(token), acct ? acct.id : null]);
         return Object.assign(paper(exam, att, token), { resumed: true });
       }
     }
@@ -171,13 +173,13 @@ module.exports = {
     try {
       const [, rows] = await db.tx([
         { text: 'SELECT pg_advisory_xact_lock(hashtext($1))', params: [exam.id + '|' + key] },
-        { text: `INSERT INTO attempts (module_id, student_key, student_name, student_group, student_id, attempt_no, token_hash, seed, item_order, deadline_at, client_ip, user_agent, version_id)
+        { text: `INSERT INTO attempts (module_id, student_key, student_name, student_group, student_id, attempt_no, token_hash, seed, item_order, deadline_at, client_ip, user_agent, version_id, account_id)
            SELECT $1, $2, $3, $4, $5, (SELECT COALESCE(MAX(attempt_no), 0) + 1 FROM attempts WHERE module_id = $1 AND student_key = $2),
-                  $6, $7, $8, CASE WHEN $9::int > 0 THEN now() + make_interval(mins => $9::int) END, $10, $11, $12::bigint
+                  $6, $7, $8, CASE WHEN $9::int > 0 THEN now() + make_interval(mins => $9::int) END, $10, $11, $12::bigint, $14::uuid
             WHERE NOT EXISTS (SELECT 1 FROM attempts WHERE module_id = $1 AND student_key = $2 AND finished_at IS NULL)
               AND (SELECT count(*) FROM attempts WHERE module_id = $1 AND student_key = $2) < $13::int
            RETURNING *`,
-          params: [exam.id, key, student.name, student.group, student.id, sha(token), seed, JSON.stringify(order), mins, meta.ip, clean(meta.ua, 300), exam.versionId, max] },
+          params: [exam.id, key, student.name, student.group, student.id, sha(token), seed, JSON.stringify(order), mins, meta.ip, clean(meta.ua, 300), exam.versionId, max, acct ? acct.id : null] },
       ]);
       att = rows[0];
     } catch (e) {

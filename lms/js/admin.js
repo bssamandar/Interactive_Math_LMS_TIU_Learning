@@ -55,12 +55,12 @@
   document.getElementById('logout').onclick = async (e) => { e.preventDefault(); await api('logout', {}); login(); };
 
   function draw() {
-    const tabs = h('div', { class: 'tabs' }, [['videos', 'Videolar'], ['exams', 'Testlar'], ['results', 'Natijalar']].map(([k, t]) =>
+    const tabs = h('div', { class: 'tabs' }, [['videos', 'Videolar'], ['exams', 'Testlar'], ['results', 'Natijalar'], ['students', 'Talabalar'], ['qa', 'Sifat hisoboti']].map(([k, t]) =>
       h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; draw(); } }, t)));
     const sel = h('select', { onchange: () => { mod = sel.value; draw(); } }, index.modules.map((m) => h('option', { value: m.id, selected: m.id === mod ? '' : null }, `${m.id} · ${m.week}-hafta: ${m.title}`)));
     const body = h('div');
-    app.replaceChildren(...[h('h1', {}, 'O\'qituvchi paneli'), tabs, tab === 'exams' ? null : h('div', { class: 'row' }, 'Modul: ', sel), body].filter(Boolean));
-    ({ videos: drawVideos, exams: drawExams, results: drawResults })[tab](body).catch((e) => body.replaceChildren(h('div', { class: 'card msg bad' }, e.message)));
+    app.replaceChildren(...[h('h1', {}, 'O\'qituvchi paneli'), tabs, tab === 'exams' || tab === 'students' ? null : h('div', { class: 'row' }, 'Modul: ', sel), body].filter(Boolean));
+    ({ videos: drawVideos, exams: drawExams, results: drawResults, students: drawStudents, qa: drawQA })[tab](body).catch((e) => body.replaceChildren(h('div', { class: 'card msg bad' }, e.message)));
   }
 
   // ------------------------------------------------------------ videos
@@ -218,6 +218,77 @@
           h('td', { class: 'row' },
             a.finished_at ? h('button', { type: 'button', class: 'secondary', onclick: () => report(a) }, 'Hisobot') : h('button', { type: 'button', class: 'secondary', onclick: () => act('attempt_finish', a, 'Urinishni hozir yakunlab, saqlangan javoblarni baholaymi?') }, 'Yakunlash'),
             h('button', { type: 'button', class: 'secondary', onclick: () => act('attempt_delete', a, `${a.student_name} ning ${a.attempt_no}-urinishini butunlay o'chiraymi? Talaba testni qayta topshira oladi.`) }, 'O\'chirish'))))) : h('p', { class: 'muted' }, 'Hali urinish yo\'q.'));
+  }
+
+  // ------------------------------------------------------------ student accounts
+  let stQuery = '';
+  async function drawStudents(box) {
+    const { students, accounts } = await api('students', null, `&q=${encodeURIComponent(stQuery)}`);
+    const search = h('input', { type: 'text', placeholder: 'Qidirish: ism, email, guruh, ID', value: stQuery, style: 'min-width:260px' });
+    search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { stQuery = search.value.trim(); drawStudents(box); } });
+    const ST = { active: 'faol', pending: 'tasdiqlanmagan', disabled: 'bloklangan' };
+    const act = async (name, body, ask) => { if (ask && !confirm(ask)) return; try { const r = await api(name, body); if (r.sent) alert(r.sent === 'verify' ? 'Tasdiqlash xati qayta yuborildi.' : 'Parolni tiklash havolasi yuborildi.'); drawStudents(box); } catch (e) { alert(e.message); } };
+    const csv = () => {
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [['email', 'talaba', 'guruh', 'talaba_id', 'holat', 'royxatdan', 'oxirgi_kirish', 'ochilgan_darslar', 'yechilgan_mashqlar', 'test_urinishlari'].join(',')]
+        .concat(students.map((s) => [s.email, s.full_name, s.group_name, s.student_id, s.status, s.created_at, s.last_login_at, s.lessons, s.solved, s.attempts].map(q).join(',')));
+      const a = h('a', { href: URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })), download: 'talabalar.csv' });
+      document.body.append(a); a.click(); a.remove();
+    };
+    const edit = (s) => {
+      const name = h('input', { type: 'text', value: s.full_name }), group = h('input', { type: 'text', class: 'short', value: s.group_name }), sid = h('input', { type: 'text', class: 'short', value: s.student_id });
+      const save = h('button', { type: 'button' }, 'Saqlash');
+      save.onclick = () => act('student_update', { id: s.id, name: name.value, group: group.value, student_id: sid.value });
+      return h('tr', {}, h('td', { colspan: 9 }, h('div', { class: 'row' }, name, group, sid, save, h('button', { type: 'button', class: 'secondary', onclick: () => drawStudents(box) }, 'Bekor'))));
+    };
+    const detail = async (s, tr) => {
+      const { history } = await api('student', null, `&id=${s.id}`);
+      tr.after(h('tr', {}, h('td', { colspan: 9 },
+        h('b', {}, 'Mavzular: '), history.modules.length ? history.modules.map((m) => `${m.module_id}: ${m.lessons_opened} dars, ${m.exercises_solved}/${m.exercises_tried} mashq`).join(' · ') : 'hali faollik yo\'q',
+        h('div', {}, h('b', {}, 'Testlar: '), history.attempts.length ? history.attempts.map((a) => `${a.module} #${a.attempt}: ${a.finished_at ? `${a.score}/${a.total} (${a.percent}%)` : 'davom etmoqda'}`).join(' · ') : 'yo\'q'))));
+    };
+    const rows = students.map((s) => {
+      const tr = h('tr', { class: s.status === 'disabled' ? 'weak' : '' },
+        h('td', {}, h('a', { href: 'javascript:void 0', onclick: () => detail(s, tr) }, s.full_name), h('div', { class: 'small muted' }, s.email)),
+        h('td', {}, s.group_name), h('td', {}, s.student_id), h('td', {}, ST[s.status] || s.status),
+        h('td', { class: 'small' }, fmt(s.created_at)), h('td', { class: 'small' }, fmt(s.last_login_at)),
+        h('td', {}, `${s.lessons} dars · ${s.solved} mashq`), h('td', {}, s.attempts),
+        h('td', { class: 'row' },
+          h('button', { type: 'button', class: 'secondary', onclick: () => tr.replaceWith(edit(s)) }, 'Tahrirlash'),
+          s.status === 'pending' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'active' }, `${s.email} hisobini email tasdig'isiz faollashtiraymi?`) }, 'Faollashtirish') : null,
+          s.status !== 'disabled' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_resend', { id: s.id }) }, s.status === 'pending' ? 'Xatni qayta yuborish' : 'Parol tiklash xati') : null,
+          s.status === 'disabled' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'active' }) }, 'Blokdan chiqarish')
+            : h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'disabled' }, `${s.full_name} hisobini bloklaymi? U tizimga kira olmaydi.`) }, 'Bloklash'),
+          h('button', { type: 'button', class: 'secondary', onclick: () => act('student_delete', { id: s.id }, `${s.email} hisobini va uning dars/mashq tarixini butunlay o'chiraymi? Test natijalari saqlanib qoladi.`) }, 'O\'chirish')));
+      return tr;
+    });
+    const counts = students.reduce((a, s) => ((a[s.status] = (a[s.status] || 0) + 1), a), {});
+    box.replaceChildren(...[
+      accounts ? null : h('div', { class: 'note' }, 'Talaba hisoblari hozir o\'chiq: email yuborish sozlanmagan (docs/STUDENT_ACCOUNTS.md). Sozlanmaguncha test eski usulda (ism, guruh, ID) boshlanadi.'),
+      h('div', { class: 'row' }, search, h('button', { type: 'button', class: 'secondary', onclick: () => { stQuery = search.value.trim(); drawStudents(box); } }, 'Qidirish'),
+        h('button', { type: 'button', class: 'secondary', onclick: csv }, 'CSV'),
+        h('span', { class: 'muted small' }, `Jami ${students.length}: faol ${counts.active || 0}, tasdiqlanmagan ${counts.pending || 0}, bloklangan ${counts.disabled || 0}`)),
+      students.length ? h('table', { class: 'tbl' }, h('tr', {}, ['Talaba', 'Guruh', 'ID', 'Holat', 'Ro\'yxatdan', 'Oxirgi kirish', 'Faollik', 'Test', ''].map((x) => h('th', {}, x))), rows)
+        : h('p', { class: 'muted' }, 'Hali ro\'yxatdan o\'tgan talaba yo\'q.')].filter(Boolean));
+  }
+
+  // ------------------------------------------------------------ QA + math findings (moved here from the student pages)
+  async function drawQA(box) {
+    const d = `${CONTENT}/${mod}`;
+    const [qa, me] = await Promise.all([getJSON(`${d}/qa_report.json`), getJSON(`${d}/math_errors_report.json`).catch(() => ({ findings: [] }))]);
+    const str = (x) => (typeof x === 'string' ? x : JSON.stringify(x));
+    const list = (arr, f = str) => ((arr || []).length ? h('ul', {}, arr.map((x) => h('li', {}, f(x)))) : h('p', { class: 'muted' }, 'yo\'q'));
+    box.replaceChildren(
+      h('p', { class: 'muted' }, 'Kontent sifati bo\'yicha avtomatik tekshiruvlar va ma\'ruzadagi matematik/notatsion topilmalar. Bu sahifa faqat o\'qituvchi va ekspertlar uchun; talabalar ko\'rmaydi.'),
+      h('div', { class: 'card' }, h('b', {}, 'Xulosa: '), h('span', { class: 'mono small' }, JSON.stringify(qa.summary || {}))),
+      h('h3', {}, `Xatolar (${(qa.errors || []).length})`), list(qa.errors),
+      h('h3', {}, `Ogohlantirishlar (${(qa.warnings || []).length})`), list(qa.warnings),
+      h('h3', {}, 'Yetishmayotgan kontent'), list(qa.missing_content, (x) => (typeof x === 'string' ? x : `${x.what}: ${x.impact || ''}`)),
+      h('h3', {}, `Matematik va notatsion topilmalar (${(me.findings || []).length})`),
+      h('table', { class: 'tbl' }, h('tr', {}, ['ID', 'Turi', 'Joyi', 'Tavsif'].map((x) => h('th', {}, x))),
+        (me.findings || []).map((f) => h('tr', {}, h('td', {}, f.id), h('td', {}, f.category || f.severity || ''), h('td', {}, f.location ? Object.values(f.location).flat().join(', ') : ''), h('td', {}, f.finding || '')))),
+      h('h3', {}, 'Avtomatik tekshiruvlar'),
+      h('table', { class: 'tbl' }, (qa.checks || []).map((c) => h('tr', { class: c.status === 'pass' ? '' : 'weak' }, h('td', {}, c.status === 'pass' ? '✓' : '✗'), h('td', {}, c.check), h('td', {}, c.detail || '')))));
   }
 
   boot();
