@@ -11,7 +11,7 @@
     "build:vendor": "esbuild tools/db/blob_client_entry.js --bundle --minify --platform=browser --format=iife --global-name=VercelBlobClient --outfile=lms/vendor/vercel-blob/client.js",
     "build:web": "node tools/build_web.js",
     "test:js": "node tools/build_web.js --check && node tests/js_grading_runner.js content/modules/M*/exercises.json && node tests/api_smoke.js",
-    "test:db": "node tests/exam_regression.js && node tests/student_regression.js && node tests/browser_exam.js"
+    "test:db": "node tests/exam_regression.js && node tests/student_regression.js && node tests/browser_exam.js && node tests/browser_mobile.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

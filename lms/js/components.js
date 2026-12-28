@@ -19,8 +19,10 @@
   const OPS_KEYS = ['¬', '∧', '∨', '⊕', '→', '↔', '(', ')'];
   const PRED_KEYS = ['∀', '∃', '∃!', '¬', '∧', '∨', '→', '↔', '(', ')', ',', '=', '≠', '<', '>', '≤', '≥', '²'];
 
+  // phone keyboards capitalise, correct and complete words: all three break formulas
+  const NO_FIX = { spellcheck: 'false', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off' };
   function formulaInput(value, onInput, dialect = 'logic') {
-    const inp = h('input', { class: 'formula', value, spellcheck: 'false', autocomplete: 'off' });
+    const inp = h('input', Object.assign({ class: 'formula', value }, NO_FIX));
     inp.addEventListener('input', () => onInput(inp.value));
     const keys = dialect === 'predicate'
       ? PRED_KEYS.map((k) => h('button', { type: 'button', class: 'key', onclick: () => { insertAt(inp, k); onInput(inp.value); } }, k))
@@ -700,7 +702,7 @@
     'equivalence-chain': equivalenceChain, 'bool-function': boolFunction,
     'queens-board': queensBoard, 'growth-explorer': growthExplorer, 'bool-cube': boolCube, 'binary-adder': binaryAdder, 'karnaugh-map': karnaughMap, 'quine-mccluskey': quineMcCluskey,
   };
-  root.Components = { REGISTRY, h, formulaInput, tvCell, circuitDiagram, circuitEval,
+  root.Components = { REGISTRY, h, formulaInput, insertAt, NO_FIX, tvCell, circuitDiagram, circuitEval,
     mount(el, comp) {
       const fn = REGISTRY[comp.type];
       if (!fn) { el.append(h('div', { class: 'msg err' }, `Noma‘lum komponent: ${comp.type}`)); return; }

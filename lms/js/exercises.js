@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
   const L = root.Logic;
-  const { h, formulaInput } = root.Components;
+  const { h, formulaInput, insertAt, NO_FIX } = root.Components;
 
   const shuffle = (arr, seed) => {
     const a = arr.slice(); let s = seed || 7;
@@ -24,9 +24,11 @@
   // feedback; checking itself is Grading.grade (lms/js/grading.js), the same code
   // the server uses to grade the thematic control.
   const B = {};
-  const textBox = (attrs, hint) => {
-    const inp = h('input', Object.assign({ type: 'text', spellcheck: 'false' }, attrs));
-    return { el: hint ? h('div', {}, inp, h('div', { class: 'hint' }, hint)) : h('div', {}, inp), value: () => inp.value, set: (v) => { inp.value = v == null ? '' : String(v); } };
+  const textBox = (attrs, hint, keys) => {
+    const inp = h('input', Object.assign({ type: 'text' }, NO_FIX, attrs));
+    // signs that are missing or hard to find on a phone keyboard (shown on touch screens only)
+    const row = keys ? h('div', { class: 'keys touch-keys' }, keys.map((k) => h('button', { type: 'button', class: 'key', 'aria-label': k === '−' ? 'minus' : k, onclick: () => insertAt(inp, k) }, k))) : null;
+    return { el: h('div', {}, inp, row, hint ? h('div', { class: 'hint' }, hint) : null), value: () => inp.value, set: (v) => { inp.value = v == null ? '' : String(v); } };
   };
 
   B.mcq = B.multi = function (ex) {
@@ -54,21 +56,22 @@
     };
   };
 
-  B.numeric = () => textBox({ inputmode: 'decimal', class: 'short' });
-  B.set_input = () => textBox({ class: 'formula', placeholder: '{1, 2, 3}' }, 'To‘plamni figurali qavsda yozing: {1, 2, 3}, bo‘sh to‘plam — ∅ yoki {}, juftlik — (1, a).');
+  // the iPhone decimal keyboard has no minus sign: it is offered as a button
+  B.numeric = () => textBox({ inputmode: 'decimal', class: 'short' }, null, ['−']);
+  B.set_input = () => textBox({ class: 'formula', placeholder: '{1, 2, 3}' }, 'To‘plamni figurali qavsda yozing: {1, 2, 3}, bo‘sh to‘plam — ∅ yoki {}, juftlik — (1, a).', ['{', '}', ',', '(', ')', '∅']);
   B.control_code = () => textBox({ class: 'short' });
   B.bitwise = function (ex) {
-    const inp = h('input', { type: 'text', class: 'mono', placeholder: ex.x.replace(/[01]/g, '_') });
+    const inp = h('input', { type: 'text', ...NO_FIX, inputmode: 'numeric', class: 'mono', placeholder: ex.x.replace(/[01]/g, '_') });
     return { el: h('div', {}, h('pre', { class: 'bits' }, `  ${ex.x}\n${ex.op.padEnd(2)}${ex.y}`), inp), value: () => inp.value, set: (v) => { inp.value = v == null ? '' : String(v); } };
   };
   B.base_input = (ex) => textBox({ class: 'mono', placeholder: `(…)${subscript(ex.key.base)}` }, ex.key.base === 16 ? 'Raqamlar: 0–9, A–F. Bo‘sh joy qo‘yish mumkin.' : `Faqat 0 … ${ex.key.base - 1} raqamlari. Bo‘sh joy qo‘yish mumkin.`);
   function subscript(n) { return String(n).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[+c]); }
   B.list_input = () => textBox({ class: 'mono', placeholder: '1, 2, 3' }, 'Sonlarni tartib bilan vergul bilan ajratib yozing.');
-  B.tree_input = () => textBox({ class: 'mono', placeholder: '((. .) .)' }, '„.” — bitta uch, (T₁ T₂) — ildiz va ikki qism-daraxt. Masalan: (. .) — 3 ta uch.');
+  B.tree_input = () => textBox({ class: 'mono', placeholder: '((. .) .)' }, '„.” — bitta uch, (T₁ T₂) — ildiz va ikki qism-daraxt. Masalan: (. .) — 3 ta uch.', ['(', ')', '.']);
   B.wff_input = (ex) => textBox({ class: 'formula', placeholder: ex.key.kind === 'arith' ? '((x + 3) * y)' : '((p ∧ q) → r)' }, ex.key.kind === 'arith'
     ? 'Har bir amalni qavsga oling: (F + G). Amallar: + - * / ^ (↑).'
-    : 'Har bir amalni qavsga oling: (¬E), (E ∧ F). Klaviaturada: ~ yoki ! (¬), & (∧), | (∨), -> (→), <-> (↔).');
-  B.factor_input = () => textBox({ class: 'mono', placeholder: '2^3·5·7' }, 'Ko‘paytuvchilarni · yoki * bilan ajrating, darajani ^ bilan yozing: 2^3·5·7.');
+    : 'Har bir amalni qavsga oling: (¬E), (E ∧ F). Klaviaturada: ~ yoki ! (¬), & (∧), | (∨), -> (→), <-> (↔).', ex.key.kind === 'arith' ? ['(', ')', '+', '-', '*', '/', '^'] : ['¬', '∧', '∨', '→', '↔', '(', ')']);
+  B.factor_input = () => textBox({ class: 'mono', placeholder: '2^3·5·7' }, 'Ko‘paytuvchilarni · yoki * bilan ajrating, darajani ^ bilan yozing: 2^3·5·7.', ['^', '·']);
 
   B.formula_input = B.parenthesize = function (ex, ctx) {
     let val = '';
