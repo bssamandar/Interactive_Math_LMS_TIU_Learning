@@ -6,14 +6,16 @@
  *   - split-screen (window shrink), second monitor and second-tab detection
  *   - optional webcam with in-browser face detection (vendored face-api.js, TinyFaceDetector):
  *     no face, several faces, camera covered/turned off; small snapshots only at those moments
+ *   - a phone visible in the camera frame, and looking down / aside for long: MediaPipe models in
+ *     a Web Worker (proctor-worker.js, vendored in vendor/mediapipe), also only on this device
  *   - optional microphone voice-activity detection (Web Audio, nothing is recorded)
  *   - the attempt survives a page reload: the clock keeps running and the reload is logged
  *   - every event is chained with SHA-256 (hash of previous hash + event), so an edited report
  *     fails verification on the teacher page
  *   - optional live sink: if window.LMS_PROCTOR_ENDPOINT is set, each event is POSTed there
  *
- * Honest limits: a browser cannot see a phone on the desk, a second computer or a person
- * whispering outside the microphone range. The system deters and flags; the teacher decides.
+ * Honest limits: the camera sees only what is in its frame: a phone below the desk or behind the
+ * laptop, a second computer or a person whispering outside the microphone range stay unseen. The system deters and flags; the teacher decides.
  *
  * API:
  *   Proctor.defaults                     default configuration
@@ -36,6 +38,12 @@
     shuffle_questions: true,
     face_check_interval_s: 2,
     no_face_grace_s: 5,           // continuous seconds without a face before it is logged
+    detect_phone: true,           // a phone visible in the camera frame
+    detect_gaze: true,            // looking down / aside for long (recorded, not a serious violation)
+    look_down_s: 12,              // continuous seconds; looking at one's own notes is normal, so this is only a record
+    look_aside_s: 8,
+    phone_snapshots: 10,          // own snapshot budgets, on top of max_snapshots
+    look_snapshots: 6,
     voice_threshold: 0.06,        // RMS level treated as speech
     voice_min_s: 2,               // sustained speech before it is logged
     max_snapshots: 25,
@@ -74,6 +82,13 @@
     no_face: [3, 'Kadrda yuz yo\'q'],
     face_back: [0, 'Yuz kadrga qaytdi'],
     multi_face: [4, 'Kadrda bir nechta yuz'],
+    phone: [6, 'Kadrda telefon ko\'rindi'],
+    phone_gone: [0, 'Telefon kadrdan chiqdi'],
+    look_down: [0, 'Uzoq pastga qaradi'],
+    look_aside: [1, 'Uzoq chetga qaradi'],
+    look_back: [0, 'Yana ekranga qaradi'],
+    detector_ready: [0, 'Telefon va nigoh nazorati ishga tushdi'],
+    detector_off: [0, 'Telefon va nigoh nazorati ishlamadi (qurilma yoki internet)'],
     mic_denied: [3, 'Mikrofonga ruxsat berilmadi'],
     voice: [2, 'Ovoz / gapirish aniqlandi'],
     answer_saved: [0, 'Javob saqlandi'],
@@ -175,8 +190,10 @@
   }
 
   function risk(events) {
-    let score = 0;
-    for (const e of events) score += (EVENTS[e.type] || [0])[0];
+    // looking aside is weak evidence: however often it happens, it adds at most 3 points
+    let score = 0, aside = 0;
+    for (const e of events) { const w = (EVENTS[e.type] || [0])[0]; if (e.type === 'look_aside') aside += w; else score += w; }
+    score += Math.min(aside, 3);
     const level = score < 6 ? 'past' : score < 16 ? 'o\'rta' : 'yuqori';
     return { score, level };
   }
@@ -199,12 +216,85 @@
     return faceReady;
   }
 
+  // ------------------------------------------------------------ phone and gaze (pure logic, tested in node)
+  // A phone counts when it is seen in 2 of the last 3 checks, or once very clearly. It is
+  // reported once per appearance and not again within a minute, so a flickering detection
+  // cannot use up the student's violation limit.
+  function phoneTracker() {
+    const SEEN = 0.35, CLEAR = 0.6, QUIET_MS = 60000;
+    let last = [], since = null, misses = 0, reportedAt = -Infinity;
+    return (score, now) => {
+      last = last.concat(score >= SEEN).slice(-3);
+      if (since !== null) {
+        misses = score >= SEEN ? 0 : misses + 1;
+        if (misses < 3) return null;
+        const seen = Math.round((now - since) / 1000);
+        since = null; last = [];
+        return { type: 'phone_gone', visible_s: seen };
+      }
+      if (!(score >= CLEAR || last.filter(Boolean).length >= 2) || score < SEEN || now - reportedAt < QUIET_MS) return null;
+      since = now; reportedAt = now; misses = 0;
+      return { type: 'phone' };
+    };
+  }
+
+  // Direction of look = head angle plus eye angle, relative to how this student normally sits
+  // (median of the first poses), because the camera may stand below, above or beside the screen.
+  // pose = null means no face was found: with the head bent low the face is often lost, so
+  // "down" continues through it; otherwise a missing face is the no_face event's business.
+  function gazeTracker(cfg) {
+    const SIDE = 30, DOWN = 22, CALIBRATE = 8, LOST_MS = 20000;
+    const first = [];
+    let base = null, dir = null, since = null, reported = false, ok = 0, lostAt = null;
+    const median = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+    const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const close = (now) => {
+      const r = reported ? { type: 'look_back', from: dir, away_s: Math.round((now - since) / 1000) } : null;
+      dir = null; since = null; reported = false; ok = 0;
+      return r;
+    };
+    const step = (pose, now) => {
+      let d = null;
+      if (!pose) {
+        lostAt = lostAt === null ? now : lostAt;
+        if (dir !== 'down' || now - lostAt > LOST_MS) return dir ? close(lostAt) : null;
+        d = 'down';
+      } else {
+        lostAt = null;
+        const x = pose.yaw + 35 * pose.eye_side, y = pose.pitch - 20 * pose.eye_down;
+        if (!base) {
+          first.push([x, y]);
+          if (first.length < CALIBRATE) return null;
+          base = [clamp(median(first.map((p) => p[0])), -20, 20), clamp(median(first.map((p) => p[1])), -25, 15)];
+        }
+        if (y - base[1] < -DOWN) d = 'down'; else if (Math.abs(x - base[0]) > SIDE) d = 'aside';
+      }
+      if (!d) { ok++; return dir && ok >= 2 ? close(now) : null; } // one glance at the screen does not end it
+      ok = 0;
+      if (!dir) { dir = d; since = now; }
+      else if (d !== dir && !reported) dir = d; // still one look away; the report names the latest direction
+      if (!reported && now - since >= (dir === 'down' ? cfg.look_down_s : cfg.look_aside_s) * 1000) { reported = true; return { type: 'look_' + dir, looked_s: Math.round((now - since) / 1000) }; }
+      return null;
+    };
+    return { step, end: (now) => (dir ? close(now) : null), isDown: () => dir === 'down' };
+  }
+
+  const VISION_FILES = ['vision_bundle.js', 'vision_wasm_internal.js', 'vision_wasm_internal.wasm', 'model/efficientdet_lite0_int8.tflite', 'model/face_landmarker.task'];
+  const vendorBase = () => (root.LMS_VENDOR_BASE || 'vendor').replace(/\/$/, '');
+  // called on the rules page: the models (about 12 MB) are in the browser cache when the test starts
+  let preloaded = false;
+  function preload(cfg) {
+    if (preloaded || !cfg || cfg.webcam === 'off' || !(cfg.detect_phone || cfg.detect_gaze)) return;
+    preloaded = true;
+    VISION_FILES.forEach((f) => fetch(`${vendorBase()}/mediapipe/${f}`, { priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => { preloaded = false; }));
+  }
+
   // ------------------------------------------------------------ session
   const STORE = 'tiu-proctor-active-v1';
 
   async function start(opts) {
     const cfg = Object.assign({}, defaults, opts.config || {});
-    const vendor = (root.LMS_VENDOR_BASE || 'vendor').replace(/\/$/, '') + '/face-api';
+    const vendor = vendorBase() + '/face-api';
     const resume = opts.resume || null;
     const S = resume || {
       id: Math.random().toString(36).slice(2) + Date.now().toString(36),
@@ -239,7 +329,7 @@
       if (stopped) return Promise.resolve();
       const e = { i: S.events.length, t: Math.round((Date.now() - S.t0) / 1000), at: new Date().toISOString(), type };
       if (data) e.data = data;
-      if (withSnap) { const sn = snapshot(); if (sn) e.snapshot = sn; }
+      if (withSnap) { const sn = typeof withSnap === 'string' ? withSnap : snapshot(); if (sn) e.snapshot = sn; }
       S.events.push(e);
       queue = queue.then(async () => { if (V >= 2 && e.snapshot) e.snap_h = await sha256(e.snapshot); e.h = await sha256(head + canon(e, V)); head = e.h; persist(); });
       if (endpoint) { try { navigator.sendBeacon(endpoint, JSON.stringify({ session: S.id, module: S.module, student: S.student, event: { i: e.i, t: e.t, at: e.at, type, data: e.data || null } })); } catch (x) { /* optional sink */ } }
@@ -313,7 +403,7 @@
     async function startCamera() {
       if (cfg.webcam === 'off') return { ok: true };
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
       } catch (e) {
         log('camera_denied', { error: e.name });
         return { ok: cfg.webcam !== 'required', error: e.name };
@@ -326,6 +416,7 @@
       let fa = null;
       try { fa = await loadFaceApi(vendor); } catch (e) { log('camera_off', { detector: 'yuklanmadi' }); }
       let noFaceSince = null, noFaceLogged = false, multiLogged = false, darkLogged = false;
+      const vision = startVision();
       const opt = fa ? new fa.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 }) : null;
       const lum = document.createElement('canvas'); lum.width = 32; lum.height = 24;
       const tick = async () => {
@@ -338,9 +429,12 @@
         if (!opt) return;
         let n = 0;
         try { n = (await fa.detectAllFaces(video, opt)).length; } catch (e) { return; }
+        // a face bent over paper is often missed by the small detector but found by the landmark model
+        if (n === 0 && vision.seesFace()) n = 1;
+        const grace = vision.isDown() ? Math.max(cfg.no_face_grace_s, 20) : cfg.no_face_grace_s;
         if (n === 0) {
           noFaceSince = noFaceSince || Date.now();
-          if (!noFaceLogged && Date.now() - noFaceSince >= cfg.no_face_grace_s * 1000) { noFaceLogged = true; log('no_face', null, true); }
+          if (!noFaceLogged && Date.now() - noFaceSince >= grace * 1000) { noFaceLogged = true; log('no_face', null, true); }
         } else {
           if (noFaceLogged) log('face_back', { absent_s: Math.round((Date.now() - noFaceSince) / 1000) });
           noFaceSince = null; noFaceLogged = false;
@@ -352,6 +446,65 @@
       faceTimer = setInterval(tick, cfg.face_check_interval_s * 1000);
       return { ok: true, video };
     }
+
+    // ---------------- phone and gaze, in a worker; the test goes on without them if they cannot run
+    let visTimer = null, worker = null, gaze = null;
+    function startVision() {
+      let faceAt = -Infinity;
+      const api = { seesFace: () => performance.now() - faceAt < 3000, isDown: () => !!(gaze && gaze.isDown()) };
+      if (!cfg.detect_phone && !cfg.detect_gaze) return api;
+      const off = (why) => { if (!worker) return; clearInterval(visTimer); worker.terminate(); worker = null; endLook(); log('detector_off', { error: String(why).slice(0, 120) }); };
+      const seen = phoneTracker();
+      gaze = cfg.detect_gaze ? gazeTracker(cfg) : null;
+      const shot = document.createElement('canvas'); // the very frame being checked, for the snapshot
+      let ready = false, busyAt = null, n = 0, slow = 1;
+      const picture = (kind, box) => {
+        const used = kind + '_snaps';
+        if ((S[used] || 0) >= cfg[kind + '_snapshots']) return false;
+        S[used] = (S[used] || 0) + 1;
+        if (box) { const g = shot.getContext('2d'); g.strokeStyle = '#ff2d20'; g.lineWidth = 2; g.strokeRect(box[0] * shot.width, box[1] * shot.height, box[2] * shot.width, box[3] * shot.height); }
+        return shot.toDataURL('image/jpeg', 0.7);
+      };
+      const onResult = (r) => {
+        const now = performance.now();
+        slow = r.ms > 800 ? 3 : r.ms > 400 ? 2 : 1; // weak phone: check less often
+        if (r.faces) faceAt = now;
+        if (r.phone) {
+          const ev = seen(r.phone.score, now);
+          if (ev && ev.type === 'phone') log('phone', { score: r.phone.score }, picture('phone', r.phone.box));
+          else if (ev) log(ev.type, { visible_s: ev.visible_s });
+        }
+        if (gaze) {
+          const ev = gaze.step(r.pose, now);
+          if (ev && ev.type === 'look_back') log('look_back', { from: ev.from, away_s: ev.away_s });
+          else if (ev) log(ev.type, { looked_s: ev.looked_s }, picture('look'));
+        }
+      };
+      try { worker = new Worker(root.LMS_PROCTOR_WORKER || 'js/proctor-worker.js'); } catch (e) { log('detector_off', { error: e.name }); return api; }
+      worker.onerror = (e) => { e.preventDefault(); off(e.message || 'worker'); };
+      worker.onmessage = (m) => {
+        if (stopped || !worker) return;
+        if (m.data.error) return off(m.data.error);
+        if (m.data.ready) { ready = true; log('detector_ready'); return; }
+        busyAt = null; onResult(m.data.result);
+      };
+      worker.postMessage({ init: true });
+      visTimer = setInterval(async () => {
+        if (stopped || !ready || !worker || document.hidden || !video.videoWidth) return;
+        if (busyAt !== null) { if (performance.now() - busyAt > 60000) off('javob yo\'q'); return; }
+        if (n++ % slow) return;
+        busyAt = performance.now();
+        try {
+          shot.width = 320; shot.height = Math.round((320 * video.videoHeight) / video.videoWidth);
+          shot.getContext('2d').drawImage(video, 0, 0, shot.width, shot.height);
+          const frame = await createImageBitmap(video);
+          if (worker) worker.postMessage({ frame, face: true, phone: !!cfg.detect_phone }, [frame]); else frame.close();
+        } catch (e) { busyAt = null; }
+      }, cfg.face_check_interval_s * 1000);
+      return api;
+    }
+    // the length of a look away that is still going on when the test ends is recorded too
+    function endLook() { const ev = gaze && gaze.end(performance.now()); if (ev) log('look_back', { from: ev.from, away_s: ev.away_s, ended: true }); }
 
     // ---------------- microphone (level only, nothing recorded)
     let micTimer = null, micStream = null;
@@ -379,8 +532,9 @@
     function stop() {
       stopped = true;
       listeners.forEach(([t, ev, fn, o]) => t.removeEventListener(ev, fn, o));
-      clearInterval(geom); clearInterval(faceTimer); clearInterval(micTimer); clearTimeout(awayTimer);
+      clearInterval(geom); clearInterval(faceTimer); clearInterval(visTimer); clearInterval(micTimer); clearTimeout(awayTimer);
       if (bc) bc.close();
+      if (worker) { worker.terminate(); worker = null; }
       [stream, micStream].forEach((st) => st && st.getTracks().forEach((t) => t.stop()));
       if (audioCtx) audioCtx.close().catch(() => {});
       if (video) video.remove();
@@ -388,6 +542,7 @@
     }
 
     async function finish(reason, result) {
+      if (!stopped) endLook();
       if (!stopped && !autoDone) await log(reason === 'submit' ? 'submit' : 'auto_submit', { reason });
       await queue;
       stop();
@@ -440,5 +595,15 @@
     return r;
   }
 
-  root.Proctor = { defaults, EVENTS, config, start, verify, risk, label, pending, sha256, canonJSON, fitReport };
+  // "looked away" totals for the teacher: {look_down: {n, s}, look_aside: {n, s}}
+  function lookTotals(events) {
+    const out = { look_down: { n: 0, s: 0 }, look_aside: { n: 0, s: 0 } };
+    for (const e of events) {
+      if (out[e.type]) out[e.type].n++;
+      else if (e.type === 'look_back' && e.data && out['look_' + e.data.from]) out['look_' + e.data.from].s += e.data.away_s || 0;
+    }
+    return out;
+  }
+
+  root.Proctor = { defaults, EVENTS, config, start, preload, phoneTracker, gazeTracker, lookTotals, verify, risk, label, pending, sha256, canonJSON, fitReport };
 })(window);

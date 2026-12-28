@@ -97,6 +97,8 @@ const card = (page, n) => page.locator('.card.ex').nth(n);
       const page = await ctx.newPage();
       await startExam(page, 'B1');
       const shown = await page.textContent('.timer');
+      const mark = await page.$eval('.proctor-mark', (m) => ({ bg: decodeURIComponent(m.style.backgroundImage), pe: getComputedStyle(m).pointerEvents, h: m.offsetHeight, sheet: m.parentElement.offsetHeight }));
+      ok(/Brauzer Sinov/.test(mark.bg) && /ID B1/.test(mark.bg) && mark.pe === 'none' && mark.h === mark.sheet, 'the name and ID cover all questions and do not catch clicks');
       const row = await db.one("SELECT extract(epoch FROM deadline_at - now())::int AS left FROM attempts WHERE student_id = 'B1' AND finished_at IS NULL");
       const [mm, ss] = shown.replace(/[^\d:]/g, '').split(':').map(Number);
       ok(Math.abs(mm * 60 + ss - row.left) <= 2, `timer ${shown} matches the server's remaining ${row.left}s`);
@@ -158,6 +160,40 @@ const card = (page, n) => page.locator('.card.ex').nth(n);
       ok(done.finished_at && done.rep && Number(done.score) === 1, `report delivered after reload (score ${done.score})`);
       const left = await page.evaluate(() => [localStorage.getItem('tiu-exam-unsent-M01'), localStorage.getItem('tiu-proctor-reports-v1')]);
       ok(!left[0] && !(left[1] && left[1].includes('"graded_by":"server"')), 'nothing of the server-graded report is left in the browser');
+      await ctx.close();
+    }
+
+    // ------------------------------------------------------------ phone and gaze: worker -> events -> report
+    // (the models themselves are replaced by a scripted worker; the decisions are in proctor_vision_test.js)
+    {
+      const ctx = await browser.newContext({ permissions: ['camera'] });
+      const page = await ctx.newPage();
+      let script = '';
+      await page.route('**/proctor-worker.js', (r) => r.fulfill({ contentType: 'text/javascript', body: script }));
+      const run = async (body) => {
+        script = body;
+        await page.goto(`${BASE}/lms/`);
+        await page.reload();
+        await page.waitForFunction(() => window.Proctor);
+        return page.evaluate(async () => {
+          localStorage.clear();
+          const box = document.createElement('div'); document.body.append(box);
+          const cfg = Proctor.config({ proctoring: { fullscreen: false, webcam: 'optional', face_check_interval_s: 0.2, look_down_s: 1 } });
+          const s = await Proctor.start({ module: 'M01', attempt: 1, student: { name: 'A', group: 'G', id: 'X' }, config: cfg, mediaBox: box });
+          await new Promise((r) => setTimeout(r, 7000));
+          const v = s.violations();
+          const rep = await s.finish('submit', {});
+          return { rep, v, ok: (await Proctor.verify(rep)).ok };
+        });
+      };
+      const { rep, v, ok: valid } = await run(`let n = 0; onmessage = (e) => { if (e.data.init) return postMessage({ ready: true }); e.data.frame.close(); n++;
+        postMessage({ result: { ms: 5, faces: 1, phone: { score: n >= 3 && n <= 5 ? 0.7 : 0, box: [0.4, 0.4, 0.2, 0.3] }, pose: { yaw: 0, pitch: n > 10 ? -40 : 0, eye_down: 0, eye_side: 0 } } }); };`);
+      const of = (t) => rep.events.filter((e) => e.type === t);
+      ok(of('phone').length === 1 && /^data:image\/jpeg/.test(of('phone')[0].snapshot || ''), 'phone in the frame: one event with a picture');
+      ok(of('look_down').length === 1 && of('look_down')[0].snapshot && of('look_back').length === 1 && of('look_back')[0].data.ended, 'long look down: recorded with a picture, and closed when the test ends');
+      ok(v === rep.events.filter((e) => ['phone', 'no_face', 'camera_dark', 'multi_face'].includes(e.type)).length && valid, 'only the phone counts as a violation; the report verifies');
+      const bad = await run('throw new Error("boom")');
+      ok(bad.rep.events.filter((e) => e.type === 'detector_off').length === 1 && bad.ok, 'worker that cannot start: the test goes on, "detector_off" is recorded');
       await ctx.close();
     }
 
