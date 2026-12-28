@@ -25,6 +25,14 @@ Og'irligi 2 va undan yuqori bo'lganlar **jiddiy qoidabuzarlik** hisoblanadi: tal
 
 Qo'shimcha: savollar tartibi va variantlar har urinishda aralashtiriladi; test paytida to'g'ri/noto'g'ri ko'rsatilmaydi (faqat “Javob saqlandi”); urinishlar soni va vaqt chegarasi qo'llanadi.
 
+## Telefon va planshetda
+
+- **iPhone** brauzerlari sahifani to'liq ekranga chiqara olmaydi. Bunday qurilmada savollar oddiy oynada ko'rinadi, hisobotga `fullscreen_unsupported` (og'irligi 0) yoziladi; qolgan nazorat ishlaydi. iPhone'da talabani to'liq ekranda ushlab turib bo'lmaydi, shuning uchun u yerda ilova almashtirish qaydi asosiy signal. To'liq ekranni taklif qilib, ikki marta rad etgan ilova ichidagi brauzerlarda ham shunday.
+- **Android** (Chrome): to'liq ekran kompyuterdagi kabi majburiy.
+- Ilova almashtirilganda telefon kamerani o'zi to'xtatadi: bu bitta voqea (`tab_hidden`) sifatida yoziladi, qaytganda kamera qayta yoqiladi. Fonda taymerlar to'xtagani uchun `away_autosubmit_s` qaytgan paytda ham tekshiriladi, qolgan vaqt esa serverdan qayta olinadi.
+- Test davomida ekran o'chib qolmasligi so'raladi (Screen Wake Lock). Telefonni burish, ekran klaviaturasi va uzoq bosish qoidabuzarlik emas; ekranni ikkiga bo'lish esa qoidabuzarlik.
+- Havola Telegram kabi ilova ichida ochilib, kamera ishlamasa, talabaga Chrome yoki Safari'da ochish aytiladi.
+
 ## Maxfiylik
 
 - Video hech qayerga yuborilmaydi va yozilmaydi. Faqat boshida bitta boshlang'ich surat va qoidabuzarlik paytida 160 px kichik surat (ko'pi bilan 25 ta) hisobotga qo'shiladi.
