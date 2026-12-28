@@ -60,6 +60,7 @@
     reference_photo: [0, 'Boshlang\'ich surat olindi'],
     fullscreen_enter: [0, 'To\'liq ekran yoqildi'],
     fullscreen_exit: [3, 'To\'liq ekrandan chiqildi'],
+    fullscreen_unsupported: [0, 'Qurilma to\'liq ekranni qo\'llamaydi (masalan, iPhone)'],
     tab_hidden: [3, 'Boshqa tab/ilovaga o\'tildi'],
     tab_visible: [0, 'Test oynasiga qaytildi'],
     focus_lost: [2, 'Test oynasi fokusni yo\'qotdi (boshqa oyna)'],
@@ -97,6 +98,18 @@
     submit: [0, 'Test topshirildi'],
   };
   const SERIOUS = 2;
+  // browser bars and the notch take a part of a phone's height; half a screen is still well below this
+  const MOBILE_RATIO = 0.65;
+
+  // Phones and tablets (iPadOS reports itself as a Mac with a touch screen).
+  const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // iPhone browsers have no full screen for a page (only for a video), and many in-app browsers
+  // switch it off. There the exam runs without it; everything else is still watched.
+  function fullscreenSupported() {
+    const el = document.documentElement;
+    const flag = document.fullscreenEnabled !== undefined ? document.fullscreenEnabled : document.webkitFullscreenEnabled;
+    return !!(el.requestFullscreen || el.webkitRequestFullscreen) && flag !== false;
+  }
 
   const config = (settings) => Object.assign({}, defaults, (settings && settings.proctoring) || {});
 
@@ -343,20 +356,30 @@
     function autoSubmit(reason) { if (autoDone || stopped) return; autoDone = true; log('auto_submit', { reason }); if (opts.onAutoSubmit) opts.onAutoSubmit(reason); }
 
     // ---------------- page / window signals
+    const mobile = isMobile();
+    // the browser's own permission question takes the focus away: that is not the student leaving
+    let starting = true;
     let hiddenAt = null, blurAt = null, awayTimer = null;
+    // a phone freezes timers in the background, so the length of the absence is checked on return too
+    const awayCheck = (d) => { if (cfg.away_autosubmit_s > 0 && d !== null && d >= cfg.away_autosubmit_s) autoSubmit('away'); };
     const awayStart = () => { if (cfg.away_autosubmit_s > 0 && !awayTimer) awayTimer = setTimeout(() => autoSubmit('away'), cfg.away_autosubmit_s * 1000); };
     const awayEnd = () => { clearTimeout(awayTimer); awayTimer = null; };
     on(document, 'visibilitychange', () => {
+      if (starting) return;
       if (document.hidden) { hiddenAt = Date.now(); log('tab_hidden'); awayStart(); }
-      else { const d = hiddenAt ? Math.round((Date.now() - hiddenAt) / 1000) : null; hiddenAt = null; awayEnd(); log('tab_visible', { away_s: d }, true); }
+      else {
+        const d = hiddenAt ? Math.round((Date.now() - hiddenAt) / 1000) : null; hiddenAt = null; awayEnd();
+        log('tab_visible', { away_s: d }, true); awayCheck(d);
+        if (!stopped) { wakeCamera(); keepAwake(); }
+      }
     });
-    on(root, 'blur', () => { if (document.hidden) return; blurAt = Date.now(); log('focus_lost'); awayStart(); });
-    on(root, 'focus', () => { if (blurAt === null) return; const d = Math.round((Date.now() - blurAt) / 1000); blurAt = null; awayEnd(); log('focus_back', { away_s: d }); });
+    on(root, 'blur', () => { if (document.hidden || starting) return; blurAt = Date.now(); log('focus_lost'); awayStart(); });
+    on(root, 'focus', () => { if (blurAt === null) return; const d = Math.round((Date.now() - blurAt) / 1000); blurAt = null; awayEnd(); log('focus_back', { away_s: d }); awayCheck(d); });
     const block = (type) => (ev) => { if (ev.target && ev.target.closest && ev.target.closest('[data-proctor-allow]')) return; if (cfg.block_copy_paste) ev.preventDefault(); log(type); };
     on(document, 'copy', block('copy'), true);
     on(document, 'cut', block('cut'), true);
     on(document, 'paste', block('paste'), true);
-    on(document, 'contextmenu', (ev) => { if (cfg.block_context_menu) ev.preventDefault(); log('context_menu'); }, true);
+    on(document, 'contextmenu', (ev) => { if (cfg.block_context_menu) ev.preventDefault(); if (!mobile) log('context_menu'); /* on a phone it is just a long press */ }, true);
     on(document, 'dragstart', (ev) => ev.preventDefault(), true);
     on(root, 'beforeprint', () => log('print'));
     on(document, 'keydown', (ev) => {
@@ -378,12 +401,28 @@
     if (!('onfullscreenchange' in document)) on(document, 'webkitfullscreenchange', () => { if (isFull()) log('fullscreen_enter'); else if (cfg.fullscreen) log('fullscreen_exit'); });
 
     // split screen / dev tools heuristics, checked periodically
-    let splitFlag = false, devFlag = false;
+    let splitFlag = false, devFlag = false, smallTicks = 0;
+    const typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
     const geom = setInterval(() => {
-      const sw = screen.availWidth || screen.width, sh = screen.availHeight || screen.height;
-      const small = root.outerWidth < sw * cfg.min_window_ratio || root.outerHeight < sh * cfg.min_window_ratio;
+      let sw = screen.availWidth || screen.width, sh = screen.availHeight || screen.height;
+      let small;
+      if (mobile) {
+        // iOS keeps the portrait screen size after rotation, and the on-screen keyboard shrinks the
+        // window: compare long side with long side, never while typing, and twice in a row
+        if (typing()) { smallTicks = 0; return; }
+        const w = root.outerWidth, ht = root.outerHeight;
+        if (!w || !ht) return;
+        if ((w > ht) !== (sw > sh)) {
+          const sl = Math.max(sw, sh), ss = Math.min(sw, sh);
+          const upright = Math.max(w, ht) >= sl * cfg.min_window_ratio; // whole screen, only turned
+          if (upright) [sw, sh] = w > ht ? [sl, ss] : [ss, sl];
+        }
+        smallTicks = w < sw * cfg.min_window_ratio || ht < sh * MOBILE_RATIO ? smallTicks + 1 : 0;
+        small = smallTicks >= 2;
+      } else small = root.outerWidth < sw * cfg.min_window_ratio || root.outerHeight < sh * cfg.min_window_ratio;
       if (small && !splitFlag && !isFull()) log('split_screen', { window: `${root.outerWidth}x${root.outerHeight}`, screen: `${sw}x${sh}` });
       splitFlag = small;
+      if (mobile) return; // no dev tools on a phone; zoom and the keyboard would look like them
       const dev = root.outerWidth - root.innerWidth > 200 || root.outerHeight - root.innerHeight > 250;
       if (dev && !devFlag) log('devtools', { outer: `${root.outerWidth}x${root.outerHeight}`, inner: `${root.innerWidth}x${root.innerHeight}` });
       devFlag = dev;
@@ -400,19 +439,43 @@
 
     // ---------------- webcam
     let faceTimer = null;
+    async function openCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('no camera API'), { name: 'NoCameraAPI' });
+      const st = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+      st.getVideoTracks().forEach((t) => {
+        // phones stop or mute the camera whenever the page is in the background; that absence is
+        // already logged as tab_hidden, so only a camera lost while the test is on screen counts
+        t.onended = () => { if (!document.hidden) log('camera_off'); };
+        t.onmute = () => setTimeout(() => { if (t.muted && t.readyState === 'live' && !document.hidden) log('camera_off', { muted: true }); }, 1500);
+      });
+      return st;
+    }
+    // back from the background: the picture may be frozen or the camera gone
+    let waking = false;
+    async function wakeCamera() {
+      if (!video || waking) return;
+      waking = true;
+      try {
+        if (!stream.getVideoTracks().some((t) => t.readyState === 'live')) {
+          const st = await openCamera();
+          if (stopped) { st.getTracks().forEach((t) => t.stop()); return; }
+          stream = st; video.srcObject = st;
+        }
+        await video.play().catch(() => {});
+      } catch (e) { log('camera_off', { error: e.name }); } finally { waking = false; }
+    }
     async function startCamera() {
       if (cfg.webcam === 'off') return { ok: true };
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+        stream = await openCamera();
       } catch (e) {
         log('camera_denied', { error: e.name });
         return { ok: cfg.webcam !== 'required', error: e.name };
       }
       video = document.createElement('video');
-      video.muted = true; video.playsInline = true; video.autoplay = true; video.srcObject = stream; video.className = 'proctor-cam';
+      video.muted = true; video.playsInline = true; video.setAttribute('playsinline', ''); video.autoplay = true; video.srcObject = stream; video.className = 'proctor-cam';
       if (opts.mediaBox) opts.mediaBox.append(video);
       await video.play().catch(() => {});
-      stream.getVideoTracks().forEach((t) => { t.onended = () => log('camera_off'); t.onmute = () => log('camera_off', { muted: true }); });
       let fa = null;
       try { fa = await loadFaceApi(vendor); } catch (e) { log('camera_off', { detector: 'yuklanmadi' }); }
       let noFaceSince = null, noFaceLogged = false, multiLogged = false, darkLogged = false;
@@ -529,8 +592,16 @@
       return { ok: true };
     }
 
+    // a phone that dims and locks while the student is thinking would count as leaving the test
+    let wake = null;
+    async function keepAwake() {
+      if (!navigator.wakeLock || document.hidden) return;
+      try { const w = await navigator.wakeLock.request('screen'); if (stopped) w.release(); else wake = w; } catch (e) { /* battery saver: not granted */ }
+    }
+
     function stop() {
       stopped = true;
+      if (wake) wake.release().catch(() => {});
       listeners.forEach(([t, ev, fn, o]) => t.removeEventListener(ev, fn, o));
       clearInterval(geom); clearInterval(faceTimer); clearInterval(visTimer); clearInterval(micTimer); clearTimeout(awayTimer);
       if (bc) bc.close();
@@ -561,21 +632,30 @@
       return report;
     }
 
+    let fsOk = fullscreenSupported(), fsFails = 0;
+    const noFullscreen = (why) => { fsOk = false; if (cfg.fullscreen) log('fullscreen_unsupported', { reason: why }); };
     async function requestFullscreen() {
       const el = document.documentElement;
       const f = el.requestFullscreen || el.webkitRequestFullscreen;
       if (!f) return false;
-      try { await f.call(el); return true; } catch (e) { return false; }
+      try { await f.call(el); return true; } catch (e) {
+        // some in-app phone browsers offer full screen and then refuse it: do not lock the student out
+        if (mobile && ++fsFails >= 2 && fsOk) noFullscreen(e.name);
+        return false;
+      }
     }
 
     if (resume) log('session_resume'); else { log('session_start', { student: S.student }); log('consent'); }
     const cam = await startCamera();
     const mic = await startMic();
+    starting = false;
+    if (document.hidden) { hiddenAt = Date.now(); log('tab_hidden'); awayStart(); }
+    if (cam.ok && mic.ok) { if (!fsOk) noFullscreen('yo\'q'); keepAwake(); }
     if (cam.video && !resume) setTimeout(() => log('reference_photo', null, true), 1200);
     persist();
 
     return {
-      state: S, log, finish, stop, requestFullscreen, isFull, camera: cam, microphone: mic,
+      state: S, log, finish, stop, requestFullscreen, isFull, needsFullscreen: () => cfg.fullscreen && fsOk && !isFull(), camera: cam, microphone: mic,
       elapsed: () => Math.round((Date.now() - S.t0) / 1000),
       violations,
       saveAnswer(id, ok, raw) { S.answers[id] = { ok, raw, t: Math.round((Date.now() - S.t0) / 1000) }; log('answer_saved', { item: id }); },
@@ -605,5 +685,5 @@
     return out;
   }
 
-  root.Proctor = { defaults, EVENTS, config, start, preload, phoneTracker, gazeTracker, lookTotals, verify, risk, label, pending, sha256, canonJSON, fitReport };
+  root.Proctor = { defaults, EVENTS, config, start, preload, phoneTracker, gazeTracker, lookTotals, verify, risk, label, pending, isMobile, fullscreenSupported, sha256, canonJSON, fitReport };
 })(window);
