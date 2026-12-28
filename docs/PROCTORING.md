@@ -19,9 +19,18 @@ Mavzuviy nazorat paytida talaba testni **o'zi, hech qanday tashqi yordamsiz** ba
 | Kadrda yuz yo'q (5 s dan ko'p) | veb-kamera + face-api.js (TinyFaceDetector), brauzer ichida | 3 |
 | Kadrda bir nechta yuz | shu | 4 |
 | Kamera yopilgan / o'chirilgan | tasvir yorqinligi, trek holati | 3–4 |
+| Kadrda telefon | MediaPipe EfficientDet-Lite0, brauzer ichida; 3 tekshiruvdan 2 tasida (yoki bir marta juda aniq) ko'rinsa, ramkali surat bilan | 6 |
+| Uzoq pastga qarash (12 s dan ko'p) | MediaPipe Face Landmarker: bosh va ko'z yo'nalishi; faqat qayd, jiddiy emas (qog'ozda hisoblash mumkin) | 0 |
+| Uzoq chetga qarash (8 s dan ko'p) | shu; jami xavf balliga ko'pi bilan 3 qo'shadi, jiddiy emas | 1 |
 | Gapirish (ixtiyoriy) | mikrofon darajasi (Web Audio), ovoz yozilmaydi | 2 |
 
 Og'irligi 2 va undan yuqori bo'lganlar **jiddiy qoidabuzarlik** hisoblanadi: talabaga darhol ogohlantirish chiqadi, `max_violations` ga yetganda test avtomatik topshiriladi. Oynadan `away_autosubmit_s` soniyadan ko'p chiqib ketish ham avtomatik topshiradi.
+
+**Suv belgisi:** savollar ustida talabaning ismi va ID raqami xira yozuvda takrorlanadi. Savollar surati tarqalsa, u kimniki ekani bilinadi. Hisoblar yoqilgan bo'lsa ism va ID hisobdan olinadi.
+
+**Telefon va nigoh qanday ishlaydi:** ikkala model `lms/js/proctor-worker.js` da (Web Worker) har 2 soniyada ishlaydi, sekin qurilmada kamroq. Nigoh talabaning odatdagi o'tirishiga nisbatan o'lchanadi (dastlabki ~16 soniya). Bosh juda pastga egilib yuz yo'qolsa, bu 20 soniyagacha "pastga qarash" hisoblanadi, "yuz yo'q" emas. Telefon bir ko'rinishda bir marta, daqiqada ko'pi bilan bir marta qayd etiladi. Modellar yuklanmasa test davom etadi va hisobotga "Telefon va nigoh nazorati ishlamadi" yoziladi.
+
+**Aniqlik** (COCO val2017 dagi 362 surat, bitta kadr, 0.35 chegara): kadrning 1% idan katta telefonlarning 39/55 tasi, undan kichiklarining 10/57 tasi topildi; telefonsiz odam suratlarida 2/250 yolg'on signal. Kalkulyator, pult kabi narsalar telefonga o'xshatilishi mumkin, shuning uchun suratni ko'rib qaror qiling.
 
 Qo'shimcha: savollar tartibi va variantlar har urinishda aralashtiriladi; test paytida to'g'ri/noto'g'ri ko'rsatilmaydi (faqat “Javob saqlandi”); urinishlar soni va vaqt chegarasi qo'llanadi.
 
@@ -35,7 +44,7 @@ Qo'shimcha: savollar tartibi va variantlar har urinishda aralashtiriladi; test p
 
 ## Maxfiylik
 
-- Video hech qayerga yuborilmaydi va yozilmaydi. Faqat boshida bitta boshlang'ich surat va qoidabuzarlik paytida 160 px kichik surat (ko'pi bilan 25 ta) hisobotga qo'shiladi.
+- Video hech qayerga yuborilmaydi va yozilmaydi. Faqat boshida bitta boshlang'ich surat va qoidabuzarlik paytida 160 px kichik surat (ko'pi bilan 25 ta) hisobotga qo'shiladi; telefon (10 tagacha) va uzoq qarash (6 tagacha) suratlari 320 px.
 - Mikrofon yoqilgan bo'lsa ham faqat ovoz darajasi o'lchanadi.
 - Talaba boshlashdan oldin qoidalarni o'qiydi va rozilik belgisini qo'yadi.
 
@@ -51,7 +60,7 @@ settings:
   proctoring: {webcam: required, microphone: optional, max_violations: 8, away_autosubmit_s: 60}
 ```
 
-Kalitlar: `fullscreen`, `webcam` (required/optional/off), `microphone` (required/optional/off), `block_copy_paste`, `block_context_menu`, `shuffle_questions`, `no_face_grace_s`, `max_violations` (0 = hech qachon), `away_autosubmit_s` (0 = hech qachon), `max_snapshots`, `min_window_ratio`, `voice_threshold`.
+Kalitlar: `fullscreen`, `webcam` (required/optional/off), `microphone` (required/optional/off), `block_copy_paste`, `block_context_menu`, `shuffle_questions`, `no_face_grace_s`, `max_violations` (0 = hech qachon), `away_autosubmit_s` (0 = hech qachon), `max_snapshots`, `min_window_ratio`, `voice_threshold`, `detect_phone`, `detect_gaze` (true/false), `look_down_s`, `look_aside_s`, `phone_snapshots`, `look_snapshots`.
 
 ## Hisobot va o'qituvchi
 
@@ -63,7 +72,7 @@ Ishlab chiqarish uchun: `window.LMS_PROCTOR_ENDPOINT` o'rnatilsa, har voqea real
 
 ## Cheklovlar (halol)
 
-- Brauzer stol ustidagi telefonni, ikkinchi kompyuterni yoki kameradan tashqaridagi odamni ko'ra olmaydi. Tizim **oldini oladi va belgilaydi**, kafolat bermaydi; yakuniy qarorni o'qituvchi suratlar va vaqt chizig'iga qarab qabul qiladi.
+- Kamera faqat kadrdagini ko'radi: stol ostidagi, noutbuk orqasidagi yoki ekranni kadrdan tashqarida suratga olayotgan telefonni, ikkinchi kompyuterni yoki kameradan tashqaridagi odamni ko'ra olmaydi. Tizim **oldini oladi va belgilaydi**, kafolat bermaydi; yakuniy qarorni o'qituvchi suratlar va vaqt chizig'iga qarab qabul qiladi.
 - Statik staging versiyada test kalitlari va hisobot brauzerda; texnik bilimli talaba zanjirni qayta hisoblashi mumkin. To'liq himoya uchun baholash va voqealar serverda bo'lishi kerak (`LMS_PROCTOR_ENDPOINT`).
 - Yuz aniqlash shaxsni tasdiqlamaydi (kim o'tirganini emas, yuz bor-yo'qligini tekshiradi); shaxsni o'qituvchi boshlang'ich suratdan tekshiradi.
 - Ikkinchi monitorni aniqlash faqat Chrome/Edge da ishlaydi.
@@ -71,3 +80,5 @@ Ishlab chiqarish uchun: `window.LMS_PROCTOR_ENDPOINT` o'rnatilsa, har voqea real
 ## Uchinchi tomon kodi
 
 `lms/vendor/face-api/` — [@vladmandic/face-api](https://github.com/vladmandic/face-api) 1.7.15 (MIT), faqat `tiny_face_detector` modeli (~190 KB). Kutubxona faqat test sahifasida yuklanadi.
+
+`lms/vendor/mediapipe/` — [@mediapipe/tasks-vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) **0.10.35** (Apache-2.0), EfficientDet-Lite0 int8 va Face Landmarker modellari. Birinchi marta taxminan 12 MB yuklanadi (siqilgan holda), keyin brauzer keshidan olinadi. **Versiyani yangilamang**: yangi versiyalar (masalan 1.5.0) Google'ga foydalanish statistikasini yuboradi (`odml.pa.googleapis.com`), 0.10.35 da bu yo'q.

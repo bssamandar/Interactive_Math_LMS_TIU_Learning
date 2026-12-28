@@ -481,12 +481,27 @@
   const fmtTime = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
   let activeExam = null; // {mid, session}
 
+  // The student's name and ID, faint and repeated over the questions: a photo of the screen shows whose it is.
+  // (drawn as one background image, so it costs nothing to scroll and never catches a touch or click)
+  function examWatermark(student) {
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const cut = (t) => { const a = [...String(t)]; return a.length > 34 ? a.slice(0, 33).join('') + '…' : a.join(''); };
+    const lines = [cut(student.name || ''), student.id ? 'ID ' + cut(student.id) : cut(student.group || '')].filter(Boolean);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="140"><g transform="rotate(-20 140 70)" fill="#16213a" fill-opacity=".11" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">${lines.map((t, i) => `<text x="140" y="${65 + i * 20}">${esc(t)}</text>`).join('')}</g></svg>`;
+    const el = h('div', { class: 'proctor-mark', 'aria-hidden': 'true' });
+    el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    return el;
+  }
+
   function examRules(s, cfg) {
     return [
       cfg.fullscreen && (Proctor.fullscreenSupported() ? 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.' : 'Bu qurilma to\'liq ekran rejimini qo\'llamaydi, shuning uchun test oddiy oynada o\'tadi. Qolgan nazorat to\'liq ishlaydi.'),
       Proctor.isMobile() && 'Telefonda: boshlashdan oldin “Bezovta qilmang” rejimini yoqing, batareyani tekshiring va telefonni yuzingiz ko\'rinadigan qilib tik qo\'ying. Boshqa ilovaga o\'tish yoki ekranni qulflash qayd etiladi.',
       'Boshqa tab, oyna yoki ilovaga o\'tish, nusxa olish/qo\'yish, o\'ng tugma, chop etish qayd etiladi va bloklanadi.',
       cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi. Hisobotga test boshida bitta boshlang'ich kichik surat va qoidabuzarlik paytidagi kichik suratlar qo'shiladi; hisobot faqat o'qituvchiga yuboriladi va serverga yetib borgach bu qurilmadan o'chiriladi.`,
+      cfg.webcam !== 'off' && cfg.detect_phone && 'Kamera kadrida telefon ko\'rinsa, bu jiddiy qoidabuzarlik sifatida surat bilan qayd etiladi. Yoningizdagi telefonni oldindan olib qo\'ying.',
+      cfg.webcam !== 'off' && cfg.detect_gaze && 'Uzoq vaqt pastga yoki chetga qarash ham o\'qituvchi uchun qayd etiladi, lekin jiddiy qoidabuzarlik hisoblanmaydi: qog\'ozda hisoblash mumkin.',
+      'Savollar ustida ismingiz va ID raqamingiz xira yozuvda turadi: savollar surati tarqalsa, u kimniki ekani bilinadi.',
       cfg.microphone !== 'off' && 'Mikrofon: faqat ovoz darajasi o\'lchanadi (gapirish aniqlanadi), ovoz yozilmaydi.',
       `Vaqt: ${s.time_limit_min || '—'} daqiqa. Sahifani yangilash vaqtni to'xtatmaydi.`,
       cfg.max_violations > 0 && `${cfg.max_violations} ta jiddiy qoidabuzarlikdan keyin test avtomatik topshiriladi.`,
@@ -571,10 +586,11 @@
       const student = { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() };
       runExam(M, null, cfg, student, null, msg, startBtn, { start: () => apiExam('start', { module: M.id, student, access_code: code ? code.value.trim() : null }) });
     };
+    Proctor.preload(cfg);
     app.replaceChildren(...head,
       h('div', { class: 'card proctor-intro' },
         h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, examRules(s, cfg).map((r) => h('li', {}, r))),
-        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati faqat kamera kadridagi narsani ko\'radi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
         me ? h('div', { class: 'note' }, 'Talaba: ', h('b', {}, me.name), ` · ${me.group} · ID ${me.student_id}`, h('div', { class: 'muted small' }, 'Ma\'lumot xato bo\'lsa, o\'qituvchiga ayting.')) : null,
         h('div', { class: 'form-row' }, me ? null : [name, group, sid], code),
         h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
@@ -612,10 +628,11 @@
       startBtn.disabled = true; msg.className = 'feedback info'; msg.textContent = 'Kamera va yuz aniqlash yuklanmoqda…';
       runExam(M, restricted, cfg, { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() || null }, null, msg, startBtn);
     };
+    Proctor.preload(cfg);
     app.replaceChildren(...head,
       h('div', { class: 'card proctor-intro' },
         h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, rules.map((r) => h('li', {}, r))),
-        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati faqat kamera kadridagi narsani ko\'radi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
         h('div', { class: 'form-row' }, name, group, sid),
         h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
         h('div', { class: 'muted' }, `Urinishlar: ${used} / ${max}`),
@@ -698,7 +715,7 @@
     activeExam = { mid: M.id, session };
     document.body.classList.add('exam-mode');
 
-    const sec = h('section');
+    const sec = h('section', { class: 'proctor-sheet' });
     const savedIds = new Set(paper ? paper.saved : Object.keys(session.state.answers));
     const inflight = new Set(), dirtyIds = new Set();
     const onAnswer = paper ? (id, value, raw) => {
@@ -721,6 +738,7 @@
         { dialect: M.module.dialect, renderMath, exam: true, onAnswer, initial, onDirty: (id, d) => { if (d) dirtyIds.add(id); else dirtyIds.delete(id); },
           onResult: (id, ok, raw) => session.saveAnswer(id, ok, raw) });
     });
+    sec.append(examWatermark(session.state.student));
     const total = items.reduce((a, i) => a + (i.points || 0), 0);
     // server mode: the server's deadline, corrected for this computer's clock
     // measured from the moment the server's answer arrived, on the monotonic clock, so the time spent
@@ -854,11 +872,15 @@
       download('nazorat_hisobotlari.csv', '﻿' + lines.join('\n'), 'text/csv');
     };
     const detail = (r) => {
+      const look = Proctor.lookTotals(r.events), phones = r.events.filter((e) => e.type === 'phone').length;
+      const blind = !r.events.some((e) => e.type === 'detector_ready') || r.events.some((e) => e.type === 'detector_off');
       const ev = r.events.map((e) => h('tr', { class: (Proctor.EVENTS[e.type] || [0])[0] >= 2 ? 'weak' : '' }, h('td', {}, fmtTime(e.t)), h('td', {}, Proctor.label(e.type)),
-        h('td', { class: 'small mono' }, e.data ? JSON.stringify(e.data) : ''), h('td', {}, e.snapshot ? h('img', { src: e.snapshot, class: 'snap' }) : '')));
+        h('td', { class: 'small mono' }, e.data ? JSON.stringify(e.data) : ''), h('td', {}, e.snapshot ? h('img', { src: e.snapshot, class: 'snap', title: 'Kattalashtirish', onclick: (ev) => ev.target.classList.toggle('big') }) : '')));
       out.replaceChildren(h('button', { type: 'button', class: 'secondary', onclick: draw }, '← Ro\'yxat'),
         h('h2', {}, `${r.student.name} · ${r.student.group} · ${r.module} · ${r.attempt}-urinish`),
         h('p', {}, `Boshlandi: ${new Date(r.started_at).toLocaleString()} · ball ${scoreText(r)} · xavf ${r.risk.level} (${r.risk.score}) · butunlik: ${r._v.ok ? 'tasdiqlandi (' + r.chain.algo + ')' + (r._v.unchecked && r._v.unchecked.length ? `, suratsiz ${r._v.unchecked.length} ta voqea tekshirilmadi` : '') : 'BUZILGAN'}`),
+        h('p', {}, `Kadrda telefon: ${phones} marta · uzoq pastga qarash: ${look.look_down.n} marta (jami ${fmtTime(look.look_down.s)}) · uzoq chetga qarash: ${look.look_aside.n} marta (jami ${fmtTime(look.look_aside.s)})`),
+        blind ? h('p', { class: 'muted small' }, 'Bu urinishda telefon va nigoh nazorati to\'liq ishlamagan yoki yoqilmagan.') : '',
         h('p', { class: 'muted small' }, r.environment.user_agent),
         h('h3', {}, 'Voqealar'), h('table', { class: 'tbl' }, ev),
         h('h3', {}, 'Saqlangan javoblar'), h('table', { class: 'tbl' }, (r.item_order || Object.keys(r.answers)).map((id, k) => { const a = r.answers[id]; return h('tr', {}, h('td', {}, `${k + 1}. ${id}`), h('td', {}, a ? (a.ok === null ? 'qo\'lda' : a.ok ? '✓' : '✗') : '—'), h('td', { class: 'mono small' }, a ? (a.raw || []).join(' | ') : 'javob yo\'q')); })));
