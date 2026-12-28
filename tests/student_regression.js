@@ -42,6 +42,7 @@ const lastLink = (to, kind) => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+let COMMON;
 (async () => {
   await db.query('DROP SCHEMA public CASCADE');
   await db.query('CREATE SCHEMA public');
@@ -171,6 +172,55 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await T('student_update', { id: q.id, status: 'active' }, { ep: 'admin' });
     ok((await D('login', { email: 'qolda@tiumail.uz', password: 'parol4321' })).status === 200, 'teacher activation without e-mail works');
     ok((await T('student', null, { ep: 'admin' })).status === 400, 'bad id refused');
+
+    // ---- list import with a common first password (changed at the first login)
+    COMMON = 'Tiu-2026-start';
+    const imp = await T('students_import', { password: COMMON, rows: [
+      { email: 'Imp.One@tiumail.uz', name: 'Birinchi Import', group: 'KI-25-01', student_id: 'I-1' },
+      { email: 'imp.two@tiumail.uz', name: 'Ikkinchi Import', group: 'KI-25-01', student_id: 'I-2' },
+      { email: 'x@gmail.com', name: 'Gmail', group: 'G', student_id: 'I-3' },
+      { email: 'imp.three@tiumail.uz', name: 'Uchinchi', group: 'G', student_id: 'S-200' },
+      { email: 'imp.four@tiumail.uz', name: 'To\'rtinchi', group: 'G', student_id: 'i-1' },
+    ] }, { ep: 'admin' });
+    ok(imp.j.created === 2 && imp.j.errors.length === 3, `import: 2 created, 3 errors (${JSON.stringify(imp.j)})`);
+    ok((await T('students_import', { password: 'short', rows: [{ email: 'a@tiumail.uz', name: 'a', group: 'b', student_id: 'c' }] }, { ep: 'admin' })).status === 400, 'short common password refused');
+    const I = client();
+    const li = await I('login', { email: 'imp.one@tiumail.uz', password: COMMON });
+    ok(li.status === 200 && li.j.student.must_change_password === true, 'imported account logs in with the common password, must change it');
+    ok((await I('progress', { events: [{ key: 'M01-EX-01', ok: true }] })).j.code === 'change_password', 'progress blocked until the password is changed');
+    const ex1 = await I('start', { module: 'M99' }, { ep: 'exam' });
+    ok(ex1.status === 403 && ex1.j.code === 'change_password', 'exam blocked until the password is changed');
+    ok((await I('change_password', { current: 'wrong', password: 'Yangi12345' })).status === 400, 'change: wrong current password refused');
+    ok((await I('change_password', { current: COMMON, password: COMMON })).status === 400, 'change: same password refused');
+    const ch = await I('change_password', { current: COMMON, password: 'Yangi12345' });
+    ok(ch.status === 200 && (await I('me')).j.student.must_change_password === false, 'password changed, flag cleared');
+    const ex2 = await I('start', { module: 'M99', student: { name: 'Boshqa', group: 'X', id: 'X' } }, { ep: 'exam' });
+    ok(ex2.status === 200 && ex2.j.student.name === 'Birinchi Import' && ex2.j.student.id === 'I-1', 'exam: identity from the imported account, nothing asked');
+    await T('students_import', { password: 'Boshqa-parol-1', rows: [{ email: 'imp.one@tiumail.uz', name: 'Birinchi Import', group: 'KI-25-02', student_id: 'I-1' }] }, { ep: 'admin' });
+    const I2 = client();
+    ok((await I2('login', { email: 'imp.one@tiumail.uz', password: 'Yangi12345' })).status === 200, 're-import keeps the student\'s own password');
+    ok((await I2('me')).j.student.group === 'KI-25-02', 're-import updates the group');
+    const imported = (await T('students', null, { ep: 'admin' })).j.students.find((x) => x.email === 'imp.one@tiumail.uz');
+    await T('student_password', { id: imported.id, password: 'Qayta-2026' }, { ep: 'admin' });
+    ok((await I2('me')).j.student === null, 'teacher reset ends the student\'s sessions');
+    const li2 = await I2('login', { email: 'imp.one@tiumail.uz', password: 'Qayta-2026' });
+    ok(li2.status === 200 && li2.j.student.must_change_password, 'after teacher reset: must change again');
+
+    // ---- the same database without any e-mail provider: imported accounts still work
+    srv.kill();
+    await sleep(300);
+    const srv2 = spawn(process.execPath, ['tools/dev_server.js', String(PORT)], {
+      cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe'],
+      env: Object.assign({}, process.env, { EMAIL_PROVIDER: '', LMS_ENV: 'production', ADMIN_PASSWORD, SESSION_SECRET: 'r'.repeat(40) }),
+    });
+    try {
+      for (let i = 0; i < 50; i++) { try { await fetch(BASE + '/api/public?action=config'); break; } catch (e) { await sleep(100); } }
+      const c2 = await (await fetch(BASE + '/api/public?action=config')).json();
+      ok(c2.accounts === true && c2.self_signup === false, 'no e-mail: accounts on (list imported), self sign-up off');
+      const N = client();
+      ok((await N('register', { email: 'yangi@tiumail.uz', password: 'parol1234', name: 'Yangi Talaba', group: 'G', student_id: 'N-1' })).status === 503, 'no e-mail: self registration refused');
+      ok((await N('login', { email: 'imp.two@tiumail.uz', password: COMMON })).status === 200, 'no e-mail: imported student logs in');
+    } finally { srv2.kill(); }
   } catch (e) { failed++; console.error(e); } finally {
     srv.kill();
     await db.end();

@@ -9,10 +9,11 @@ module.exports = handler({
     // with student accounts switched on, a test is started only from a logged-in account;
     // the attempt is bound to it (and counted together with older attempts under the same student ID)
     let account = null;
-    if (S.enabled()) {
+    if (await S.enabled()) {
       if (!/^application\/json\b/i.test(String(req.headers['content-type'] || ''))) throw new HttpError(415, 'JSON kutilgan');
       account = await S.current(req);
       if (!account) throw Object.assign(new HttpError(401, 'Testni boshlash uchun tizimga kiring'), { code: 'login' });
+      if (account.must_change_password) throw Object.assign(new HttpError(403, 'Avval boshlang\'ich parolni o\'zgartiring'), { code: 'change_password' });
     }
     return exam.start(body, { ip: clientIp(req), ua: req.headers['user-agent'], account });
   },

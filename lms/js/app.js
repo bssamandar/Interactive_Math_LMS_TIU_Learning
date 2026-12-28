@@ -116,7 +116,7 @@
     clearTimeout(flushTimer); flushTimer = setTimeout(flushProgress, 1500);
   }
   async function flushProgress(keepalive = false) {
-    if (!account || flushing) return;
+    if (!account || flushing || account.student.must_change_password) return;
     const q = readJSON(QKEY, null);
     if (!q || q.email !== account.student.email || !q.events.length) return;
     const batch = q.events.slice(0, 400);
@@ -869,7 +869,7 @@
     if (!c || !c.accounts) { acctCfg = c ? { accounts: false } : null; account = null; drawAccount(); return; }
     try {
       const me = await apiStudent('me');
-      acctCfg = { accounts: me.accounts, login_required: me.login_required, email_domain: me.email_domain };
+      acctCfg = { accounts: me.accounts, login_required: me.login_required, self_signup: me.self_signup, email_domain: me.email_domain };
       account = me.student ? me : null;
       if (account) {
         // checks made offline or before the last reload are still in the queue: count them too
@@ -880,17 +880,19 @@
           else { const p = map[e.key] || { attempts: 0, correct: false, first: null }; p.attempts++; if (p.first === null) p.first = e.ok; p.correct = p.correct || e.ok; map[e.key] = p; }
         }
         useProgress(map);
-        flushProgress();
+        if (!me.student.must_change_password) flushProgress();
       } else useProgress(readJSON(PKEY, {}));
-    } catch (e) { console.warn('account', e); acctCfg = { accounts: c.accounts, login_required: c.login_required, email_domain: c.email_domain }; }
+    } catch (e) { console.warn('account', e); acctCfg = { accounts: c.accounts, login_required: c.login_required, self_signup: c.self_signup, email_domain: c.email_domain }; }
     drawAccount();
   }
   // after a login: what this browser solved as a guest becomes the account's, once
   async function afterLogin(next) {
+    await loadAccount();
     const guest = readJSON(PKEY, {});
     const merge = Object.entries(guest).map(([key, v]) => (v === true ? { key } : { key, attempts: v.attempts, correct: v.correct, first: v.first }));
-    if (merge.length) { try { await apiStudent('progress', { merge }); localStorage.removeItem(PKEY); } catch (e) { console.warn('merge', e); } }
-    await loadAccount();
+    if (merge.length && account && !account.student.must_change_password) {
+      try { await apiStudent('progress', { merge }); localStorage.removeItem(PKEY); await loadAccount(); } catch (e) { console.warn('merge', e); }
+    }
     location.hash = next && /^#\/(m\/|profile|$)/.test(next) ? next : '#/';
     if (location.hash === (next || '#/')) route();
   }
@@ -925,7 +927,9 @@
       } finally { busy(btn, false); }
     };
     app.replaceChildren(authShell('Kursga kirish', acctCfg.login_required ? 'Darslar va natijalaringiz hisobingizda saqlanadi.' : 'Kirsangiz, natijalaringiz hisobingizda saqlanadi va istalgan qurilmada ko\'rinadi.', form,
-      h('div', { class: 'auth-links' }, h('a', { href: '#/forgot' }, 'Parolni unutdingizmi?'), h('span', {}, 'Hisobingiz yo\'qmi? ', h('a', { href: '#/register' }, 'Ro\'yxatdan o\'ting'))),
+      acctCfg.self_signup
+        ? h('div', { class: 'auth-links' }, h('a', { href: '#/forgot' }, 'Parolni unutdingizmi?'), h('span', {}, 'Hisobingiz yo\'qmi? ', h('a', { href: '#/register' }, 'Ro\'yxatdan o\'ting')))
+        : h('p', { class: 'muted small auth-help' }, 'Login — universitet pochtangiz. Birinchi kirish uchun boshlang\'ich parolni o\'qituvchingiz beradi, keyin uni o\'zingiz almashtirasiz. Parolni unutsangiz yoki hisobingiz topilmasa, o\'qituvchiga murojaat qiling.'),
       acctCfg.login_required ? null : h('p', { class: 'muted small' }, h('a', { href: '#/' }, 'Hozircha kirmasdan davom etish'))));
     email.focus();
   }
@@ -1015,6 +1019,41 @@
     app.replaceChildren(authShell('Yangi parol', null, form));
   }
 
+
+  function noSelfSignup() {
+    app.replaceChildren(authShell('Hisoblarni o\'qituvchi ochadi', null,
+      h('p', {}, 'Barcha talabalar ro\'yxat bo\'yicha tizimga kiritilgan. Login — universitet pochtangiz, birinchi kirish uchun parolni o\'qituvchingiz beradi.'),
+      h('p', { class: 'muted small' }, 'Hisobingiz topilmasa yoki parolni unutgan bo\'lsangiz, o\'qituvchiga murojaat qiling: u parolni boshlang\'ich holatga qaytaradi.'),
+      h('div', { class: 'actions' }, h('a', { class: 'btn', href: '#/login' }, 'Kirish'))));
+  }
+
+  // change the password; the first login with the common password comes here and cannot leave
+  function viewPassword() {
+    if (!account) { location.hash = '#/login'; return; }
+    const forced = !!account.student.must_change_password;
+    const [fC, cur] = field(forced ? 'Boshlang\'ich parol (o\'qituvchi bergan)' : 'Joriy parol', { type: 'password', autocomplete: 'current-password', required: '' });
+    const [fP, pw] = field('Yangi parol (kamida 8 belgi, harf va raqam)', { type: 'password', autocomplete: 'new-password', required: '' });
+    const [fP2, pw2] = field('Yangi parolni takrorlang', { type: 'password', autocomplete: 'new-password', required: '' });
+    const msg = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'submit' }, 'Parolni saqlash');
+    const form = h('form', { class: 'auth-form' }, fC, fP, fP2, btn, msg);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault(); msg.className = 'feedback'; msg.textContent = '';
+      if (pw.value !== pw2.value) return fail(msg, new Error('Yangi parollar bir xil emas.'));
+      busy(btn, true);
+      try {
+        await apiStudent('change_password', { current: cur.value, password: pw.value });
+        await afterLogin(forced ? '#/' : '#/profile');
+      } catch (e) { fail(msg, e); } finally { busy(btn, false); }
+    };
+    const out = h('button', { type: 'button', class: 'secondary' }, 'Chiqish');
+    out.onclick = async () => { await apiStudent('logout', {}).catch(() => {}); account = null; useProgress({}); drawAccount(); location.hash = '#/login'; };
+    app.replaceChildren(authShell(forced ? 'Yangi parol o\'rnating' : 'Parolni o\'zgartirish',
+      forced ? `${account.student.name}, xush kelibsiz! Boshlang'ich parol hammada bir xil, shuning uchun darslarni ochishdan oldin o'zingizning parolingizni o'rnating.` : null,
+      form, h('div', { class: 'auth-links' }, forced ? out : h('a', { href: '#/profile' }, '← Profil'))));
+    cur.focus();
+  }
+
   async function viewProfile() {
     if (!account) { location.hash = '#/login'; return; }
     const st = account.student;
@@ -1032,7 +1071,7 @@
       h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, 'Kurs'), ' › Profil'),
       welcome ? h('div', { class: 'feedback ok' }, 'Hisobingiz faollashdi. Endi darslar, mashqlar va test natijalaringiz shu hisobda saqlanadi.') : null,
       h('header', { class: 'mod-head' }, h('div', {}, h('div', { class: 'eyebrow' }, 'Talaba profili'), h('h1', {}, st.name),
-        h('div', { class: 'muted' }, `${st.group} · ID ${st.student_id} · ${st.email}`), h('div', { class: 'actions' }, h('a', { class: 'btn', href: '#/' }, 'Kursga qaytish'), logout))),
+        h('div', { class: 'muted' }, `${st.group} · ID ${st.student_id} · ${st.email}`), h('div', { class: 'actions' }, h('a', { class: 'btn', href: '#/' }, 'Kursga qaytish'), h('a', { class: 'btn secondary', href: '#/password' }, 'Parolni o\'zgartirish'), logout))),
       out].filter(Boolean));
     await flushProgress();
     let hist, idx;
@@ -1077,11 +1116,14 @@
       if (acctReady) await acctReady;
       if (acctCfg && acctCfg.accounts) {
         if (first === 'login') return viewLogin();
-        if (first === 'register') return viewRegister();
-        if (first === 'forgot') return viewForgot();
+        if (first === 'register') return acctCfg.self_signup ? viewRegister() : noSelfSignup();
+        if (first === 'forgot') return acctCfg.self_signup ? viewForgot() : noSelfSignup();
         if (first === 'verify') return viewVerify(parts[1]);
         if (first === 'reset') return viewReset(parts[1]);
         if (first === 'profile') return await viewProfile();
+        if (first === 'password') return viewPassword();
+        // the common first password must be changed before anything else opens
+        if (account && account.student.must_change_password && first !== 'proctor') { location.replace('#/password'); return; }
         // the course is for logged-in students (switch off with STUDENT_LOGIN_REQUIRED=0)
         if (acctCfg.login_required && !account && first !== 'proctor') { location.replace('#/login?next=' + encodeURIComponent('#/' + parts.join('/'))); return; }
       } else if (AUTH_ROUTES.includes(first) || first === 'profile') return notFound();
