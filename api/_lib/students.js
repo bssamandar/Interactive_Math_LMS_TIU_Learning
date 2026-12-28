@@ -29,8 +29,30 @@ const off = (v) => /^(0|off|false|no)$/i.test(String(v || '').trim());
 
 // ------------------------------------------------------------ settings
 const domains = () => (env('STUDENT_EMAIL_DOMAIN') || 'tiumail.uz').toLowerCase().split(/[,\s]+/).filter(Boolean);
-const enabled = () => !off(env('STUDENT_ACCOUNTS')) && !!mailer.provider();
-const loginRequired = () => enabled() && !off(env('STUDENT_LOGIN_REQUIRED'));
+const on = (v) => /^(1|on|true|yes)$/i.test(String(v || '').trim());
+
+// Switch set by the teacher panel (app_settings.student_accounts = on|off), cached briefly.
+let flag = { at: 0, v: null };
+async function dbFlag() {
+  if (Date.now() - flag.at < 30000) return flag.v;
+  const row = await db.one(`SELECT value FROM app_settings WHERE key = 'student_accounts'`).catch(() => null);
+  flag = { at: Date.now(), v: row ? row.value : null };
+  return flag.v;
+}
+function setFlagCache(v) { flag = { at: Date.now(), v }; }
+// Accounts are on when: STUDENT_ACCOUNTS=on, or the teacher switched them on (done automatically
+// by the first list import), or an e-mail provider is configured (self-registration).
+// STUDENT_ACCOUNTS=off, or the teacher's "off", wins.
+async function enabled() {
+  if (off(env('STUDENT_ACCOUNTS'))) return false;
+  if (on(env('STUDENT_ACCOUNTS'))) return true;
+  const f = await dbFlag();
+  if (f === 'off') return false;
+  return f === 'on' || !!mailer.provider();
+}
+// self-registration and password-reset letters need e-mail; imported accounts do not
+const selfSignup = () => !!mailer.provider();
+const loginRequired = async () => (await enabled()) && !off(env('STUDENT_LOGIN_REQUIRED'));
 
 function emailOk(email) {
   const m = /^([a-z0-9._%+-]{1,64})@([a-z0-9.-]+)$/i.exec(email);
@@ -91,13 +113,15 @@ async function current(req) {
   }
   return row;
 }
-async function require_(req) {
+// opts.allowMustChange: the one thing a student with the common first password may do is change it
+async function require_(req, opts = {}) {
   const s = await current(req);
   if (!s) throw new HttpError(401, 'Avval tizimga kiring');
+  if (s.must_change_password && !opts.allowMustChange) throw Object.assign(new HttpError(403, 'Avval boshlang\'ich parolni o\'zgartiring'), { code: 'change_password' });
   return s;
 }
 
-const publicStudent = (s) => s && ({ email: s.email, name: s.full_name, group: s.group_name, student_id: s.student_id, status: s.status, provider: s.auth_provider, since: s.created_at });
+const publicStudent = (s) => s && ({ email: s.email, name: s.full_name, group: s.group_name, student_id: s.student_id, status: s.status, provider: s.auth_provider, since: s.created_at, must_change_password: !!s.must_change_password });
 
 // ------------------------------------------------------------ abuse limits
 async function ipLimit(kind, ip) {
@@ -153,11 +177,12 @@ async function sidTaken(studentId, exceptId) {
 }
 const SID_TAKEN = 'Bu talaba ID boshqa faol hisobga biriktirilgan. Xato bo\'lsa, o\'qituvchiga murojaat qiling.';
 
-function needEnabled() { if (!enabled()) throw new HttpError(503, 'Talaba hisoblari hozircha yoqilmagan'); }
+async function needEnabled() { if (!(await enabled())) throw new HttpError(503, 'Talaba hisoblari hozircha yoqilmagan'); }
+function needMail() { if (!selfSignup()) throw new HttpError(503, 'Hisoblarni o\'qituvchi ochadi: login — universitet pochtangiz, boshlang\'ich parolni o\'qituvchingizdan oling.'); }
 
 // ------------------------------------------------------------ actions
 async function register(b, req, meta) {
-  needEnabled();
+  await needEnabled(); needMail();
   const email = clean(b.email, 120).toLowerCase();
   if (!emailOk(email)) throw new HttpError(400, `Faqat universitet pochtasi bilan ro'yxatdan o'tiladi: …@${domains()[0]}`);
   const pw = checkNewPassword(b.password);
@@ -187,7 +212,7 @@ async function register(b, req, meta) {
 }
 
 async function resend(b, req, meta) {
-  needEnabled();
+  await needEnabled(); needMail();
   const email = clean(b.email, 120).toLowerCase();
   await ipLimit('resend', meta.ip);
   const s = await db.one('SELECT * FROM students WHERE lower(email) = $1', [email]);
@@ -227,7 +252,7 @@ async function verify(b, res, meta) {
 }
 
 async function login(b, res, meta) {
-  needEnabled();
+  await needEnabled();
   const email = clean(b.email, 120).toLowerCase();
   const pw = String(b.password || '');
   const s = email ? await db.one('SELECT * FROM students WHERE lower(email) = $1', [email]) : null;
@@ -253,7 +278,7 @@ async function logout(req, res) {
 }
 
 async function forgot(b, req, meta) {
-  needEnabled();
+  await needEnabled(); needMail();
   const email = clean(b.email, 120).toLowerCase();
   await ipLimit('reset', meta.ip);
   const s = emailOk(email) ? await db.one('SELECT * FROM students WHERE lower(email) = $1', [email]) : null;
@@ -269,7 +294,7 @@ async function reset(b, res, meta) {
   if (!s || s.status !== 'active') throw new HttpError(403, 'Hisob faol emas');
   const used = await db.one('UPDATE student_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL RETURNING token_hash', [t.token_hash]);
   if (!used) throw new HttpError(400, 'Havola allaqachon ishlatilgan');
-  await db.query('UPDATE students SET password_hash = $2, failed_logins = 0, locked_until = NULL WHERE id = $1', [s.id, await hashPassword(pw)]);
+  await db.query('UPDATE students SET password_hash = $2, failed_logins = 0, locked_until = NULL, must_change_password = false WHERE id = $1', [s.id, await hashPassword(pw)]);
   await db.query('DELETE FROM student_sessions WHERE student = $1', [s.id]); // every other device is logged out
   await createSession(res, s.id, meta);
   return { ok: true, student: publicStudent(s) };
@@ -293,6 +318,95 @@ async function loginExternal(p, res, meta) {
   await linkAttempts(s);
   await createSession(res, s.id, meta);
   return s;
+}
+
+
+// The student changes the password (always allowed, and required after the common first one).
+// Every other device is logged out; this one gets a fresh session.
+async function changePassword(s, b, res, meta) {
+  const cur = String(b.current || '');
+  if (!(await checkPasswordHash(cur, s.password_hash))) { await sleep(400); throw new HttpError(400, 'Joriy parol noto\'g\'ri'); }
+  const pw = checkNewPassword(b.password);
+  if (pw === cur) throw new HttpError(400, 'Yangi parol boshlang\'ich (joriy) paroldan farq qilsin');
+  await db.query('UPDATE students SET password_hash = $2, must_change_password = false, failed_logins = 0, locked_until = NULL WHERE id = $1', [s.id, await hashPassword(pw)]);
+  await db.query('DELETE FROM student_sessions WHERE student = $1', [s.id]);
+  await createSession(res, s.id, meta);
+  return { ok: true };
+}
+
+// ------------------------------------------------------------ teacher: list import
+// rows: [{email, name, group, student_id}] from the university list. New accounts are active at
+// once with the common first password (must be changed at first login); existing accounts get the
+// name/group/ID from the list and keep their own password. One hash serves the whole batch
+// (scrypt is slow on purpose; hundreds of rows must fit one function call).
+function checkCommonPassword(pw) {
+  pw = String(pw || '');
+  if (pw.length < 8) throw new HttpError(400, 'Boshlang\'ich parol kamida 8 belgi bo\'lsin');
+  if (pw.length > 200) throw new HttpError(400, 'Parol juda uzun');
+  return pw;
+}
+async function importStudents(rows, password) {
+  if (!Array.isArray(rows) || !rows.length) throw new HttpError(400, 'Ro\'yxat bo\'sh');
+  if (rows.length > 5000) throw new HttpError(400, 'Bir martada ko\'pi bilan 5000 qator');
+  const hash = await hashPassword(checkCommonPassword(password));
+  const out = { created: 0, updated: 0, errors: [] };
+  const seenEmail = new Set(), seenSid = new Set();
+  const valid = [];
+  rows.forEach((r, i) => {
+    const line = i + 1;
+    const email = clean(r && r.email, 120).toLowerCase();
+    const name = clean(r && r.name), group = clean(r && r.group, 40), sid = clean(r && r.student_id, 40);
+    if (!emailOk(email)) return out.errors.push({ line, email, error: `pochta …@${domains()[0]} emas` });
+    if (!name || !group || !sid) return out.errors.push({ line, email, error: 'ism, guruh yoki ID bo\'sh' });
+    if (seenEmail.has(email)) return out.errors.push({ line, email, error: 'pochta ro\'yxatda takrorlangan' });
+    if (seenSid.has(sid.toLowerCase())) return out.errors.push({ line, email, error: `ID ${sid} ro'yxatda takrorlangan` });
+    seenEmail.add(email); seenSid.add(sid.toLowerCase());
+    valid.push({ line, email, name, group, sid });
+  });
+  for (const v of valid) {
+    try {
+      const ex = await db.one('SELECT * FROM students WHERE lower(email) = $1', [v.email]);
+      if (await sidTaken(v.sid, ex && ex.id)) { out.errors.push({ line: v.line, email: v.email, error: `ID ${v.sid} boshqa faol hisobda` }); continue; }
+      if (ex) {
+        // a pending self-registration becomes active with the common password, like a new one
+        const pend = ex.status === 'pending';
+        const row = await db.one(`UPDATE students SET full_name = $2, group_name = $3, student_id = $4,
+              status = CASE WHEN status = 'pending' THEN 'active' ELSE status END,
+              password_hash = CASE WHEN $6 THEN $5 ELSE password_hash END,
+              must_change_password = CASE WHEN $6 THEN true ELSE must_change_password END
+            WHERE id = $1 RETURNING *`, [ex.id, v.name, v.group, v.sid, hash, pend]);
+        if (row.status === 'active') await linkAttempts(row);
+        out.updated++;
+      } else {
+        const row = await db.one(`INSERT INTO students (email, password_hash, full_name, group_name, student_id, status, must_change_password, source)
+            VALUES ($1,$2,$3,$4,$5,'active',true,'import') RETURNING *`, [v.email, hash, v.name, v.group, v.sid]);
+        await linkAttempts(row);
+        out.created++;
+      }
+    } catch (e) {
+      if (e.code === '23505') out.errors.push({ line: v.line, email: v.email, error: 'pochta yoki ID boshqa hisobda' });
+      else throw e;
+    }
+  }
+  // the first import switches accounts on, unless the teacher switched them off on purpose
+  if (out.created) await db.query(`INSERT INTO app_settings (key, value) VALUES ('student_accounts', 'on') ON CONFLICT (key) DO NOTHING`);
+  setFlagCache(null); flag.at = 0;
+  return out;
+}
+
+// teacher: back to the common first password (e.g. someone else used the student's account)
+async function adminResetPassword(id, password) {
+  const hash = await hashPassword(checkCommonPassword(password));
+  const row = await db.one(`UPDATE students SET password_hash = $2, must_change_password = true, failed_logins = 0, locked_until = NULL WHERE id = $1::uuid RETURNING id`, [id, hash]);
+  if (!row) throw new HttpError(404, 'Topilmadi');
+  await db.query('DELETE FROM student_sessions WHERE student = $1', [id]);
+  return { ok: true };
+}
+
+async function setAccountsSwitch(v) {
+  await db.query(`INSERT INTO app_settings (key, value, updated_at) VALUES ('student_accounts', $1, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`, [v ? 'on' : 'off']);
+  flag.at = 0;
+  return { accounts: await enabled() };
 }
 
 // ------------------------------------------------------------ progress
@@ -369,7 +483,7 @@ async function history(s) {
 }
 
 module.exports = {
-  COOKIE, enabled, loginRequired, domains, emailOk, current, requireStudent: require_, publicStudent,
+  COOKIE, enabled, loginRequired, selfSignup, domains, emailOk, changePassword, importStudents, adminResetPassword, setAccountsSwitch, current, requireStudent: require_, publicStudent,
   register, resend, verify, login, logout, forgot, reset, loginExternal, linkAttempts, sidTaken,
   progressMap, saveProgress, history, hashPassword, checkPasswordHash, sendVerify, sendReset,
 };

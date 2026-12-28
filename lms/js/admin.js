@@ -223,10 +223,15 @@
   // ------------------------------------------------------------ student accounts
   let stQuery = '';
   async function drawStudents(box) {
-    const { students, accounts } = await api('students', null, `&q=${encodeURIComponent(stQuery)}`);
+    const { students, accounts, self_signup: selfSignup, email_domain: dom } = await api('students', null, `&q=${encodeURIComponent(stQuery)}`);
     const search = h('input', { type: 'text', placeholder: 'Qidirish: ism, email, guruh, ID', value: stQuery, style: 'min-width:260px' });
     search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { stQuery = search.value.trim(); drawStudents(box); } });
     const ST = { active: 'faol', pending: 'tasdiqlanmagan', disabled: 'bloklangan' };
+    const resetPw = async (s) => {
+      const pw = prompt(`${s.full_name} uchun yangi boshlang'ich parol (kamida 8 belgi). Talaba kirgach uni almashtirishi shart bo'ladi; uning boshqa qurilmalardagi sessiyalari yopiladi.`);
+      if (!pw) return;
+      try { await api('student_password', { id: s.id, password: pw }); alert('Parol boshlang\'ich holatga qaytarildi. Uni talabaga ayting.'); drawStudents(box); } catch (e) { alert(e.message); }
+    };
     const act = async (name, body, ask) => { if (ask && !confirm(ask)) return; try { const r = await api(name, body); if (r.sent) alert(r.sent === 'verify' ? 'Tasdiqlash xati qayta yuborildi.' : 'Parolni tiklash havolasi yuborildi.'); drawStudents(box); } catch (e) { alert(e.message); } };
     const csv = () => {
       const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -250,13 +255,14 @@
     const rows = students.map((s) => {
       const tr = h('tr', { class: s.status === 'disabled' ? 'weak' : '' },
         h('td', {}, h('a', { href: 'javascript:void 0', onclick: () => detail(s, tr) }, s.full_name), h('div', { class: 'small muted' }, s.email)),
-        h('td', {}, s.group_name), h('td', {}, s.student_id), h('td', {}, ST[s.status] || s.status),
+        h('td', {}, s.group_name), h('td', {}, s.student_id), h('td', {}, ST[s.status] || s.status, s.status === 'active' && s.must_change_password ? h('div', { class: 'small muted' }, 'parol almashtirilmagan') : null),
         h('td', { class: 'small' }, fmt(s.created_at)), h('td', { class: 'small' }, fmt(s.last_login_at)),
         h('td', {}, `${s.lessons} dars · ${s.solved} mashq`), h('td', {}, s.attempts),
         h('td', { class: 'row' },
           h('button', { type: 'button', class: 'secondary', onclick: () => tr.replaceWith(edit(s)) }, 'Tahrirlash'),
           s.status === 'pending' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'active' }, `${s.email} hisobini email tasdig'isiz faollashtiraymi?`) }, 'Faollashtirish') : null,
-          s.status !== 'disabled' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_resend', { id: s.id }) }, s.status === 'pending' ? 'Xatni qayta yuborish' : 'Parol tiklash xati') : null,
+          s.status !== 'disabled' && selfSignup ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_resend', { id: s.id }) }, s.status === 'pending' ? 'Xatni qayta yuborish' : 'Parol tiklash xati') : null,
+          s.status === 'active' ? h('button', { type: 'button', class: 'secondary', onclick: () => resetPw(s) }, 'Parolni tiklash') : null,
           s.status === 'disabled' ? h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'active' }) }, 'Blokdan chiqarish')
             : h('button', { type: 'button', class: 'secondary', onclick: () => act('student_update', { id: s.id, status: 'disabled' }, `${s.full_name} hisobini bloklaymi? U tizimga kira olmaydi.`) }, 'Bloklash'),
           h('button', { type: 'button', class: 'secondary', onclick: () => act('student_delete', { id: s.id }, `${s.email} hisobini va uning dars/mashq tarixini butunlay o'chiraymi? Test natijalari saqlanib qoladi.`) }, 'O\'chirish')));
@@ -264,12 +270,62 @@
     });
     const counts = students.reduce((a, s) => ((a[s.status] = (a[s.status] || 0) + 1), a), {});
     box.replaceChildren(...[
-      accounts ? null : h('div', { class: 'note' }, 'Talaba hisoblari hozir o\'chiq: email yuborish sozlanmagan (docs/STUDENT_ACCOUNTS.md). Sozlanmaguncha test eski usulda (ism, guruh, ID) boshlanadi.'),
+      h('div', { class: 'note' }, accounts
+        ? ['Talaba hisoblari ', h('b', {}, 'yoqilgan'), ': darslar va test faqat kirgan talabaga ochiladi. ', selfSignup ? 'Talabalar o\'zi ham ro\'yxatdan o\'ta oladi (email sozlangan).' : 'O\'zi ro\'yxatdan o\'tish o\'chiq (email sozlanmagan): hisoblarni shu yerda ro\'yxat bilan qo\'shasiz.', ' ',
+          h('button', { type: 'button', class: 'secondary', onclick: () => act('students_switch', { on: false }, 'Talaba hisoblarini o\'chiraymi? Sayt kirishsiz ishlaydi, test esa ism/guruh/ID formasi bilan boshlanadi.') }, 'O\'chirish')]
+        : ['Talaba hisoblari hozir ', h('b', {}, 'o\'chiq'), ': sayt kirishsiz ishlaydi, test ism/guruh/ID formasi bilan boshlanadi. Talabalar ro\'yxatini yuklasangiz, hisoblar o\'zi yoqiladi. ',
+          students.length ? h('button', { type: 'button', class: 'secondary', onclick: () => act('students_switch', { on: true }) }, 'Yoqish') : null]),
+      studentImportBox(box, dom),
       h('div', { class: 'row' }, search, h('button', { type: 'button', class: 'secondary', onclick: () => { stQuery = search.value.trim(); drawStudents(box); } }, 'Qidirish'),
         h('button', { type: 'button', class: 'secondary', onclick: csv }, 'CSV'),
         h('span', { class: 'muted small' }, `Jami ${students.length}: faol ${counts.active || 0}, tasdiqlanmagan ${counts.pending || 0}, bloklangan ${counts.disabled || 0}`)),
       students.length ? h('table', { class: 'tbl' }, h('tr', {}, ['Talaba', 'Guruh', 'ID', 'Holat', 'Ro\'yxatdan', 'Oxirgi kirish', 'Faollik', 'Test', ''].map((x) => h('th', {}, x))), rows)
         : h('p', { class: 'muted' }, 'Hali ro\'yxatdan o\'tgan talaba yo\'q.')].filter(Boolean));
+  }
+
+
+  // university list -> accounts with one common first password (changed at the first login)
+  function parseList(text) {
+    const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const delim = ['\t', ';', ','].find((d) => lines[0].includes(d)) || ',';
+    const split = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out; };
+    let rows = lines.map(split);
+    // a header row decides the column order; without one: email, name, group, student ID
+    const head = rows[0].map((x) => x.toLowerCase());
+    const find = (re) => head.findIndex((x) => re.test(x));
+    let col = { email: 0, name: 1, group: 2, sid: 3 };
+    if (!rows[0].some((x) => x.includes('@'))) {
+      col = { email: find(/mail|pochta|e-?pochta/), name: find(/ism|fio|f\.i\.o|name|talaba$/), group: find(/guruh|group/), sid: find(/\bid\b|talaba.?id|raqam|student/) };
+      rows = rows.slice(1);
+    }
+    return rows.map((r) => ({ email: r[col.email] || '', name: r[col.name] || '', group: r[col.group] || '', student_id: r[col.sid] || '' }));
+  }
+  function studentImportBox(box, dom) {
+    const ta = h('textarea', { rows: 6, style: 'width:100%;font-family:monospace;font-size:13px', placeholder: `email;familiya ism;guruh;talaba ID\nali.valiyev@${dom};Valiyev Ali;KI-24-01;2410001\n…\n\n(Excel'dan nusxalab qo'yish yoki .csv faylni tanlash mumkin)` });
+    const file = h('input', { type: 'file', accept: '.csv,.txt,text/csv' });
+    file.onchange = async () => { if (file.files[0]) ta.value = await file.files[0].text(); };
+    const pw = h('input', { type: 'text', placeholder: 'umumiy boshlang\'ich parol (kamida 8 belgi)', autocomplete: 'off', style: 'min-width:280px' });
+    const log = h('div', { class: 'small' });
+    const go = h('button', { type: 'button' }, 'Talabalarni yuklash');
+    go.onclick = async () => {
+      const rows = parseList(ta.value);
+      if (!rows.length) { log.className = 'small bad'; log.textContent = 'Ro\'yxat bo\'sh.'; return; }
+      if (pw.value.trim().length < 8) { log.className = 'small bad'; log.textContent = 'Boshlang\'ich parol kamida 8 belgi bo\'lsin.'; return; }
+      if (!confirm(`${rows.length} ta qator yuklansinmi? Yangi talabalarga “${pw.value.trim()}” paroli beriladi; mavjud hisoblarning parollari o'zgarmaydi.`)) return;
+      go.disabled = true; log.className = 'small'; log.textContent = 'Yuklanmoqda…';
+      try {
+        const r = await api('students_import', { rows, password: pw.value.trim() });
+        log.className = 'small ' + (r.errors.length ? 'bad' : 'ok');
+        log.replaceChildren(h('div', {}, `✓ yangi: ${r.created}, yangilangan: ${r.updated}, xato: ${r.errors.length}`),
+          ...r.errors.slice(0, 200).map((e) => h('div', {}, `${e.line}-qator ${e.email || ''}: ${e.error}`)));
+        if (!r.errors.length) ta.value = '';
+        setTimeout(() => drawStudents(box), r.errors.length ? 8000 : 1500);
+      } catch (e) { log.className = 'small bad'; log.textContent = e.message; } finally { go.disabled = false; }
+    };
+    return h('details', { class: 'card' }, h('summary', {}, h('b', {}, 'Talabalar ro\'yxatini yuklash')),
+      h('p', { class: 'small muted' }, `Ustunlar: korporativ pochta (@${dom}), familiya ism, guruh, talaba ID. Sarlavha qatori bo'lsa, ustun tartibi undan aniqlanadi. Hammaga bitta boshlang'ich parol beriladi; talaba birinchi kirishda uni albatta o'zgartiradi. Parol saytda va repoda saqlanmaydi, faqat uning xeshi bazada. Qayta yuklash ism/guruh/ID ni yangilaydi, parollarga tegmaydi.`),
+      ta, h('div', { class: 'row', style: 'margin-top:8px' }, file, pw, go), log);
   }
 
   // ------------------------------------------------------------ QA + math findings (moved here from the student pages)

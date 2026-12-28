@@ -8,11 +8,12 @@ const lmsEnv = () => String(process.env.LMS_ENV || 'production').replace(/["'\s]
 
 module.exports = handler({
   // no database; cached at the edge so a cold function start does not delay every first page view
-  'GET config': ({ res }) => {
-    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
+  'GET config': async ({ res }) => {
+    // short edge cache: the teacher's accounts switch shows up within a minute
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=86400');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     const S = require('./_lib/students.js');
-    res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null, accounts: S.enabled(), login_required: S.loginRequired(), email_domain: S.domains()[0] }));
+    res.end(JSON.stringify({ api: true, env: lmsEnv(), blob: blob.mode() !== null, accounts: await S.enabled().catch(() => false), login_required: await S.loginRequired().catch(() => false), self_signup: S.selfSignup(), email_domain: S.domains()[0] }));
   },
   'GET videos': async ({ q, req, res }) => {
     const m = q.get('module');
@@ -29,4 +30,4 @@ module.exports = handler({
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.end(JSON.stringify({ module: m, videos: rows.filter((r) => r.url || r.error) }));
   },
-}, { noDb: ['GET config'] });
+});

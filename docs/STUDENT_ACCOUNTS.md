@@ -1,6 +1,19 @@
 # Talaba hisoblari: ro'yxatdan o'tish, tasdiqlash, kirish
 
-## Qanday ishlaydi
+## Asosiy usul: o'qituvchi ro'yxatni yuklaydi (email kerak emas)
+
+1. O'qituvchi paneli → **Talabalar** → **Talabalar ro'yxatini yuklash**. Ustunlar: korporativ pochta (`…@tiumail.uz`), familiya ism, guruh, talaba ID. Excel'dan nusxalab qo'yish yoki `.csv` faylni tanlash mumkin; sarlavha qatori bo'lsa (Pochta, F.I.O, Guruh, Talaba ID) ustun tartibi undan aniqlanadi.
+2. **Umumiy boshlang'ich parol** kiriting (kamida 8 belgi) → **Talabalarni yuklash**. Har qator natijasi ko'rsatiladi (yangi / yangilangan / xato sababi bilan). Parol repoda ham, saytda ham saqlanmaydi, bazada faqat xeshi.
+3. Birinchi yuklash talaba hisoblarini o'zi yoqadi: shundan keyin darslar va test faqat kirgan talabaga ochiladi. Panelda **O'chirish / Yoqish** tugmasi bor.
+4. Talaba pochtasi va boshlang'ich parol bilan kiradi → darhol **yangi parol o'rnatish** sahifasi chiqadi (majburiy, egasining qarori 2026-12-28). Parol almashtirilmaguncha na dars, na test ochiladi. Panelda bunday talabalar “parol almashtirilmagan” deb belgilanadi.
+5. Parolni unutgan yoki hisobiga boshqa birov kirgan talaba uchun: **Parolni tiklash** → yangi boshlang'ich parol; talabaning barcha sessiyalari yopiladi va u yana parolni almashtiradi.
+6. Ro'yxatni qayta yuklash ism, guruh va ID ni yangilaydi, talabalar o'zgartirgan parollarga tegmaydi.
+
+Profil sahifasida talaba istalgan vaqtda **Parolni o'zgartirish** mumkin. Email sozlanmagan bo'lsa “Ro'yxatdan o'tish” va “Parolni unutdingizmi?” ko'rinmaydi; o'rniga “parolni o'qituvchingiz beradi” degan izoh chiqadi. Imtihonda ism, guruh va ID so'ralmaydi: ular hisobdan olinadi.
+
+## Qo'shimcha usul: talaba o'zi ro'yxatdan o'tadi (email sozlansa)
+
+## Qanday ishlaydi (o'zi ro'yxatdan o'tganda)
 
 1. Talaba saytga kiradi → **Kirish** oynasi. Hisobi yo'q bo'lsa **Ro'yxatdan o'tish**: universitet pochtasi (`…@tiumail.uz`), familiya-ism, guruh, talaba ID, parol (kamida 8 belgi, harf va raqam).
 2. Server pochtaga **tasdiqlash xati** yuboradi. Talaba xatdagi tugmani bosadi → hisob **faol** bo'ladi va talaba avtomatik kiradi. Havola 48 soat amal qiladi; kelmasa “Xatni qayta yuborish”.
@@ -22,7 +35,7 @@ Qidirish, CSV, har talaba bo'yicha faollik va test urinishlari (ismni bosing). A
 
 ## Sozlash (bir marta, egasi qiladi)
 
-Hisoblar email yuborish sozlangan zahoti o'zi yoqiladi. Sozlanmaguncha sayt avvalgidek ishlaydi (test ism/guruh/ID formasi bilan).
+Bu bo'lim faqat talabalar o'zi ro'yxatdan o'tishi va parolni pochta orqali tiklashi uchun kerak. Ro'yxat bilan yuklash usuli emailsiz ishlaydi.
 
 ### A variant (tavsiya, domen kerak emas): Gmail SMTP
 
@@ -60,7 +73,7 @@ Ikkalasi ham kiritilsa Resend ishlatiladi (`EMAIL_PROVIDER=smtp` bilan majburlas
 |---|---|
 | `STUDENT_EMAIL_DOMAIN` | ruxsat etilgan pochta domeni (standart `tiumail.uz`; vergul bilan bir nechta) |
 | `STUDENT_LOGIN_REQUIRED=0` | darslarni kirmasdan ham ko'rish mumkin (test baribir faqat hisobdan) |
-| `STUDENT_ACCOUNTS=off` | hisoblarni vaqtincha o'chirish |
+| `STUDENT_ACCOUNTS=off` / `on` | hisoblarni majburan o'chirish / yoqish (paneldagi tugmadan ustun) |
 
 Tekshirish: sozlab Redeploy qilgach, o'zingiz `@tiumail.uz` pochta bilan ro'yxatdan o'ting. Xat “Spam”ga tushsa, talabalarga oldindan ayting.
 

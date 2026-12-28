@@ -142,7 +142,7 @@ module.exports = handler({
     auth.requireAdmin(req);
     const term = String(q.get('q') || '').trim().slice(0, 80);
     const rows = await db.query(
-      `SELECT s.id, s.email, s.full_name, s.group_name, s.student_id, s.status, s.auth_provider, s.email_verified_at, s.created_at, s.last_login_at,
+      `SELECT s.id, s.email, s.full_name, s.group_name, s.student_id, s.status, s.auth_provider, s.must_change_password, s.source, s.email_verified_at, s.created_at, s.last_login_at,
               (SELECT count(*)::int FROM student_progress p WHERE p.student = s.id AND p.item_key NOT LIKE 'visit:%' AND p.correct) AS solved,
               (SELECT count(*)::int FROM student_progress p WHERE p.student = s.id AND p.item_key LIKE 'visit:%') AS lessons,
               (SELECT max(last_at) FROM student_progress p WHERE p.student = s.id) AS last_activity,
@@ -150,7 +150,7 @@ module.exports = handler({
          FROM students s
         WHERE $1 = '' OR s.email ILIKE '%' || $1 || '%' OR s.full_name ILIKE '%' || $1 || '%' OR s.group_name ILIKE '%' || $1 || '%' OR s.student_id ILIKE '%' || $1 || '%'
         ORDER BY s.created_at DESC LIMIT 3000`, [term]);
-    return { students: rows, accounts: students.enabled() };
+    return { students: rows, accounts: await students.enabled(), self_signup: students.selfSignup(), email_domain: students.domains()[0] };
   },
   'GET student': async ({ req, q }) => {
     auth.requireAdmin(req);
@@ -175,6 +175,18 @@ module.exports = handler({
     if (status === 'active') await students.linkAttempts(row);
     delete row.password_hash;
     return { student: row };
+  },
+  'POST students_import': async ({ req, body }) => {
+    auth.requireAdmin(req);
+    return students.importStudents(body.rows, body.password);
+  },
+  'POST student_password': async ({ req, body }) => {
+    auth.requireAdmin(req);
+    return students.adminResetPassword(uid(body.id), body.password);
+  },
+  'POST students_switch': async ({ req, body }) => {
+    auth.requireAdmin(req);
+    return students.setAccountsSwitch(!!body.on);
   },
   'POST student_resend': async ({ req, body }) => {
     auth.requireAdmin(req);

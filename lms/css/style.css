@@ -298,10 +298,11 @@ body.exam-mode .topbar{display:none}
 .proctor-cambox{margin-left:auto}.proctor-cam{width:120px;height:90px;object-fit:cover;border-radius:6px;transform:scaleX(-1);display:block;background:#000}
 .proctor-cover{display:none;position:fixed;inset:0;z-index:50;background:#16213a;align-items:center;justify-content:center}.proctor-cover.on{display:flex}.proctor-cover .card{max-width:460px;text-align:center}
 .proctor-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:var(--bad);color:#fff;border-radius:8px;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none}.proctor-toast.on{opacity:1}
+.proctor-sheet{position:relative}.proctor-mark{position:absolute;inset:0;z-index:5;pointer-events:none;user-select:none;-webkit-user-select:none;background-repeat:repeat}
 body.exam-mode main{user-select:none;-webkit-user-select:none}body.exam-mode input,body.exam-mode textarea{user-select:text}
 .card.ex.saved{border-color:#9db7e5}
 .card.ex.dirty{border-color:#d9a441;box-shadow:0 0 0 1px #d9a441 inset}
-img.snap{width:96px;border-radius:4px}.risk-yuqori{color:var(--bad)}.risk-orta{color:var(--warn)}.risk-past{color:var(--ok)}
+img.snap{width:96px;border-radius:4px;cursor:zoom-in}img.snap.big{width:320px;cursor:zoom-out}.risk-yuqori{color:var(--bad)}.risk-orta{color:var(--warn)}.risk-past{color:var(--ok)}
 
 /* module 10: algorithm traces, string matcher, scheduler, growth plots */
 .arr { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
@@ -405,3 +406,56 @@ footer.site{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}f
 .auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:14px}
 button.busy{opacity:.7;cursor:progress}
 @media (max-width:480px){.fld-row{flex-direction:column}.auth-card{padding:22px 18px}.acct-me .nm{display:none}}
+
+/* mobile (phones and touch screens): keep this block last */
+.katex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.formulas li .md{min-width:0;max-width:100%}
+.lecture pre,.md pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.md :not(pre)>code{overflow-wrap:anywhere}
+.touch-keys{display:none}
+body.exam-mode main{-webkit-touch-callout:none}
+@supports (height:100dvh){.slv.full .slv-stage{max-height:calc(100dvh - 120px);max-width:calc((100dvh - 120px)*16/9)}}
+@media (pointer:coarse){
+  .touch-keys{display:flex}
+  input[inputmode=decimal]+.touch-keys{display:inline-flex;margin:0 0 0 8px;vertical-align:middle}
+  /* below 16px an iPhone zooms the page in when a field gets the focus */
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em)!important;min-height:40px}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none}
+  button,.btn{min-height:40px;touch-action:manipulation}
+  .chip{min-height:36px;padding:4px 12px;border-radius:18px}
+  .keys button{min-width:42px;font-size:17px}
+  .slv-dots button{min-width:38px;height:38px;min-height:38px}
+  button.cell,.bit{min-width:38px;min-height:38px}.bitrow{flex-wrap:wrap}
+  .qcell{min-height:0}
+  .order li{display:flow-root;margin:8px 0}.order li .mv button{min-width:42px;padding:0 10px}
+  .topbar .nav-link,.auth-links a,.refs a,.lesson .crumbs a{padding-top:8px;padding-bottom:8px}
+}
+@media (max-width:720px){
+  main table{display:block;position:relative;width:fit-content;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  main input,main select,main textarea,main label{max-width:100%}
+  .qline label{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+  /* long formulas continue on the next line instead of hiding behind the edge */
+  .katex-display>.katex{white-space:normal}.katex-display>.katex>.katex-html{display:block}
+  .sv-grid{gap:2px;grid-template-columns:repeat(10,minmax(0,1fr))}.sv-grid .sv{padding:2px 0;font-size:.8em}
+  .formulas li .md{overflow-x:auto;overflow-y:hidden}
+  table.tbl.stack{display:block;width:100%;overflow:visible;border:0;background:none}
+  table.tbl.stack tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px;padding:6px 0}
+  table.tbl.stack tr:first-child{display:none}
+  table.tbl.stack td{display:block;border:0;padding:5px 14px}
+  table.tbl.stack td:not(:first-child)::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
+  table.tbl.stack tr.weak{background:var(--badbg)}table.tbl.stack tr.good{background:var(--okbg)}
+  .proctor-bar{gap:4px 8px;padding:6px 10px;font-size:14px;margin:0 -10px}
+  .proctor-bar>span:first-child{flex:1 0 60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;order:3}
+  .proctor-cam{width:44px;height:44px}
+  .proctor-cover .card{margin:16px}.proctor-toast{width:max-content;max-width:calc(100vw - 24px);text-align:center}
+  .slv.full{padding:10px}
+}
+/* a phone on its side: the slide gets the whole height */
+@media (max-height:480px) and (orientation:landscape){
+  .topbar{position:static}
+  .slv.full{padding:6px}.slv.full .slv-dots,.slv.full .slv-meta{display:none}.slv.full .slv-bar{margin-top:6px;flex-wrap:nowrap}
+  .slv.full .slv-stage{max-height:calc(100vh - 64px);max-width:calc((100vh - 64px)*16/9)}
+  @supports (height:100dvh){.slv.full .slv-stage{max-height:calc(100dvh - 64px);max-width:calc((100dvh - 64px)*16/9)}}
+}
+/* teacher panel on a phone */
+@media (max-width:720px){main .mono{overflow-wrap:anywhere}}

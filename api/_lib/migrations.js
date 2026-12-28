@@ -186,4 +186,18 @@ ALTER TABLE attempts ADD COLUMN IF NOT EXISTS account_id uuid;
 CREATE INDEX IF NOT EXISTS attempts_account_idx ON attempts (account_id, started_at DESC);
 `,
   },
+  {
+    // Accounts loaded by the teacher from the university list: one common first password that
+    // must be changed at the first login. app_settings keeps switches the teacher sets in the panel.
+    version: '004_student_import.sql',
+    sql: `
+ALTER TABLE students ADD COLUMN IF NOT EXISTS must_change_password boolean NOT NULL DEFAULT false;
+ALTER TABLE students ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'self';
+CREATE TABLE IF NOT EXISTS app_settings (
+  key         text PRIMARY KEY,
+  value       text NOT NULL,
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+`,
+  },
 ];
