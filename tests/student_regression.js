@@ -223,6 +223,8 @@ let COMMON;
     } finally { srv2.kill(); }
   } catch (e) { failed++; console.error(e); } finally {
     srv.kill();
+    // leave an empty database: the accounts switched on here must not leak into the next test file
+    await db.query('DROP SCHEMA public CASCADE').then(() => db.query('CREATE SCHEMA public')).catch((e) => console.error(e.message));
     await db.end();
   }
   if (failed) { console.error(`student_regression: ${failed} failed`); process.exit(1); }

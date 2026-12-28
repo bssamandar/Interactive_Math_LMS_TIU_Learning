@@ -168,7 +168,29 @@
       if (inline) html = html.replace(/^<p>([\s\S]*)<\/p>\s*$/, '$1');
       n.innerHTML = html;
     }
+    fitMath();
   }
+  // Inline formulas wrap between their parts; one that is still wider than its column gets its own
+  // horizontal scroll instead of widening the page (phones). Measured once layout is known.
+  let fitQueued = false;
+  function fitMath() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(() => {
+      fitQueued = false;
+      const all = [...document.querySelectorAll('.katex')].filter((k) => !k.closest('.katex-display'));
+      all.forEach((k) => k.classList.remove('wide'));
+      const limit = document.documentElement.clientWidth;
+      const wide = all.filter((k) => {
+        const box = k.closest('p, li, td, th, dd, dt, h1, h2, h3, label, blockquote, .md') || k.parentElement;
+        const right = Math.min(limit, box.getBoundingClientRect().right);
+        return [...k.querySelectorAll(':scope > .katex-html > .base')].some((b) => b.getBoundingClientRect().right > right + 1);
+      });
+      wide.forEach((k) => k.classList.add('wide'));
+    });
+  }
+  let fitW = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== fitW) { fitW = window.innerWidth; fitMath(); } });
   window.renderMath = renderMath;
   const md = (text, tag = 'div', cls = '') => { const e = h(tag, { class: ('md ' + cls).trim() }, text); return e; };
 
@@ -291,7 +313,7 @@
   // Only the visible slide's image is requested (plus the next one, preloaded), so long decks stay light.
   function slideViewer(M, frames) {
     if (!frames.length) return null;
-    let i = 0, touchX = null;
+    let i = 0, touch = null;
     const stage = h('div', { class: 'slv-stage', tabindex: '0', role: 'region', 'aria-roledescription': 'slaydlar', 'aria-label': 'Slaydlar' });
     const cap = h('div', { class: 'cap' }), cnt = h('span', { class: 'cnt' }), meta = h('div', { class: 'slv-meta' });
     const prev = h('button', { type: 'button', class: 'slv-nav prev', 'aria-label': 'Oldingi slayd', onclick: () => go(i - 1) }, '‹');
@@ -336,8 +358,14 @@
       else if (e.key === 'Escape' && root.classList.contains('full')) toggleFull();
       else if ((e.key === 'f' || e.key === 'F') && e.target === stage) toggleFull();
     });
-    stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+    // one-finger horizontal swipe turns the slide; pinching, or moving around a zoomed slide, does not
+    const zoomed = () => !!window.visualViewport && window.visualViewport.scale > 1.05;
+    stage.addEventListener('touchstart', (e) => { touch = e.touches.length === 1 && !zoomed() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y; touch = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy) && !zoomed()) go(i + (dx < 0 ? 1 : -1));
+    });
     stage.addEventListener('dblclick', toggleFull);
     go(0);
     return root;
@@ -453,11 +481,27 @@
   const fmtTime = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
   let activeExam = null; // {mid, session}
 
+  // The student's name and ID, faint and repeated over the questions: a photo of the screen shows whose it is.
+  // (drawn as one background image, so it costs nothing to scroll and never catches a touch or click)
+  function examWatermark(student) {
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const cut = (t) => { const a = [...String(t)]; return a.length > 34 ? a.slice(0, 33).join('') + '…' : a.join(''); };
+    const lines = [cut(student.name || ''), student.id ? 'ID ' + cut(student.id) : cut(student.group || '')].filter(Boolean);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="140"><g transform="rotate(-20 140 70)" fill="#16213a" fill-opacity=".11" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">${lines.map((t, i) => `<text x="140" y="${65 + i * 20}">${esc(t)}</text>`).join('')}</g></svg>`;
+    const el = h('div', { class: 'proctor-mark', 'aria-hidden': 'true' });
+    el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    return el;
+  }
+
   function examRules(s, cfg) {
     return [
-      cfg.fullscreen && 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.',
+      cfg.fullscreen && (Proctor.fullscreenSupported() ? 'Test to\'liq ekran rejimida o\'tadi; undan chiqish qayd etiladi.' : 'Bu qurilma to\'liq ekran rejimini qo\'llamaydi, shuning uchun test oddiy oynada o\'tadi. Qolgan nazorat to\'liq ishlaydi.'),
+      Proctor.isMobile() && 'Telefonda: boshlashdan oldin “Bezovta qilmang” rejimini yoqing, batareyani tekshiring va telefonni yuzingiz ko\'rinadigan qilib tik qo\'ying. Boshqa ilovaga o\'tish yoki ekranni qulflash qayd etiladi.',
       'Boshqa tab, oyna yoki ilovaga o\'tish, nusxa olish/qo\'yish, o\'ng tugma, chop etish qayd etiladi va bloklanadi.',
-      cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi. Hisobotga test boshida bitta boshlang'ich kichik surat va qoidabuzarlik paytidagi kichik suratlar qo'shiladi; hisobot faqat o'qituvchiga yuboriladi va serverga yetib borgach bu kompyuterdan o'chiriladi.`,
+      cfg.webcam !== 'off' && `Veb-kamera ${cfg.webcam === 'required' ? 'majburiy' : 'ixtiyoriy'}: yuz yo'qligi yoki kadrda bir nechta odam brauzerning o'zida aniqlanadi. Video hech qayerga yuborilmaydi va yozilmaydi. Hisobotga test boshida bitta boshlang'ich kichik surat va qoidabuzarlik paytidagi kichik suratlar qo'shiladi; hisobot faqat o'qituvchiga yuboriladi va serverga yetib borgach bu qurilmadan o'chiriladi.`,
+      cfg.webcam !== 'off' && cfg.detect_phone && 'Kamera kadrida telefon ko\'rinsa, bu jiddiy qoidabuzarlik sifatida surat bilan qayd etiladi. Yoningizdagi telefonni oldindan olib qo\'ying.',
+      cfg.webcam !== 'off' && cfg.detect_gaze && 'Uzoq vaqt pastga yoki chetga qarash ham o\'qituvchi uchun qayd etiladi, lekin jiddiy qoidabuzarlik hisoblanmaydi: qog\'ozda hisoblash mumkin.',
+      'Savollar ustida ismingiz va ID raqamingiz xira yozuvda turadi: savollar surati tarqalsa, u kimniki ekani bilinadi.',
       cfg.microphone !== 'off' && 'Mikrofon: faqat ovoz darajasi o\'lchanadi (gapirish aniqlanadi), ovoz yozilmaydi.',
       `Vaqt: ${s.time_limit_min || '—'} daqiqa. Sahifani yangilash vaqtni to'xtatmaydi.`,
       cfg.max_violations > 0 && `${cfg.max_violations} ta jiddiy qoidabuzarlikdan keyin test avtomatik topshiriladi.`,
@@ -542,10 +586,11 @@
       const student = { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() };
       runExam(M, null, cfg, student, null, msg, startBtn, { start: () => apiExam('start', { module: M.id, student, access_code: code ? code.value.trim() : null }) });
     };
+    Proctor.preload(cfg);
     app.replaceChildren(...head,
       h('div', { class: 'card proctor-intro' },
         h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, examRules(s, cfg).map((r) => h('li', {}, r))),
-        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati faqat kamera kadridagi narsani ko\'radi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
         me ? h('div', { class: 'note' }, 'Talaba: ', h('b', {}, me.name), ` · ${me.group} · ID ${me.student_id}`, h('div', { class: 'muted small' }, 'Ma\'lumot xato bo\'lsa, o\'qituvchiga ayting.')) : null,
         h('div', { class: 'form-row' }, me ? null : [name, group, sid], code),
         h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
@@ -583,14 +628,22 @@
       startBtn.disabled = true; msg.className = 'feedback info'; msg.textContent = 'Kamera va yuz aniqlash yuklanmoqda…';
       runExam(M, restricted, cfg, { name: name.value.trim(), group: group.value.trim(), id: sid.value.trim() || null }, null, msg, startBtn);
     };
+    Proctor.preload(cfg);
     app.replaceChildren(...head,
       h('div', { class: 'card proctor-intro' },
         h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, rules.map((r) => h('li', {}, r))),
-        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
+        h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati faqat kamera kadridagi narsani ko\'radi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
         h('div', { class: 'form-row' }, name, group, sid),
         h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
         h('div', { class: 'muted' }, `Urinishlar: ${used} / ${max}`),
         h('div', { class: 'actions' }, startBtn), msg));
+  }
+
+  function cameraHelp(error) {
+    const base = `Kamera ishga tushmadi (${error || 'xato'}). Bu test uchun kamera majburiy. `;
+    if (error === 'NoCameraAPI') return base + 'Bu brauzer kameradan foydalana olmaydi. Havola Telegram yoki boshqa ilova ichida ochilgan bo\'lsa, uni Chrome (Android) yoki Safari (iPhone) da oching.';
+    if (error === 'NotReadableError') return base + 'Kamerani boshqa ilova band qilgan bo\'lishi mumkin: uni yoping va qayta urinib ko\'ring.';
+    return base + 'Brauzerda kameraga ruxsat bering (manzil satridagi belgi yoki brauzer sozlamalari) va qayta urinib ko\'ring.';
   }
 
   // remote (server-graded): {start: () => paper} for a new attempt, or {token, paper} to continue one
@@ -630,7 +683,7 @@
       const shown = performance.now();
       if (left !== null) leftEl.textContent = fmtTime(left);
       app.replaceChildren(crumbs(M, 'Mavzuviy nazorat'), h('h1', {}, 'Mavzuviy nazorat'),
-        h('div', { class: 'card msg bad' }, !session.camera.ok ? `Kamera ishga tushmadi (${session.camera.error || 'xato'}). Bu test uchun kamera majburiy: brauzerda kameraga ruxsat bering (manzil satridagi kamera belgisi) va qayta urinib ko'ring.` : 'Mikrofonga ruxsat berilmadi; bu test uchun u majburiy. Ruxsat berib, qayta urinib ko\'ring.'),
+        h('div', { class: 'card msg bad' }, !session.camera.ok ? cameraHelp(session.camera.error) : 'Mikrofonga ruxsat berilmadi; bu test uchun u majburiy. Ruxsat berib, qayta urinib ko\'ring.'),
         left !== null ? h('p', {}, 'Qolgan vaqt: ', leftEl, ' — vaqt to\'xtamaydi.') : null,
         h('p', { class: 'muted' }, 'Saqlangan javoblaringiz serverda turibdi.'),
         h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => { clearInterval(t); viewTestServer(M); } }, 'Qayta urinish')));
@@ -639,7 +692,7 @@
     if (!session.camera.ok) {
       session.stop(); localStorage.removeItem('tiu-proctor-active-v1');
       if (!remote) { const a = JSON.parse(localStorage.getItem(AKEY) || '{}'); a[M.id] = Math.max(0, (a[M.id] || 1) - 1); localStorage.setItem(AKEY, JSON.stringify(a)); }
-      if (msg) { msg.className = 'feedback bad'; msg.textContent = `Kamera ishlamadi (${session.camera.error}). Bu test uchun kamera majburiy: brauzerda kameraga ruxsat bering va qayta urinib ko'ring.`; }
+      if (msg) { msg.className = 'feedback bad'; msg.textContent = cameraHelp(session.camera.error); }
       if (startBtn) startBtn.disabled = false;
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       return;
@@ -662,7 +715,7 @@
     activeExam = { mid: M.id, session };
     document.body.classList.add('exam-mode');
 
-    const sec = h('section');
+    const sec = h('section', { class: 'proctor-sheet' });
     const savedIds = new Set(paper ? paper.saved : Object.keys(session.state.answers));
     const inflight = new Set(), dirtyIds = new Set();
     const onAnswer = paper ? (id, value, raw) => {
@@ -685,13 +738,24 @@
         { dialect: M.module.dialect, renderMath, exam: true, onAnswer, initial, onDirty: (id, d) => { if (d) dirtyIds.add(id); else dirtyIds.delete(id); },
           onResult: (id, ok, raw) => session.saveAnswer(id, ok, raw) });
     });
+    sec.append(examWatermark(session.state.student));
     const total = items.reduce((a, i) => a + (i.points || 0), 0);
     // server mode: the server's deadline, corrected for this computer's clock
     // measured from the moment the server's answer arrived, on the monotonic clock, so the time spent
     // starting the camera is not added to the student's time (TECH-10)
-    const deadline = paper ? (paper.deadline_at ? paper._recv + (Date.parse(paper.deadline_at) - Date.parse(paper.server_now)) : 0) : null;
+    const deadlineOf = (st) => (st.deadline_at ? st._recv + (Date.parse(st.deadline_at) - Date.parse(st.server_now)) : 0);
+    let deadline = paper ? deadlineOf(paper) : null;
     const nowMs = () => (paper ? performance.now() : Date.now());
-    const localDeadline = paper ? deadline : session.state.t0 + (s.time_limit_min || 0) * 60000;
+    const localDeadline = () => (paper ? deadline : session.state.t0 + (s.time_limit_min || 0) * 60000);
+    // the monotonic clock stops while a phone sleeps: ask the server for the time left on return
+    const resync = async () => {
+      if (!paper || document.hidden || finishing) return;
+      try {
+        const st = await apiExam('state', { token: paper.token });
+        if (st.finished) finish(st.reason || 'timeout'); else deadline = deadlineOf(st);
+      } catch (e) { /* offline: the server still enforces its deadline */ }
+    };
+    document.addEventListener('visibilitychange', resync);
     const confirmBox = h('div', { class: 'actions' });
     const submitBtn = h('button', { type: 'button' }, 'Testni topshirish');
     submitBtn.onclick = () => {
@@ -705,12 +769,12 @@
     };
     const fsCover = h('div', { class: 'proctor-cover' }, h('div', { class: 'card' }, h('h2', {}, 'Test to\'liq ekranda davom etadi'),
       h('p', {}, 'Savollar faqat to\'liq ekran rejimida ko\'rinadi. To\'liq ekrandan chiqish qoidabuzarlik sifatida qayd etiladi.'),
-      h('button', { type: 'button', onclick: () => session.requestFullscreen() }, 'To\'liq ekranga o\'tish')));
+      h('button', { type: 'button', onclick: () => session.requestFullscreen().then(tick) }, 'To\'liq ekranga o\'tish')));
     const tick = () => {
       if (finishing) return;
-      if (localDeadline && s.time_limit_min) { const left = Math.round((localDeadline - nowMs()) / 1000); timerEl.textContent = '⏱ ' + fmtTime(left); timerEl.classList.toggle('bad', left < 120); if (left <= 0) return finish('timeout'); }
+      if (localDeadline() && s.time_limit_min) { const left = Math.round((localDeadline() - nowMs()) / 1000); timerEl.textContent = '⏱ ' + fmtTime(left); timerEl.classList.toggle('bad', left < 120); if (left <= 0) return finish('timeout'); }
       else timerEl.textContent = '⏱ ' + fmtTime(session.elapsed());
-      fsCover.classList.toggle('on', cfg.fullscreen && !session.isFull());
+      fsCover.classList.toggle('on', session.needsFullscreen());
     };
     const timer = setInterval(tick, 500);
     const bar = h('div', { class: 'proctor-bar' }, h('span', {}, `${M.id} · ${session.state.student.name} · ${attempt}-urinish`), timerEl, violEl, faceEl, camBox);
@@ -718,7 +782,7 @@
     renderMath(app); tick(); updViol();
 
     async function finish(reason) {
-      if (finishing) return; finishing = true; clearInterval(timer);
+      if (finishing) return; finishing = true; clearInterval(timer); document.removeEventListener('visibilitychange', resync);
       if (paper) return finishRemote(reason);
       const ans = session.state.answers;
       const score = items.reduce((a, i) => a + (ans[i.id] && ans[i.id].ok ? i.points || 0 : 0), 0);
@@ -808,11 +872,15 @@
       download('nazorat_hisobotlari.csv', '﻿' + lines.join('\n'), 'text/csv');
     };
     const detail = (r) => {
+      const look = Proctor.lookTotals(r.events), phones = r.events.filter((e) => e.type === 'phone').length;
+      const blind = !r.events.some((e) => e.type === 'detector_ready') || r.events.some((e) => e.type === 'detector_off');
       const ev = r.events.map((e) => h('tr', { class: (Proctor.EVENTS[e.type] || [0])[0] >= 2 ? 'weak' : '' }, h('td', {}, fmtTime(e.t)), h('td', {}, Proctor.label(e.type)),
-        h('td', { class: 'small mono' }, e.data ? JSON.stringify(e.data) : ''), h('td', {}, e.snapshot ? h('img', { src: e.snapshot, class: 'snap' }) : '')));
+        h('td', { class: 'small mono' }, e.data ? JSON.stringify(e.data) : ''), h('td', {}, e.snapshot ? h('img', { src: e.snapshot, class: 'snap', title: 'Kattalashtirish', onclick: (ev) => ev.target.classList.toggle('big') }) : '')));
       out.replaceChildren(h('button', { type: 'button', class: 'secondary', onclick: draw }, '← Ro\'yxat'),
         h('h2', {}, `${r.student.name} · ${r.student.group} · ${r.module} · ${r.attempt}-urinish`),
         h('p', {}, `Boshlandi: ${new Date(r.started_at).toLocaleString()} · ball ${scoreText(r)} · xavf ${r.risk.level} (${r.risk.score}) · butunlik: ${r._v.ok ? 'tasdiqlandi (' + r.chain.algo + ')' + (r._v.unchecked && r._v.unchecked.length ? `, suratsiz ${r._v.unchecked.length} ta voqea tekshirilmadi` : '') : 'BUZILGAN'}`),
+        h('p', {}, `Kadrda telefon: ${phones} marta · uzoq pastga qarash: ${look.look_down.n} marta (jami ${fmtTime(look.look_down.s)}) · uzoq chetga qarash: ${look.look_aside.n} marta (jami ${fmtTime(look.look_aside.s)})`),
+        blind ? h('p', { class: 'muted small' }, 'Bu urinishda telefon va nigoh nazorati to\'liq ishlamagan yoki yoqilmagan.') : '',
         h('p', { class: 'muted small' }, r.environment.user_agent),
         h('h3', {}, 'Voqealar'), h('table', { class: 'tbl' }, ev),
         h('h3', {}, 'Saqlangan javoblar'), h('table', { class: 'tbl' }, (r.item_order || Object.keys(r.answers)).map((id, k) => { const a = r.answers[id]; return h('tr', {}, h('td', {}, `${k + 1}. ${id}`), h('td', {}, a ? (a.ok === null ? 'qo\'lda' : a.ok ? '✓' : '✗') : '—'), h('td', { class: 'mono small' }, a ? (a.raw || []).join(' | ') : 'javob yo\'q')); })));
@@ -828,6 +896,12 @@
     draw();
   }
 
+  // a table whose rows turn into cards on a phone (each cell shows its column's name)
+  function stackTable(head, rows) {
+    const names = [...head.children].map((c) => c.textContent);
+    rows.forEach((r) => [...r.children].forEach((c, k) => { c.dataset.label = names[k] || ''; }));
+    return h('table', { class: 'tbl stack' }, head, rows);
+  }
   function viewReview(M) {
     const rows = M.module.learning_outcomes.map((lo) => {
       const lessons = M.lessons.filter((l) => (l.learning_outcomes || []).includes(lo.id));
@@ -840,7 +914,7 @@
     });
     app.replaceChildren(crumbs(M, 'Takrorlash'), h('h1', {}, 'Takrorlash tavsiyalari'),
       h('p', { class: 'muted' }, 'Har bir o\'quv natijasi bo\'yicha birinchi urinishdagi to\'g\'ri javoblar ulushi. 70% dan past bo\'lsa — ko\'rsatilgan mikrodarslarni qayta ko\'ring.'),
-      h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Natija'), h('th', {}, 'Bajarildi'), h('th', {}, '1-urinishda to\'g\'ri'), h('th', {}, 'Tavsiya')),
+      stackTable(h('tr', {}, h('th', {}, 'Natija'), h('th', {}, 'Bajarildi'), h('th', {}, '1-urinishda to\'g\'ri'), h('th', {}, 'Tavsiya')),
         rows.map((r) => h('tr', { class: r.pct === null ? '' : r.pct < 70 ? 'weak' : 'good' },
           h('td', {}, h('b', {}, r.lo.id.split('-').pop()), ' ', r.lo.text), h('td', {}, `${r.tried.length}/${r.ids.length}`), h('td', {}, r.pct === null ? '—' : r.pct + '%'),
           h('td', {}, r.pct !== null && r.pct >= 70 && r.tried.length === r.ids.length ? 'Yaxshi' : r.weak.slice(0, 4).map((l) => h('div', {}, h('a', { href: `#/m/${M.id}/l/${l.id}` }, l.title))))))));
@@ -1081,12 +1155,12 @@
     const mods = idx.modules.filter((m) => m.status === 'ready');
     out.replaceChildren(
       h('h2', {}, 'Mavzular bo\'yicha o\'zlashtirish'),
-      h('table', { class: 'tbl' }, h('tr', {}, ['Mavzu', 'Ochilgan darslar', 'Yechilgan mashqlar', 'Oxirgi faollik'].map((x) => h('th', {}, x))),
+      stackTable(h('tr', {}, ['Mavzu', 'Ochilgan darslar', 'Yechilgan mashqlar', 'Oxirgi faollik'].map((x) => h('th', {}, x))),
         mods.map((m) => { const p = byMod[m.id] || {}; const pct = m.exercises ? Math.round((100 * (p.exercises_solved || 0)) / m.exercises) : 0;
           return h('tr', {}, h('td', {}, h('a', { href: `#/m/${m.id}` }, `${m.week}. ${m.title}`)), h('td', {}, `${p.lessons_opened || 0} / ${m.lessons}`),
             h('td', {}, `${p.exercises_solved || 0} / ${m.exercises}`, pct ? h('div', { class: 'bar' }, h('div', { style: `width:${pct}%` })) : null), h('td', { class: 'small' }, fmt(p.last_at))); })),
       h('h2', {}, 'Mavzuviy nazorat natijalari'),
-      hist.attempts.length ? h('table', { class: 'tbl' }, h('tr', {}, ['Mavzu', 'Urinish', 'Natija', 'Boshlangan', 'Yakunlangan'].map((x) => h('th', {}, x))),
+      hist.attempts.length ? stackTable(h('tr', {}, ['Mavzu', 'Urinish', 'Natija', 'Boshlangan', 'Yakunlangan'].map((x) => h('th', {}, x))),
         hist.attempts.map((a) => h('tr', { class: a.passed === false ? 'weak' : a.passed ? 'good' : '' }, h('td', {}, a.module), h('td', {}, a.attempt),
           h('td', {}, a.finished_at ? `${a.score} / ${a.total} (${a.percent}%) — ${a.passed ? 'o\'tdi' : 'o\'tmadi'}` : 'davom etmoqda'), h('td', { class: 'small' }, fmt(a.started_at)), h('td', { class: 'small' }, fmt(a.finished_at)))))
         : h('p', { class: 'muted' }, 'Hali test topshirilmagan.'));
