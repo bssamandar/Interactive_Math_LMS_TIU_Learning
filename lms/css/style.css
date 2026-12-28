@@ -179,7 +179,7 @@ button:disabled{opacity:.45;cursor:default}
 .feedback{margin-top:12px;border-radius:var(--r-sm);padding:0}.feedback.ok,.feedback.bad,.feedback.warn,.feedback.info{padding:10px 14px;border:1px solid transparent}
 .feedback.ok{background:var(--okbg);color:var(--ok);border-color:#c7ebd5}.feedback.bad{background:var(--badbg);color:var(--bad);border-color:#f7c9c5}.feedback.warn{background:var(--warnbg);color:var(--warn);border-color:#fde3a7}.feedback.info{background:var(--acc-50);border-color:var(--acc-100)}
 .feedback .detail{font-size:14px;margin-top:4px}
-input[type=text],input[type=url],input[type=password],input[type=number],input.formula,textarea,select{font:inherit;padding:8px 11px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;color:var(--fg);transition:border-color .15s,box-shadow .15s}
+input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],input.formula,textarea,select{font:inherit;padding:8px 11px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;color:var(--fg);transition:border-color .15s,box-shadow .15s}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-100)}
 input.formula{width:100%;font-family:var(--mono);font-size:1.08em}input.short{width:150px}input.mono,.mono{font-family:var(--mono)}
 textarea{width:100%}.keys{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.keys button{padding:3px 10px;min-width:36px;border-radius:8px;font-family:var(--mono)}
@@ -386,3 +386,22 @@ svg.rgraph circle.vtx.sib { fill: #fce7f3; }
 svg.rgraph .click { cursor: pointer; }
 svg.rgraph text.lvl { font-size: 10px; fill: #9aa3b2; }
 .steps { margin: .4em 0; line-height: 1.6; }
+
+/* student account (header + login/register pages) */
+.topbar .acct{margin-left:auto;display:flex;align-items:center}.topbar .acct:empty{display:none}
+.topbar .acct .nav-link{margin-left:0}
+.acct-me{display:inline-flex;align-items:center;gap:8px;max-width:240px}.acct-me .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-me .av{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+footer.site{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer.site a.teacher{color:var(--muted)}footer.site a.teacher:hover{color:var(--fg)}
+.auth{display:flex;justify-content:center;padding:24px 0 40px}
+.auth-card{width:100%;max-width:440px;padding:28px 28px 22px}
+.auth-card h1{font-size:24px;margin:8px 0 6px}
+.auth-logo{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.auth-form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.auth-form button[type=submit]{margin-top:4px;padding:11px 16px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;color:var(--fg2)}
+.fld input{width:100%;box-sizing:border-box}
+.fld-row{display:flex;gap:10px}.fld-row .fld{flex:1;min-width:0}
+.auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+button.busy{opacity:.7;cursor:progress}
+@media (max-width:480px){.fld-row{flex-direction:column}.auth-card{padding:22px 18px}.acct-me .nm{display:none}}

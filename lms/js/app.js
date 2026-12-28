@@ -1,6 +1,7 @@
 /* Staging LMS viewer. Static: reads the generated module packages from
  * content/modules/ and, when present locally, the restricted assessment from
- * restricted/build/ (never published). Progress is kept in localStorage.
+ * restricted/build/ (never published). Progress is kept in localStorage, and on the
+ * server for a logged-in student (api/student.js).
  *
  * Routes:
  *   #/                         modules
@@ -11,8 +12,11 @@
  *   #/m/M01/practice           module-end practice + independent work
  *   #/m/M01/test               thematic control (restricted build if available, else blueprint)
  *   #/m/M01/review             review recommendations per learning outcome
- *   #/m/M01/qa                 QA + math errors report (for reviewers)
  *   #/proctor                  teacher: verify and review proctoring reports
+ *   #/login #/register #/forgot   student account (when the server has accounts switched on)
+ *   #/verify/<token> #/reset/<token>   links from the confirmation / reset e-mails
+ *   #/profile                  the student's own progress and test history
+ * (The QA + math errors report is in the teacher panel, admin.html, not here.)
  */
 (function () {
   'use strict';
@@ -81,14 +85,54 @@
   }
 
   // ------------------------------------------------------------ progress
+  // A guest's progress lives in localStorage (PKEY). A logged-in student's progress is the
+  // server's (loaded with /api/student?action=me); every check and lesson visit is queued and
+  // sent in small batches, and the queue survives a reload or a lost connection.
   const PKEY = 'tiu-lms-progress-v1';
-  const progress = JSON.parse(localStorage.getItem(PKEY) || '{}');
-  const save = () => localStorage.setItem(PKEY, JSON.stringify(progress));
+  const QKEY = 'tiu-lms-progress-queue-v1';
+  const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch (e) { return d; } };
+  const progress = readJSON(PKEY, {});
+  let account = null; // {student, ...} when logged in
+  const save = () => { if (!account) try { localStorage.setItem(PKEY, JSON.stringify(progress)); } catch (e) { /* storage full */ } };
   function record(exId, ok) {
     const p = progress[exId] || { attempts: 0, correct: false, first: null };
     p.attempts++; if (p.first === null) p.first = ok; p.correct = p.correct || ok;
     progress[exId] = p; save();
+    queueEvent({ key: exId, ok: !!ok });
   }
+  function markVisit(lid) {
+    const k = 'visit:' + lid;
+    if (progress[k]) return;
+    progress[k] = true; save();
+    queueEvent({ key: k });
+  }
+  let flushTimer = null, flushing = false;
+  function queueEvent(e) {
+    if (!account) return;
+    const q = readJSON(QKEY, null);
+    const list = q && q.email === account.student.email ? q.events : [];
+    list.push(e);
+    try { localStorage.setItem(QKEY, JSON.stringify({ email: account.student.email, events: list.slice(-2000) })); } catch (x) { /* ignore */ }
+    clearTimeout(flushTimer); flushTimer = setTimeout(flushProgress, 1500);
+  }
+  async function flushProgress(keepalive = false) {
+    if (!account || flushing) return;
+    const q = readJSON(QKEY, null);
+    if (!q || q.email !== account.student.email || !q.events.length) return;
+    const batch = q.events.slice(0, 400);
+    flushing = true;
+    try {
+      const r = await fetch('/api/student?action=progress', { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ events: batch }) });
+      if (r.status === 401) { account = null; drawAccount(); return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const now = readJSON(QKEY, null);
+      if (now && now.email === q.email) localStorage.setItem(QKEY, JSON.stringify({ email: q.email, events: now.events.slice(batch.length) }));
+      if (q.events.length > batch.length) setTimeout(flushProgress, 200);
+    } catch (e) { clearTimeout(flushTimer); flushTimer = setTimeout(flushProgress, 30000); } finally { flushing = false; }
+  }
+  window.addEventListener('pagehide', () => flushProgress(true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushProgress(true); });
+  function useProgress(map) { for (const k of Object.keys(progress)) delete progress[k]; Object.assign(progress, map || {}); }
   function lessonState(M, lesson) {
     const ids = exIds(lesson);
     if (!ids.length) return progress['visit:' + lesson.id] ? 'done' : 'new';
@@ -202,8 +246,7 @@
         tile(`#/m/${M.id}/test`, '🛡️', 'Mavzuviy nazorat', 'Yakuniy test (kamera nazorati bilan)'),
         tile(`#/m/${M.id}/review`, '🔁', 'Takrorlash tavsiyalari', 'Natijalaringiz bo\'yicha'),
         tile(`#/m/${M.id}/glossary`, '📚', 'Glossariy', `${M.glossary.length} atama`),
-        vidTile,
-        tile(`#/m/${M.id}/qa`, '🧪', 'Sifat hisoboti', 'QA + matematik xatolar (ekspertlar uchun)'))));
+        vidTile)));
   }
   const tile = (href, ico, title, sub) => h('a', { class: 'card tile', href }, h('span', { class: 'ico' }, ico), h('b', {}, title), h('div', { class: 'muted' }, sub));
   const videoStatus = (M, vid) => { const v = M.vidById[vid]; return v && v.status === 'ready' ? 'Mavjud' : 'Video yuklanishi kutilmoqda'; };
@@ -307,7 +350,7 @@
   function viewLesson(M, lid) {
     const l = M.lessons.find((x) => x.id === lid);
     if (!l) return notFound();
-    progress['visit:' + l.id] = true; save();
+    markVisit(l.id);
     try { localStorage.setItem(LAST_KEY, JSON.stringify({ href: `#/m/${M.id}/l/${l.id}`, title: `${M.module.week}-hafta, ${l.order}-dars` })); } catch (e) { /* ignore */ }
     const body = h('div', { class: 'lesson' });
     body.append(h('div', { class: 'eyebrow' }, `Mikrodars ${l.order} / ${M.lessons.length}`), h('h1', {}, l.title), h('div', { class: 'objective' }, h('div', {}, h('b', {}, 'Maqsad: '), md(l.objective, 'span'))));
@@ -455,7 +498,7 @@
       h('div', { class: 'card msg ' + (reason === 'submit' || reason === 'timeout' ? '' : 'bad') }, why),
       res.score != null ? h('div', { class: 'score' }, `Ball: ${res.score} / ${res.total} (${res.percent}%) — ${res.passed ? 'o\'tdi' : 'o\'tmadi'}${s.pass_percent ? ` · chegarasi ${s.pass_percent}%` : ''}`) : null,
       report ? h('p', {}, 'Nazorat xavfi: ', h('b', { class: 'risk-' + report.risk.level.replace(/\W/g, '') }, report.risk.level), ` (${report.risk.score} ball).`) : null,
-      h('div', { class: 'note' }, 'Natija va nazorat hisoboti o\'qituvchiga yuborildi.')];
+      h('div', { class: 'note' }, 'Natija va nazorat hisoboti o\'qituvchiga yuborildi.')].filter(Boolean);
   }
 
   async function viewTestServer(M) {
@@ -476,6 +519,12 @@
     if (!info.available) { app.replaceChildren(...head, h('div', { class: 'note' }, 'Bu modul uchun test hali tizimga yuklanmagan.')); return; }
     if (!info.open) { app.replaceChildren(...head, h('div', { class: 'note' }, 'Test hozir yopiq. O\'qituvchi testni ochganda shu sahifaga qayting.'), h('p', { class: 'muted' }, `${info.items} savol · ${info.settings.time_limit_min || '—'} daqiqa · ${info.settings.attempts || 1} urinish`)); return; }
     const s = info.settings, cfg = Proctor.config(s);
+    const cfgApi = await apiConfig();
+    if (cfgApi && cfgApi.accounts && !account) {
+      app.replaceChildren(...head, h('div', { class: 'card' }, h('p', {}, 'Mavzuviy nazoratni topshirish uchun universitet pochtangiz bilan tizimga kiring. Natijangiz hisobingizda saqlanadi.'),
+        h('div', { class: 'actions' }, h('a', { class: 'btn', href: '#/login?next=' + encodeURIComponent(location.hash) }, 'Kirish'), h('a', { class: 'btn secondary', href: '#/register' }, 'Ro\'yxatdan o\'tish'))));
+      return;
+    }
     const name = h('input', { type: 'text', placeholder: 'Familiya Ism', autocomplete: 'name' });
     const group = h('input', { type: 'text', placeholder: 'Guruh', class: 'short' });
     const sid = h('input', { type: 'text', placeholder: 'Talaba ID', class: 'short' });
@@ -483,6 +532,8 @@
     const agree = h('input', { type: 'checkbox' });
     const msg = h('div', { class: 'feedback' });
     const startBtn = h('button', { type: 'button' }, 'Kamerani yoqish va testni boshlash');
+    const me = account && account.student;
+    if (me) { name.value = me.name; group.value = me.group; sid.value = me.student_id; }
     startBtn.onclick = async () => {
       if (!name.value.trim() || !group.value.trim() || !sid.value.trim()) { msg.className = 'feedback warn'; msg.textContent = 'Ism-familiya, guruh va talaba ID ni kiriting.'; return; }
       if (code && !code.value.trim()) { msg.className = 'feedback warn'; msg.textContent = 'O\'qituvchi bergan kirish kodini kiriting.'; return; }
@@ -495,7 +546,8 @@
       h('div', { class: 'card proctor-intro' },
         h('h2', {}, 'Nazorat qoidalari'), h('ul', {}, examRules(s, cfg).map((r) => h('li', {}, r))),
         h('p', { class: 'muted small' }, 'Diqqat: brauzer nazorati telefon yoki ikkinchi kompyuterni ko\'ra olmaydi. Tizim qoidabuzarlikni oldini oladi va belgilaydi; shubhali holatlarni o\'qituvchi ko\'rib chiqadi.'),
-        h('div', { class: 'form-row' }, name, group, sid, code),
+        me ? h('div', { class: 'note' }, 'Talaba: ', h('b', {}, me.name), ` · ${me.group} · ID ${me.student_id}`, h('div', { class: 'muted small' }, 'Ma\'lumot xato bo\'lsa, o\'qituvchiga ayting.')) : null,
+        h('div', { class: 'form-row' }, me ? null : [name, group, sid], code),
         h('label', { class: 'opt' }, agree, ' Qoidalar bilan tanishdim va kamera nazoratiga roziman.'),
         h('div', { class: 'muted' }, `${info.items} savol · urinishlar soni: ${s.attempts || 1}`),
         h('div', { class: 'actions' }, startBtn), msg));
@@ -794,26 +846,212 @@
           h('td', {}, r.pct !== null && r.pct >= 70 && r.tried.length === r.ids.length ? 'Yaxshi' : r.weak.slice(0, 4).map((l) => h('div', {}, h('a', { href: `#/m/${M.id}/l/${l.id}` }, l.title))))))));
   }
 
-  async function viewQA(M) {
-    const [qa, me] = await Promise.all([getJSON(`${M.dir}/qa_report.json`), getJSON(`${M.dir}/math_errors_report.json`)]);
-    const list = (arr, f) => h('ul', {}, (arr || []).map((x) => h('li', {}, f(x))));
-    app.replaceChildren(crumbs(M, 'Sifat hisoboti'), h('h1', {}, 'Sifat hisoboti'),
-      h('p', {}, JSON.stringify(qa.summary)),
-      h('h2', {}, `Xatolar (${(qa.errors || []).length})`), list(qa.errors, (x) => typeof x === 'string' ? x : JSON.stringify(x)),
-      h('h2', {}, `Ogohlantirishlar (${(qa.warnings || []).length})`), list(qa.warnings, (x) => typeof x === 'string' ? x : JSON.stringify(x)),
-      h('h2', {}, 'Yetishmayotgan kontent'), list(qa.missing_content, (x) => typeof x === 'string' ? x : `${x.what}: ${x.impact || ''}`),
-      h('h2', {}, 'Matematik va notatsion topilmalar'), h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'ID'), h('th', {}, 'Turi'), h('th', {}, 'Joyi'), h('th', {}, 'Tavsif')),
-        (me.findings || []).map((f) => h('tr', {}, h('td', {}, f.id), h('td', {}, f.category || f.severity || ''), h('td', {}, f.location ? Object.values(f.location).flat().join(', ') : ''), h('td', { class: 'md' }, f.finding || '')))),
-      h('h2', {}, 'Avtomatik tekshiruvlar'), h('table', { class: 'tbl' }, (qa.checks || []).map((c) => h('tr', { class: c.status === 'pass' ? '' : 'weak' }, h('td', {}, c.status === 'pass' ? '✓' : '✗'), h('td', {}, c.check), h('td', {}, c.detail || '')))));
-    renderMath(app);
-  }
-
   function viewVideo(M) {
     const vid = (M.module.end_of_module || {}).full_video;
     app.replaceChildren(crumbs(M, 'To\'liq video'), h('h1', {}, 'To\'liq asl video'), videoPart(M, vid));
   }
 
   const notFound = () => app.replaceChildren(h('div', { class: 'card' }, 'Sahifa topilmadi. ', h('a', { href: '#/' }, 'Bosh sahifa')));
+
+
+  // ------------------------------------------------------------ student account
+  // Switched on by the server (an e-mail provider is configured). Registration only with the
+  // university address; the confirmation link opens #/verify/<token> and activates the account.
+  async function apiStudent(action, body) {
+    const r = await fetch(`/api/student?action=${action}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+    if (!r.ok) throw Object.assign(new Error(j.error || `HTTP ${r.status}`), { status: r.status, code: j.code });
+    return j;
+  }
+  let acctCfg = null; // {accounts, login_required, email_domain}
+  async function loadAccount() {
+    const c = await apiConfig();
+    if (!c || !c.accounts) { acctCfg = c ? { accounts: false } : null; account = null; drawAccount(); return; }
+    try {
+      const me = await apiStudent('me');
+      acctCfg = { accounts: me.accounts, login_required: me.login_required, email_domain: me.email_domain };
+      account = me.student ? me : null;
+      if (account) {
+        // checks made offline or before the last reload are still in the queue: count them too
+        const q = readJSON(QKEY, null);
+        const map = Object.assign({}, me.progress);
+        if (q && q.email === me.student.email) for (const e of q.events) {
+          if (e.key.startsWith('visit:')) map[e.key] = true;
+          else { const p = map[e.key] || { attempts: 0, correct: false, first: null }; p.attempts++; if (p.first === null) p.first = e.ok; p.correct = p.correct || e.ok; map[e.key] = p; }
+        }
+        useProgress(map);
+        flushProgress();
+      } else useProgress(readJSON(PKEY, {}));
+    } catch (e) { console.warn('account', e); acctCfg = { accounts: c.accounts, login_required: c.login_required, email_domain: c.email_domain }; }
+    drawAccount();
+  }
+  // after a login: what this browser solved as a guest becomes the account's, once
+  async function afterLogin(next) {
+    const guest = readJSON(PKEY, {});
+    const merge = Object.entries(guest).map(([key, v]) => (v === true ? { key } : { key, attempts: v.attempts, correct: v.correct, first: v.first }));
+    if (merge.length) { try { await apiStudent('progress', { merge }); localStorage.removeItem(PKEY); } catch (e) { console.warn('merge', e); } }
+    await loadAccount();
+    location.hash = next && /^#\/(m\/|profile|$)/.test(next) ? next : '#/';
+    if (location.hash === (next || '#/')) route();
+  }
+  function drawAccount() {
+    const box = document.getElementById('acct');
+    if (!box) return;
+    if (!acctCfg || !acctCfg.accounts) { box.replaceChildren(); return; }
+    box.replaceChildren(account
+      ? h('a', { href: '#/profile', class: 'nav-link acct-me', title: account.student.email }, h('span', { class: 'av', 'aria-hidden': 'true' }, (account.student.name || '?').trim().charAt(0).toUpperCase()), h('span', { class: 'nm' }, account.student.name))
+      : h('a', { href: '#/login', class: 'nav-link' }, 'Kirish'));
+  }
+  const hashQuery = () => new URLSearchParams((location.hash.split('?')[1]) || '');
+  const authShell = (title, sub, ...kids) => h('div', { class: 'auth' }, h('div', { class: 'card auth-card' },
+    h('div', { class: 'auth-logo', 'aria-hidden': 'true' }, '∑'), h('h1', {}, title), sub ? h('p', { class: 'muted' }, sub) : null, ...kids));
+  const field = (label, attrs) => { const i = h('input', attrs); return [h('label', { class: 'fld' }, h('span', {}, label), i), i]; };
+  const fail = (msg, e) => { msg.className = 'feedback bad'; msg.textContent = e.message; };
+  function busy(btn, on) { btn.disabled = on; btn.classList.toggle('busy', on); }
+
+  function viewLogin() {
+    if (account) { location.hash = '#/profile'; return; }
+    const dom = acctCfg.email_domain;
+    const [fE, email] = field('Universitet pochtasi', { type: 'email', placeholder: `ism.familiya@${dom}`, autocomplete: 'username', required: '' });
+    const [fP, pw] = field('Parol', { type: 'password', autocomplete: 'current-password', required: '' });
+    const msg = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'submit' }, 'Kirish');
+    const form = h('form', { class: 'auth-form' }, fE, fP, btn, msg);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault(); busy(btn, true); msg.className = 'feedback'; msg.textContent = '';
+      try { await apiStudent('login', { email: email.value, password: pw.value }); await afterLogin(hashQuery().get('next')); } catch (e) {
+        fail(msg, e);
+        if (e.code === 'pending') msg.append(' ', h('a', { href: 'javascript:void 0', onclick: async () => { await apiStudent('resend', { email: email.value }).catch(() => {}); msg.className = 'feedback info'; msg.textContent = 'Tasdiqlash xati qayta yuborildi. Pochtangizni (va “Spam” papkasini) tekshiring.'; } }, 'Xatni qayta yuborish'));
+      } finally { busy(btn, false); }
+    };
+    app.replaceChildren(authShell('Kursga kirish', acctCfg.login_required ? 'Darslar va natijalaringiz hisobingizda saqlanadi.' : 'Kirsangiz, natijalaringiz hisobingizda saqlanadi va istalgan qurilmada ko\'rinadi.', form,
+      h('div', { class: 'auth-links' }, h('a', { href: '#/forgot' }, 'Parolni unutdingizmi?'), h('span', {}, 'Hisobingiz yo\'qmi? ', h('a', { href: '#/register' }, 'Ro\'yxatdan o\'ting'))),
+      acctCfg.login_required ? null : h('p', { class: 'muted small' }, h('a', { href: '#/' }, 'Hozircha kirmasdan davom etish'))));
+    email.focus();
+  }
+
+  function viewRegister() {
+    if (account) { location.hash = '#/profile'; return; }
+    const dom = acctCfg.email_domain;
+    const [fE, email] = field(`Universitet pochtasi (@${dom})`, { type: 'email', placeholder: `ism.familiya@${dom}`, autocomplete: 'username', required: '' });
+    const [fN, name] = field('Familiya Ism', { type: 'text', autocomplete: 'name', required: '' });
+    const [fG, group] = field('Guruh', { type: 'text', placeholder: 'masalan, KI-24-01', required: '' });
+    const [fS, sid] = field('Talaba ID', { type: 'text', placeholder: 'talaba guvohnomasidagi raqam', required: '' });
+    const [fP, pw] = field('Parol (kamida 8 belgi, harf va raqam)', { type: 'password', autocomplete: 'new-password', minlength: '8', required: '' });
+    const [fP2, pw2] = field('Parolni takrorlang', { type: 'password', autocomplete: 'new-password', required: '' });
+    const msg = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'submit' }, 'Ro\'yxatdan o\'tish');
+    const form = h('form', { class: 'auth-form' }, fE, fN, h('div', { class: 'fld-row' }, fG, fS), fP, fP2, btn, msg);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault(); msg.className = 'feedback'; msg.textContent = '';
+      const e = email.value.trim().toLowerCase();
+      if (!e.endsWith('@' + dom)) return fail(msg, new Error(`Faqat …@${dom} pochtasi bilan ro'yxatdan o'tiladi.`));
+      if (pw.value !== pw2.value) return fail(msg, new Error('Parollar bir xil emas.'));
+      busy(btn, true);
+      try {
+        await apiStudent('register', { email: e, name: name.value, group: group.value, student_id: sid.value, password: pw.value });
+        app.replaceChildren(authShell('Pochtangizni tekshiring', null,
+          h('p', {}, h('b', {}, e), ' manziliga tasdiqlash xati yuborildi. Xatdagi tugmani bosing — hisobingiz faollashadi va siz avtomatik kirasiz.'),
+          h('p', { class: 'muted small' }, 'Xat kelmasa, “Spam” papkasini tekshiring. Havola 48 soat amal qiladi.'),
+          resendLink(e)));
+      } catch (x) { fail(msg, x); } finally { busy(btn, false); }
+    };
+    app.replaceChildren(authShell('Ro\'yxatdan o\'tish', `Faqat universitet pochtasi (@${dom}) bilan. Ism, guruh va ID test natijalaringizda ko'rinadi.`, form,
+      h('div', { class: 'auth-links' }, h('span', {}, 'Hisobingiz bormi? ', h('a', { href: '#/login' }, 'Kirish')))));
+    email.focus();
+  }
+  function resendLink(email) {
+    const m = h('span', { class: 'muted small' });
+    let wait = 0;
+    const a = h('button', { type: 'button', class: 'secondary' }, 'Xatni qayta yuborish');
+    a.onclick = async () => {
+      if (Date.now() < wait) { m.textContent = ' Bir daqiqadan keyin qayta urinib ko\'ring.'; return; }
+      wait = Date.now() + 60000;
+      try { await apiStudent('resend', { email }); m.textContent = ' Yuborildi.'; } catch (e) { m.textContent = ' ' + e.message; }
+    };
+    return h('div', { class: 'actions' }, a, m);
+  }
+
+  async function viewVerify(token) {
+    app.replaceChildren(authShell('Hisob tasdiqlanmoqda…', null, h('span', { class: 'spinner' })));
+    try {
+      const r = await apiStudent('verify', { token });
+      if (r.already) {
+        await loadAccount();
+        app.replaceChildren(authShell('Hisob allaqachon faol', null, h('div', { class: 'actions' }, h('a', { class: 'btn', href: account ? '#/' : '#/login' }, account ? 'Kursga o\'tish' : 'Kirish'))));
+        return;
+      }
+      await afterLogin('#/profile?welcome=1');
+    } catch (e) {
+      app.replaceChildren(authShell('Tasdiqlab bo\'lmadi', null, h('div', { class: 'feedback bad' }, e.message), h('div', { class: 'actions' }, h('a', { class: 'btn secondary', href: '#/login' }, 'Kirish oynasi'))));
+    }
+  }
+
+  function viewForgot() {
+    const dom = acctCfg.email_domain;
+    const [fE, email] = field('Universitet pochtasi', { type: 'email', placeholder: `ism.familiya@${dom}`, autocomplete: 'username', required: '' });
+    const msg = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'submit' }, 'Tiklash havolasini yuborish');
+    const form = h('form', { class: 'auth-form' }, fE, btn, msg);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault(); busy(btn, true);
+      try { await apiStudent('forgot', { email: email.value }); msg.className = 'feedback ok'; msg.textContent = 'Agar bu pochta bilan faol hisob bo\'lsa, parolni tiklash havolasi yuborildi (2 soat amal qiladi).'; } catch (e) { fail(msg, e); } finally { busy(btn, false); }
+    };
+    app.replaceChildren(authShell('Parolni tiklash', 'Pochtangizga yangi parol o\'rnatish havolasini yuboramiz.', form, h('div', { class: 'auth-links' }, h('a', { href: '#/login' }, '← Kirish'))));
+  }
+
+  function viewReset(token) {
+    const [fP, pw] = field('Yangi parol (kamida 8 belgi, harf va raqam)', { type: 'password', autocomplete: 'new-password', required: '' });
+    const [fP2, pw2] = field('Yangi parolni takrorlang', { type: 'password', autocomplete: 'new-password', required: '' });
+    const msg = h('div', { class: 'feedback' });
+    const btn = h('button', { type: 'submit' }, 'Parolni saqlash');
+    const form = h('form', { class: 'auth-form' }, fP, fP2, btn, msg);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (pw.value !== pw2.value) return fail(msg, new Error('Parollar bir xil emas.'));
+      busy(btn, true);
+      try { await apiStudent('reset', { token, password: pw.value }); await afterLogin('#/profile'); } catch (e) { fail(msg, e); } finally { busy(btn, false); }
+    };
+    app.replaceChildren(authShell('Yangi parol', null, form));
+  }
+
+  async function viewProfile() {
+    if (!account) { location.hash = '#/login'; return; }
+    const st = account.student;
+    const out = h('div', {}, h('p', { class: 'muted' }, 'Yuklanmoqda…'));
+    const logout = h('button', { type: 'button', class: 'secondary' }, 'Chiqish');
+    logout.onclick = async () => {
+      await flushProgress();
+      await apiStudent('logout', {}).catch(() => {});
+      account = null; useProgress({}); localStorage.removeItem(QKEY);
+      Object.keys(localStorage).filter((k) => k.startsWith('tiu-exam-token-') || k === LAST_KEY).forEach((k) => localStorage.removeItem(k));
+      drawAccount(); location.hash = acctCfg.login_required ? '#/login' : '#/';
+    };
+    const welcome = hashQuery().get('welcome');
+    app.replaceChildren(...[
+      h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, 'Kurs'), ' › Profil'),
+      welcome ? h('div', { class: 'feedback ok' }, 'Hisobingiz faollashdi. Endi darslar, mashqlar va test natijalaringiz shu hisobda saqlanadi.') : null,
+      h('header', { class: 'mod-head' }, h('div', {}, h('div', { class: 'eyebrow' }, 'Talaba profili'), h('h1', {}, st.name),
+        h('div', { class: 'muted' }, `${st.group} · ID ${st.student_id} · ${st.email}`), h('div', { class: 'actions' }, h('a', { class: 'btn', href: '#/' }, 'Kursga qaytish'), logout))),
+      out].filter(Boolean));
+    await flushProgress();
+    let hist, idx;
+    try { [hist, idx] = await Promise.all([apiStudent('history'), getJSON(`${BASE}/index.json`)]); } catch (e) { out.replaceChildren(h('div', { class: 'feedback bad' }, e.message)); return; }
+    const byMod = Object.fromEntries(hist.modules.map((m) => [m.module_id, m]));
+    const fmt = (t) => (t ? new Date(t).toLocaleString('uz-UZ', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+    const mods = idx.modules.filter((m) => m.status === 'ready');
+    out.replaceChildren(
+      h('h2', {}, 'Mavzular bo\'yicha o\'zlashtirish'),
+      h('table', { class: 'tbl' }, h('tr', {}, ['Mavzu', 'Ochilgan darslar', 'Yechilgan mashqlar', 'Oxirgi faollik'].map((x) => h('th', {}, x))),
+        mods.map((m) => { const p = byMod[m.id] || {}; const pct = m.exercises ? Math.round((100 * (p.exercises_solved || 0)) / m.exercises) : 0;
+          return h('tr', {}, h('td', {}, h('a', { href: `#/m/${m.id}` }, `${m.week}. ${m.title}`)), h('td', {}, `${p.lessons_opened || 0} / ${m.lessons}`),
+            h('td', {}, `${p.exercises_solved || 0} / ${m.exercises}`, pct ? h('div', { class: 'bar' }, h('div', { style: `width:${pct}%` })) : null), h('td', { class: 'small' }, fmt(p.last_at))); })),
+      h('h2', {}, 'Mavzuviy nazorat natijalari'),
+      hist.attempts.length ? h('table', { class: 'tbl' }, h('tr', {}, ['Mavzu', 'Urinish', 'Natija', 'Boshlangan', 'Yakunlangan'].map((x) => h('th', {}, x))),
+        hist.attempts.map((a) => h('tr', { class: a.passed === false ? 'weak' : a.passed ? 'good' : '' }, h('td', {}, a.module), h('td', {}, a.attempt),
+          h('td', {}, a.finished_at ? `${a.score} / ${a.total} (${a.percent}%) — ${a.passed ? 'o\'tdi' : 'o\'tmadi'}` : 'davom etmoqda'), h('td', { class: 'small' }, fmt(a.started_at)), h('td', { class: 'small' }, fmt(a.finished_at)))))
+        : h('p', { class: 'muted' }, 'Hali test topshirilmagan.'));
+  }
 
   // ------------------------------------------------------------ router
   async function route() {
@@ -832,8 +1070,21 @@
       app.replaceChildren(h('div', { class: 'card msg bad' }, 'Yuklashda xato: ' + e.message, h('p', { class: 'muted' }, 'Internet aloqasini tekshirib, sahifani yangilang.')));
     }
   }
+  const AUTH_ROUTES = ['login', 'register', 'forgot', 'verify', 'reset'];
   async function dispatch(parts) {
     {
+      const first = (parts[0] || '').split('?')[0];
+      if (acctReady) await acctReady;
+      if (acctCfg && acctCfg.accounts) {
+        if (first === 'login') return viewLogin();
+        if (first === 'register') return viewRegister();
+        if (first === 'forgot') return viewForgot();
+        if (first === 'verify') return viewVerify(parts[1]);
+        if (first === 'reset') return viewReset(parts[1]);
+        if (first === 'profile') return await viewProfile();
+        // the course is for logged-in students (switch off with STUDENT_LOGIN_REQUIRED=0)
+        if (acctCfg.login_required && !account && first !== 'proctor') { location.replace('#/login?next=' + encodeURIComponent('#/' + parts.join('/'))); return; }
+      } else if (AUTH_ROUTES.includes(first) || first === 'profile') return notFound();
       if (!parts.length) return await viewHome();
       if (parts[0] === 'proctor') return await viewProctorReports();
       if (parts[0] !== 'm' || !parts[1]) return notFound();
@@ -850,7 +1101,6 @@
         case 'glossary': return viewGlossary(M);
         case 'test': return await viewTest(M);
         case 'review': return viewReview(M);
-        case 'qa': return await viewQA(M);
         case 'video': return viewVideo(M);
         default: return notFound();
       }
@@ -861,7 +1111,9 @@
     // the badge shows only outside production (static staging copy, or LMS_ENV=staging)
     const tag = document.querySelector('.topbar .stage');
     if (tag) { if (c && c.env === 'production') tag.remove(); else { tag.textContent = c ? c.env : 'staging'; tag.hidden = false; } }
-    if (c) { const a = document.querySelector('.topbar a[href="#/proctor"]'); if (a) { a.href = 'admin.html'; a.textContent = 'O\'qituvchi paneli'; } }
+    // the teacher link sits quietly in the footer; on the server it opens the teacher panel
+    if (c) { const a = document.querySelector('footer.site a.teacher'); if (a) a.href = 'admin.html'; }
   });
+  const acctReady = loadAccount().catch((e) => console.warn(e));
   route();
 })();

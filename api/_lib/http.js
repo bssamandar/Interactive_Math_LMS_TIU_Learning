@@ -65,7 +65,7 @@ function handler(routes, opts = {}) {
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e);
-      send(res, status, { error: status >= 500 && !e.status ? 'Server xatosi' : e.message });
+      send(res, status, Object.assign({ error: status >= 500 && !e.status ? 'Server xatosi' : e.message }, e.status && typeof e.code === 'string' ? { code: e.code } : {}));
     }
   };
 }

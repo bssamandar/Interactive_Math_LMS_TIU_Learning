@@ -41,6 +41,7 @@ Vercel → loyiha → **Settings → Environment Variables**. Har birini **Produ
 | `ADMIN_PASSWORD` | O'qituvchi paneli paroli, kamida 10 belgi. Uni o'zingiz o'ylab toping |
 | `SESSION_SECRET` | Kamida 32 belgili tasodifiy satr. Masalan <https://www.random.org/strings/> dan yoki terminalda `openssl rand -hex 32` |
 | `LMS_ENV` | `production` (yuqoridagi “staging” belgisi yo'qoladi) |
+| `EMAIL_FROM`, `SMTP_*` yoki `RESEND_API_KEY`, `APP_URL` | Talaba hisoblari uchun email yuborish (ixtiyoriy). Batafsil: [STUDENT_ACCOUNTS.md](STUDENT_ACCOUNTS.md) |
 
 Shundan keyin **Deployments → Redeploy** (yoki import oynasida **Deploy**).
 
@@ -68,7 +69,7 @@ Admin panelda har bir mikrodarsga video ikki xil biriktiriladi:
 ## 7. Testni o'tkazish
 
 1. **Testlar** → kerakli modulda **ochiq** belgisini qo'ying, xohlasangiz **kirish kodi** yozing (darsda aytasiz) → **Saqlash**.
-2. Talabalar `#/m/M01/test` sahifasida ism, guruh, talaba ID va kodni kiritib, kamerani yoqib boshlaydi. Bir talaba ID bilan urinishlar soni chegaralangan; sahifani yangilash yoki boshqa qurilmadan kirish o'sha urinishni davom ettiradi.
+2. Talabalar `#/m/M01/test` sahifasida kamerani yoqib boshlaydi. Talaba hisoblari yoqilgan bo'lsa ism, guruh, ID hisobdan olinadi (faqat kirish kodi so'raladi); yoqilmagan bo'lsa ism, guruh, talaba ID va kodni kiritadi. Bir talaba ID bilan urinishlar soni chegaralangan; sahifani yangilash yoki boshqa qurilmadan kirish o'sha urinishni davom ettiradi.
 3. Test tugagach, **ochiq** belgisini olib tashlang.
 4. **Natijalar**: ball, foiz, nazorat xavfi, yakun sababi; **CSV yuklab olish**; **Hisobot** — proktoring hisobotining .json fayli (uni `#/proctor` sahifasida butunligini tekshirish mumkin). **O'chirish** urinishni butunlay o'chiradi (talabaga qayta topshirish imkonini beradi). **Yakunlash** — ketib qolgan talabaning saqlangan javoblarini baholab yopadi.
 
